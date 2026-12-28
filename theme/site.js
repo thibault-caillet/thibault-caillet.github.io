@@ -1,4 +1,4 @@
-/* Public site script: theme switch, phone menu, end of the dated announcements. The site also works without it.
+/* Public site script: theme switch, phone menu, end of the dated announcements, hidden modes. The site also works without it.
    The theme is stored under the same key as "Projet Animations", so both follow the same choice. */
 "use strict";
 (function () {
@@ -39,4 +39,54 @@
       });
     }
   });
+
+  /* Hidden modes: typing one of these words anywhere on a page starts the mode, typing it again stops it.
+     A mode is a folder theme/modes/NAME/ with NAME.css and NAME.js, which sets window.SITE_MODES.NAME = { start, stop }.
+     Nothing is loaded until the word is typed. The mode lasts until the tab is closed. */
+  const WORDS = { lotrmode: "lotr", sdamode: "lotr" };
+  const MODE_KEY = "site:mode";
+  const HOME = new URL("modes/", document.currentScript.src).href;
+  const LONGEST = Math.max(...Object.keys(WORDS).map((w) => w.length));
+  const store = (v) => { try { v ? sessionStorage.setItem(MODE_KEY, v) : sessionStorage.removeItem(MODE_KEY); } catch (e) { /* not kept */ } };
+  const loads = {};
+  let current = null, busy = false;
+
+  const load = (name) => loads[name] || (loads[name] = Promise.all(["css", "js"].map((ext) => new Promise((ok, ko) => {
+    const e = document.createElement(ext === "css" ? "link" : "script");
+    if (ext === "css") { e.rel = "stylesheet"; e.blocking = "render"; e.href = `${HOME}${name}/${name}.css`; } else e.src = `${HOME}${name}/${name}.js`;
+    e.onload = ok; e.onerror = () => { delete loads[name]; ko(new Error(e.src || e.href)); };
+    document.head.append(e);
+  }))));
+
+  async function setMode(name, intro) {
+    if (busy) return;
+    busy = true;
+    try {
+      if (current) { window.SITE_MODES[current].stop(); current = null; delete root.dataset.mode; store(null); }
+      if (name) {
+        await load(name);
+        await window.SITE_MODES[name].start({ root, base: `${HOME}${name}/`, intro, show: () => { root.dataset.mode = name; }, quit: () => setMode(null) });
+        current = name; store(name);
+      }
+    } catch (e) { delete root.dataset.mode; store(null); console.warn(e); }
+    busy = false;
+  }
+
+  let typed = "";
+  document.addEventListener("keydown", (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.key.length !== 1) return;
+    if (ev.target.closest && ev.target.closest("input, textarea, select, [contenteditable]")) return;
+    typed = (typed + ev.key.toLowerCase()).slice(-LONGEST);
+    const word = Object.keys(WORDS).find((w) => typed.endsWith(w));
+    if (!word) return;
+    typed = "";
+    setMode(current === WORDS[word] ? null : WORDS[word], true);
+  });
+
+  let kept = null;
+  try { kept = sessionStorage.getItem(MODE_KEY); } catch (e) { /* storage blocked */ }
+  if (Object.values(WORDS).includes(kept)) {
+    root.dataset.mode = kept; load(kept).catch(() => {}); // before the first display
+    document.addEventListener("DOMContentLoaded", () => setMode(kept, false));
+  }
 })();
