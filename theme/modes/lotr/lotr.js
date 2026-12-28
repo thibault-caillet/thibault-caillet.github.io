@@ -492,7 +492,13 @@
     const box = el("div", "lotr-road"), { tops, svg } = range(), hills = el("div", "lotr-range", svg);
     const fires = tops.map(([x, y]) => { const f = el("i", "lotr-fire"); f.style.left = x + "%"; f.style.top = y + "px"; hills.append(f); return f; });
     const plain = el("div", "lotr-plain", '<svg class="doom" width="120" height="50" viewBox="0 0 120 50"><path d="M0 50C30 44 44 22 53 6l5 3 5-2 4-1C77 24 90 44 120 50z"/><path class="lava" d="M58 8l-3 11 4 8-5 13M63 7l3 12-2 7"/></svg><div class="lotr-done"></div>');
-    const walk = el("div", "lotr-walk", WALKERS); plain.append(walk); box.append(hills, plain); box.setAttribute("aria-hidden", "true"); document.body.append(box);
+    const burst = el("div", "lotr-burst"), rnd = random(4); // eruption at the end of the page: lava bombs, then smoke
+    for (let i = 0; i < 34; i++) {
+      const smoke = i > 25, e = el("i", smoke ? "ash" : ""), set = (k, v) => e.style.setProperty(k, v), time = smoke ? 2.6 + rnd() : .95 + rnd() * .75;
+      set("--dx", `${(rnd() - (smoke ? .3 : .5)) * (smoke ? 70 : 150)}px`); set("--up", `${-(smoke ? 90 + rnd() * 60 : 34 + rnd() * 82)}px`);
+      set("--size", `${smoke ? 16 + rnd() * 14 : 2.5 + rnd() * 3.5}px`); set("--time", `${time}s`); set("--wait", `${rnd() * time}s`); burst.append(e);
+    }
+    const walk = el("div", "lotr-walk", WALKERS); plain.append(burst, walk); box.append(hills, plain); box.setAttribute("aria-hidden", "true"); document.body.append(box);
     let before = scrollY, still = 0;
     const update = () => {
       const room = document.documentElement.scrollHeight - innerHeight, useful = room > 160;
