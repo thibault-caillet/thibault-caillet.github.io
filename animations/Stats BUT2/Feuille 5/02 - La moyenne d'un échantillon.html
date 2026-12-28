@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="dark"><!-- back: ../../../index.html#but-2-passerelle -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,6 +73,10 @@ strong{font-weight:650}
 .barre nav a{font-size:15px;color:inherit;opacity:.72;text-decoration:none;padding:6px 0;white-space:nowrap;border-bottom:1px solid transparent}
 .barre nav a.vu,.barre nav a:hover{opacity:1}
 .barre nav a.ici{opacity:1;border-bottom-color:currentColor}
+.retour-barre{flex:none;display:inline-flex;align-items:center;gap:.4em;font-size:15px;color:inherit;text-decoration:none;white-space:nowrap;
+  border:1px solid currentColor;border-radius:3px;padding:5px 11px;line-height:1.3}
+.retour-barre:hover{background:#ffffff22}
+.retour-barre .court{display:none}
 .barre .theme{flex:none;width:38px;height:38px;padding:0;border:0;background:none;color:inherit;font:18px/1 var(--sans)}
 .barre .theme:hover:not(:disabled){background:#ffffff22;color:inherit}
 .barre :focus-visible{outline-color:currentColor;outline-offset:-2px}
@@ -298,6 +302,7 @@ table.reciproques td:nth-child(2),table.reciproques td:nth-child(3){white-space:
   .copie .ligne{min-height:44px;padding:8px 10px}
   .barre .theme{width:44px;height:44px}
   .barre nav a{padding:10px 0}
+  .retour-barre{min-height:44px}
   .saisie input,.exo input{min-height:44px}
 }
 
@@ -321,7 +326,9 @@ table.reciproques td:nth-child(2),table.reciproques td:nth-child(3){white-space:
   .barre{padding:0 16px;gap:10px}
   .barre .fil{display:none}
   .barre nav{margin-left:0;gap:16px}
-  .exos-barre .long{display:none}
+  .exos-barre .long,.retour-barre .long{display:none}
+  .retour-barre .court{display:inline}
+  .retour-barre{font-size:14px;padding:5px 9px}
   .exo-calcul .pas .katex-display,.exo-aide .katex-display,.combi .md{font-size:.92em}
   .exos-barre{font-size:12.5px;padding:3px 8px}
   .qf-choix,.qf-corr,.qf-q.corrige .retour{margin-left:0}
@@ -399,6 +406,8 @@ details.table-phi summary{cursor:pointer;font-weight:600;padding:12px 0;min-heig
 
 </style>
 <script>
+/* added by Site web: address of the site, for the button of the bar */
+window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 /* added by Site web: a page in the dark theme is printed in the light one */
 (() => { const root = document.documentElement; let theme;
   addEventListener("beforeprint", () => { theme = root.dataset.theme; root.dataset.theme = "light"; });
@@ -742,9 +751,10 @@ function tex(s, display = false, strict = false) {
     trust: c => c.command === "\\htmlClass", macros: {...MACROS}});
 }
 // Texte avec des morceaux $...$ (TeX en ligne). Le reste est du HTML de confiance (écrit par nous).
-// Hors formules, balises et <code> (à recopier tel quel), les entiers d'au moins 4 chiffres reçoivent une espace fine (sauf les années 2020 à 2039 ; « 2 022 € » est un montant).
+// Hors formules, balises et <code> (à recopier tel quel), les entiers d'au moins 4 chiffres reçoivent une espace fine (sauf les années 2020 à 2039 ; « 2 022 € » ou « 2 022 euros » est un montant ;
+// pour toute autre quantité qui peut tomber dans cet intervalle, écrire fr(n)).
 const avecMaths = s => s.replace(/\$([^$]+)\$|<code>.*?<\/code>|<\/?[a-z][^>]*>|(?<![\w#&.,])\d{4,}(?!\w)/gi, (m, t, pos) =>
-  t !== undefined ? tex(t) : m[0] === "<" || (/^20[23]\d$/.test(m) && !/^(?:\s|&nbsp;)*€/.test(s.slice(pos + 4))) ? m : m.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"));
+  t !== undefined ? tex(t) : m[0] === "<" || (/^20[23]\d$/.test(m) && !/^(?:\s|&nbsp;)*(?:€|euros)/.test(s.slice(pos + 4))) ? m : m.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"));
 // Les éléments marqués data-manuel sont gérés par le code de la page, pas par ces automatismes.
 function rendreMaths(racine = document) {
   const libre = ":not([data-manuel]):not([data-sys]):not([data-pose])"; // data-sys / data-pose : rendus par systemes.js
@@ -859,6 +869,7 @@ function brancherBarre() {
     b.addEventListener("click", () => { const t = sombre() ? "light" : "dark"; document.documentElement.dataset.theme = t; memoire.ecrire("theme", t); majB(); });
     majB();
   }
+  ajouterRetour();
   const nav = $(".barre nav"), liens = $$(".barre nav a"), blocs = liens.map(a => $(a.hash)).filter(Boolean);
   // Pastille « Ex. 9, 10 » : exercices de la feuille liés à la partie affichée (attribut data-exercices).
   let pastille = null;
@@ -889,6 +900,21 @@ function brancherBarre() {
     });
   };
   addEventListener("scroll", suivre, {passive: true}); suivre();
+}
+
+/* Bouton de retour, à gauche de la barre : une notion renvoie au sommaire de sa feuille (ANIM_NAV, voir plus bas) ;
+   un sommaire renvoie à la page du site qui liste les feuilles (window.ANIM_SITE, ajouté par Site web/editeur.py à la
+   publication ; absent d'un fichier ouvert depuis le Drive, donc pas de bouton). */
+function ajouterRetour() {
+  const N = window.ANIM_NAV, barre = $(".barre");
+  if (!N || !barre) return;
+  const lien = N.sommaire ? encodeURI(N.sommaire.fichier) : window.ANIM_SITE;
+  if (!lien) return;
+  const a = document.createElement("a");
+  a.className = "retour-barre"; a.href = lien;
+  a.title = N.sommaire ? "Revenir au sommaire de la feuille" : "Revenir au site pour choisir une autre feuille";
+  a.innerHTML = `<span aria-hidden="true">←</span> ` + (N.sommaire ? "Sommaire" : `<span class="long">Toutes les feuilles</span><span class="court">Feuilles</span>`);
+  barre.prepend(a);
 }
 
 /* ---------- Navigation entre notions (bas de page) ----------
@@ -1812,7 +1838,8 @@ function repere(svg, o) {
      zDe(p) (réciproque de Phi), sommeDe(a,b,f), simpson(f,a,b) ; pour les contrôles par énumération : combis(liste,k), listesDe(liste,k).
    ÉCRITURE : p4(v,d) nombre TeX arrondi (4 décimales par défaut) ; exactA(v,d) valeur exacte à d décimales ? ; eg(v,d) « =… » si exact,
      « \approx… » sinon ; uniteV(u,v) unité au singulier sous 2 (déjà fait dans qNum et choixP) ; dfr(n,d) fraction
-     irréductible ; bin(n,k) coefficient binomial ; ensT([1,2]) ensemble ; typo(s) espaces insécables devant : ; ? ! % € »
+     irréductible ; bin(n,k) coefficient binomial ; ensT([1,2]) ensemble ; typo(s) espaces insécables devant : ; ? ! % € »,
+     et montants en euros à 2 décimales (36,5 € devient 36,50 €)
    EXERCICE GUIDÉ : pas(question, [choix, ok], indice, [[choix, pourquoi, "bof"?], …], ligne, note) écrit une étape ;
      choixP(bon, [[v, pourquoi], …], d) les propositions finales ; guide(tirer, "les exercices … de la feuille N") branche #exo.
      Chaque tirage porte brut = {val, calc} : résultat affiché et recalcul par un autre chemin.
@@ -1850,6 +1877,7 @@ const bin = (n, k) => `\\dbinom{${n}}{${k}}`;
 const ensT = L => L.length ? `\\{${L.join(",")}\\}` : "\\emptyset";
 const plur = (n, s, p = s + "s") => n > 1 ? p : s;
 const typo = s => s.replace(/(^|[^$(])(\()?\$([^$]+)\$([.,)]+)(?=[\s<]|$)/g, (m, a, o, f, c) => `${a}$${o ? "\\text{(}" : ""}${f}\\text{${c}}$`) // parenthèses, point ou virgule collés à la formule
+  .replace(/\d(?:\{,\}|,)\d(?=(?:\$|<\/[a-z]+>)*(?:\s|&nbsp;)*€)/g, m => m + "0") // montant en euros : 36,50 € et non 36,5 €
   .replace(/\$\$[^$]+\$\$|\$[^$]+\$|<\/?[a-z][^>]*>| ([:;?!%€»])|« /gi, (m, c) => c ? "\u00a0" + c : m === "« " ? "«\u00a0" : m);
 const SANS_TYPO = new Set(["depart", "ligne", "note", "cache", "deux", "inconnue", "brut", "v", "reponse"]);
 const typoP = o => typeof o === "string" ? typo(o) : Array.isArray(o) ? o.map(typoP) : o && typeof o === "object"
@@ -2424,12 +2452,12 @@ function tirerMoyenne() {
 }
 function tirerTotal() {
   const [[x, pl, u], {r, n, s, z, mu, M, E, T}] = tirObs(tirTot), P = PhiT(z), Z = p4(z), F = phiEcrit(z), val = 1 - P;
-  return {consigne: `${x} a pour moyenne $\\mu=${mu}$ ${u} et pour écart-type $\\sigma=${s}$ ${u}. On prend ${n} ${pl} au hasard. Quelle est la probabilité que leur <strong>total</strong> dépasse ${T} ${u} ?`, empile: true, depart: `\\mu=${mu}\\qquad\\sigma=${s}\\qquad n=${n}`, brut: {val: rond(val), calc: rond(1 - rond(PHI((T / n - mu) * Math.sqrt(n) / s)))},
+  return {consigne: `${x} a pour moyenne $\\mu=${mu}$ ${u} et pour écart-type $\\sigma=${s}$ ${u}. On prend ${n} ${pl} au hasard. Quelle est la probabilité que leur <strong>total</strong> dépasse ${fr(T)} ${u} ?`, empile: true, depart: `\\mu=${mu}\\qquad\\sigma=${s}\\qquad n=${n}`, brut: {val: rond(val), calc: rond(1 - rond(PHI((T / n - mu) * Math.sqrt(n) / s)))},
     etapes: [loiPas("le total", n, `\\text{Moyenne du total : }${n}\\times${mu}=${M}`),
       pas("quel est l'écart-type du total ?", [`$${s}\\times\\sqrt{${n}}=${E}$`, "Oui : les variances s'ajoutent, puis on prend la racine."], "Variance du total : $n\\sigma^2$.", [[`$${s}\\times${n}=${s * n}$`, "Ce sont les variances qui s'ajoutent, pas les écarts-types."], [`$\\frac{${s}}{\\sqrt{${n}}}${eg2(s / r)}$`, "C'est l'écart-type de la moyenne, pas celui du total."]], `\\sigma\\sqrt n=${s}\\times${r}=${E}`, "\\text{Écart-type}"),
-      pas(`que vaut $z$ pour ${T} ?`, [`$\\frac{${T}-${M}}{${E}}=${Z}$`, "Oui."], "Valeur moins moyenne du total, divisé par l'écart-type du total.", [[`$\\frac{${T}-${mu}}{${E}}${eg2((T - mu) / E)}$`, "Il faut retirer la moyenne du total, pas celle d'une observation."], [`$\\frac{${T}-${M}}{${s}}${eg2((T - M) / s)}$`, "Il faut l'écart-type du total, pas celui d'une observation."]], `z=${Z}`, "\\text{Centrer et réduire}"),
+      pas(`que vaut $z$ pour ${fr(T)} ?`, [`$\\frac{${T}-${M}}{${E}}=${Z}$`, "Oui."], "Valeur moins moyenne du total, divisé par l'écart-type du total.", [[`$\\frac{${T}-${mu}}{${E}}${eg2((T - mu) / E)}$`, "Il faut retirer la moyenne du total, pas celle d'une observation."], [`$\\frac{${T}-${M}}{${s}}${eg2((T - M) / s)}$`, "Il faut l'écart-type du total, pas celui d'une observation."]], `z=${Z}`, "\\text{Centrer et réduire}"),
       pas(`la table donne $\\Phi(${Z})\\approx${F}$. Quel calcul faire ?`, [`$1-${F}$`, "Oui : l'aire à droite."], "On cherche la probabilité de dépasser la valeur.", [[`$${F}$`, "C'est la probabilité de ne pas dépasser la valeur."], [`$2\\times${F}-1$`, "C'est la probabilité d'être entre $-z$ et $z$."]], `1-\\Phi(${Z})`, "\\text{Aire}")],
-    final: {question: "Quelle est la probabilité, à $10^{-4}$ ?", options: choixP(rond(val), [[P, "C'est la probabilité de ne pas dépasser la valeur."], [1 - PhiT(rond(z / r, 2)), "Vous avez pris $n\\sigma$ comme écart-type du total."], [2 * P - 1, "C'est la probabilité d'être entre $-z$ et $z$."]])}, verif: `Le total dépasse ${T} ${u} dans ${pc(val)} des cas environ.`};
+    final: {question: "Quelle est la probabilité, à $10^{-4}$ ?", options: choixP(rond(val), [[P, "C'est la probabilité de ne pas dépasser la valeur."], [1 - PhiT(rond(z / r, 2)), "Vous avez pris $n\\sigma$ comme écart-type du total."], [2 * P - 1, "C'est la probabilité d'être entre $-z$ et $z$."]])}, verif: `Le total dépasse ${fr(T)} ${u} dans ${pc(val)} des cas environ.`};
 }
 guide(() => Math.random() < .55 ? tirerMoyenne() : tirerTotal(), "les exercices 3 et 4 de la feuille 5");
 
@@ -2438,7 +2466,7 @@ qcmP([
   () => { const [[x, pl, u], {n, s, e}] = tirObs(tirMoy); return qNum({enonce: `${x} a pour écart-type ${fr(s)} ${u}. On tire ${n} ${pl} au hasard. Quelle est l'erreur-type de la moyenne ?`, juste: e, calcul: Math.sqrt(s * s / n), ecrire: v => `$${p4(v, 2)}$ ${acc(v, u)}`, faux: [[s / n, "On divise par $\\sqrt n$, pas par $n$."], [s, "C'est l'écart-type d'une seule observation."], [s * Math.sqrt(n), "C'est l'écart-type du total."]], corr: `<p>$\\frac{${p4(s)}}{\\sqrt{${n}}}=${p4(e)}$ ${acc(e, u)}.</p>`}); },
   () => { const {n, r, s, E} = tirTot(); return qNum({enonce: `Le poids d'une palette a pour écart-type ${s} kg. On charge ${n} palettes prises au hasard. Quel est l'écart-type du poids <strong>total</strong> ?`, juste: E, calcul: Math.sqrt(n * s * s), d: 2, unite: " kg", faux: [[n * s, "Les variances s'ajoutent, pas les écarts-types."], [s / r, "C'est l'écart-type du poids moyen."], [n * s * s, "C'est la variance du total : il manque la racine carrée."]], corr: `<p>$\\sigma\\sqrt n=${s}\\times\\sqrt{${n}}=${E}$ kg.</p>`}); },
   () => { const {n, r, e, z, s, mu} = tirMoy(), a = rond(mu + z * e, 6), P = PhiT(z); return qNum({enonce: `Un délai de livraison a pour moyenne ${mu} heures et pour écart-type ${fr(s)} heures. On tire ${n} livraisons au hasard. Quelle est la probabilité que leur délai moyen dépasse ${fr(a)} heures ? On donne $\\Phi(${p4(z)})\\approx${p4(P)}$ et $\\Phi(${p4(rond(z / r, 2))})\\approx${p4(PhiT(rond(z / r, 2)))}$.`, juste: rond(1 - P), calcul: rond(1 - rond(PHI((a - mu) * Math.sqrt(n) / s))), faux: [[1 - PhiT(rond(z / r, 2)), "On étudie une moyenne : on divise par l'erreur-type, pas par $\\sigma$."], [P, "C'est la probabilité d'être au-dessous."], [2 * (1 - P), "On compte un seul côté : dépasser la valeur."]], corr: `<p>Erreur-type : $\\frac{${p4(s)}}{\\sqrt{${n}}}=${p4(e)}$. Donc $z=\\frac{${p4(a)}-${mu}}{${p4(e)}}=${p4(z)}$, et $1-${p4(P)}=${p4(1 - P)}$.</p>`}); },
-  () => { const {n, r, s, z, mu, M, E, T} = tirTot(); return qNum({enonce: `Une réunion dure en moyenne ${mu} minutes, avec un écart-type de ${s} minutes. On étudie la durée totale de ${n} réunions prises au hasard. Que vaut $z$ pour un total de ${T} minutes ?`, juste: z, calcul: (T / n - mu) / (s / r), d: 2, faux: [[z / r, "Vous avez pris $n\\sigma$ comme écart-type. C'est $\\sigma\\sqrt n$."], [z * r, "Vous avez pris l'écart-type d'une seule réunion."], [-z, "C'est la valeur moins la moyenne, dans cet ordre."]], corr: `<p>Moyenne : $${n}\\times${mu}=${M}$. Écart-type : $${s}\\times\\sqrt{${n}}=${E}$. Donc $z=\\frac{${T}-${M}}{${E}}=${p4(z)}$.</p>`}); },
+  () => { const {n, r, s, z, mu, M, E, T} = tirTot(); return qNum({enonce: `Une réunion dure en moyenne ${mu} minutes, avec un écart-type de ${s} minutes. On étudie la durée totale de ${n} réunions prises au hasard. Que vaut $z$ pour un total de ${fr(T)} minutes ?`, juste: z, calcul: (T / n - mu) / (s / r), d: 2, faux: [[z / r, "Vous avez pris $n\\sigma$ comme écart-type. C'est $\\sigma\\sqrt n$."], [z * r, "Vous avez pris l'écart-type d'une seule réunion."], [-z, "C'est la valeur moins la moyenne, dans cet ordre."]], corr: `<p>Moyenne : $${n}\\times${mu}=${M}$. Écart-type : $${s}\\times\\sqrt{${n}}=${E}$. Donc $z=\\frac{${T}-${M}}{${E}}=${p4(z)}$.</p>`}); },
   () => { const k = choisir([2, 3, 4, 5]), n = 10 * alea(3, 9); return qNum({enonce: `On a tiré ${n} dossiers. Combien en faudrait-il au total pour diviser l'erreur-type de la moyenne par ${k} ?`, juste: n * k * k, calcul: (Math.sqrt(n) * k) ** 2, d: 0, unite: " dossiers", faux: [[n * k, `La taille est sous une racine carrée : l'erreur-type serait seulement divisée par $\\sqrt{${k}}$.`], [n + k * k, "On multiplie la taille, on n'ajoute pas."], [n * 2 * k, `Il faut multiplier par $${k}^2$, c'est-à-dire $${k}\\times${k}$.`]], corr: `<p>$${n}\\times${k}^2=${n * k * k}$ dossiers.</p>`}); },
   () => { const [x, y] = choisir([["Les salaires d'une entreprise", "salaires"], ["Les loyers gérés par une agence", "loyers"], ["Les durées d'attente à un guichet", "attentes"]]), n = choisir([100, 200, 400]); return qTexte(`${x} ne sont pas répartis de façon symétrique. On tire ${n} ${y} au hasard. Que dit le théorème central limite ?`.replace("durées d'attente à un guichet ne sont pas répartis", "durées d'attente à un guichet ne sont pas réparties"), "la moyenne de l'échantillon suit presque une loi normale", [[`les ${n} valeurs tirées suivent presque une loi normale`, "Les valeurs gardent la répartition de départ."], ["la moyenne de l'échantillon est égale à la moyenne $\\mu$", "Elle en est proche, mais elle varie d'un échantillon à l'autre."], ["on ne peut rien calculer, car la répartition n'est pas symétrique", "Le théorème s'applique quelle que soit la loi de départ."]], "<p>Le théorème porte sur la moyenne d'un grand échantillon, pas sur les valeurs elles-mêmes.</p>"); },
   () => { const n = choisir([8, 10, 12, 15]), mu = alea(4, 9) * 10; return qTexte(`Un dépannage coûte en moyenne ${mu} €, avec un écart-type de ${mu / 2} €. On ne sait rien d'autre sur sa loi. On tire ${n} dépannages au hasard. Peut-on calculer une probabilité sur leur coût moyen avec une loi normale ?`, `non, car ${n} est trop petit et la loi de départ est inconnue`, [["oui, car une moyenne suit toujours une loi normale", "Il faut un grand échantillon, ou une loi normale au départ."], ["oui, car on connaît la moyenne et l'écart-type", "Ces deux nombres ne suffisent pas à connaître la loi."], ["non, car il faut étudier tous les dépannages de l'année", "Avec 30 dépannages ou plus, le calcul serait possible."]], `<p>$${n}<30$ : il faudrait savoir que le coût d'un dépannage suit une loi normale.</p>`); },

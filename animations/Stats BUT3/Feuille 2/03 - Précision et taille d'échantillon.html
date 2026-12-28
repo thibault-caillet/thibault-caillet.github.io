@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="dark"><!-- back: ../../../index.html#but-3 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,6 +73,10 @@ strong{font-weight:650}
 .barre nav a{font-size:15px;color:inherit;opacity:.72;text-decoration:none;padding:6px 0;white-space:nowrap;border-bottom:1px solid transparent}
 .barre nav a.vu,.barre nav a:hover{opacity:1}
 .barre nav a.ici{opacity:1;border-bottom-color:currentColor}
+.retour-barre{flex:none;display:inline-flex;align-items:center;gap:.4em;font-size:15px;color:inherit;text-decoration:none;white-space:nowrap;
+  border:1px solid currentColor;border-radius:3px;padding:5px 11px;line-height:1.3}
+.retour-barre:hover{background:#ffffff22}
+.retour-barre .court{display:none}
 .barre .theme{flex:none;width:38px;height:38px;padding:0;border:0;background:none;color:inherit;font:18px/1 var(--sans)}
 .barre .theme:hover:not(:disabled){background:#ffffff22;color:inherit}
 .barre :focus-visible{outline-color:currentColor;outline-offset:-2px}
@@ -298,6 +302,7 @@ table.reciproques td:nth-child(2),table.reciproques td:nth-child(3){white-space:
   .copie .ligne{min-height:44px;padding:8px 10px}
   .barre .theme{width:44px;height:44px}
   .barre nav a{padding:10px 0}
+  .retour-barre{min-height:44px}
   .saisie input,.exo input{min-height:44px}
 }
 
@@ -321,7 +326,9 @@ table.reciproques td:nth-child(2),table.reciproques td:nth-child(3){white-space:
   .barre{padding:0 16px;gap:10px}
   .barre .fil{display:none}
   .barre nav{margin-left:0;gap:16px}
-  .exos-barre .long{display:none}
+  .exos-barre .long,.retour-barre .long{display:none}
+  .retour-barre .court{display:inline}
+  .retour-barre{font-size:14px;padding:5px 9px}
   .exo-calcul .pas .katex-display,.exo-aide .katex-display,.combi .md{font-size:.92em}
   .exos-barre{font-size:12.5px;padding:3px 8px}
   .qf-choix,.qf-corr,.qf-q.corrige .retour{margin-left:0}
@@ -399,6 +406,8 @@ details.table-phi summary{cursor:pointer;font-weight:600;padding:12px 0;min-heig
 
 </style>
 <script>
+/* added by Site web: address of the site, for the button of the bar */
+window.ANIM_SITE = "../../../index.html#but-3";
 /* added by Site web: a page in the dark theme is printed in the light one */
 (() => { const root = document.documentElement; let theme;
   addEventListener("beforeprint", () => { theme = root.dataset.theme; root.dataset.theme = "light"; });
@@ -657,9 +666,10 @@ function tex(s, display = false, strict = false) {
     trust: c => c.command === "\\htmlClass", macros: {...MACROS}});
 }
 // Texte avec des morceaux $...$ (TeX en ligne). Le reste est du HTML de confiance (écrit par nous).
-// Hors formules, balises et <code> (à recopier tel quel), les entiers d'au moins 4 chiffres reçoivent une espace fine (sauf les années 2020 à 2039 ; « 2 022 € » est un montant).
+// Hors formules, balises et <code> (à recopier tel quel), les entiers d'au moins 4 chiffres reçoivent une espace fine (sauf les années 2020 à 2039 ; « 2 022 € » ou « 2 022 euros » est un montant ;
+// pour toute autre quantité qui peut tomber dans cet intervalle, écrire fr(n)).
 const avecMaths = s => s.replace(/\$([^$]+)\$|<code>.*?<\/code>|<\/?[a-z][^>]*>|(?<![\w#&.,])\d{4,}(?!\w)/gi, (m, t, pos) =>
-  t !== undefined ? tex(t) : m[0] === "<" || (/^20[23]\d$/.test(m) && !/^(?:\s|&nbsp;)*€/.test(s.slice(pos + 4))) ? m : m.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"));
+  t !== undefined ? tex(t) : m[0] === "<" || (/^20[23]\d$/.test(m) && !/^(?:\s|&nbsp;)*(?:€|euros)/.test(s.slice(pos + 4))) ? m : m.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"));
 // Les éléments marqués data-manuel sont gérés par le code de la page, pas par ces automatismes.
 function rendreMaths(racine = document) {
   const libre = ":not([data-manuel]):not([data-sys]):not([data-pose])"; // data-sys / data-pose : rendus par systemes.js
@@ -774,6 +784,7 @@ function brancherBarre() {
     b.addEventListener("click", () => { const t = sombre() ? "light" : "dark"; document.documentElement.dataset.theme = t; memoire.ecrire("theme", t); majB(); });
     majB();
   }
+  ajouterRetour();
   const nav = $(".barre nav"), liens = $$(".barre nav a"), blocs = liens.map(a => $(a.hash)).filter(Boolean);
   // Pastille « Ex. 9, 10 » : exercices de la feuille liés à la partie affichée (attribut data-exercices).
   let pastille = null;
@@ -804,6 +815,21 @@ function brancherBarre() {
     });
   };
   addEventListener("scroll", suivre, {passive: true}); suivre();
+}
+
+/* Bouton de retour, à gauche de la barre : une notion renvoie au sommaire de sa feuille (ANIM_NAV, voir plus bas) ;
+   un sommaire renvoie à la page du site qui liste les feuilles (window.ANIM_SITE, ajouté par Site web/editeur.py à la
+   publication ; absent d'un fichier ouvert depuis le Drive, donc pas de bouton). */
+function ajouterRetour() {
+  const N = window.ANIM_NAV, barre = $(".barre");
+  if (!N || !barre) return;
+  const lien = N.sommaire ? encodeURI(N.sommaire.fichier) : window.ANIM_SITE;
+  if (!lien) return;
+  const a = document.createElement("a");
+  a.className = "retour-barre"; a.href = lien;
+  a.title = N.sommaire ? "Revenir au sommaire de la feuille" : "Revenir au site pour choisir une autre feuille";
+  a.innerHTML = `<span aria-hidden="true">←</span> ` + (N.sommaire ? "Sommaire" : `<span class="long">Toutes les feuilles</span><span class="court">Feuilles</span>`);
+  barre.prepend(a);
 }
 
 /* ---------- Navigation entre notions (bas de page) ----------
@@ -1727,7 +1753,8 @@ function repere(svg, o) {
      zDe(p) (réciproque de Phi), sommeDe(a,b,f), simpson(f,a,b) ; pour les contrôles par énumération : combis(liste,k), listesDe(liste,k).
    ÉCRITURE : p4(v,d) nombre TeX arrondi (4 décimales par défaut) ; exactA(v,d) valeur exacte à d décimales ? ; eg(v,d) « =… » si exact,
      « \approx… » sinon ; uniteV(u,v) unité au singulier sous 2 (déjà fait dans qNum et choixP) ; dfr(n,d) fraction
-     irréductible ; bin(n,k) coefficient binomial ; ensT([1,2]) ensemble ; typo(s) espaces insécables devant : ; ? ! % € »
+     irréductible ; bin(n,k) coefficient binomial ; ensT([1,2]) ensemble ; typo(s) espaces insécables devant : ; ? ! % € »,
+     et montants en euros à 2 décimales (36,5 € devient 36,50 €)
    EXERCICE GUIDÉ : pas(question, [choix, ok], indice, [[choix, pourquoi, "bof"?], …], ligne, note) écrit une étape ;
      choixP(bon, [[v, pourquoi], …], d) les propositions finales ; guide(tirer, "les exercices … de la feuille N") branche #exo.
      Chaque tirage porte brut = {val, calc} : résultat affiché et recalcul par un autre chemin.
@@ -1765,6 +1792,7 @@ const bin = (n, k) => `\\dbinom{${n}}{${k}}`;
 const ensT = L => L.length ? `\\{${L.join(",")}\\}` : "\\emptyset";
 const plur = (n, s, p = s + "s") => n > 1 ? p : s;
 const typo = s => s.replace(/(^|[^$(])(\()?\$([^$]+)\$([.,)]+)(?=[\s<]|$)/g, (m, a, o, f, c) => `${a}$${o ? "\\text{(}" : ""}${f}\\text{${c}}$`) // parenthèses, point ou virgule collés à la formule
+  .replace(/\d(?:\{,\}|,)\d(?=(?:\$|<\/[a-z]+>)*(?:\s|&nbsp;)*€)/g, m => m + "0") // montant en euros : 36,50 € et non 36,5 €
   .replace(/\$\$[^$]+\$\$|\$[^$]+\$|<\/?[a-z][^>]*>| ([:;?!%€»])|« /gi, (m, c) => c ? "\u00a0" + c : m === "« " ? "«\u00a0" : m);
 const SANS_TYPO = new Set(["depart", "ligne", "note", "cache", "deux", "inconnue", "brut", "v", "reponse"]);
 const typoP = o => typeof o === "string" ? typo(o) : Array.isArray(o) ? o.map(typoP) : o && typeof o === "object"

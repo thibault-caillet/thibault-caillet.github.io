@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="dark"><!-- back: ../../../index.html#but-2-passerelle -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,6 +73,10 @@ strong{font-weight:650}
 .barre nav a{font-size:15px;color:inherit;opacity:.72;text-decoration:none;padding:6px 0;white-space:nowrap;border-bottom:1px solid transparent}
 .barre nav a.vu,.barre nav a:hover{opacity:1}
 .barre nav a.ici{opacity:1;border-bottom-color:currentColor}
+.retour-barre{flex:none;display:inline-flex;align-items:center;gap:.4em;font-size:15px;color:inherit;text-decoration:none;white-space:nowrap;
+  border:1px solid currentColor;border-radius:3px;padding:5px 11px;line-height:1.3}
+.retour-barre:hover{background:#ffffff22}
+.retour-barre .court{display:none}
 .barre .theme{flex:none;width:38px;height:38px;padding:0;border:0;background:none;color:inherit;font:18px/1 var(--sans)}
 .barre .theme:hover:not(:disabled){background:#ffffff22;color:inherit}
 .barre :focus-visible{outline-color:currentColor;outline-offset:-2px}
@@ -298,6 +302,7 @@ table.reciproques td:nth-child(2),table.reciproques td:nth-child(3){white-space:
   .copie .ligne{min-height:44px;padding:8px 10px}
   .barre .theme{width:44px;height:44px}
   .barre nav a{padding:10px 0}
+  .retour-barre{min-height:44px}
   .saisie input,.exo input{min-height:44px}
 }
 
@@ -321,7 +326,9 @@ table.reciproques td:nth-child(2),table.reciproques td:nth-child(3){white-space:
   .barre{padding:0 16px;gap:10px}
   .barre .fil{display:none}
   .barre nav{margin-left:0;gap:16px}
-  .exos-barre .long{display:none}
+  .exos-barre .long,.retour-barre .long{display:none}
+  .retour-barre .court{display:inline}
+  .retour-barre{font-size:14px;padding:5px 9px}
   .exo-calcul .pas .katex-display,.exo-aide .katex-display,.combi .md{font-size:.92em}
   .exos-barre{font-size:12.5px;padding:3px 8px}
   .qf-choix,.qf-corr,.qf-q.corrige .retour{margin-left:0}
@@ -399,6 +406,8 @@ details.table-phi summary{cursor:pointer;font-weight:600;padding:12px 0;min-heig
 
 </style>
 <script>
+/* added by Site web: address of the site, for the button of the bar */
+window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 /* added by Site web: a page in the dark theme is printed in the light one */
 (() => { const root = document.documentElement; let theme;
   addEventListener("beforeprint", () => { theme = root.dataset.theme; root.dataset.theme = "light"; });
@@ -697,9 +706,10 @@ function tex(s, display = false, strict = false) {
     trust: c => c.command === "\\htmlClass", macros: {...MACROS}});
 }
 // Texte avec des morceaux $...$ (TeX en ligne). Le reste est du HTML de confiance (écrit par nous).
-// Hors formules, balises et <code> (à recopier tel quel), les entiers d'au moins 4 chiffres reçoivent une espace fine (sauf les années 2020 à 2039 ; « 2 022 € » est un montant).
+// Hors formules, balises et <code> (à recopier tel quel), les entiers d'au moins 4 chiffres reçoivent une espace fine (sauf les années 2020 à 2039 ; « 2 022 € » ou « 2 022 euros » est un montant ;
+// pour toute autre quantité qui peut tomber dans cet intervalle, écrire fr(n)).
 const avecMaths = s => s.replace(/\$([^$]+)\$|<code>.*?<\/code>|<\/?[a-z][^>]*>|(?<![\w#&.,])\d{4,}(?!\w)/gi, (m, t, pos) =>
-  t !== undefined ? tex(t) : m[0] === "<" || (/^20[23]\d$/.test(m) && !/^(?:\s|&nbsp;)*€/.test(s.slice(pos + 4))) ? m : m.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"));
+  t !== undefined ? tex(t) : m[0] === "<" || (/^20[23]\d$/.test(m) && !/^(?:\s|&nbsp;)*(?:€|euros)/.test(s.slice(pos + 4))) ? m : m.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"));
 // Les éléments marqués data-manuel sont gérés par le code de la page, pas par ces automatismes.
 function rendreMaths(racine = document) {
   const libre = ":not([data-manuel]):not([data-sys]):not([data-pose])"; // data-sys / data-pose : rendus par systemes.js
@@ -814,6 +824,7 @@ function brancherBarre() {
     b.addEventListener("click", () => { const t = sombre() ? "light" : "dark"; document.documentElement.dataset.theme = t; memoire.ecrire("theme", t); majB(); });
     majB();
   }
+  ajouterRetour();
   const nav = $(".barre nav"), liens = $$(".barre nav a"), blocs = liens.map(a => $(a.hash)).filter(Boolean);
   // Pastille « Ex. 9, 10 » : exercices de la feuille liés à la partie affichée (attribut data-exercices).
   let pastille = null;
@@ -844,6 +855,21 @@ function brancherBarre() {
     });
   };
   addEventListener("scroll", suivre, {passive: true}); suivre();
+}
+
+/* Bouton de retour, à gauche de la barre : une notion renvoie au sommaire de sa feuille (ANIM_NAV, voir plus bas) ;
+   un sommaire renvoie à la page du site qui liste les feuilles (window.ANIM_SITE, ajouté par Site web/editeur.py à la
+   publication ; absent d'un fichier ouvert depuis le Drive, donc pas de bouton). */
+function ajouterRetour() {
+  const N = window.ANIM_NAV, barre = $(".barre");
+  if (!N || !barre) return;
+  const lien = N.sommaire ? encodeURI(N.sommaire.fichier) : window.ANIM_SITE;
+  if (!lien) return;
+  const a = document.createElement("a");
+  a.className = "retour-barre"; a.href = lien;
+  a.title = N.sommaire ? "Revenir au sommaire de la feuille" : "Revenir au site pour choisir une autre feuille";
+  a.innerHTML = `<span aria-hidden="true">←</span> ` + (N.sommaire ? "Sommaire" : `<span class="long">Toutes les feuilles</span><span class="court">Feuilles</span>`);
+  barre.prepend(a);
 }
 
 /* ---------- Navigation entre notions (bas de page) ----------
@@ -1767,7 +1793,8 @@ function repere(svg, o) {
      zDe(p) (réciproque de Phi), sommeDe(a,b,f), simpson(f,a,b) ; pour les contrôles par énumération : combis(liste,k), listesDe(liste,k).
    ÉCRITURE : p4(v,d) nombre TeX arrondi (4 décimales par défaut) ; exactA(v,d) valeur exacte à d décimales ? ; eg(v,d) « =… » si exact,
      « \approx… » sinon ; uniteV(u,v) unité au singulier sous 2 (déjà fait dans qNum et choixP) ; dfr(n,d) fraction
-     irréductible ; bin(n,k) coefficient binomial ; ensT([1,2]) ensemble ; typo(s) espaces insécables devant : ; ? ! % € »
+     irréductible ; bin(n,k) coefficient binomial ; ensT([1,2]) ensemble ; typo(s) espaces insécables devant : ; ? ! % € »,
+     et montants en euros à 2 décimales (36,5 € devient 36,50 €)
    EXERCICE GUIDÉ : pas(question, [choix, ok], indice, [[choix, pourquoi, "bof"?], …], ligne, note) écrit une étape ;
      choixP(bon, [[v, pourquoi], …], d) les propositions finales ; guide(tirer, "les exercices … de la feuille N") branche #exo.
      Chaque tirage porte brut = {val, calc} : résultat affiché et recalcul par un autre chemin.
@@ -1805,6 +1832,7 @@ const bin = (n, k) => `\\dbinom{${n}}{${k}}`;
 const ensT = L => L.length ? `\\{${L.join(",")}\\}` : "\\emptyset";
 const plur = (n, s, p = s + "s") => n > 1 ? p : s;
 const typo = s => s.replace(/(^|[^$(])(\()?\$([^$]+)\$([.,)]+)(?=[\s<]|$)/g, (m, a, o, f, c) => `${a}$${o ? "\\text{(}" : ""}${f}\\text{${c}}$`) // parenthèses, point ou virgule collés à la formule
+  .replace(/\d(?:\{,\}|,)\d(?=(?:\$|<\/[a-z]+>)*(?:\s|&nbsp;)*€)/g, m => m + "0") // montant en euros : 36,50 € et non 36,5 €
   .replace(/\$\$[^$]+\$\$|\$[^$]+\$|<\/?[a-z][^>]*>| ([:;?!%€»])|« /gi, (m, c) => c ? "\u00a0" + c : m === "« " ? "«\u00a0" : m);
 const SANS_TYPO = new Set(["depart", "ligne", "note", "cache", "deux", "inconnue", "brut", "v", "reponse"]);
 const typoP = o => typeof o === "string" ? typo(o) : Array.isArray(o) ? o.map(typoP) : o && typeof o === "object"
@@ -2375,7 +2403,7 @@ qcmP([
   () => { const N = choisir([400, 600, 1000, 1500]), p = choisir([20, 30, 40, 60]), q = choisir([10, 25, 50, 70]), r = N * p * q / 1e4; return qNum({enonce: `Un grossiste a ${N} clients. ${p} % sont des restaurants. Parmi les restaurants, ${q} % commandent chaque semaine. Combien de restaurants commandent chaque semaine ?`, juste: r, calcul: (N * p / 100) * (q / 100), d: 0, faux: [[N * q / 100, `Les ${q} % portent sur les restaurants, pas sur tous les clients.`], [N * p / 100, "C'est le nombre total de restaurants."], [N * (p + q) / 100, "On n'ajoute pas ces deux pourcentages."]], corr: `<p>$${n2(p / 100)}\\times${n2(q / 100)}=${p4(p * q / 1e4)}$, puis $${p4(p * q / 1e4)}\\times${N}=${nt(r)}$.</p>`}); },
   () => { const a = choisir([8, 10, 20, 25, 40, 50]), b = a + choisir([2, 4, 5, 6, 10]), r = 100 * (b - a) / a; if (a === 20 && b < 26) return {choix: []}; return qNum({enonce: `La part des ventes à l'étranger d'une entreprise passe de ${a} % à ${b} %. De quel pourcentage cette part a-t-elle augmenté ?`, juste: r, calcul: 100 * (b / a - 1), d: 1, unite: " %", faux: [[b - a, "C'est l'écart en points."], [100 * (b - a) / b, "On divise par la part de départ, pas par la part d'arrivée."], [b, "C'est la nouvelle part."]], corr: `<p>L'écart est de ${b - a} points, et $\\frac{${b - a}}{${a}}${egP(r / 100)}$.</p>`}); },
   () => { const p = choisir([20, 40, 50, 60, 80]), q = choisir([10, 15, 20, 30, 45]), r = p * q / 100; if (p === q) return {choix: []}; return qNum({enonce: `${p} % des abonnés d'un journal lisent l'application. Ceux qui la lisent le matin représentent ${fr(r)} % de <strong>tous</strong> les abonnés. Parmi les lecteurs de l'application, quel pourcentage la lit le matin ?`, juste: q, calcul: 100 * (r / 100) / (p / 100), d: 1, unite: " %", faux: [[r, "C'est la part parmi tous les abonnés."], [p * r / 100, "On cherche une part du groupe : on divise au lieu de multiplier."], [p - r, "Une soustraction donne les lecteurs qui ne lisent pas le matin, parmi tous les abonnés."]], corr: `<p>Sur 100 abonnés, ${p} lisent l'application, dont ${fr(r)} le matin : $\\frac{${nt(r)}}{${p}}=${q}\\,\\%$.</p>`}); },
-  () => { const a = choisir([10, 20, 25, 40]), b = a + choisir([5, 10]), T0 = choisir([200, 400, 600]), T1 = T0 + choisir([-1, 1]) * choisir([20, 40]), A0 = a * T0 / 100, A1 = b * T1 / 100; if (A1 <= A0) return {choix: []}; return qNum({enonce: `La part de la sous-traitance dans les coûts d'une usine passe de ${a} % à ${b} %. Les coûts totaux passent de ${T0} à ${T1} milliers d'euros. De combien de milliers d'euros augmente le montant de la sous-traitance ?`, juste: A1 - A0, calcul: ((b - a) * T0 + b * (T1 - T0)) / 100, d: 1, faux: [[(b - a) * T0 / 100, "Le total a changé : chaque part se calcule sur le total de son année."], [A1, "C'est le nouveau montant, pas la hausse."], [b - a, "C'est un nombre de points, pas un montant."]], corr: `<p>$${n2(a / 100)}\\times${T0}=${nt(A0)}$, puis $${n2(b / 100)}\\times${T1}=${nt(A1)}$. La hausse est de ${fr(A1 - A0)} milliers d'euros.</p>`}); },
+  () => { const a = choisir([10, 20, 25, 40]), b = a + choisir([5, 10]), T0 = choisir([200, 400, 600]), T1 = T0 + choisir([-1, 1]) * choisir([20, 40]), A0 = a * T0 / 100, A1 = b * T1 / 100; if (A1 <= A0) return {choix: []}; return qNum({enonce: `La part de la sous-traitance dans les coûts d'une usine passe de ${a} % à ${b} %. Les coûts totaux passent de ${T0} à ${T1} milliers d'euros. De combien de milliers d'euros augmente le montant de la sous-traitance ?`, juste: A1 - A0, calcul: ((b - a) * T0 + b * (T1 - T0)) / 100, d: 1, faux: [[(b - a) * T0 / 100, "Le total a changé : chaque part se calcule sur le total de son année."], [A1, "C'est le nouveau montant, pas la hausse."], [b - a, "C'est un nombre de points, pas un montant."]], corr: `<p>$${n2(a / 100)}\\times${T0}=${nt(A0)}$, puis $${n2(b / 100)}\\times${T1}=${nt(A1)}$. La hausse est de ${fr(A1 - A0)} ${uniteV("milliers d'euros", A1 - A0)}.</p>`}); },
   () => { const q = choisir([15, 35, 45, 65]), [x, B, F1, F2] = choisir([["des commerciaux ont une voiture de fonction", "commerciaux, X ont une voiture de fonction", "voitures de fonction, X vont à des commerciaux", "salariés, X sont des commerciaux avec voiture"], ["des clients de moins de 30 ans paient à crédit", "clients de moins de 30 ans, X paient à crédit", "clients qui paient à crédit, X ont moins de 30 ans", "clients, X ont moins de 30 ans et paient à crédit"], ["des livraisons du soir arrivent en retard", "livraisons du soir, X arrivent en retard", "livraisons en retard, X ont lieu le soir", "livraisons, X ont lieu le soir et en retard"]]), m = s => `Sur 100 ${s.replace("X", q)}`; return qTexte(`« ${q} % ${x}. » Que signifie cette phrase ?`, m(B), [[m(F1), "La phrase est lue à l'envers : l'ensemble de référence suit le signe %."], [m(F2), "L'ensemble de référence n'est pas la population entière."]], `<p>Le groupe nommé juste après « % des » est l'ensemble de référence.</p>`); },
   () => { const a = choisir([10, 20, 25, 40, 50]), d = choisir([2, 4, 5, 10]), r = 100 * d / a, R = fr(r), f = (x, y) => `Elle gagne ${x}, soit une hausse de ${y}`; if (r === d || !exactA(r, 0) || a === 20 && d < 6) return {choix: []}; return qTexte(`La part des femmes parmi les cadres d'une banque passe de ${a} % à ${a + d} %. Quelle phrase est juste ?`, f(`${d} points`, `${R} %`), [[f(`${R} points`, `${d} %`), "Les points mesurent la différence entre les deux parts."], [f(`${d} points`, `${d} %`), `Une hausse de ${d} % donnerait une part de ${fr(a * (1 + d / 100))} %.`], [f(`${R} points`, `${R} %`), "La différence entre les deux parts est plus petite."]], `<p>L'écart est de ${d} points, et $\\frac{${d}}{${a}}=${R}\\,\\%$.</p>`, () => proches(a * (1 + r / 100), a + d) ? [] : ["taux faux"]); },
   () => { const a = choisir([10, 15, 20, 30]), d = choisir([2, 3, 5]), [x, y] = choisir([["du vrac dans les ventes d'un magasin", "ventes en vrac"], ["des formations dans les dépenses d'une entreprise", "dépenses de formation"], ["des dons dans les recettes d'une association", "dons reçus"]]); return qTexte(`La part ${x} passe de ${a} % à ${a + d} %. Le montant des ${y} a-t-il augmenté ?`, "On ne peut pas le dire sans connaître les totaux", [["Oui, puisque la part a augmenté", "Si le total baisse beaucoup, le montant peut baisser même si la part augmente."], [`Oui, le montant a augmenté de ${d} %`, `${d} est un nombre de points, et il concerne la part.`], ["Non, un écart en points laisse le montant inchangé", "Le montant dépend de la part et du total. Il peut très bien changer."]], `<p>Le montant est égal à la part multipliée par le total. Il manque les deux totaux.</p>`); },
