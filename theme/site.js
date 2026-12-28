@@ -43,7 +43,7 @@
   /* Hidden modes: typing one of these words anywhere on a page starts the mode, typing it again stops it.
      A mode is a folder theme/modes/NAME/ with NAME.css and NAME.js, which sets window.SITE_MODES.NAME = { start, stop }.
      Nothing is loaded until the word is typed. The mode lasts until the tab is closed. */
-  const WORDS = { lotrmode: "lotr", sdamode: "lotr" };
+  const WORDS = { lotrmode: "lotr", sdamode: "lotr", dunemode: "dune" };
   const MODE_KEY = "site:mode";
   const HOME = new URL("modes/", document.currentScript.src).href;
   const LONGEST = Math.max(...Object.keys(WORDS).map((w) => w.length));

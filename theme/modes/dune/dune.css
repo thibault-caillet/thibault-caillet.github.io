@@ -1,0 +1,48 @@
+/* Hidden mode « dunemode »: Arrakis by day (light theme) or by night (dark theme). On screen only: a printed page stays the normal one. */
+/* Josefin Sans, reduced to the Latin letters and renamed as its licence asks (arrakis-sans-OFL.txt) */
+@font-face { font-family: Arrakis; src: url("arrakis-sans.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+
+@media screen {
+:root[data-mode="dune"] { overflow-anchor: none; /* the taller banner must not make the page scroll */ --hfont: Arrakis, "Century Gothic", sans-serif; }
+:root[data-mode="dune"]:not([data-theme="dark"]) { --bg: #f0dfc0; --fg: #33200f; --band: #e3bd84; --band-fg: #33200f; --ibad: #0a57c2; }
+:root[data-mode="dune"][data-theme="dark"] { --bg: #0b1120; --fg: #d8dfea; --band: #141d33; --band-fg: #eef1f6; --ibad: #4fa8ff; }
+
+/* The worm goes under the text, the threads and the storm over it */
+.dune-below { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dune-above { position: fixed; z-index: 8; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+[data-mode="dune"] :is(.brand, .menu, .sections) { font-family: Arrakis, "Century Gothic", sans-serif; font-size: 1.05rem; letter-spacing: .05em; }
+[data-mode="dune"] .hero-top { background: var(--band); padding-top: 150px; padding-bottom: 215px; overflow: hidden; }
+[data-mode="dune"] .hero h1 { z-index: 2; pointer-events: none; font-size: calc(var(--fs, 1) * clamp(1.5rem, 5.4vw, 4.3rem)); font-weight: 300; letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; text-wrap: nowrap; }
+[data-mode="dune"]:not([data-theme="dark"]) .hero h1 { text-shadow: 0 0 30px #fff0d0; }
+[data-mode="dune"][data-theme="dark"] .hero h1 { text-shadow: 0 0 34px #0b1120, 0 0 12px #0b112099; }
+[data-mode="dune"] .hero-top.hit h1 { animation: dune-hit .26s steps(3) 1; }
+@keyframes dune-hit { 0% { transform: translateX(-5px) skewX(5deg); opacity: .5; } 50% { transform: translateX(6px) skewX(-4deg); } 100% { transform: none; } }
+[data-mode="dune"] .b-heading h2 { font-weight: 300; font-size: calc(var(--fs, 1) * 2.2rem); letter-spacing: .12em; text-transform: uppercase; }
+[data-mode="dune"] .course h3 { font-size: calc(var(--fs, 1) * 1.45rem); letter-spacing: .02em; }
+
+/* Links: the blue of the eyes of the Fremen */
+[data-mode="dune"] :is(.rich a:not([class*="lk-"]), .pill:not([class*="lk-"]), .sections a):hover {
+  background: none; color: var(--ibad); box-shadow: none; text-decoration-color: currentColor; text-shadow: 0 0 14px color-mix(in srgb, var(--ibad) 60%, transparent); }
+
+.dune-scene { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
+[data-mode="dune"] .theme svg { display: block; margin: auto; }
+.dune-l { position: relative; }
+.dune-gulp, .dune-gulp * { cursor: none !important; }
+
+/* Bottom of the window */
+.dune-road { position: fixed; z-index: 7; left: 0; right: 0; bottom: 0; width: 100%; height: 170px; pointer-events: none; }
+.dune-road[hidden] { display: none; }
+[data-mode="dune"] body.dune-has-road { padding-bottom: 58px; }
+
+.dune-out { margin: 0; }
+.dune-out button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.dune-out button:hover { color: var(--ibad); }
+
+/* Opening: the page becomes a sheet of its own, above the sand */
+html.dune-swallow { background: #cf9d5c; overflow: hidden; }
+.dune-intro { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.dune-intro.over { z-index: 100; }
+}
+
+@media print { .dune-scene, .dune-below, .dune-above, .dune-road, .dune-out, .dune-intro { display: none !important; } }
