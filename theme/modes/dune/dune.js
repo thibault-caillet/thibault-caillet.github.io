@@ -289,23 +289,39 @@
 
   const LINKS = "a, button, summary, input, iframe";
 
-  function desert(root) {
+  function desert(root, dunes) {
     const below = layer("dune-below"), above = layer("dune-above"), pile = document.createElement("canvas"), rnd = Math.random; document.body.append(below, above);
-    let W, H, b, a, s, night, text = null, dirtyB = false, dirtyA = false;
+    let W, H, b, a, s, night, text = null, dirtyB = false, dirtyA = false, screens = [];
     const m = { x: null, y: null, link: false, noise: 0, at: performance.now(), inside: false };
     const worm = { x: 0, y: 0, dir: 0, rise: 0, wait: 0, trail: [], bite: null }, dust = [];
     const strands = Array.from({ length: 18 }, (_, i) => ({ i, a: i / 18 * TAU, x: null, y: null, p: rnd() * TAU }));
     let pull = 0, near = null, looked = 0, vision = 0, storm = 0, cover = 0, oldY = scrollY;
     const streaks = Array.from({ length: 110 }, () => ({ x: rnd(), y: rnd(), v: .7 + rnd() * .9, l: 30 + rnd() * 120 }));
 
-    const fit = () => { W = innerWidth; H = innerHeight; b = size(below, W, H, 1.5); a = size(above, W, H, 1.5); pile.width = W; pile.height = H; s = pile.getContext("2d"); cover = 0; if (text) text.measure(); };
+    const fit = () => { W = innerWidth; H = innerHeight; b = size(below, W, H, 1.5); a = size(above, W, H, 1.5); pile.width = W; pile.height = H; s = pile.getContext("2d"); cover = 0; findScreens(); if (text) text.measure(); };
     const theme = () => {
       night = root.dataset.theme === "dark"; if (text) { text.stop(); text = null; }
       if (!night && !calm() && matchMedia("(hover: hover)").matches) text = letters();
-      worm.rise = 0; worm.trail = []; worm.bite = null; root.classList.remove("dune-gulp"); s.clearRect(0, 0, W, H); cover = 0;
+      worm.rise = 0; worm.trail = []; worm.bite = null; root.classList.remove("dune-gulp"); s.clearRect(0, 0, W, H); cover = 0; findScreens();
     };
 
-    /* ---- the worm */
+    /* ---- the worm: under the letters it lifts, but over anything opaque (banner, bar of the sections, images, dune at the bottom) */
+    const findScreens = () => {
+      screens = [...document.body.querySelectorAll("*")].filter((e) => {
+        if (e.className && /dune-/.test(e.className.baseVal ?? e.className)) return false;
+        if (/^(IMG|IFRAME|VIDEO)$/.test(e.tagName)) return true;
+        const st = getComputedStyle(e); return st.backgroundImage !== "none" || !/^(transparent|rgba\(.*, 0\))$/.test(st.backgroundColor);
+      });
+    };
+    const inFront = () => { // where the sand has to be painted again, over the page
+      const w = worm.trail; if (!w.length) return false;
+      const xs = w.map((p) => p.x - scrollX), ys = w.map((p) => p.y - scrollY), x0 = Math.min(...xs) - 80, x1 = Math.max(...xs) + 80, y0 = Math.min(...ys) - 110, y1 = Math.max(...ys) + 80; let any = false;
+      a.beginPath();
+      for (const e of screens) { const r = e.getBoundingClientRect(); if (r.width && r.right > x0 && r.left < x1 && r.bottom > y0 && r.top < y1) { a.rect(r.left, r.top, r.width, r.height); any = true; } }
+      if (y1 > H - 45 && dunes.outline(a, W, H)) any = true;
+      return any;
+    };
+
     function hunt(now, dt) {
       m.noise *= Math.exp(-dt / 1.15); worm.wait -= dt;
       const px = m.x + scrollX, py = m.y + scrollY, heard = m.x !== null && m.noise > .1 && worm.wait <= 0 && !worm.bite;
@@ -325,18 +341,24 @@
         for (let i = 0; i < 3; i++) if (rnd() < worm.rise * .8) dust.push({ x: worm.x + (rnd() - .5) * 50, y: worm.y + (rnd() - .5) * 26, vx: (rnd() - .5) * 90, vy: -30 - rnd() * 80, t: 0, s: 1 + rnd() * 1.8, dark: rnd() < .5 });
         if (heard && !m.link && m.inside && worm.rise > .7 && Math.hypot(px - worm.x, py - worm.y) < 30) worm.bite = { x: px, y: py, t: 0 };
       }
+      for (let i = dust.length - 1; i >= 0; i--) { const p = dust[i]; p.t += dt; p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.t > .7) dust.splice(i, 1); }
       b.clearRect(0, 0, W, H); dirtyB = false;
+      if ((worm.rise > 0 && worm.trail.length > 1) || dust.length) {
+        dirtyB = true; paint(b); a.save(); if (inFront()) { a.clip(); dirtyA = true; paint(a); } a.restore();
+      }
+      if (text) text.lift(worm.trail, worm.rise);
+    }
+
+    function paint(c) {
+      const ox = -scrollX, oy = -scrollY;
       if (worm.rise > 0 && worm.trail.length > 1) {
-        dirtyB = true; const ox = -scrollX, oy = -scrollY, spot = (dx, dy, r, col, al) => { for (const p of worm.trail) { const rr = r * p.k * (.4 + .6 * worm.rise); if (rr > 2) glow(b, p.x + ox + dx, p.y + oy + dy, rr, [[0, `rgba(${col},${al * worm.rise})`], [.55, `rgba(${col},${al * .55 * worm.rise})`], [1, `rgba(${col},0)`]]); } };
+        const spot = (dx, dy, r, col, al) => { for (const p of worm.trail) { const rr = r * p.k * (.4 + .6 * worm.rise); if (rr > 2) glow(c, p.x + ox + dx, p.y + oy + dy, rr, [[0, `rgba(${col},${al * worm.rise})`], [.55, `rgba(${col},${al * .55 * worm.rise})`], [1, `rgba(${col},0)`]]); } };
         spot(9, 15, 60, "122,70,24", .085); spot(0, 0, 46, "226,184,120", .15); spot(-7, -11, 32, "255,248,226", .13);
-        b.strokeStyle = `rgba(110,62,20,${.24 * worm.rise})`; b.lineWidth = 1.2; // folds of sand over the segments
-        for (let i = 6; i < worm.trail.length - 1; i += 3) { const p = worm.trail[i], n = worm.trail[i + 1], q = Math.atan2(n.y - p.y, n.x - p.x), r = 30 * p.k; b.beginPath(); b.ellipse(p.x + ox, p.y + oy, r * .35, r, q, -Math.PI / 2, Math.PI / 2); b.stroke(); }
+        c.strokeStyle = `rgba(110,62,20,${.24 * worm.rise})`; c.lineWidth = 1.2; // folds of sand over the segments
+        for (let i = 6; i < worm.trail.length - 1; i += 3) { const p = worm.trail[i], n = worm.trail[i + 1], q = Math.atan2(n.y - p.y, n.x - p.x), r = 30 * p.k; c.beginPath(); c.ellipse(p.x + ox, p.y + oy, r * .35, r, q, -Math.PI / 2, Math.PI / 2); c.stroke(); }
       }
-      for (let i = dust.length - 1; i >= 0; i--) {
-        const p = dust[i]; p.t += dt; p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.t > .7) { dust.splice(i, 1); continue; }
-        dirtyB = true; b.globalAlpha = 1 - p.t / .7; b.fillStyle = p.dark ? "#a26c33" : "#fff3d6"; b.fillRect(p.x - scrollX, p.y - scrollY, p.s, p.s);
-      }
-      b.globalAlpha = 1; if (text) text.lift(worm.trail, worm.rise);
+      for (const p of dust) { c.globalAlpha = 1 - p.t / .7; c.fillStyle = p.dark ? "#a26c33" : "#fff3d6"; c.fillRect(p.x + ox, p.y + oy, p.s, p.s); }
+      c.globalAlpha = 1;
     }
 
     function bite(now, dt) {
@@ -422,10 +444,11 @@
     const canvas = layer("dune-road"), HIGH = 170, rnd = Math.random; document.body.append(canvas);
     let W, c, at = 0, shown = -1, useful = false, step = 0, back = false, moved = 0, end = 0, puffs = [], stamp = "";
     const crest = (x) => HIGH - 25 - 9 * Math.sin(x / 210 + .8) - 5 * Math.sin(x / 83), spot = () => 34 + at * (W - 150);
+    const tour = () => (W + 700) / 190, riding = () => end > 2.5 && (end - 2.5) % (tour() + 3) < tour(); // once on its back, the Fremen goes to the end even if the page is scrolled up
     const fit = () => { W = innerWidth; c = size(canvas, W, HIGH); stamp = ""; };
     const update = () => {
       const room = document.documentElement.scrollHeight - innerHeight; useful = room > 160; canvas.hidden = !useful; document.body.classList.toggle("dune-has-road", useful); if (!useful) return;
-      const v = clamp(scrollY / (room - 2), 0, 1); if (v !== at) { back = v < at; moved = performance.now(); } at = v; if (at < .985) { end = 0; puffs = []; }
+      const v = clamp(scrollY / (room - 2), 0, 1); if (v !== at) { back = v < at; moved = performance.now(); } at = v;
     };
 
     function fremen(x, y, k, now, ride) {
@@ -454,10 +477,10 @@
 
     function draw(now, dt) {
       if (!useful) return;
-      const night = root.dataset.theme === "dark", go = now - moved < 180; if (go) step += dt * 11; if (at >= .985 && !calm()) end += dt;
+      const night = root.dataset.theme === "dark", go = now - moved < 180; if (go) step += dt * 11; const there = at >= .985; if (!calm() && (there || riding())) end += dt; else if (end) { end = 0; puffs = []; stamp = ""; }
       const key = `${at.toFixed(4)}|${night}|${W}`; if (!go && !end && key === stamp && now - shown < 90) return; stamp = key; shown = now; // at rest, only the cloak moves
       c.clearRect(0, 0, W, HIGH);
-      const X = W - 78, ride = end > 2.5, trip = (W + 700) / 190, t = ride ? (end - 2.5) % (trip + 3) : 0, hx = X - 30 - 190 * Math.max(0, t - .7), up = ease(0, .8, t);
+      const X = W - 78, ride = end > 2.5, trip = tour(), t = ride ? (end - 2.5) % (trip + 3) : 0, hx = X - 30 - 190 * Math.max(0, t - .7), up = ease(0, .8, t);
       if (ride && t < trip) {
         const pts = sideWorm(hx, now, night, up), p = pts[13]; if (t > .25) fremen(p[0], p[1] - p[2] + 3 - 26 * Math.sin(Math.PI * ease(.25, .85, t)) * (t < .85 ? 1 : 0), 1, now, true);
         for (let i = 0; i < 5; i++) { const px = i < 3 ? hx + (rnd() - .3) * 40 : hx + rnd() * 400; puffs.push({ x: px, y: crest(px) - 2, vx: -40 + rnd() * 90, vy: -40 - rnd() * (t < 1 ? 190 : 80), t: 0, r: 2 + rnd() * 5 }); }
@@ -470,10 +493,11 @@
       // the dune in front
       c.beginPath(); c.moveTo(0, HIGH); for (let x = 0; x <= W + 8; x += 8) c.lineTo(x, crest(x)); c.lineTo(W + 8, HIGH); c.closePath(); c.fillStyle = vertical(c, HIGH - 42, HIGH, night ? [[0, "#33415f"], [1, "#161f36"]] : [[0, "#e6bd80"], [1, "#c8965a"]]); c.fill();
       c.beginPath(); for (let x = 0; x <= W + 8; x += 8) c.lineTo(x, crest(x)); c.strokeStyle = night ? "rgba(190,208,246,.4)" : "rgba(255,245,220,.8)"; c.lineWidth = 1.2; c.stroke();
-      c.fillStyle = night ? "rgba(8,12,26,.6)" : "rgba(110,62,20,.55)"; const stop = end ? X - 38 : spot(); for (let x = 22, i = 0; x < stop - 6; i++) { c.beginPath(); c.ellipse(x, crest(x) + 4 + (i % 2) * 3, 2.3, 1, 0, 0, TAU); c.fill(); x += 9 + 7 * Math.abs(Math.sin(i * 12.99)); } // uneven footprints
+      c.fillStyle = night ? "rgba(8,12,26,.6)" : "rgba(110,62,20,.55)"; const stop = there ? X - 38 : spot(); for (let x = 22, i = 0; x < stop - 6; i++) { c.beginPath(); c.ellipse(x, crest(x) + 4 + (i % 2) * 3, 2.3, 1, 0, 0, TAU); c.fill(); x += 9 + 7 * Math.abs(Math.sin(i * 12.99)); } // uneven footprints
     }
     const resize = new ResizeObserver(update), both = () => { fit(); update(); }; fit(); update(); resize.observe(document.body); addEventListener("scroll", update, { passive: true }); addEventListener("resize", both); draw(performance.now(), 0);
-    return { draw(now, dt) { draw(now, dt); }, again() { stamp = ""; draw(performance.now(), 0); }, refresh: update, stop() { resize.disconnect(); removeEventListener("scroll", update); removeEventListener("resize", both); canvas.remove(); document.body.classList.remove("dune-has-road"); if (!document.body.className) document.body.removeAttribute("class"); } };
+    return { draw(now, dt) { draw(now, dt); }, again() { stamp = ""; draw(performance.now(), 0); },
+      outline(k, w, h) { if (!useful) return false; k.moveTo(0, h); for (let x = 0; x <= w + 8; x += 8) k.lineTo(x, h - HIGH + crest(x)); k.lineTo(w + 8, h); k.closePath(); return true; }, stop() { resize.disconnect(); removeEventListener("scroll", update); removeEventListener("resize", both); canvas.remove(); document.body.classList.remove("dune-has-road"); if (!document.body.className) document.body.removeAttribute("class"); } };
   }
 
   /* ================================================================ whole mode */
@@ -489,7 +513,7 @@
     const foot = document.querySelector(".foot-in");
     if (foot) { const p = el("p", "dune-out", '<button type="button">Quitter Arrakis</button>'); p.firstChild.onclick = quit; foot.append(p); undo.push(() => p.remove()); }
     const way = road(root); undo.push(() => way.stop());
-    const sand = desert(root); undo.push(() => sand.stop());
+    const sand = desert(root, way); undo.push(() => sand.stop());
 
     const btn = document.querySelector(".theme");
     const sign = () => {
