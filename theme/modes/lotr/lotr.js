@@ -1,7 +1,8 @@
 /* Hidden mode « lotrmode », loaded by theme/site.js.
    - opening: the Ring turns, its inscription lights up, we go through it;
-   - banner: the Shire in the light theme (a click launches a firework), Mordor in the dark one (the Eye follows the pointer);
-   - road: scrolling the page takes Frodo and Sam from Bag End to Mount Doom; once there, the Eye goes out.
+   - banner: Gondor in the light theme (a click lights the beacons again), Mordor in the dark one;
+   - in Mordor, the light of the Eye follows the pointer on the whole page;
+   - bottom of the window: scrolling lights the beacons one by one (Gondor), or takes Frodo and Sam to Mount Doom (Mordor).
    No outside resource; everything is removed by stop(). */
 "use strict";
 (function () {
@@ -224,235 +225,285 @@
     c.restore();
   }
 
-  /* ================================================================ the Shire */
+  /* ================================================================ Gondor */
 
-  const hill = (w, f) => Array.from({ length: 121 }, (_, i) => [i / 120 * w, f(i / 120)]);
-  const INK = "rgba(66,44,24,.62)";
+  const INK = "rgba(38,54,74,.6)", THIN = "rgba(38,54,74,.32)";
+  const poly = (c, pts, fill, stroke) => { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.stroke(); } };
+  const trace = (c, pts, col, width) => { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.strokeStyle = col; c.lineWidth = width; c.stroke(); };
 
-  function shirePlan(w, h) {
-    const wide = w > 820, near = (t) => h * (.8 - .13 * Math.exp(-(((t - .17) / .15) ** 2)) - .11 * Math.exp(-(((t - .84) / .17) ** 2)) + .02 * Math.sin(t * 9 + 1));
-    const holes = wide
-      ? [{ t: .17, s: h * .1, door: "#4d6b2c" }, { t: .3, s: h * .055, door: "#a2742a" }, { t: .8, s: h * .078, door: "#8e3a22" }, { t: .925, s: h * .05, door: "#35606b" }]
-      : [{ t: .19, s: h * .072, door: "#4d6b2c" }, { t: .82, s: h * .06, door: "#8e3a22" }];
-    holes.forEach((o) => { o.x = o.t * w; o.y = near(o.t) + o.s * 1.18; o.smoke = { x: o.x + o.s * .95, y: o.y - o.s * 1.98 }; });
-    return { near, holes, wide };
+  function gondorPlan(w, h) {
+    const wide = w > 820;
+    const beacons = (wide ? [[.335, .7], [.45, .635], [.565, .685], [.665, .6]] : [[.36, .7], [.58, .66]]).map(([x, y]) => ({ x: x * w, y: y * h }));
+    return { wide, beacons, city: { x: w * (wide ? .81 : .76), y: h * (wide ? .85 : .87), s: h * (wide ? .7 : .47) }, tree: { x: w * (wide ? .165 : .2), y: h * .95, s: h * (wide ? .66 : .42) } };
   }
 
-  function hobbitHole(c, { x, y, s, door }, rnd) {
-    c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = .035; c.strokeStyle = INK;
-    // chimney
-    c.fillStyle = "#b59a74"; c.beginPath(); c.rect(.84, -1.9, .22, .62); c.fill(); c.stroke();
-    c.fillStyle = "#96603c"; c.beginPath(); c.rect(.8, -1.96, .3, .1); c.fill(); c.stroke();
-    // grass mound
-    c.beginPath(); c.moveTo(-2.3, 0); c.bezierCurveTo(-1.85, -.55, -1.25, -1.56, 0, -1.56); c.bezierCurveTo(1.25, -1.56, 1.85, -.55, 2.3, 0); c.quadraticCurveTo(0, .34, -2.3, 0); c.closePath();
-    const g = c.createLinearGradient(0, -1.6, 0, .2); g.addColorStop(0, "#a3b464"); g.addColorStop(1, "#8ba150"); c.fillStyle = g; c.fill();
-    c.beginPath(); c.moveTo(-2.3, 0); c.bezierCurveTo(-1.85, -.55, -1.25, -1.56, 0, -1.56); c.bezierCurveTo(1.25, -1.56, 1.85, -.55, 2.3, 0); c.stroke();
-    // front wall
-    c.beginPath(); c.moveTo(-1.72, .12); c.bezierCurveTo(-1.5, -.72, -.9, -1.14, 0, -1.14); c.bezierCurveTo(.9, -1.14, 1.5, -.72, 1.72, .12); c.closePath(); c.fillStyle = "#e6d3a6"; c.fill(); c.stroke();
-    c.lineWidth = .02; c.strokeStyle = "rgba(66,44,24,.3)";
-    for (let i = 0; i < 16; i++) { const px = (rnd() * 2 - 1) * 1.3, py = -.06 - rnd() * .55; c.beginPath(); c.moveTo(px, py); c.lineTo(px + .1 + rnd() * .1, py); c.stroke(); }
-    // round door
-    c.strokeStyle = INK; c.lineWidth = .035;
-    c.beginPath(); c.arc(0, -.42, .57, 0, TAU); c.fillStyle = "#7c5530"; c.fill(); c.stroke();
-    c.beginPath(); c.arc(0, -.42, .46, 0, TAU); c.fillStyle = door; c.fill(); c.stroke();
-    c.save(); c.clip(); c.lineWidth = .018; c.strokeStyle = "rgba(20,12,4,.45)";
-    for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(i * .17, -1); c.lineTo(i * .17, .2); c.stroke(); }
+  /* Mountain lit from the left, snow on top */
+  function peak(c, rnd, x, y, half, base, rock, lit, snow) {
+    const slope = (dir) => { const pts = [], n = 9; for (let i = 0; i <= n; i++) { const t = i / n; pts.push([x + dir * half * (t + (i && i < n ? (rnd() - .5) * .07 : 0)), mix(y, base, Math.pow(t, .88)) + (i && i < n ? (rnd() - .5) * (base - y) * .06 : 0)]); } return pts; };
+    const left = slope(-1), right = slope(1), spine = [[x, y]];
+    for (let i = 1; i <= 7; i++) spine.push([x + (rnd() - .42) * half * .2 + half * .03 * i, mix(y, base, i / 7)]);
+    const all = left.slice().reverse().concat(right.slice(1));
+    poly(c, all, rock); poly(c, left.slice().reverse().concat(spine.slice(1)), lit);
+    c.save(); poly(c, all); c.clip();
+    const line = (y0) => Array.from({ length: 23 }, (_, i) => [x - half + i / 22 * 2 * half, y0 + (i % 2 ? 1 : -1) * (base - y) * (.05 + rnd() * .09)]);
+    const cap = line(y + (base - y) * snow);
+    poly(c, [[x - half, y - 9], [x + half, y - 9], ...cap.slice().reverse()], "#dfe7ee");
+    c.beginPath(); spine.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.lineTo(x - half * 1.2, base); c.lineTo(x - half * 1.2, y - 9); c.lineTo(x, y - 9); c.closePath(); c.clip();
+    poly(c, [[x - half, y - 9], [x + half, y - 9], ...cap.slice().reverse()], "#fdfdfb");
     c.restore();
-    c.beginPath(); c.arc(0, -.42, .055, 0, TAU); c.fillStyle = "#f0c654"; c.fill(); c.lineWidth = .02; c.strokeStyle = INK; c.stroke();
-    // round windows
-    for (const m of [-1, 1]) {
-      c.beginPath(); c.arc(m * .98, -.34, .23, 0, TAU); c.fillStyle = "#7c5530"; c.fill(); c.stroke();
-      c.beginPath(); c.arc(m * .98, -.34, .165, 0, TAU); c.fillStyle = "#f8dc8c"; c.fill(); c.stroke();
-      c.beginPath(); c.moveTo(m * .98 - .165, -.34); c.lineTo(m * .98 + .165, -.34); c.moveTo(m * .98, -.505); c.lineTo(m * .98, -.175); c.stroke();
-    }
-    // step, flowers
-    c.fillStyle = "#cdb588"; c.beginPath(); c.rect(-.6, .1, 1.2, .1); c.fill(); c.stroke();
-    for (let i = 0; i < 26; i++) {
-      const side = i % 2 ? 1 : -1, px = side * (.66 + rnd() * 1.5), py = .12 + rnd() * .1;
-      c.beginPath(); c.arc(px, py - .08, .045, 0, TAU); c.fillStyle = ["#c4452b", "#e9b52f", "#f6efe0", "#8a5a9c"][i % 4]; c.fill();
-    }
-    c.restore();
+    trace(c, all, THIN, 1);
   }
 
-  function tree(c, x, y, s, rnd) {
-    c.strokeStyle = INK; c.lineWidth = 1.1; c.fillStyle = "#7a5a38";
-    c.beginPath(); c.moveTo(x - s * .11, y); c.quadraticCurveTo(x - s * .03, y - s * .4, x - s * .05, y - s * .9); c.lineTo(x + s * .05, y - s * .9); c.quadraticCurveTo(x + s * .03, y - s * .4, x + s * .13, y); c.closePath(); c.fill(); c.stroke();
-    const puffs = Array.from({ length: 26 }, () => { const a = rnd() * TAU, r = Math.sqrt(rnd()); return [x + Math.cos(a) * r * s * .56, y - s * 1.08 + Math.sin(a) * r * s * .34, s * (.16 + rnd() * .11)]; });
-    puffs.forEach(([a, b, r]) => { c.beginPath(); c.arc(a, b, r, 0, TAU); c.stroke(); });
-    puffs.forEach(([a, b, r]) => { c.beginPath(); c.arc(a, b, r, 0, TAU); c.fillStyle = "#7d9648"; c.fill(); });
-    puffs.forEach(([a, b, r]) => { c.beginPath(); c.arc(a - r * .2, b - r * .25, r * .6, 0, TAU); c.fillStyle = "rgba(196,206,124,.36)"; c.fill(); });
-  }
+  /* Minas Tirith: seven walls, the spur of rock, the Tower of Ecthelion. Unit: the height of the hill and its tower. */
+  function city(c, rnd, { x, y, s }) {
+    c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = "round";
+    const wide = (i) => .6 - i * .073, level = (i) => -.03 - i * .094, WALL = .062, px = 1 / s;
+    const rim = (i, dy) => { const a = wide(i); return Array.from({ length: 41 }, (_, k) => { const t = k / 40 * 2 - 1; return [t * a, level(i) + dy + Math.sqrt(1 - t * t) * a * .13]; }); };
+    const stone = (a) => { const g = c.createLinearGradient(-a, 0, a, 0); [[0, "#e9eaea"], [.24, "#ffffff"], [.55, "#eceeee"], [1, "#a9b5c1"]].forEach(([p, col]) => g.addColorStop(p, col)); return g; };
+    // rock under the city
+    poly(c, [[-.68, .12], [-.6, -.04], [-.42, -.3], [-.13, -.58], [.13, -.58], [.42, -.3], [.6, -.04], [.7, .12]], "#a7b3be");
 
-  function shire(c, w, h, bg) {
-    const rnd = random(5), { near, holes, wide } = shirePlan(w, h);
-    let g = c.createLinearGradient(0, 0, 0, h);
-    [[0, "#e7d6a8"], [.4, "#f5e6bd"], [.7, "#fbe3ae"], [1, "#f5d596"]].forEach(([p, col]) => g.addColorStop(p, col));
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-    glow(c, w * .6, h * .6, h * .75, [[0, "#fff6d8"], [.16, "#ffefbccc"], [1, "#ffefbc00"]]);
-    const hatch = (f, n, len, col, low) => { // pen strokes going down the slopes
-      c.strokeStyle = col; c.lineWidth = .8;
-      for (let i = 0; i < n; i++) {
-        const t = rnd(), px = t * w, slope = (f(t + .01) - f(t - .01)) / (.02 * w), y0 = f(t) + 3 + rnd() * rnd() * h * low, l = len * (.5 + rnd());
-        const dir = slope < 0 ? -1 : 1;
-        c.beginPath(); c.moveTo(px, y0); c.quadraticCurveTo(px + dir * l * .5, y0 + l * .3, px + dir * l * .8, y0 + l); c.stroke();
+    // tower
+    const g = c.createLinearGradient(-.04, 0, .04, 0); [[0, "#ffffff"], [.45, "#f4f5f4"], [1, "#a5b2bf"]].forEach(([p, col]) => g.addColorStop(p, col));
+    c.lineWidth = px;
+    const T = level(6);
+    poly(c, [[-.1, T + .02], [-.1, T - .035], [-.075, T - .07], [-.05, T - .035], [.05, T - .035], [.075, T - .07], [.1, T - .035], [.1, T + .02]], "#e3e7ea", INK);
+    poly(c, [[-.038, T], [-.03, T - .19], [.03, T - .19], [.038, T]], g, INK);
+    poly(c, [[-.036, T - .185], [-.04, T - .2], [.04, T - .2], [.036, T - .185]], g, INK);
+    poly(c, [[-.024, T - .2], [-.021, T - .275], [.021, T - .275], [.024, T - .2]], g, INK);
+    for (const m of [-.036, -.018, .018, .036]) poly(c, [[m - .005, T - .2], [m, T - .25], [m + .005, T - .2]], g, INK);
+    poly(c, [[-.027, T - .272], [0, T - .37], [.027, T - .272]], g, INK);
+    c.fillStyle = "#4b5f76"; for (let i = 0; i < 5; i++) c.fillRect(-.004, T - .05 - i * .03, .006, .013);
+
+    for (let i = 6; i >= 0; i--) {
+      const a = wide(i), n = Math.round(30 - i * 2.6), houses = [];
+      for (let k = 0; k < n; k++) { const t = (k + .5 + (rnd() - .5) * .7) / n * 2 - 1; houses.push([t * a * .95, level(i) + Math.sqrt(1 - t * t) * a * .13, rnd(), rnd(), t]); }
+      if (i === 6) houses.length = 0;
+      for (const [hx, hy, p, q, t] of houses) { // houses behind the wall
+        const hw = .011 + p * .012, hh = .022 + q * .034, shade = t > .25 ? "#c3ccd5" : "#f6f6f3"; c.lineWidth = .7 * px;
+        poly(c, [[hx - hw, hy + .01], [hx - hw, hy - hh], [hx + hw, hy - hh], [hx + hw, hy + .01]], shade, THIN);
+        if (p < .22) { c.beginPath(); c.arc(hx, hy - hh, hw * .9, Math.PI, 0); c.fillStyle = shade; c.fill(); c.strokeStyle = THIN; c.stroke(); }
+        else if (p < .4) poly(c, [[hx - hw, hy - hh], [hx, hy - hh - .045], [hx + hw, hy - hh]], "#93a4b5", THIN);
+        else poly(c, [[hx - hw * 1.1, hy - hh], [hx, hy - hh - .013], [hx + hw * 1.1, hy - hh]], "#aab7c3", THIN);
+        c.fillStyle = "rgba(60,80,104,.6)"; c.fillRect(hx - .003, hy - hh + .008, .005, .009);
       }
-    };
-    const layer = (f, a, b, ink) => {
-      const pts = hill(w, f), gr = c.createLinearGradient(0, h * .45, 0, h); gr.addColorStop(0, a); gr.addColorStop(1, b);
-      fillDown(c, pts, h, gr); c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.strokeStyle = ink; c.lineWidth = 1.2; c.stroke();
-    };
-    const far = (t) => h * (.63 - .055 * Math.sin(t * 7 + .6) - .03 * Math.sin(t * 15 + 2)), mid = (t) => h * (.725 - .05 * Math.sin(t * 8.5 + 3.4) - .02 * Math.sin(t * 19));
-    layer(far, "#d3d3a0", "#c5c98c", "rgba(66,44,24,.28)");
-    hatch(far, w / 9, 9, "rgba(66,44,24,.16)", .06);
-    for (let i = 0; i < w / 42; i++) { const t = rnd(), s = h * (.02 + rnd() * .018); c.beginPath(); c.ellipse(t * w, far(t) - s * .5, s * .6, s, 0, 0, TAU); c.fillStyle = "#a9b276"; c.fill(); c.strokeStyle = "rgba(66,44,24,.25)"; c.lineWidth = .8; c.stroke(); }
-    layer(mid, "#b9c07a", "#a2b062", "rgba(66,44,24,.42)");
-    hatch(mid, w / 7, 11, "rgba(66,44,24,.2)", .08);
-    if (wide) tree(c, w * .69, mid(.69) + h * .02, h * .15, rnd);
-    tree(c, w * (wide ? .985 : .97), near(.98) + h * .04, h * .27, rnd);
-    layer(near, "#93a854", "#7f9647", INK);
-    hatch(near, w / 5, 13, "rgba(66,44,24,.26)", .16);
-    // the road goes ever on
-    const px = holes[0].x, py = holes[0].y + holes[0].s * .2;
-    c.beginPath(); c.moveTo(px - holes[0].s * .4, py); c.bezierCurveTo(px + w * .02, h * .93, w * .36, h * .86, w * .47, h * 1.02); c.lineTo(w * .56, h * 1.02);
-    c.bezierCurveTo(w * .42, h * .84, px + w * .05, h * .9, px + holes[0].s * .4, py); c.closePath(); c.fillStyle = "#e4cf9c"; c.fill(); c.strokeStyle = "rgba(66,44,24,.4)"; c.lineWidth = 1; c.stroke();
-    holes.slice().reverse().forEach((o) => hobbitHole(c, o, rnd));
-    // fence
-    c.strokeStyle = "rgba(84,56,30,.85)"; c.lineWidth = 2; const from = wide ? .57 : .6, to = wide ? .72 : .7, post = [];
-    for (let t = from; t <= to; t += 17 / w) post.push([t * w, near(t) + h * .06]);
-    post.forEach(([a, b]) => { c.beginPath(); c.moveTo(a, b + 7); c.lineTo(a, b - 11); c.stroke(); });
-    c.lineWidth = 1.4; for (const d of [-7, -1]) { c.beginPath(); post.forEach(([a, b], i) => (i ? c.lineTo(a, b + d) : c.moveTo(a, b + d))); c.stroke(); }
-    g = c.createLinearGradient(0, h * .9, 0, h); g.addColorStop(0, bg + "00"); g.addColorStop(1, bg); c.fillStyle = g; c.fillRect(0, h * .9, w, h * .1);
+      const top = rim(i, 0), low = rim(i, WALL);
+      poly(c, top.concat(low.slice().reverse()), stone(a)); c.save(); c.lineWidth = 1.1 * px;
+      trace(c, top, INK, 1.1 * px); trace(c, low, THIN, px); trace(c, rim(i, .012), THIN, .7 * px); c.restore();
+      c.fillStyle = "rgba(52,70,94,.55)"; // arches
+      for (let k = 2; k < 39; k += 2) { const [ax, ay] = top[k]; if (Math.abs(ax) < .05) continue; const aw = .0045 * Math.sqrt(1 - (ax / a) ** 2) + .001; c.beginPath(); c.rect(ax - aw, ay + .03, aw * 2, .017); c.arc(ax, ay + .03, aw, Math.PI, 0); c.fill(); }
+    }
+    // spur, like the prow of a ship
+    const y6 = level(6) + wide(6) * .13, y1 = level(1) + wide(1) * .13 + .02;
+    const edge = (from, to, rough) => Array.from({ length: 12 }, (_, i) => [mix(from[0], to[0], i / 11) + (i && i < 11 ? (rnd() - .5) * rough : 0), mix(from[1], to[1], i / 11)]);
+    const L = edge([-.014, y6], [-.062, y1], .016), M = edge([0, y6 - .008], [.008, y1 + .03], .02), R = edge([.014, y6], [.066, y1], .016);
+    poly(c, L.concat(M.slice().reverse()), "#f7f7f4"); poly(c, R.concat(M.slice().reverse()), "#93a2b1");
+    for (let i = 1; i < 11; i++) { c.lineWidth = .7 * px; c.strokeStyle = THIN; c.beginPath(); c.moveTo(...M[i]); c.lineTo(mix(M[i][0], L[i][0], .7), M[i][1] + .022); c.moveTo(...M[i]); c.lineTo(mix(M[i][0], R[i][0], .6), M[i][1] + .026); c.stroke(); } // rock
+    trace(c, L.slice().reverse().concat([M[0]], R), INK, px);
+    // great gate
+    const gy = level(0) + wide(0) * .13; c.fillStyle = "#e9ebec"; c.lineWidth = px;
+    poly(c, [[-.05, gy + WALL + .004], [-.05, gy - .035], [.06, gy - .035], [.06, gy + WALL + .004]], "#eef0f0", INK);
+    c.beginPath(); c.rect(-.02, gy + .012, .05, WALL - .008); c.arc(.005, gy + .014, .025, Math.PI, 0); c.fillStyle = "#33465c"; c.fill();
+    c.restore();
+    return { x, y: y + (T - .37) * s };
   }
 
-  /* ================================================================ banner */
+  /* The White Tree and its seven stars */
+  function whiteTree(c, rnd, { x, y, s }) {
+    const twigs = [], tips = [];
+    const grow = (px, py, a, len, width, n) => {
+      const bend = (rnd() - .5) * .5, mx = px + Math.cos(a + bend) * len * .5, my = py + Math.sin(a + bend) * len * .5, ex = px + Math.cos(a) * len, ey = py + Math.sin(a) * len;
+      twigs.push([px, py, mx, my, ex, ey, width]);
+      if (n === 0) return tips.push([ex, ey]);
+      if (n < 3) tips.push([mx, my]);
+      const kids = n > 5 ? 3 : 2;
+      for (let k = 0; k < kids; k++) { const spread = (k / (kids - 1) - .5) * (n > 5 ? 1.75 : 1.05); grow(ex, ey, mix(a + spread, -Math.PI / 2, .07) + (rnd() - .5) * .22, len * (.7 + rnd() * .13), width * .62, n - 1); }
+    };
+    grow(x, y, -Math.PI / 2, s * .25, s * .056, 6);
+    c.lineCap = "round";
+    for (const [extra, col] of [[2.4, "rgba(38,54,74,.72)"], [0, "#fdfdfb"]]) {
+      c.strokeStyle = c.fillStyle = col;
+      for (const [a, b, m, n, e, f, width] of twigs) { c.lineWidth = Math.max(.9, width) + extra; c.beginPath(); c.moveTo(a, b); c.quadraticCurveTo(m, n, e, f); c.stroke(); }
+      for (const d of [-1, -.45, .5, 1]) { c.lineWidth = s * .022 + extra; c.beginPath(); c.moveTo(x, y - s * .06); c.quadraticCurveTo(x + d * s * .03, y, x + d * s * .12, y + s * .03); c.stroke(); } // roots
+    }
+    for (const [a, b] of tips) for (let k = 0; k < 2; k++) {
+      c.beginPath(); c.arc(a + (rnd() - .5) * s * .05, b + (rnd() - .5) * s * .05, s * (.006 + rnd() * .006), 0, TAU); c.fillStyle = "#ffffff"; c.fill(); c.strokeStyle = "rgba(38,54,74,.4)"; c.lineWidth = .8; c.stroke();
+    }
+    for (let i = 0; i < 7; i++) {
+      const a = Math.PI * (1.14 + i / 6 * .72), sx = x + Math.cos(a) * s * .62, sy = y - s * .5 + Math.sin(a) * s * .6, r = s * .024;
+      c.beginPath(); for (let k = 0; k < 16; k++) { const q = k / 16 * TAU - Math.PI / 2, d = k % 2 ? r * .34 : k % 4 ? r * .66 : r; c.lineTo(sx + Math.cos(q) * d, sy + Math.sin(q) * d); } c.closePath(); c.fillStyle = "#ffffff"; c.fill(); c.strokeStyle = THIN; c.lineWidth = .8; c.stroke();
+    }
+    return tips;
+  }
 
-  function banner(host, root, state) {
-    const back = el("canvas", "lotr-scene"), front = el("canvas", "lotr-scene");
-    for (const e of [back, front]) { e.setAttribute("aria-hidden", "true"); host.append(e); }
-    const rnd = Math.random, look = { x: 0, y: 0 }, pointer = { x: null, y: null, at: 0 };
-    let c, w = 0, h = 0, dark, plan, bits = [], puffs = [], rockets = [], open = 1, raf = 0, last = 0, seen = true, dead = false;
+  function gondor(c, w, h, bg, plan) {
+    const rnd = random(21);
+    let g = c.createLinearGradient(0, 0, 0, h);
+    [[0, "#8ea9bf"], [.35, "#b4c7d4"], [.62, "#e6e5da"], [.8, "#f7ecd2"], [1, "#f7ecd2"]].forEach(([p, col]) => g.addColorStop(p, col));
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    glow(c, w * .5, h * .66, h * .95, [[0, "#fff8e2e0"], [.3, "#fff3d28c"], [1, "#fff3d200"]]);
+    for (let i = 0; i < 16; i++) { c.save(); c.translate(rnd() * w, h * (.05 + rnd() * .36)); c.scale(5, .45); glow(c, 0, 0, h * (.05 + rnd() * .08), [[0, "#ffffff70"], [1, "#ffffff00"]]); c.restore(); }
+    // White Mountains
+    for (let i = 0; i < 9; i++) peak(c, rnd, w * (i / 8 + (rnd() - .5) * .05), h * (.58 + rnd() * .1), Math.max(110, w * .13), h * .96, "#b7c5d1", "#ccd6de", .5);
+    const { beacons, wide } = plan;
+    if (wide) peak(c, rnd, w * .93, h * .2, w * .22, h * .95, "#8697a8", "#a9b6c2", .4);
+    peak(c, rnd, w * (wide ? .8 : .86), h * (wide ? .36 : .5), w * (wide ? .19 : .3), h * .95, "#8c9cad", "#b1bdc8", .32);
+    peak(c, rnd, w * .05, h * .5, w * .2, h * .95, "#8c9cad", "#b4c0ca", .34);
+    beacons.forEach((b, i) => {
+      peak(c, rnd, b.x, b.y, w * (wide ? .085 : .17), h * .95, "#8293a4", "#a9b6c2", .22 + (i % 2) * .08);
+      c.strokeStyle = "#3a3026"; c.lineWidth = 1.6; // pyre
+      for (const d of [-1, 0, 1]) { c.beginPath(); c.moveTo(b.x + d * 5, b.y + 3); c.lineTo(b.x - d * 2, b.y - 7); c.stroke(); }
+    });
+    const flag = city(c, rnd, plan.city);
+    // fields of the Pelennor
+    const field = (t) => h * (.915 - .012 * Math.sin(t * 9 + 1) - .008 * Math.sin(t * 23)), pts = Array.from({ length: 121 }, (_, i) => [i / 120 * w, field(i / 120)]);
+    g = c.createLinearGradient(0, h * .89, 0, h); g.addColorStop(0, "#c3c7a4"); g.addColorStop(1, bg); fillDown(c, pts, h, g); trace(c, pts, THIN, 1);
+    c.strokeStyle = "rgba(38,54,74,.2)"; c.lineWidth = .8;
+    for (let i = 0; i < w / 8; i++) { const t = rnd(), a = t * w, b = field(t) + 3 + rnd() * h * .035; c.beginPath(); c.moveTo(a, b); c.lineTo(a + 5 + rnd() * 12, b + 1); c.stroke(); }
+    const tips = whiteTree(c, rnd, plan.tree);
+    return { flag, tips };
+  }
+
+  function drawFire(c, x, y, s, now, on) {
+    if (on <= 0) return;
+    glow(c, x, y - s * .4, s * 4.4, [[0, `rgba(255,150,40,${.55 * on})`], [.35, `rgba(255,120,30,${.2 * on})`], [1, "rgba(255,120,30,0)"]]);
+    for (const [k, col] of [[1, "#e8550f"], [.68, "#ff9d23"], [.36, "#ffe9a0"]]) {
+      const tall = s * 2 * k * on * (1 + .16 * Math.sin(now / 90 + x) * Math.sin(now / 57 + x)), lean = s * .28 * Math.sin(now / 170 + x), half = s * .56 * k;
+      c.beginPath(); c.moveTo(x - half, y); c.quadraticCurveTo(x - half * 1.3, y - tall * .5, x + lean, y - tall); c.quadraticCurveTo(x + half * 1.3, y - tall * .5, x + half, y); c.quadraticCurveTo(x, y + half * .5, x - half, y); c.fillStyle = col; c.fill();
+    }
+  }
+
+  /* ================================================================ banner, and the gaze of the Eye on the whole page */
+
+  const GAZE = Array.from({ length: 12 }, (_, i) => .1 - i * .0062); // nested cones: soft edges
+
+  function banner(host, root) {
+    const back = el("canvas", "lotr-scene"), front = el("canvas", "lotr-scene"), light = el("canvas", "lotr-beam");
+    for (const e of [back, front, light]) e.setAttribute("aria-hidden", "true");
+    host.append(back, front); document.body.append(light);
+    const rnd = Math.random, look = { x: 0, y: 0 }, aim = { x: innerWidth / 2, y: innerHeight / 2 }, pointer = { x: null, y: null, at: 0 };
+    let c, w = 0, h = 0, dark, plan, made, bits = [], puffs = [], lit = 0, raf = 0, last = 0, seen = true, dead = false, drawn = "";
+    const b = light.getContext("2d");
 
     const build = () => {
       w = host.clientWidth; h = host.clientHeight; dark = root.dataset.theme === "dark";
-      const bg = getComputedStyle(root).getPropertyValue("--bg").trim();
-      const b = size(back, w, h); c = size(front, w, h);
-      plan = dark ? mordorPlan(w, h) : shirePlan(w, h);
-      (dark ? mordor : shire)(b, w, h, bg);
-      bits = dark ? Array.from({ length: Math.round(w / 16) }, () => ({ x: rnd() * w, y: rnd() * h, v: 10 + rnd() * 34, r: .5 + rnd() * 1.5, p: rnd() * TAU })) : [];
-      puffs = []; rockets = [];
-      const from = dark ? [{ x: plan.doom.x, y: plan.doom.y }] : plan.holes.map((o) => o.smoke);
-      from.forEach((o, k) => { const n = dark ? 22 : 7; for (let i = 0; i < n; i++) puffs.push({ o, k, a: i / n }); });
-      draw(performance.now(), 0);
+      const bg = getComputedStyle(root).getPropertyValue("--bg").trim(), bc = size(back, w, h); c = size(front, w, h);
+      plan = dark ? mordorPlan(w, h) : gondorPlan(w, h);
+      made = dark ? mordor(bc, w, h, bg) : gondor(bc, w, h, bg, plan);
+      bits = Array.from({ length: Math.round(dark ? w / 16 : 26) }, () => ({ x: rnd() * w, y: rnd() * h, v: 10 + rnd() * 34, r: .5 + rnd() * 1.5, p: rnd() * TAU, a: rnd() }));
+      puffs = [];
+      const from = dark ? [plan.doom] : plan.beacons, n = dark ? 22 : 8;
+      from.forEach((o, k) => { for (let i = 0; i < n; i++) puffs.push({ o, k, a: i / n }); });
+      lit = calm() ? 1e6 : 0; fit(); draw(performance.now(), 0);
     };
+    const fit = () => { light.width = innerWidth; light.height = innerHeight; drawn = ""; }; // soft light: no need for more pixels
 
-    const firework = (x, y) => {
-      const cols = [["#c4351c", "#e8a020"], ["#e08a12", "#c4351c"], ["#3f7a3a", "#d9a21c"], ["#2f6f8a", "#c4351c"], ["#8a3f86", "#e0a01c"]][Math.floor(rnd() * 5)];
-      rockets.push({ x, y, x0: x + (rnd() - .5) * 90, y0: h * .86, t: 0, cols, rays: Array.from({ length: 58 }, (_, i) => ({ a: rnd() * TAU, v: h * (.12 + rnd() * .22), c: cols[i % 2] })) });
-    };
+    function gaze(now, dt) {
+      const W = light.width, H = light.height, r = host.getBoundingClientRect(), ex = r.left + plan.eye.x, ey = r.top + plan.eye.y, s = plan.eye.s;
+      let tx = pointer.x, ty = pointer.y;
+      if (tx === null || (seen && now - pointer.at > 6000)) { tx = W * (.5 + .42 * Math.sin(now / 2300)); ty = H * (.62 + .3 * Math.sin(now / 3100)); } // nobody moves: it searches
+      const f = dt ? 1 - Math.exp(-dt * 8) : 1; aim.x += (tx - aim.x) * f; aim.y += (ty - aim.y) * f;
+      const dx = aim.x - ex, dy = aim.y - ey, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160); look.x = dx / d * k; look.y = dy / d * k;
+      if (calm()) return;
+      const oy = Math.max(ey, -70), key = [ex, oy, aim.x, aim.y].map((v) => Math.round(v * 2)).join(); // once the tower is out of sight, the light comes from the top of the window
+      if (key === drawn) return; drawn = key;
+      b.clearRect(0, 0, W, H);
+      const a = Math.atan2(aim.y - oy, aim.x - ex), L = Math.hypot(W, H) * 1.15, g = b.createRadialGradient(ex, oy, s * .9, ex, oy, L), near = Math.min(1, d / (s * 4));
+      g.addColorStop(0, "rgba(255,150,60,0)"); g.addColorStop(.05, `rgba(255,150,60,${.036 * near})`); g.addColorStop(.5, `rgba(255,120,40,${.021 * near})`); g.addColorStop(1, "rgba(255,90,20,0)"); b.fillStyle = g;
+      for (const half of GAZE) { b.beginPath(); b.moveTo(ex, oy); b.arc(ex, oy, L, a - half, a + half); b.closePath(); b.fill(); }
+      glow(b, aim.x, aim.y, 170, [[0, `rgba(255,170,80,${.2 * near})`], [.5, `rgba(255,130,50,${.08 * near})`], [1, "rgba(255,110,30,0)"]]);
+    }
 
     function draw(now, dt) {
+      if (dark) gaze(now, dt);
+      if (!seen) return;
       c.clearRect(0, 0, w, h);
       if (dark) {
         const { eye, doom } = plan;
-        if (pointer.x === null || now - pointer.at > 6000) { // nobody moves: it searches
-          look.tx = Math.sin(now / 1900) * .9; look.ty = Math.sin(now / 2700) * .5 + .3;
-        } else {
-          const r = host.getBoundingClientRect(), dx = pointer.x - r.left - eye.x, dy = pointer.y - r.top - eye.y, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
-          look.tx = dx / d * k; look.ty = dy / d * k;
-        }
-        const f = dt ? 1 - Math.exp(-dt * 7) : 1; look.x += (look.tx - look.x) * f; look.y += (look.ty - look.y) * f;
-        open += ((state.over ? 0 : 1) - open) * (dt ? 1 - Math.exp(-dt * 1.2) : 1); if (state.over && open < .02) open = 0;
         for (const p of puffs) { // smoke of Mount Doom
-          p.a = (p.a + dt * .035) % 1; const r = h * (.03 + p.a * .2), x = p.o.x + p.a * p.a * w * .16 + Math.sin(p.a * 9 + p.o.x) * 10, y = p.o.y - p.a * h * .5;
-          glow(c, x, y, r, [[0, `rgba(${Math.round(mix(120, 22, Math.min(1, p.a * 2.4)))},${Math.round(mix(40, 9, Math.min(1, p.a * 2.4)))},9,${.42 * Math.sin(Math.PI * Math.min(1, p.a + .08))})`], [1, "rgba(10,5,5,0)"]]);
+          p.a = (p.a + dt * .035) % 1; const r = h * (.03 + p.a * .2), x = p.o.x + p.a * p.a * w * .16 + Math.sin(p.a * 9 + p.o.x) * 10, y = p.o.y - p.a * h * .5, q = Math.min(1, p.a * 2.4);
+          glow(c, x, y, r, [[0, `rgba(${Math.round(mix(120, 22, q))},${Math.round(mix(40, 9, q))},9,${.42 * Math.sin(Math.PI * Math.min(1, p.a + .08))})`], [1, "rgba(10,5,5,0)"]]);
         }
         c.globalCompositeOperation = "lighter";
         glow(c, doom.x, doom.y, h * .16 * (1 + .1 * Math.sin(now / 210) * Math.sin(now / 340)), [[0, "rgba(255,170,70,.75)"], [.35, "rgba(255,80,14,.3)"], [1, "rgba(0,0,0,0)"]]);
-        if (open > .1) { // its gaze sweeps the plain
-          const a = Math.atan2(look.y * .9 + .02, look.x || .01), L = Math.hypot(w, h), g = c.createRadialGradient(eye.x, eye.y, eye.s, eye.x, eye.y, L * .8);
-          g.addColorStop(0, `rgba(255,140,50,${.07 * open})`); g.addColorStop(1, "rgba(255,90,20,0)"); c.fillStyle = g;
-          for (const wide of [.09, .078, .066, .052, .036]) { c.beginPath(); c.moveTo(eye.x, eye.y); c.arc(eye.x, eye.y, L, a - wide, a + wide); c.closePath(); c.fill(); }
-        }
         c.globalCompositeOperation = "source-over";
-        if (open > 0) drawEye(c, eye.x, eye.y, eye.s, now, look, open);
-        for (const b of bits) { // embers, then falling ash once the Ring is destroyed
-          b.y += (state.over ? .5 : -1) * b.v * dt; if (b.y < -4) { b.y = h; b.x = rnd() * w; } else if (b.y > h + 4) b.y = 0;
-          c.globalAlpha = state.over ? .5 : .45 + .45 * Math.sin(now / 260 + b.p); c.fillStyle = state.over ? "#b7aaa0" : "#ff9a3c";
-          c.beginPath(); c.arc(b.x + Math.sin(now / 900 + b.p) * 12, b.y, b.r, 0, TAU); c.fill();
+        drawEye(c, eye.x, eye.y, eye.s, now, look, 1);
+        c.fillStyle = "#ff9a3c";
+        for (const e of bits) { // embers
+          e.y -= e.v * dt; if (e.y < -4) { e.y = h; e.x = rnd() * w; }
+          c.globalAlpha = .45 + .45 * Math.sin(now / 260 + e.p); c.beginPath(); c.arc(e.x + Math.sin(now / 900 + e.p) * 12, e.y, e.r, 0, TAU); c.fill();
         }
-        c.globalAlpha = 1;
-      } else {
-        for (const p of puffs) {
-          p.a = (p.a + dt * .07) % 1; const s = plan.holes[p.k].s, x = p.o.x + s * (p.a * p.a * 1.5 + Math.sin(p.a * 8 + p.k) * .12), y = p.o.y - p.a * s * 2.3;
-          c.beginPath(); c.arc(x, y, s * (.07 + p.a * .2), 0, TAU); c.fillStyle = `rgba(250,243,226,${.75 * (1 - p.a)})`; c.fill();
-          c.strokeStyle = `rgba(66,44,24,${.3 * (1 - p.a)})`; c.lineWidth = .8; c.stroke();
-        }
-        rockets = rockets.filter((r) => r.t < 2.9);
-        for (const r of rockets) {
-          r.t += dt; const up = Math.min(1, r.t / .8);
-          if (up < 1) {
-            const k = 1 - (1 - up) ** 2, x = mix(r.x0, r.x, k), y = mix(r.y0, r.y, k);
-            c.strokeStyle = r.cols[0]; c.lineWidth = 2; c.beginPath(); c.moveTo(mix(r.x0, r.x, Math.max(0, k - .09)), mix(r.y0, r.y, Math.max(0, k - .09))); c.lineTo(x, y); c.stroke();
-          } else {
-            const t = r.t - .8, k = 1 - Math.exp(-t * 2.6), tail = 1 - Math.exp(-Math.max(0, t - .16) * 2.6); c.lineCap = "round"; c.lineWidth = 2; c.globalAlpha = clamp((2.1 - t) / 1.3, 0, 1);
-            for (const s of r.rays) {
-              const dx = Math.cos(s.a) * s.v, dy = Math.sin(s.a) * s.v, fall = 26 * t * t;
-              c.strokeStyle = s.c; c.beginPath(); c.moveTo(r.x + dx * tail, r.y + dy * tail + fall * .8); c.lineTo(r.x + dx * k, r.y + dy * k + fall); c.stroke();
-            }
-            c.globalAlpha = 1;
-          }
-        }
+        c.globalAlpha = 1; return;
+      }
+      lit += dt;
+      const on = plan.beacons.map((_, i) => ease(.5 + i * .75, 1.1 + i * .75, lit)); // the beacons are lit, one after the other
+      for (const p of puffs) {
+        p.a = (p.a + dt * .09) % 1; const o = on[p.k]; if (!o) continue;
+        glow(c, p.o.x + p.a * h * .1 + Math.sin(p.a * 7 + p.k) * 4, p.o.y - 14 - p.a * h * .17, h * (.012 + p.a * .035), [[0, `rgba(74,84,98,${.4 * o * Math.sin(Math.PI * p.a)})`], [1, "rgba(74,84,98,0)"]]);
+      }
+      plan.beacons.forEach((o, i) => drawFire(c, o.x, o.y - 2, h * .021, now, on[i]));
+      // banner of the Tower
+      const { flag, tips } = made, len = plan.city.s * .15, tall = plan.city.s * .042; c.strokeStyle = "rgba(38,54,74,.8)"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(flag.x, flag.y + 3); c.lineTo(flag.x, flag.y - tall * 1.5); c.stroke();
+      const wave = (t) => Math.sin(now / 260 - t * 5) * tall * .32 * t; c.beginPath(); c.moveTo(flag.x, flag.y - tall * 1.45);
+      for (let i = 0; i <= 12; i++) c.lineTo(flag.x + i / 12 * len, flag.y - tall * 1.45 + wave(i / 12) + tall * .18 * i / 12);
+      for (let i = 12; i >= 0; i--) c.lineTo(flag.x + i / 12 * len, flag.y - tall * .45 + wave(i / 12) - tall * .18 * i / 12); c.closePath(); c.fillStyle = "#1c2836"; c.fill();
+      // petals of the White Tree
+      for (const e of bits) {
+        e.a += dt * .07; if (e.a > 1 || !e.from) { e.a = e.from ? 0 : e.a % 1; e.from = tips[Math.floor(rnd() * tips.length)]; }
+        const x = e.from[0] + e.a * w * .3 + Math.sin(e.a * 11 + e.p) * 16, y = e.from[1] + e.a * (h * .97 - e.from[1]); c.save(); c.translate(x, y); c.rotate(e.a * 12 + e.p); c.globalAlpha = Math.min(1, e.a * 12, (1 - e.a) * 6);
+        c.beginPath(); c.ellipse(0, 0, 3.4, 1.9, 0, 0, TAU); c.fillStyle = "#ffffff"; c.fill(); c.strokeStyle = "rgba(38,54,74,.45)"; c.lineWidth = .7; c.stroke(); c.restore();
       }
     }
 
     const loop = (now) => { raf = 0; draw(now, Math.min(.05, (now - last) / 1000)); last = now; go(); };
-    const go = () => { if (!raf && !dead && seen && !document.hidden && !calm()) raf = requestAnimationFrame(loop); };
+    const go = () => { if (!raf && !dead && (seen || dark) && !document.hidden && !calm()) raf = requestAnimationFrame(loop); };
     const wake = () => { last = performance.now(); go(); };
     const move = (ev) => { pointer.x = ev.clientX; pointer.y = ev.clientY; pointer.at = performance.now(); };
-    const click = (ev) => { if (dark || calm()) return; const r = host.getBoundingClientRect(); firework(ev.clientX - r.left, Math.min(ev.clientY - r.top, h * .6)); };
+    const click = () => { if (!dark && !calm()) lit = .4; };
     const view = new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; wake(); }), resize = new ResizeObserver(() => { if (host.clientWidth !== w || host.clientHeight !== h) build(); });
-    addEventListener("pointermove", move, { passive: true }); host.addEventListener("click", click); document.addEventListener("visibilitychange", wake);
+    addEventListener("pointermove", move, { passive: true }); addEventListener("resize", fit); host.addEventListener("click", click); document.addEventListener("visibilitychange", wake);
     build(); view.observe(host); resize.observe(host); wake();
     return {
-      build,
-      hello() { if (!dark && !calm()) { firework(w * .36, h * .26); setTimeout(() => { if (!dead && !dark) firework(w * .66, h * .2); }, 650); } },
-      refresh() { if (calm()) draw(performance.now(), 0); },
-      stop() { dead = true; cancelAnimationFrame(raf); view.disconnect(); resize.disconnect(); removeEventListener("pointermove", move); host.removeEventListener("click", click); document.removeEventListener("visibilitychange", wake); back.remove(); front.remove(); },
+      build() { build(); wake(); },
+      stop() { dead = true; cancelAnimationFrame(raf); view.disconnect(); resize.disconnect(); removeEventListener("pointermove", move); removeEventListener("resize", fit); host.removeEventListener("click", click); document.removeEventListener("visibilitychange", wake); back.remove(); front.remove(); light.remove(); },
     };
   }
 
-  /* ================================================================ road */
+  /* ================================================================ bottom of the window: follows the scrolling */
 
-  const STOPS = ["Cul-de-Sac", "Bree", "Fondcombe", "Moria", "Lothlórien", "Marais des Morts", "Cirith Ungol", "Montagne du Destin"];
+  const BEACONS = 9;
   const hobbit = (cls, pack) => `<svg class="${cls}" width="18" height="30" viewBox="0 0 18 30"><path class="leg" d="M8 22v6h2"/><path class="leg" d="M10 22v6h2"/>
-    <path stroke="none" d="M9 7.5c-3 1-5 8-5.4 16 3 1.3 8.600 1.300 11 0C14.300 16 12.500 8.500 9 7.500z"/><circle stroke="none" cx="9.600" cy="5.200" r="3.300"/><circle stroke="none" cx="7.400" cy="4" r="1.700"/><circle stroke="none" cx="9.800" cy="2.400" r="1.700"/>${pack}</svg>`;
-  const WALKERS = hobbit("frodon", '<path fill="none" stroke-width="1.300" d="M15.500 9v19"/>') +
-    hobbit("sam", '<rect stroke="none" x="-.5" y="8.500" width="6.500" height="9.500" rx="2"/><circle stroke="none" cx="1" cy="19.500" r="2"/>') +
-    `<svg class="gollum" width="24" height="16" viewBox="0 0 24 16"><path class="leg" d="M5 10l-2 5h2"/><path class="leg" d="M17 9l1 6h2"/><path fill="none" stroke-width="3" stroke-linecap="round" d="M5 10c2-5 8-6 12-2"/><circle stroke="none" cx="19.500" cy="6" r="3"/></svg>`;
+    <path stroke="none" d="M9 7.5c-3 1-5 8-5.4 16 3 1.3 8.6 1.3 11 0C14.3 16 12.5 8.5 9 7.5z"/><circle stroke="none" cx="9.6" cy="5.2" r="3.3"/><circle stroke="none" cx="7.4" cy="4" r="1.7"/><circle stroke="none" cx="9.8" cy="2.4" r="1.7"/>${pack}</svg>`;
+  const WALKERS = hobbit("frodon", '<path fill="none" stroke-width="1.3" d="M15.5 9v19"/>') +
+    hobbit("sam", '<rect stroke="none" x="-.5" y="8.5" width="6.5" height="9.5" rx="2"/><circle stroke="none" cx="1" cy="19.5" r="2"/>') +
+    '<svg class="gollum" width="24" height="16" viewBox="0 0 24 16"><path class="leg" d="M5 10l-2 5h2"/><path class="leg" d="M17 9l1 6h2"/><path fill="none" stroke-width="3" stroke-linecap="round" d="M5 10c2-5 8-6 12-2"/><circle stroke="none" cx="19.5" cy="6" r="3"/></svg>';
 
-  function road(state, onOver) {
-    const box = el("div", "lotr-road"), way = el("div", "lotr-way"), walk = el("div", "lotr-walk", WALKERS), end = el("div", "lotr-end");
-    box.setAttribute("aria-hidden", "true"); end.textContent = "L'Anneau est détruit.";
-    const marks = STOPS.map((name, i) => {
-      const s = el("span", "lotr-stop"), n = el("span", "lotr-name"); n.textContent = name;
-      for (const e of [s, n]) e.style.setProperty("--x", i / (STOPS.length - 1));
-      return [s, n];
-    });
-    way.append(el("div", "lotr-done"), ...marks.flat(), walk, end); box.append(way); document.body.append(box);
+  /* Outline of the mountains, in a 1000 x 60 box: one summit per beacon */
+  function range() {
+    const rnd = random(9), pts = [[0, 46]], tops = [];
+    for (let i = 0; i < BEACONS; i++) {
+      const x = (i + .5) / BEACONS * 1000, y = 20 + (i % 2) * 7 + rnd() * 5, half = 500 / BEACONS; tops.push([x / 10, y]);
+      pts.push([x - half * .62, mix(y, 48, .62)], [x - half * .4, mix(y, 48, .34)], [x, y], [x + half * .34, mix(y, 48, .4)], [x + half * .6, mix(y, 48, .56)], [x + half, 47 + rnd() * 4]);
+    }
+    return { tops, svg: `<svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M0 60L${pts.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L")}L1000 60z"/></svg>` };
+  }
+
+  function road() {
+    const box = el("div", "lotr-road"), { tops, svg } = range(), hills = el("div", "lotr-range", svg);
+    const fires = tops.map(([x, y]) => { const f = el("i", "lotr-fire"); f.style.left = x + "%"; f.style.top = y + "px"; hills.append(f); return f; });
+    const plain = el("div", "lotr-plain", '<svg class="doom" width="120" height="50" viewBox="0 0 120 50"><path d="M0 50C30 44 44 22 53 6l5 3 5-2 4-1C77 24 90 44 120 50z"/><path class="lava" d="M58 8l-3 11 4 8-5 13M63 7l3 12-2 7"/></svg><div class="lotr-done"></div>');
+    const walk = el("div", "lotr-walk", WALKERS); plain.append(walk); box.append(hills, plain); box.setAttribute("aria-hidden", "true"); document.body.append(box);
     let before = scrollY, still = 0;
     const update = () => {
       const room = document.documentElement.scrollHeight - innerHeight, useful = room > 160;
       box.hidden = !useful; document.body.classList.toggle("lotr-has-road", useful);
       if (!useful) return;
-      const at = clamp(scrollY / (room - 2), 0, 1), step = at * (STOPS.length - 1);
-      way.style.setProperty("--at", at);
-      marks.forEach(([s, n], i) => { s.classList.toggle("on", step >= i - .02); n.classList.toggle("on", step >= i - .02); n.classList.toggle("here", Math.floor(step + .02) === i); });
-      walk.classList.toggle("followed", step >= 3); // Gollum joins in Moria
+      const at = clamp(scrollY / (room - 2), 0, 1); box.style.setProperty("--at", at);
+      fires.forEach((f, i) => f.classList.toggle("on", at >= i / (BEACONS - 1) - .002)); box.classList.toggle("over", at > .985); walk.classList.toggle("followed", at > .4);
       if (scrollY !== before) {
         walk.classList.toggle("back", scrollY < before); walk.classList.add("go"); before = scrollY;
         clearTimeout(still); still = setTimeout(() => walk.classList.remove("go"), 180);
       }
-      if (at >= .998 && !state.over) { state.over = true; box.classList.add("over"); onOver(); }
     };
     const resize = new ResizeObserver(update); resize.observe(document.body);
     addEventListener("scroll", update, { passive: true }); addEventListener("resize", update); update();
@@ -461,28 +512,22 @@
 
   /* ================================================================ whole mode */
 
-  const BOOKS = { 1: "La Communauté de l'Anneau", 2: "Les Deux Tours", 3: "Le Retour du Roi" };
   const ICONS = {
-    dark: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 4v16M12 3v18M16 4v16" stroke-width=".8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
-    light: '<svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M2 12Q13 1 24 12Q13 23 2 12z"/><path d="M13 6.500q3 5.500 0 11q-3-5.500 0-11z" fill="currentColor"/></svg>',
+    dark: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 22V11M12 15L7 10M12 15l5-5M12 11V4M7 10V5M7 10H3.500M17 10V5M17 10h3.500M12 8L9.500 5.500M12 8l2.500-2.500M8.500 22h7"/></svg>',
+    light: '<svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q13 1 24 12Q13 23 2 12z"/><path d="M13 6.5q3 5.500 0 11q-3-5.500 0-11z" fill="currentColor"/></svg>',
   };
   let undo = [];
 
   function furnish(root, quit) {
-    const state = { over: false }, host = document.querySelector(".hero-top");
-    document.querySelectorAll("h2").forEach((t) => {
-      const m = /^\s*BUT\s*([123])\b/i.exec(t.textContent);
-      if (m) { t.dataset.lotrBook = BOOKS[m[1]]; undo.push(() => delete t.dataset.lotrBook); }
-    });
-    const scene = host && banner(host, root, state);
+    const host = document.querySelector(".hero-top"), scene = host && banner(host, root);
     if (scene) undo.push(() => scene.stop());
-    const way = road(state, () => scene && scene.refresh()); undo.push(() => way.stop());
+    const way = road(); undo.push(() => way.stop());
 
     const btn = document.querySelector(".theme");
     const sign = () => { // the ☾ button goes from one land to the other
       if (!btn) return;
       const dark = root.dataset.theme === "dark";
-      btn.innerHTML = dark ? ICONS.dark : ICONS.light; btn.title = dark ? "Rentrer dans la Comté" : "Partir pour le Mordor"; btn.setAttribute("aria-label", btn.title);
+      btn.innerHTML = dark ? ICONS.dark : ICONS.light; btn.title = dark ? "Rejoindre le Gondor" : "Partir pour le Mordor"; btn.setAttribute("aria-label", btn.title);
     };
     const watch = new MutationObserver(() => { sign(); if (scene) scene.build(); });
     watch.observe(root, { attributes: true, attributeFilter: ["data-theme"] }); sign();
@@ -503,16 +548,15 @@
   window.SITE_MODES = window.SITE_MODES || {};
   window.SITE_MODES.lotr = {
     async start({ root, base, intro, show, quit }) {
-      let scene, done = false;
+      let done = false;
       const reveal = () => {
         if (done) return; done = true;
         show(); if (intro) scrollTo({ top: 0, behavior: "instant" });
-        scene = furnish(root, quit);
+        furnish(root, quit);
       };
       if (intro && !calm()) {
         try { await opening(base, reveal); } catch (e) { document.querySelectorAll(".lotr-intro").forEach((x) => x.remove()); console.warn(e); }
         reveal();
-        if (scene) scene.hello();
       } else reveal();
     },
     stop() { undo.reverse().forEach((f) => f()); undo = []; },
