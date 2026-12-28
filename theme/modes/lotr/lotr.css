@@ -1,0 +1,70 @@
+/* Hidden mode « lotrmode ». Light theme: the Shire. Dark theme: Mordor. On screen only: a printed page stays the normal one. */
+/* figures come from Lora: those of Fell are hard to read (a 1 looks like an I) */
+@font-face { font-family: Fell; src: url("fell.woff2") format("woff2"); font-style: normal; font-display: swap; unicode-range: U+20-2F, U+3A-2FF, U+2000-206F; }
+@font-face { font-family: Fell; src: url("fell-italic.woff2") format("woff2"); font-style: italic; font-display: swap; unicode-range: U+20-2F, U+3A-2FF, U+2000-206F; }
+
+@media screen {
+:root[data-mode="lotr"] { --hfont: Fell, Lora, Georgia, serif; --rubric: #9c2f1b; }
+:root[data-mode="lotr"]:not([data-theme="dark"]) { --bg: #f1e6cc; --fg: #38281a; --band: #dcc99c; --band-fg: #38281a; }
+:root[data-mode="lotr"][data-theme="dark"] { --bg: #110c0a; --fg: #e8dac0; --band: #1c0e0a; --band-fg: #f2e2c0; --rubric: #e8762c; }
+
+[data-mode="lotr"] :is(.brand, .menu, .sections) { font-family: Fell, Lora, Georgia, serif; font-size: 1.22rem; }
+[data-mode="lotr"] .hero h1 { font-size: calc(var(--fs, 1) * clamp(2.9rem, 8vw, 6rem)); letter-spacing: 0; z-index: 2; pointer-events: none; }
+[data-mode="lotr"] .hero-top { background: var(--band); padding-top: 150px; padding-bottom: 200px; overflow: hidden; }
+[data-mode="lotr"][data-theme="dark"] .hero h1 { text-shadow: 0 0 26px #000, 0 2px 10px #000c; }
+[data-mode="lotr"]:not([data-theme="dark"]) .hero h1 { text-shadow: 0 0 18px #f8ecd0, 0 0 40px #f8ecd0; }
+[data-mode="lotr"] .b-heading h2 { font-weight: 400; font-size: calc(var(--fs, 1) * 2.7rem); letter-spacing: 0; }
+[data-mode="lotr"] .course h3 { font-size: calc(var(--fs, 1) * 1.65rem); }
+[data-mode="lotr"] .row { border-bottom-style: dotted; border-bottom-color: color-mix(in srgb, var(--fg) 38%, var(--bg)); }
+[data-mode="lotr"] :is(.rich a:not([class*="lk-"]), .pill:not([class*="lk-"]), .sections a):hover {
+  background: var(--rubric); color: var(--bg); box-shadow: 0 0 0 .22em var(--rubric); }
+[data-mode="lotr"][data-theme="dark"] :is(.rich a:not([class*="lk-"]), .pill:not([class*="lk-"]), .sections a):hover {
+  box-shadow: 0 0 0 .22em var(--rubric), 0 0 26px 4px #ff6a1a8c; }
+
+/* The three years are the three books */
+[data-mode="lotr"] [data-lotr-book]::before { content: attr(data-lotr-book); display: block; margin-bottom: 2px;
+  font: italic 1.45rem/1.3 Fell, Lora, Georgia, serif; color: var(--rubric); }
+
+/* Scenery of the banner */
+.lotr-scene { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
+[data-mode="lotr"] .theme svg { display: block; margin: auto; }
+
+/* The road, at the bottom of the window */
+.lotr-road { position: fixed; z-index: 7; left: 0; right: 0; bottom: 0; height: 74px; background: var(--bg); border-top: 1px solid var(--line);
+  font: 1rem/1 Fell, Lora, Georgia, serif; color: var(--fg); user-select: none; }
+.lotr-road[hidden] { display: none; }
+.lotr-way { position: absolute; left: max(80px, 50vw - 520px); right: max(80px, 50vw - 520px); top: 42px; border-top: 2px dotted color-mix(in srgb, var(--fg) 45%, var(--bg)); }
+.lotr-done { position: absolute; left: 0; top: -2px; width: calc(var(--at) * 100%); border-top: 2px solid var(--rubric); }
+.lotr-stop { position: absolute; top: -5px; left: calc(var(--x) * 100%); width: 9px; height: 9px; margin-left: -4px;
+  background: var(--bg); border: 1.5px solid color-mix(in srgb, var(--fg) 60%, var(--bg)); transform: rotate(45deg); }
+.lotr-stop.on { background: var(--rubric); border-color: var(--rubric); }
+.lotr-name { position: absolute; top: 9px; left: calc(var(--x) * 100%); transform: translateX(-50%); white-space: nowrap; color: var(--muted); }
+.lotr-name.on { color: var(--fg); }
+.lotr-walk { position: absolute; bottom: 1px; left: calc(var(--at) * 100%); width: 0; height: 32px; }
+.lotr-walk svg { position: absolute; bottom: 0; overflow: visible; fill: var(--fg); stroke: var(--fg); }
+.lotr-walk .frodon { right: -9px; } .lotr-walk .sam { right: 13px; } .lotr-walk .gollum { right: 58px; opacity: 0; transition: opacity .8s; }
+.lotr-walk.back { transform: scaleX(-1); }
+.lotr-walk.followed .gollum { opacity: .8; }
+.lotr-walk .leg { stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 0; }
+.lotr-walk.go .leg { animation: lotr-step .42s ease-in-out infinite alternate; }
+.lotr-walk.go .leg + .leg { animation-direction: alternate-reverse; }
+@keyframes lotr-step { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+.lotr-end { position: absolute; right: 0; top: -36px; padding-right: 92px; font-style: italic; font-size: 1.15rem; color: var(--rubric); white-space: nowrap; opacity: 0; transition: opacity .8s .3s; }
+.lotr-road.over .lotr-end { opacity: 1; }
+[data-mode="lotr"] body.lotr-has-road { padding-bottom: 74px; }
+@media (max-width: 900px) {
+  .lotr-name { display: none; }
+  .lotr-name.here { display: block; }
+}
+
+.lotr-out { margin: 0; }
+.lotr-out button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.lotr-out button:hover { color: var(--rubric); }
+
+/* Opening */
+.lotr-intro { position: fixed; z-index: 100; inset: 0; background: #050302; cursor: pointer; }
+.lotr-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lotr-intro p { position: absolute; left: 0; right: 0; bottom: 13vh; margin: 0; padding: 0 20px; text-align: center; font: italic clamp(1.4rem, 3vw, 2.1rem)/1.3 Fell, Lora, Georgia, serif; color: #f0b45a; opacity: 0; }
+}
+
+@media print { .lotr-scene, .lotr-road, .lotr-out, .lotr-intro { display: none !important; } }
