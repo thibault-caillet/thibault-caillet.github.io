@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -358,6 +358,12 @@ table.reciproques td:nth-child(2),table.reciproques td:nth-child(3){white-space:
 @media (max-width:700px){ .reglages{grid-template-columns:1fr} .pile{height:210px;gap:1px} .axe-n{gap:1px;font-size:10px} }
 @media (prefers-reduced-motion:reduce){ .pile .col span{transition:none} }
 </style>
+<script>
+/* added by Site web: a page in the dark theme is printed in the light one */
+(() => { const root = document.documentElement; let theme;
+  addEventListener("beforeprint", () => { theme = root.dataset.theme; root.dataset.theme = "light"; });
+  addEventListener("afterprint", () => { root.dataset.theme = theme || "light"; }); })();
+</script>
 </head>
 <body>
 <noscript><p class="sans-js"><strong>Cette page ne s'affiche pas correctement ici.</strong> Ouvrez le fichier dans un navigateur (Chrome, Firefox, Safari, Edge) : sur téléphone, choisissez « Ouvrir avec » puis votre navigateur, au lieu de l'aperçu.</p></noscript>

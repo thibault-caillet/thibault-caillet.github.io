@@ -8,9 +8,9 @@
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
     if (saved === "dark" || saved === "light") root.dataset.theme = saved;
-  } catch (e) { /* storage blocked: light theme */ }
+  } catch (e) { /* storage blocked: theme of the page */ }
 
-  const isDark = () => root.dataset.theme === "dark"; // light unless the visitor chose otherwise
+  const isDark = () => root.dataset.theme === "dark"; // the page starts with the theme set in the editor
 
   document.addEventListener("DOMContentLoaded", () => {
     /* Announcements with a last day: gone the day after, even if the site was not generated again. */
