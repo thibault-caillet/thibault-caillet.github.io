@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lecture de notes</title>
+<meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piano">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="scale"><select id="scale" aria-label="Gamme"></select></div>
+    <button type="button" id="open">Réglages</button>
+  </header>
+  <main id="score"><svg role="img" aria-label="Notes à lire"></svg></main>
+  <div id="keys" class="keys"></div>
+</div>
+
+<dialog id="settings" aria-labelledby="title">
+  <div class="panel">
+    <div class="row head"><h1 id="title" tabindex="-1">Réglages</h1><button type="button" id="close">Fermer</button></div>
+
+    <div class="row">
+      <div id="l-staves">Portées</div>
+      <div class="choice" role="radiogroup" aria-labelledby="l-staves">
+        <label><input type="radio" name="staves" value="treble"><span data-clefs="gClef" role="img" aria-label="Clé de sol"></span></label>
+        <label><input type="radio" name="staves" value="bass"><span data-clefs="fClef" role="img" aria-label="Clé de fa"></span></label>
+        <label><input type="radio" name="staves" value="both"><span data-clefs="gClef fClef" role="img" aria-label="Les deux"></span></label>
+      </div>
+    </div>
+
+    <div class="row">
+      <div><span id="l-ledger">Lignes supplémentaires</span><small id="range"></small></div>
+      <div class="counter" role="group" aria-labelledby="l-ledger">
+        <button type="button" data-key="ledger" data-by="-1" aria-label="Moins">−</button><output id="ledger"></output><button type="button" data-key="ledger" data-by="1" aria-label="Plus">+</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div><span id="l-accidentals">Notes hors de la gamme</span><small>avec ♯, ♭ ou ♮ devant la note</small></div>
+      <div class="counter" role="group" aria-labelledby="l-accidentals">
+        <button type="button" data-key="accidentals" data-by="-10" aria-label="Moins">−</button><output id="accidentals"></output><button type="button" data-key="accidentals" data-by="10" aria-label="Plus">+</button>
+      </div>
+    </div>
+
+    <label class="row">
+      <span>Noms sur les touches</span>
+      <input type="checkbox" id="names" switch>
+    </label>
+
+    <div class="row wrap">
+      <div><span id="l-sound">Son</span><small id="sound-hint"></small></div>
+      <div class="choice" role="radiogroup" aria-labelledby="l-sound">
+        <label><input type="radio" name="sound" value="normal"><span>Normal</span></label>
+        <label><input type="radio" name="sound" value="always"><span>Toujours</span></label>
+        <label><input type="radio" name="sound" value="off"><span>Coupé</span></label>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>Notes ratées ou lentes<small id="missed"></small></div>
+      <button type="button" id="forget">Oublier</button>
+    </div>
+
+    <div class="row"><div>Sans réseau<small id="copy"></small></div></div>
+
+    <p class="credits">Son : Salamander Grand Piano, Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>), raccourci.
+      Symboles : Bravura, Steinberg (<a href="bravura-OFL.txt" target="_blank">OFL 1.1</a>).</p>
+  </div>
+</dialog>
+
+<script src="glyphs.js"></script>
+<script src="music.js"></script>
+<script src="score.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
