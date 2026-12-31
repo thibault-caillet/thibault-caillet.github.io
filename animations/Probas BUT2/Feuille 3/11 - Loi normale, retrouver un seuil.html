@@ -427,18 +427,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 11 · environ 11 minutes, plus les exercices et le QCM</div>
   <h1>Loi normale&nbsp;: retrouver un seuil, un délai, un écart-type</h1>
-  <p class="chapeau">Jusqu'ici, on partait d'une valeur pour trouver une probabilité. En gestion, c'est souvent l'inverse&nbsp;: on fixe le risque accepté, et on cherche le délai, le stock ou la précision qui convient.</p>
+  <p class="chapeau">Dans la page précédente, on connaissait une valeur et on cherchait une probabilité. Ici, c'est l'inverse&nbsp;: on connaît la probabilité et on cherche la valeur. Par exemple, combien de temps faut-il prévoir pour être à l'heure dans 95&nbsp;% des cas&nbsp;?</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Partir à l'heure</h2>
-<p>Un trajet dure 40 minutes en moyenne, avec un écart-type de 6 minutes (loi normale). Vous voulez arriver à l'heure dans 95&nbsp;% des cas.</p>
+<p>Vous avez un rendez-vous. La durée du trajet suit une loi normale. La moyenne est de 40 minutes et l'écart-type est de 6 minutes. Vous voulez arriver à l'heure dans 95&nbsp;% des cas.</p>
 <div class="qcm">
   <p class="question">Combien de temps avant le rendez-vous faut-il partir&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Vous seriez en retard une fois sur deux."><span>40 minutes</span></button>
-    <button type="button" data-v="non" data-r="Un écart-type de marge&nbsp;: à l&#x27;heure dans environ 84&nbsp;% des cas."><span>46 minutes</span></button>
+    <button type="button" data-v="non" data-r="40 minutes est la moyenne. Vous serez en retard une fois sur deux."><span>40 minutes</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la moyenne plus un écart-type. Vous serez à l&#x27;heure dans environ 84&nbsp;% des cas seulement."><span>46 minutes</span></button>
     <button type="button" data-v="ok" data-r="Oui&nbsp;: $40+1{,}645\times6\approx49{,}9$ minutes."><span>Environ 50 minutes</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -447,110 +447,110 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="23 (question 3)">
 <div class="num">2 · L'idée</div>
-<h2>Du risque au seuil</h2>
-<p>Choisissez la probabilité à garantir. Le seuil se déplace, et la marge se compte en écarts-types.</p>
+<h2>Trouver un seuil</h2>
+<p>Un <strong>seuil</strong> est une limite. Ici, c'est le temps qu'on prévoit pour le trajet. Choisissez la probabilité d'être à l'heure&nbsp;: le seuil se déplace. La marge est le temps qu'on ajoute à la moyenne.</p>
 <div class="scene">
 <svg class="graphe" id="g-seuil" role="img" aria-label="Densité normale et seuil garanti"></svg>
 <div class="mesure" id="m-seuil" aria-live="polite"></div>
-<div class="curseur"><label for="r-p">Probabilité garantie (%)</label><input id="r-p" type="range" min="50" max="99.5" step="0.5" value="95"><b id="v-r-p"></b></div>
+<div class="curseur"><label for="r-p">Probabilité d'être à l'heure (%)</label><input id="r-p" type="range" min="50" max="99.5" step="0.5" value="95"><b id="v-r-p"></b></div>
 <div class="curseur"><label for="r-s">Écart-type (min)</label><input id="r-s" type="range" min="2" max="12" step="1" value="6"><b id="v-r-s"></b></div>
 </div>
 <div class="encadre cle">
-<p>On cherche <span class="m">x</span> tel que <span class="m">\P(X\le x)=p\text{.}</span> On lit d'abord <span class="m">z</span> tel que <span class="m">\Phi(z)=p\text{,}</span> puis&nbsp;: <div class="md">x=\mu+z\,\sigma</div></p>
+<p>On connaît la probabilité <span class="m">p\text{,}</span> et on cherche <span class="m">x</span> pour que <span class="m">\P(X\le x)=p\text{.}</span> D'abord, on cherche <span class="m">z</span> dans la table, pour que <span class="m">\Phi(z)=p\text{.}</span> Ensuite, on calcule <span class="m">x</span>&nbsp;: <div class="md">x=\mu+z\,\sigma</div></p>
 </div>
 <div class="table-defile"><table class="loi"><tbody><tr><th>Φ(z)</th><td>0,90</td><td>0,95</td><td>0,975</td><td>0,99</td></tr><tr><th>z</th><td>1,282</td><td>1,645</td><td>1,960</td><td>2,326</td></tr></tbody></table></div>
-<p>Ces quatre valeurs reviennent sans cesse. Pour une probabilité <span class="m">p</span> inférieure à 0,5, <span class="m">z</span> est négatif&nbsp;: <span class="m">\Phi(-1{,}645)\approx0{,}05\text{.}</span></p>
+<p>On utilise très souvent ces quatre valeurs. Si la probabilité <span class="m">p</span> est plus petite que 0,5, alors <span class="m">z</span> est négatif. Par exemple, <span class="m">\Phi(-1{,}645)\approx0{,}05\text{.}</span></p>
 </section>
 
 <section class="bloc" id="methode" data-exercices="20 (questions 4 et 5), 21 (question 4), 22 (question 5) et 23">
 <div class="num">3 · La méthode</div>
-<h2>Une équation, toujours la même</h2>
+<h2>C'est toujours la même équation</h2>
 <div class="encadre">
 <ol>
-<li>Traduire la question en <span class="m">\P(X\le\dots)=p\text{.}</span> «&nbsp;Dépassé par 10&nbsp;%&nbsp;» veut dire <span class="m">p=0{,}90\text{.}</span></li>
-<li>Lire <span class="m">z</span> tel que <span class="m">\Phi(z)=p\text{,}</span> avec son signe.</li>
-<li>Écrire <span class="m">\frac{x-\mu}{\sigma}=z\text{,}</span> avec les nombres connus.</li>
-<li>Résoudre&nbsp;: <span class="m">x=\mu+z\sigma\text{,}</span> ou <span class="m">\sigma=\frac{x-\mu}{z}\text{.}</span></li>
-<li>Arrondir du côté prudent, et contrôler.</li>
+<li>Écrire la question sous la forme <span class="m">\P(X\le\dots)=p\text{.}</span> Par exemple, si 10&nbsp;% des valeurs sont plus grandes que le seuil, 90&nbsp;% sont plus petites, donc <span class="m">p=0{,}90\text{.}</span></li>
+<li>Chercher <span class="m">z</span> dans la table, pour que <span class="m">\Phi(z)=p\text{.}</span> Attention au signe de <span class="m">z\text{.}</span></li>
+<li>Écrire l'équation <span class="m">\frac{x-\mu}{\sigma}=z</span> avec les nombres de l'énoncé.</li>
+<li>Résoudre l'équation. On trouve <span class="m">x=\mu+z\sigma\text{.}</span> Si on cherche l'écart-type, on trouve <span class="m">\sigma=\frac{x-\mu}{z}\text{.}</span></li>
+<li>Arrondir du côté prudent (celui qui respecte la condition). Puis vérifier que le résultat est du bon côté de la moyenne.</li>
 </ol>
 </div>
 <div data-phi></div>
 <h3>Exemple 1 · Une prime pour les meilleurs (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Les ventes mensuelles d'un commercial, en milliers d'euros, suivent <span class="m">\mathcal{N}(80\,;10^2)\text{.}</span> On veut récompenser les 10&nbsp;% meilleurs. À partir de quel montant <span class="m">x</span>&nbsp;?</p>
+<p>Une entreprise a beaucoup de commerciaux. <span class="m">X</span> est le montant des ventes d'un commercial en un mois, en milliers d'euros. <span class="m">X</span> suit la loi <span class="m">\mathcal{N}(80\,;10^2)\text{.}</span> L'entreprise veut donner une prime aux 10&nbsp;% meilleurs commerciaux. À partir de quel montant <span class="m">x</span> faut-il donner la prime&nbsp;?</p>
 <div class="qcm">
-  <p class="question">Comment traduire la question&nbsp;?</p>
+  <p class="question">Quelle égalité faut-il écrire&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 10&nbsp;% au-dessus, donc 90&nbsp;% au-dessous."><span><span class="m">\P(X\le x)=0{,}90</span></span></button>
-    <button type="button" data-v="non" data-r="Ce seuil isolerait les 10&nbsp;% les &lt;strong&gt;moins&lt;/strong&gt; bons."><span><span class="m">\P(X\le x)=0{,}10</span></span></button>
-    <button type="button" data-v="non" data-r="Un pourcentage de personnes n&#x27;est pas un pourcentage de la moyenne."><span><span class="m">x=0{,}90\times80</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: 10&nbsp;% des commerciaux vendent plus que $x\text{,}$ donc 90&nbsp;% vendent moins."><span><span class="m">\P(X\le x)=0{,}90</span></span></button>
+    <button type="button" data-v="non" data-r="Avec cette égalité, 10&nbsp;% des commerciaux sont en dessous de $x\text{.}$ On trouve donc les 10&nbsp;% les &lt;strong&gt;moins&lt;/strong&gt; bons."><span><span class="m">\P(X\le x)=0{,}10</span></span></button>
+    <button type="button" data-v="non" data-r="90&nbsp;% des commerciaux, ce n&#x27;est pas 90&nbsp;% de la moyenne. Il ne faut pas multiplier 80 par 0,90."><span><span class="m">x=0{,}90\times80</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><span class="m">\Phi(z)=0{,}90</span> donne <span class="m">z\approx1{,}282\text{.}</span></p>
+<p>On cherche <span class="m">z</span> pour que <span class="m">\Phi(z)=0{,}90\text{.}</span> On trouve <span class="m">z\approx1{,}282\text{.}</span> On écrit l'équation&nbsp;:</p>
 <div class="md">\frac{x-80}{10}=1{,}282</div>
 </div>
 <div class="etape">
 <p>On multiplie les deux membres par 10, puis on ajoute 80 aux deux membres&nbsp;:</p>
 <div class="md">x=80+1{,}282\times10=92{,}82</div>
-<div data-rappel-equation><p>Ici, de <span class="m">\frac{x-80}{10}=1{,}282</span> à <span class="m">x</span>&nbsp;: multiplier les <strong>deux</strong> membres par 10, puis ajouter 80 aux <strong>deux</strong> membres.</p></div>
+<div data-rappel-equation><p>Ici, de <span class="m">\frac{x-80}{10}=1{,}282</span> à <span class="m">x</span>&nbsp;: on multiplie les <strong>deux</strong> membres par 10, puis on ajoute 80 aux <strong>deux</strong> membres.</p></div>
 </div>
 <div class="etape">
-<p>La prime se déclenche à partir d'environ 92 800&nbsp;€ de ventes. Contrôle&nbsp;: c'est bien au-dessus de la moyenne.</p>
+<p>Un commercial reçoit la prime s'il vend pour environ 92 800&nbsp;€ ou plus dans le mois. On peut vérifier&nbsp;: ce montant est bien plus grand que la moyenne (80&nbsp;000&nbsp;€).</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Une autonomie annoncée (à vous)</h3>
+<h3>Exemple 2 · La durée d'une batterie (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>L'autonomie d'une batterie, en minutes, suit <span class="m">\mathcal{N}(400\,;20^2)\text{.}</span> Le fabricant veut annoncer une durée que 95&nbsp;% des batteries dépassent.</p>
+<p><span class="m">X</span> est la durée d'une batterie, en minutes. <span class="m">X</span> suit la loi <span class="m">\mathcal{N}(400\,;20^2)\text{.}</span> Le fabricant veut écrire une durée <span class="m">x</span> sur la boîte. Il veut que 95&nbsp;% des batteries durent plus longtemps que <span class="m">x\text{.}</span></p>
 <div class="qcm">
-  <p class="question">Quelle équation&nbsp;?</p>
+  <p class="question">Quelle égalité faut-il écrire&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 5&nbsp;% seulement au-dessous."><span><span class="m">\P(X\le x)=0{,}05\text{,}</span> donc <span class="m">z\approx-1{,}645</span></span></button>
-    <button type="button" data-v="non" data-r="95&nbsp;% des batteries doivent être &lt;strong&gt;au-dessus&lt;/strong&gt; de $x\text{.}$"><span><span class="m">\P(X\le x)=0{,}95\text{,}</span> donc <span class="m">z\approx1{,}645</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: seulement 5&nbsp;% des batteries durent moins longtemps que $x\text{.}$"><span><span class="m">\P(X\le x)=0{,}05\text{,}</span> donc <span class="m">z\approx-1{,}645</span></span></button>
+    <button type="button" data-v="non" data-r="Avec cette égalité, 95&nbsp;% des batteries durent &lt;strong&gt;moins&lt;/strong&gt; longtemps que $x\text{.}$ On veut l&#x27;inverse."><span><span class="m">\P(X\le x)=0{,}95\text{,}</span> donc <span class="m">z\approx1{,}645</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="367.1" data-ok="Exact&nbsp;: $400-1{,}645\times20=367{,}1\text{.}$ Il annoncera 365 minutes, par prudence." data-non="$x=\mu+z\sigma$ avec un $z$ négatif." data-aide="$400-1{,}645\times20\text{.}$">
-  <p class="question">Quelle durée annoncer, en minutes&nbsp;?</p>
+<div class="saisie" data-reponse="367.1" data-ok="Exact&nbsp;: $400-1{,}645\times20=367{,}1\text{.}$ Le fabricant peut écrire 365 minutes sur la boîte, pour être prudent." data-non="Calculez $x=\mu+z\sigma$ avec $\mu=400\text{,}$ $\sigma=20$ et $z=-1{,}645\text{.}$" data-aide="$400-1{,}645\times20\text{.}$">
+  <p class="question">Quelle durée <span class="m">x</span> trouvez-vous, en minutes&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">x=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 3 · Quelle précision faut-il&nbsp;?</h3>
+<h3>Exemple 3 · Trouver l'écart-type</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une machine verse 500 ml en moyenne. La norme impose que 1&nbsp;% des bouteilles au plus contienne moins de 490 ml. Quel écart-type faut-il&nbsp;?</p>
+<p>Une machine remplit des bouteilles. La quantité <span class="m">X</span> dans une bouteille suit une loi normale. La moyenne est de 500 ml. Il faut respecter une règle&nbsp;: au maximum 1&nbsp;% des bouteilles peuvent contenir moins de 490 ml. Quel est le plus grand écart-type possible&nbsp;?</p>
 <div class="md">\P(X\le490)=0{,}01</div>
-<p>donc <span class="m">z\approx-2{,}326\text{.}</span></p>
+<p>On trouve <span class="m">z\approx-2{,}326\text{.}</span> On écrit l'équation&nbsp;:</p>
 </div>
 <div class="etape">
 <div class="md">\frac{490-500}{\sigma}=-2{,}326</div>
 <div class="qcm">
   <p class="question">Que vaut <span class="m">\sigma</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: un écart-type est positif, les deux signes se simplifient."><span><span class="m">\frac{-10}{-2{,}326}\approx4{,}3</span> ml</span></button>
-    <button type="button" data-v="non" data-r="$\sigma$ est au dénominateur&nbsp;: on divise par $z\text{.}$"><span><span class="m">-10\times(-2{,}326)=23{,}26</span> ml</span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est l&#x27;inverse."><span><span class="m">\frac{2{,}326}{10}\approx0{,}23</span> ml</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on divise $-10$ par $-2{,}326\text{.}$ Un nombre négatif divisé par un nombre négatif donne un nombre positif."><span><span class="m">\frac{-10}{-2{,}326}\approx4{,}3</span> ml</span></button>
+    <button type="button" data-v="non" data-r="$\sigma$ est en bas de la fraction. Il faut diviser par $z\text{,}$ pas multiplier."><span><span class="m">-10\times(-2{,}326)=23{,}26</span> ml</span></button>
+    <button type="button" data-v="non" data-r="La fraction est à l&#x27;envers."><span><span class="m">\frac{2{,}326}{10}\approx0{,}23</span> ml</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>La machine doit être réglée avec un écart-type d'au plus 4,29 ml (on arrondit vers le bas, par prudence).</p>
+<p>L'écart-type de la machine doit être de 4,29 ml au maximum. On arrondit vers le bas, pour être sûr de respecter la règle.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Un intervalle centré</h3>
-<p>Pour garder 95&nbsp;% des valeurs autour de la moyenne, il reste 2,5&nbsp;% de chaque côté&nbsp;: on lit <span class="m">\Phi(z)=0{,}975\text{,}</span> soit <span class="m">z=1{,}96\text{.}</span> L'intervalle est <span class="m">[\mu-1{,}96\,\sigma\,;\mu+1{,}96\,\sigma]\text{.}</span></p>
+<h3>Un intervalle centré sur la moyenne</h3>
+<p>On cherche un intervalle avec 95&nbsp;% des valeurs et la moyenne au milieu. Il reste 5&nbsp;% des valeurs à l'extérieur, donc 2,5&nbsp;% de chaque côté. À gauche de la borne du haut, il y a 95&nbsp;+&nbsp;2,5&nbsp;=&nbsp;97,5&nbsp;% des valeurs. On cherche donc <span class="m">z</span> pour que <span class="m">\Phi(z)=0{,}975</span>&nbsp;: c'est <span class="m">z=1{,}96\text{.}</span> L'intervalle est <span class="m">[\mu-1{,}96\,\sigma\,;\mu+1{,}96\,\sigma]\text{.}</span></p>
 </section>
 
 <section class="bloc" id="pieges" data-exercices="23">
@@ -559,23 +559,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · <span class="m">X\sim\mathcal{N}(30\,;5^2)\text{,}</span> seuil dépassé par 5&nbsp;% des valeurs</div>
+  <div class="titre">Copie A · <span class="m">X\sim\mathcal{N}(30\,;5^2)\text{.}</span> On cherche le seuil <span class="m">x</span> pour que 5&nbsp;% des valeurs soient plus grandes que <span class="m">x</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X\le x)=0{,}95</span></button>
-  <button type="button" class="ligne" data-faux="On cherche 0,95 &lt;strong&gt;dans&lt;/strong&gt; la table, pas dans la marge&nbsp;: $\Phi(z)=0{,}95$ donne $z\approx1{,}645\text{.}$"><span class="m">z=\Phi(0{,}95)\approx0{,}8289</span></button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: $30+1{,}645\times5\approx38{,}23\text{.}$">Le seuil sera au-dessus de 30</button>
+  <button type="button" class="ligne" data-faux="0,95 est la probabilité. Il faut chercher 0,95 &lt;strong&gt;dans les cases&lt;/strong&gt; de la table, puis lire $z$ au bord. Si $\Phi(z)=0{,}95\text{,}$ alors $z\approx1{,}645\text{.}$"><span class="m">z=\Phi(0{,}95)\approx0{,}8289</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $30+1{,}645\times5\approx38{,}23\text{.}$">Le seuil est plus grand que 30</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · <span class="m">X\sim\mathcal{N}(200\,;10^2)\text{,}</span> durée dépassée dans 99&nbsp;% des cas</div>
+  <div class="titre">Copie B · <span class="m">X\sim\mathcal{N}(200\,;10^2)\text{.}</span> On cherche la durée <span class="m">x</span> pour que <span class="m">X</span> soit plus grand que <span class="m">x</span> dans 99&nbsp;% des cas</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X\le x)=0{,}01</span></button>
-  <button type="button" class="ligne" data-faux="Le seuil doit être &lt;strong&gt;sous&lt;/strong&gt; la moyenne&nbsp;: $z\approx-2{,}326$ et $x=176{,}74\text{.}$"><span class="m">x=200+2{,}326\times10=223{,}26</span></button>
-  <button type="button" class="ligne" data-r="Juste.">La plupart des valeurs dépassent ce seuil</button>
+  <button type="button" class="ligne" data-faux="Presque toutes les valeurs doivent être plus grandes que $x\text{.}$ Le seuil doit donc être plus &lt;strong&gt;petit&lt;/strong&gt; que la moyenne&nbsp;: $z\approx-2{,}326$ et $x=176{,}74\text{.}$"><span class="m">x=200+2{,}326\times10=223{,}26</span></button>
+  <button type="button" class="ligne" data-r="Juste.">Presque toutes les valeurs sont plus grandes que ce seuil</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Intervalle centré contenant 90&nbsp;% des valeurs</div>
+  <div class="titre">Copie C · On cherche l'intervalle centré sur la moyenne qui contient 90&nbsp;% des valeurs</div>
   <button type="button" class="ligne" data-r="Juste.">Il reste 5&nbsp;% de chaque côté</button>
-  <button type="button" class="ligne" data-faux="À gauche de la borne supérieure, il y a $90+5=95$&nbsp;%&nbsp;: $z\approx1{,}645\text{.}$">On lit <span class="m">\Phi(z)=0{,}90\text{,}</span> soit <span class="m">z\approx1{,}282</span></button>
+  <button type="button" class="ligne" data-faux="À gauche de la borne du haut, il y a $90+5=95$&nbsp;% des valeurs. Il faut donc $\Phi(z)=0{,}95\text{,}$ et $z\approx1{,}645\text{.}$">On cherche <span class="m">\Phi(z)=0{,}90\text{,}</span> donc <span class="m">z\approx1{,}282</span></button>
   <button type="button" class="ligne" data-r="Juste.">L'intervalle est symétrique autour de <span class="m">\mu</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -585,7 +585,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="20 (questions 4 et 5), 22 (question 5) et 23">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un seuil, un délai ou un écart-type à trouver. Écrivez l'équation avant de calculer.</p>
+<p>Il faut trouver un seuil ou un écart-type. Écrivez l'équation avant de calculer. Vous pouvez utiliser la table ci-dessous.</p>
 <div data-phi></div>
 <div class="scene exo" id="exo"></div>
 </section>
@@ -595,11 +595,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Traduire en <span class="m">\P(X\le x)=p\text{,}</span> puis lire <span class="m">z</span> tel que <span class="m">\Phi(z)=p\text{.}</span></li>
-<li><span class="m">x=\mu+z\,\sigma\text{,}</span> avec <span class="m">z</span> négatif si <span class="m">p</span> est inférieur à 0,5.</li>
-<li><span class="m">\sigma=\frac{x-\mu}{z}</span> quand on cherche la précision.</li>
-<li>Intervalle centré à 95&nbsp;%&nbsp;: <span class="m">z=1{,}96\text{.}</span></li>
-<li>Arrondir du côté prudent&nbsp;: un délai garanti vers le haut, un écart-type maximal vers le bas.</li>
+<li>On écrit la question sous la forme <span class="m">\P(X\le x)=p\text{.}</span> Puis on cherche <span class="m">z</span> pour que <span class="m">\Phi(z)=p\text{.}</span></li>
+<li>On calcule <span class="m">x=\mu+z\,\sigma\text{.}</span> Si <span class="m">p</span> est plus petit que 0,5, <span class="m">z</span> est négatif.</li>
+<li>Si on cherche l'écart-type, on calcule <span class="m">\sigma=\frac{x-\mu}{z}\text{.}</span></li>
+<li>Pour un intervalle centré qui contient 95&nbsp;% des valeurs, on utilise <span class="m">z=1{,}96\text{.}</span></li>
+<li>On arrondit du côté prudent. Un temps à prévoir s'arrondit vers le haut. Un écart-type maximal s'arrondit vers le bas.</li>
 </ol>
 </div>
 <div class="suite">
@@ -740,7 +740,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -809,7 +809,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -894,7 +894,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1047,7 +1047,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1092,12 +1092,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1466,9 +1466,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1599,10 +1599,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1984,48 +1984,48 @@ const PAGE = "pr3n11";
   function dessiner() {
     const p = +rp.value / 100, s = +rs.value, z = zDe(p), x = m + z * s; $("#v-r-p").textContent = fr(+rp.value); $("#v-r-s").textContent = s;
     aireD($("#g-seuil"), t => phiD((t - m) / s) / s, {xmin: 5, xmax: 75, ymax: Math.max(.07, .5 / s), a: 5, b: x, pasX: 10, nomX: "min", marques: [[m, "μ"]]});
-    $("#m-seuil").innerHTML = tex(`x=40+${p4(z, 3)}\\times${s}${eg(x, 1)}`, true) + avecMaths(`Marge : ${fr(rond(z * s, 1), 1)} min. ` + (p > .985 ? "Les derniers pour cent coûtent cher : la marge augmente de plus en plus vite." : s < 5 ? "Un trajet plus régulier demande moins de marge." : "Réduire l'écart-type réduit aussi la marge."));
+    $("#m-seuil").innerHTML = tex(`x=40+${p4(z, 3)}\\times${s}${eg(x, 1)}`, true) + avecMaths(`La marge est de ${fr(rond(z * s, 1), 1)} min. ` + (p > .985 ? "Quand on s'approche de 100 %, la marge augmente de plus en plus vite." : s < 5 ? "L'écart-type est petit : la durée du trajet change peu, donc la marge est petite." : "Si l'écart-type est plus petit, la marge est plus petite aussi."));
   }
   [rp, rs].forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
 })();
 
 /* ================= Générateur ================= */
 const ZQ = [[.9, 1.282], [.95, 1.645], [.975, 1.96], [.99, 2.326]];
-const SE = [["Le délai $X$ de traitement d'un dossier", "heures"], ["La demande hebdomadaire $X$ d'un produit", "unités"], ["La durée $X$ d'une intervention", "minutes"]];
+const SE = [["$X$ est le temps pour traiter un dossier", "minutes"], ["$X$ est la quantité d'un produit vendue en une semaine", "unités"], ["$X$ est la durée d'une réparation", "minutes"]];
 const pcs = p => fr(rond(100 * p, 2)) + " %", pz = z => p4(z, 3);
 function tirerSeuil() {
   const [p, z] = choisir(ZQ), s = choisir([4, 5, 8, 10, 15, 20]), m = s * alea(8, 20), [q, u] = choisir(SE), type = alea(0, 3), D = `On donne $\\Phi(${pz(z)})\\approx${p4(p)}$.`;
-  const lire = (c, neg) => pas("quelle valeur de $z$ ?", [`$${neg ? "-" : ""}${pz(z)}$`, neg ? "Oui : probabilité inférieure à 0,5, donc $z$ négatif." : "Oui."], c, [[`$${neg ? "" : "-"}${pz(z)}$`, neg ? "Le seuil est sous la moyenne." : "Le seuil est au-dessus de la moyenne."], [`$${p4(neg ? 1 - p : p)}$`, "C'est la probabilité : on cherche le $z$ correspondant."]], `z=${neg ? "-" : ""}${pz(z)}`, "\\text{Table à l'envers}");
+  const lire = (c, neg) => pas("quelle est la valeur de $z$ ?", [`$${neg ? "-" : ""}${pz(z)}$`, neg ? "Oui : la probabilité est plus petite que 0,5, donc $z$ est négatif." : "Oui."], c, [[`$${neg ? "" : "-"}${pz(z)}$`, neg ? "Le seuil est plus petit que la moyenne : $z$ doit être négatif." : "Le seuil est plus grand que la moyenne : $z$ doit être positif."], [`$${p4(neg ? 1 - p : p)}$`, "C'est la probabilité. On cherche $z$."]], `z=${neg ? "-" : ""}${pz(z)}`, "\\text{Table à l'envers}");
   if (type === 0) { const x = m + z * s;
-    return { consigne: `${q}, en ${u}, suit $\\mathcal{N}(${m}\\,;${s}^2)$. Quel seuil n'est dépassé que dans ${pcs(1 - p)} des cas ? ${D}`, empile: true, depart: `\\P(X>x)=${p4(1 - p)}`, brut: {val: x, calc: s * (m / s + z), phi: [x, m, s, p]},
-      etapes: [pas("comment écrire la condition avec $\\P(X\\le x)$ ?", [`$\\P(X\\le x)=${p4(p)}$`, "Oui."], "Aire à gauche = 1 − aire à droite.", [[`$\\P(X\\le x)=${p4(1 - p)}$`, `C'est la part <strong>au-dessus</strong> du seuil.`], [`$\\P(X\\le${m})=${p4(p)}$`, "Le seuil $x$ est l'inconnue, ce n'est pas la moyenne."]], `\\P(X\\le x)=${p4(p)}`, "\\text{Traduire}"), lire(`$\\Phi(z)=${p4(p)}$.`, false), pas("quelle équation ?", [`$\\frac{x-${m}}{${s}}=${pz(z)}$`, "Oui : on multiplie les deux membres par $\\sigma$, puis on ajoute $\\mu$."], "$z=\\frac{x-\\mu}{\\sigma}$.", [[`$\\frac{x-${m}}{${s}^2}=${pz(z)}$`, "On divise par l'écart-type."], [`$\\frac{${m}-x}{${s}}=${pz(z)}$`, "C'est $x-\\mu$ au numérateur."]], `x=${m}+${pz(z)}\\times${s}`, "\\text{Résoudre}")],
-      final: {question: "Quel est le seuil, arrondi à $10^{-2}$ ?", options: choixP(x, [[m - z * s, "Le seuil est au-dessus de la moyenne."], [m + p * s, "On multiplie par $z$, pas par la probabilité."], [m + z * s * s, "On multiplie par l'écart-type, pas par la variance."], [m * p, "Une probabilité n'est pas un pourcentage de la moyenne."]], 2)}, verif: `$x${eg(x, 2)}$ ${u}.` }; }
+    return { consigne: `${q}, en ${u}. $X$ suit la loi $\\mathcal{N}(${m}\\,;${s}^2)$. On cherche un seuil $x$. $X$ doit être plus grand que $x$ dans ${pcs(1 - p)} des cas seulement. Que vaut $x$ ? ${D}`, empile: true, depart: `\\P(X>x)=${p4(1 - p)}`, brut: {val: x, calc: s * (m / s + z), phi: [x, m, s, p]},
+      etapes: [pas("quelle égalité faut-il écrire avec $\\P(X\\le x)$ ?", [`$\\P(X\\le x)=${p4(p)}$`, "Oui."], "L'aire à gauche est égale à 1 moins l'aire à droite.", [[`$\\P(X\\le x)=${p4(1 - p)}$`, `${pcs(1 - p)}, c'est la part des valeurs <strong>plus grandes</strong> que $x$.`], [`$\\P(X\\le${m})=${p4(p)}$`, `${m} est la moyenne. On cherche le seuil $x$.`]], `\\P(X\\le x)=${p4(p)}`, "\\text{Traduire}"), lire(`Cherchez $z$ pour que $\\Phi(z)=${p4(p)}$.`, false), pas("quelle équation faut-il écrire ?", [`$\\frac{x-${m}}{${s}}=${pz(z)}$`, "Oui : on multiplie les deux membres par $\\sigma$, puis on ajoute $\\mu$."], "La formule est $z=\\frac{x-\\mu}{\\sigma}$.", [[`$\\frac{x-${m}}{${s}^2}=${pz(z)}$`, "Il faut diviser par l'écart-type, pas par la variance."], [`$\\frac{${m}-x}{${s}}=${pz(z)}$`, "La soustraction est à l'envers. Il faut écrire $x-\\mu$."]], `x=${m}+${pz(z)}\\times${s}`, "\\text{Résoudre}")],
+      final: {question: "Quel est le seuil, arrondi à $10^{-2}$ ?", options: choixP(x, [[m - z * s, "Le seuil doit être plus grand que la moyenne."], [m + p * s, "Il faut multiplier l'écart-type par $z$, pas par la probabilité."], [m + z * s * s, "Il faut multiplier $z$ par l'écart-type, pas par la variance."], [m * p, "Il ne faut pas multiplier la moyenne par la probabilité."]], 2)}, verif: `$x${eg(x, 2)}$ ${u}.` }; }
   if (type === 1) { const x = m - z * s;
-    return { consigne: `${q}, en ${u}, suit $\\mathcal{N}(${m}\\,;${s}^2)$. Quelle valeur est dépassée dans ${pcs(p)} des cas ? ${D}`, empile: true, depart: `\\P(X>x)=${p4(p)}`, brut: {val: x, calc: s * (m / s - z), phi: [x, m, s, 1 - p]},
-      etapes: [pas("comment écrire la condition avec $\\P(X\\le x)$ ?", [`$\\P(X\\le x)=${p4(1 - p)}$`, "Oui : le seuil est bas."], "Aire à gauche = 1 − aire à droite.", [[`$\\P(X\\le x)=${p4(p)}$`, `Il faut ${pcs(p)} des valeurs <strong>au-dessus</strong>.`], [`$\\P(X\\le${m})=${p4(1 - p)}$`, "Le seuil $x$ est l'inconnue, ce n'est pas la moyenne."]], `\\P(X\\le x)=${p4(1 - p)}`, "\\text{Traduire}"), lire("Par symétrie, $\\Phi(-z)=1-\\Phi(z)$.", true), pas("quelle équation ?", [`$\\frac{x-${m}}{${s}}=-${pz(z)}$`, "Oui."], "$z=\\frac{x-\\mu}{\\sigma}$, avec le signe.", [[`$\\frac{x-${m}}{${s}}=${pz(z)}$`, "Attention au signe de $z$."], [`$\\frac{x-${m}}{${s}^2}=-${pz(z)}$`, "On divise par l'écart-type."]], `x=${m}-${pz(z)}\\times${s}`, "\\text{Résoudre}")],
-      final: {question: "Quelle est cette valeur, arrondie à $10^{-2}$ ?", options: choixP(x, [[m + z * s, "Elle doit être sous la moyenne."], [m - p * s, "On multiplie par $z$, pas par la probabilité."], [m * (1 - p), "Une probabilité n'est pas un pourcentage de la moyenne."]], 2)}, verif: `$x${eg(x, 2)}$ ${u}.` }; }
+    return { consigne: `${q}, en ${u}. $X$ suit la loi $\\mathcal{N}(${m}\\,;${s}^2)$. On cherche une valeur $x$. $X$ doit être plus grand que $x$ dans ${pcs(p)} des cas. Que vaut $x$ ? ${D}`, empile: true, depart: `\\P(X>x)=${p4(p)}`, brut: {val: x, calc: s * (m / s - z), phi: [x, m, s, 1 - p]},
+      etapes: [pas("quelle égalité faut-il écrire avec $\\P(X\\le x)$ ?", [`$\\P(X\\le x)=${p4(1 - p)}$`, "Oui : peu de valeurs sont plus petites que $x$."], "L'aire à gauche est égale à 1 moins l'aire à droite.", [[`$\\P(X\\le x)=${p4(p)}$`, `${pcs(p)} des valeurs doivent être <strong>plus grandes</strong> que $x$, pas plus petites.`], [`$\\P(X\\le${m})=${p4(1 - p)}$`, `${m} est la moyenne. On cherche la valeur $x$.`]], `\\P(X\\le x)=${p4(1 - p)}`, "\\text{Traduire}"), lire("La courbe est symétrique : $\\Phi(-z)=1-\\Phi(z)$.", true), pas("quelle équation faut-il écrire ?", [`$\\frac{x-${m}}{${s}}=-${pz(z)}$`, "Oui."], "La formule est $z=\\frac{x-\\mu}{\\sigma}$. Attention : ici, $z$ est négatif.", [[`$\\frac{x-${m}}{${s}}=${pz(z)}$`, "On a oublié le signe moins : $z$ est négatif."], [`$\\frac{x-${m}}{${s}^2}=-${pz(z)}$`, "Il faut diviser par l'écart-type, pas par la variance."]], `x=${m}-${pz(z)}\\times${s}`, "\\text{Résoudre}")],
+      final: {question: "Quelle est cette valeur, arrondie à $10^{-2}$ ?", options: choixP(x, [[m + z * s, "Cette valeur doit être plus petite que la moyenne."], [m - p * s, "Il faut multiplier l'écart-type par $z$, pas par la probabilité."], [m * (1 - p), "Il ne faut pas multiplier la moyenne par une probabilité."]], 2)}, verif: `$x${eg(x, 2)}$ ${u}.` }; }
   if (type === 2) { const e = alea(2, 12) * 2, g = m + e, x = e / z;
-    return { consigne: `${q}, en ${u}, suit une loi normale de moyenne ${m}. On veut que ${g} ${u} ne soient dépassées que dans ${pcs(1 - p)} des cas. Quel écart-type faut-il ? ${D}`, empile: true, depart: `\\P(X\\le${g})=${p4(p)}`, brut: {val: x, calc: 1 / (z / e), phi: [g, m, x, p]},
-      etapes: [lire(`$\\Phi(z)=${p4(p)}$.`, false), pas("quelle équation ?", [`$\\frac{${g}-${m}}{\\sigma}=${pz(z)}$`, "Oui : cette fois, l'inconnue est $\\sigma$."], "$z=\\frac{x-\\mu}{\\sigma}$.", [[`$\\frac{${g}-${m}}{\\sigma^2}=${pz(z)}$`, "On divise par l'écart-type."], [`$(${g}-${m})\\,\\sigma=${pz(z)}$`, "$\\sigma$ est au dénominateur."]], `\\dfrac{${e}}{\\sigma}=${pz(z)}`, "\\text{Équation}"), pas("comment isoler $\\sigma$ ?", [`$\\sigma=\\frac{${e}}{${pz(z)}}$`, `Oui : on multiplie les deux membres par $\\sigma$, puis on les divise par ${pz(z).replace("{,}", ",")}.`], "Multipliez d'abord les deux membres par $\\sigma$.", [[`$\\sigma=${e}\\times${pz(z)}$`, "On divise par $z$."], [`$\\sigma=\\frac{${pz(z)}}{${e}}$`, "La fraction est inversée."]], `\\sigma=\\dfrac{${e}}{${pz(z)}}`, "\\text{Isoler}")],
-      final: {question: "Que vaut $\\sigma$, arrondi à $10^{-2}$ ?", options: choixP(x, [[e * z, "On divise par $z$."], [z / e, "La fraction est inversée."], [e / p, "On divise par $z$, pas par la probabilité."]], 2)}, verif: `$\\sigma${eg(x, 2)}$. Plus l'exigence est forte, plus $\\sigma$ doit être petit.` }; }
+    return { consigne: `${q}, en ${u}. $X$ suit une loi normale de moyenne ${m}. On veut que $X$ soit plus grand que ${g} dans ${pcs(1 - p)} des cas seulement. Quel écart-type $\\sigma$ faut-il ? ${D}`, empile: true, depart: `\\P(X\\le${g})=${p4(p)}`, brut: {val: x, calc: 1 / (z / e), phi: [g, m, x, p]},
+      etapes: [lire(`Cherchez $z$ pour que $\\Phi(z)=${p4(p)}$.`, false), pas("quelle équation faut-il écrire ?", [`$\\frac{${g}-${m}}{\\sigma}=${pz(z)}$`, "Oui : ici, on cherche $\\sigma$."], "La formule est $z=\\frac{x-\\mu}{\\sigma}$.", [[`$\\frac{${g}-${m}}{\\sigma^2}=${pz(z)}$`, "Il faut diviser par $\\sigma$, pas par $\\sigma^2$."], [`$(${g}-${m})\\,\\sigma=${pz(z)}$`, "Il faut diviser par $\\sigma$, pas multiplier."]], `\\dfrac{${e}}{\\sigma}=${pz(z)}`, "\\text{Équation}"), pas("comment isoler $\\sigma$ ?", [`$\\sigma=\\frac{${e}}{${pz(z)}}$`, `Oui : on multiplie les deux membres par $\\sigma$, puis on les divise par ${pz(z).replace("{,}", ",")}.`], "Multipliez d'abord les deux membres par $\\sigma$.", [[`$\\sigma=${e}\\times${pz(z)}$`, "Il faut diviser par $z$, pas multiplier."], [`$\\sigma=\\frac{${pz(z)}}{${e}}$`, "La fraction est à l'envers."]], `\\sigma=\\dfrac{${e}}{${pz(z)}}`, "\\text{Isoler}")],
+      final: {question: "Que vaut $\\sigma$, arrondi à $10^{-2}$ ?", options: choixP(x, [[e * z, "Il faut diviser par $z$, pas multiplier."], [z / e, "La fraction est à l'envers."], [e / p, "Il faut diviser par $z$, pas par la probabilité."]], 2)}, verif: `$\\sigma${eg(x, 2)}$. Si on veut encore moins de valeurs plus grandes que ${g}, il faut un $\\sigma$ plus petit.` }; }
   const c = [[.8, 1.282], [.9, 1.645], [.95, 1.96], [.98, 2.326]].find(t => t[1] === z)[0], x = m + z * s;
-  return { consigne: `${q}, en ${u}, suit $\\mathcal{N}(${m}\\,;${s}^2)$. Quelle est la borne <strong>supérieure</strong> de l'intervalle centré sur la moyenne qui contient ${pcs(c)} des valeurs ? ${D}`, empile: true, depart: `\\P(\\mu-z\\sigma\\le X\\le\\mu+z\\sigma)=${p4(c)}`, brut: {val: x, calc: s * (m / s + z), phi: [x, m, s, p]},
-    etapes: [pas("quelle part reste-t-il de chaque côté ?", [pcs((1 - c) / 2), "Oui, par symétrie."], "Partagez ce qui est en dehors en deux.", [[pcs(1 - c), "C'est la part des deux côtés réunis."], [pcs(c / 2), "C'est la moitié de la part intérieure."]], `\\P(X\\le x)=${p4(c)}+${p4((1 - c) / 2)}=${p4(p)}`, "\\text{Aire à gauche}"), lire(`$\\Phi(z)=${p4(p)}$.`, false)],
-    final: {question: "Quelle est la borne supérieure, arrondie à $10^{-2}$ ?", options: choixP(x, [[m - z * s, "C'est la borne inférieure."], [m + c * s, "On multiplie par $z$, pas par la probabilité."], [m + z, "La marge vaut $z\\,\\sigma$."]], 2)}, verif: `Intervalle : de $${p4(m - z * s, 2)}$ à $${p4(x, 2)}$.` };
+  return { consigne: `${q}, en ${u}. $X$ suit la loi $\\mathcal{N}(${m}\\,;${s}^2)$. Un intervalle est centré sur la moyenne. Il contient ${pcs(c)} des valeurs. Quelle est sa borne <strong>supérieure</strong> (la plus grande) ? ${D}`, empile: true, depart: `\\P(\\mu-z\\sigma\\le X\\le\\mu+z\\sigma)=${p4(c)}`, brut: {val: x, calc: s * (m / s + z), phi: [x, m, s, p]},
+    etapes: [pas("quel pourcentage des valeurs reste-t-il de chaque côté de l'intervalle ?", [pcs((1 - c) / 2), "Oui : on partage ce qui reste en deux parts égales."], `${pcs(c)} des valeurs sont dans l'intervalle. Combien reste-t-il à l'extérieur ? Divisez par 2.`, [[pcs(1 - c), "C'est le total des deux côtés. Il faut diviser par 2."], [pcs(c / 2), "C'est la moitié de l'intérieur. On cherche ce qui est à l'extérieur."]], `\\P(X\\le x)=${p4(c)}+${p4((1 - c) / 2)}=${p4(p)}`, "\\text{Aire à gauche}"), lire(`Cherchez $z$ pour que $\\Phi(z)=${p4(p)}$.`, false)],
+    final: {question: "Quelle est la borne supérieure, arrondie à $10^{-2}$ ?", options: choixP(x, [[m - z * s, "C'est la borne inférieure."], [m + c * s, "Il faut multiplier l'écart-type par $z$, pas par la probabilité."], [m + z, "Il faut ajouter $z\\,\\sigma$, pas seulement $z$."]], 2)}, verif: `L'intervalle va de $${p4(m - z * s, 2)}$ à $${p4(x, 2)}$.` };
 }
 guide(tirerSeuil, "les exercices 20, 22 et 23 de la feuille 3");
 
 /* ================= QCM final ================= */
 const gz = () => { const [p, z] = choisir(ZQ), s = choisir([4, 5, 10, 20]), m = s * alea(8, 20); return {p, z, s, m, D: ` On donne $\\Phi(${pz(z)})\\approx${p4(p)}$.`}; };
 qcmP([
-  () => { const {p, z, s, m, D} = gz(); return qNum({d: 2, enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Trouvez $x$ tel que $\\P(X\\le x)=${p4(p)}$.` + D, juste: m + z * s, calcul: s * (z + m / s), faux: [[m - z * s, "La probabilité dépasse 0,5 : $x$ est au-dessus de la moyenne."], [m + p * s, "On multiplie par $z$."], [m * p, "Une probabilité n'est pas un pourcentage de la moyenne."]], corr: `<p>$${m}+${pz(z)}\\times${s}${eg(m + z * s, 2)}$.</p>`}); },
-  () => { const {p, z, s, m, D} = gz(); return qNum({d: 2, enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Quelle valeur est dépassée dans ${pcs(p)} des cas ?` + D, juste: m - z * s, calcul: s * (m / s - z), faux: [[m + z * s, "La plupart des valeurs doivent être au-dessus : le seuil est bas."], [m - p * s, "On multiplie par $z$."], [m - z, "La marge vaut $z\\,\\sigma$."]], corr: `<p>$\\P(X\\le x)=${p4(1 - p)}$, donc $x=${m}-${pz(z)}\\times${s}${eg(m - z * s, 2)}$.</p>`}); },
-  () => { const {p, z, D} = gz(), e = alea(3, 15); return qNum({d: 2, enonce: `Une durée suit une loi normale de moyenne 60. On veut $\\P(X\\le${60 + e})=${p4(p)}$. Quel écart-type faut-il ?` + D, juste: e / z, calcul: 1 / (z / e), faux: [[e * z, "On divise par $z$."], [z / e, "La fraction est inversée."], [e, "Cela donnerait $z=1$."]], corr: `<p>$\\dfrac{${e}}{\\sigma}=${pz(z)}$, donc $\\sigma=\\dfrac{${e}}{${pz(z)}}${eg(e / z, 2)}$.</p>`}); },
-  () => { const {p} = gz(); return qTexte(`Un délai garanti ne doit être dépassé que dans ${pcs(1 - p)} des cas. Quelle égalité écrire ?`, `$\\P(X\\le x)=${p4(p)}$`, [[`$\\P(X\\le x)=${p4(1 - p)}$`, "C'est la part de livraisons au-delà du délai."], [`$\\P(X=x)=${p4(1 - p)}$`, "Pour une loi continue, cette probabilité est nulle."], [`$\\P(X>x)=${p4(p)}$`, "Le délai serait presque toujours dépassé."]], `<p>Dépassé dans ${pcs(1 - p)} des cas : respecté dans ${pcs(p)} des cas.</p>`); },
-  () => { const s = choisir([5, 10, 20]), m = 100; return qTexte(`$X\\sim\\mathcal{N}(100\\,;${s}^2)$. Quel intervalle centré contient 95 % des valeurs ? On donne $\\Phi(1{,}96)\\approx0{,}975$ et $\\Phi(1{,}645)\\approx0{,}95$.`, `$[${p4(m - 1.96 * s, 2)}\\,;${p4(m + 1.96 * s, 2)}]$`, [[`$[${p4(m - 1.645 * s, 2)}\\,;${p4(m + 1.645 * s, 2)}]$`, "Avec 1,645, il reste 5 % de chaque côté : l'intervalle contient 90 %."], [`$[${p4(m - s, 2)}\\,;${p4(m + s, 2)}]$`, "Un écart-type de chaque côté : environ 68 %."], [`$[0\\,;${p4(m + 1.96 * s, 2)}]$`, "L'intervalle doit être centré sur la moyenne."]], `<p>$100\\pm1{,}96\\times${s}$.</p>`, () => Math.abs(2 * Phi(1.96) - 1 - .95) < 1e-4 ? [] : ["95 %"]); },
-  () => qTexte("Un délai garanti est calculé : 73,2 heures, pour être respecté dans 99 % des cas au moins. Quel nombre entier d'heures annoncer ?", "74 heures", [["73 heures", "Un délai plus court serait respecté un peu moins souvent que prévu."], ["72 heures", "Il faut un délai au moins égal à 73,2."], ["99 heures", "99 % est la probabilité, pas le délai."]], "<p>Un délai garanti s'arrondit vers le haut, du côté prudent.</p>"),
-  () => { const m = choisir([50, 80]), s = 10, c = choisir([[.4, .6], [.5, 1]]); const mr = rond(c[0] * 1000, 0), F = choisir([300, 400, 500]), seuil = F / c[0]; return qNum({d: 2, enonce: `La marge représente ${pcs(c[0])} du chiffre d'affaires et les charges fixes sont de ${F} €. Quel chiffre d'affaires, en euros, faut-il pour couvrir les charges ?`, juste: seuil, calcul: F * 100 / rond(100 * c[0], 6), faux: [[F * c[0], "On divise les charges par le taux de marge."], [F / (1 - c[0]), "Il faut le taux de marge, pas le taux de coûts variables."], [F, "Chaque euro de vente ne laisse qu'une partie en marge."]], corr: `<p>$${p4(c[0])}\\,x=${F}$, donc $x=\\dfrac{${F}}{${p4(c[0])}}${eg(seuil, 2)}$ €.</p>`, unite: " €"}); },
-  () => { const p = choisir([.6915, .8413, .9332, .9772]), z = {.6915: .5, .8413: 1, .9332: 1.5, .9772: 2}[p]; return qNum({enonce: `$Z\\sim\\mathcal{N}(0,1)$. Pour quel $z$ a-t-on $\\P(Z>z)=${p4(p)}$ ? On donne $\\Phi(${nt(z)})\\approx${p4(p)}$.`, juste: -z, calcul: -rond(zDe(p), 2), faux: [[z, "La probabilité de dépasser $z$ est grande : $z$ est négatif."], [p, "C'est la probabilité."], [1 - p, "C'est l'aire à gauche, pas $z$."]], corr: `<p>$\\Phi(z)=1-${p4(p)}$, donc $z=-${nt(z)}$.</p>`}); },
+  () => { const {p, z, s, m, D} = gz(); return qNum({d: 2, enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Pour quel $x$ a-t-on $\\P(X\\le x)=${p4(p)}$ ?` + D, juste: m + z * s, calcul: s * (z + m / s), faux: [[m - z * s, "La probabilité est plus grande que 0,5 : $x$ doit être plus grand que la moyenne."], [m + p * s, "Il faut multiplier l'écart-type par $z$, pas par la probabilité."], [m * p, "Il ne faut pas multiplier la moyenne par la probabilité."]], corr: `<p>$${m}+${pz(z)}\\times${s}${eg(m + z * s, 2)}$.</p>`}); },
+  () => { const {p, z, s, m, D} = gz(); return qNum({d: 2, enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. On cherche $x$ pour que $X$ soit plus grand que $x$ dans ${pcs(p)} des cas. Que vaut $x$ ?` + D, juste: m - z * s, calcul: s * (m / s - z), faux: [[m + z * s, "Presque toutes les valeurs doivent être plus grandes que $x$. Donc $x$ doit être plus petit que la moyenne."], [m - p * s, "Il faut multiplier l'écart-type par $z$, pas par la probabilité."], [m - z, "Il faut soustraire $z\\,\\sigma$, pas seulement $z$."]], corr: `<p>$\\P(X\\le x)=${p4(1 - p)}$, donc $x=${m}-${pz(z)}\\times${s}${eg(m - z * s, 2)}$.</p>`}); },
+  () => { const {p, z, D} = gz(), e = alea(3, 15); return qNum({d: 2, enonce: `$X$ est une durée, en minutes. $X$ suit une loi normale de moyenne 60. On veut $\\P(X\\le${60 + e})=${p4(p)}$. Quel écart-type faut-il ?` + D, juste: e / z, calcul: 1 / (z / e), faux: [[e * z, "Il faut diviser par $z$, pas multiplier."], [z / e, "La fraction est à l'envers."], [e, `Il faut encore diviser ${e} par $z$.`]], corr: `<p>$\\dfrac{${e}}{\\sigma}=${pz(z)}$, donc $\\sigma=\\dfrac{${e}}{${pz(z)}}${eg(e / z, 2)}$.</p>`}); },
+  () => { const {p} = gz(); return qTexte(`$X$ est le temps de livraison d'un colis. Un site promet un délai $x$. Il accepte d'être en retard dans ${pcs(1 - p)} des cas seulement. Quelle égalité faut-il écrire ?`, `$\\P(X\\le x)=${p4(p)}$`, [[`$\\P(X\\le x)=${p4(1 - p)}$`, `${pcs(1 - p)}, c'est la part des colis en retard. On veut la part des colis à l'heure.`], [`$\\P(X=x)=${p4(1 - p)}$`, "Pour une loi continue, la probabilité d'une seule valeur est égale à 0."], [`$\\P(X>x)=${p4(p)}$`, "Avec cette égalité, le site est presque toujours en retard."]], `<p>S'il y a ${pcs(1 - p)} de retards, le colis arrive à l'heure dans ${pcs(p)} des cas.</p>`); },
+  () => { const s = choisir([5, 10, 20]), m = 100; return qTexte(`$X\\sim\\mathcal{N}(100\\,;${s}^2)$. Quel intervalle, centré sur la moyenne, contient 95 % des valeurs ? On donne $\\Phi(1{,}96)\\approx0{,}975$ et $\\Phi(1{,}645)\\approx0{,}95$.`, `$[${p4(m - 1.96 * s, 2)}\\,;${p4(m + 1.96 * s, 2)}]$`, [[`$[${p4(m - 1.645 * s, 2)}\\,;${p4(m + 1.645 * s, 2)}]$`, "Avec 1,645, il reste 5 % de chaque côté : l'intervalle contient 90 %."], [`$[${p4(m - s, 2)}\\,;${p4(m + s, 2)}]$`, "C'est un écart-type de chaque côté. Cet intervalle contient environ 68 % des valeurs."], [`$[0\\,;${p4(m + 1.96 * s, 2)}]$`, "L'intervalle doit être centré : la moyenne doit être au milieu."]], `<p>On calcule $100-1{,}96\\times${s}$ et $100+1{,}96\\times${s}$.</p>`, () => Math.abs(2 * Phi(1.96) - 1 - .95) < 1e-4 ? [] : ["95 %"]); },
+  () => qTexte("Un site veut livrer à l'heure dans au moins 99 % des cas. Il calcule qu'il faut prévoir 73,2 heures. Il veut annoncer un nombre entier d'heures. Quel nombre doit-il choisir ?", "74 heures", [["73 heures", "73 est plus petit que 73,2. Le site livrerait à l'heure un peu moins souvent que 99 %."], ["72 heures", "72 est plus petit que 73,2. Il faut au moins 73,2 heures."], ["99 heures", "99 % est la probabilité, pas le nombre d'heures."]], "<p>Pour un temps à prévoir, on arrondit vers le haut : c'est le côté prudent.</p>"),
+  () => { const m = choisir([50, 80]), s = 10, c = choisir([[.4, .6], [.5, 1]]); const mr = rond(c[0] * 1000, 0), F = choisir([300, 400, 500]), seuil = F / c[0]; return qNum({d: 2, enonce: `Dans un magasin, la marge est égale à ${pcs(c[0])} du chiffre d'affaires. Les charges fixes sont de ${F} €. Quel chiffre d'affaires, en euros, faut-il faire pour payer les charges fixes avec la marge ?`, juste: seuil, calcul: F * 100 / rond(100 * c[0], 6), faux: [[F * c[0], "Il faut diviser les charges fixes par le taux de marge, pas multiplier."], [F / (1 - c[0]), `Il faut diviser par le taux de marge, ${pcs(c[0])}.`], [F, "La marge est seulement une partie du chiffre d'affaires. Il faut donc vendre plus que le montant des charges."]], corr: `<p>$${p4(c[0])}\\,x=${F}$, donc $x=\\dfrac{${F}}{${p4(c[0])}}${eg(seuil, 2)}$ €.</p>`, unite: " €"}); },
+  () => { const p = choisir([.6915, .8413, .9332, .9772]), z = {.6915: .5, .8413: 1, .9332: 1.5, .9772: 2}[p]; return qNum({enonce: `$Z\\sim\\mathcal{N}(0,1)$. Pour quel $z$ a-t-on $\\P(Z>z)=${p4(p)}$ ? On donne $\\Phi(${nt(z)})\\approx${p4(p)}$.`, juste: -z, calcul: -rond(zDe(p), 2), faux: [[z, "$\\P(Z>z)$ est plus grande que 0,5 : $z$ doit être négatif."], [p, "C'est la probabilité. On cherche $z$."], [1 - p, "C'est l'aire à gauche, pas $z$."]], corr: `<p>$\\Phi(z)=1-${p4(p)}$, donc $z=-${nt(z)}$.</p>`}); },
 ]);
 demarrerP({controle: (e, b) => Math.abs(Phi((b.phi[0] - b.phi[1]) / b.phi[2]) - b.phi[3]) < 2e-4 ? [] : ["seuil incompatible avec la probabilité"]});
 </script>

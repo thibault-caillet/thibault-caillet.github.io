@@ -430,19 +430,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 2 · environ 11 minutes, plus les exercices et le QCM</div>
   <h1>Test d'ajustement</h1>
-  <p class="chapeau">Les ventes se répartissent-elles comme prévu&nbsp;? Il y a plusieurs catégories, donc plusieurs écarts. Le khi-deux les résume en un seul nombre.</p>
+  <p class="chapeau">Un magasin avait prévu un pourcentage de ventes pour chaque produit. Est-ce que les vraies ventes correspondent à cette prévision&nbsp;? Pour chaque produit, il y a un écart entre les deux nombres. Le test du khi-deux résume tous ces écarts en un seul nombre.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Cinq clients d'écart</h2>
-<p>Au guichet, on attendait 20 clients&nbsp;: il en vient 25. Sur le site, on en attendait 500&nbsp;: il en vient 505.</p>
+<p>Un musée vend des billets au guichet et sur son site. Au guichet, il attendait 20 clients et 25 clients sont venus. Sur le site, il attendait 500 clients et 505 clients ont acheté.</p>
 <div class="qcm">
   <p class="question">Quel écart est le plus surprenant&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Cinq de plus sur 20, c'est beaucoup. Sur 500, c'est presque rien."><span>celui du guichet</span></button>
-    <button type="button" data-v="non" data-r="L'écart est le même, mais il faut le comparer à ce que l'on attendait."><span>les deux se valent</span></button>
-    <button type="button" data-v="non" data-r="500 clients varient facilement de quelques unités."><span>celui du site</span></button>
+    <button type="button" data-v="ok" data-r="Oui. 5 clients de plus quand on en attend 20, c'est beaucoup. Quand on en attend 500, ce n'est presque rien."><span>celui du guichet</span></button>
+    <button type="button" data-v="non" data-r="L'écart est de 5 clients dans les deux cas. Mais il faut comparer cet écart au nombre de clients attendus."><span>les deux écarts sont aussi surprenants</span></button>
+    <button type="button" data-v="non" data-r="Quand on attend 500 clients, il est normal d'en avoir quelques-uns de plus ou de moins."><span>celui du site</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -451,7 +451,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
 <h2>Un seul nombre pour tous les écarts</h2>
-<p>Un magasin a trois entrées. On pense que les clients se répartissent également. Sur 60 clients, on en attend donc 20 par entrée. Changez les effectifs des entrées A et B. L'entrée C reçoit les autres.</p>
+<p>Un magasin a trois entrées&nbsp;: A, B et C. On pense que les clients utilisent autant les trois entrées. Sur 60 clients, on attend donc 20 clients par entrée. Avec les curseurs, changez le nombre de clients des entrées A et B. Les autres clients passent par l'entrée C.</p>
 <div class="scene">
 <svg class="graphe" id="g-b" role="img" aria-label="Effectifs observés et attendus"></svg>
 <svg class="graphe" id="g-q" role="img" aria-label="Loi du khi-deux et région de rejet"></svg>
@@ -460,17 +460,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="curseur"><label for="r-b">Entrée B</label><input id="r-b" type="range" min="10" max="30" step="1" value="18"><b id="v-r-b"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Pourquoi n'y a-t-il pas de rejet à gauche&nbsp;?</p>
+  <p class="question">On rejette <span class="m">H_0</span> seulement à droite, quand la statistique est grande. Pourquoi ne rejette-t-on pas à gauche, quand elle est proche de 0&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Seules les grandes valeurs contredisent $H_0\text{.}$"><span>une statistique proche de 0 signifie que tout est conforme à <span class="m">H_0</span></span></button>
-    <button type="button" data-v="non" data-r="Les écarts comptent dans les deux sens, grâce au carré."><span>parce que le test est unilatéral à droite pour chaque catégorie</span></button>
-    <button type="button" data-v="non" data-r="La raison est la même pour tout seuil."><span>parce que le seuil est trop petit</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Seules les grandes valeurs montrent un problème avec $H_0\text{.}$"><span>parce qu'alors, les données sont proches de ce que prévoit <span class="m">H_0</span></span></button>
+    <button type="button" data-v="non" data-r="Non. Dans chaque catégorie, on compte les écarts dans les deux sens, car on les met au carré."><span>parce que le test est unilatéral à droite pour chaque catégorie</span></button>
+    <button type="button" data-v="non" data-r="Même avec un autre seuil, on ne rejette jamais à gauche."><span>parce que le seuil est trop petit</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
 <div class="md">Q_{\text{obs}}=\sum\frac{(O-E)^2}E</div>
-<p>Attendus&nbsp;: <span class="m">E=n\times</span> proportion annoncée. Degrés de liberté&nbsp;: <span class="m">\nu=k-1</span> pour <span class="m">k</span> catégories.</p>
+<p>Pour chaque catégorie, l'effectif attendu est <span class="m">E=n\times</span> proportion annoncée. Pour <span class="m">k</span> catégories, le nombre de degrés de liberté est <span class="m">\nu=k-1\text{.}</span></p>
 <p>On rejette <span class="m">H_0</span> si <span class="m">Q_{\text{obs}}\geq c\text{.}</span></p>
 </div>
 </section>
@@ -480,23 +480,23 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>Le plan à suivre</h2>
 <div class="encadre">
 <ol>
-<li><span class="m">H_0</span>&nbsp;: les proportions sont celles annoncées. <span class="m">H_1</span>&nbsp;: au moins une diffère.</li>
-<li>Calculer les attendus <span class="m">E=np\text{.}</span> Vérifier qu'ils valent tous au moins 5.</li>
-<li>Calculer chaque contribution, puis leur somme <span class="m">Q_{\text{obs}}\text{.}</span></li>
-<li><span class="m">\nu=k-1\text{.}</span> On rejette si <span class="m">Q_{\text{obs}}</span> atteint la valeur critique.</li>
-<li>Conclure. Si l'on rejette, repérer la catégorie qui contribue le plus.</li>
+<li><span class="m">H_0</span>&nbsp;: les proportions sont celles annoncées. <span class="m">H_1</span>&nbsp;: au moins une proportion est différente.</li>
+<li>Calculer les effectifs attendus <span class="m">E=np\text{.}</span> Vérifier qu'ils sont tous supérieurs ou égaux à 5.</li>
+<li>Calculer la contribution de chaque catégorie, puis additionner les contributions&nbsp;: on obtient <span class="m">Q_{\text{obs}}\text{.}</span></li>
+<li>Calculer <span class="m">\nu=k-1\text{.}</span> On rejette <span class="m">H_0</span> si <span class="m">Q_{\text{obs}}</span> est supérieur ou égal à la valeur critique.</li>
+<li>Conclure par une phrase. Si on rejette <span class="m">H_0\text{,}</span> chercher la catégorie avec la plus grande contribution.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les appels de la journée (guidé)</h3>
-<p>Un standard prévoit 40&nbsp;% des appels le matin, 40&nbsp;% l'après-midi et 20&nbsp;% le soir. Sur 100 appels, on en compte 50, 32 et 18.</p>
+<p>Un service client pense recevoir 40&nbsp;% des appels le matin, 40&nbsp;% l'après-midi et 20&nbsp;% le soir. On compte ensuite 100 appels&nbsp;: 50 le matin, 32 l'après-midi et 18 le soir. Est-ce que la prévision est correcte&nbsp;?</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
   <p class="question">Quels sont les effectifs attendus&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 100 fois chaque proportion."><span>40, 40 et 20</span></button>
-    <button type="button" data-v="non" data-r="Les proportions annoncées ne sont pas égales."><span>33,3 pour chacun</span></button>
-    <button type="button" data-v="non" data-r="Ce sont les observés."><span>50, 32 et 18</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on multiplie 100 par chaque proportion."><span>40, 40 et 20</span></button>
+    <button type="button" data-v="non" data-r="Les proportions annoncées ne sont pas égales."><span>33,3 pour chaque moment</span></button>
+    <button type="button" data-v="non" data-r="Ce sont les effectifs observés."><span>50, 32 et 18</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -507,10 +507,10 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Combien de degrés de liberté&nbsp;?</p>
+  <p class="question">Combien y a-t-il de degrés de liberté&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: 3 catégories, donc $3-1\text{.}$"><span>2</span></button>
-    <button type="button" data-v="non" data-r="Le total est fixé&nbsp;: la dernière catégorie se déduit des autres."><span>3</span></button>
+    <button type="button" data-v="non" data-r="Il faut retirer 1. Quand on connaît le total et les deux premiers effectifs, on peut calculer le dernier."><span>3</span></button>
     <button type="button" data-v="non" data-r="Ici, $\nu$ dépend du nombre de catégories, pas de $n\text{.}$"><span>99</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -518,11 +518,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Avec <span class="m">\chi^2_{0{,}95\,;\,2}=5{,}991\text{,}</span> que conclure&nbsp;?</p>
+  <p class="question">Avec <span class="m">\chi^2_{0{,}95\,;\,2}=5{,}991\text{,}</span> quelle est la conclusion&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span><span class="m">4{,}3&lt;5{,}991</span>&nbsp;: les données ne mettent pas en évidence un écart à la prévision</span></button>
-    <button type="button" data-v="non" data-r="Ne pas rejeter n'est pas prouver."><span><span class="m">4{,}3&lt;5{,}991</span>&nbsp;: la prévision est exacte</span></button>
-    <button type="button" data-v="non" data-r="On compare la statistique à la valeur critique."><span><span class="m">4{,}3&gt;0{,}05</span>&nbsp;: on rejette <span class="m">H_0</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui."><span><span class="m">4{,}3&lt;5{,}991</span>&nbsp;: les données ne montrent pas de différence significative avec la prévision</span></button>
+    <button type="button" data-v="non" data-r="On ne rejette pas $H_0\text{,}$ mais cela ne prouve pas que la prévision est exacte."><span><span class="m">4{,}3&lt;5{,}991</span>&nbsp;: la prévision est exacte</span></button>
+    <button type="button" data-v="non" data-r="Il faut comparer la statistique à la valeur critique (5,991), pas au seuil (0,05)."><span><span class="m">4{,}3&gt;0{,}05</span>&nbsp;: on rejette <span class="m">H_0</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -530,36 +530,36 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Les tailles vendues (à vous)</h3>
-<p>Une boutique commande 25&nbsp;% de petites tailles, 50&nbsp;% de moyennes et 25&nbsp;% de grandes. Sur 80 ventes&nbsp;: 30 petites, 38 moyennes et 12 grandes.</p>
+<p>Une boutique de vêtements pense vendre 25&nbsp;% de petites tailles, 50&nbsp;% de tailles moyennes et 25&nbsp;% de grandes tailles. Sur 80 vêtements vendus, il y a 30 petites tailles, 38 tailles moyennes et 12 grandes tailles.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="20" data-ok="Exact. Les attendus sont 20, 40 et 20." data-non="$n$ fois la proportion." data-aide="$80\times0{,}25\text{.}$">
-  <p class="question">Combien de petites tailles attendait-on&nbsp;?</p>
+<div class="saisie" data-reponse="20" data-ok="Exact. Les effectifs attendus sont 20, 40 et 20." data-non="Multipliez $n$ par la proportion de petites tailles." data-aide="$80\times0{,}25\text{.}$">
+  <p class="question">Quel est l'effectif attendu des petites tailles&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="5" data-ok="Exact&nbsp;: $\frac{10^2}{20}\text{.}$" data-non="Écart au carré, divisé par l'attendu." data-aide="$\frac{(30-20)^2}{20}\text{.}$">
+<div class="saisie" data-reponse="5" data-ok="Exact&nbsp;: $\frac{10^2}{20}\text{.}$" data-non="Mettez l'écart au carré, puis divisez par l'effectif attendu." data-aide="$\frac{(30-20)^2}{20}\text{.}$">
   <p class="question">Que vaut la contribution des petites tailles&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="8.3" data-ok="Exact." data-non="Additionnez les trois." data-aide="$5+0{,}1+3{,}2\text{.}$">
-  <p class="question">Les autres contributions valent 0,1 et 3,2. Que vaut <span class="m">Q_{\text{obs}}</span>&nbsp;?</p>
+<div class="saisie" data-reponse="8.3" data-ok="Exact." data-non="Additionnez les trois contributions." data-aide="$5+0{,}1+3{,}2\text{.}$">
+  <p class="question">Les deux autres contributions sont 0,1 et 3,2. Que vaut <span class="m">Q_{\text{obs}}</span>&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que conclure au seuil de 5&nbsp;%&nbsp;?</p>
+  <p class="question">Quelle est la conclusion au seuil de 5&nbsp;%&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: elles sont plus demandées que prévu."><span><span class="m">8{,}3\geq5{,}991</span>&nbsp;: la répartition diffère de la commande, surtout pour les petites tailles</span></button>
-    <button type="button" data-v="non" data-r="On sait seulement qu'au moins une diffère."><span><span class="m">8{,}3\geq5{,}991</span>&nbsp;: les trois proportions sont fausses</span></button>
-    <button type="button" data-v="non" data-r="Au-delà de la valeur critique, on rejette."><span><span class="m">8{,}3\geq5{,}991</span>&nbsp;: on ne rejette pas <span class="m">H_0</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: les clients achètent plus de petites tailles que prévu."><span><span class="m">8{,}3\geq5{,}991</span>&nbsp;: les ventes sont différentes de la prévision, surtout pour les petites tailles</span></button>
+    <button type="button" data-v="non" data-r="On sait seulement qu'au moins une proportion est fausse."><span><span class="m">8{,}3\geq5{,}991</span>&nbsp;: les trois proportions sont fausses</span></button>
+    <button type="button" data-v="non" data-r="La statistique est plus grande que la valeur critique, donc on rejette $H_0\text{.}$"><span><span class="m">8{,}3\geq5{,}991</span>&nbsp;: on ne rejette pas <span class="m">H_0</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -574,24 +574,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · 4 catégories, borne donnée&nbsp;: 7,815</div>
+  <div class="titre">Copie A · Il y a 4 catégories. La valeur critique est 7,815.</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\nu=4-1=3</span></button>
   <button type="button" class="ligne" data-r="Juste.">On rejette si <span class="m">Q_{\text{obs}}\geq7{,}815</span></button>
-  <button type="button" class="ligne" data-faux="$Q_{\text{obs}}$ est une somme de carrés&nbsp;: elle n'est jamais négative.">On rejette aussi si <span class="m">Q_{\text{obs}}\leq-7{,}815</span></button>
+  <button type="button" class="ligne" data-faux="On met les écarts au carré, donc $Q_{\text{obs}}$ n'est jamais négatif. On rejette seulement à droite.">On rejette aussi si <span class="m">Q_{\text{obs}}\leq-7{,}815</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · 200 clients&nbsp;: 45&nbsp;%, 30&nbsp;% et 25&nbsp;%</div>
-  <button type="button" class="ligne" data-faux="Il faut les effectifs&nbsp;: 90, 60 et 50.">On utilise <span class="m">O=45\text{,}</span> 30 et 25</button>
+  <div class="titre">Copie B · 200 clients ont choisi entre trois produits&nbsp;: 45&nbsp;%, 30&nbsp;% et 25&nbsp;%</div>
+  <button type="button" class="ligne" data-faux="Il faut utiliser les effectifs, pas les pourcentages&nbsp;: 90, 60 et 50 clients.">On utilise <span class="m">O=45\text{,}</span> 30 et 25</button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: trois catégories."><span class="m">\nu=2</span></button>
-  <button type="button" class="ligne" data-r="Juste.">Les attendus se calculent avec <span class="m">n=200</span></button>
+  <button type="button" class="ligne" data-r="Juste.">On calcule les effectifs attendus avec <span class="m">n=200</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · <span class="m">Q_{\text{obs}}=2{,}1\text{,}</span> borne 5,991</div>
+  <div class="titre">Copie C · On trouve <span class="m">Q_{\text{obs}}=2{,}1\text{.}</span> La valeur critique est 5,991.</div>
   <button type="button" class="ligne" data-r="Juste.">On ne rejette pas <span class="m">H_0</span></button>
-  <button type="button" class="ligne" data-r="Juste.">L'écart est compatible avec le hasard</button>
-  <button type="button" class="ligne" data-faux="Une répartition un peu différente serait aussi compatible.">La répartition est exactement celle annoncée</button>
+  <button type="button" class="ligne" data-r="Juste.">L'écart est assez petit&nbsp;: il peut être dû au hasard</button>
+  <button type="button" class="ligne" data-faux="Le test ne prouve pas cela. Une répartition un peu différente pourrait aussi donner ces données.">La répartition est exactement celle annoncée</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -600,7 +600,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="2 et 4">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un test d'ajustement complet. Prenez votre calculatrice.</p>
+<p>Vous allez faire un test d'ajustement complet, étape par étape. Prenez votre calculatrice.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -609,10 +609,10 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">H_0</span>&nbsp;: les proportions sont celles annoncées. <span class="m">H_1</span>&nbsp;: au moins une diffère.</li>
-<li><span class="m">E=np</span> pour chaque catégorie, tous au moins égaux à 5.</li>
-<li><span class="m">Q_{\text{obs}}=\sum\frac{(O-E)^2}E\text{,}</span> avec des effectifs, jamais des pourcentages.</li>
-<li><span class="m">\nu=k-1\text{.}</span> Le rejet est toujours à droite.</li>
+<li><span class="m">H_0</span>&nbsp;: les proportions sont celles annoncées. <span class="m">H_1</span>&nbsp;: au moins une proportion est différente.</li>
+<li>Pour chaque catégorie, on calcule <span class="m">E=np\text{.}</span> Tous les effectifs attendus doivent être supérieurs ou égaux à 5.</li>
+<li><span class="m">Q_{\text{obs}}=\sum\frac{(O-E)^2}E\text{.}</span> On utilise des effectifs, jamais des pourcentages.</li>
+<li><span class="m">\nu=k-1\text{.}</span> On rejette toujours à droite, quand <span class="m">Q_{\text{obs}}</span> est grand.</li>
 <li>La plus grande contribution montre où se trouve l'écart.</li>
 </ol>
 </div>
@@ -754,7 +754,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -823,7 +823,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -908,7 +908,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1061,7 +1061,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1106,12 +1106,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1480,9 +1480,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1613,10 +1613,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2053,8 +2053,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2158,7 +2158,7 @@ function tirK(nc = choisir([2, 3])) {
 const tabK = (S, on) => tabX({l: S.T.l, c: S.T.c, O: S.O, on});
 const casK = S => { const i = alea(0, 1), j = alea(0, S.nc - 1); return {i, j, nom: `« ${S.T.l[i]}, ${S.T.c[j]} »`, o: S.O[i][j], e: S.E[i][j], k: S.K[i][j], li: S.L[i], cj: S.C[j]}; };
 const QC = {.05: "0{,}95", .01: "0{,}99"};
-const finQ = (rej, oui, non, comp, preuve) => [{choix: rej ? `On rejette $H_0$ : ${oui}` : `On ne rejette pas $H_0$ : ${non}`, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? `On ne rejette pas $H_0$ : ${non}` : `On rejette $H_0$ : ${oui}`, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: preuve[0], v: "non", r: preuve[1]}];
+const finQ = (rej, oui, non, comp, preuve) => [{choix: rej ? `On rejette $H_0$ : ${oui}` : `On ne rejette pas $H_0$ : ${non}`, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? `On ne rejette pas $H_0$ : ${non}` : `On rejette $H_0$ : ${oui}`, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: preuve[0], v: "non", r: preuve[1]}];
 
 /* ================= Animation : trois entrées ================= */
 (() => {
@@ -2166,18 +2166,18 @@ const finQ = (rej, oui, non, comp, preuve) => [{choix: rej ? `On rejette $H_0$ :
   curseursS(["r-a", "r-b"], (a, b) => {
     const O = [a, b, 60 - a - b], K = O.map(o => (o - 20) ** 2 / 20), Q = somme(K), r = Q >= c, {W, add} = cadreP($("#g-b"), 190), w = W / 3, y = v => 158 - v * 3.2;
     O.forEach((o, i) => { const x = i * w + w * .22; add("rect", {x, y: y(o), width: w * .56, height: 158 - y(o), fill: "var(--op)", opacity: .8}); add("text", {x: x + w * .28, y: o < 7 ? y(o) - 6 : 150, "text-anchor": "middle", class: "etiquette", fill: o < 7 ? "var(--texte)" : "#fff"}, String(o)); add("text", {x: x + w * .28, y: 178, "text-anchor": "middle", class: "etiquette", fill: "var(--texte)"}, `Entrée ${"ABC"[i]} : ${fr(rond(K[i], 2))}`); });
-    add("line", {x1: 0, y1: y(20), x2: W, y2: y(20), stroke: "var(--inc)", "stroke-width": 3, "stroke-dasharray": "7 5"}); add("text", {x: 2, y: 14, class: "etiquette", fill: "var(--inc)"}, "Trait pointillé : attendu, 20 par entrée");
+    add("line", {x1: 0, y1: y(20), x2: W, y2: y(20), stroke: "var(--inc)", "stroke-width": 3, "stroke-dasharray": "7 5"}); add("text", {x: 2, y: 14, class: "etiquette", fill: "var(--inc)"}, "Pointillés : effectif attendu (20 par entrée)");
     rejetS($("#g-q"), {f, xmin: 0, xmax: 16, ymax: .52, pasX: 2, c, sens: "d", obs: rond(Q, 2), hauteur: 190});
-    $("#m-q").innerHTML = avecTypo(`Sous chaque barre : sa contribution. $\\Qobs=${K.map(k => p4(k, 2)).join("+")}=${p4(Q, 2)}$. ${r ? "$\\Qobs\\geq5{,}991$ : <strong>on rejette $H_0$</strong>." : "$\\Qobs<5{,}991$ : on ne rejette pas $H_0$."}`);
+    $("#m-q").innerHTML = avecTypo(`Sous chaque barre, on voit sa contribution. $\\Qobs=${K.map(k => p4(k, 2)).join("+")}=${p4(Q, 2)}$. ${r ? "$\\Qobs\\geq5{,}991$ : <strong>on rejette $H_0$</strong>." : "$\\Qobs<5{,}991$ : on ne rejette pas $H_0$."}`);
   });
 })();
 
 /* ================= Générateur ================= */
 const FX = [
-  {t: "Une agence pense que ses dossiers se répartissent également entre trois villes", c: ["Lille", "Lyon", "Nantes"], P: [1 / 3, 1 / 3, 1 / 3], N: [60, 90, 120, 150], u: "dossiers", pt: ["\\frac13", "\\frac13", "\\frac13"]},
-  {t: "Un standard prévoit 40 % des appels le matin, 40 % l'après-midi et 20 % le soir", c: ["Matin", "Après-midi", "Soir"], P: [.4, .4, .2], N: [50, 100, 150, 200], u: "appels"},
-  {t: "Une boutique prévoit 25 % de petites tailles, 50 % de moyennes et 25 % de grandes", c: ["Petites", "Moyennes", "Grandes"], P: [.25, .5, .25], N: [40, 80, 120, 200], u: "ventes"},
-  {t: "Un musée prévoit 30 % de ses entrées le mardi, 20 % le jeudi, 20 % le vendredi et 30 % le samedi", c: ["Mardi", "Jeudi", "Vendredi", "Samedi"], P: [.3, .2, .2, .3], N: [50, 100, 150], u: "entrées"}];
+  {t: "Une entreprise pense recevoir autant de dossiers de Lille, de Lyon et de Nantes (un tiers pour chaque ville)", c: ["Lille", "Lyon", "Nantes"], P: [1 / 3, 1 / 3, 1 / 3], N: [60, 90, 120, 150], u: "dossiers", pt: ["\\frac13", "\\frac13", "\\frac13"]},
+  {t: "Un service client pense recevoir 40 % des appels le matin, 40 % l'après-midi et 20 % le soir", c: ["Matin", "Après-midi", "Soir"], P: [.4, .4, .2], N: [50, 100, 150, 200], u: "appels"},
+  {t: "Une boutique de vêtements pense vendre 25 % de petites tailles, 50 % de tailles moyennes et 25 % de grandes tailles", c: ["Petites", "Moyennes", "Grandes"], P: [.25, .5, .25], N: [40, 80, 120, 200], u: "ventes"},
+  {t: "Un musée pense faire 30 % de ses entrées le mardi, 20 % le jeudi, 20 % le vendredi et 30 % le samedi", c: ["Mardi", "Jeudi", "Vendredi", "Samedi"], P: [.3, .2, .2, .3], N: [50, 100, 150], u: "entrées"}];
 function tirF() {
   for (;;) {
     const T = choisir(FX), n = choisir(T.N), k = T.c.length, E = T.P.map(p => Math.round(n * p)), m = Math.max(3, Math.round(n / 9)), D = E.slice(1).map(() => alea(-m, m)); D.unshift(-somme(D)); const O = E.map((e, i) => e + D[i]); if (O.some(o => o < 2) || D.some(d => !d)) continue;
@@ -2190,24 +2190,24 @@ const ligneO = S => `<div class="table-defile"><table class="loi"><tbody><tr>${S
 function tirerAj() {
   const S = tirF(), {T, n, k, E, D, O, K, Q, nu, al, A, c, rej, pv, Q2} = S, ij = K.indexOf(Math.max(...K));
   return {consigne: `${T.t}. Sur ${n} ${T.u}, on observe :${ligneO(S)}Seuil : ${A} %. On donne $\\chi^2_{${QC[al]}\\,;\\,${nu}}=${n3(c)}$.`, empile: true, depart: `n=${n}\\qquad k=${k}`, brut: {val: rond(Q, 8), calc: rond(Q2, 8), texte: true, rej, pv, alpha: al},
-    etapes: [pas("quels sont les effectifs attendus ?", [E.join(" ; "), "Oui. Ils valent tous au moins 5."], `Multipliez ${n} par chaque proportion annoncée.`, [[O.join(" ; "), "Ce sont les effectifs observés."], [T.P.map(() => fr(rond(n / k, 1), 1)).join(" ; "), "Les proportions annoncées ne sont pas égales."], [T.P.map(p => fr(rond(p * 100, 1), 1)).join(" ; "), "Ce sont les pourcentages."]], `E:\\ ${E.join("\\,;\\,")}`, "\\text{Attendus}"),
-      pas(`quelle est la contribution de la catégorie « ${T.c[ij]} » ?`, [`$\\frac{(${O[ij]}-${E[ij]})^2}{${E[ij]}}${eg3(K[ij])}$`, "Oui. C'est la plus grande."], "Écart au carré, divisé par l'attendu.", [[`$\\frac{(${O[ij]}-${E[ij]})^2}{${O[ij]}}${eg3(D[ij] ** 2 / O[ij])}$`, "On divise par l'attendu."], [`$\\frac{${O[ij]}-${E[ij]}}{${E[ij]}}${eg3(D[ij] / E[ij])}$`, "L'écart doit être au carré."]], `\\frac{${par(D[ij])}^2}{${E[ij]}}${eg3(K[ij])}`, "\\text{Contribution}"),
-      pas("que vaut la somme de toutes les contributions ?", [`$\\Qobs${eg3(Q)}$`, "Oui."], "Calculez les autres contributions de la même façon, puis additionnez.", [[`$\\Qobs${eg3(Q - K[ij])}$`, `Il manque la catégorie « ${T.c[ij]} ».`], [`$\\Qobs${eg3(somme(D.map(d => d * d)) / n)}$`, "Chaque écart est divisé par son propre attendu, pas par $n$."], [`$\\Qobs=0$`, "Les écarts se compensent, mais pas leurs carrés."]], `\\Qobs${eg3(Q)}`, "\\text{Statistique}"),
-      pas("combien de degrés de liberté ?", [`${nu}`, "Oui."], "Nombre de catégories moins 1.", [[`${k}`, "On retire 1."], [`${n - 1}`, "On compte les catégories, pas les observations."]], `\\nu=${k}-1=${nu}`, "\\text{Loi}")],
-    final: {question: `Que faut-il conclure au seuil de ${A} % ?`, options: finQ(rej, "la répartition diffère de celle annoncée", "les données ne mettent pas en évidence un écart à la répartition annoncée", compTeX(rond(Q, 3), c, "d"), rej ? ["On rejette $H_0$ : toutes les proportions annoncées sont fausses", "On sait seulement qu'au moins une diffère."] : ["On accepte $H_0$ : la répartition annoncée est prouvée", "Ne pas rejeter n'est pas prouver."])}, verif: rej ? `L'écart vient surtout de « ${T.c[ij]} » : ${O[ij]} observés pour ${E[ij]} attendus.` : "Les écarts observés restent dans les fluctuations habituelles."};
+    etapes: [pas("quels sont les effectifs attendus ?", [E.join(" ; "), "Oui. Ils sont tous supérieurs ou égaux à 5, donc on peut faire le test."], `Multipliez ${n} par chaque proportion annoncée.`, [[O.join(" ; "), "Ce sont les effectifs observés."], [T.P.map(() => fr(rond(n / k, 1), 1)).join(" ; "), "Les proportions annoncées ne sont pas égales."], [T.P.map(p => fr(rond(p * 100, 1), 1)).join(" ; "), "Ce sont les pourcentages, pas les effectifs."]], `E:\\ ${E.join("\\,;\\,")}`, "\\text{Attendus}"),
+      pas(`quelle est la contribution de la catégorie « ${T.c[ij]} » ?`, [`$\\frac{(${O[ij]}-${E[ij]})^2}{${E[ij]}}${eg3(K[ij])}$`, "Oui. C'est la plus grande des contributions."], "Mettez l'écart au carré, puis divisez par l'effectif attendu.", [[`$\\frac{(${O[ij]}-${E[ij]})^2}{${O[ij]}}${eg3(D[ij] ** 2 / O[ij])}$`, "Il faut diviser par l'effectif attendu, pas par l'effectif observé."], [`$\\frac{${O[ij]}-${E[ij]}}{${E[ij]}}${eg3(D[ij] / E[ij])}$`, "Il faut mettre l'écart au carré."]], `\\frac{${par(D[ij])}^2}{${E[ij]}}${eg3(K[ij])}`, "\\text{Contribution}"),
+      pas("que vaut la somme de toutes les contributions ?", [`$\\Qobs${eg3(Q)}$`, "Oui."], "Calculez les autres contributions de la même façon, puis additionnez.", [[`$\\Qobs${eg3(Q - K[ij])}$`, `Vous avez oublié la contribution de la catégorie « ${T.c[ij]} ».`], [`$\\Qobs${eg3(somme(D.map(d => d * d)) / n)}$`, "Il faut diviser chaque écart au carré par l'effectif attendu de sa catégorie, pas par $n$."], [`$\\Qobs=0$`, "La somme des écarts est égale à 0, mais ici on additionne des carrés."]], `\\Qobs${eg3(Q)}`, "\\text{Statistique}"),
+      pas("combien y a-t-il de degrés de liberté ?", [`${nu}`, "Oui."], "C'est le nombre de catégories moins 1.", [[`${k}`, "C'est le nombre de catégories. Il faut retirer 1."], [`${n - 1}`, `Il faut compter les catégories, pas les ${T.u}.`]], `\\nu=${k}-1=${nu}`, "\\text{Loi}")],
+    final: {question: `Quelle est la conclusion au seuil de ${A} % ?`, options: finQ(rej, "la répartition est différente de celle annoncée", "les données ne montrent pas de différence significative avec la répartition annoncée", compTeX(rond(Q, 3), c, "d"), rej ? ["On rejette $H_0$ : toutes les proportions annoncées sont fausses", "On sait seulement qu'au moins une proportion est fausse."] : ["On accepte $H_0$ : la répartition annoncée est prouvée", "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."])}, verif: rej ? `L'écart vient surtout de la catégorie « ${T.c[ij]} » : l'effectif observé est ${O[ij]} et l'effectif attendu est ${E[ij]}.` : "Les écarts sont assez petits : ils peuvent être dus au hasard."};
 }
 guide(tirerAj, "les exercices 2 et 4 de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const S = tirF(), i = alea(0, S.k - 1); return qNum({enonce: `${S.T.t}. On observe ${S.n} ${S.T.u}. Quel est l'effectif attendu pour « ${S.T.c[i]} » ?`, juste: S.E[i], calcul: S.T.P[i] * S.n, d: 2, faux: [[S.O[i], "Il faut multiplier $n$ par la proportion annoncée."], [S.T.P[i] * 100, "C'est le pourcentage."], [S.n / S.k + (S.T.pt ? 5 : 0), S.T.pt ? "Divisez $n$ par le nombre de catégories." : "Les proportions ne sont pas égales."]], corr: `<p>$${S.n}\\times${S.T.pt ? S.T.pt[i] : p4(S.T.P[i])}=${S.E[i]}$.</p>`}); },
-  () => { const k = alea(3, 6), n = choisir([80, 120, 200]); return qNum({enonce: `Test d'ajustement : ${k} catégories, ${n} observations. Combien de degrés de liberté ?`, juste: k - 1, calcul: k + 1 - 2, d: 0, faux: [[k, "On retire 1."], [n - 1, "On compte les catégories."], [n - k, "On compte les catégories, moins 1."]], corr: `<p>$\\nu=${k}-1=${k - 1}$.</p>`}); },
-  () => { const S = tirF(); if (S.k > 3) return qNum({enonce: "Les observés sont 25, 15 et 20. Les attendus sont tous égaux à 20. Que vaut $\\Qobs$ ?", juste: 2.5, calcul: (625 + 225 + 400) / 20 - 60, d: 2, faux: [[0, "Les écarts se compensent, pas leurs carrés."], [50, "Il reste à diviser par l'attendu."], [.5, "Les écarts sont au carré."]], corr: "<p>$\\frac{25+25+0}{20}=2{,}5$.</p>"}); return qNum({enonce: `Observés : ${S.O.join(", ")}. Attendus : ${S.E.join(", ")}. Que vaut $\\Qobs$ ?`, juste: S.Q, calcul: S.Q2, d: 2, faux: [[somme(S.D.map(d => d * d)) / S.n, "On divise chaque écart au carré par son attendu."], [somme(S.O.map((o, i) => S.D[i] ** 2 / o)), "On divise par l'attendu, pas par l'observé."], [somme(S.D.map(d => d * d)), "Il reste à diviser."]], corr: `<p>$${S.K.map(x => p4(x, 3)).join("+")}${S.K.every(x => exactA(x, 3)) ? eg(S.Q, 2) : "\\approx" + p4(S.Q, 2)}$.</p>`}); },
-  () => { const S = tirF(), cp = compTeX(rond(S.Q, 3), S.c, "d"), r = "la répartition diffère de celle annoncée", nn = "aucun écart significatif à la répartition annoncée"; return qTexte(`On trouve $\\Qobs${eg3(S.Q)}$ et $\\chi^2_{${QC[S.al]}\\,;\\,${S.nu}}=${n3(S.c)}$. Que conclure au seuil de ${S.A} % ?`, S.rej ? r : nn, [[S.rej ? nn : r, `$${cp}$.`], ["la répartition annoncée est prouvée", "Un test ne prouve jamais $H_0$."], ["il faut comparer $\\Qobs$ à " + fr(S.al), "Le seuil est une probabilité."]], `<p>$${cp}$.</p>`, () => S.rej === (S.pv <= S.al) ? [] : ["décision fausse"]); },
-  () => qTexte("Une étudiante trouve $\\Qobs=-3{,}2$. Que peut-on dire ?", "il y a une erreur de calcul", [["on rejette $H_0$", "Une somme de carrés divisés par des nombres positifs ne peut pas être négative."], ["on ne rejette pas $H_0$", "Cette valeur est impossible."], ["les observés sont inférieurs aux attendus", "Les écarts sont au carré, et leur somme est nulle."]], "<p>$\\Qobs$ est toujours positive ou nulle.</p>"),
-  () => { const n = choisir([200, 400]), p = choisir([[45, 30, 25], [60, 25, 15]]); return qTexte(`Sur ${n} clients, les parts observées sont ${p.join(" %, ")} %. Quels nombres faut-il utiliser pour $O$ ?`, p.map(x => x * n / 100).join(" ; "), [[p.join(" ; "), "Il faut des effectifs, pas des pourcentages."], [p.map(x => fr(x / 100)).join(" ; "), "Il faut des effectifs."], [p.map(() => fr(rond(n / 3, 1), 1)).join(" ; "), "Ce serait l'attendu de parts égales."]], `<p>On multiplie chaque part par ${n}.</p>`); },
-  () => { const S = tirF(), i = S.K.indexOf(Math.max(...S.K)); return qTexte(`Les contributions sont : ${S.T.c.map((c, j) => `${c} ${fr(rond(S.K[j], 2))}`).join(" ; ")}. Quelle catégorie s'éloigne le plus de la prévision ?`, S.T.c[i], S.T.c.filter((_, j) => j !== i).map(c => [c, "Cherchez la plus grande contribution."]), "<p>C'est la plus grande contribution.</p>"); },
-  () => qTexte("On rejette $H_0$ dans un test d'ajustement. Que sait-on ?", "au moins une proportion diffère de celle annoncée", [["toutes les proportions diffèrent", "Il suffit que certaines diffèrent."], ["la première proportion est fausse", "Le test ne désigne pas la catégorie. Il faut regarder les contributions."], ["les proportions observées sont les vraies", "Ce sont des estimations."]], "<p>$H_1$ : au moins une proportion diffère.</p>"),
+  () => { const S = tirF(), i = alea(0, S.k - 1); return qNum({enonce: `${S.T.t}. On observe ${S.n} ${S.T.u}. Quel est l'effectif attendu pour « ${S.T.c[i]} » ?`, juste: S.E[i], calcul: S.T.P[i] * S.n, d: 2, faux: [[S.O[i], "Il faut multiplier $n$ par la proportion annoncée."], [S.T.P[i] * 100, "C'est le pourcentage, pas l'effectif."], [S.n / S.k + (S.T.pt ? 5 : 0), S.T.pt ? "Divisez $n$ par le nombre de catégories." : "Les proportions annoncées ne sont pas égales."]], corr: `<p>$${S.n}\\times${S.T.pt ? S.T.pt[i] : p4(S.T.P[i])}=${S.E[i]}$.</p>`}); },
+  () => { const k = alea(3, 6), n = choisir([80, 120, 200]); return qNum({enonce: `On fait un test d'ajustement avec ${k} catégories et ${n} observations. Combien y a-t-il de degrés de liberté ?`, juste: k - 1, calcul: k + 1 - 2, d: 0, faux: [[k, "C'est le nombre de catégories. Il faut retirer 1."], [n - 1, "Il faut compter les catégories, pas les observations."], [n - k, "On n'utilise pas le nombre d'observations. C'est le nombre de catégories moins 1."]], corr: `<p>$\\nu=${k}-1=${k - 1}$.</p>`}); },
+  () => { const S = tirF(); if (S.k > 3) return qNum({enonce: "Les effectifs observés sont 25, 15 et 20. Les effectifs attendus sont tous égaux à 20. Que vaut $\\Qobs$ ?", juste: 2.5, calcul: (625 + 225 + 400) / 20 - 60, d: 2, faux: [[0, "La somme des écarts est égale à 0, mais ici on additionne des carrés."], [50, "Il faut encore diviser par l'effectif attendu."], [.5, "Il faut mettre les écarts au carré."]], corr: "<p>$\\frac{25+25+0}{20}=2{,}5$.</p>"}); return qNum({enonce: `Les effectifs observés sont ${S.O.join(", ")}. Les effectifs attendus sont ${S.E.join(", ")}. Que vaut $\\Qobs$ ?`, juste: S.Q, calcul: S.Q2, d: 2, faux: [[somme(S.D.map(d => d * d)) / S.n, "Il faut diviser chaque écart au carré par l'effectif attendu de sa catégorie."], [somme(S.O.map((o, i) => S.D[i] ** 2 / o)), "Il faut diviser par l'effectif attendu, pas par l'effectif observé."], [somme(S.D.map(d => d * d)), "Il faut encore diviser chaque carré par l'effectif attendu."]], corr: `<p>$${S.K.map(x => p4(x, 3)).join("+")}${S.K.every(x => exactA(x, 3)) ? eg(S.Q, 2) : "\\approx" + p4(S.Q, 2)}$.</p>`}); },
+  () => { const S = tirF(), cp = compTeX(rond(S.Q, 3), S.c, "d"), r = "la répartition est différente de celle annoncée", nn = "il n'y a pas de différence significative avec la répartition annoncée"; return qTexte(`On trouve $\\Qobs${eg3(S.Q)}$ et $\\chi^2_{${QC[S.al]}\\,;\\,${S.nu}}=${n3(S.c)}$. Quelle est la conclusion au seuil de ${S.A} % ?`, S.rej ? r : nn, [[S.rej ? nn : r, `Comparez les deux nombres : $${cp}$.`], ["la répartition annoncée est prouvée", "Un test ne prouve jamais $H_0$."], ["il faut comparer $\\Qobs$ à " + fr(S.al), "Il faut comparer $\\Qobs$ à la valeur critique. Le seuil est une probabilité."]], `<p>$${cp}$.</p>`, () => S.rej === (S.pv <= S.al) ? [] : ["décision fausse"]); },
+  () => qTexte("Une étudiante trouve $\\Qobs=-3{,}2$. Que peut-on dire de ce résultat ?", "il y a une erreur de calcul", [["on rejette $H_0$", "$\\Qobs$ ne peut pas être négatif : on additionne des carrés divisés par des nombres positifs."], ["on ne rejette pas $H_0$", "On ne peut pas conclure, car cette valeur est impossible."], ["les effectifs observés sont plus petits que les effectifs attendus", "On met les écarts au carré : le résultat est toujours positif ou nul."]], "<p>$\\Qobs$ est toujours positif ou nul.</p>"),
+  () => { const n = choisir([200, 400]), p = choisir([[45, 30, 25], [60, 25, 15]]); return qTexte(`On a interrogé ${n} clients sur leur produit préféré. Les pourcentages observés sont ${p.join(" %, ")} %. Quels nombres faut-il utiliser pour les effectifs observés $O$ ?`, p.map(x => x * n / 100).join(" ; "), [[p.join(" ; "), "Il faut des effectifs, pas des pourcentages."], [p.map(x => fr(x / 100)).join(" ; "), "Il faut des effectifs, pas des proportions."], [p.map(() => fr(rond(n / 3, 1), 1)).join(" ; "), "Ce sont les effectifs attendus si les trois pourcentages étaient égaux."]], `<p>On calcule chaque pourcentage de ${n} clients.</p>`); },
+  () => { const S = tirF(), i = S.K.indexOf(Math.max(...S.K)); return qTexte(`Les contributions sont : ${S.T.c.map((c, j) => `${c} ${fr(rond(S.K[j], 2))}`).join(" ; ")}. Quelle catégorie s'éloigne le plus de la prévision ?`, S.T.c[i], S.T.c.filter((_, j) => j !== i).map(c => [c, "Cette catégorie n'a pas la plus grande contribution."]), "<p>C'est la catégorie avec la plus grande contribution.</p>"); },
+  () => qTexte("On rejette $H_0$ dans un test d'ajustement. Que sait-on ?", "au moins une proportion est différente de celle annoncée", [["toutes les proportions sont différentes", "On ne sait pas si toutes les proportions sont fausses. On sait qu'il y en a au moins une."], ["la première proportion est fausse", "Le test ne dit pas quelle catégorie pose problème. Il faut regarder les contributions."], ["les proportions observées sont les vraies proportions", "Les proportions observées viennent d'un échantillon. Ce sont seulement des estimations."]], "<p>$H_1$ : au moins une proportion est différente.</p>"),
 ]);
 demarrerS({N: 1500});
 </script>

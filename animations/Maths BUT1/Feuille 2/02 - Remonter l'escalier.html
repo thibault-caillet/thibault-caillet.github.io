@@ -374,21 +374,21 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 2 · environ 8 minutes, plus les exercices et le QCM</div>
   <h1>Remonter l'escalier&nbsp;: les systèmes triangulaires</h1>
-  <p class="chapeau">Certains systèmes se résolvent tout seuls&nbsp;: la dernière équation ne contient qu'une inconnue. On la trouve, puis on remonte, une marche après l'autre. C'est la dernière étape de toute résolution par le pivot de Gauss.</p>
+  <p class="chapeau">Certains systèmes sont faciles à résoudre, car la dernière équation contient une seule inconnue. On trouve d'abord cette inconnue, puis on remonte ligne par ligne, comme dans un escalier. C'est toujours la dernière étape du pivot de Gauss.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="2">
   <div class="num">1 · La situation</div>
   <h2>Un traiteur et ses plateaux</h2>
-  <p>Un traiteur livre des plateaux A, B et C (<span class="inc">x</span>, <span class="inc">y</span>, <span class="inc">z</span> plateaux). On sait qu'il en livre 10 en tout&nbsp;; que les plateaux B contiennent un dessert, les C deux, les A aucun, et qu'il y a 9 desserts&nbsp;; enfin, qu'il livre 3 plateaux C.</p>
+  <p>Un traiteur vend trois sortes de plateaux-repas. Dans le plateau A, il n'y a pas de dessert. Dans le plateau B, il y a un dessert. Dans le plateau C, il y a deux desserts. Aujourd'hui, le traiteur livre 10 plateaux en tout, avec 9 desserts en tout. Il livre 3 plateaux C. On note <span class="inc">x</span>, <span class="inc">y</span> et <span class="inc">z</span> le nombre de plateaux A, B et C&nbsp;:</p>
   <div class="md" data-sys="1,1,1,10;0,1,2,9;0,0,1,3" data-notes="L_1|L_2|L_3" data-sol="4,3,3"></div>
   <div class="qcm">
-    <p class="question">Par quelle équation commencer&nbsp;?</p>
+    <p class="question">Par quelle équation faut-il commencer&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="Elle contient trois inconnues : on ne peut rien en tirer seule."><span>La première</span></button>
+      <button type="button" data-v="non" data-r="Elle contient trois inconnues : avec cette équation seule, on ne peut pas trouver leurs valeurs."><span>La première</span></button>
       <button type="button" data-v="non" data-r="Elle contient encore deux inconnues."><span>La deuxième</span></button>
-      <button type="button" data-v="ok" data-r="Oui : elle ne contient que $z$, et donne directement $z=3$. Ensuite, $y+6=9$ donne $y=3$, puis $x+3+3=10$ donne $x=4$."><span>La troisième</span></button>
+      <button type="button" data-v="ok" data-r="Oui : elle contient seulement $z$. On sait tout de suite que $z=3$. Ensuite, $y+6=9$ donne $y=3$, puis $x+3+3=10$ donne $x=4$."><span>La troisième</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -397,8 +397,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="2">
   <div class="num">2 · L'idée</div>
-  <h2>Chaque marche ne cache qu'une inconnue de plus</h2>
-  <p>Le système a la forme d'un escalier&nbsp;: chaque ligne commence une inconnue plus loin que celle du dessus. En partant d'en bas, chaque ligne n'a <strong>qu'une seule inconnue nouvelle</strong>&nbsp;: les autres sont déjà connues.</p>
+  <h2>À chaque marche, on cherche une seule inconnue</h2>
+  <p>Le système a la forme d'un escalier&nbsp;: à chaque ligne, il y a une inconnue de moins au début. On commence par la ligne du bas, puis on remonte. À chaque ligne, il y a <strong>une seule nouvelle inconnue</strong> à trouver&nbsp;: on connaît déjà les autres.</p>
   <div class="scene etapes">
     <div class="etape">
       <div class="md" data-sys="1,1,1,10;0,1,2,9;0,0,1,3" data-piv="2,2" data-notes="||\text{marche du bas : }z"></div>
@@ -414,7 +414,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
-  <div class="encadre cle"><p><strong>À retenir.</strong> Un système en escalier, avec un coefficient non nul au début de chaque marche, a <strong>une seule solution</strong>, qu'on obtient en remontant. Tout le travail du pivot de Gauss (notions 3 et 4) consiste à fabriquer un tel escalier.</p></div>
+  <div class="encadre cle"><p><strong>À retenir.</strong> Un système en escalier, avec un coefficient non nul au début de chaque marche, a <strong>une seule solution</strong>. On la trouve en remontant. Le pivot de Gauss (notions 3 et 4) sert à transformer n'importe quel système en système en escalier.</p></div>
 </section>
 
 <!-- =============== 3. MÉTHODE =============== -->
@@ -429,7 +429,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <div class="qcm">
         <p class="question">La dernière ligne est <span class="m">2z=6</span>. Que vaut <span class="m">z</span>&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="« Le 2 passe de l'autre côté » en soustrayant est faux : le 2 <strong>multiplie</strong> $z$. On divise les deux membres par 2."><span class="m">z=6-2=4</span></button>
+          <button type="button" data-v="non" data-r="On ne soustrait pas 2, car le 2 <strong>multiplie</strong> $z$. On divise les deux membres par 2."><span class="m">z=6-2=4</span></button>
           <button type="button" data-v="ok" data-r="Oui : on divise les deux membres par 2."><span class="m">z=\dfrac62=3</span></button>
           <button type="button" data-v="non" data-r="On divise 6 par 2, pas 2 par 6."><span class="m">z=\dfrac26</span></button>
         </div>
@@ -441,7 +441,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="saisie" data-reponse="4" data-ok="Exact : $x+2\times2-3=5$, donc $x+1=5$ et $x=4$. Vérification : $4+4-3=5$, $6+3=9$, $6=6$ ✓." data-non="Remplacez $y$ par 2 et $z$ par 3 dans $L_1$ : $x+4-3=5$." data-aide="$x+1=5$ : on enlève 1 des deux côtés.">
-        <p class="question">Dernière marche, <span class="m">L_1 :\ x+2y-z=5</span>. Que vaut <span class="m">x</span>&nbsp;?</p>
+        <p class="question">Il reste la dernière marche, <span class="m">L_1 :\ x+2y-z=5</span>. Que vaut <span class="m">x</span>&nbsp;?</p>
         <div class="champ"><label for="ex1" class="sr">Valeur de x</label><span class="m">x=</span><input id="ex1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -453,7 +453,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="scene etapes">
     <div class="etape">
       <div class="md" data-sys="2,-1,3,1;0,-1,2,3;0,0,-3,6" data-notes="L_1|L_2|L_3" data-sol="0,-7,-2"></div>
-      <div class="saisie" data-reponse="-2" data-ok="Exact : $z=\dfrac{6}{-3}=-2$." data-non="On divise les deux membres de $-3z=6$ par $-3$." data-aide="Plus divisé par moins donne moins.">
+      <div class="saisie" data-reponse="-2" data-ok="Exact : $z=\dfrac{6}{-3}=-2$." data-non="On divise les deux membres de $-3z=6$ par $-3$." data-aide="Un nombre positif divisé par un nombre négatif donne un nombre négatif.">
         <p class="question">Que vaut <span class="m">z</span>&nbsp;?</p>
         <div class="champ"><label for="ex2z" class="sr">Valeur de z</label><span class="m">z=</span><input id="ex2z" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
@@ -461,10 +461,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Dans <span class="m">L_2 :\ -y+2z=3</span>, on remplace <span class="m">z</span> par <span class="m">-2</span>. On obtient&nbsp;:</p>
+        <p class="question">Dans <span class="m">L_2 :\ -y+2z=3</span>, on remplace <span class="m">z</span> par <span class="m">-2</span>. Qu'obtient-on&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="ok" data-r="Oui : $2\times(-2)=-4$, avec ses parenthèses. Puis $-y=7$ et $y=-7$."><span class="m">-y-4=3</span></button>
-          <button type="button" data-v="non" data-r="$2\times(-2)=-4$, pas $+4$ : remplacez avec les parenthèses."><span class="m">-y+4=3</span></button>
+          <button type="button" data-v="non" data-r="$2\times(-2)=-4$, pas $+4$ : mettez des parenthèses autour de $-2$ quand vous remplacez $z$."><span class="m">-y+4=3</span></button>
           <button type="button" data-v="non" data-r="On remplace $z$, on ne l'ajoute pas : $2z$ devient $2\times(-2)$."><span class="m">-y+2-2=3</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -478,7 +478,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div data-rappel-equation>
-    <p>Chaque marche est une petite équation à une inconnue&nbsp;: on enlève des deux côtés ce qui est connu, puis on divise les deux membres par le coefficient. Dans <span class="m">-3z=6</span>, le <span class="m">-3</span> <strong>multiplie</strong> <span class="m">z</span>&nbsp;: <span class="m">z=\frac{6}{-3}=-2</span>, et non <span class="m">6+3</span>.</p>
+    <p>À chaque marche, on résout une petite équation à une inconnue. On enlève des deux côtés les nombres connus, puis on divise les deux membres par le coefficient de l'inconnue. Dans <span class="m">-3z=6</span>, le <span class="m">-3</span> <strong>multiplie</strong> <span class="m">z</span>. On divise donc par <span class="m">-3</span>&nbsp;: <span class="m">z=\frac{6}{-3}=-2</span>. On ne calcule pas <span class="m">6+3</span>.</p>
   </div>
 </section>
 
@@ -491,15 +491,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="copie">
       <div class="titre">Copie A · Remonter <span class="m" data-sys="1,1,1,4;0,1,-1,1;0,0,-3,6"></span></div>
       <button type="button" class="ligne" data-faux="Le $-3$ multiplie $z$ : on divise les deux membres par $-3$, $z=-2$. Ensuite $y=1+(-2)=-1$ et $x=4+1+2=7$."><span class="m">-3z=6 \iff z=6+3=9</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">y-9=1 \iff y=10</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement des lignes précédentes. L&#x27;erreur est avant."><span class="m">x=4-10-9=-15</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">y-9=1 \iff y=10</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">x=4-10-9=-15</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Remonter <span class="m" data-sys="1,-2,1,3;0,1,3,-1;0,0,2,-4"></span></div>
       <button type="button" class="ligne" data-r="Juste : $\frac{-4}{2}=-2$."><span class="m">z=-2</span></button>
       <button type="button" class="ligne" data-faux="$3\times(-2)=-6$, donc $y-6=-1$ et $y=-1+6=5$ : on ajoute 6 des deux côtés. Puis $x=3+10+2=15$."><span class="m">y+3\times(-2)=-1 \iff y=-1-6=-7</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement des lignes précédentes. L&#x27;erreur est avant."><span class="m">x=3+2\times(-7)+2=-9</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">x=3+2\times(-7)+2=-9</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
@@ -516,7 +516,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="2">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Des systèmes en escalier tirés au hasard&nbsp;: trouvez <span class="m">z</span>, puis <span class="m">y</span>, puis <span class="m">x</span>.</p>
+  <p>Voici des systèmes en escalier. Trouvez <span class="m">z</span>, puis <span class="m">y</span>, puis <span class="m">x</span>.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -527,15 +527,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="memo">
     <ol>
       <li>Un système en escalier se résout <strong>de bas en haut</strong>.</li>
-      <li>À chaque marche&nbsp;: remplacer les inconnues déjà trouvées (avec leurs parenthèses), puis isoler la nouvelle inconnue avec la même opération des deux côtés.</li>
-      <li>Un coefficient qui multiplie se défait en divisant.</li>
-      <li>Vérifier dans toutes les équations.</li>
+      <li>À chaque marche&nbsp;: remplacer les inconnues déjà trouvées par leur valeur (avec des parenthèses si elle est négative), puis isoler la nouvelle inconnue en faisant la même opération des deux côtés.</li>
+      <li>Si un nombre multiplie l'inconnue, on divise les deux membres par ce nombre.</li>
+      <li>Vérifier la solution dans toutes les équations.</li>
     </ol>
   </div>
   <div class="suite">
     <div class="carte"><b>Sur la feuille 2</b>Exercice 2 (partie I).</div>
     <div class="carte"><b>Dans le cours</b>Systèmes triangulaires, au début de la résolution par pivot de Gauss.</div>
-    <div class="carte"><b>Notion suivante</b>Éliminer une inconnue&nbsp;: fabriquer soi-même l'escalier.</div>
+    <div class="carte"><b>Notion suivante</b>Éliminer une inconnue, pour obtenir soi-même un système en escalier.</div>
   </div>
   <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques pour la gestion · Thibault Caillet</p>
 </section>
@@ -671,7 +671,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -740,7 +740,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -825,7 +825,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -978,7 +978,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1023,12 +1023,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1397,9 +1397,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1530,10 +1530,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1804,24 +1804,24 @@ function etapeOp(E, vars) {
   const {j, i, col, a, b, p, c, avant} = E, v = vars[col], m = avant.length;
   const faux = [];
   // 1. Mauvais signe : les termes s'ajoutent.
-  faux.push({choix: `$${opTeX(j, i, a, -b)}$`, v: "non", r: `On obtiendrait $${nt(a * c - b * p)}${v}$ : les termes en $${v}$ s'ajoutent au lieu de s'annuler. Le signe de l'opération doit compenser.`});
+  faux.push({choix: `$${opTeX(j, i, a, -b)}$`, v: "non", r: `On obtiendrait $${nt(a * c - b * p)}${v}$ : les termes en $${v}$ s'ajoutent au lieu de s'annuler. Il faut changer le signe de l'opération.`});
   // 2. Selon la situation : réutiliser une ligne déjà traitée, inverser les multiplicateurs, ou oublier la ligne remplacée.
   if (i > 0 && avant[0][0]) {
-    faux.push({choix: `$${opTeX(j, 0, a, b)}$`, v: "non", r: `La ligne 1 a déjà servi : elle ferait réapparaître des $${vars[0]}$ sous l'escalier. À cette étape, on n'utilise que la ligne du pivot, $L_${i + 1}$.`});
+    faux.push({choix: `$${opTeX(j, 0, a, b)}$`, v: "non", r: `La ligne 1 a déjà servi. Si on l'utilise encore, les $${vars[0]}$ reviennent sous l'escalier. À cette étape, on n'utilise que la ligne du pivot, $L_${i + 1}$.`});
   } else if (Math.abs(b) !== a && Math.abs(b) * c - Math.sign(b) * a * p) {
     const a2 = Math.abs(b), b2 = Math.sign(b) * a;
     faux.push({choix: `$${opTeX(j, i, a2, b2)}$`, v: "non", r: `Les multiplicateurs sont inversés : on obtiendrait $${nt(a2 * c + b2 * p)}${v}$. On multiplie $L_${j + 1}$ par le coefficient du pivot, et $L_${i + 1}$ par celui à annuler.`});
   } else {
     const k = [...Array(m).keys()].find(t => t !== j && t !== i);
-    if (k !== undefined) faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(a, k)}${b < 0 ? "-" : "+"}${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : la ligne remplacée, $L_${j + 1}$, doit apparaître dans la formule avec un coefficient non nul. Sinon son information est perdue.`});
-    else faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : $L_${j + 1}$ doit apparaître dans la formule, sinon son information est perdue.`});
+    if (k !== undefined) faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(a, k)}${b < 0 ? "-" : "+"}${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : la ligne remplacée, $L_${j + 1}$, doit apparaître dans la formule avec un coefficient non nul. Sinon, on perd cette équation.`});
+    else faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : $L_${j + 1}$ doit apparaître dans la formule. Sinon, on perd cette équation.`});
   }
   const calc = `${a === 1 ? "" : a + "\\times"}${nt(c, true)}${b < 0 ? "-" : "+"}${Math.abs(b) === 1 ? "" : Math.abs(b) + "\\times"}${nt(p, true)}=0`;
   return {
     question: `pour annuler le terme en $${v}$ de $L_${j + 1}$ (le pivot est $${nt(p)}$, ligne ${i + 1}), quelle opération&nbsp;?`,
     choix: `$${opTeX(j, i, a, b)}$`, faux,
-    ok: `Oui : en $${v}$, $${calc}$. L'opération porte sur toute la ligne, second membre compris.`,
-    indice: `Faites apparaître le même coefficient devant $${v}$ dans $L_${j + 1}$ et dans la ligne du pivot, puis soustrayez. Ici : $${nt(c)}$ et $${nt(p)}$.`,
+    ok: `Oui : en $${v}$, $${calc}$. On fait l'opération sur toute la ligne, second membre compris.`,
+    indice: `Il faut le même coefficient devant $${v}$ dans $L_${j + 1}$ et dans la ligne du pivot. Ensuite, on soustrait. Pour l'instant, les coefficients sont $${nt(c)}$ et $${nt(p)}$.`,
     deux: poseTeX(avant[j], avant[i], a, b, j, i, vars, col),
     ligne: sysTeX(E.apres, {vars, piv: [[i, col]]}), // l'opération est écrite au-dessus (note)
     note: opTeX(j, i, a, b),
@@ -1832,7 +1832,7 @@ function etapeEchange(E, vars) {
     question: `le coefficient de $${vars[E.col]}$ dans $L_${E.i + 1}$ est nul. Que faire&nbsp;?`,
     choix: `$${nomL(E.i)}\\leftrightarrow ${nomL(E.j)}$`,
     faux: [{choix: "Garder $0$ comme pivot", v: "non", r: "Un pivot nul ne permet d'annuler aucun terme : $0\\times$ une ligne vaut toujours 0."},
-           {choix: "Conclure : aucune solution", v: "non", r: "Un pivot nul n'est pas une contradiction : il suffit d'échanger avec une ligne du dessous."}],
+           {choix: "Conclure : aucune solution", v: "non", r: "Un pivot nul ne veut pas dire qu'il n'y a pas de solution : il suffit d'échanger avec une ligne du dessous."}],
     ok: `Oui : on échange avec une ligne dont le coefficient de $${vars[E.col]}$ n'est pas nul. Échanger deux lignes ne change pas les solutions.`,
     indice: "Un pivot doit être non nul. Cherchez une ligne du dessous qui contient ce terme.",
     ligne: sysTeX(E.apres, {vars, piv: [[E.i, E.col]]}),
@@ -1935,13 +1935,13 @@ function combinateur(zone, {Lj, Li, j = 1, i = 0, col = 0, vars = VARS.slice(0, 
     $("[data-k=a] b", zone).textContent = fr(a); $("[data-k=b] b", zone).textContent = fr(b);
     const mes = $(".combi-mes", zone);
     if (a === 0) { $(".combi-pose", zone).innerHTML = ""; mes.className = "mesure combi-mes retour non";
-      mes.innerHTML = avecMaths(`<strong>Interdit</strong> : multiplier $L_${j + 1}$ par 0 efface cette équation. Le coefficient de la ligne remplacée doit être non nul.`); return; }
+      mes.innerHTML = avecMaths(`<strong>Interdit</strong> : si on multiplie $L_${j + 1}$ par 0, on perd cette équation. Le coefficient de la ligne remplacée doit être non nul.`); return; }
     const op = b ? opTeX(j, i, a, b) : `${nomL(j)}\\leftarrow ${multL(a, j)}`;
     $(".combi-pose", zone).innerHTML = tex(`\\begin{gathered} ${op} \\\\[4pt] ${poseTeX(Lj, Li, a, b, j, i, vars, col)} \\end{gathered}`, true);
     const r = a * Lj[col] + b * Li[col], v = vars[col];
     mes.className = "mesure combi-mes retour " + (r === 0 ? "ok" : "bof");
     mes.innerHTML = avecMaths(r === 0 ? `<strong>Le terme en $${v}$ a disparu</strong> : $${a}\\times${nt(Lj[col], true)}${b < 0 ? "-" : "+"}${Math.abs(b)}\\times${nt(Li[col], true)}=0$.`
-      : `Il reste $${monome(r, v)}$. Cherchez des multiplicateurs qui donnent le <strong>même coefficient</strong> devant $${v}$, de signes opposés.`);
+      : `Il reste $${monome(r, v)}$. Cherchez deux multiplicateurs pour obtenir devant $${v}$ des coefficients <strong>opposés</strong> (par exemple 6 et −6).`);
     zone.dispatchEvent(new CustomEvent("combi", {detail: {a, b, r}}));
   };
   $$(".reg", zone).forEach(reg => {
@@ -1964,37 +1964,37 @@ exerciceGuide($("#exo"), {tirer: tirerExo, cle: PAGE, suite: "l'exercice 2 de la
 const solTeX = s => `(x,y,z)=(${s.map(v => nt(v)).join(",")})`;
 const okSys = (S, s) => S.every(L => egaux(evalLigne(L, s), L[3]));
 const QCM = [
-  () => ({ enonce: "Pour résoudre un système en escalier, on commence par&nbsp;:",
-      choix: [{t: "la dernière ligne", ok: true}, {t: "la première ligne", r: "Elle contient toutes les inconnues."}, {t: "n'importe quelle ligne", r: "Seule la dernière n'a qu'une inconnue."}],
-      corr: "<p>On part de la marche du bas, puis on remonte : chaque ligne n'a alors qu'une inconnue nouvelle.</p>" }),
+  () => ({ enonce: "Pour résoudre un système en escalier, par quelle ligne commence-t-on&nbsp;?",
+      choix: [{t: "la dernière ligne", ok: true}, {t: "la première ligne", r: "Elle contient toutes les inconnues."}, {t: "n'importe quelle ligne", r: "Seule la dernière ligne contient une seule inconnue."}],
+      corr: "<p>On part de la ligne du bas, puis on remonte. À chaque ligne, il y a une seule nouvelle inconnue à trouver.</p>" }),
   () => { const c = choisir([2, 3, 4, 5, -2, -3, -4, -5]), z = nonNul(-6, 6), d = c * z;
     return qValeur({enonce: `La dernière ligne est $${c}z=${d}$. Que vaut $z$&nbsp;?`, juste: z, calcul: d / c,
-      faux: [{v: d - c, r: `Le $${c}$ multiplie $z$ : on divise les deux membres par $${c}$, on ne le «&nbsp;fait pas passer&nbsp;».`}, {v: -z, r: "Erreur de signe dans la division."}, {v: c / d, r: `On divise $${d}$ par $${c}$, pas l'inverse.`}],
+      faux: [{v: d - c, r: `Le $${c}$ multiplie $z$ : on divise les deux membres par $${c}$, on ne soustrait pas.`}, {v: -z, r: "Il y a une erreur de signe dans la division."}, {v: c / d, r: `On divise $${d}$ par $${c}$, pas l'inverse.`}],
       corr: `<p>$z=\\frac{${d}}{${c}}=${z}$ (on divise les deux membres par $${c}$).</p>`}); },
   () => { const c = choisir([1, 2, 3, -1, -2]), a = nonNul(-4, 4), z = nonNul(-5, 5), y = alea(-5, 6), b = c * y + a * z;
     const e = `${monome(c, "y")}${a < 0 ? "-" : "+"}${monome(Math.abs(a), "z")}=${nt(b)}`;
     return qValeur({enonce: `On sait que $z=${nt(z)}$. La ligne 2 est $${e}$. Que vaut $y$&nbsp;?`, juste: y, calcul: (b - a * z) / c,
-      faux: autres(y, [{v: (b + a * z) / c, r: `$${monome(a, "z")}$ vaut $${nt(a * z)}$ : on le <strong>retranche</strong> des deux côtés.`}, {v: (b - a * Math.abs(z)) / c, r: "Remplacez $z$ avec son signe, entre parenthèses."}, {v: b - a * z - c, r: c === 1 ? "Refaites le calcul." : `Le $${c}$ multiplie $y$ : on divise.`}, {v: -y, r: "Erreur de signe."}, {v: y + 2, r: "Refaites le calcul."}, {v: y - 1, r: "Refaites le calcul."}]).slice(0, 3),
+      faux: autres(y, [{v: (b + a * z) / c, r: `$${monome(a, "z")}$ vaut $${nt(a * z)}$ : on le <strong>soustrait</strong> des deux côtés.`}, {v: (b - a * Math.abs(z)) / c, r: "Remplacez $z$ avec son signe, entre parenthèses."}, {v: b - a * z - c, r: c === 1 ? "Refaites le calcul." : `Le $${c}$ multiplie $y$ : on divise.`}, {v: -y, r: "Erreur de signe."}, {v: y + 2, r: "Refaites le calcul."}, {v: y - 1, r: "Refaites le calcul."}]).slice(0, 3),
       corr: `<p>$${monome(c, "y")}${sg(a * z)}=${nt(b)}$, donc $${monome(c, "y")}=${nt(b - a * z)}$${c === 1 ? "" : `, puis $y=${nt(y)}$`}.</p>`}); },
   () => { const T = tirerTriangulaire(), s = T.sol, S = T.S;
     const f = [[s[0], s[1], -s[2]], [s[2], s[1], s[0]], [-s[0], s[1], s[2]], [s[0], s[1] + 1, s[2]], [s[0] + 1, s[1], s[2]]].filter(L => !okSys(S, L)).filter((L, k, A) => A.findIndex(M => M.join() === L.join()) === k).slice(0, 3);
-    return { enonce: `Résolvez $${sysTeX(S)}$.`, choix: [{t: `$${solTeX(s)}$`, ok: true}, ...f.map(L => ({t: `$${solTeX(L)}$`, r: "Une équation au moins n'est pas vérifiée."}))],
+    return { enonce: `Résolvez $${sysTeX(S)}$.`, choix: [{t: `$${solTeX(s)}$`, ok: true}, ...f.map(L => ({t: `$${solTeX(L)}$`, r: "Remplacez dans les équations : il y a au moins une équation qui n'est pas vérifiée."}))],
       corr: `<p>On remonte : $z=${nt(s[2])}$, puis $y=${nt(s[1])}$, puis $x=${nt(s[0])}$.</p>`, controle: () => okSys(S, s) && f.length >= 2 ? [] : ["faux"] }; },
-  () => ({ enonce: "Un système en escalier de 3 équations à 3 inconnues, dont chaque marche commence par un coefficient non nul, a&nbsp;:",
-      choix: [{t: "une seule solution", ok: true}, {t: "aucune solution", r: "On peut toujours remonter : chaque marche donne une valeur."}, {t: "une infinité de solutions", r: "Chaque inconnue est fixée par sa marche."}],
-      corr: "<p>Chaque marche fixe une inconnue : une solution, et une seule.</p>" }),
+  () => ({ enonce: "Un système en escalier de 3 équations à 3 inconnues, avec un coefficient non nul au début de chaque marche, a combien de solutions&nbsp;?",
+      choix: [{t: "une seule solution", ok: true}, {t: "aucune solution", r: "On peut toujours remonter : chaque marche donne la valeur d'une inconnue."}, {t: "une infinité de solutions", r: "Chaque marche donne une seule valeur possible pour l'inconnue."}],
+      corr: "<p>Chaque marche donne la valeur d'une inconnue : il y a donc une seule solution.</p>" }),
   () => { const k = alea(2, 6), a = alea(2, 5), y = alea(-4, 6), b = y - a * k;
     return qValeur({enonce: `On a trouvé $z=-${k}$. Dans $y+${a}z=${nt(b)}$, que vaut $y$&nbsp;?`, juste: y, calcul: b - a * -k,
       faux: [{v: b - a * k, r: `$${a}\\times(-${k})=-${a * k}$ : on ajoute $${a * k}$ des deux côtés.`}, {v: b + k, r: `On remplace $z$ dans $${a}z$ : c'est $${a}\\times(-${k})$.`}],
       corr: `<p>$y+${a}\\times(-${k})=${nt(b)}$, soit $y-${a * k}=${nt(b)}$, donc $y=${nt(b)}+${a * k}=${nt(y)}$.</p>`}); },
   () => { const T = [[1, 2, -1, 3], [0, 3, 1, 5], [0, 0, 2, 4]], N1 = [[1, 2, -1, 3], [0, 3, 1, 5], [2, 0, 2, 4]], N2 = [[1, 2, -1, 3], [1, 3, 0, 5], [0, 0, 2, 4]];
-    return { enonce: "Lequel de ces systèmes est en escalier&nbsp;?",
+    return { enonce: "Quel système est en escalier&nbsp;?",
       choix: [{t: `$${sysTeX(T)}$`, ok: true}, {t: `$${sysTeX(N1)}$`, r: "La dernière ligne contient encore $x$."}, {t: `$${sysTeX(N2)}$`, r: "La deuxième ligne contient encore $x$."}],
-      corr: "<p>En escalier : sous chaque premier coefficient, il n'y a que des zéros.</p>" }; },
+      corr: "<p>Dans un système en escalier, sous le premier coefficient de chaque ligne, il y a seulement des zéros.</p>" }; },
   () => { const N = alea(10, 30), zc = alea(1, 5), yb = alea(1, 6), D = yb + 2 * zc, xa = N - yb - zc;
     if (xa < 1 || N - D < 1) return QCM[7]();
-    return qValeur({enonce: `Un traiteur livre ${N} plateaux A, B, C en tout. Les B contiennent un dessert, les C deux, les A aucun&nbsp;: ${D} desserts. Il livre ${zc} plateau${zc > 1 ? "x" : ""} C. Combien de plateaux A&nbsp;?`, juste: xa, calcul: N - (D - 2 * zc) - zc,
-      faux: [{v: N - D, r: `Le nombre de desserts n'est pas le nombre de plateaux B et C : $y+2z=${D}$.`}, {v: D - 2 * zc, r: "C'est le nombre de plateaux B."}, {v: N - zc, r: "Il faut aussi retirer les plateaux B."}],
+    return qValeur({enonce: `Un traiteur vend trois plateaux-repas&nbsp;: A (sans dessert), B (un dessert) et C (deux desserts). Il livre ${N} plateaux en tout, avec ${D} desserts en tout. Il livre ${zc} plateau${zc > 1 ? "x" : ""} C. Combien de plateaux A livre-t-il&nbsp;?`, juste: xa, calcul: N - (D - 2 * zc) - zc,
+      faux: [{v: N - D, r: `Un plateau C contient deux desserts : le nombre de desserts n'est donc pas le nombre de plateaux B et C. On a $y+2z=${D}$.`}, {v: D - 2 * zc, r: "C'est le nombre de plateaux B."}, {v: N - zc, r: "Il faut aussi retirer les plateaux B."}],
       corr: `<p>$z=${zc}$, puis $y+2\\times${zc}=${D}$ donne $y=${yb}$, puis $x+${yb}+${zc}=${N}$ donne $x=${xa}$.</p>`}); },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});

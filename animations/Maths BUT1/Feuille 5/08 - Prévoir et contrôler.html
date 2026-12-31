@@ -429,19 +429,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 8 · environ 11 minutes, plus les exercices et le QCM</div>
   <h1>Prévoir et contrôler une prévision</h1>
-  <p class="chapeau">Combien de vélos faudra-t-il l'été prochain&nbsp;? On connaît la tendance et l'effet de chaque saison. Il ne reste qu'à les assembler, puis à vérifier un an plus tard.</p>
+  <p class="chapeau">Une entreprise de location de vélos veut prévoir ses ventes de l'été prochain. Elle connaît la tendance et l'effet de chaque saison. Elle utilise les deux pour faire une prévision. Un an plus tard, elle compare sa prévision avec les vraies ventes.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>L'été prochain</h2>
-<p>La tendance prévue pour l'été prochain est de 170 milliers d'euros. Le coefficient de l'été vaut 1,40, dans un modèle multiplicatif.</p>
+<p>Pour l'été prochain, la tendance donne 170 milliers d'euros de ventes. Le modèle est multiplicatif et le coefficient saisonnier de l'été est 1,40.</p>
 <div class="qcm">
-  <p class="question">Quelle prévision annoncer&nbsp;?</p>
+  <p class="question">Quelles ventes peut-on prévoir pour l'été prochain&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. On remet la saison sur la tendance."><span><span class="m">170\times1{,}40=238</span> milliers d'euros</span></button>
+    <button type="button" data-v="ok" data-r="Oui. On part de la tendance et on ajoute l'effet de la saison&nbsp;: on multiplie par le coefficient."><span><span class="m">170\times1{,}40=238</span> milliers d'euros</span></button>
     <button type="button" data-v="non" data-r="C'est la tendance, sans l'effet de l'été."><span>170 milliers d'euros</span></button>
-    <button type="button" data-v="non" data-r="Diviser sert à &lt;strong&gt;retirer&lt;/strong&gt; la saison."><span><span class="m">\frac{170}{1{,}40}\approx121</span> milliers d'euros</span></button>
+    <button type="button" data-v="non" data-r="On divise pour &lt;strong&gt;enlever&lt;/strong&gt; l'effet de la saison. Ici, il faut l'ajouter&nbsp;: on multiplie."><span><span class="m">\frac{170}{1{,}40}\approx121</span> milliers d'euros</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -449,26 +449,27 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Prolonger, puis remettre la saison</h2>
-<p>Les points bleus sont observés. La droite jaune est la tendance. Avancez dans le temps.</p>
+<h2>La tendance, puis l'effet de la saison</h2>
+<p>Les points bleus sont les vraies ventes. La droite jaune est la tendance. Les points creux sont les prévisions. Déplacez le curseur pour prévoir plus de trimestres.</p>
 <div class="scene">
 <svg class="graphe" id="g-v" role="img" aria-label="Ventes observées, tendance et prévisions"></svg>
 <div class="mesure" id="m-v" aria-live="polite"></div>
-<div class="curseur"><label for="r-v">Trimestres prévus</label><input id="r-v" type="range" min="0" max="12" step="1" value="4"><b id="v-r-v"></b></div>
+<div class="curseur"><label for="r-v">Nombre de trimestres à prévoir</label><input id="r-v" type="range" min="0" max="12" step="1" value="4"><b id="v-r-v"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Peut-on prévoir ainsi dix ans à l'avance&nbsp;?</p>
+  <p class="question">Peut-on utiliser cette méthode pour prévoir les ventes dans dix ans&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. La tendance et les saisons peuvent changer."><span>le calcul est possible, mais la prévision ne serait plus crédible</span></button>
-    <button type="button" data-v="non" data-r="Rien ne garantit que la tendance reste la même."><span>oui&nbsp;: la droite continue</span></button>
-    <button type="button" data-v="non" data-r="Le calcul se fait. C'est sa valeur qui est douteuse."><span>non&nbsp;: le calcul est impossible</span></button>
+    <button type="button" data-v="ok" data-r="Oui. En dix ans, la tendance et l'effet des saisons peuvent changer."><span>on peut faire le calcul, mais la prévision n'est pas fiable</span></button>
+    <button type="button" data-v="non" data-r="On n'est pas sûr que la tendance sera la même dans dix ans."><span>oui, car la droite continue</span></button>
+    <button type="button" data-v="non" data-r="On peut faire le calcul. Mais le résultat n'est pas fiable."><span>non, on ne peut pas faire le calcul</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p>Modèle multiplicatif&nbsp;: prévision <span class="m">=T_t\times S_t\text{.}</span></p>
-<p>Modèle additif&nbsp;: prévision <span class="m">=T_t+S_t\text{.}</span></p>
-<p>Erreur de prévision&nbsp;: valeur réelle moins prévision.</p>
+<p>On note <span class="m">T_t</span> la tendance et <span class="m">S_t</span> le coefficient de la saison.</p>
+<p>Avec le modèle multiplicatif, la prévision est <span class="m">T_t\times S_t\text{.}</span></p>
+<p>Avec le modèle additif, la prévision est <span class="m">T_t+S_t\text{.}</span></p>
+<p>L'erreur de prévision est la valeur réelle moins la prévision.</p>
 </div>
 </section>
 
@@ -477,23 +478,23 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>Le plan à suivre</h2>
 <div class="encadre">
 <ol>
-<li>Calculer la série CVS, puis sa droite de régression <span class="m">T_t=at+b\text{.}</span></li>
-<li>Trouver le numéro <span class="m">t</span> du trimestre voulu.</li>
-<li>Calculer la tendance à cette date.</li>
-<li>Remettre la saison&nbsp;: multiplier par <span class="m">S_t\text{,}</span> ou ajouter <span class="m">S_t\text{.}</span></li>
-<li>Plus tard, comparer à la réalité&nbsp;: erreur en pourcentage de la valeur réelle.</li>
+<li>Calculer les valeurs CVS (sans l'effet de la saison), puis leur droite de régression <span class="m">T_t=at+b\text{.}</span></li>
+<li>Trouver le numéro <span class="m">t</span> du trimestre à prévoir.</li>
+<li>Calculer la tendance pour ce trimestre.</li>
+<li>Ajouter l'effet de la saison&nbsp;: on multiplie par <span class="m">S_t</span> (modèle multiplicatif) ou on ajoute <span class="m">S_t</span> (modèle additif).</li>
+<li>Plus tard, quand on connaît la valeur réelle, calculer l'erreur. On l'écrit en pourcentage de la valeur réelle.</li>
 </ol>
 </div>
-<h3>Exemple 1 · Le loueur de vélos (guidé)</h3>
-<p>Tendance&nbsp;: <span class="m">T_t=5t+95\text{.}</span> Coefficients&nbsp;: 0,70&nbsp;; 1,10&nbsp;; 1,40&nbsp;; 0,80. On a trois années de données, de <span class="m">t=1</span> à <span class="m">t=12\text{.}</span></p>
+<h3>Exemple 1 · La location de vélos (guidé)</h3>
+<p>On a les ventes de trois années, du trimestre <span class="m">t=1</span> au trimestre <span class="m">t=12\text{.}</span> La tendance est <span class="m">T_t=5t+95\text{.}</span> Le modèle est multiplicatif. Les coefficients des quatre trimestres sont, dans l'ordre, 0,70&nbsp;; 1,10&nbsp;; 1,40 et 0,80.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
   <p class="question">Quel est le numéro du deuxième trimestre de l'année 4&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 12 trimestres passés, plus 2."><span><span class="m">t=14</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. Il y a 12 trimestres avant l'année 4, puis on ajoute 2."><span><span class="m">t=14</span></span></button>
     <button type="button" data-v="non" data-r="C'est le deuxième trimestre de l'année 1."><span><span class="m">t=2</span></span></button>
-    <button type="button" data-v="non" data-r="On compte les trimestres depuis le début&nbsp;: $3\times4+2\text{.}$"><span><span class="m">t=42</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut compter tous les trimestres depuis le début&nbsp;: $3\times4+2\text{.}$"><span><span class="m">t=42</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -503,11 +504,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quelle est la prévision&nbsp;?</p>
+  <p class="question">Quelles ventes peut-on prévoir pour ce trimestre&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui."><span><span class="m">165\times1{,}10=181{,}5</span> milliers d'euros</span></button>
-    <button type="button" data-v="non" data-r="Le modèle est multiplicatif."><span><span class="m">165+1{,}10=166{,}1</span> milliers d'euros</span></button>
-    <button type="button" data-v="non" data-r="1,40 est le coefficient du troisième trimestre."><span><span class="m">165\times1{,}40=231</span> milliers d'euros</span></button>
+    <button type="button" data-v="non" data-r="Le modèle est multiplicatif&nbsp;: il faut multiplier, pas ajouter."><span><span class="m">165+1{,}10=166{,}1</span> milliers d'euros</span></button>
+    <button type="button" data-v="non" data-r="1,40 est le coefficient du troisième trimestre. On veut prévoir le deuxième."><span><span class="m">165\times1{,}40=231</span> milliers d'euros</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -515,32 +516,32 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Le gaz de l'entrepôt (à vous)</h3>
-<p>Modèle additif. Tendance&nbsp;: <span class="m">T_t=2t+80\text{.}</span> Coefficients&nbsp;: 30&nbsp;; −10&nbsp;; −40&nbsp;; 20. On a deux années de données.</p>
+<p>Un entrepôt a noté sa consommation de gaz pendant deux ans, chaque trimestre. La tendance est <span class="m">T_t=2t+80\text{,}</span> en MWh. Le modèle est additif. Les coefficients des quatre trimestres sont, dans l'ordre, 30&nbsp;; −10&nbsp;; −40 et 20.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="9" data-ok="Exact&nbsp;: 8 trimestres passés, plus 1." data-non="Deux années font 8 trimestres." data-aide="$8+1\text{.}$">
+<div class="saisie" data-reponse="9" data-ok="Exact. Il y a 8 trimestres avant l'année 3, puis on ajoute 1." data-non="En deux ans, il y a 8 trimestres. Continuez à compter." data-aide="$8+1\text{.}$">
   <p class="question">Quel est le numéro du premier trimestre de l'année 3&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="128" data-ok="Exact&nbsp;: $98+30\text{.}$" data-non="Tendance pour $t=9\text{,}$ plus le coefficient du premier trimestre." data-aide="$2\times9+80+30\text{.}$">
-  <p class="question">Quelle consommation prévoir, en MWh&nbsp;?</p>
+<div class="saisie" data-reponse="128" data-ok="Exact&nbsp;: $98+30\text{.}$" data-non="Calculez la tendance pour $t=9\text{,}$ puis ajoutez le coefficient du premier trimestre." data-aide="$2\times9+80+30\text{.}$">
+  <p class="question">Quelle consommation peut-on prévoir pour ce trimestre, en MWh&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="-8" data-ok="Exact&nbsp;: on a prévu trop." data-non="Valeur réelle moins prévision." data-aide="$120-128\text{.}$">
-  <p class="question">La consommation réelle est de 120 MWh. Que vaut l'erreur&nbsp;?</p>
+<div class="saisie" data-reponse="-8" data-ok="Exact. L'erreur est négative&nbsp;: la prévision était trop haute." data-non="Calculez la valeur réelle moins la prévision." data-aide="$120-128\text{.}$">
+  <p class="question">Un an plus tard, on voit que la consommation réelle est de 120 MWh. Que vaut l'erreur de prévision&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="saisie" data-reponse="6.7" data-ok="Exact&nbsp;: $\frac8{120}\approx6{,}7$&nbsp;%." data-non="Divisez 8 par la valeur réelle." data-aide="$\frac8{120}\times100\text{.}$">
-  <p class="question">Quel est son pourcentage de la valeur réelle, sans le signe, au dixième près&nbsp;?</p>
+  <p class="question">Écrivez cette erreur en pourcentage de la valeur réelle, sans le signe. Quel est ce pourcentage, au dixième près&nbsp;?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -555,24 +556,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · <span class="m">T_{15}=200\text{,}</span> <span class="m">S_3=0{,}8\text{,}</span> modèle multiplicatif</div>
+  <div class="titre">Copie A · Le modèle est multiplicatif, avec <span class="m">T_{15}=200</span> et <span class="m">S_3=0{,}8</span></div>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $15=3\times4+3\text{.}$"><span class="m">t=15</span> est un troisième trimestre</button>
-  <button type="button" class="ligne" data-faux="Diviser retire la saison. Pour prévoir, on multiplie&nbsp;: 160.">Prévision&nbsp;: <span class="m">\frac{200}{0{,}8}=250</span></button>
-  <button type="button" class="ligne" data-r="Juste.">La prévision est sous la tendance</button>
+  <button type="button" class="ligne" data-faux="Pour faire une prévision, il faut multiplier par le coefficient, pas diviser. On trouve 160.">La prévision est <span class="m">\frac{200}{0{,}8}=250</span></button>
+  <button type="button" class="ligne" data-r="Juste.">La prévision est plus petite que la tendance</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Erreurs de l'année&nbsp;: <span class="m">+20\text{,}</span> <span class="m">-18\text{,}</span> <span class="m">+15\text{,}</span> <span class="m">-17</span></div>
-  <button type="button" class="ligne" data-r="Juste.">Leur somme est nulle</button>
-  <button type="button" class="ligne" data-faux="Les erreurs se compensent. Chaque trimestre, on s'est trompé d'au moins 15.">Les prévisions étaient donc parfaites</button>
+  <div class="titre">Copie B · Les erreurs des quatre trimestres sont <span class="m">+20\text{,}</span> <span class="m">-18\text{,}</span> <span class="m">+15</span> et <span class="m">-17</span></div>
+  <button type="button" class="ligne" data-r="Juste.">La somme des erreurs est égale à 0</button>
+  <button type="button" class="ligne" data-faux="Les erreurs positives et négatives s'annulent dans la somme. Mais à chaque trimestre, l'erreur est d'au moins 15.">Les prévisions étaient donc parfaites</button>
   <button type="button" class="ligne" data-r="Juste.">Il faut regarder les erreurs sans leur signe</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Réel 80, prévu 100</div>
+  <div class="titre">Copie C · La valeur réelle est 80. On avait prévu 100.</div>
   <button type="button" class="ligne" data-r="Juste.">L'erreur vaut <span class="m">-20</span></button>
-  <button type="button" class="ligne" data-r="Juste.">On a prévu trop</button>
-  <button type="button" class="ligne" data-faux="$\frac{20}{80}=25$&nbsp;%. On divise par la valeur réelle.">L'erreur est de 20&nbsp;% de la valeur réelle</button>
+  <button type="button" class="ligne" data-r="Juste.">La prévision était trop haute</button>
+  <button type="button" class="ligne" data-faux="$\frac{20}{80}=25$&nbsp;%. Il faut diviser par la valeur réelle, 80, pas par la prévision.">L'erreur est de 20&nbsp;% de la valeur réelle</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -581,7 +582,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="9 (question 4) et 11">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Faites une prévision, puis contrôlez-la un an plus tard.</p>
+<p>Calculez une prévision, puis comparez-la avec la valeur réelle.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -590,11 +591,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Numéro du trimestre&nbsp;: 4 fois les années passées, plus le trimestre.</li>
-<li>Prévision&nbsp;: tendance fois <span class="m">S_t\text{,}</span> ou tendance plus <span class="m">S_t\text{.}</span></li>
-<li>Erreur&nbsp;: réel moins prévu, puis en pourcentage du réel.</li>
-<li>Des erreurs de signes contraires se compensent&nbsp;: regarder leur taille.</li>
-<li>Prévoir à court terme, et refaire les calculs avec les nouvelles données.</li>
+<li>Pour trouver le numéro du trimestre, on multiplie par 4 le nombre d'années déjà passées, puis on ajoute le rang du trimestre (1, 2, 3 ou 4).</li>
+<li>La prévision est la tendance fois <span class="m">S_t</span> (modèle multiplicatif) ou la tendance plus <span class="m">S_t</span> (modèle additif).</li>
+<li>L'erreur est la valeur réelle moins la prévision. On l'écrit ensuite en pourcentage de la valeur réelle.</li>
+<li>Dans une somme, les erreurs positives et négatives s'annulent. Il faut donc regarder la taille des erreurs, sans leur signe.</li>
+<li>Il ne faut pas faire de prévision trop loin dans le temps. Quand on a de nouvelles données, il faut refaire les calculs.</li>
 </ol>
 </div>
 <div class="suite">
@@ -735,7 +736,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -804,7 +805,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -889,7 +890,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1042,7 +1043,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1087,12 +1088,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1461,9 +1462,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1594,10 +1595,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2034,8 +2035,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2136,7 +2137,7 @@ const mu = b => b < 0 ? `(${nt(b)})` : nt(b);
 curseursS(["r-v"], n => {
   const T = t => 5 * t + 95, R = serie($("#g-v"), VELO, {xmax: 25, ymax: 320, pasY: 80}), P = suiteN(13, 12 + n).map(t => [t, T(t) * SV[(t - 1) % 4]]); R.bande(12.5, 25, {couleur: "var(--doux)", opacite: .1});
   R.relie([[1, T(1)], [12 + n, T(12 + n)]], "var(--inc)", 3, "7 5"); R.relie(VELO.map((y, i) => [i + 1, y]), "var(--op)", 2.5); VELO.forEach((y, i) => R.point(i + 1, y, {couleur: "var(--op)", r: 4.5})); R.relie([[12, VELO[11]], ...P], "var(--doux)", 2, "4 4"); P.forEach(p => R.point(...p, {couleur: "var(--texte)", creux: true, r: 5}));
-  const t = 12 + n, q = (t - 1) % 4; $("#m-v").innerHTML = avecTypo(n ? `$t=${t}$ (T${q + 1}) : tendance ${T(t)}, coefficient ${fr(SV[q])}, prévision $${T(t)}\\times${p4(SV[q])}=${p4(T(t) * SV[q], 1)}$. ${n > 6 ? "<strong>Prudence</strong> : c'est loin." : ""}` : "Avancez le curseur pour prévoir l'année 4.");
+  const t = 12 + n, q = (t - 1) % 4; $("#m-v").innerHTML = avecTypo(n ? `Pour $t=${t}$ (T${q + 1}), la tendance est ${T(t)} et le coefficient est ${fr(SV[q])}. La prévision est $${T(t)}\\times${p4(SV[q])}=${p4(T(t) * SV[q], 1)}$. ${n > 6 ? "<strong>Attention</strong> : c'est loin des données, la prévision est moins fiable." : ""}` : "Déplacez le curseur vers la droite pour prévoir l'année 4.");
 });
 
 /* ================= Générateur ================= */
@@ -2147,24 +2148,24 @@ function tirPV() {
 function tirerPv() {
   const Z = tirPV(), {add, P, a, b, k, q, t, T, S, p, v, err} = Z, pcE = 100 * Math.abs(err) / v, u = add ? "MWh" : "milliers d'euros", aux = P[q % 4];
   if (Math.abs(err) < .5) return tirerPv();
-  return {consigne: `Modèle ${add ? "additif" : "multiplicatif"}, avec ${k} années de données. Tendance : $T_t=${a === 1 ? "" : a}t+${b}$ (${u}).${tabA([["$S$", ...P]])}Prévoyez le ${nTR[q - 1]} trimestre de l'année ${k + 1}. Un an plus tard, la valeur réelle est ${v}.`, empile: true, depart: add ? "\\text{Prévision}=T_t+S_t" : "\\text{Prévision}=T_t\\times S_t", brut: {val: pcE, calc: 100 * Math.abs(1 - (add ? a * (4 * k + q) + b + S : (a * (4 * k + q) + b) * S) / v), rel: true},
-    etapes: [pas("quel est le numéro de ce trimestre ?", [`$t=${t}$`, "Oui."], `${k} années font ${4 * k} trimestres.`, [[`$t=${q}$`, "On compte depuis le début de la série."], [`$t=${4 * (k + 1) + q}$`, `Seulement ${k} années sont passées avant l'année ${k + 1}.`]], `t=4\\times${k}+${q}=${t}`, "\\text{Date}"),
-      pas("que vaut la tendance ?", [`$T_{${t}}=${T}$`, "Oui."], `Remplacez $t$ par ${t}.`, [[`$T_{${t}}=${a * t}$`, `Il manque ${b}.`], [`$T_{${t}}=${a * q + b}$`, `Vous avez remplacé $t$ par ${q}.`]], `T_{${t}}=${a === 1 ? "" : `${a}\\times`}${t}+${b}=${T}`, "\\text{Tendance}"),
-      pas("quelle est la prévision ?", [`$${T}${add ? sg(S) : `\\times${p4(S)}`}=${p4(p, 2)}$`, "Oui."], add ? "On ajoute le coefficient." : "On multiplie par le coefficient.", [[add ? `$${T}${sg(-S)}=${p4(T - S, 2)}$` : `$\\frac{${T}}{${p4(S)}}${eg(T / S, 2)}$`, "Vous retirez la saison au lieu de la remettre."], [`$${T}${add ? sg(aux) : `\\times${p4(aux)}`}=${p4(add ? T + aux : T * aux, 2)}$`, "Ce n'est pas le bon trimestre."], [`$${T}$`, "Il faut remettre la saison."]], `\\text{Prévision : }${p4(p, 2)}`, "\\text{Saison}")],
-    final: {question: "Quelle est l'erreur en pourcentage de la valeur réelle, sans le signe et au dixième près ?", options: choixP(pcE, [...(Math.abs(100 * Math.abs(err) / p - pcE) < .15 ? [] : [[100 * Math.abs(err) / p, "On divise par la valeur réelle."]]), [Math.abs(err), "C'est l'erreur, pas son pourcentage."], [100 * p / v, "C'est la prévision en pourcentage du réel."], [100 * Math.abs(v - T) / v, "On compare à la prévision, pas à la tendance."]], 1, " %")}, verif: `Erreur : $${v}-${p4(p, 2)}=${p4(err, 2)}$ ${u}. On a prévu ${err > 0 ? "trop peu" : "trop"}.`};
+  return {consigne: `On a noté ${add ? "la consommation d'une usine" : "les ventes d'une entreprise"} pendant ${k} ans, chaque trimestre. Le modèle est ${add ? "additif" : "multiplicatif"}. La tendance est $T_t=${a === 1 ? "" : a}t+${b}$, en ${u}. Voici les coefficients saisonniers :${tabA([["$S$", ...P]])}Calculez la prévision pour le ${nTR[q - 1]} trimestre de l'année ${k + 1}. Plus tard, on trouve la valeur réelle de ce trimestre : ${v} ${u}. Comparez.`, empile: true, depart: add ? "\\text{Prévision}=T_t+S_t" : "\\text{Prévision}=T_t\\times S_t", brut: {val: pcE, calc: 100 * Math.abs(1 - (add ? a * (4 * k + q) + b + S : (a * (4 * k + q) + b) * S) / v), rel: true},
+    etapes: [pas("quel est le numéro de ce trimestre ?", [`$t=${t}$`, "Oui."], `Il y a ${4 * k} trimestres dans les ${k} premières années.`, [[`$t=${q}$`, "Il faut compter tous les trimestres depuis le début, pas depuis le début de l'année."], [`$t=${4 * (k + 1) + q}$`, `Avant l'année ${k + 1}, il y a seulement ${k} années.`]], `t=4\\times${k}+${q}=${t}`, "\\text{Date}"),
+      pas("que vaut la tendance ?", [`$T_{${t}}=${T}$`, "Oui."], `Remplacez $t$ par ${t}.`, [[`$T_{${t}}=${a * t}$`, `Vous avez oublié d'ajouter ${b}.`], [`$T_{${t}}=${a * q + b}$`, `Vous avez remplacé $t$ par ${q}.`]], `T_{${t}}=${a === 1 ? "" : `${a}\\times`}${t}+${b}=${T}`, "\\text{Tendance}"),
+      pas("quelle est la prévision ?", [`$${T}${add ? sg(S) : `\\times${p4(S)}`}=${p4(p, 2)}$`, "Oui."], add ? "Il faut ajouter le coefficient, avec son signe." : "Il faut multiplier par le coefficient.", [[add ? `$${T}${sg(-S)}=${p4(T - S, 2)}$` : `$\\frac{${T}}{${p4(S)}}${eg(T / S, 2)}$`, add ? "Vous avez soustrait le coefficient. Il faut l'ajouter." : "Vous avez divisé par le coefficient. Il faut multiplier."], [`$${T}${add ? sg(aux) : `\\times${p4(aux)}`}=${p4(add ? T + aux : T * aux, 2)}$`, "Vous avez pris le coefficient d'un autre trimestre."], [`$${T}$`, "C'est la tendance. Il faut encore utiliser le coefficient de la saison."]], `\\text{Prévision : }${p4(p, 2)}`, "\\text{Saison}")],
+    final: {question: "Quelle est l'erreur en pourcentage de la valeur réelle, sans le signe et au dixième près ?", options: choixP(pcE, [...(Math.abs(100 * Math.abs(err) / p - pcE) < .15 ? [] : [[100 * Math.abs(err) / p, "Il faut diviser par la valeur réelle, pas par la prévision."]]), [Math.abs(err), `C'est l'erreur en ${u}. Pour avoir un pourcentage, il faut diviser par la valeur réelle.`], [100 * p / v, "Vous avez divisé la prévision par la valeur réelle. Il faut diviser l'erreur."], [100 * Math.abs(v - T) / v, "Il faut comparer la valeur réelle avec la prévision, pas avec la tendance."]], 1, " %")}, verif: `L'erreur est $${v}-${p4(p, 2)}=${p4(err, 2)}$ ${u}. La prévision était trop ${err > 0 ? "basse" : "haute"}.`};
 }
 guide(tirerPv, "les exercices 9 et 11 de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {k, q, t} = tirPV(); return qNum({enonce: `Les trimestres sont numérotés à partir de $t=1$. Quel est le numéro du ${nTR[q - 1]} trimestre de l'année ${k + 1} ?`, juste: t, calcul: 4 * (k + 1) - (4 - q), d: 0, faux: [[4 * (k + 1) + q, `Avant l'année ${k + 1}, il n'y a que ${k} années.`], [k + 1 + q, "Chaque année compte 4 trimestres."], [t + 1, "Comptez les trimestres passés, puis ajoutez le rang."]], corr: `<p>$4\\times${k}+${q}=${t}$.</p>`}); },
-  () => { let Z; do Z = tirPV(); while (Z.add); const {T, S, p} = Z; return qNum({enonce: `Modèle multiplicatif : la tendance vaut ${T} et $S=${p4(S)}$. Quelle est la prévision ?`, juste: p, calcul: T + T * (S - 1), d: 2, faux: [[T / S, "Diviser retire la saison."], [T + S, "Le modèle est multiplicatif."], [T, "Il faut remettre la saison."]], corr: `<p>$${T}\\times${p4(S)}=${p4(p, 2)}$.</p>`}); },
-  () => { let Z; do Z = tirPV(); while (!Z.add); const {T, S, p} = Z; return qNum({enonce: `Modèle additif : la tendance vaut ${T} et $S=${p4(S)}$. Quelle est la prévision ?`, juste: p, calcul: S + T, d: 2, faux: [[T - S, "On ajoute le coefficient, avec son signe."], [T, "Il faut remettre la saison."], [S - T, "On ajoute les deux nombres."]], corr: `<p>$${T}${sg(S)}=${p4(p)}$.</p>`}); },
-  () => { const v = 10 * alea(8, 20), e = choisir([-12, -8, -5, 6, 9, 15]); return qNum({enonce: `La valeur réelle est ${v}, la prévision était ${v - e}. Que vaut l'erreur de prévision (réel moins prévu) ?`, juste: e, calcul: v - (v - e), d: 0, faux: [[-e, "C'est prévu moins réel."], [2 * v - e, "C'est une différence."], [v, "C'est la valeur réelle."]], corr: `<p>$${v}-${v - e}=${e}$.</p>`}); },
-  () => { const v = choisir([50, 80, 120, 200, 250]), p = choisir([4, 5, 10, 15]), e = v * p / 100, s = choisir([-1, 1]); return qNum({enonce: `Réel : ${v}. Prévu : ${fr(v + s * e)}. Quelle est l'erreur, en pourcentage du réel et sans le signe ?`, juste: p, calcul: Math.abs(100 - 100 * (v + s * e) / v), d: 1, unite: " %", faux: [[e === p ? 100 * e / v + 1 : e, "C'est l'erreur, pas son pourcentage."], [100 * e / (v + s * e), "On divise par la valeur réelle."], [100 + s * p, "C'est la prévision en pourcentage du réel."]], corr: `<p>$\\frac{${p4(e)}}{${v}}=${p}\\ \\%$.</p>`}); },
-  () => { const a = alea(5, 12), b = alea(4, 9); return qTexte(`Les erreurs des quatre trimestres sont $+${a}$, $-${b}$, $+${b}$ et $-${a}$. Leur somme est nulle. Que conclure ?`, "rien de sûr : les erreurs se compensent, il faut regarder leur taille", [["les prévisions étaient parfaites", "Aucune ne l'était."], ["le modèle est à jeter", "Tout dépend de la taille des erreurs par rapport aux ventes."], ["il y a une erreur de calcul", "Une somme nulle est possible."]], "<p>On fait la moyenne des erreurs sans leur signe.</p>"); },
-  () => qTexte("Un concurrent s'installe en face du magasin. Que deviennent les prévisions ?", "il faut les revoir : la tendance peut changer", [["elles restent valables, car les saisons ne changent pas", "La tendance, elle, peut changer."], ["elles restent valables si $r$ était proche de 1", "$r$ décrit le passé."], ["elles deviennent plus précises", "Un événement nouveau ajoute de l'incertitude."]], "<p>Une prévision suppose que le passé se prolonge.</p>"),
-  () => qTexte("Dans quel ordre faut-il travailler pour prévoir ?", "retirer la saison, trouver la tendance, la prolonger, remettre la saison", [["trouver la tendance, retirer la saison, la prolonger", "Il faut remettre la saison à la fin."], ["prolonger les données brutes, puis retirer la saison", "La droite serait faussée par les saisons."], ["remettre la saison, puis trouver la tendance", "On retire d'abord la saison."]], "<p>CVS, droite, prolongement, saison.</p>"),
+  () => { const {k, q, t} = tirPV(); return qNum({enonce: `On donne un numéro à chaque trimestre. Le premier trimestre de l'année 1 a le numéro $t=1$. Quel est le numéro du ${nTR[q - 1]} trimestre de l'année ${k + 1} ?`, juste: t, calcul: 4 * (k + 1) - (4 - q), d: 0, faux: [[4 * (k + 1) + q, `Avant l'année ${k + 1}, il n'y a que ${k} années.`], [k + 1 + q, "Il y a 4 trimestres dans une année : il faut multiplier le nombre d'années par 4."], [t + 1, `Comptez les trimestres des ${k} premières années, puis ajoutez ${q}.`]], corr: `<p>$4\\times${k}+${q}=${t}$.</p>`}); },
+  () => { let Z; do Z = tirPV(); while (Z.add); const {T, S, p} = Z; return qNum({enonce: `Le modèle est multiplicatif. Pour un trimestre, la tendance est ${T} et le coefficient est $S=${p4(S)}$. Quelle est la prévision ?`, juste: p, calcul: T + T * (S - 1), d: 2, faux: [[T / S, "On divise pour enlever l'effet de la saison. Pour prévoir, il faut multiplier."], [T + S, "Le modèle est multiplicatif : il faut multiplier, pas ajouter."], [T, "C'est la tendance. Il faut encore multiplier par le coefficient."]], corr: `<p>$${T}\\times${p4(S)}=${p4(p, 2)}$.</p>`}); },
+  () => { let Z; do Z = tirPV(); while (!Z.add); const {T, S, p} = Z; return qNum({enonce: `Le modèle est additif. Pour un trimestre, la tendance est ${T} et le coefficient est $S=${p4(S)}$. Quelle est la prévision ?`, juste: p, calcul: S + T, d: 2, faux: [[T - S, "Il faut ajouter le coefficient, avec son signe."], [T, "C'est la tendance. Il faut encore ajouter le coefficient."], [S - T, "Il faut additionner la tendance et le coefficient, pas les soustraire."]], corr: `<p>$${T}${sg(S)}=${p4(p)}$.</p>`}); },
+  () => { const v = 10 * alea(8, 20), e = choisir([-12, -8, -5, 6, 9, 15]); return qNum({enonce: `La valeur réelle est ${v}. La prévision était ${v - e}. Que vaut l'erreur de prévision (valeur réelle moins prévision) ?`, juste: e, calcul: v - (v - e), d: 0, faux: [[-e, "C'est dans l'autre sens : la valeur réelle moins la prévision."], [2 * v - e, "Il faut soustraire, pas additionner."], [v, "C'est la valeur réelle, pas l'erreur."]], corr: `<p>$${v}-${v - e}=${e}$.</p>`}); },
+  () => { const v = choisir([50, 80, 120, 200, 250]), p = choisir([4, 5, 10, 15]), e = v * p / 100, s = choisir([-1, 1]); return qNum({enonce: `La valeur réelle est ${v}. La prévision était ${fr(v + s * e)}. Quelle est l'erreur, en pourcentage de la valeur réelle et sans le signe ?`, juste: p, calcul: Math.abs(100 - 100 * (v + s * e) / v), d: 1, unite: " %", faux: [[e === p ? 100 * e / v + 1 : e, "Pour avoir un pourcentage, il faut diviser l'erreur par la valeur réelle."], [100 * e / (v + s * e), "Il faut diviser par la valeur réelle, pas par la prévision."], [100 + s * p, "Vous avez divisé la prévision par la valeur réelle. Il faut diviser l'erreur."]], corr: `<p>$\\frac{${p4(e)}}{${v}}=${p}\\ \\%$.</p>`}); },
+  () => { const a = alea(5, 12), b = alea(4, 9); return qTexte(`Les erreurs des quatre trimestres sont $+${a}$, $-${b}$, $+${b}$ et $-${a}$. La somme des erreurs est égale à 0. Que peut-on conclure ?`, "rien de sûr : les + et les − s'annulent, il faut regarder la taille des erreurs", [["les prévisions étaient parfaites", "Non : il y a une erreur à chaque trimestre."], ["il ne faut plus utiliser ce modèle", "On ne peut pas le dire : il faut comparer la taille des erreurs et la taille des ventes."], ["il y a une erreur de calcul", "Il n'y a pas d'erreur de calcul : cette somme peut être égale à 0."]], "<p>Pour juger les prévisions, on calcule la moyenne des erreurs sans leur signe.</p>"); },
+  () => qTexte("On a prévu les ventes d'un magasin. Un concurrent ouvre un magasin juste en face. Peut-on garder les mêmes prévisions ?", "non, il faut refaire les prévisions, car la tendance peut changer", [["oui, car les saisons ne changent pas", "Les saisons ne changent pas, mais la tendance peut changer."], ["oui, si $r$ était proche de 1", "$r$ parle seulement des ventes passées. Il ne dit rien sur l'arrivée d'un concurrent."], ["oui, et elles sont même plus précises", "C'est le contraire : avec un nouveau concurrent, il est plus difficile de prévoir."]], "<p>Une prévision est bonne seulement si les choses continuent comme avant.</p>"),
+  () => qTexte("On veut faire une prévision. Dans quel ordre faut-il faire les étapes ?", "enlever l'effet de la saison, trouver la tendance, la calculer pour la date voulue, ajouter l'effet de la saison", [["trouver la tendance, enlever l'effet de la saison, calculer la tendance pour la date voulue", "Il faut d'abord enlever l'effet de la saison. À la fin, il faut l'ajouter."], ["trouver la tendance avec les valeurs brutes, puis enlever l'effet de la saison", "Avec les valeurs brutes, les saisons changent la droite : la tendance n'est pas la bonne."], ["ajouter l'effet de la saison, puis trouver la tendance", "Il faut d'abord enlever l'effet de la saison."]], "<p>On calcule les valeurs CVS, puis la droite. On calcule la tendance pour la date voulue. À la fin, on ajoute l'effet de la saison.</p>"),
 ]);
 demarrerS({N: 1200});
 </script>

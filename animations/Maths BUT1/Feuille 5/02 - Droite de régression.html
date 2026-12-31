@@ -429,19 +429,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 2 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Droite de régression</h1>
-  <p class="chapeau">Les points sont presque alignés. Quelle droite choisir&nbsp;? On peut en tracer beaucoup. Une seule rend les écarts les plus petits possible.</p>
+  <p class="chapeau">Les points du nuage sont presque alignés. On peut tracer beaucoup de droites entre ces points. Une seule est la meilleure&nbsp;: celle qui passe au plus près des points. Sur cette page, vous apprenez à la calculer.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Quelle droite tracer&nbsp;?</h2>
-<p>Trois collègues tracent chacun une droite à la main entre les mêmes points. Ils obtiennent trois prévisions différentes.</p>
+<p>Trois collègues ont le même nuage de points. Chacun trace une droite à la main. Les trois droites sont différentes, donc leurs prévisions sont différentes aussi.</p>
 <div class="qcm">
-  <p class="question">Comment les départager&nbsp;?</p>
+  <p class="question">Comment savoir quelle droite est la meilleure&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. La meilleure droite est celle qui laisse les plus petits écarts."><span>en mesurant les écarts entre les points et chaque droite</span></button>
-    <button type="button" data-v="non" data-r="Une droite peut passer par deux points et être loin des autres."><span>en choisissant celle qui passe par le plus de points</span></button>
-    <button type="button" data-v="non" data-r="Les points du milieu compteraient pour rien."><span>en prenant celle qui passe par le premier et le dernier point</span></button>
+    <button type="button" data-v="ok" data-r="Oui. La meilleure droite est celle qui a les plus petits écarts avec les points."><span>en mesurant les écarts entre les points et chaque droite</span></button>
+    <button type="button" data-v="non" data-r="Une droite peut passer par deux points et être très loin des autres points."><span>en choisissant celle qui passe par le plus de points</span></button>
+    <button type="button" data-v="non" data-r="Avec cette méthode, on oublie les points du milieu."><span>en prenant celle qui passe par le premier et le dernier point</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -450,7 +450,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
 <h2>Rendre les écarts les plus petits possible</h2>
-<p>Voici les cinq magasins&nbsp;: surface et chiffre d'affaires. Les traits rouges sont les écarts verticaux. Réglez la droite pour que la somme des carrés soit la plus petite possible.</p>
+<p>On reprend les cinq magasins de la notion 1, avec leur surface et leur chiffre d'affaires. Les traits rouges sont les écarts entre les points et la droite. On met chaque écart au carré, puis on additionne. Déplacez la droite avec les curseurs pour que cette somme soit la plus petite possible.</p>
 <div class="scene">
 <svg class="graphe" id="g-d" role="img" aria-label="Nuage de points, droite réglable et écarts"></svg>
 <div class="mesure" id="m-d" aria-live="polite"></div>
@@ -460,29 +460,29 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="qcm">
   <p class="question">Pourquoi met-on les écarts au carré&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Sinon, une très mauvaise droite pourrait avoir un total nul."><span>pour que les écarts vers le haut et vers le bas ne se compensent pas</span></button>
-    <button type="button" data-v="non" data-r="La taille du nombre n'a pas d'intérêt en soi."><span>pour obtenir un nombre plus grand</span></button>
-    <button type="button" data-v="non" data-r="Les points ne sont pas alignés&nbsp;: c'est impossible."><span>pour que la droite passe par tous les points</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Sans les carrés, on pourrait trouver un total de 0 avec une très mauvaise droite."><span>pour que les écarts positifs et négatifs ne s'annulent pas</span></button>
+    <button type="button" data-v="non" data-r="On ne cherche pas un grand nombre. Au contraire, on veut la somme la plus petite possible."><span>pour obtenir un nombre plus grand</span></button>
+    <button type="button" data-v="non" data-r="C'est impossible, car les points ne sont pas tous sur une même droite."><span>pour que la droite passe par tous les points</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p>La droite de régression <span class="m">y=ax+b</span> rend cette somme minimale&nbsp;:</p>
+<p>La droite qui donne la plus petite somme s'appelle la droite de régression. Son équation est <span class="m">y=ax+b\text{,}</span> avec&nbsp;:</p>
 <div class="md">a=\frac{\text{Cov}(X,Y)}{V[X]}\qquad b=\bar Y-a\bar X</div>
-<p>Elle passe toujours par le point moyen <span class="m">(\bar X\,;\bar Y)\text{.}</span></p>
+<p>Cette droite passe toujours par le point moyen <span class="m">(\bar X\,;\bar Y)\text{.}</span></p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="2 (questions 4 et 5), 3 (questions 1 et 2) et 4">
 <div class="num">3 · La méthode</div>
-<h2>Trouver la droite et s'en servir</h2>
+<h2>Trouver la droite et l'utiliser</h2>
 <div class="encadre">
 <ol>
-<li>Vérifier sur le nuage, ou avec <span class="m">r\text{,}</span> qu'une droite convient.</li>
-<li><span class="m">a</span>&nbsp;: covariance divisée par <span class="m">V[X]\text{,}</span> la variance de la variable en abscisse.</li>
-<li><span class="m">b=\bar Y-a\bar X\text{.}</span></li>
-<li>Interpréter <span class="m">a</span> avec les unités&nbsp;: effet moyen d'une unité de <span class="m">x</span> en plus.</li>
-<li>Estimer&nbsp;: remplacer <span class="m">x</span> dans l'équation, sans trop s'éloigner des données.</li>
+<li>Vérifier que les points sont presque alignés. On regarde le nuage ou on calcule <span class="m">r\text{.}</span></li>
+<li>Calculer la pente <span class="m">a</span>&nbsp;: on divise la covariance par <span class="m">V[X]\text{,}</span> la variance de la variable en abscisse.</li>
+<li>Calculer <span class="m">b=\bar Y-a\bar X\text{.}</span></li>
+<li>Dire ce que veut dire <span class="m">a\text{,}</span> avec les unités&nbsp;: quand <span class="m">x</span> augmente de 1, <span class="m">y</span> change en moyenne de <span class="m">a\text{.}</span></li>
+<li>Pour faire une estimation, remplacer <span class="m">x</span> par sa valeur dans l'équation. Il ne faut pas prendre un <span class="m">x</span> trop loin des données.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les cinq magasins (guidé)</h3>
@@ -490,11 +490,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="etape">
 <p>On connaît <span class="m">\bar X=3\text{,}</span> <span class="m">\bar Y=20\text{,}</span> <span class="m">\text{Cov}(X,Y)=8{,}6\text{,}</span> <span class="m">V[X]=2</span> et <span class="m">V[Y]=38{,}8\text{.}</span></p>
 <div class="qcm">
-  <p class="question">Que vaut la pente&nbsp;?</p>
+  <p class="question">Que vaut la pente <span class="m">a</span>&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui."><span><span class="m">a=\frac{8{,}6}2=4{,}3</span></span></button>
-    <button type="button" data-v="non" data-r="On divise par la variance de $X\text{.}$"><span><span class="m">a=\frac{8{,}6}{38{,}8}\approx0{,}22</span></span></button>
-    <button type="button" data-v="non" data-r="Ce n'est pas le quotient des moyennes."><span><span class="m">a=\frac{20}3\approx6{,}67</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut diviser par la variance de $X\text{,}$ pas par celle de $Y\text{.}$"><span><span class="m">a=\frac{8{,}6}{38{,}8}\approx0{,}22</span></span></button>
+    <button type="button" data-v="non" data-r="Vous avez divisé les deux moyennes. Il faut diviser la covariance par la variance de $X\text{.}$"><span><span class="m">a=\frac{20}3\approx6{,}67</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -505,34 +505,34 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que signifie 4,3&nbsp;?</p>
+  <p class="question">Que veut dire le nombre 4,3&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. $x$ est en centaines de m² et $y$ en milliers d'euros."><span>100 m² de plus s'accompagnent en moyenne de 4,3 milliers d'euros de plus</span></button>
-    <button type="button" data-v="non" data-r="Ce serait $4{,}3+7{,}1=11{,}4$ milliers d'euros."><span>le chiffre d'affaires d'un magasin de 100 m²</span></button>
+    <button type="button" data-v="ok" data-r="Oui. $x$ est en centaines de m² et $y$ en milliers d'euros."><span>un magasin qui a 100 m² de plus vend en moyenne pour 4,3 milliers d'euros de plus</span></button>
+    <button type="button" data-v="non" data-r="Pour un magasin de 100 m², on calcule $4{,}3+7{,}1=11{,}4$ milliers d'euros."><span>un magasin de 100 m² a un chiffre d'affaires de 4,3 milliers d'euros</span></button>
     <button type="button" data-v="non" data-r="Attention aux unités&nbsp;: $x$ est en centaines de m²."><span>chaque m² rapporte 4,3 euros</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Pour un magasin de 350 m², <span class="m">x=3{,}5</span>&nbsp;:</p>
+<p>On veut estimer le chiffre d'affaires d'un magasin de 350 m². Comme <span class="m">x</span> est en centaines de m², on prend <span class="m">x=3{,}5</span>&nbsp;:</p>
 <div class="md">y=4{,}3\times3{,}5+7{,}1=22{,}15</div>
-<p>On estime le chiffre d'affaires à environ 22 milliers d'euros.</p>
+<p>Le chiffre d'affaires de ce magasin est estimé à environ 22 milliers d'euros.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Le prix des voitures (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p><span class="m">\bar X=4</span> ans, <span class="m">\bar Y=12</span> milliers d'euros, <span class="m">\text{Cov}(X,Y)=-7{,}2</span> et <span class="m">V[X]=4\text{.}</span></p>
-<div class="saisie" data-reponse="-1.8" data-ok="Exact&nbsp;: une année de plus fait perdre 1,8 millier d'euros en moyenne." data-non="Covariance divisée par $V[X]\text{.}$" data-aide="$\frac{-7{,}2}4\text{.}$">
+<p>Pour cinq voitures d'occasion, <span class="m">X</span> est l'âge et <span class="m">Y</span> est le prix. On connaît <span class="m">\bar X=4</span> ans, <span class="m">\bar Y=12</span> milliers d'euros, <span class="m">\text{Cov}(X,Y)=-7{,}2</span> et <span class="m">V[X]=4\text{.}</span></p>
+<div class="saisie" data-reponse="-1.8" data-ok="Exact&nbsp;: une voiture qui a un an de plus coûte en moyenne 1,8 millier d'euros de moins." data-non="Divisez la covariance par $V[X]\text{.}$" data-aide="$\frac{-7{,}2}4\text{.}$">
   <p class="question">Que vaut la pente <span class="m">a</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="19.2" data-ok="Exact&nbsp;: $12+1{,}8\times4\text{.}$" data-non="$b=\bar Y-a\bar X\text{.}$ Attention&nbsp;: $a$ est négatif." data-aide="$12-(-1{,}8)\times4\text{.}$">
+<div class="saisie" data-reponse="19.2" data-ok="Exact&nbsp;: $12+1{,}8\times4\text{.}$" data-non="Calculez $b=\bar Y-a\bar X\text{.}$ Attention, $a$ est négatif." data-aide="$12-(-1{,}8)\times4\text{.}$">
   <p class="question">Que vaut <span class="m">b</span>&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -540,7 +540,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="saisie" data-reponse="8.4" data-ok="Exact&nbsp;: $-1{,}8\times6+19{,}2\text{.}$" data-non="Remplacez $x$ par 6." data-aide="$-10{,}8+19{,}2\text{.}$">
-  <p class="question">Quel prix estimer pour une voiture de 6 ans, en milliers d'euros&nbsp;?</p>
+  <p class="question">Quel est le prix estimé d'une voiture de 6 ans, en milliers d'euros&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -555,24 +555,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · <span class="m">\bar X=5\text{,}</span> <span class="m">\bar Y=30\text{,}</span> <span class="m">\text{Cov}=-8\text{,}</span> <span class="m">V[X]=4</span></div>
+  <div class="titre">Copie A · On donne <span class="m">\bar X=5\text{,}</span> <span class="m">\bar Y=30\text{,}</span> <span class="m">\text{Cov}=-8\text{,}</span> <span class="m">V[X]=4</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">a=\frac{-8}4=-2</span></button>
   <button type="button" class="ligne" data-faux="$a$ vaut $-2$&nbsp;: $b=30-(-2)\times5=40\text{.}$"><span class="m">b=30-2\times5=20</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: la pente est négative.">La droite descend</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Coût <span class="m">y</span> en milliers d'euros, production <span class="m">x</span> en centaines&nbsp;: <span class="m">y=2x+9</span></div>
-  <button type="button" class="ligne" data-faux="$x$ est en centaines&nbsp;: $x=3\text{,}$ donc $y=2\times3+9=15$ milliers d'euros.">Pour 300 unités, on calcule <span class="m">2\times300+9</span></button>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">b=9</span>&nbsp;: coûts estimés pour une production nulle</button>
-  <button type="button" class="ligne" data-r="Juste.">Une centaine d'unités de plus coûte 2 000&nbsp;€ de plus</button>
+  <div class="titre">Copie B · Une usine fabrique <span class="m">x</span> centaines d'objets. Le coût estimé est <span class="m">y=2x+9</span> milliers d'euros.</div>
+  <button type="button" class="ligne" data-faux="$x$ est en centaines. Pour 300 objets, $x=3\text{,}$ donc $y=2\times3+9=15$ milliers d'euros.">Pour 300 objets, on calcule <span class="m">2\times300+9</span></button>
+  <button type="button" class="ligne" data-r="Juste."><span class="m">b=9</span> veut dire que le coût estimé est de 9 milliers d'euros si l'usine ne fabrique rien</button>
+  <button type="button" class="ligne" data-r="Juste.">Fabriquer 100 objets de plus coûte en moyenne 2 000&nbsp;€ de plus</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · <span class="m">\bar X=2\text{,}</span> <span class="m">\bar Y=10\text{,}</span> droite trouvée&nbsp;: <span class="m">y=3x+5</span></div>
+  <div class="titre">Copie C · <span class="m">\bar X=2\text{,}</span> <span class="m">\bar Y=10\text{,}</span> on trouve la droite <span class="m">y=3x+5</span></div>
   <button type="button" class="ligne" data-r="Juste.">La pente vaut 3</button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $3\times2+5=11\text{.}$">Pour <span class="m">x=2\text{,}</span> la droite donne 11</button>
-  <button type="button" class="ligne" data-faux="Elle devrait passer par le point moyen $(2\,;10)\text{.}$ Or elle donne 11.">C'est bien la droite de régression</button>
+  <button type="button" class="ligne" data-faux="La droite de régression passe toujours par le point moyen $(2\,;10)\text{.}$ Ici, pour $x=2\text{,}$ la droite donne 11 au lieu de 10. Ce n'est donc pas la bonne.">C'est bien la droite de régression</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -581,17 +581,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="2 à 4">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Trouvez la droite, puis faites une estimation.</p>
+<p>Trouvez l'équation de la droite, puis utilisez cette droite pour faire une estimation.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
 <section class="bloc" id="plus" data-exercices="13">
 <div class="num">6 · Pour aller plus loin</div>
 <h2>D'où viennent ces formules&nbsp;?</h2>
-<p>C'est un problème d'optimisation, comme dans la feuille 4. Prenons un cas simple&nbsp;: une droite <span class="m">y=ax</span> qui passe par l'origine, et trois points <span class="m">(1\,;4)\text{,}</span> <span class="m">(2\,;4)</span> et <span class="m">(3\,;10)\text{.}</span></p>
+<p>On cherche la plus petite valeur d'une fonction, comme dans la feuille 4. On prend un cas simple&nbsp;: une droite <span class="m">y=ax</span> qui passe par l'origine, et trois points <span class="m">(1\,;4)\text{,}</span> <span class="m">(2\,;4)</span> et <span class="m">(3\,;10)\text{.}</span></p>
 <div class="scene etapes">
 <div class="etape">
-<p>On cherche <span class="m">a</span> qui rend minimale la somme des carrés des écarts&nbsp;:</p>
+<p>On cherche la valeur de <span class="m">a</span> qui donne la plus petite somme des carrés des écarts. Cette somme est&nbsp;:</p>
 <div class="md">\begin{aligned}S(a)&amp;=(4-a)^2+(4-2a)^2\\&amp;\quad+(10-3a)^2\end{aligned}</div>
 </div>
 <div class="etape">
@@ -599,17 +599,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p class="question">Avec la règle de la chaîne, quelle est la dérivée de <span class="m">(4-2a)^2</span>&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: $2\times(-2)\times(4-2a)\text{.}$"><span><span class="m">-4(4-2a)</span></span></button>
-    <button type="button" data-v="non" data-r="Il manque la dérivée de l'intérieur, $-2\text{.}$"><span><span class="m">2(4-2a)</span></span></button>
-    <button type="button" data-v="non" data-r="La dérivée de l'intérieur est négative."><span><span class="m">4(4-2a)</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut aussi multiplier par la dérivée de la parenthèse, $-2\text{.}$"><span><span class="m">2(4-2a)</span></span></button>
+    <button type="button" data-v="non" data-r="La dérivée de la parenthèse est $-2\text{,}$ pas $2\text{.}$"><span><span class="m">4(4-2a)</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>En additionnant les trois dérivées&nbsp;:</p>
+<p>On dérive aussi les deux autres carrés, puis on additionne les trois dérivées. On obtient&nbsp;:</p>
 <div class="md">S'(a)=28a-84</div>
-<div class="saisie" data-reponse="3" data-ok="Exact. Elle est négative avant et positive après&nbsp;: c'est un minimum." data-non="Résolvez $28a-84=0\text{.}$" data-aide="$\frac{84}{28}\text{.}$">
-  <p class="question">Pour quelle valeur de <span class="m">a</span> s'annule-t-elle&nbsp;?</p>
+<div class="saisie" data-reponse="3" data-ok="Exact. La dérivée est négative avant 3 et positive après 3&nbsp;: la somme est donc minimale pour cette valeur." data-non="Résolvez $28a-84=0\text{.}$" data-aide="$\frac{84}{28}\text{.}$">
+  <p class="question">Pour quelle valeur de <span class="m">a</span> cette dérivée est-elle égale à 0&nbsp;?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -627,16 +627,16 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="memo">
 <ol>
 <li><span class="m">a=\frac{\text{Cov}(X,Y)}{V[X]}\text{,}</span> puis <span class="m">b=\bar Y-a\bar X\text{.}</span></li>
-<li>La droite passe par le point moyen&nbsp;: bon moyen de vérifier.</li>
-<li><span class="m">a</span> est l'effet moyen d'une unité de <span class="m">x</span> en plus.</li>
-<li>Attention aux unités de <span class="m">x</span> avant de remplacer.</li>
-<li>Ne pas estimer loin des valeurs observées.</li>
+<li>La droite passe toujours par le point moyen. Utilisez ce point pour vérifier votre calcul.</li>
+<li>Quand <span class="m">x</span> augmente de 1, <span class="m">y</span> change en moyenne de <span class="m">a\text{.}</span></li>
+<li>Regardez l'unité de <span class="m">x</span> avant de le remplacer par un nombre.</li>
+<li>Ne faites pas d'estimation trop loin des données.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 5</b>Exercice 2, questions 4 et 5, exercice 3, questions 1 et 2, puis exercice 4. Pour aller plus loin&nbsp;: exercice 13.</div>
   <div class="carte"><b>Dans le cours</b>Partie IV.4.4.</div>
-  <div class="carte"><b>Notion suivante</b>La droite est-elle un bon résumé des données&nbsp;?</div>
+  <div class="carte"><b>Notion suivante</b>La droite est-elle vraiment proche des points&nbsp;?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques pour la gestion · Thibault Caillet</p>
 </section>
@@ -771,7 +771,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -840,7 +840,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -925,7 +925,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1078,7 +1078,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1123,12 +1123,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1497,9 +1497,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1630,10 +1630,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2070,8 +2070,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2176,7 +2176,7 @@ function tirR(rmin = .6) {
     const S = regr(x, y); if (!S.vy || Math.abs(S.r) < rmin || Math.abs(S.r) > .998 || Math.abs(S.a * 100 - Math.round(S.a * 100)) > 1e-6) continue; S.a = rond(S.a, 2); S.b = rond(S.b, 6); return {T, ...S};
   }
 }
-const donnees = S => `On relève ${S.T.x} $x$ (${S.T.ux}) et ${S.T.y} $y$${S.T.uy === "contrats" ? "" : ` (${S.T.uy})`} pour 5 ${S.T.u}.${tabL([["$x_i$", ...S.x], ["$y_i$", ...S.y]])}`;
+const donnees = S => `Pour 5 ${S.T.u}, on a noté ${S.T.x} $x$ (${S.T.ux}) et ${S.T.y} $y$${S.T.uy === "contrats" ? "" : ` (${S.T.uy})`}.${tabL([["$x_i$", ...S.x], ["$y_i$", ...S.y]])}`;
 const affT = (a, b) => { const u = rond(a, 2), w = rond(b, 2), t = u ? `${u === 1 ? "" : u === -1 ? "-" : p4(u)}x` : ""; return w || !t ? `${t}${w < 0 ? "-" : t ? "+" : ""}${p4(Math.abs(w))}` : t; }; // sans terme nul
 
 /* ================= Animation : droite réglable ================= */
@@ -2185,7 +2185,7 @@ const affT = (a, b) => { const u = rond(a, 2), w = rond(b, 2), t = u ? `${u === 
   curseursS(["r-a", "r-b"], (a, b) => {
     const R = repere($("#g-d"), {xmin: 0, xmax: 6, ymin: 0, ymax: 40, pasX: 1, pasY: 10, hauteur: 300, nomX: "surface"}), e = S.x.map((x, i) => S.y[i] - a * x - b), Q = somme(e.map(v => v * v)); R.axes(); R.courbe(x => a * x + b);
     S.x.forEach((x, i) => R.segment(x, S.y[i], x, a * x + b, {couleur: "var(--pg)", epaisseur: 3, tirets: "none"})); S.x.forEach((x, i) => R.point(x, S.y[i], {couleur: "var(--texte)"}));
-    const best = Q < 9.1 + .005; $("#m-d").innerHTML = avecTypo(`Droite : $y=${affT(a, b)}$. Somme des carrés des écarts : <strong>${fr(rond(Q, 1), 1)}</strong>. ${best ? "C'est la plus petite possible : <strong>la droite de régression</strong>." : "Le minimum possible est 9,1."}`);
+    const best = Q < 9.1 + .005; $("#m-d").innerHTML = avecTypo(`Droite : $y=${affT(a, b)}$. Somme des carrés des écarts : <strong>${fr(rond(Q, 1), 1)}</strong>. ${best ? "C'est la plus petite possible : <strong>la droite de régression</strong>." : "On peut faire mieux : la plus petite somme possible est 9,1."}`);
   });
 })();
 
@@ -2196,23 +2196,23 @@ function tirerD5() {
   let S; do S = tirR(.75); while (Math.abs(S.a) === 1 || !S.b || S.mx === S.my); // sinon une mauvaise réponse serait juste par hasard
   const {T, x, mx, my, sxy, cov, vx, vy, a, b} = S, L = suiteN(x[0], x[4]).filter(v => !x.includes(v)), x0 = L.length ? choisir(L) : choisir(x.slice(1, 4)) + .5, y0 = a * x0 + b;
   return {consigne: `${donnees(S)}On donne $\\bar X=${p4(mx)}$, $\\bar Y=${p4(my)}$, $\\sum x_iy_i=${p4(sxy)}$ et $V[X]=${p4(vx, 2)}$. Estimez ${T.y} pour $x=${p4(x0)}$.`, empile: true, depart: "y=ax+b", brut: {val: y0, calc: my + somme(S.x.map((v, i) => (v - mx) * (S.y[i] - my))) / sceD(S.x) * (x0 - mx), rel: true},
-    etapes: [pas("que vaut la covariance ?", [`$\\frac{${p4(sxy)}}5-${p4(mx)}\\times${p4(my)}=${p4(cov, 2)}$`, "Oui."], "Moyenne des produits, moins produit des moyennes.", [[`$\\frac{${p4(sxy)}}5=${p4(sxy / 5, 2)}$`, "Il faut retirer le produit des moyennes."], [`$${p4(-cov, 2)}$`, "Moyenne des produits <strong>moins</strong> produit des moyennes."]], `\\text{Cov}(X,Y)=${p4(cov, 2)}`, "\\text{Covariance}"),
-      pas("que vaut la pente $a$ ?", [`$\\frac{${p4(cov, 2)}}{${p4(vx, 2)}}=${p4(a, 2)}$`, "Oui."], "Covariance divisée par $V[X]$.", [[`$\\frac{${p4(vx, 2)}}{${p4(cov, 2)}}${eg(vx / cov, 2)}$`, "La fraction est à l'envers."], [`$\\frac{${p4(my)}}{${p4(mx)}}${eg(my / mx, 2)}$`, "Ce n'est pas le quotient des moyennes."], [`$\\frac{${p4(cov, 2)}}{\\sqrt{${p4(vx, 2)}}}${eg(cov / Math.sqrt(vx), 2)}$`, "On divise par la variance, pas par l'écart-type."]], `a=${p4(a, 2)}`, "\\text{Pente}"),
-      pas("que vaut $b$ ?", [`$${p4(my)}-${a < 0 ? `(${p4(a, 2)})` : p4(a, 2)}\\times${p4(mx)}=${p4(b, 2)}$`, "Oui."], "$b=\\bar Y-a\\bar X$.", [[`$${p4(my)}${a < 0 ? "-" : "+"}${p4(Math.abs(a), 2)}\\times${p4(mx)}=${p4(my + a * mx, 2)}$`, "Le signe est faux : $b=\\bar Y-a\\bar X$."], [`$${p4(mx)}-${a < 0 ? `(${p4(a, 2)})` : p4(a, 2)}\\times${p4(my)}=${p4(mx - a * my, 2)}$`, "Vous avez inversé les moyennes."]], `y=${affT(a, b)}`, "\\text{Droite}")],
-    final: {question: `Quelle est l'estimation pour $x=${p4(x0)}$, en ${T.uy} ?`, options: choixP(y0, [[a * x0, "Il manque $b$."], [a * x0 - b, "On ajoute $b$, avec son signe."], [(a + b) * x0, "$b$ n'est pas multiplié par $x$."], [my, "C'est la moyenne : elle correspond à $x=\\bar X$."]], 3)}, verif: `Une unité de $x$ en plus s'accompagne en moyenne de $${sg(rond(a, 2))}$ ${uniteV(T.uy, rond(a, 2))}.`};
+    etapes: [pas("que vaut la covariance ?", [`$\\frac{${p4(sxy)}}5-${p4(mx)}\\times${p4(my)}=${p4(cov, 2)}$`, "Oui."], "On calcule la moyenne des produits, puis on soustrait le produit des moyennes.", [[`$\\frac{${p4(sxy)}}5=${p4(sxy / 5, 2)}$`, "Il faut encore soustraire le produit des moyennes."], [`$${p4(-cov, 2)}$`, "La soustraction est à l'envers : c'est la moyenne des produits <strong>moins</strong> le produit des moyennes."]], `\\text{Cov}(X,Y)=${p4(cov, 2)}`, "\\text{Covariance}"),
+      pas("que vaut la pente $a$ ?", [`$\\frac{${p4(cov, 2)}}{${p4(vx, 2)}}=${p4(a, 2)}$`, "Oui."], "On divise la covariance par $V[X]$.", [[`$\\frac{${p4(vx, 2)}}{${p4(cov, 2)}}${eg(vx / cov, 2)}$`, "La fraction est à l'envers."], [`$\\frac{${p4(my)}}{${p4(mx)}}${eg(my / mx, 2)}$`, "Vous avez divisé les deux moyennes. Il faut diviser la covariance par $V[X]$."], [`$\\frac{${p4(cov, 2)}}{\\sqrt{${p4(vx, 2)}}}${eg(cov / Math.sqrt(vx), 2)}$`, "Il faut diviser par la variance, pas par l'écart-type."]], `a=${p4(a, 2)}`, "\\text{Pente}"),
+      pas("que vaut $b$ ?", [`$${p4(my)}-${a < 0 ? `(${p4(a, 2)})` : p4(a, 2)}\\times${p4(mx)}=${p4(b, 2)}$`, "Oui."], "On utilise la formule $b=\\bar Y-a\\bar X$.", [[`$${p4(my)}${a < 0 ? "-" : "+"}${p4(Math.abs(a), 2)}\\times${p4(mx)}=${p4(my + a * mx, 2)}$`, "Il y a une erreur de signe : $b=\\bar Y-a\\bar X$."], [`$${p4(mx)}-${a < 0 ? `(${p4(a, 2)})` : p4(a, 2)}\\times${p4(my)}=${p4(mx - a * my, 2)}$`, "Vous avez inversé les moyennes."]], `y=${affT(a, b)}`, "\\text{Droite}")],
+    final: {question: `Quelle valeur de $y$ la droite donne-t-elle pour $x=${p4(x0)}$, en ${T.uy} ?`, options: choixP(y0, [[a * x0, "Vous avez oublié d'ajouter $b$."], [a * x0 - b, "Il faut ajouter $b$, en gardant son signe."], [(a + b) * x0, "Il faut multiplier seulement $a$ par $x$, pas $b$."], [my, "C'est $\\bar Y$ : la droite donne cette valeur seulement pour $x=\\bar X$."]], 3)}, verif: `Quand $x$ augmente de 1, $y$ change en moyenne de $${sg(rond(a, 2))}$ ${uniteV(T.uy, rond(a, 2))}.`};
 }
 guide(tirerD5, "les exercices 2 à 4 de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const S = tirR(); return qNum({enonce: `$\\text{Cov}(X,Y)=${p4(S.cov, 2)}$, $V[X]=${p4(S.vx, 2)}$ et $V[Y]=${p4(S.vy, 2)}$. Quelle est la pente de la droite de régression de $Y$ en $X$ ?`, juste: S.a, calcul: somme(S.x.map((v, i) => (v - S.mx) * S.y[i])) / sceD(S.x), d: 2, faux: [[S.cov / S.vy, "On divise par $V[X]$."], [S.r, "C'est $r$."], [S.vx / S.cov, "La fraction est à l'envers."]], corr: `<p>$\\frac{${p4(S.cov, 2)}}{${p4(S.vx, 2)}}=${p4(S.a, 2)}$.</p>`}); },
-  () => { const S = tirR(); return qNum({enonce: `$a=${p4(S.a, 2)}$, $\\bar X=${p4(S.mx)}$ et $\\bar Y=${p4(S.my)}$. Que vaut $b$ ?`, juste: S.b, calcul: S.my - S.a * S.mx, d: 2, faux: [[S.my + S.a * S.mx, "$b=\\bar Y-a\\bar X$ : attention au signe."], [S.mx - S.a * S.my, "Les moyennes sont inversées."], [S.my, "Il faut retirer $a\\bar X$."]], corr: `<p>$${p4(S.my)}-${a5(S.a)}\\times${p4(S.mx)}=${p4(S.b, 2)}$.</p>`}); },
-  () => { const S = tirR(), k = alea(1, 5) + S.x[0]; return qNum({enonce: `La droite est $y=${affT(S.a, S.b)}$. Quelle valeur donne-t-elle pour $x=${k}$ ?`, juste: S.a * k + S.b, calcul: S.my + S.a * (k - S.mx), d: 2, faux: [[S.a * k, "Il manque $b$."], [(S.a + S.b) * k, "$b$ n'est pas multiplié par $x$."], [S.a * k - S.b, "On ajoute $b$."]], corr: `<p>$${p4(S.a, 2)}\\times${k}${sg(S.b)}=${p4(S.a * k + S.b, 2)}$.</p>`}); },
-  () => { const a = alea(2, 9), b = alea(10, 40); return qTexte(`$x$ est le nombre de vendeurs et $y$ les ventes en milliers d'euros. La droite est $y=${a}x+${b}$. Que signifie ${a} ?`, `un vendeur de plus s'accompagne en moyenne de ${a} milliers d'euros de ventes en plus`, [[`les ventes sans vendeur valent ${a} milliers d'euros`, `C'est le rôle de $b=${b}$.`], [`les ventes augmentent de ${a} % par vendeur`, "La pente est une quantité, pas un pourcentage."], [`il faut ${a} vendeurs pour vendre mille euros`, "C'est l'inverse."]], "<p>La pente est l'effet moyen d'une unité de $x$ en plus.</p>"); },
-  () => { const mx = alea(3, 8), my = alea(20, 40), a = choisir([2, 3, -2, 4]), b = my - a * mx; return qTexte(`$\\bar X=${mx}$ et $\\bar Y=${my}$. Laquelle de ces droites peut être la droite de régression ?`, `$y=${affT(a, b)}$`, [[`$y=${affT(a, b + 5)}$`, "Elle ne passe pas par le point moyen."], [`$y=${affT(a + 1, b)}$`, "Elle ne passe pas par le point moyen."], [`$y=${affT(a, b - 4)}$`, "Elle ne passe pas par le point moyen."]], `<p>Pour $x=${mx}$, elle doit donner ${my}.</p>`, () => a * mx + b === my ? [] : ["droite fausse"]); },
-  () => qTexte("Que rend minimale la droite de régression de $Y$ en $X$ ?", "la somme des carrés des écarts verticaux", [["la somme des écarts verticaux", "Cette somme vaut 0 pour beaucoup de droites."], ["le nombre de points hors de la droite", "Elle ne passe parfois par aucun point."], ["la distance au premier point", "Tous les points comptent."]], "<p>C'est la méthode des moindres carrés.</p>"),
-  () => { const a = choisir([2, 3, 4]), b = alea(8, 20), q = alea(3, 9) * 100; return qNum({enonce: `Le coût (milliers d'euros) en fonction de la production (centaines d'unités) est $y=${a}x+${b}$. Quel est le coût estimé pour ${q} unités, en milliers d'euros ?`, juste: a * q / 100 + b, calcul: (a * q + 100 * b) / 100, d: 2, faux: [[a * q + b, `$x$ est en centaines : $x=${q / 100}$.`], [a * q / 100, "Il manque les coûts fixes."], [(a + b) * q / 100, "Les coûts fixes ne dépendent pas de la production."]], corr: `<p>$${a}\\times${q / 100}+${b}=${a * q / 100 + b}$.</p>`}); },
-  () => { const [a, c] = choisir([[-3, "décroissant"], [-1.5, "décroissant"], [2.5, "croissant"]]), o = c === "croissant" ? "décroissant" : "croissant"; return qTexte(`La pente de la droite vaut ${fr(a)}. Que sait-on du lien ?`, `il est ${c}`, [[`il est ${o}`, "Le signe de la pente donne le sens."], ["il est très fort", "La pente ne dit rien de l'alignement : il faut $r$."], ["il est faible", "La pente ne dit rien de l'alignement : il faut $r$."]], "<p>La pente a le même signe que la covariance et que $r$.</p>"); },
+  () => { const S = tirR(); return qNum({enonce: `On donne $\\text{Cov}(X,Y)=${p4(S.cov, 2)}$, $V[X]=${p4(S.vx, 2)}$ et $V[Y]=${p4(S.vy, 2)}$. Quelle est la pente de la droite de régression de $Y$ en $X$ ?`, juste: S.a, calcul: somme(S.x.map((v, i) => (v - S.mx) * S.y[i])) / sceD(S.x), d: 2, faux: [[S.cov / S.vy, "Il faut diviser par $V[X]$, pas par $V[Y]$."], [S.r, "C'est le coefficient de corrélation $r$, pas la pente."], [S.vx / S.cov, "La fraction est à l'envers."]], corr: `<p>$\\frac{${p4(S.cov, 2)}}{${p4(S.vx, 2)}}=${p4(S.a, 2)}$.</p>`}); },
+  () => { const S = tirR(); return qNum({enonce: `Pour une droite de régression $y=ax+b$, on a $a=${p4(S.a, 2)}$, $\\bar X=${p4(S.mx)}$ et $\\bar Y=${p4(S.my)}$. Que vaut $b$ ?`, juste: S.b, calcul: S.my - S.a * S.mx, d: 2, faux: [[S.my + S.a * S.mx, "Il y a une erreur de signe : $b=\\bar Y-a\\bar X$."], [S.mx - S.a * S.my, "Vous avez inversé les deux moyennes."], [S.my, "Il faut encore soustraire $a\\bar X$."]], corr: `<p>$${p4(S.my)}-${a5(S.a)}\\times${p4(S.mx)}=${p4(S.b, 2)}$.</p>`}); },
+  () => { const S = tirR(), k = alea(1, 5) + S.x[0]; return qNum({enonce: `La droite est $y=${affT(S.a, S.b)}$. Quelle valeur de $y$ donne-t-elle pour $x=${k}$ ?`, juste: S.a * k + S.b, calcul: S.my + S.a * (k - S.mx), d: 2, faux: [[S.a * k, "Vous avez oublié d'ajouter $b$."], [(S.a + S.b) * k, "Il faut multiplier seulement $a$ par $x$, pas $b$."], [S.a * k - S.b, "Il faut ajouter $b$, en gardant son signe."]], corr: `<p>$${p4(S.a, 2)}\\times${k}${sg(S.b)}=${p4(S.a * k + S.b, 2)}$.</p>`}); },
+  () => { const a = alea(2, 9), b = alea(10, 40); return qTexte(`Pour plusieurs magasins, $x$ est le nombre de vendeurs et $y$ est le montant des ventes, en milliers d'euros. La droite de régression est $y=${a}x+${b}$. Que veut dire le nombre ${a} ?`, `avec un vendeur de plus, un magasin vend en moyenne pour ${a} milliers d'euros de plus`, [[`sans vendeur, un magasin vend pour ${a} milliers d'euros`, `Sans vendeur, $x=0$ et la droite donne $b=${b}$.`], [`avec un vendeur de plus, les ventes augmentent de ${a} %`, "La pente est ici en milliers d'euros. Ce n'est pas un pourcentage."], [`il faut ${a} vendeurs de plus pour vendre mille euros de plus`, "Vous avez inversé les vendeurs et les milliers d'euros."]], "<p>La pente dit de combien $y$ change en moyenne quand $x$ augmente de 1.</p>"); },
+  () => { const mx = alea(3, 8), my = alea(20, 40), a = choisir([2, 3, -2, 4]), b = my - a * mx; return qTexte(`On donne $\\bar X=${mx}$ et $\\bar Y=${my}$. Laquelle de ces droites peut être la droite de régression ?`, `$y=${affT(a, b)}$`, [[`$y=${affT(a, b + 5)}$`, "Cette droite ne passe pas par le point moyen."], [`$y=${affT(a + 1, b)}$`, "Cette droite ne passe pas par le point moyen."], [`$y=${affT(a, b - 4)}$`, "Cette droite ne passe pas par le point moyen."]], `<p>La droite passe par le point moyen : pour $x=${mx}$, elle doit donner ${my}.</p>`, () => a * mx + b === my ? [] : ["droite fausse"]); },
+  () => qTexte("Pour la droite de régression de $Y$ en $X$, qu'est-ce qui est le plus petit possible ?", "la somme des carrés des écarts verticaux", [["la somme des écarts verticaux", "Les écarts positifs et négatifs s'annulent. Beaucoup de droites donnent une somme égale à 0."], ["le nombre de points qui ne sont pas sur la droite", "Parfois, la droite de régression ne passe par aucun point."], ["la distance au premier point", "On utilise tous les points, pas seulement le premier."]], "<p>On cherche la plus petite somme des carrés des écarts. Cette méthode s'appelle la méthode des moindres carrés.</p>"),
+  () => { const a = choisir([2, 3, 4]), b = alea(8, 20), q = alea(3, 9) * 100; return qNum({enonce: `Une usine fabrique $x$ centaines d'objets. Le coût estimé est $y=${a}x+${b}$, en milliers d'euros. Quel est le coût estimé pour ${q} objets, en milliers d'euros ?`, juste: a * q / 100 + b, calcul: (a * q + 100 * b) / 100, d: 2, faux: [[a * q + b, `$x$ est en centaines : pour ${q} objets, il faut prendre $x=${q / 100}$.`], [a * q / 100, `Vous avez oublié d'ajouter les coûts fixes (${b}).`], [(a + b) * q / 100, "Les coûts fixes sont toujours les mêmes : il ne faut pas les multiplier par $x$."]], corr: `<p>$${a}\\times${q / 100}+${b}=${a * q / 100 + b}$.</p>`}); },
+  () => { const [a, c] = choisir([[-3, "décroissant"], [-1.5, "décroissant"], [2.5, "croissant"]]), o = c === "croissant" ? "décroissant" : "croissant"; return qTexte(`La pente de la droite vaut ${fr(a)}. Que peut-on dire du lien entre $X$ et $Y$ ?`, `il est ${c}`, [[`il est ${o}`, "Regardez le signe de la pente : positif, le lien est croissant ; négatif, le lien est décroissant."], ["il est très fort", "La pente ne dit pas si les points sont bien alignés. Pour le savoir, il faut calculer $r$."], ["il est faible", "La pente ne dit pas si les points sont bien alignés. Pour le savoir, il faut calculer $r$."]], "<p>La pente, la covariance et $r$ ont toujours le même signe.</p>"); },
 ]);
 demarrerS({N: 1200});
 </script>

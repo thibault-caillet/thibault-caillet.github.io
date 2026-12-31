@@ -386,19 +386,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 5 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Racines, valeur absolue et signe</h1>
-  <p class="chapeau">La racine carrée défait le carré… mais seulement à moitié&nbsp;: le carré efface le signe. C'est là qu'apparaît la <strong>valeur absolue</strong>, qui mesure une distance, par exemple l'écart entre une dépense et son budget.</p>
+  <p class="chapeau">La racine carrée est l'opération inverse du carré. Mais il y a un piège&nbsp;: quand on met un nombre au carré, son signe disparaît. C'est pour cela qu'on utilise la <strong>valeur absolue</strong>. Elle mesure une distance, par exemple entre une dépense et le budget prévu.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="25">
   <div class="num">1 · La situation</div>
-  <h2>Quel service s'écarte le plus de son budget&nbsp;?</h2>
-  <p>Le service A a dépensé 150&nbsp;€ de plus que prévu&nbsp;: son écart est <span class="m">+150</span>. Le service B a dépensé 180&nbsp;€ de moins&nbsp;: son écart est <span class="m">-180</span>.</p>
+  <h2>Quel service est le plus loin de son budget&nbsp;?</h2>
+  <p>Le service A a dépensé 150&nbsp;€ de plus que prévu&nbsp;: son écart est <span class="m">+150</span>. Le service B a dépensé 180&nbsp;€ de moins que prévu&nbsp;: son écart est <span class="m">-180</span>.</p>
   <div class="qcm">
-    <p class="question">Lequel est le plus éloigné de son budget&nbsp;?</p>
+    <p class="question">Quelle dépense est la plus éloignée du budget prévu&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="$+150$ est plus grand que $-180$, mais la question porte sur la <em>distance</em> au budget, sans tenir compte du sens."><span>Le service A</span></button>
-      <button type="button" data-v="ok" data-r="Oui : B est à 180 € de son budget, A à 150 €. La distance oublie le signe : c'est la valeur absolue, $|-180|=180$ et $|150|=150$."><span>Le service B</span></button>
+      <button type="button" data-v="non" data-r="$+150$ est plus grand que $-180$, mais ici on compare les <em>distances</em> au budget. On ne regarde pas si le service a dépensé plus ou moins."><span>Le service A</span></button>
+      <button type="button" data-v="ok" data-r="Oui : B est à 180 € de son budget, A à 150 €. Une distance n'a pas de signe : c'est la valeur absolue, $|-180|=180$ et $|150|=150$."><span>Le service B</span></button>
       <button type="button" data-v="non" data-r="Les écarts n'ont pas la même taille : 150 € contre 180 €."><span>Ils sont à égalité</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
@@ -408,8 +408,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. RACINE =============== -->
 <section class="bloc" id="racine" data-exercices="5">
   <div class="num">2 · L'idée (1)</div>
-  <h2>Le carré efface le signe, la racine rend le positif</h2>
-  <p>Déplacez <span class="inc">x</span>. Le carré envoie <span class="m">x</span> et son opposé <span class="m">-x</span> sur le <strong>même</strong> nombre. En remontant, la racine ne peut pas savoir d'où l'on venait&nbsp;: elle rend toujours le nombre <strong>positif</strong>.</p>
+  <h2>Le carré efface le signe, la racine donne un nombre positif</h2>
+  <p>Déplacez <span class="inc">x</span>. <span class="m">x</span> et son opposé <span class="m">-x</span> ont le <strong>même</strong> carré. Quand on prend la racine de ce carré, on ne sait plus de quel nombre on est parti. La racine donne toujours le nombre <strong>positif</strong>.</p>
   <div class="scene">
     <svg class="fig" id="c-svg" height="190" role="img" aria-label="Le carré envoie x et moins x sur x carré ; la racine remonte vers la valeur absolue de x"></svg>
     <div class="curseur"><label for="r-c"><span class="m">x</span>&nbsp;=</label><input id="r-c" type="range" min="-5" max="5" step="0.1" value="-3"><b id="v-c">−3</b></div>
@@ -418,7 +418,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="encadre cle">
     <p><strong>À retenir.</strong> Pour <span class="m">a\geq0</span>, <span class="m">\sqrt{a}</span> est le nombre <strong>positif ou nul</strong> dont le carré vaut <span class="m">a</span>. Donc, pour tout réel <span class="m">x</span>&nbsp;:</p>
     <div class="md">\sqrt{x^2}=|x|=\begin{cases} x & \text{si } x\geq0 \\ -x & \text{si } x<0 \end{cases}</div>
-    <p>Et <span class="m">\sqrt{ab}=\sqrt a\,\sqrt b</span> (pour <span class="m">a,b\geq0</span>), mais <span class="m">\sqrt{a+b}\neq\sqrt a+\sqrt b</span> dès que <span class="m">a</span> et <span class="m">b</span> sont strictement positifs.</p>
+    <p>Et <span class="m">\sqrt{ab}=\sqrt a\,\sqrt b</span> (pour <span class="m">a,b\geq0</span>), mais <span class="m">\sqrt{a+b}\neq\sqrt a+\sqrt b</span> quand <span class="m">a</span> et <span class="m">b</span> sont strictement positifs.</p>
   </div>
 </section>
 
@@ -426,7 +426,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="distance" data-exercices="25">
   <div class="num">3 · L'idée (2)</div>
   <h2>|x − a| est une distance</h2>
-  <p>Le budget prévu est <span class="m">a=4</span> (milliers d'euros). La dépense réelle est <span class="inc">x</span>. L'écart <span class="m">x-a</span> a un signe&nbsp;; la distance <span class="m">|x-a|</span> n'en a pas. Le contrôle de gestion accepte la dépense si la distance ne dépasse pas la tolérance <span class="m">r</span>.</p>
+  <p>Le budget prévu est <span class="m">a=4</span> (milliers d'euros). La dépense réelle est <span class="inc">x</span>. L'écart <span class="m">x-a</span> peut être positif ou négatif. La distance <span class="m">|x-a|</span> n'est jamais négative. L'entreprise fixe un écart maximum, la tolérance <span class="m">r</span>. Elle accepte la dépense si la distance ne dépasse pas ce maximum.</p>
   <div class="scene">
     <svg class="fig" id="t-svg" height="130" role="img" aria-label="Droite avec le budget a, la dépense x et la bande de tolérance"></svg>
     <div class="curseur"><label for="r-x"><span class="m">x</span>&nbsp;=</label><input id="r-x" type="range" min="0" max="8" step="0.1" value="5.2"><b id="v-x">5,2</b></div>
@@ -434,9 +434,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-t" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Trois traductions</strong> (pour <span class="m">r\geq0</span>)&nbsp;:</p>
+    <p><strong>Trois façons d'enlever la valeur absolue</strong> (pour <span class="m">r\geq0</span>)&nbsp;:</p>
     <div class="md">\begin{aligned} |u|=r &\iff u=r \ \text{ ou } \ u=-r \\ |u|\leq r &\iff -r\leq u\leq r \\ |u|>r &\iff u>r \ \text{ ou } \ u<-r \end{aligned}</div>
-    <p>Avec <span class="m">u=x-a</span>&nbsp;: les points à distance exactement <span class="m">r</span> de <span class="m">a</span>, la bande autour de <span class="m">a</span>, et l'extérieur de la bande.</p>
+    <p>Avec <span class="m">u=x-a</span>, la première ligne donne les points dont la distance à <span class="m">a</span> est exactement <span class="m">r</span>. La deuxième donne une bande, c'est-à-dire tous les points autour de <span class="m">a</span> jusqu'à cette distance. La troisième donne l'extérieur de la bande.</p>
   </div>
 </section>
 
@@ -445,33 +445,33 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="num">4 · Le signe d'une expression</div>
   <h2>Toujours positif, toujours négatif, ou ça dépend&nbsp;?</h2>
   <div class="encadre">
-    <p>Un carré, une racine, une valeur absolue sont toujours <strong>positifs ou nuls</strong>. Un produit de deux nombres de même signe est positif, de signes contraires négatif. Mettre un signe moins devant inverse tout.</p>
+    <p>Un carré, une racine, une valeur absolue sont toujours <strong>positifs ou nuls</strong>. Le produit de deux nombres de même signe est positif. Le produit de deux nombres de signes contraires est négatif. Si on met un signe moins devant une expression, son signe change.</p>
   </div>
   <div class="trio">
     <div class="qcm">
-      <p class="question"><span class="m">(x-1)^2+2</span>, pour <span class="m">x</span> réel</p>
+      <p class="question">Quel est le signe de <span class="m">(x-1)^2+2</span>, pour <span class="m">x</span> réel&nbsp;?</p>
       <div class="choix">
-        <button type="button" data-v="ok" data-r="Oui : un carré est $\geq0$, plus 2 donne au moins 2. Toujours strictement positif.">toujours positif</button>
+        <button type="button" data-v="ok" data-r="Oui : un carré est $\geq0$. Quand on ajoute 2, on obtient au moins 2. C'est donc toujours strictement positif.">toujours positif</button>
         <button type="button" data-v="non" data-r="Un carré est positif ou nul, et on ajoute 2.">toujours négatif</button>
-        <button type="button" data-v="non" data-r="Essayez quelques valeurs : le résultat ne descend jamais sous 2.">ça dépend de x</button>
+        <button type="button" data-v="non" data-r="Essayez quelques valeurs : le résultat n'est jamais plus petit que 2.">ça dépend de x</button>
       </div>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="qcm">
-      <p class="question"><span class="m">-3t^2</span>, pour <span class="m">t</span> réel</p>
+      <p class="question">Quel est le signe de <span class="m">-3t^2</span>, pour <span class="m">t</span> réel&nbsp;?</p>
       <div class="choix">
         <button type="button" data-v="non" data-r="$t^2\geq0$, et on multiplie par $-3<0$ : le signe s'inverse.">toujours positif</button>
         <button type="button" data-v="ok" data-r="Oui : $t^2\geq0$ multiplié par $-3$ donne un nombre $\leq0$ (nul pour $t=0$).">toujours négatif ou nul</button>
-        <button type="button" data-v="non" data-r="Quel que soit $t$, $t^2\geq0$ ; le signe ne dépend pas de $t$.">ça dépend de t</button>
+        <button type="button" data-v="non" data-r="On a toujours $t^2\geq0$, même si $t$ est négatif. Le signe ne dépend donc pas de $t$.">ça dépend de t</button>
       </div>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="qcm">
-      <p class="question"><span class="m">x(x-4)</span>, pour <span class="m">x</span> réel</p>
+      <p class="question">Quel est le signe de <span class="m">x(x-4)</span>, pour <span class="m">x</span> réel&nbsp;?</p>
       <div class="choix">
         <button type="button" data-v="non" data-r="Avec $x=2$ : $2\times(-2)=-4<0$.">toujours positif</button>
         <button type="button" data-v="non" data-r="Avec $x=5$ : $5\times1=5>0$.">toujours négatif</button>
-        <button type="button" data-v="ok" data-r="Oui : positif si $x<0$ ou $x>4$ (deux facteurs de même signe), négatif entre 0 et 4.">ça dépend de x</button>
+        <button type="button" data-v="ok" data-r="Oui : c'est positif si $x<0$ ou $x>4$ (les deux facteurs ont le même signe), et négatif entre 0 et 4.">ça dépend de x</button>
       </div>
       <p class="retour" aria-live="polite"></p>
     </div>
@@ -490,19 +490,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <div class="qcm">
         <p class="question">Que signifie cette égalité&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="C'est une moitié des solutions : un nombre de valeur absolue 5 peut valoir $5$ <em>ou</em> $-5$."><span class="m">2x-3=5</span></button>
+          <button type="button" data-v="non" data-r="Il manque une possibilité : si la valeur absolue d'un nombre est 5, ce nombre vaut $5$ <em>ou</em> $-5$."><span class="m">2x-3=5</span></button>
           <button type="button" data-v="ok" data-r="Oui : $|u|=5$ veut dire $u=5$ ou $u=-5$."><span class="m">2x-3=5 \text{ ou } 2x-3=-5</span></button>
-          <button type="button" data-v="non" data-r="La valeur absolue ne se « distribue » pas : on raisonne sur le nombre $u=2x-3$ tout entier."><span class="m">2x+3=5</span></button>
+          <button type="button" data-v="non" data-r="On ne prend pas la valeur absolue de chaque terme : il faut garder le nombre $u=2x-3$ en entier."><span class="m">2x+3=5</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
-      <p>On résout chaque branche avec la méthode de la notion 8&nbsp;:</p>
+      <p>On résout les deux équations avec la méthode de la notion 8&nbsp;:</p>
       <div class="md">\begin{aligned} 2x-3=5 &\underset{z\mapsto z+3}{\iff} 2x=8 \underset{z\mapsto z/2}{\iff} x=4 \\ 2x-3=-5 &\underset{z\mapsto z+3}{\iff} 2x=-2 \underset{z\mapsto z/2}{\iff} x=-1 \end{aligned}</div>
     </div>
     <div class="etape">
-      <div class="carte"><p>Deux solutions&nbsp;: <span class="m">x=-1</span> et <span class="m">x=4</span>. Vérification&nbsp;: <span class="m">|2\times4-3|=5</span> et <span class="m">|2\times(-1)-3|=|-5|=5</span> <span class="m">\okc{\checkmark}</span>.</p></div>
+      <div class="carte"><p>Il y a deux solutions&nbsp;: <span class="m">x=-1</span> et <span class="m">x=4</span>. Vérification&nbsp;: <span class="m">|2\times4-3|=5</span> et <span class="m">|2\times(-1)-3|=|-5|=5</span> <span class="m">\okc{\checkmark}</span>.</p></div>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -510,13 +510,13 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Une tolérance budgétaire (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Le budget d'un service est de 8&nbsp;000&nbsp;€. La dépense <span class="m">D</span> est acceptable si elle s'écarte du budget d'au plus 5&nbsp;%, soit <span class="m">0{,}05\times8\,000=400</span>&nbsp;€&nbsp;:</p>
+      <p>Le budget d'un service est de 8&nbsp;000&nbsp;€. La dépense <span class="m">D</span> est acceptée si l'écart avec le budget est de 5&nbsp;% au maximum, c'est-à-dire <span class="m">0{,}05\times8\,000=400</span>&nbsp;€&nbsp;:</p>
       <div class="md">|D-8\,000|\leq400</div>
       <div class="qcm">
         <p class="question">Que signifie cette inégalité&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="ok" data-r="Oui : $|u|\leq400$ veut dire $-400\leq u\leq400$."><span class="m">-400\leq D-8\,000\leq400</span></button>
-          <button type="button" data-v="non" data-r="Cela n'interdit pas de dépenser beaucoup moins : $|u|\leq400$ borne aussi par en dessous."><span class="m">D-8\,000\leq400</span></button>
+          <button type="button" data-v="non" data-r="Il manque la limite du bas. Avec $|u|\leq400$, on n'a pas non plus le droit de dépenser beaucoup moins que le budget."><span class="m">D-8\,000\leq400</span></button>
           <button type="button" data-v="non" data-r="Ça, c'est l'extérieur de la bande : $|u|\geq400$."><span class="m">D-8\,000\leq-400 \text{ ou } D-8\,000\geq400</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -524,25 +524,25 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">On applique <span class="m">\fct{z+8\,000}</span> (croissante) aux trois membres. Résultat&nbsp;?</p>
+        <p class="question">On applique <span class="m">\fct{z+8\,000}</span> (croissante) aux trois membres. Qu'obtient-on&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="non" data-r="On ajoute 8 000 à <em>chaque</em> membre : $-400+8\,000=7\,600$."><span class="m">-400\leq D\leq8\,400</span></button>
-          <button type="button" data-v="ok" data-r="Oui : la fonction est croissante, le sens ne change pas."><span class="m">7\,600\leq D\leq8\,400</span></button>
+          <button type="button" data-v="ok" data-r="Oui : la fonction est croissante, donc le sens ne change pas."><span class="m">7\,600\leq D\leq8\,400</span></button>
           <button type="button" data-v="non" data-r="Ajouter un nombre ne change pas le sens des inégalités."><span class="m">8\,400\leq D\leq7\,600</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
-      <div class="carte"><p>Les dépenses acceptables vont de 7&nbsp;600&nbsp;€ à 8&nbsp;400&nbsp;€&nbsp;: <span class="m">D\in[7\,600\,;\,8\,400]</span>, soit la bande de 400&nbsp;€ de part et d'autre du budget.</p></div>
+      <div class="carte"><p>Les dépenses acceptées vont de 7&nbsp;600&nbsp;€ à 8&nbsp;400&nbsp;€&nbsp;: <span class="m">D\in[7\,600\,;\,8\,400]</span>. On peut donc dépenser jusqu'à 400&nbsp;€ de plus ou de moins que le budget.</p></div>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
 
   <div data-rappel-equation>
-    <p>Une fois la valeur absolue enlevée, chaque branche se résout comme à la notion 8. Avec trois membres, la règle vaut pour les <strong>trois</strong>&nbsp;:</p>
+    <p>Quand on a enlevé la valeur absolue, on utilise la méthode de la notion 8. S'il y a trois membres, on fait la même opération sur les <strong>trois</strong>&nbsp;:</p>
     <div class="md">\begin{aligned} -400\op{+8\,000} &\leq D-8\,000\op{+8\,000} \\ &\leq 400\op{+8\,000} \end{aligned}</div>
-    <p>Ajouter 8&nbsp;000 seulement au milieu donnerait <span class="m">-400\leq D\leq400</span>&nbsp;: faux.</p>
+    <p>Si on ajoute 8&nbsp;000 seulement au milieu, on trouve <span class="m">-400\leq D\leq400</span>&nbsp;: c'est faux.</p>
   </div>
 </section>
 
@@ -554,23 +554,23 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="copies">
     <div class="copie">
       <div class="titre">Copie A · Simplifier <span class="m">\sqrt{9x^2}</span> (pour <span class="m">x</span> réel)</div>
-      <button type="button" class="ligne" data-r="Juste : la racine se distribue sur un produit."><span class="m">=\sqrt9\times\sqrt{x^2}</span></button>
+      <button type="button" class="ligne" data-r="Juste : la racine d'un produit est égale au produit des racines."><span class="m">=\sqrt9\times\sqrt{x^2}</span></button>
       <button type="button" class="ligne" data-r="Juste."><span class="m">=3\sqrt{x^2}</span></button>
       <button type="button" class="ligne" data-faux="$\sqrt{x^2}=|x|$, pas $x$ : avec $x=-1$, $\sqrt9=3$ mais $3\times(-1)=-3$. Résultat : $3|x|$."><span class="m">=3x</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Résoudre <span class="m">|x+1|=4</span></div>
-      <button type="button" class="ligne" data-r="Juste : deux nombres ont pour valeur absolue 4."><span class="m">x+1=4</span> ou <span class="m">x+1=-4</span></button>
+      <button type="button" class="ligne" data-r="Juste : il y a deux nombres dont la valeur absolue est 4."><span class="m">x+1=4</span> ou <span class="m">x+1=-4</span></button>
       <button type="button" class="ligne" data-faux="$-4-1=-5$ : la seconde solution est $x=-5$. Contrôle : $|-3+1|=2\neq4$."><span class="m">x=3</span> ou <span class="m">x=-3</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">S=\{-3\,;\,3\}</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">S=\{-3\,;\,3\}</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie C · Résoudre <span class="m">|x-2|\leq5</span></div>
       <button type="button" class="ligne" data-faux="Il manque la borne du bas : $|u|\leq5\iff-5\leq u\leq5$. Les solutions sont $[-3\,;\,7]$."><span class="m">x-2\leq5</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">\iff x\leq7</span></button>
-      <button type="button" class="ligne" data-r="Juste à partir de la ligne précédente. Mais $x=-10$ donne $|{-12}|=12&gt;5$ : l&#x27;erreur est avant."><span class="m">S=]-\infty,7]</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\iff x\leq7</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. Par exemple, $x=-10$ n&#x27;est pas une solution, car $|{-12}|=12&gt;5$. L&#x27;erreur est plus haut."><span class="m">S=]-\infty,7]</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -580,7 +580,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="5, 6 et 25">
   <div class="num">7 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Racines, équations et inéquations avec une valeur absolue, signe d'une expression.</p>
+  <p>Voici des exercices sur les racines, sur les équations et inéquations avec une valeur absolue, et sur le signe d'une expression.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -590,11 +590,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li><span class="m">\sqrt{x^2}=|x|</span>&nbsp;: la racine rend toujours le nombre positif.</li>
+      <li><span class="m">\sqrt{x^2}=|x|</span>&nbsp;: la racine donne toujours un nombre positif ou nul.</li>
       <li><span class="m">\sqrt{ab}=\sqrt a\sqrt b</span>, mais <span class="m">\sqrt{a+b}\neq\sqrt a+\sqrt b</span> (pour <span class="m">a,b>0</span>).</li>
       <li><span class="m">|x-a|</span> est la distance entre <span class="m">x</span> et <span class="m">a</span>.</li>
-      <li>Pour <span class="m">r>0</span>, <span class="m">|u|=r</span>&nbsp;: <span class="m">u=r</span> ou <span class="m">u=-r</span>&nbsp;; <span class="m">|u|\leq r</span>&nbsp;: une bande&nbsp;; <span class="m">|u|>r</span>&nbsp;: l'extérieur de la bande.</li>
-      <li>Carrés, racines, valeurs absolues sont <span class="m">\geq0</span>&nbsp;; un signe moins devant inverse tout.</li>
+      <li>Pour <span class="m">r>0</span>, <span class="m">|u|=r</span> veut dire <span class="m">u=r</span> ou <span class="m">u=-r</span>. Les solutions de <span class="m">|u|\leq r</span> forment une bande. Les solutions de <span class="m">|u|>r</span> sont à l'extérieur de la bande.</li>
+      <li>Un carré, une racine et une valeur absolue sont toujours <span class="m">\geq0</span>. Si on met un signe moins devant, le signe change.</li>
     </ol>
   </div>
   <div class="suite">
@@ -736,7 +736,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -805,7 +805,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -890,7 +890,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1043,7 +1043,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1088,12 +1088,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1462,9 +1462,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1595,10 +1595,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1703,7 +1703,7 @@ const fleche = (svg, id, couleur) => { const d = el("defs", {}); const m = el("m
     svg.append(el("circle", {cx: Xb(x2), cy: YB, r: 7, fill: "var(--op)"}));
     svg.append(el("circle", {cx: Xh(Math.abs(x)), cy: YH, r: 12, fill: "none", stroke: "var(--ok)", "stroke-width": 3}));
     $("#v-c").textContent = fr(x, 1);
-    mes.innerHTML = avecMaths(`$x=${nt(x)}$ et $-x=${nt(-x)}$ ont le même carré, $${nt(x2)}$. La racine rend $\\sqrt{${nt(x2)}}=${nt(Math.abs(x))}=|{${nt(x)}}|$` +
+    mes.innerHTML = avecMaths(`$x=${nt(x)}$ et $-x=${nt(-x)}$ ont le même carré, $${nt(x2)}$. La racine donne $\\sqrt{${nt(x2)}}=${nt(Math.abs(x))}=|{${nt(x)}}|$` +
       (x < 0 ? " : on ne retrouve pas $x$, mais son opposé." : x > 0 ? " : ici on retrouve bien $x$, car il est positif." : "."));
   }
   r.addEventListener("input", dessiner); addEventListener("resize", dessiner); dessiner();
@@ -1725,9 +1725,9 @@ const fleche = (svg, id, couleur) => { const d = el("defs", {}); const m = el("m
     svg.append(el("text", {x: X(a), y: Y + 52, "text-anchor": "middle", class: "fort"}, "a"));
     svg.append(el("circle", {cx: X(x), cy: Y, r: 8, fill: "var(--inc)"}));
     $("#v-x").textContent = fr(x, 1); $("#v-r").textContent = fr(r, 1);
-    mes.innerHTML = avecMaths(`Écart $x-a=${nt(Math.round((x - a) * 10) / 10)}$, distance $|x-a|=${nt(d)}$. `) +
-      (dans ? `<span class="okc">Dépense acceptable</span> : ${avecMaths(`$|x-a|\\leq${nt(r)}$`)}, $x$ est dans la bande ${avecMaths(`$[${nt(Math.round((a - r) * 10) / 10)}\\,;\\,${nt(Math.round((a + r) * 10) / 10)}]$`)}.`
-            : `<span class="pg">Hors tolérance</span> : ${avecMaths(`$|x-a|>${nt(r)}$`)}, $x$ est en dehors de la bande.`);
+    mes.innerHTML = avecMaths(`L'écart est $x-a=${nt(Math.round((x - a) * 10) / 10)}$ et la distance est $|x-a|=${nt(d)}$. `) +
+      (dans ? `<span class="okc">Dépense acceptée</span> : ${avecMaths(`$|x-a|\\leq${nt(r)}$`)}, $x$ est dans la bande ${avecMaths(`$[${nt(Math.round((a - r) * 10) / 10)}\\,;\\,${nt(Math.round((a + r) * 10) / 10)}]$`)}.`
+            : `<span class="pg">Dépense refusée</span> : ${avecMaths(`$|x-a|>${nt(r)}$`)}, $x$ est en dehors de la bande.`);
     mes.innerHTML = mes.innerHTML.replace(/\$x\$/g, tex("x"));
   }
   [rx, rr].forEach(i => i.addEventListener("input", dessiner)); addEventListener("resize", dessiner); dessiner();
@@ -1740,7 +1740,7 @@ const MODELES = [
   { nom: "racine k²x²", tirer() {
     const k = alea(2, 9), k2 = k * k;
     return { consigne: "Simplifiez (x réel)", depart: `\\sqrt{${k2}x^2}`, test: V => [evaluerTeX(`\\sqrt{${k2}x^2}`, V)], etapes: [
-      { question: "quelle règle utiliser d'abord&nbsp;?", choix: "$\\sqrt{ab}=\\sqrt a\\,\\sqrt b$", ok: "Oui : la racine se distribue sur un <em>produit</em>.", indice: `$${k2}x^2$ est un produit de deux carrés.`,
+      { question: "quelle règle utiliser d'abord&nbsp;?", choix: "$\\sqrt{ab}=\\sqrt a\\,\\sqrt b$", ok: "Oui : la racine d'un <em>produit</em> est égale au produit des racines.", indice: `$${k2}x^2$ est un produit de deux carrés.`,
         faux: [{choix: "$\\sqrt{a+b}=\\sqrt a+\\sqrt b$", v: "non", r: "Cette règle est fausse, et il n'y a pas de somme ici."}],
         ligne: `\\sqrt{${k2}}\\times\\sqrt{x^2}`, lien: "=" }],
       final: {question: "Dernière étape : quel est le résultat&nbsp;?", options: [
@@ -1755,27 +1755,27 @@ const MODELES = [
       { question: "que signifie cette égalité&nbsp;?", choix: `$${xm(a)}=${r}$ ou $${xm(a)}=-${r}$`, ok: "Oui : deux nombres ont pour valeur absolue " + r + ".", indice: `Combien de nombres ont pour valeur absolue $${r}$ ?`,
         faux: [{choix: `$${xm(a)}=${r}$`, v: "non", r: `Il manque l'autre possibilité : $${xm(a)}=-${r}$.`}, {choix: `$${xm(a)}=-${r}$`, v: "non", r: `Il manque l'autre possibilité : $${xm(a)}=${r}$.`}],
         ligne: `${xm(a)}=${r} \\text{ ou } ${xm(a)}=-${r}` },
-      { question: "quelle fonction appliquer aux deux membres&nbsp;?", choix: `$\\fct{${a < 0 ? `z-${-a}` : `z+${a}`}}$`, ok: "Oui, dans les deux branches.", indice: `Défaites le $${a < 0 ? `+${-a}` : `-${a}`}$.`,
-        faux: [{choix: `$\\fct{${a < 0 ? `z+${-a}` : `z-${a}`}}$`, v: "non", r: "Elle refait l'opération au lieu de la défaire."}],
+      { question: "quelle fonction appliquer aux deux membres&nbsp;?", choix: `$\\fct{${a < 0 ? `z-${-a}` : `z+${a}`}}$`, ok: "Oui, dans les deux équations.", indice: `Cherchez l'opération qui enlève le $${a < 0 ? `+${-a}` : `-${a}`}$.`,
+        faux: [{choix: `$\\fct{${a < 0 ? `z+${-a}` : `z-${a}`}}$`, v: "non", r: "Cette fonction refait la même opération au lieu de la défaire."}],
         ligne: `x=${nt(a + r)} \\text{ ou } x=${nt(a - r)}` }],
-      final: {question: "Dernière étape : ensemble des solutions&nbsp;?", options: [
-        {choix: `$S=${ens(a - r, a + r)}$`, v: "ok", r: `Oui : les deux points à distance $${r}$ de $${nt(a)}$.`, sol: [a - r, a + r]},
+      final: {question: "Dernière étape : quel est l'ensemble des solutions&nbsp;?", options: [
+        {choix: `$S=${ens(a - r, a + r)}$`, v: "ok", r: `Oui : ce sont les deux points dont la distance à $${nt(a)}$ est $${r}$.`, sol: [a - r, a + r]},
         {choix: `$S=${ens(a + r)}$`, v: "non", r: "Il manque une solution.", sol: [a + r]},
-        {choix: `$S=${ens(-a - r, -a + r)}$`, v: "non", r: `Attention au signe : on cherche les points à distance $${r}$ de $${nt(a)}$.`, sol: [-a - r, -a + r]}]},
+        {choix: `$S=${ens(-a - r, -a + r)}$`, v: "non", r: `Attention au signe : on cherche les points dont la distance à $${nt(a)}$ est $${r}$.`, sol: [-a - r, -a + r]}]},
       resultat: `S=${ens(a - r, a + r)}` };
   }},
   { nom: "|x-a|<=r", tirer() {
     const a = nonNul(-8, 8), r = alea(1, 9);
     return { consigne: "Résolvez dans ℝ", depart: `|${xm(a)}|\\leq${r}`, dedans: x => Math.abs(x - a) <= r, bornes: [a - r, a + r], etapes: [
-      { question: "que signifie cette inégalité&nbsp;?", choix: `$-${r}\\leq ${xm(a)}\\leq ${r}$`, ok: "Oui : une bande autour de 0.", indice: `$|u|\\leq${r}$ : $u$ est à distance au plus $${r}$ de 0.`,
-        faux: [{choix: `$${xm(a)}\\leq ${r}$`, v: "non", r: "Il manque la borne du bas : $u$ ne doit pas non plus descendre sous $-" + r + "$."},
+      { question: "que signifie cette inégalité&nbsp;?", choix: `$-${r}\\leq ${xm(a)}\\leq ${r}$`, ok: "Oui : une bande autour de 0.", indice: `$|u|\\leq${r}$ veut dire que la distance entre $u$ et 0 est au plus $${r}$.`,
+        faux: [{choix: `$${xm(a)}\\leq ${r}$`, v: "non", r: "Il manque la borne du bas : $u$ ne doit pas être plus petit que $-" + r + "$."},
                {choix: `$${xm(a)}\\leq -${r}$ ou $${xm(a)}\\geq ${r}$`, v: "non", r: "Ça, c'est l'extérieur de la bande."}],
         ligne: `-${r}\\leq ${xm(a)}\\leq ${r}` },
-      { question: "quelle fonction appliquer aux trois membres&nbsp;?", choix: `$\\fct{${a < 0 ? `z-${-a}` : `z+${a}`}}$ (croissante)`, ok: "Oui : croissante, le sens est conservé.", indice: `Défaites le $${a < 0 ? `+${-a}` : `-${a}`}$, sur les trois membres.`,
-        faux: [{choix: `$\\fct{${a < 0 ? `z+${-a}` : `z-${a}`}}$`, v: "non", r: "Elle refait l'opération au lieu de la défaire."}],
+      { question: "quelle fonction appliquer aux trois membres&nbsp;?", choix: `$\\fct{${a < 0 ? `z-${-a}` : `z+${a}`}}$ (croissante)`, ok: "Oui : la fonction est croissante, donc le sens ne change pas.", indice: `Cherchez l'opération qui enlève le $${a < 0 ? `+${-a}` : `-${a}`}$, sur les trois membres.`,
+        faux: [{choix: `$\\fct{${a < 0 ? `z+${-a}` : `z-${a}`}}$`, v: "non", r: "Cette fonction refait la même opération au lieu de la défaire."}],
         ligne: `${nt(a - r)}\\leq x\\leq ${nt(a + r)}` }],
-      final: {question: "Dernière étape : ensemble des solutions&nbsp;?", options: [
-        {choix: `$S=[${nt(a - r)},${nt(a + r)}]$`, v: "ok", r: "Oui : la bande de largeur " + 2 * r + " centrée en " + nt(a) + ".", dedans: x => x >= a - r && x <= a + r},
+      final: {question: "Dernière étape : quel est l'ensemble des solutions&nbsp;?", options: [
+        {choix: `$S=[${nt(a - r)},${nt(a + r)}]$`, v: "ok", r: "Oui : c'est une bande de largeur " + 2 * r + ", et son centre est " + nt(a) + ".", dedans: x => x >= a - r && x <= a + r},
         {choix: `$S=]-\\infty,${nt(a - r)}]\\cup[${nt(a + r)},+\\infty[$`, v: "non", r: "Ça, c'est l'extérieur de la bande.", dedans: x => x <= a - r || x >= a + r},
         {choix: `$S=]-\\infty,${nt(a + r)}]$`, v: "non", r: "Il manque la borne du bas.", dedans: x => x <= a + r}]},
       resultat: `S=[${nt(a - r)},${nt(a + r)}]` };
@@ -1783,17 +1783,17 @@ const MODELES = [
   { nom: "|x-a|>r", tirer() {
     const a = nonNul(-8, 8), r = alea(1, 9);
     return { consigne: "Résolvez dans ℝ", depart: `|${xm(a)}|>${r}`, dedans: x => Math.abs(x - a) > r, bornes: [a - r, a + r], etapes: [
-      { question: "que signifie cette inégalité&nbsp;?", choix: `$${xm(a)}>${r}$ ou $${xm(a)}<-${r}$`, ok: "Oui : l'extérieur de la bande.", indice: `$|u|>${r}$ : $u$ est à distance plus de $${r}$ de 0.`,
+      { question: "que signifie cette inégalité&nbsp;?", choix: `$${xm(a)}>${r}$ ou $${xm(a)}<-${r}$`, ok: "Oui : l'extérieur de la bande.", indice: `$|u|>${r}$ veut dire que la distance entre $u$ et 0 est plus grande que $${r}$.`,
         faux: [{choix: `$-${r}< ${xm(a)}< ${r}$`, v: "non", r: "Ça, c'est l'intérieur de la bande : $|u|<" + r + "$."},
                {choix: `$${xm(a)}>${r}$`, v: "non", r: "Il manque l'autre côté : $u<-" + r + "$."}],
         ligne: `${xm(a)}>${r} \\text{ ou } ${xm(a)}<-${r}` },
-      { question: "quelle fonction appliquer dans chaque branche&nbsp;?", choix: `$\\fct{${a < 0 ? `z-${-a}` : `z+${a}`}}$ (croissante)`, ok: "Oui : croissante, le sens est conservé.", indice: `Défaites le $${a < 0 ? `+${-a}` : `-${a}`}$.`,
-        faux: [{choix: `$\\fct{${a < 0 ? `z+${-a}` : `z-${a}`}}$`, v: "non", r: "Elle refait l'opération au lieu de la défaire."}],
+      { question: "quelle fonction appliquer dans les deux inégalités&nbsp;?", choix: `$\\fct{${a < 0 ? `z-${-a}` : `z+${a}`}}$ (croissante)`, ok: "Oui : la fonction est croissante, donc le sens ne change pas.", indice: `Cherchez l'opération qui enlève le $${a < 0 ? `+${-a}` : `-${a}`}$.`,
+        faux: [{choix: `$\\fct{${a < 0 ? `z+${-a}` : `z-${a}`}}$`, v: "non", r: "Cette fonction refait la même opération au lieu de la défaire."}],
         ligne: `x>${nt(a + r)} \\text{ ou } x<${nt(a - r)}` }],
-      final: {question: "Dernière étape : ensemble des solutions&nbsp;?", options: [
-        {choix: `$S=]-\\infty,${nt(a - r)}[\\cup]${nt(a + r)},+\\infty[$`, v: "ok", r: "Oui : tout sauf la bande (bornes exclues, l'inégalité est stricte).", dedans: x => x < a - r || x > a + r},
+      final: {question: "Dernière étape : quel est l'ensemble des solutions&nbsp;?", options: [
+        {choix: `$S=]-\\infty,${nt(a - r)}[\\cup]${nt(a + r)},+\\infty[$`, v: "ok", r: "Oui : tout sauf la bande. L'inégalité est stricte, donc les crochets sont ouverts.", dedans: x => x < a - r || x > a + r},
         {choix: `$S=]${nt(a - r)},${nt(a + r)}[$`, v: "non", r: "Ça, c'est l'intérieur de la bande.", dedans: x => x > a - r && x < a + r},
-        {choix: `$S=]-\\infty,${nt(a - r)}]\\cup[${nt(a + r)},+\\infty[$`, v: "non", r: "L'inégalité est stricte : les bornes, à distance exactement " + r + ", sont exclues.", dedans: x => x <= a - r || x >= a + r}]},
+        {choix: `$S=]-\\infty,${nt(a - r)}]\\cup[${nt(a + r)},+\\infty[$`, v: "non", r: "L'inégalité est stricte. La distance aux bornes est exactement " + r + ", donc les bornes ne sont pas des solutions.", dedans: x => x <= a - r || x >= a + r}]},
       resultat: `S=]-\\infty,${nt(a - r)}[\\cup]${nt(a + r)},+\\infty[` };
   }},
   { nom: "signe -k(x-a)^2", tirer() {
@@ -1802,13 +1802,13 @@ const MODELES = [
       { question: `quel est le signe de $(${xm(a)})^2$&nbsp;?`, choix: "toujours positif ou nul", ok: "Oui : un carré est toujours $\\geq0$.", indice: "C'est un carré.",
         faux: [{choix: "ça dépend de $x$", v: "non", r: `Un carré est toujours $\\geq0$, même si $${xm(a)}$ est négatif.`}],
         ligne: `(${xm(a)})^2\\geq0` },
-      { question: `on multiplie par $-${k}$ : que devient l'inégalité&nbsp;?`, choix: "le sens s'inverse", ok: "Oui : multiplier par un négatif inverse le sens.", indice: `$-${k}$ est négatif.`,
+      { question: `on multiplie par $-${k}$ : que devient l'inégalité&nbsp;?`, choix: "le sens s'inverse", ok: "Oui : multiplier par un nombre négatif inverse le sens.", indice: `$-${k}$ est négatif.`,
         faux: [{choix: "le sens reste le même", v: "non", r: "Multiplier par un nombre négatif inverse le sens."}],
         ligne: `-${k}(${xm(a)})^2\\leq0` }],
       final: {question: "Dernière étape : conclusion&nbsp;?", options: [
-        {choix: "toujours négatif ou nul", v: "ok", r: `Oui : nul seulement pour $x=${nt(a)}$.`, verifie: s => s <= 0},
-        {choix: "toujours positif ou nul", v: "non", r: "Le signe moins devant inverse tout.", verifie: s => s >= 0},
-        {choix: "ça dépend de $x$", v: "non", r: "Le carré est toujours $\\geq0$, et le facteur négatif est fixe.", verifie: () => false}]},
+        {choix: "toujours négatif ou nul", v: "ok", r: `Oui, et le résultat est nul seulement pour $x=${nt(a)}$.`, verifie: s => s <= 0},
+        {choix: "toujours positif ou nul", v: "non", r: "Il y a un signe moins devant, donc le signe change.", verifie: s => s >= 0},
+        {choix: "ça dépend de $x$", v: "non", r: "Le carré est toujours $\\geq0$, et on le multiplie toujours par le même nombre négatif.", verifie: () => false}]},
       resultat: `-${k}(${xm(a)})^2\\leq0` };
   }},
 ];
@@ -1829,42 +1829,42 @@ const QCM = [
       corr: `<p>$(-${k})^2=${k * k}$ et $\\sqrt{${k * k}}=${k}$ : c'est $|-${k}|$.</p>`}); },
   () => { const k = alea(2, 9);
     return qExpr({enonce: `Pour $x$ réel, $\\sqrt{${k * k}x^2}$ est égal à&nbsp;:`, ref: `\\sqrt{${k * k}x^2}`, juste: `${k}|x|`,
-      faux: [{t: `${k}x`, r: "$x$ peut être négatif : $\\sqrt{x^2}=|x|$."}, {t: `${k * k}|x|`, r: `$\\sqrt{${k * k}}=${k}$.`}, {t: `-${k}x`, r: "Ce n'est vrai que pour $x\\leq0$."}],
+      faux: [{t: `${k}x`, r: "$x$ peut être négatif : $\\sqrt{x^2}=|x|$."}, {t: `${k * k}|x|`, r: `$\\sqrt{${k * k}}=${k}$.`}, {t: `-${k}x`, r: "C'est vrai seulement pour $x\\leq0$."}],
       corr: `<p>$\\sqrt{${k * k}x^2}=\\sqrt{${k * k}}\\times\\sqrt{x^2}=${k}|x|$.</p>`}); },
   () => { const [p, q] = choisir([[3, 4], [6, 8], [5, 12], [9, 12], [8, 15]]);
     return qValeur({enonce: `Combien vaut $\\sqrt{${p * p}}+\\sqrt{${q * q}}$&nbsp;?`, juste: p + q, calcul: Math.sqrt(p * p) + Math.sqrt(q * q),
       faux: [{v: Math.sqrt(p * p + q * q), r: "$\\sqrt{a}+\\sqrt{b}\\neq\\sqrt{a+b}$ : on calcule chaque racine séparément."}, {v: p * p + q * q, r: "Il faut prendre les racines."}],
-      corr: `<p>$\\sqrt{${p * p}}=${p}$ et $\\sqrt{${q * q}}=${q}$, donc $${p}+${q}=${p + q}$. Alors que $\\sqrt{${p * p}+${q * q}}=\\sqrt{${p * p + q * q}}=${Math.sqrt(p * p + q * q)}$ : ce n'est pas pareil.</p>`}); },
+      corr: `<p>$\\sqrt{${p * p}}=${p}$ et $\\sqrt{${q * q}}=${q}$, donc $${p}+${q}=${p + q}$. Mais $\\sqrt{${p * p}+${q * q}}=\\sqrt{${p * p + q * q}}=${Math.sqrt(p * p + q * q)}$ : ce n'est pas pareil.</p>`}); },
   () => { const a = choisir([1, 2]), c = alea(1, 9); let b; do b = nonNul(-8, 8); while ((b + c) % a || (b - c) % a || b === -c);
     const x1 = (b - c) / a, x2 = (b + c) / a, ax = a === 1 ? "x" : "2x";
     return { enonce: `Résolvez $|${ax}${sg(-b)}|=${c}$.`,
       choix: [{t: `$${ou(nt(x1), nt(x2))}$`, ok: true}, {t: `$x=${nt(x2)}$ seulement`, r: `Deux nombres ont pour valeur absolue $${c}$ : $${c}$ et $-${c}$.`},
         {t: `$${ou(nt(-x2), nt(x2))}$`, r: `Ce sont les deux valeurs de $${ax}${sg(-b)}$ qui sont opposées ($${c}$ et $-${c}$), pas les deux solutions.`}, {t: "aucune solution", r: `$${c}>0$ : il y a deux solutions.`}],
-      corr: `<p>$${ax}${sg(-b)}=${c}$ ou $${ax}${sg(-b)}=-${c}$. Dans chaque branche, on applique $\\fct{z${sg(b)}}$${a === 2 ? " puis $\\fct{z/2}$" : ""} aux deux membres : $x=${nt(x2)}$ ou $x=${nt(x1)}$.</p>`,
+      corr: `<p>$${ax}${sg(-b)}=${c}$ ou $${ax}${sg(-b)}=-${c}$. Dans chaque équation, on applique $\\fct{z${sg(b)}}$${a === 2 ? " puis $\\fct{z/2}$" : ""} aux deux membres : $x=${nt(x2)}$ ou $x=${nt(x1)}$.</p>`,
       controle: () => egaux(Math.abs(a * x1 - b), c) && egaux(Math.abs(a * x2 - b), c) && !egaux(Math.abs(a * -x2 - b), c) ? [] : ["solutions fausses"] }; },
   () => { const a = nonNul(-5, 9), r = alea(1, 6);
-    return { enonce: `L'ensemble des solutions de $|x${sg(-a)}|\\leq${r}$ est&nbsp;:`,
-      choix: [{t: `$[${nt(a - r)},${nt(a + r)}]$`, ok: true}, {t: `$]-\\infty,${nt(a + r)}]$`, r: `$|u|\\leq${r}$ borne aussi par en dessous : $-${r}\\leq u\\leq${r}$.`},
+    return { enonce: `Quel est l'ensemble des solutions de $|x${sg(-a)}|\\leq${r}$&nbsp;?`,
+      choix: [{t: `$[${nt(a - r)},${nt(a + r)}]$`, ok: true}, {t: `$]-\\infty,${nt(a + r)}]$`, r: `$|u|\\leq${r}$ donne aussi une limite en bas : $-${r}\\leq u\\leq${r}$.`},
         {t: `$[-${r},${r}]$`, r: `C'est $x${sg(-a)}$ qui est entre $-${r}$ et $${r}$ : on applique $\\fct{z${sg(a)}}$ aux trois membres.`},
         {t: `$]-\\infty,${nt(a - r)}]\\cup[${nt(a + r)},+\\infty[$`, r: "Ça, c'est l'extérieur de la bande : $|u|\\geq r$."}],
-      corr: `<p>$-${r}\\leq x${sg(-a)}\\leq${r}\\iff ${nt(a - r)}\\leq x\\leq${nt(a + r)}$ $(\\fct{z${sg(a)}}$ aux trois membres$)$ : les points à distance au plus ${r} de $${nt(a)}$.</p>` }; },
+      corr: `<p>$-${r}\\leq x${sg(-a)}\\leq${r}\\iff ${nt(a - r)}\\leq x\\leq${nt(a + r)}$ $(\\fct{z${sg(a)}}$ aux trois membres$)$. Ce sont les points dont la distance à $${nt(a)}$ est au plus ${r}.</p>` }; },
   () => { const a = nonNul(-5, 9), r = alea(1, 6);
-    return { enonce: `L'ensemble des solutions de $|x${sg(-a)}|>${r}$ est&nbsp;:`,
+    return { enonce: `Quel est l'ensemble des solutions de $|x${sg(-a)}|>${r}$&nbsp;?`,
       choix: [{t: `$]-\\infty,${nt(a - r)}[\\,\\cup\\,]${nt(a + r)},+\\infty[$`, ok: true}, {t: `$]${nt(a - r)},${nt(a + r)}[$`, r: "Ça, c'est l'intérieur de la bande : $|u|<r$."},
         {t: `$]-\\infty,${nt(-r)}[\\,\\cup\\,]${nt(r)},+\\infty[$`, r: `La distance se mesure à partir de $${nt(a)}$, pas de 0.`}],
-      corr: `<p>Distance à $${nt(a)}$ strictement plus grande que ${r} : $x<${nt(a - r)}$ ou $x>${nt(a + r)}$.</p>` }; },
+      corr: `<p>La distance à $${nt(a)}$ doit être strictement plus grande que ${r} : $x<${nt(a - r)}$ ou $x>${nt(a + r)}$.</p>` }; },
   () => { const k = alea(1, 6), m = alea(1, 9), cas = alea(0, 2);
     const E = [`(x-${k})^2+${m}`, `-${m === 1 ? "" : m}x^2`, `x(x-${k})`][cas], bon = ["toujours strictement positive", "toujours négative ou nulle", "son signe dépend de $x$"];
-    const corr = [`Un carré est $\\geq0$ ; plus ${m}, on obtient au moins ${m}.`, `$x^2\\geq0$, multiplié par $-${m}<0$ : le résultat est $\\leq0$ (nul pour $x=0$).`,
+    const corr = [`Un carré est $\\geq0$. Quand on ajoute ${m}, on obtient au moins ${m}.`, `$x^2\\geq0$, multiplié par $-${m}<0$ : le résultat est $\\leq0$ (nul pour $x=0$).`,
       `Avec $x=${k + 1}$ : $${k + 1}\\times1>0$ ; avec $x=${nt(k / 2)}$, le produit est négatif.`][cas];
-    return { enonce: `Pour $x$ réel, l'expression $${E}$ est&nbsp;:`,
+    return { enonce: `Quel est le signe de l'expression $${E}$, pour $x$ réel&nbsp;?`,
       choix: bon.map((t, i) => ({t, ok: i === cas, r: i === cas ? "" : corr})), corr: `<p>${corr}</p>`,
       controle: () => { const v = [-7, -1.5, 0, k / 2, 3.3, 9].map(x => evaluerTeX(E, {x}));
         const ok = cas === 0 ? v.every(y => y > 0) : cas === 1 ? v.every(y => y <= 0) : v.some(y => y > 0) && v.some(y => y < 0);
         return ok ? [] : ["signe faux"]; } }; },
   () => { const B = choisir([4000, 5000, 8000, 12000, 20000]), p = choisir([2, 4, 5, 10]), e = B * p / 100;
     const I = (a, b) => `$[${milliers(nt(a))}\\,;\\,${milliers(nt(b))}]$`;
-    return { enonce: `Le budget d'un service est de ${milliers(String(B)).replace("\\,", "&nbsp;")}&nbsp;€. Une dépense $D$ est acceptée si $|D-${milliers(String(B))}|\\leq${milliers(String(e))}$ (écart d'au plus ${p}&nbsp;%). Dépenses acceptées&nbsp;:`,
+    return { enonce: `Le budget d'un service est de ${milliers(String(B)).replace("\\,", "&nbsp;")}&nbsp;€. Une dépense $D$ est acceptée si $|D-${milliers(String(B))}|\\leq${milliers(String(e))}$ (écart de ${p}&nbsp;% au maximum). Quelles dépenses sont acceptées&nbsp;?`,
       choix: [{t: I(B - e, B + e), ok: true}, {t: I(B - p, B + p), r: `L'écart toléré est ${p} % du budget, soit ${e} €, pas ${p} €.`},
         {t: I(B, B + e), r: "Une dépense un peu inférieure au budget est aussi acceptée."}, {t: I(-e, e), r: `On ajoute ${B} aux <strong>trois</strong> membres.`}],
       corr: `<p>$-${e}\\leq D-${B}\\leq${e}$, puis $\\fct{z+${B}}$ aux trois membres : $${B - e}\\leq D\\leq${B + e}$.</p>` }; },

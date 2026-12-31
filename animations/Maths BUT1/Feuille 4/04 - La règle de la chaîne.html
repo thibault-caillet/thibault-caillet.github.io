@@ -441,17 +441,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 4 · Notion 4 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>La règle de la chaîne</h1>
-  <p class="chapeau">Une fonction peut en contenir une autre, comme dans <span class="m">e^{-2x}</span> ou <span class="m">\sqrt{x^2+9}\text{.}</span> Pour la dériver, on multiplie deux vitesses. C'est le même calcul qu'un double taux de change.</p>
+  <p class="chapeau">Une fonction peut en contenir une autre, comme dans <span class="m">e^{-2x}</span> ou <span class="m">\sqrt{x^2+9}\text{.}</span> Pour la dériver, on multiplie deux vitesses (deux dérivées). C'est le même calcul que pour changer de l'argent deux fois de suite.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Deux changes de suite</h2>
-<p>Un euro s'échange contre 1,10 dollar. Un dollar s'échange contre 150 yens.</p>
+<p>On change des euros en dollars, puis ces dollars en yens. Un euro vaut 1,10 dollar. Un dollar vaut 150 yens.</p>
 <div class="qcm">
-  <p class="question">Un euro de plus, cela fait combien de yens de plus&nbsp;?</p>
+  <p class="question">Si on change un euro de plus, combien de yens obtient-on en plus&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les deux taux se multiplient. La règle de la chaîne dit la même chose pour des vitesses."><span><span class="m">1{,}10\times150=165</span> yens</span></button>
+    <button type="button" data-v="ok" data-r="Oui. On multiplie les deux taux. Avec la règle de la chaîne, on fait la même chose avec deux vitesses."><span><span class="m">1{,}10\times150=165</span> yens</span></button>
     <button type="button" data-v="non" data-r="Chaque dollar vaut 150 yens&nbsp;: il faut multiplier."><span><span class="m">1{,}10+150=151{,}10</span> yens</span></button>
     <button type="button" data-v="non" data-r="Il faut aussi passer des euros aux dollars."><span>150 yens</span></button>
   </div>
@@ -462,7 +462,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee" data-exercices="8">
 <div class="num">2 · L'idée</div>
 <h2>Deux vitesses qui se multiplient</h2>
-<p>Dans <span class="m">(3x+1)^2\text{,}</span> on calcule d'abord l'<strong>intérieur</strong> <span class="m">u=3x+1\text{.}</span> Ensuite, on applique l'<strong>extérieur</strong>&nbsp;: le carré. Augmentez <span class="m">x</span> de 0,001 et suivez l'effet.</p>
+<p>Dans <span class="m">(3x+1)^2\text{,}</span> on calcule d'abord l'<strong>intérieur</strong> <span class="m">u=3x+1\text{.}</span> Ensuite, on applique l'<strong>extérieur</strong>&nbsp;: le carré. Quand <span class="m">x</span> augmente de 0,001, regardez ce qui change à chaque étape.</p>
 <div class="scene">
 <div class="puces" id="p-ch"><button type="button"><span class="m">(3x+1)^2</span></button><button type="button"><span class="m">e^{-2x}</span></button><button type="button"><span class="m">\sqrt{x^2+9}</span></button><button type="button"><span class="m">\ln(5x+2)</span></button></div>
 <div class="pente" id="ch"></div>
@@ -472,22 +472,22 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="qcm">
   <p class="question">Pour <span class="m">(3x+1)^2\text{,}</span> l'intérieur est multiplié par 3. Où retrouve-t-on ce 3&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. C'est $u'\text{.}$ L'oublier est l'erreur la plus fréquente."><span>devant&nbsp;: la dérivée est <span class="m">3\times2(3x+1)</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. C'est $u'\text{.}$ L'erreur la plus fréquente est de l'oublier."><span>devant&nbsp;: la dérivée est <span class="m">3\times2(3x+1)</span></span></button>
     <button type="button" data-v="non" data-r="Il manque la vitesse de l'intérieur."><span>nulle part&nbsp;: la dérivée est <span class="m">2(3x+1)</span></span></button>
-    <button type="button" data-v="non" data-r="L'intérieur reste intact dans la dérivée de l'extérieur."><span>dans la parenthèse&nbsp;: la dérivée est <span class="m">2\times3</span></span></button>
+    <button type="button" data-v="non" data-r="Dans la dérivée de l'extérieur, on garde l'intérieur sans le changer."><span>dans la parenthèse&nbsp;: la dérivée est <span class="m">2\times3</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
 <div class="md">\big(f(u)\big)'=u'\times f'(u)</div>
-<p>Vitesse de l'intérieur, multipliée par la vitesse de l'extérieur. L'intérieur <span class="m">u</span> ne change pas dans <span class="m">f'(u)\text{.}</span></p>
+<p>On multiplie la vitesse de l'intérieur par la vitesse de l'extérieur. L'intérieur <span class="m">u</span> ne change pas dans <span class="m">f'(u)\text{.}</span></p>
 </div>
 <div class="table-defile"><table class="loi"><thead><tr><th>Fonction</th><th>Dérivée</th></tr></thead><tbody><tr><th><span class="m">u^n</span></th><td><span class="m">n\,u'\,u^{n-1}</span></td></tr><tr><th><span class="m">e^u</span></th><td><span class="m">u'\,e^u</span></td></tr><tr><th><span class="m">\ln(u)</span></th><td><span class="m">\frac{u'}u</span></td></tr><tr><th><span class="m">\sqrt u</span></th><td><span class="m">\frac{u'}{2\sqrt u}</span></td></tr><tr><th><span class="m">\frac1u</span></th><td><span class="m">-\frac{u'}{u^2}</span></td></tr></tbody></table></div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="9 et 12">
 <div class="num">3 · La méthode</div>
-<h2>Quatre gestes</h2>
+<h2>Quatre étapes</h2>
 <div class="encadre">
 <ol>
 <li>Repérer l'intérieur <span class="m">u</span>&nbsp;: ce que l'on calcule en premier.</li>
@@ -517,9 +517,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que donne la dérivée de l'extérieur&nbsp;?</p>
+  <p class="question">Quelle est la dérivée de l'extérieur, avec l'intérieur dedans&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: l'intérieur reste intact."><span><span class="m">3(x^2+5)^2</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: l'intérieur ne change pas."><span><span class="m">3(x^2+5)^2</span></span></button>
     <button type="button" data-v="non" data-r="On ne remplace pas l'intérieur par sa dérivée."><span><span class="m">3(2x)^2</span></span></button>
     <button type="button" data-v="non" data-r="Il faut garder tout l'intérieur."><span><span class="m">3x^2</span></span></button>
   </div>
@@ -532,7 +532,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Une machine qui se déprécie (à vous)</h3>
+<h3>Exemple 2 · Une machine qui perd de la valeur (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
 <p>Une machine vaut <span class="m">V(t)=30\,000\,e^{-0{,}15t}</span> euros après <span class="m">t</span> années.</p>
@@ -556,11 +556,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="etape">
 <div class="md">\frac{V'(t)}{V(t)}=-0{,}15</div>
 <div class="qcm">
-  <p class="question">Que signifie ce résultat&nbsp;?</p>
+  <p class="question">Que veut dire ce résultat&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Le rythme en euros diminue, le rythme en pourcentage reste le même."><span>à chaque instant, la perte est au rythme de 15&nbsp;% par an de la valeur restante</span></button>
-    <button type="button" data-v="non" data-r="Le pourcentage porte sur la valeur restante, pas sur le prix d'achat."><span>la machine perd 15&nbsp;% de son prix d'achat chaque année</span></button>
-    <button type="button" data-v="non" data-r="C'est une vitesse, pas une valeur."><span>la machine vaut 15&nbsp;% de son prix</span></button>
+    <button type="button" data-v="ok" data-r="Oui. En euros, la machine perd de moins en moins. En pourcentage, le rythme reste le même."><span>à chaque instant, la machine perd de la valeur au rythme de 15&nbsp;% par an de ce qu'elle vaut encore</span></button>
+    <button type="button" data-v="non" data-r="Le pourcentage est calculé sur ce que la machine vaut encore, pas sur le prix d'achat."><span>la machine perd 15&nbsp;% de son prix d'achat chaque année</span></button>
+    <button type="button" data-v="non" data-r="C'est une vitesse, pas une valeur."><span>la machine vaut 15&nbsp;% de son prix d'achat</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -601,7 +601,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="8 et 9">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une étape par geste&nbsp;: l'intérieur, sa dérivée, l'extérieur, puis le produit.</p>
+<p>Faites une étape à la fois&nbsp;: l'intérieur, sa dérivée, la dérivée de l'extérieur, puis la multiplication.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -612,9 +612,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <ol>
 <li>Intérieur&nbsp;: ce que l'on calcule en premier. Extérieur&nbsp;: ce que l'on fait ensuite.</li>
 <li><span class="m">\big(f(u)\big)'=u'\times f'(u)\text{.}</span></li>
-<li>Dans <span class="m">f'(u)\text{,}</span> l'intérieur reste intact.</li>
+<li>Dans <span class="m">f'(u)\text{,}</span> l'intérieur ne change pas.</li>
 <li><span class="m">(e^{kx})'=k\,e^{kx}</span>&nbsp;: la formule la plus utile en gestion.</li>
-<li>Le facteur <span class="m">u'</span> est l'oubli le plus fréquent&nbsp;: cherchez-le à la fin.</li>
+<li>On oublie souvent de multiplier par <span class="m">u'</span>&nbsp;: vérifiez-le à la fin.</li>
 </ol>
 </div>
 <div class="suite">
@@ -755,7 +755,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -824,7 +824,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -909,7 +909,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1062,7 +1062,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1107,12 +1107,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1481,9 +1481,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1614,10 +1614,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2054,8 +2054,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2237,13 +2237,13 @@ const INT = {
   car() { const c = alea(1, 9); return {u: `x^2+${c}`, du: "2x", dup: "(2x)", k: 2, x: "x", pb: [["x^2", "On ajoute " + c + " avant d'appliquer l'extérieur : ce nombre fait partie de l'intérieur."]]}; }};
 const EXT = {
   puis(I) { const n = alea(3, 6), p = n > 2 ? `^${n - 1}` : ""; return {f: `(${I.u})^${n}`, z: `z^${n}`, dz: `${n}z${p}`, dfu: `${n}(${I.u})${p}`, dfdu: `${n}${I.dup}${p}`, g: `${n * I.k}${I.x}(${I.u})${p}`, oubli: `${n}(${I.u})${p}`, autre: [`${n * I.k}${I.x}(${I.u})^${n}`, "L'exposant diminue de 1."]}; },
-  exp(I) { return {f: `e^{${I.u}}`, z: "e^z", dz: "e^z", dfu: `e^{${I.u}}`, dfdu: `e^{${I.du}}`, g: `${I.k}${I.x}e^{${I.u}}`, oubli: `e^{${I.u}}`, autre: [`${I.k}${I.x}e^{${I.du}}`, "Dans l'exponentielle, l'intérieur reste intact."]}; },
+  exp(I) { return {f: `e^{${I.u}}`, z: "e^z", dz: "e^z", dfu: `e^{${I.u}}`, dfdu: `e^{${I.du}}`, g: `${I.k}${I.x}e^{${I.u}}`, oubli: `e^{${I.u}}`, autre: [`${I.k}${I.x}e^{${I.du}}`, "Dans l'exponentielle, l'intérieur ne change pas."]}; },
   ln(I) { return {f: `\\ln(${I.u})`, z: "\\ln(z)", dz: "\\frac{1}{z}", dfu: `\\frac{1}{${I.u}}`, dfdu: `\\frac{1}{${I.du}}`, g: `\\frac{${I.k}${I.x}}{${I.u}}`, oubli: `\\frac{1}{${I.u}}`, autre: [`\\frac{1}{${I.du}}`, "L'intérieur a été remplacé par sa dérivée."]}; },
-  rac(I) { const h = I.k % 2 ? null : I.k / 2; return {f: `\\sqrt{${I.u}}`, z: "\\sqrt{z}", dz: "\\frac{1}{2\\sqrt{z}}", dfu: `\\frac{1}{2\\sqrt{${I.u}}}`, dfdu: `\\frac{1}{2\\sqrt{${I.du}}}`, g: h ? `\\frac{${h === 1 && I.x ? "" : h}${I.x}}{\\sqrt{${I.u}}}` : `\\frac{${I.k}${I.x}}{2\\sqrt{${I.u}}}`, oubli: `\\frac{1}{2\\sqrt{${I.u}}}`, autre: [`\\frac{${I.k}${I.x}}{2\\sqrt{${I.du}}}`, "Sous la racine, l'intérieur reste intact."]}; },
+  rac(I) { const h = I.k % 2 ? null : I.k / 2; return {f: `\\sqrt{${I.u}}`, z: "\\sqrt{z}", dz: "\\frac{1}{2\\sqrt{z}}", dfu: `\\frac{1}{2\\sqrt{${I.u}}}`, dfdu: `\\frac{1}{2\\sqrt{${I.du}}}`, g: h ? `\\frac{${h === 1 && I.x ? "" : h}${I.x}}{\\sqrt{${I.u}}}` : `\\frac{${I.k}${I.x}}{2\\sqrt{${I.u}}}`, oubli: `\\frac{1}{2\\sqrt{${I.u}}}`, autre: [`\\frac{${I.k}${I.x}}{2\\sqrt{${I.du}}}`, "Sous la racine, l'intérieur ne change pas."]}; },
   inv(I) { return {f: `\\frac{1}{${I.u}}`, z: "\\frac{1}{z}", dz: "-\\frac{1}{z^2}", dfu: `-\\frac{1}{(${I.u})^2}`, dfdu: `-\\frac{1}{${I.dup.replace("\\times", "")}^2}`, g: `-\\frac{${I.k}${I.x}}{(${I.u})^2}`, oubli: `-\\frac{1}{(${I.u})^2}`, autre: [`\\frac{${I.k}${I.x}}{(${I.u})^2}`, "La dérivée de $\\frac1z$ est $-\\frac1{z^2}$ : il manque un signe."]}; }};
 const NOMS = {puis: "la puissance", exp: "l'exponentielle", ln: "le logarithme", rac: "la racine carrée", inv: "l'inverse"};
 function tirerCh(e = choisir(Object.keys(EXT))) {
-  const I = INT[choisir(["lin", "car"])](), E = EXT[e](I), faux = [[E.oubli, "Il manque $u'$."], E.autre, [`${E.g}${E.g[0] === "-" ? "" : ""}+1`, "La multiplication par $u'$ n'ajoute rien."]].filter(([g]) => !estDerivee(E.f, g));
+  const I = INT[choisir(["lin", "car"])](), E = EXT[e](I), faux = [[E.oubli, "Il manque $u'$."], E.autre, [`${E.g}${E.g[0] === "-" ? "" : ""}+1`, "On multiplie par $u'$, on n'ajoute pas un nombre."]].filter(([g]) => !estDerivee(E.f, g));
   if (faux.length > 2) faux[2] = E.dfdu === E.autre[0] ? [`\\frac{${I.k}}{x}`, `Le dénominateur est l'intérieur tout entier : $${I.u}$.`] : [E.dfdu, "L'intérieur a été remplacé par sa dérivée."];
   const F = faux.filter(([g], i) => !estDerivee(E.f, g) && faux.findIndex(z => z[0] === g) === i);
   return {I, E, F, e};
@@ -2251,9 +2251,9 @@ function tirerCh(e = choisir(Object.keys(EXT))) {
 function tirerG() {
   const {I, E, F, e} = tirerCh(); if (F.length < 2) return tirerG();
   return {consigne: "Dérivez cette fonction (pour $x>0$).", empile: true, depart: `f(x)=${E.f}`, brut: brutD(E.f, E.g, F),
-    etapes: [pas("quel est l'intérieur ?", [`$u=${I.u}$`, "Oui."], "Que calcule-t-on en premier ?", [...I.pb.map(([a, r]) => [`$u=${a}$`, r]), ["$u=x$", "C'est la variable. L'intérieur est tout le contenu."]], `u=${I.u}`, "\\text{Intérieur}"),
+    etapes: [pas("quel est l'intérieur ?", [`$u=${I.u}$`, "Oui."], "Que calcule-t-on en premier ?", [...I.pb.map(([a, r]) => [`$u=${a}$`, r]), ["$u=x$", "C'est seulement la variable. L'intérieur est tout ce que l'on calcule en premier."]], `u=${I.u}`, "\\text{Intérieur}"),
       pas("quelle est sa dérivée ?", [`$u'=${I.du}$`, "Oui."], "Dérivez $u$ comme d'habitude.", [[`$u'=${I.u}$`, "Il faut le dériver."], [`$u'=${I.x ? "2" : I.du + "x"}$`, I.x ? "$x^2$ donne $2x$." : "$x$ donne 1."]], `u'=${I.du}`, "\\text{Sa dérivée}"),
-      pas(`l'extérieur est ${NOMS[e]} : que donne sa dérivée, avec l'intérieur dedans ?`, [`$${E.dfu}$`, "Oui : l'intérieur reste intact."], `Écrivez la dérivée de $${E.z}$, puis remettez $u$ à la place de $z$.`, [[`$${E.dfdu}$`, "On garde $u$, on ne le remplace pas par $u'$."], [`$${E.dz.replace(/z/g, "x")}$`, "Il faut remettre l'intérieur, pas $x$."]], `${E.z}\\ \\to\\ ${E.dz}`, "\\text{Extérieur}")],
+      pas(`l'extérieur est ${NOMS[e]} : que donne sa dérivée, avec l'intérieur dedans ?`, [`$${E.dfu}$`, "Oui : l'intérieur ne change pas."], `Écrivez la dérivée de $${E.z}$, puis remettez $u$ à la place de $z$.`, [[`$${E.dfdu}$`, "On garde $u$, on ne le remplace pas par $u'$."], [`$${E.dz.replace(/z/g, "x")}$`, "Il faut remettre l'intérieur, pas $x$."]], `${E.z}\\ \\to\\ ${E.dz}`, "\\text{Extérieur}")],
     final: {question: "Multipliez par $u'$ et simplifiez. Que vaut $f'(x)$ ?", options: choixD(E.g, F)}, verif: `$f'(x)=u'\\times f'(u)$, avec $u'=${I.du}$.`};
 }
 guide(tirerG, "les exercices 8, 9, 11 et 12 de la feuille 4");
@@ -2264,7 +2264,7 @@ qcmP([
   qC("puis"), qC("exp"), qC("ln"), qC("rac"), qC("inv"),
   () => { const k = choisir([.05, .1, .2, .25, .4]), A = 1000 * alea(5, 40), v = -k * A; return qNum({enonce: `Un véhicule vaut $V(t)=${nt(A)}\\,e^{-${nt(k)}t}$ euros après $t$ années. Que vaut $V'(0)$ ?`, juste: v, calcul: derN(t => A * Math.exp(-k * t), 0), d: 2, unite: " € par an", faux: [[A, "C'est $V(0)$, le prix d'achat."], [-k, `Il faut multiplier par ${fr(A)}.`], [-v, "La valeur baisse : la dérivée est négative."]], corr: `<p>$V'(t)=-${nt(k)}\\times${nt(A)}\\,e^{-${nt(k)}t}$, donc $V'(0)=${nt(v)}$.</p>`}); },
   () => { const a = alea(2, 6), b = nonNul(-5, 6), n = alea(3, 5); return qTexte(`Dans $(${aff(a, b)})^${n}$, quel est l'intérieur ?`, `$${aff(a, b)}$`, [[`$${a}x$`, "Tout le contenu de la parenthèse compte."], [`$z^${n}$`, "C'est l'extérieur."], [`$${a}$`, "C'est la dérivée de l'intérieur."]], "<p>L'intérieur est ce que l'on calcule en premier : le contenu de la parenthèse.</p>"); },
-  () => { const u = alea(3, 6), a = nonNul(-4, 5), b = nonNul(-4, 5), c = alea(7, 12); return qNum({enonce: `$u(2)=${u}$, $u'(2)=${a}$, $f'(${u})=${b}$ et $f'(2)=${c}$. Que vaut la dérivée de $f(u(x))$ en $x=2$ ?`, juste: a * b, calcul: derN(x => b * (u + a * (x - 2) - u), 2), faux: [[a * c, `$f'$ se calcule en $u(2)=${u}$, pas en 2.`], [b, "Il manque $u'(2)$."], [a + b, "Les deux vitesses se multiplient."]], corr: `<p>$u'(2)\\times f'(u(2))=${nt(a)}\\times${par(b)}=${nt(a * b)}$.</p>`}); },
+  () => { const u = alea(3, 6), a = nonNul(-4, 5), b = nonNul(-4, 5), c = alea(7, 12); return qNum({enonce: `On sait que $u(2)=${u}$, $u'(2)=${a}$, $f'(${u})=${b}$ et $f'(2)=${c}$. Que vaut la dérivée de $f(u(x))$ en $x=2$ ?`, juste: a * b, calcul: derN(x => b * (u + a * (x - 2) - u), 2), faux: [[a * c, `$f'$ se calcule en $u(2)=${u}$, pas en 2.`], [b, "Il manque $u'(2)$."], [a + b, "On multiplie les deux vitesses, on ne les additionne pas."]], corr: `<p>$u'(2)\\times f'(u(2))=${nt(a)}\\times${par(b)}=${nt(a * b)}$.</p>`}); },
 ]);
 demarrerD();
 </script>

@@ -385,18 +385,18 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 13a · environ 8 minutes, plus les exercices et le QCM</div>
   <h1>Taux d'évolution moyen</h1>
-  <p class="chapeau">Le <strong>taux annuel moyen</strong> est le taux constant qui, appliqué chaque année, donne la même évolution globale. Comme les hausses se <strong>multiplient</strong>, on ne divise pas le taux global par le nombre d'années&nbsp;: on prend une <strong>racine</strong>.</p>
+  <p class="chapeau">Une valeur change pendant plusieurs années. Le <strong>taux annuel moyen</strong> est le taux qu'il faudrait appliquer chaque année, toujours le même, pour arriver au même résultat à la fin. On ne divise pas le taux global par le nombre d'années, car les hausses se <strong>multiplient</strong>&nbsp;: on utilise une <strong>racine</strong>.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="26">
   <div class="num">1 · La situation</div>
   <h2>+44&nbsp;% en 4 ans, soit… +11&nbsp;% par an&nbsp;?</h2>
-  <p>Le chiffre d'affaires d'une entreprise est passé de 150&nbsp;000&nbsp;€ à 216&nbsp;000&nbsp;€ en 4 ans&nbsp;: <span class="m">\dfrac{216\,000}{150\,000}=1{,}44</span>, soit +44&nbsp;%. Un stagiaire divise par 4 et annonce +11&nbsp;% par an.</p>
+  <p>Le chiffre d'affaires d'une entreprise est passé de 150&nbsp;000&nbsp;€ à 216&nbsp;000&nbsp;€ en 4 ans&nbsp;: <span class="m">\dfrac{216\,000}{150\,000}=1{,}44</span>, soit +44&nbsp;%. Un stagiaire divise 44 par 4 et dit&nbsp;: «&nbsp;Le chiffre d'affaires a augmenté de 11&nbsp;% par an en moyenne.&nbsp;»</p>
   <div class="qcm">
-    <p class="question">Avec +11&nbsp;% chaque année pendant 4 ans, où arriverait-on&nbsp;?</p>
+    <p class="question">Si le chiffre d'affaires augmentait de 11&nbsp;% chaque année pendant 4 ans, à combien arriverait-il&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="Les hausses ne s'ajoutent pas : chaque hausse porte sur un chiffre déjà augmenté. $1{,}11^4\approx1{,}518$."><span>pile à 216&nbsp;000&nbsp;€</span></button>
+      <button type="button" data-v="non" data-r="Les hausses ne s'ajoutent pas : chaque année, on calcule la hausse sur un montant qui a déjà augmenté. $1{,}11^4\approx1{,}518$."><span>pile à 216&nbsp;000&nbsp;€</span></button>
       <button type="button" data-v="ok" data-r="Oui : $150\,000\times1{,}11^4\approx227\,700$ €, soit +51,8 % et non +44 %. Le vrai taux moyen est plus petit que 11 %."><span>au-dessus, vers 227&nbsp;700&nbsp;€</span></button>
       <button type="button" data-v="non" data-r="Au contraire : composer les hausses fait monter plus vite. $1{,}11^4\approx1{,}518>1{,}44$."><span>en dessous</span></button>
     </div>
@@ -407,8 +407,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="26">
   <div class="num">2 · L'idée</div>
-  <h2>Trouver le taux qui arrive pile au bon endroit</h2>
-  <p>Réglez le taux annuel <span class="m">t</span>. Les barres montrent le chiffre d'affaires année après année&nbsp;; l'objectif est d'arriver exactement à 216&nbsp;000&nbsp;€ la quatrième année.</p>
+  <h2>Trouver le taux qui donne exactement le bon résultat</h2>
+  <p>Réglez le taux annuel <span class="m">t</span>. Les barres montrent le chiffre d'affaires de chaque année. Il faut arriver exactement à 216&nbsp;000&nbsp;€ la quatrième année.</p>
   <div class="scene">
     <div class="curseur"><label for="r-t"><span class="m">t</span>&nbsp;=</label><input id="r-t" type="range" min="5" max="12" step="0.01" value="11"><b id="v-t"></b></div>
     <div class="annees" id="annees"></div>
@@ -416,9 +416,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="boutons" style="justify-content:center"><button type="button" class="principal" id="b-exact">Placer le taux exact →</button></div>
   </div>
   <div class="encadre cle">
-    <p><strong>L'équation du taux moyen.</strong> Sur <span class="m">n</span> années, de coefficient global <span class="m">k</span>&nbsp;:</p>
+    <p><strong>L'équation du taux moyen.</strong> On note <span class="m">n</span> le nombre d'années et <span class="m">k</span> le coefficient global (valeur finale divisée par valeur initiale)&nbsp;:</p>
     <div class="md">\begin{aligned} & (1+t)^n=k \\ \iff{}& 1+t=k^{1/n} && (\fct{z^{1/n}}) \\ \iff{}& t=k^{1/n}-1 && (\fct{z-1}) \end{aligned}</div>
-    <p>La fonction <span class="m">z\mapsto z^{1/n}</span> (racine <span class="m">n</span>-ième) défait <span class="m">z\mapsto z^n</span> sur <span class="m">]0,+\infty[</span>&nbsp;: c'est bon ici, car un coefficient multiplicateur est toujours positif. Ici&nbsp;: <span class="m">1{,}44^{1/4}=\sqrt{\sqrt{1{,}44}}=\sqrt{1{,}2}\approx1{,}0954</span>, soit <strong>+9,54&nbsp;% par an</strong>.</p>
+    <p>La fonction <span class="m">z\mapsto z^{1/n}</span> (racine <span class="m">n</span>-ième) est l'opération inverse de <span class="m">z\mapsto z^n</span> sur <span class="m">]0,+\infty[</span>. On peut l'utiliser, car un coefficient multiplicateur est toujours positif. Dans notre exemple&nbsp;: <span class="m">1{,}44^{1/4}=\sqrt{\sqrt{1{,}44}}=\sqrt{1{,}2}\approx1{,}0954</span>, soit <strong>+9,54&nbsp;% par an</strong>.</p>
   </div>
 </section>
 
@@ -430,9 +430,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <ol>
       <li>Coefficient global&nbsp;: <span class="m">k=\dfrac{\text{valeur finale}}{\text{valeur initiale}}</span>.</li>
       <li>Équation&nbsp;: <span class="m">(1+t)^n=k</span>, avec <span class="m">n</span> le nombre d'années.</li>
-      <li>Résolution&nbsp;: <span class="m">t=k^{1/n}-1</span>. Un <span class="m">t</span> négatif signifie une baisse.</li>
+      <li>Solution&nbsp;: <span class="m">t=k^{1/n}-1</span>. Si <span class="m">t</span> est négatif, c'est une baisse.</li>
     </ol>
-    <p>Sur calculatrice, <span class="m">k^{1/n}</span> se tape <code>k^(1/n)</code>, avec les parenthèses.</p>
+    <p>Sur la calculatrice, <span class="m">k^{1/n}</span> se tape <code>k^(1/n)</code>, avec les parenthèses.</p>
   </div>
 
   <h3>Exemple · Une baisse (à vous)</h3>
@@ -442,9 +442,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <div class="qcm">
         <p class="question">Quel est le coefficient global <span class="m">k</span>&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="C'est le taux, pas le coefficient. Une baisse de 19 % multiplie par $1-0{,}19$."><span class="m">-0{,}19</span></button>
+          <button type="button" data-v="non" data-r="C'est le taux, pas le coefficient. Pour une baisse de 19 %, on multiplie par $1-0{,}19$."><span class="m">-0{,}19</span></button>
           <button type="button" data-v="ok" data-r="Oui : $1-0{,}19=0{,}81$."><span class="m">0{,}81</span></button>
-          <button type="button" data-v="non" data-r="Ce serait une hausse de 19 %."><span class="m">1{,}19</span></button>
+          <button type="button" data-v="non" data-r="$1{,}19$ correspond à une hausse de 19 %."><span class="m">1{,}19</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -452,9 +452,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="etape">
       <div class="md">(1+t)^2=0{,}81 \iff 1+t=\sqrt{0{,}81}=0{,}9</div>
       <div class="saisie" data-reponse="-10" data-ok="Exact : $t=0{,}9-1=-0{,}1$, soit une baisse de 10 % par an. Contrôle : $0{,}9^2=0{,}81$ ✓."
-           data-non="Pas tout à fait : $t=0{,}9-1$, puis on passe en pourcentage."
+           data-non="Ce n'est pas le bon taux. Calculez $t=0{,}9-1$, puis écrivez le résultat en pourcentage."
            data-aide="$0{,}9-1=-0{,}1$, soit $-10$ %.">
-        <p class="question">Taux annuel moyen, en % avec son signe&nbsp;?</p>
+        <p class="question">Quel est le taux annuel moyen, en %&nbsp;? N'oubliez pas le signe.</p>
         <div class="champ"><label for="ex1" class="sr">Taux moyen en %</label><input id="ex1" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;%</span><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -466,9 +466,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div data-rappel-equation>
-    <p>Dans <span class="m">(1+t)^2=0{,}81</span>, la dernière opération subie par <span class="m">t</span> est le <strong>carré</strong>&nbsp;: on le défait en appliquant la racine aux <strong>deux</strong> membres, puis on enlève 1 des deux côtés.</p>
+    <p>Dans <span class="m">(1+t)^2=0{,}81</span>, on part de <span class="m">t</span>, on ajoute 1, puis on met au <strong>carré</strong>. Pour trouver <span class="m">t</span>, on fait les opérations inverses, en commençant par la fin&nbsp;: on prend la racine des <strong>deux</strong> membres, puis on enlève 1 des deux côtés.</p>
     <div class="md">\begin{aligned} & \sqrt{(1+t)^2}=\sqrt{0{,}81} \\ \iff{}& 1+t=0{,}9 \\ \iff{}& t=-0{,}1 \quad (\fct{z-1}) \end{aligned}</div>
-    <p>«&nbsp;Le 2 passe de l'autre côté&nbsp;» en divisant (<span class="m">0{,}81/2</span>) est faux&nbsp;: une puissance se défait par une racine, pas par une division.</p>
+    <p>Il est faux de dire «&nbsp;le 2 passe de l'autre côté&nbsp;» et de calculer <span class="m">0{,}81/2</span>. Pour enlever une puissance, on prend une racine, on ne divise pas.</p>
   </div>
 </section>
 
@@ -482,14 +482,14 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <div class="titre">Copie A · Taux moyen d'une hausse de 33,1 % en 3 ans</div>
       <button type="button" class="ligne" data-r="Juste."><span class="m">k=1{,}331</span></button>
       <button type="button" class="ligne" data-faux="On ne divise pas par 3 : $(1+t)^3=1{,}331$ donne $1+t=1{,}331^{1/3}=1{,}1$, soit $+10\,\%$."><span class="m">t=\dfrac{33{,}1\,\%}{3}\approx11{,}03\,\%</span></button>
-      <button type="button" class="ligne" data-r="Ce contrôle est juste : il ne redonne pas $1{,}331$, il y a une erreur plus haut.">contrôle : <span class="m">1{,}1103^3\approx1{,}369</span></button>
+      <button type="button" class="ligne" data-r="Ce calcul est juste, mais on devrait retrouver $1{,}331$. Il y a donc une erreur plus haut.">contrôle : <span class="m">1{,}1103^3\approx1{,}369</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Résoudre <span class="m">(1+t)^4=1{,}3</span></div>
-      <button type="button" class="ligne" data-faux="Pour défaire une puissance 4, on applique $z\mapsto z^{1/4}$, pas $z\mapsto z/4$ : $1+t=1{,}3^{1/4}\approx1{,}0678$."><span class="m">\iff 1+t=\dfrac{1{,}3}{4}</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">\iff t=0{,}325-1</span></button>
-      <button type="button" class="ligne" data-r="Juste à partir de la ligne précédente… une baisse de 67,5 % pour une hausse globale : l&#x27;erreur est avant."><span class="m">=-0{,}675</span></button>
+      <button type="button" class="ligne" data-faux="Pour enlever une puissance 4, on applique $z\mapsto z^{1/4}$, pas $z\mapsto z/4$ : $1+t=1{,}3^{1/4}\approx1{,}0678$."><span class="m">\iff 1+t=\dfrac{1{,}3}{4}</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\iff t=0{,}325-1</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste. Mais on trouve une baisse de 67,5 % alors que la valeur a augmenté : l&#x27;erreur est plus haut."><span class="m">=-0{,}675</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
@@ -506,7 +506,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="26">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Les valeurs sont choisies pour que les racines tombent juste&nbsp;: pas besoin de calculatrice.</p>
+  <p>Les nombres sont choisis pour que les racines soient simples&nbsp;: vous n'avez pas besoin de calculatrice.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -518,7 +518,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <ol>
       <li>Coefficient global <span class="m">k=\dfrac{V_{\text{finale}}}{V_{\text{initiale}}}</span>.</li>
       <li>Taux moyen sur <span class="m">n</span> années&nbsp;: <span class="m">(1+t)^n=k</span>, donc <span class="m">t=k^{1/n}-1</span>.</li>
-      <li>Jamais «&nbsp;taux global divisé par <span class="m">n</span>&nbsp;»&nbsp;: les évolutions se multiplient.</li>
+      <li>On ne divise jamais le taux global par <span class="m">n</span>, car les évolutions se multiplient.</li>
       <li>La fonction <span class="m">t\mapsto(1+t)^n</span> a pour réciproque <span class="m">k\mapsto k^{1/n}-1</span>.</li>
     </ol>
   </div>
@@ -661,7 +661,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -730,7 +730,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -815,7 +815,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -968,7 +968,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1013,12 +1013,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1387,9 +1387,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1520,10 +1520,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1613,7 +1613,7 @@ const EXACT = (Math.pow(1.44, .25) - 1) * 100; // ≈ 9,5445
     const fin = V0 * (1 + t) ** 4, ecart = fin - CIBLE;
     $("#v-t").textContent = fr(t * 100, 2) + " %";
     mes.innerHTML = `Après 4 ans&nbsp;: <strong>${fr(fin, 0)}&nbsp;€</strong>` + (Math.abs(ecart) < 150 ? ` <span class="okc">— ${exact ? "pile sur l'objectif de" : `à ${fr(Math.abs(ecart), 0)}&nbsp;€ de l'objectif,`} 216&nbsp;000&nbsp;€.</span>`
-      : ecart > 0 ? ` <span class="pg">— ${fr(ecart, 0)}&nbsp;€ au-dessus de l'objectif&nbsp;: taux trop fort.</span>` : ` <span class="pg">— ${fr(-ecart, 0)}&nbsp;€ en dessous de l'objectif&nbsp;: taux trop faible.</span>`);
+      : ecart > 0 ? ` <span class="pg">— ${fr(ecart, 0)}&nbsp;€ au-dessus de l'objectif&nbsp;: le taux est trop élevé.</span>` : ` <span class="pg">— ${fr(-ecart, 0)}&nbsp;€ en dessous de l'objectif&nbsp;: le taux est trop faible.</span>`);
   }
   r.addEventListener("input", () => { exact = false; dessiner(); });
   $("#b-exact").addEventListener("click", () => { r.value = EXACT.toFixed(2); exact = true; dessiner(); });
@@ -1628,17 +1628,17 @@ function tirerTaux() {
   const [q, n] = choisir(CAS), k = r4(q ** n), V0 = 1000 * choisir([50, 80, 100, 120, 150, 200, 250, 400]), V1 = r4(V0 * k), t = Math.round((q - 1) * 10000) / 100;
   const simple = Math.round((k - 1) / n * 10000) / 100;
   const mot = k > 1 ? "passe" : "baisse";
-  return { consigne: `Une valeur ${mot} de $${nt(V0)}$ € à $${nt(V1)}$ € en $${n}$ ans. Taux annuel moyen&nbsp;?`, depart: `k=\\dfrac{${nt(V1)}}{${nt(V0)}}`, q, n, k, reponse: t, etapes: [
+  return { consigne: `Une valeur ${mot} de $${nt(V0)}$ € à $${nt(V1)}$ € en $${n}$ ans. Quel est le taux annuel moyen&nbsp;?`, depart: `k=\\dfrac{${nt(V1)}}{${nt(V0)}}`, q, n, k, reponse: t, etapes: [
     { question: "combien vaut le coefficient global $k$&nbsp;?", choix: `$k=${nt(k)}$`, ok: "Oui : valeur finale divisée par valeur initiale.", indice: "Divisez la valeur finale par la valeur initiale.",
       faux: [{choix: `$k${egaux(Math.round(1e4 / k) / 1e4, 1 / k) ? "=" : "\\approx"}${nt(Math.round(1e4 / k) / 1e4)}$`, v: "non", r: "C'est l'inverse : finale ÷ initiale."}], ligne: nt(k), lien: "=" },
-    { question: "quelle équation vérifie le taux moyen $t$&nbsp;?", choix: `$(1+t)^{${n}}=${nt(k)}$`, ok: `Oui : la même évolution $1+t$ répétée ${n} fois.`, indice: "Chaque année, on multiplie par $1+t$.",
-      faux: [{choix: `$1+${n}t=${nt(k)}$`, v: "non", r: "Les taux ne s'ajoutent pas d'une année à l'autre : ils se composent."}, {choix: `$${n}(1+t)=${nt(k)}$`, v: "non", r: `On multiplie $${n}$ fois par $1+t$ : c'est une puissance, pas un produit par $${n}$.`}],
+    { question: "quelle équation vérifie le taux moyen $t$&nbsp;?", choix: `$(1+t)^{${n}}=${nt(k)}$`, ok: `Oui : on multiplie ${n} fois par $1+t$.`, indice: "Chaque année, on multiplie par $1+t$.",
+      faux: [{choix: `$1+${n}t=${nt(k)}$`, v: "non", r: "Les taux ne s'ajoutent pas d'une année à l'autre : chaque année, on multiplie."}, {choix: `$${n}(1+t)=${nt(k)}$`, v: "non", r: `On multiplie $${n}$ fois par $1+t$ : c'est une puissance, pas un produit par $${n}$.`}],
       ligne: `(1+t)^{${n}}=${nt(k)}`, lien: "\\iff" },
-    { question: "quelle fonction appliquer aux deux membres&nbsp;?", choix: `$\\fct{z^{1/${n}}}$`, ok: `Oui : elle défait la puissance ${n} (sur les positifs).`, indice: `Quelle fonction défait $z\\mapsto z^{${n}}$ ?`,
-      faux: [{choix: `$\\fct{z/${n}}$`, v: "non", r: "Diviser ne défait pas une puissance."}, {choix: `$\\fct{z-${n}}$`, v: "non", r: "Soustraire ne défait pas une puissance."}],
+    { question: "quelle fonction appliquer aux deux membres&nbsp;?", choix: `$\\fct{z^{1/${n}}}$`, ok: `Oui : c'est l'opération inverse de la puissance ${n} (pour les nombres positifs).`, indice: `Quelle est l'opération inverse de $z\\mapsto z^{${n}}$ ?`,
+      faux: [{choix: `$\\fct{z/${n}}$`, v: "non", r: "Pour enlever une puissance, on ne divise pas : on prend une racine."}, {choix: `$\\fct{z-${n}}$`, v: "non", r: "Pour enlever une puissance, on ne soustrait pas : on prend une racine."}],
       ligne: `1+t=${nt(k)}^{1/${n}}=${nt(q)}`, note: `\\fct{z^{1/${n}}}`, lien: "\\iff" }],
     cache: `1+t=${nt(k)}^{1/${n}}=\\inc{?}`,
-    question: "Dernière étape : le taux moyen, en % avec son signe (par exemple 10 ou −20).", aideFinale: `$1+t=${nt(q)}$, donc $t=${nt(q)}-1$. Passez en pourcentage.`,
+    question: "Dernière étape : écrivez le taux moyen en %, avec son signe (par exemple 10 ou −20).", aideFinale: `$1+t=${nt(q)}$, donc $t=${nt(q)}-1$. Écrivez le résultat en pourcentage.`,
     retourFaux: v => proches(v, simple) ? "C'est le taux global divisé par le nombre d'années : les évolutions se multiplient, elles ne s'ajoutent pas." : proches(v, Math.round((q - 1) * 100) / 100) ? "C'est le taux en écriture décimale : multipliez par 100 pour l'avoir en %." : "Ce n'est pas le bon taux.",
     verif: `$t=${nt(q)}-1=${nt(Math.round((q - 1) * 100) / 100)}$, soit $${nt(t)}\\,\\%$ par an. Contrôle : $${nt(q)}^{${n}}=${nt(k)}$ ✓` };
 }
@@ -1654,35 +1654,35 @@ const qPc = o => { const q = qValeur(o); q.choix.forEach((c, i) => { c.t = pcQ(i
 const QCM = [
   () => { const V0 = choisir([50000, 80000, 100000, 120000, 200000]), {q, n, k} = tirerQ(), V1 = arrondi(V0 * k);
     return qK({enonce: `Un chiffre d'affaires passe de ${fr(V0)}&nbsp;€ à ${fr(V1)}&nbsp;€. Quel est le coefficient multiplicateur global&nbsp;?`, juste: k, calcul: V1 / V0,
-      faux: [{v: arrondi(k - 1), r: "Ça, c'est le taux global (en décimal), pas le coefficient."}, {v: arrondi(V0 / V1), r: "Valeur finale divisée par valeur initiale, pas l'inverse."}, {v: arrondi(V1 - V0), r: "Le coefficient est un rapport, pas une différence."}],
+      faux: [{v: arrondi(k - 1), r: "C'est le taux global (en écriture décimale), pas le coefficient."}, {v: arrondi(V0 / V1), r: "On divise la valeur finale par la valeur initiale, pas l'inverse."}, {v: arrondi(V1 - V0), r: "Pour trouver le coefficient, on divise les deux valeurs, on ne les soustrait pas."}],
       corr: `<p>$k=\\frac{V_{\\text{finale}}}{V_{\\text{initiale}}}=\\frac{${nbTeX(V1)}}{${nbTeX(V0)}}=${nt(k)}$.</p>`}); },
   () => { const {q, n, k} = tirerQ(), G = arrondi((k - 1) * 100), t = arrondi((q - 1) * 100);
     return qPc({enonce: `Une valeur évolue de ${G > 0 ? "+" : ""}${fr(G)}&nbsp;% en ${n} ans. Quel est le taux annuel moyen&nbsp;?`, juste: t, calcul: (Math.pow(k, 1 / n) - 1) * 100,
       faux: [{v: arrondi(G / n), r: "Les évolutions se multiplient : on ne divise pas le taux global par le nombre d'années."}, {v: arrondi((k / n - 1) * 100), r: `$(1+t)^${n}=${nt(k)}$ : on applique $\\fct{z^{1/${n}}}$, pas $\\fct{z/${n}}$.`}],
       corr: `$$\\begin{aligned} & (1+t)^{${n}}=${nt(k)} \\\\ \\iff{}& 1+t=${nt(k)}^{1/${n}}=${nt(q)} \\quad (\\fct{z^{1/${n}}}) \\\\ \\iff{}& t=${nbTeX(arrondi(q - 1))} \\quad (\\fct{z-1}) \\end{aligned}$$<p>Soit $${nbTeX(t)}\\,\\%$ par an. Contrôle : $${nt(q)}^{${n}}=${nt(k)}$.</p>`}); },
   () => { const n = alea(2, 6), k = choisir(["1{,}44", "1{,}21", "0{,}81", "1{,}5", "2"]);
-    return { enonce: `Quelle équation donne le taux annuel moyen $t$ d'une évolution de coefficient global $${k}$ sur ${n} ans&nbsp;?`,
+    return { enonce: `En ${n} ans, une valeur a été multipliée par $${k}$. Quelle équation permet de trouver le taux annuel moyen $t$&nbsp;?`,
       choix: [{t: `$(1+t)^{${n}}=${k}$`, ok: true}, {t: `$1+${n}t=${k}$`, r: "Les hausses successives se multiplient, elles ne s'ajoutent pas."}, {t: `$${n}(1+t)=${k}$`, r: "On multiplie " + n + " fois par $1+t$ : c'est une puissance."}, {t: `$1+t^{${n}}=${k}$`, r: "C'est le coefficient $1+t$ qui est élevé à la puissance."}],
-      corr: `<p>Chaque année la valeur est multipliée par $1+t$ ; en ${n} ans, par $(1+t)^{${n}}$, qui doit valoir le coefficient global.</p>` }; },
+      corr: `<p>Chaque année la valeur est multipliée par $1+t$ ; en ${n} ans, elle est multipliée par $(1+t)^{${n}}$. Ce nombre doit être égal au coefficient global.</p>` }; },
   () => { const n = alea(2, 6);
-    return { enonce: `Pour résoudre $(1+t)^{${n}}=k$, quelle fonction appliquer d'abord aux deux membres&nbsp;?`,
-      choix: [{t: `$\\fct{z^{1/${n}}}$`, ok: true}, {t: `$\\fct{z/${n}}$`, r: "Une puissance ne se défait pas par une division."}, {t: "$\\fct{z-1}$", r: "Le $+1$ est dans la parenthèse : on défait d'abord la dernière opération, la puissance."}, {t: `$\\fct{z^{-${n}}}$`, r: "L'exposant opposé donne un inverse, pas une racine."}],
-      corr: `<p>La dernière opération est la puissance ${n} : elle se défait par $z\\mapsto z^{1/${n}}$ (racine ${n === 2 ? "carrée" : `${n}-ième`}), valable car $k>0$. Puis $\\fct{z-1}$.</p>` }; },
+    return { enonce: `Pour résoudre $(1+t)^{${n}}=k$, quelle fonction faut-il appliquer en premier aux deux membres&nbsp;?`,
+      choix: [{t: `$\\fct{z^{1/${n}}}$`, ok: true}, {t: `$\\fct{z/${n}}$`, r: "Pour enlever une puissance, on prend une racine, on ne divise pas."}, {t: "$\\fct{z-1}$", r: "Le $+1$ est dans la parenthèse : il faut d'abord enlever la puissance."}, {t: `$\\fct{z^{-${n}}}$`, r: "L'exposant opposé donne un inverse, pas une racine."}],
+      corr: `<p>On enlève d'abord la puissance ${n} avec $z\\mapsto z^{1/${n}}$ (racine ${n === 2 ? "carrée" : `${n}-ième`}). C'est possible car $k>0$. Ensuite on applique $\\fct{z-1}$.</p>` }; },
   () => { const q = choisir([0.9, 0.8, 0.7, 0.5]), n = 2, k = arrondi(q * q), B = arrondi((1 - k) * 100), t = arrondi((q - 1) * 100);
-    return qPc({enonce: `Un prix a baissé de ${fr(B)}&nbsp;% en 2 ans. Taux annuel moyen&nbsp;?`, juste: t, calcul: (Math.sqrt(1 - B / 100) - 1) * 100,
+    return qPc({enonce: `Un prix a baissé de ${fr(B)}&nbsp;% en 2 ans. Quel est le taux annuel moyen&nbsp;?`, juste: t, calcul: (Math.sqrt(1 - B / 100) - 1) * 100,
       faux: [{v: -B / 2, r: "On ne divise pas par 2 : $(1+t)^2=" + nt(k) + "$."}, {v: -t, r: "$t=" + nt(q) + "-1<0$ : c'est une baisse."}],
       corr: `<p>$k=1-${nbTeX(B / 100)}=${nt(k)}$, $(1+t)^2=${nt(k)}\\iff1+t=\\sqrt{${nt(k)}}=${nt(q)}$, donc $t=${nbTeX(arrondi(q - 1))}$ : une baisse de $${nbTeX(-t)}\\,\\%$ par an.</p>`}); },
   () => { const V0 = choisir([1000, 2000, 5000, 10000]), t = choisir([5, 10, 20]), n = alea(2, 4), q = 1 + t / 100, V = V0 * q ** n;
     return qValeur({enonce: `Une valeur de ${fr(V0)}&nbsp;€ augmente de ${t}&nbsp;% par an pendant ${n} ans. Que vaut-elle à la fin&nbsp;?`, juste: V, calcul: V0 * Math.pow(q, n), unite: "&nbsp;€",
-      faux: [{v: V0 * (1 + n * t / 100), r: "Les hausses portent sur des valeurs déjà augmentées : on multiplie " + n + " fois par $" + nt(q) + "$."}, {v: V0 * q * n, r: "$" + nt(q) + "^{" + n + "}$, pas $" + nt(q) + "\\times" + n + "$."}],
+      faux: [{v: V0 * (1 + n * t / 100), r: "Chaque hausse se calcule sur une valeur qui a déjà augmenté : on multiplie " + n + " fois par $" + nt(q) + "$."}, {v: V0 * q * n, r: "$" + nt(q) + "^{" + n + "}$, pas $" + nt(q) + "\\times" + n + "$."}],
       corr: `<p>$${nbTeX(V0)}\\times${nt(q)}^{${n}}${nbTeX(V).startsWith("\\approx") ? "" : "="}${centimes(nbTeX(V))}$ €.</p>`}); },
   () => { const V0 = choisir([100000, 150000, 200000]), {q, n, k} = tirerQ(), V1 = arrondi(V0 * k), t = arrondi((q - 1) * 100), G = arrondi((k - 1) * 100);
-    return qPc({enonce: `Un effectif passe de ${fr(V0)} à ${fr(V1)} en ${n} ans. Quel est le taux annuel moyen&nbsp;?`, juste: t, calcul: (Math.pow(V1 / V0, 1 / n) - 1) * 100,
-      faux: [{v: arrondi(G / n), r: "On ne divise pas le taux global par le nombre d'années."}, {v: G, r: "Ça, c'est le taux global sur " + n + " ans."}],
+    return qPc({enonce: `Le nombre d'abonnés d'un site web passe de ${fr(V0)} à ${fr(V1)} en ${n} ans. Quel est le taux annuel moyen&nbsp;?`, juste: t, calcul: (Math.pow(V1 / V0, 1 / n) - 1) * 100,
+      faux: [{v: arrondi(G / n), r: "On ne divise pas le taux global par le nombre d'années."}, {v: G, r: "C'est le taux global sur " + n + " ans."}],
       corr: `<p>$k=\\frac{${nbTeX(V1)}}{${nbTeX(V0)}}=${nt(k)}$, puis $t=${nt(k)}^{1/${n}}-1=${nbTeX(arrondi(q - 1))}$, soit $${nbTeX(t)}\\,\\%$ par an.</p>`}); },
   () => { const t = choisir([5, 8, 10, 12]), n = alea(2, 5);
-    return { enonce: `Un stagiaire annonce un taux moyen de ${t}&nbsp;% par an sur ${n} ans. Comment le vérifier&nbsp;?`,
-      choix: [{t: `Calculer $${nbTeX(1 + t / 100)}^{${n}}$ et le comparer au coefficient global`, ok: true}, {t: `Calculer $${n}\\times${t}\\,\\%$ et le comparer au taux global`, r: "Les taux ne s'additionnent pas d'une année sur l'autre."},
+    return { enonce: `Un stagiaire trouve un taux moyen de ${t}&nbsp;% par an sur ${n} ans. Comment vérifier son résultat&nbsp;?`,
+      choix: [{t: `Calculer $${nbTeX(1 + t / 100)}^{${n}}$ et le comparer au coefficient global`, ok: true}, {t: `Calculer $${n}\\times${t}\\,\\%$ et le comparer au taux global`, r: "Les taux ne s'additionnent pas d'une année à l'autre."},
         {t: `Calculer $${nbTeX(1 + t / 100)}\\times${n}$ et le comparer au coefficient global`, r: "On multiplie " + n + " fois par le coefficient : c'est une puissance."}],
       corr: `<p>Avec ${t} % par an, la valeur est multipliée par $${nbTeX(1 + t / 100)}^{${n}}$ en ${n} ans : ce nombre doit être le coefficient global.</p>` }; },
 ];

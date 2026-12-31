@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 5 · environ 7 minutes, plus les exercices et le QCM</div>
   <h1>Complément&nbsp;: borne unilatérale</h1>
-  <p class="chapeau">«&nbsp;Au moins combien de clients sont satisfaits&nbsp;?&nbsp;» Quand un seul côté compte, on peut placer tout le risque de ce côté.</p>
+  <p class="chapeau">Parfois, on veut seulement un minimum&nbsp;: «&nbsp;au moins 60&nbsp;% des clients sont satisfaits&nbsp;». Parfois, on veut seulement un maximum&nbsp;: «&nbsp;au plus 8 jours d'attente&nbsp;». Dans ces cas, on calcule une seule borne.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Garantir un minimum</h2>
-<p>Un fournisseur veut annoncer&nbsp;: «&nbsp;<strong>Au moins</strong> …&nbsp;% de nos clients renouvellent leur contrat.&nbsp;» Il dispose d'un échantillon de 120 clients.</p>
+<h2>Annoncer un minimum</h2>
+<p>Un fournisseur veut écrire dans une publicité&nbsp;: «&nbsp;<strong>Au moins</strong> …&nbsp;% de nos clients renouvellent leur contrat.&nbsp;» Pour trouver ce pourcentage, il interroge 120 clients tirés au hasard.</p>
 <div class="qcm">
-  <p class="question">Quelle erreur doit-il surtout éviter&nbsp;?</p>
+  <p class="question">Quelle erreur rend sa phrase fausse&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Si la vraie proportion est bien plus haute, sa phrase reste exacte. Un seul côté compte."><span>Annoncer un minimum trop élevé</span></button>
-    <button type="button" data-v="non" data-r="Sa phrase resterait vraie, seulement moins flatteuse."><span>Annoncer un minimum trop bas</span></button>
-    <button type="button" data-v="bof" data-r="Pour estimer une valeur, oui. Mais ici, la phrase commence par «&nbsp;au moins&nbsp;»."><span>Les deux erreurs sont aussi graves</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Si le vrai pourcentage est plus petit que le minimum annoncé, la phrase est fausse. Il faut donc faire attention à un seul côté."><span>Annoncer un minimum trop élevé</span></button>
+    <button type="button" data-v="non" data-r="Dans ce cas, la phrase est encore vraie. Elle est seulement moins bonne pour la publicité."><span>Annoncer un minimum trop bas</span></button>
+    <button type="button" data-v="bof" data-r="Non, car la phrase commence par «&nbsp;au moins&nbsp;». Un minimum trop bas ne la rend pas fausse."><span>Les deux erreurs</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee" data-exercices="5 (question 4)">
 <div class="num">2 · L'idée</div>
-<h2>Tout le risque du même côté</h2>
-<p>Le risque total est de 5&nbsp;%. En bilatéral, il est partagé&nbsp;: 2,5&nbsp;% de chaque côté. En unilatéral, il est placé d'un seul côté.</p>
+<h2>Les 5&nbsp;% de risque sont du même côté</h2>
+<p>Avec un niveau de confiance de 95&nbsp;%, il y a 5&nbsp;% de risque. Un intervalle <strong>bilatéral</strong> a deux bornes&nbsp;: on partage le risque, 2,5&nbsp;% de chaque côté. Avec une borne <strong>unilatérale</strong>, il y a une seule borne&nbsp;: les 5&nbsp;% sont du même côté.</p>
 <div class="scene">
 <div class="puces" id="p-uni" role="group"><button type="button" data-k="0">Bilatéral</button><button type="button" data-k="1">Borne inférieure</button><button type="button" data-k="2">Borne supérieure</button></div>
 <svg class="graphe" id="g-u" role="img" aria-label="Répartition du risque sur la loi normale"></svg>
@@ -456,22 +456,22 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="mesure" id="m-u" aria-live="polite"></div>
 </div>
 <div class="encadre cle">
-<p><strong>Borne inférieure à 95&nbsp;%</strong>&nbsp;: <span class="m">L=\text{estimation}-1{,}645\times\SE\text{,}</span> intervalle <span class="m">[L\,;\,\ldots</span></p>
-<p><strong>Borne supérieure à 95&nbsp;%</strong>&nbsp;: <span class="m">U=\text{estimation}+1{,}645\times\SE\text{,}</span> intervalle <span class="m">\ldots\,;\,U]</span></p>
-<p>Pour une moyenne avec <span class="m">\sigma</span> inconnu, 1,645 est remplacé par <span class="m">t_{0{,}95\,;\,n-1}\text{.}</span></p>
+<p><strong>Borne inférieure à 95&nbsp;%</strong> (un minimum)&nbsp;: <span class="m">L=\text{estimation}-1{,}645\times\SE\text{.}</span> L'intervalle est <span class="m">[L\,;\,\ldots</span></p>
+<p><strong>Borne supérieure à 95&nbsp;%</strong> (un maximum)&nbsp;: <span class="m">U=\text{estimation}+1{,}645\times\SE\text{.}</span> L'intervalle est <span class="m">\ldots\,;\,U]</span></p>
+<p>Pour une moyenne, si on ne connaît pas <span class="m">\sigma\text{,}</span> on remplace 1,645 par <span class="m">t_{0{,}95\,;\,n-1}\text{.}</span></p>
 </div>
 <div class="encadre attention">
-<p>On choisit le côté <strong>avant</strong> de voir les données. Prendre un intervalle bilatéral à 95&nbsp;% et n'en garder qu'une borne donne une garantie différente (97,5&nbsp;%).</p>
+<p>On choisit le côté <strong>avant</strong> de voir les données. Attention&nbsp;: si on calcule un intervalle bilatéral à 95&nbsp;% et qu'on garde une seule borne, le niveau de confiance n'est plus 95&nbsp;%, mais 97,5&nbsp;%.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="5 (questions 1 à 3)">
 <div class="num">3 · La méthode</div>
-<h2>Un seul quantile change</h2>
+<h2>On change seulement le quantile</h2>
 <div class="encadre">
 <ol>
-<li>Repérer le côté&nbsp;: «&nbsp;au moins&nbsp;» donne une borne inférieure&nbsp;; «&nbsp;au plus&nbsp;», une borne supérieure.</li>
-<li>Vérifier les mêmes conditions que pour l'intervalle bilatéral.</li>
+<li>Choisir le côté. Pour «&nbsp;au moins&nbsp;», on calcule une borne inférieure. Pour «&nbsp;au plus&nbsp;», on calcule une borne supérieure.</li>
+<li>Vérifier les conditions. Ce sont les mêmes que pour un intervalle bilatéral.</li>
 <li>Prendre le quantile unilatéral&nbsp;: <span class="m">z_{0{,}95}=1{,}645</span> ou <span class="m">t_{0{,}95\,;\,n-1}\text{.}</span></li>
 <li>Calculer la borne, puis conclure avec «&nbsp;au moins&nbsp;» ou «&nbsp;au plus&nbsp;».</li>
 </ol>
@@ -479,38 +479,38 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h3>Exemple 1 · Le renouvellement des contrats (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Sur 120 clients, 78 ont renouvelé&nbsp;: <span class="m">\hat p=0{,}65\text{.}</span> Conditions&nbsp;: 78 succès et 42 échecs.</p>
+<p>Le fournisseur interroge 120 clients. Parmi eux, 78 ont renouvelé leur contrat&nbsp;: <span class="m">\hat p=0{,}65\text{.}</span> Il y a 78 succès et 42 échecs, donc on peut utiliser la formule.</p>
 <div class="md">\SE=\sqrt{\frac{0{,}65\times0{,}35}{120}}\approx0{,}0435</div>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Quelle est la borne inférieure à 95&nbsp;%&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: tout le risque est du côté gauche."><span><span class="m">0{,}65-1{,}645\times0{,}0435\approx0{,}578</span></span></button>
-    <button type="button" data-v="non" data-r="1,96 partage le risque entre les deux côtés."><span><span class="m">0{,}65-1{,}96\times0{,}0435\approx0{,}565</span></span></button>
-    <button type="button" data-v="non" data-r="«&nbsp;Au moins&nbsp;» demande une borne &lt;strong&gt;inférieure&lt;/strong&gt;."><span><span class="m">0{,}65+1{,}645\times0{,}0435\approx0{,}722</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on veut une seule borne, donc on utilise 1,645."><span><span class="m">0{,}65-1{,}645\times0{,}0435\approx0{,}578</span></span></button>
+    <button type="button" data-v="non" data-r="1,96 est le quantile pour un intervalle avec deux bornes. Ici, on veut une seule borne."><span><span class="m">0{,}65-1{,}96\times0{,}0435\approx0{,}565</span></span></button>
+    <button type="button" data-v="non" data-r="Pour «&nbsp;au moins&nbsp;», il faut une borne &lt;strong&gt;inférieure&lt;/strong&gt;&nbsp;: on enlève la marge."><span><span class="m">0{,}65+1{,}645\times0{,}0435\approx0{,}722</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">L\approx0{,}578</div>
-<p>Avec un niveau de confiance de 95&nbsp;%, au moins 57,8&nbsp;% des clients renouvellent leur contrat. L'intervalle est <span class="m">[0{,}578\,;\,1]</span>&nbsp;: une proportion ne dépasse pas 1.</p>
+<p>Avec un niveau de confiance de 95&nbsp;%, on estime qu'au moins 57,8&nbsp;% des clients renouvellent leur contrat. L'intervalle est <span class="m">[0{,}578\,;\,1]</span>&nbsp;: une proportion ne dépasse pas 1.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Un délai maximal (à vous)</h3>
+<h3>Exemple 2 · La durée d'une réparation (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Seize réparations ont duré en moyenne 20 minutes, avec <span class="m">s=4</span> minutes. Les durées suivent une loi normale. On veut pouvoir dire&nbsp;: «&nbsp;En moyenne, une réparation dure <strong>au plus</strong> … minutes.&nbsp;» On donne <span class="m">t_{0{,}95\,;\,15}=1{,}753</span> et <span class="m">t_{0{,}975\,;\,15}=2{,}131\text{.}</span></p>
-<div class="saisie" data-reponse="1" data-ok="Exact&nbsp;: $\frac{4}{\sqrt{16}}=1$ minute." data-non="$\frac{s}{\sqrt n}\text{.}$" data-aide="$\frac44\text{.}$">
+<p>Un garage mesure la durée de 16 réparations. La moyenne est de 20 minutes et l'écart-type corrigé est <span class="m">s=4</span> minutes. Les durées suivent une loi normale. On veut pouvoir dire&nbsp;: «&nbsp;En moyenne, une réparation dure <strong>au plus</strong> … minutes.&nbsp;» On donne <span class="m">t_{0{,}95\,;\,15}=1{,}753</span> et <span class="m">t_{0{,}975\,;\,15}=2{,}131\text{.}</span></p>
+<div class="saisie" data-reponse="1" data-ok="Exact&nbsp;: $\frac{4}{\sqrt{16}}=1$ minute." data-non="Utilisez la formule $\frac{s}{\sqrt n}\text{.}$" data-aide="$\frac44\text{.}$">
   <p class="question">Que vaut l'erreur-type&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\SE=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="21.753" data-ok="Exact&nbsp;: $20+1{,}753\times1=21{,}753$ minutes." data-non="Quantile unilatéral&nbsp;: $t_{0{,}95\,;\,15}\text{.}$" data-aide="$20+1{,}753\text{.}$">
+<div class="saisie" data-reponse="21.753" data-ok="Exact&nbsp;: $20+1{,}753\times1=21{,}753$ minutes." data-non="On veut une seule borne&nbsp;: utilisez $t_{0{,}95\,;\,15}\text{,}$ et ajoutez la marge à la moyenne." data-aide="$20+1{,}753\text{.}$">
   <p class="question">Que vaut la borne supérieure à 95&nbsp;%&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">U=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -526,24 +526,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Borne inférieure à 95&nbsp;%, <span class="m">\hat p=0{,}7\text{,}</span> <span class="m">\SE=0{,}02</span></div>
-  <button type="button" class="ligne" data-r="Juste.">Le risque de 5&nbsp;% est placé d'un seul côté</button>
+  <div class="titre">Copie A · On veut une borne inférieure à 95&nbsp;%, avec <span class="m">\hat p=0{,}7</span> et <span class="m">\SE=0{,}02</span></div>
+  <button type="button" class="ligne" data-r="Juste.">Les 5&nbsp;% de risque sont d'un seul côté</button>
   <button type="button" class="ligne" data-faux="Pour une seule borne, le quantile est 1,645&nbsp;: $L\approx0{,}667\text{.}$"><span class="m">L=0{,}7-1{,}96\times0{,}02\approx0{,}661</span></button>
-  <button type="button" class="ligne" data-r="Juste.">On conclura avec «&nbsp;au moins&nbsp;»</button>
+  <button type="button" class="ligne" data-r="Juste.">La conclusion commence par «&nbsp;au moins&nbsp;»</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · On veut un délai moyen maximal</div>
-  <button type="button" class="ligne" data-r="Juste.">«&nbsp;Au plus&nbsp;»&nbsp;: il faut une borne supérieure</button>
+  <div class="titre">Copie B · Un garage veut dire&nbsp;: «&nbsp;En moyenne, une réparation dure au plus … minutes.&nbsp;»</div>
+  <button type="button" class="ligne" data-r="Juste.">Pour «&nbsp;au plus&nbsp;», il faut une borne supérieure</button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">U=\bar x+t_{0{,}95\,;\,n-1}\times\frac{s}{\sqrt n}</span></button>
-  <button type="button" class="ligne" data-faux="$U$ concerne la durée &lt;strong&gt;moyenne&lt;/strong&gt;. Des réparations isolées peuvent durer plus longtemps.">Aucune réparation ne dépassera <span class="m">U\text{,}</span> à 95&nbsp;% de confiance</button>
+  <button type="button" class="ligne" data-faux="$U$ est un maximum pour la durée &lt;strong&gt;moyenne&lt;/strong&gt;, pas pour chaque réparation. Certaines réparations peuvent durer plus longtemps.">Avec 95&nbsp;% de confiance, aucune réparation ne dure plus de <span class="m">U</span> minutes</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Même échantillon, niveau 95&nbsp;%</div>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: $1{,}645&lt;1{,}96\text{.}$">La borne inférieure unilatérale est plus élevée que celle du bilatéral</button>
-  <button type="button" class="ligne" data-faux="En échange, il ne dit rien de l&#x27;autre côté. Le choix dépend de la question posée.">L'unilatéral est donc toujours préférable</button>
-  <button type="button" class="ligne" data-r="Juste.">Le côté doit être choisi avant de voir les données</button>
+  <div class="titre">Copie C · On garde le même échantillon et le niveau 95&nbsp;%. On compare la borne inférieure unilatérale et l'intervalle bilatéral.</div>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $1{,}645&lt;1{,}96\text{.}$">La borne unilatérale est plus grande que la borne inférieure de l'intervalle bilatéral</button>
+  <button type="button" class="ligne" data-faux="La borne unilatérale donne un minimum, mais pas de maximum. Il faut choisir selon la question.">Donc la borne unilatérale est toujours meilleure</button>
+  <button type="button" class="ligne" data-r="Juste.">Il faut choisir le côté avant de voir les données</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -552,7 +552,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="5">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Au moins ou au plus&nbsp;? Choisissez le côté, puis le quantile.</p>
+<p>Lisez la phrase&nbsp;: «&nbsp;au moins&nbsp;» ou «&nbsp;au plus&nbsp;»&nbsp;? Choisissez le côté, puis le quantile.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -561,17 +561,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>«&nbsp;Au moins&nbsp;»&nbsp;: borne inférieure. «&nbsp;Au plus&nbsp;»&nbsp;: borne supérieure.</li>
-<li>À 95&nbsp;%, une seule borne&nbsp;: <span class="m">z=1{,}645</span> ou <span class="m">t_{0{,}95\,;\,n-1}\text{.}</span></li>
-<li>À 95&nbsp;%, deux bornes&nbsp;: <span class="m">z=1{,}96</span> ou <span class="m">t_{0{,}975\,;\,n-1}\text{.}</span></li>
-<li>Mêmes conditions que pour l'intervalle bilatéral.</li>
-<li>Le côté se choisit avant de regarder les données.</li>
+<li>Pour dire «&nbsp;au moins&nbsp;», on calcule une borne inférieure. Pour dire «&nbsp;au plus&nbsp;», on calcule une borne supérieure.</li>
+<li>Pour une seule borne à 95&nbsp;%, on utilise <span class="m">z=1{,}645</span> ou <span class="m">t_{0{,}95\,;\,n-1}\text{.}</span></li>
+<li>Pour deux bornes à 95&nbsp;%, on utilise <span class="m">z=1{,}96</span> ou <span class="m">t_{0{,}975\,;\,n-1}\text{.}</span></li>
+<li>Les conditions sont les mêmes que pour l'intervalle bilatéral.</li>
+<li>On choisit le côté avant de regarder les données.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 2</b>Exercice 5.</div>
   <div class="carte"><b>Dans le cours</b>Partie 4.6.</div>
-  <div class="carte"><b>Ensuite</b>Feuille 3&nbsp;: les tests d'hypothèses, où l'on retrouvera «&nbsp;unilatéral&nbsp;» et «&nbsp;bilatéral&nbsp;».</div>
+  <div class="carte"><b>Ensuite</b>Feuille 3&nbsp;: les tests d'hypothèses. On utilise encore les mots «&nbsp;unilatéral&nbsp;» et «&nbsp;bilatéral&nbsp;».</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 3 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -706,7 +706,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -775,7 +775,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -860,7 +860,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1013,7 +1013,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1058,12 +1058,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1432,9 +1432,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1565,10 +1565,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2005,8 +2005,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2091,11 +2091,11 @@ function demarrerS({N = 2500, controle = () => [], autres = () => []} = {}) {
 <script>
 "use strict";
 const PAGE = "st2n5";
-const PROP = [["clients interrogés", "se déclarent satisfaits", "clients satisfaits"], ["commandes contrôlées", "sont livrées en retard", "commandes livrées en retard"], ["factures examinées", "contiennent une erreur", "factures avec une erreur"],
-  ["salariés interrogés", "télétravaillent chaque semaine", "salariés en télétravail"], ["tickets de caisse étudiés", "sont réglés par carte", "achats réglés par carte"], ["abonnés suivis", "renouvellent leur contrat", "abonnés qui renouvellent"]];
+const PROP = [["clients interrogés", "disent être satisfaits", "clients satisfaits"], ["commandes contrôlées", "sont livrées en retard", "commandes livrées en retard"], ["factures vérifiées", "contiennent une erreur", "factures avec une erreur"],
+  ["salariés interrogés", "télétravaillent chaque semaine", "salariés en télétravail"], ["tickets de caisse étudiés", "sont payés par carte", "achats payés par carte"], ["abonnés suivis", "renouvellent leur contrat", "abonnés qui renouvellent"]];
 const NIV = [[.95, 1.96, "0{,}975", 95], [.99, 2.576, "0{,}995", 99], [.9, 1.645, "0{,}95", 90]];
 
-const MOYC = [["le temps d'attente moyen", "minutes", "temps d'attente", 8, 30], ["le montant moyen d'un panier", "euros", "montants", 40, 90], ["la masse moyenne d'un colis", "grammes", "masses", 300, 600], ["le délai moyen de paiement", "jours", "délais", 25, 60], ["la durée moyenne d'un entretien", "minutes", "durées", 20, 50]];
+const MOYC = [["le temps d'attente moyen", "minutes", "temps d'attente", 8, 30], ["le montant moyen d'un panier", "euros", "montants", 40, 90], ["le poids moyen d'un colis", "grammes", "poids", 300, 600], ["le délai moyen de paiement", "jours", "délais", 25, 60], ["la durée moyenne d'un entretien", "minutes", "durées", 20, 50]];
 
 /* ================= Animation ================= */
 (() => {
@@ -2106,7 +2106,7 @@ const MOYC = [["le temps d'attente moyen", "minutes", "temps d'attente", 8, 30],
     if (k !== 2) q(-z, true); if (k !== 1) q(z, false); R.texte(0, .15, "95 %", {ancre: "middle"});
     const lo = k === 2 ? 0 : h - z * se, hi = k === 1 ? 1 : h + z * se;
     icS($("#g-ui"), {min: .4, max: 1, pas: .1, fmt: v => fr(v, 1), haut: 54, L: [{a: Math.max(lo, .4), b: hi, m: h, nom: `${fr(rond(lo, 3), 3)} à ${fr(rond(hi, 3), 3)}`, ouvert: true}]});
-    $("#m-u").innerHTML = avecTypo(`Exemple avec $\\hat p=0{,}65$ et $n=120$. ` + ["Quantile $1{,}96$ : une borne de chaque côté.", "Quantile $1{,}645$ : la borne inférieure se rapproche de l'estimation, mais on ne dit plus rien vers le haut.", "Quantile $1{,}645$ : on garantit « au plus », sans rien dire vers le bas."][k]);
+    $("#m-u").innerHTML = avecTypo(`Exemple avec $\\hat p=0{,}65$ et $n=120$. ` + ["On utilise $1{,}96$ : il y a une borne de chaque côté.", "On utilise $1{,}645$ : on donne un minimum, mais pas de maximum. La borne est plus proche de l'estimation.", "On utilise $1{,}645$ : on donne un maximum, mais pas de minimum."][k]);
   }
   pucesS("#p-uni", i => { k = i; dessiner(); }); redessiner(dessiner);
 })();
@@ -2118,31 +2118,31 @@ function tirerBorne() {
     const c = choisir(PROP); let n, k; do { n = choisir([100, 120, 150, 200, 250, 300, 400]); k = alea(12, /retard|erreur/.test(c[1]) ? .3 * n : n - 12); } while (!exactA(k / n, 3) || k / n === .75);
     const h = k / n, se = Math.sqrt(h * (1 - h) / n), f = z => inf ? h - z * se : h + z * se, val = f(1.645);
     return {consigne: `Sur ${n} ${c[0]}, ${k} ${c[1]}. Complétez : « ${mo[0].toUpperCase() + mo.slice(1)} … % », avec un niveau de confiance de 95 %. On donne $z_{0{,}95}=1{,}645$ et $z_{0{,}975}=1{,}96$.`, empile: true, depart: `\\hat p=\\dfrac{${k}}{${n}}=${p4(h)}`, brut: {val, calc: h + (inf ? -1 : 1) * Math.sqrt(1.645 ** 2 * (h - h * h) / n)},
-      etapes: [pas(`« ${mo} » : quelle borne calculer ?`, [inf ? "une borne inférieure" : "une borne supérieure", "Oui."], "« Au moins 10 » signifie 10 ou plus.", [[inf ? "une borne supérieure" : "une borne inférieure", `« ${mo} » donne ${inf ? "un minimum" : "un maximum"}.`], ["les deux bornes", "Un seul côté compte ici."]], `${B}=\\hat p${sgn}z\\times\\SE`, "\\text{Côté}"),
-        pas("quel quantile ?", ["$z_{0{,}95}=1{,}645$", "Oui : 5 % d'un seul côté."], "Tout le risque est du même côté.", [["$z_{0{,}975}=1{,}96$", "Il partage le risque entre deux côtés."], ["$0{,}95$", "C'est le niveau, pas le quantile."]], "z=1{,}645", "\\text{Quantile}"),
-        pas("quelle erreur-type ?", [`$\\sqrt{\\frac{${p4(h)}\\times${p4(1 - h)}}{${n}}}${eg(se)}$`, "Oui."], "$\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}$.", [[`$\\frac{${p4(h)}\\times${p4(1 - h)}}{${n}}${eg(h * (1 - h) / n, 6)}$`, "Il manque la racine carrée."], [`$\\sqrt{${p4(h)}\\times${p4(1 - h)}}${eg(Math.sqrt(h - h * h))}$`, "Il manque la division par $n$."]], `\\SE${eg(se)}`, "\\text{Erreur-type}")],
-      final: {question: "Que vaut la borne (arrondie au millième) ?", options: choixP(val, [[f(1.96), "C'est la borne du bilatéral."], [inf ? h + 1.645 * se : h - 1.645 * se, "C'est l'autre côté."], [f(1), "Il manque le quantile."]], 3)}, verif: `${mo[0].toUpperCase() + mo.slice(1)} ${pc(val)}, au niveau de confiance de 95 %.`};
+      etapes: [pas(`on veut dire « ${mo} ». Quelle borne faut-il calculer ?`, [inf ? "une borne inférieure" : "une borne supérieure", "Oui."], "« Au moins 10 » veut dire 10 ou plus.", [[inf ? "une borne supérieure" : "une borne inférieure", `Quand on dit « ${mo} », on cherche ${inf ? "un minimum" : "un maximum"}.`], ["les deux bornes", "Ici, on a besoin d'une seule borne."]], `${B}=\\hat p${sgn}z\\times\\SE`, "\\text{Côté}"),
+        pas("quel quantile faut-il utiliser ?", ["$z_{0{,}95}=1{,}645$", "Oui : les 5 % de risque sont d'un seul côté."], "Il y a une seule borne, donc tout le risque est du même côté.", [["$z_{0{,}975}=1{,}96$", "Ce quantile est pour un intervalle avec deux bornes. Ici, il y a une seule borne."], ["$0{,}95$", "C'est le niveau de confiance, pas le quantile."]], "z=1{,}645", "\\text{Quantile}"),
+        pas("que vaut l'erreur-type ?", [`$\\sqrt{\\frac{${p4(h)}\\times${p4(1 - h)}}{${n}}}${eg(se)}$`, "Oui."], "Utilisez la formule $\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}$.", [[`$\\frac{${p4(h)}\\times${p4(1 - h)}}{${n}}${eg(h * (1 - h) / n, 6)}$`, "Vous avez oublié la racine carrée."], [`$\\sqrt{${p4(h)}\\times${p4(1 - h)}}${eg(Math.sqrt(h - h * h))}$`, "Vous avez oublié de diviser par $n$."]], `\\SE${eg(se)}`, "\\text{Erreur-type}")],
+      final: {question: "Que vaut la borne (arrondie au millième) ?", options: choixP(val, [[f(1.96), "Vous avez utilisé 1,96, le quantile pour deux bornes. Ici, il y a une seule borne."], [inf ? h + 1.645 * se : h - 1.645 * se, inf ? "C'est la borne supérieure. Il faut enlever la marge." : "C'est la borne inférieure. Il faut ajouter la marge."], [f(1), "Vous avez oublié de multiplier l'erreur-type par le quantile."]], 3)}, verif: `${mo[0].toUpperCase() + mo.slice(1)} ${pc(val)}, au niveau de confiance de 95 %.`};
   }
   let c, s, x; do { c = choisir(MOYC); s = choisir([2, 3, 4, 5, 6, 8, 10]); x = alea(c[3], c[4]); } while (x < 3 * s); // s ≤ x/3 : ni durée ni montant négatif
   const n = choisir([4, 9, 16, 25]), r = Math.sqrt(n), nu = n - 1, t = tq(.95, nu), t2 = tq(.975, nu), se = s / r, f = q => inf ? x - q * se : x + q * se, val = f(t);
-  return {consigne: `Sur ${n} observations, ${c[0]} est de ${x} ${c[1]}, avec un écart-type corrigé $s=${s}$. La population suit une loi normale. Complétez : « en moyenne, ${mo} … ${c[1]} », avec 95 % de confiance. On donne $t_{0{,}95\\,;\\,${nu}}=${p4(t)}$ et $t_{0{,}975\\,;\\,${nu}}=${p4(t2)}$.`, empile: true, depart: `\\bar x=${x}\\qquad s=${s}\\qquad n=${n}`, brut: {val, calc: x + (inf ? -1 : 1) * Math.sqrt(t * t * s * s / n)},
-    etapes: [pas(`« ${mo} » : quelle borne calculer ?`, [inf ? "une borne inférieure" : "une borne supérieure", "Oui."], "« Au plus 10 » signifie 10 ou moins.", [[inf ? "une borne supérieure" : "une borne inférieure", `« ${mo} » donne ${inf ? "un minimum" : "un maximum"}.`], ["les deux bornes", "Un seul côté compte ici."]], `${B}=\\bar x${sgn}t\\times\\SE`, "\\text{Côté}"),
-      pas("quel quantile ?", [`$t_{0{,}95\\,;\\,${nu}}=${p4(t)}$`, "Oui : 5 % d'un seul côté."], "Tout le risque est du même côté.", [[`$t_{0{,}975\\,;\\,${nu}}=${p4(t2)}$`, "Il partage le risque entre deux côtés."], ["$z_{0{,}95}=1{,}645$", "$\\sigma$ est inconnu : il faut Student."]], `t=${p4(t)}`, "\\text{Quantile}"),
-      pas("quelle erreur-type ?", [`$\\frac{${s}}{\\sqrt{${n}}}${eg3(se)}$`, "Oui."], "On divise par la racine de l'effectif.", [[`$\\frac{${s}}{${n}}${eg3(s / n)}$`, "On divise par $\\sqrt n$."], [`$${s}$`, "C'est l'écart-type des observations."]], `\\SE${eg3(se)}`, "\\text{Erreur-type}")],
-    final: {question: `Que vaut la borne, en ${c[1]} (arrondie au millième) ?`, options: choixP(val, [[f(t2), "C'est la borne du bilatéral."], [inf ? x + t * se : x - t * se, "C'est l'autre côté."], [f(1.645), "Il faut le quantile de Student."]], 3)}, verif: "La borne concerne la moyenne, pas chaque observation."};
+  return {consigne: `On fait ${n} observations. Dans l'échantillon, ${c[0]} est de ${x} ${c[1]} et l'écart-type corrigé est $s=${s}$. La population suit une loi normale. Complétez : « en moyenne, ${mo} … ${c[1]} », avec 95 % de confiance. On donne $t_{0{,}95\\,;\\,${nu}}=${p4(t)}$ et $t_{0{,}975\\,;\\,${nu}}=${p4(t2)}$.`, empile: true, depart: `\\bar x=${x}\\qquad s=${s}\\qquad n=${n}`, brut: {val, calc: x + (inf ? -1 : 1) * Math.sqrt(t * t * s * s / n)},
+    etapes: [pas(`on veut dire « ${mo} ». Quelle borne faut-il calculer ?`, [inf ? "une borne inférieure" : "une borne supérieure", "Oui."], "« Au plus 10 » veut dire 10 ou moins.", [[inf ? "une borne supérieure" : "une borne inférieure", `Quand on dit « ${mo} », on cherche ${inf ? "un minimum" : "un maximum"}.`], ["les deux bornes", "Ici, on a besoin d'une seule borne."]], `${B}=\\bar x${sgn}t\\times\\SE`, "\\text{Côté}"),
+      pas("quel quantile faut-il utiliser ?", [`$t_{0{,}95\\,;\\,${nu}}=${p4(t)}$`, "Oui : les 5 % de risque sont d'un seul côté."], "Il y a une seule borne, donc tout le risque est du même côté.", [[`$t_{0{,}975\\,;\\,${nu}}=${p4(t2)}$`, "Ce quantile est pour un intervalle avec deux bornes. Ici, il y a une seule borne."], ["$z_{0{,}95}=1{,}645$", "On ne connaît pas $\\sigma$ : il faut la loi de Student."]], `t=${p4(t)}`, "\\text{Quantile}"),
+      pas("que vaut l'erreur-type ?", [`$\\frac{${s}}{\\sqrt{${n}}}${eg3(se)}$`, "Oui."], "Il faut diviser l'écart-type par la racine carrée de $n$.", [[`$\\frac{${s}}{${n}}${eg3(s / n)}$`, "Il faut diviser par $\\sqrt n$, pas par $n$."], [`$${s}$`, "C'est l'écart-type. Il faut encore diviser par $\\sqrt n$."]], `\\SE${eg3(se)}`, "\\text{Erreur-type}")],
+    final: {question: `Que vaut la borne, en ${c[1]} (arrondie au millième) ?`, options: choixP(val, [[f(t2), "Vous avez utilisé le quantile pour deux bornes. Ici, il y a une seule borne."], [inf ? x + t * se : x - t * se, inf ? "C'est la borne supérieure. Il faut enlever la marge." : "C'est la borne inférieure. Il faut ajouter la marge."], [f(1.645), "Vous avez utilisé la loi normale. Il faut le quantile de Student."]], 3)}, verif: "La borne est pour la moyenne de la population, pas pour chaque observation."};
 }
 guide(tirerBorne, "l'exercice 5 de la feuille 2");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const [t, b, i] = choisir([["au moins 60 % des clients sont satisfaits", "une borne inférieure", 1], ["au plus 5 % des pièces sont défectueuses", "une borne supérieure", 0], ["le délai moyen est d'au plus 8 jours", "une borne supérieure", 0], ["le panier moyen est d'au moins 40 €", "une borne inférieure", 1]]); return qTexte(`On veut pouvoir annoncer : « ${t} ». Que faut-il calculer ?`, b, [[i ? "une borne supérieure" : "une borne inférieure", "Relisez : « au moins » donne un minimum, « au plus » un maximum."], ["un intervalle avec deux bornes", "Un seul côté intéresse cette annonce."], ["une estimation sans intervalle", "L'annonce doit tenir compte de l'incertitude."]], `<p>On calcule ${b}.</p>`); },
-  () => { const inf = Math.random() < .5; return qNum({d: 3, enonce: `Quel quantile normal pour une borne ${inf ? "inférieure" : "supérieure"} de confiance à 95 % ?`, juste: 1.645, calcul: rond(zDe(.95), 3), faux: [[1.96, "Il partage le risque entre deux côtés."], [.95, "C'est le niveau de confiance."], [2.576, "C'est le quantile bilatéral à 99 %."]], corr: "<p>5 % d'un seul côté : $z_{0{,}95}=1{,}645$.</p>"}); },
-  () => { const h = alea(30, 80) / 100, se = alea(15, 45) / 1000; return qNum({d: 3, enonce: `$\\hat p=${p4(h)}$ et $\\SE=${p4(se)}$. Que vaut la borne inférieure de confiance à 95 % ? On donne $z_{0{,}95}=1{,}645$ et $z_{0{,}975}=1{,}96$.`, juste: h - 1.645 * se, calcul: h - zq(.95) * se, faux: [[h - 1.96 * se, "C'est la borne de l'intervalle bilatéral."], [h + 1.645 * se, "C'est une borne supérieure."], [h - se, "Il manque le quantile."]], corr: `<p>$${p4(h)}-1{,}645\\times${p4(se)}${eg3(h - 1.645 * se)}$.</p>`}); },
-  () => { const nu = choisir([8, 15, 24]), n = nu + 1, r = Math.sqrt(n), s = r * alea(1, 4) / 2, x = alea(20, 60), t = tq(.95, nu), se = s / r; return qNum({d: 3, enonce: `$n=${n}$, $\\bar x=${x}$, $s=${p4(s)}$, $t_{0{,}95\\,;\\,${nu}}=${p4(t)}$. Que vaut la borne supérieure de confiance à 95 % ?`, juste: x + t * se, calcul: x + t * Math.sqrt(s * s / n), faux: [[x - t * se, "C'est une borne inférieure."], [x + t * s, "Il manque la division par $\\sqrt n$."], [x + 1.96 * se, "Il faut le quantile unilatéral de Student."]], corr: `<p>$${x}+${p4(t)}\\times${p4(se)}${eg3(x + t * se)}$.</p>`}); },
-  () => qTexte("Mêmes données, niveau 95 %. Comment se situe la borne inférieure unilatérale par rapport à celle de l'intervalle bilatéral ?", "elle est plus proche de l'estimation", [["elle est plus éloignée de l'estimation", "$1{,}645<1{,}96$ : la marge est plus petite."], ["elle est exactement au même endroit", "Les quantiles sont différents."], ["elle est de l'autre côté de l'estimation", "Une borne inférieure est toujours en dessous."]], "<p>Le quantile unilatéral est plus petit : 1,645 au lieu de 1,96.</p>"),
-  () => { const L = alea(550, 800) / 1000; return qTexte(`La borne inférieure de confiance à 95 % d'une proportion vaut ${fr(L)}. Quel est l'intervalle ?`, `$[${p4(L)}\\,;\\,1]$`, [[`$[0\\,;\\,${p4(L)}]$`, "C'est l'intervalle d'une borne supérieure."], [`$[${p4(L)}\\,;\\,0{,}95]$`, "Le niveau de confiance n'est pas une borne."], [`$[${p4(1 - L)}\\,;\\,${p4(L)}]$`, "La borne n'est pas symétrique autour de 0,5."]], "<p>Une proportion ne dépasse pas 1.</p>"); },
-  () => qTexte("Quand faut-il choisir entre borne inférieure, borne supérieure et intervalle bilatéral ?", "avant de voir les données, selon la question posée", [["après les calculs, selon la borne la plus favorable", "Choisir après coup fausse le niveau de confiance annoncé."], ["selon la taille de l'échantillon, après l'enquête", "La taille n'intervient pas dans ce choix."], ["peu importe, les trois donnent la même information", "Ils ne répondent pas à la même question."]], "<p>Le niveau de confiance n'est garanti que si la méthode est fixée à l'avance.</p>"),
-  () => { const U = alea(15, 40); return qTexte(`« Avec 95 % de confiance, la durée moyenne d'attente est d'au plus ${U} minutes. » Que peut-on en déduire ?`, `une moyenne de ${U + 4} minutes n'est pas plausible à ce niveau`, [[`95 % des clients attendent moins de ${U} minutes`, "La borne concerne la durée moyenne."], [`aucun client n'attend plus de ${U} minutes`, "Les attentes individuelles peuvent dépasser la borne."], [`la durée moyenne est d'exactement ${U} minutes`, "C'est une borne, pas une estimation."]], "<p>Une borne de confiance porte sur le paramètre, ici la moyenne.</p>"); },
+  () => { const [t, b, i] = choisir([["au moins 60 % des clients sont satisfaits", "une borne inférieure", 1], ["au plus 5 % des pièces ont un défaut", "une borne supérieure", 0], ["le délai moyen est d'au plus 8 jours", "une borne supérieure", 0], ["le panier moyen est d'au moins 40 €", "une borne inférieure", 1]]); return qTexte(`Une entreprise veut pouvoir dire : « ${t} ». Que faut-il calculer ?`, b, [[i ? "une borne supérieure" : "une borne inférieure", "« Au moins » donne un minimum : c'est une borne inférieure. « Au plus » donne un maximum : c'est une borne supérieure."], ["un intervalle avec deux bornes", "Pour cette phrase, on a besoin d'une seule borne."], ["une estimation sans intervalle", "Une estimation change avec l'échantillon. Pour dire « au moins » ou « au plus », il faut calculer une borne."]], `<p>Il faut calculer ${b}.</p>`); },
+  () => { const inf = Math.random() < .5; return qNum({d: 3, enonce: `On veut une seule borne : la borne ${inf ? "inférieure" : "supérieure"} de confiance à 95 %. Quel quantile de la loi normale faut-il utiliser ?`, juste: 1.645, calcul: rond(zDe(.95), 3), faux: [[1.96, "Ce quantile est pour un intervalle avec deux bornes. Ici, il y a une seule borne."], [.95, "C'est le niveau de confiance, pas le quantile."], [2.576, "C'est le quantile pour un intervalle avec deux bornes à 99 %."]], corr: "<p>Les 5 % de risque sont d'un seul côté : $z_{0{,}95}=1{,}645$.</p>"}); },
+  () => { const h = alea(30, 80) / 100, se = alea(15, 45) / 1000; return qNum({d: 3, enonce: `Avec un échantillon, on trouve $\\hat p=${p4(h)}$ et $\\SE=${p4(se)}$. Que vaut la borne inférieure de confiance à 95 % ? On donne $z_{0{,}95}=1{,}645$ et $z_{0{,}975}=1{,}96$.`, juste: h - 1.645 * se, calcul: h - zq(.95) * se, faux: [[h - 1.96 * se, "Vous avez utilisé 1,96, le quantile pour deux bornes. Ici, il y a une seule borne."], [h + 1.645 * se, "C'est la borne supérieure. Il faut enlever la marge."], [h - se, "Vous avez oublié de multiplier l'erreur-type par le quantile."]], corr: `<p>$${p4(h)}-1{,}645\\times${p4(se)}${eg3(h - 1.645 * se)}$.</p>`}); },
+  () => { const nu = choisir([8, 15, 24]), n = nu + 1, r = Math.sqrt(n), s = r * alea(1, 4) / 2, x = alea(20, 60), t = tq(.95, nu), se = s / r; return qNum({d: 3, enonce: `Avec un échantillon, on trouve $n=${n}$, $\\bar x=${x}$ et $s=${p4(s)}$. On donne $t_{0{,}95\\,;\\,${nu}}=${p4(t)}$. Que vaut la borne supérieure de confiance à 95 % ?`, juste: x + t * se, calcul: x + t * Math.sqrt(s * s / n), faux: [[x - t * se, "C'est la borne inférieure. Il faut ajouter la marge."], [x + t * s, "Vous avez oublié de diviser par $\\sqrt n$."], [x + 1.96 * se, "Vous avez utilisé 1,96. Il faut le quantile de Student donné dans l'énoncé."]], corr: `<p>$${x}+${p4(t)}\\times${p4(se)}${eg3(x + t * se)}$.</p>`}); },
+  () => qTexte("Avec les mêmes données, on calcule un intervalle bilatéral à 95 % et une borne inférieure unilatérale à 95 %. Où est la borne unilatérale, comparée à la borne inférieure de l'intervalle ?", "elle est plus proche de l'estimation", [["elle est plus loin de l'estimation", "C'est le contraire : $1{,}645<1{,}96$, donc la marge est plus petite."], ["elle est exactement au même endroit", "Les deux quantiles sont différents, donc les deux bornes aussi."], ["elle est de l'autre côté de l'estimation", "Une borne inférieure est toujours plus petite que l'estimation."]], "<p>Le quantile unilatéral est plus petit : 1,645 au lieu de 1,96.</p>"),
+  () => { const L = alea(550, 800) / 1000; return qTexte(`Pour une proportion, la borne inférieure de confiance à 95 % est ${fr(L)}. Quel est l'intervalle de confiance ?`, `$[${p4(L)}\\,;\\,1]$`, [[`$[0\\,;\\,${p4(L)}]$`, "Ici, la borne est un minimum : les valeurs de l'intervalle sont plus grandes que cette borne."], [`$[${p4(L)}\\,;\\,0{,}95]$`, "0,95 est le niveau de confiance, pas une borne de l'intervalle."], [`$[${p4(1 - L)}\\,;\\,${p4(L)}]$`, "Il ne faut pas calculer 1 moins la borne. L'intervalle va de la borne jusqu'à 1."]], "<p>La borne est un minimum. Et une proportion ne dépasse jamais 1.</p>"); },
+  () => qTexte("On peut calculer une borne inférieure, une borne supérieure ou un intervalle bilatéral. Quand et comment faut-il choisir ?", "avant de voir les données, selon la question posée", [["après les calculs, pour prendre la borne la plus avantageuse", "Si on choisit après les calculs, le vrai niveau de confiance n'est plus 95 %."], ["selon la taille de l'échantillon, après l'enquête", "La taille de l'échantillon ne change pas ce choix."], ["quand on veut, car les trois donnent la même information", "Non, ils ne répondent pas à la même question."]], "<p>Le niveau de confiance est juste seulement si on choisit la méthode avant de voir les données.</p>"),
+  () => { const U = alea(15, 40); return qTexte(`« Avec 95 % de confiance, la durée moyenne d'attente est d'au plus ${U} minutes. » Quelle conclusion est juste ?`, `une durée moyenne de ${U + 4} minutes n'est pas plausible`, [[`95 % des clients attendent moins de ${U} minutes`, "La borne est pour la durée moyenne, pas pour chaque client."], [`aucun client n'attend plus de ${U} minutes`, "La borne est pour la moyenne. Certains clients peuvent attendre plus longtemps."], [`la durée moyenne est d'exactement ${U} minutes`, "« Au plus » donne un maximum, pas la valeur exacte."]], "<p>La borne donne un maximum pour la durée moyenne de tous les clients, au niveau de confiance de 95 %.</p>"); },
 ]);
 demarrerS();
 </script>

@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 4 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Couples de variables et covariance</h1>
-  <p class="chapeau">Deux grandeurs mesurées ensemble peuvent être liées&nbsp;: la formation reçue et les erreurs commises, le prix et les ventes. Un tableau à double entrée décrit le couple, la covariance donne le sens du lien.</p>
+  <p class="chapeau">Deux nombres peuvent être liés&nbsp;: par exemple, le prix d'un produit et la quantité vendue. On met les deux variables dans un même tableau. La covariance indique ensuite si elles varient plutôt dans le même sens ou en sens contraire.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>La formation est-elle utile&nbsp;?</h2>
-<p>Dans une entreprise, la moitié des salariés a suivi une formation. Par ailleurs, 60&nbsp;% des salariés ont commis au moins une erreur ce mois-ci.</p>
+<p>Dans une entreprise, la moitié des salariés ont suivi une formation. On sait aussi que 60&nbsp;% des salariés ont fait au moins une erreur ce mois-ci.</p>
 <div class="qcm">
-  <p class="question">Peut-on en déduire la part de salariés formés <strong>et</strong> ayant commis une erreur&nbsp;?</p>
+  <p class="question">Avec ces deux informations, peut-on calculer la part des salariés qui ont suivi la formation <strong>et</strong> qui ont fait au moins une erreur&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Ce calcul suppose que la formation n&#x27;a aucun effet sur les erreurs. C&#x27;est justement ce que l&#x27;on veut savoir."><span>Oui&nbsp;: <span class="m">0{,}5\times0{,}6=0{,}3</span></span></button>
-    <button type="button" data-v="non" data-r="Rien ne le dit dans l&#x27;énoncé."><span>Oui&nbsp;: 50&nbsp;%, car tous les salariés formés en font</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: il faut la loi &lt;strong&gt;conjointe&lt;/strong&gt;, le tableau croisé."><span>Non, il faut connaître les deux informations ensemble</span></button>
+    <button type="button" data-v="non" data-r="Ce calcul est juste seulement s&#x27;il n&#x27;y a aucun lien entre la formation et les erreurs. Mais on ne sait pas s&#x27;il y a un lien."><span>Oui&nbsp;: <span class="m">0{,}5\times0{,}6=0{,}3</span></span></button>
+    <button type="button" data-v="non" data-r="Rien ne le dit dans l&#x27;énoncé."><span>Oui&nbsp;: 50&nbsp;%, car tous les salariés formés font des erreurs</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il faut un tableau qui croise les deux informations. Il s&#x27;appelle la loi &lt;strong&gt;conjointe&lt;/strong&gt;."><span>Non, il manque une information</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="7 (questions 1 et 2)">
 <div class="num">2 · L'idée</div>
-<h2>Mêmes marges, lien différent</h2>
-<p><span class="m">X=1</span> si le salarié est formé, 0 sinon. <span class="m">Y</span> est son nombre d'erreurs. Déplacez le curseur&nbsp;: les marges ne changent pas, mais l'intérieur du tableau change.</p>
+<h2>Avec les mêmes totaux, le lien peut être différent</h2>
+<p>On choisit un salarié au hasard. <span class="m">X=1</span> s'il a suivi la formation, et <span class="m">X=0</span> sinon. <span class="m">Y</span> est son nombre d'erreurs. Les totaux du tableau s'appellent les <strong>marges</strong>. Déplacez le curseur&nbsp;: les marges ne changent pas, mais les cases du milieu changent.</p>
 <div class="scene">
 <div class="curseur"><label for="r-t">Lien entre <span class="m">X</span> et <span class="m">Y</span></label><input id="r-t" type="range" min="-1" max="1" step="0.1" value="1"><b id="v-r-t"></b></div>
 <div id="t-joint"></div>
@@ -456,28 +456,28 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="puces" id="p-vue" role="group"><button type="button" data-k="0">Marge de <span class="m">X</span></button><button type="button" data-k="1">Marge de <span class="m">Y</span></button><button type="button" data-k="2"><span class="m">Y</span> sachant <span class="m">X=1</span></button><button type="button" data-k="3"><span class="m">Y</span> sachant <span class="m">X=0</span></button></div>
 </div>
 <div class="encadre cle">
-<p><strong>Loi conjointe</strong>&nbsp;: les probabilités <span class="m">\P(X=x\text{ et }Y=y)\text{,}</span> de somme 1.</p>
-<p><strong>Lois marginales</strong>&nbsp;: on additionne les lignes pour <span class="m">X\text{,}</span> les colonnes pour <span class="m">Y\text{.}</span></p>
-<p><strong>Indépendance</strong>&nbsp;: <strong>chaque</strong> case est égale au produit de ses deux marges.</p>
+<p><strong>Loi conjointe</strong>&nbsp;: ce sont les probabilités <span class="m">\P(X=x\text{ et }Y=y)\text{,}</span> dans les cases du milieu. Leur somme est égale à 1.</p>
+<p><strong>Lois marginales</strong>&nbsp;: ce sont les marges, la loi de <span class="m">X</span> seul et la loi de <span class="m">Y</span> seul. On additionne les cases de chaque ligne pour <span class="m">X\text{,}</span> et les cases de chaque colonne pour <span class="m">Y\text{.}</span></p>
+<p><strong>Indépendance</strong>&nbsp;: <span class="m">X</span> et <span class="m">Y</span> sont indépendantes si <strong>chaque</strong> case est égale au total de sa ligne multiplié par le total de sa colonne.</p>
 </div>
 <div class="encadre cle">
 <p><strong>Covariance</strong>&nbsp;: <div class="md">\Cov(X,Y)=\E(XY)-\E(X)\,\E(Y)</div></p>
-<p>Positive&nbsp;: <span class="m">X</span> et <span class="m">Y</span> varient plutôt dans le même sens. Négative&nbsp;: plutôt en sens contraire.</p>
+<p>Si la covariance est positive, <span class="m">X</span> et <span class="m">Y</span> varient plutôt dans le même sens. Si elle est négative, <span class="m">X</span> et <span class="m">Y</span> varient plutôt en sens contraire.</p>
 </div>
 <div class="encadre attention">
-<p><span class="m">X</span> et <span class="m">Y</span> indépendantes donnent <span class="m">\Cov(X,Y)=0\text{.}</span> La réciproque est fausse&nbsp;: une covariance nulle ne prouve pas l'indépendance.</p>
+<p>Si <span class="m">X</span> et <span class="m">Y</span> sont indépendantes, alors <span class="m">\Cov(X,Y)=0\text{.}</span> Attention, l'inverse n'est pas toujours vrai&nbsp;: si la covariance est nulle (égale à 0), cela ne prouve pas l'indépendance.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="7, 8 (question 3) et 9">
 <div class="num">3 · La méthode</div>
-<h2>Des marges à la covariance</h2>
+<h2>Calculer une covariance</h2>
 <div class="encadre">
 <ol>
-<li>Calculer les marges, puis <span class="m">\E(X)</span> et <span class="m">\E(Y)</span> avec elles.</li>
-<li><span class="m">\E(XY)</span>&nbsp;: pour chaque case, <span class="m">x\times y\times</span> probabilité. Les cases où <span class="m">x=0</span> ou <span class="m">y=0</span> ne comptent pas.</li>
-<li><span class="m">\Cov(X,Y)=\E(XY)-\E(X)\,\E(Y)\text{,}</span> puis interpréter le signe.</li>
-<li>Variance d'une somme&nbsp;:</li>
+<li>Calculer les marges (les totaux). Avec les marges, calculer <span class="m">\E(X)</span> et <span class="m">\E(Y)\text{.}</span></li>
+<li>Calculer <span class="m">\E(XY)</span>&nbsp;: pour chaque case, on fait <span class="m">x\times y\times</span> probabilité, puis on additionne. Si <span class="m">x=0</span> ou <span class="m">y=0\text{,}</span> on trouve 0&nbsp;: on peut oublier ces cases.</li>
+<li>Calculer <span class="m">\Cov(X,Y)=\E(XY)-\E(X)\,\E(Y)\text{.}</span> Puis regarder son signe et faire une phrase.</li>
+<li>Pour la variance d'une somme, utiliser cette formule&nbsp;:</li>
 </ol>
 <div class="md">\begin{gathered}\Var(aX+bY)=a^2\Var(X)\\+\,b^2\Var(Y)+2ab\,\Cov(X,Y)\end{gathered}</div>
 </div>
@@ -488,14 +488,14 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question"><span class="m">X</span> et <span class="m">Y</span> sont-elles indépendantes&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui, une seule case qui ne convient pas suffit."><span>Non&nbsp;: <span class="m">0{,}10\neq0{,}50\times0{,}40</span></span></button>
-    <button type="button" data-v="non" data-r="Les totaux ne disent rien du lien&nbsp;: il faut comparer chaque case au produit de ses marges."><span>Oui, car les deux lignes ont le même total</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $0{,}50\times0{,}40=0{,}20\text{,}$ pas 0,10. Si une seule case ne marche pas, les variables ne sont pas indépendantes."><span>Non&nbsp;: <span class="m">0{,}10\neq0{,}50\times0{,}40</span></span></button>
+    <button type="button" data-v="non" data-r="Les totaux ne suffisent pas. Pour chaque case, il faut comparer la probabilité avec «&nbsp;total de la ligne × total de la colonne&nbsp;»."><span>Oui, car les deux lignes ont le même total</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Espérances, avec les marges&nbsp;:</p>
+<p>On calcule les deux espérances avec les marges&nbsp;:</p>
 <div class="md">\E(X)=0{,}5</div>
 <div class="md">\E(Y)=1\times0{,}35+2\times0{,}25=0{,}85</div>
 </div>
@@ -503,29 +503,29 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Que vaut <span class="m">\E(XY)</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: seules comptent les cases où $x=1$ et $y$ vaut 1 ou 2."><span><span class="m">1\times0{,}15+2\times0{,}05=0{,}25</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est $\E(X)\,\E(Y)\text{.}$ L&#x27;égalité n&#x27;est vraie que pour des variables indépendantes (ou de covariance nulle)."><span><span class="m">0{,}5\times0{,}85=0{,}425</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est $\E(Y)$&nbsp;: il faut prendre les cases de la ligne $x=1\text{.}$"><span><span class="m">1\times0{,}35+2\times0{,}25=0{,}85</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on garde seulement les cases où $x=1$ et où $y$ est égal à 1 ou 2. Pour les autres, on trouve 0."><span><span class="m">1\times0{,}15+2\times0{,}05=0{,}25</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est $\E(X)\,\E(Y)\text{.}$ Ici, $X$ et $Y$ ne sont pas indépendantes&nbsp;: il faut faire le calcul avec les cases du tableau."><span><span class="m">0{,}5\times0{,}85=0{,}425</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est $\E(Y)\text{.}$ Ici, il faut seulement les cases de la ligne $x=1\text{,}$ pas les totaux."><span><span class="m">1\times0{,}35+2\times0{,}25=0{,}85</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">\Cov(X,Y)=0{,}25-0{,}425=-0{,}175</div>
-<p>La covariance est négative&nbsp;: les salariés formés font plutôt moins d'erreurs.</p>
+<p>La covariance est négative&nbsp;: les salariés qui ont suivi la formation font plutôt moins d'erreurs que les autres.</p>
 </div>
 <div class="etape">
-<p>On le voit aussi avec les probabilités conditionnelles. Aucune erreur, sachant que le salarié est formé&nbsp;:</p>
+<p>On le voit aussi avec les probabilités conditionnelles. On calcule la probabilité de ne faire aucune erreur, sachant que le salarié a suivi la formation&nbsp;:</p>
 <div class="md">\P(Y=0\mid X=1)=\frac{0{,}30}{0{,}50}=0{,}6</div>
-<p>Contre <span class="m">\frac{0{,}10}{0{,}50}=0{,}2</span> pour les salariés non formés. Attention&nbsp;: un lien ne prouve pas à lui seul une cause.</p>
+<p>Pour les salariés qui n'ont pas suivi la formation, cette probabilité est seulement de <span class="m">\frac{0{,}10}{0{,}50}=0{,}2\text{.}</span> Attention&nbsp;: il y a un lien, mais cela ne prouve pas que la formation est la cause.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Deux rayons d'un magasin (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Les ventes de deux rayons vérifient <span class="m">\Var(X)=4\text{,}</span> <span class="m">\Var(Y)=9</span> et <span class="m">\Cov(X,Y)=-2\text{.}</span></p>
-<div class="saisie" data-reponse="9" data-ok="Exact&nbsp;: $4+9+2\times(-2)=9\text{.}$" data-non="N&#x27;oubliez pas le terme $2\,\Cov(X,Y)\text{,}$ avec son signe." data-aide="$4+9-4\text{.}$">
+<p><span class="m">X</span> et <span class="m">Y</span> sont les ventes de deux rayons, en milliers d'euros. On sait que <span class="m">\Var(X)=4\text{,}</span> <span class="m">\Var(Y)=9</span> et <span class="m">\Cov(X,Y)=-2\text{.}</span></p>
+<div class="saisie" data-reponse="9" data-ok="Exact&nbsp;: $4+9+2\times(-2)=9\text{.}$" data-non="Additionnez les deux variances. N&#x27;oubliez pas d&#x27;ajouter le terme $2\,\Cov(X,Y)\text{,}$ avec son signe." data-aide="$4+9-4\text{.}$">
   <p class="question">Que vaut <span class="m">\Var(X+Y)</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -539,38 +539,38 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="33" data-ok="Exact&nbsp;: $36+9+2\times3\times(-2)=33\text{.}$" data-non="$a=3$ et $b=1\text{.}$" data-aide="$9\times4+9+2\times3\times1\times(-2)\text{.}$">
+<div class="saisie" data-reponse="33" data-ok="Exact&nbsp;: $36+9+2\times3\times(-2)=33\text{.}$" data-non="Utilisez la formule de la méthode avec $a=3$ et $b=1\text{.}$" data-aide="$9\times4+9+2\times3\times1\times(-2)\text{.}$">
   <p class="question">Que vaut <span class="m">\Var(3X+Y)</span>&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Une covariance négative réduit la variance de la somme&nbsp;: quand un rayon vend moins, l'autre compense. C'est le principe de la <strong>diversification</strong>.</p>
+<p>Ici, la covariance est négative. Quand un rayon vend moins, l'autre vend souvent plus. Le total des ventes change donc moins&nbsp;: la variance de la somme est plus petite. C'est l'idée de la <strong>diversification</strong> (ne pas tout miser sur un seul produit).</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Réduire le risque au minimum</h3>
-<p>Une entreprise compense les variations de <span class="m">X</span> en retirant <span class="m">a</span> fois <span class="m">Y\text{.}</span> On donne <span class="m">\Var(X)=10\text{,}</span> <span class="m">\Var(Y)=4</span> et <span class="m">\Cov(X,Y)=6\text{.}</span> Quel <span class="m">a</span> choisir&nbsp;?</p>
+<h3>Trouver le risque le plus petit</h3>
+<p><span class="m">X</span> et <span class="m">Y</span> sont deux gains qui varient dans le même sens. Une entreprise reçoit <span class="m">X</span> et paie <span class="m">a</span> fois <span class="m">Y\text{.}</span> Son gain est donc <span class="m">X-aY\text{.}</span> On sait que <span class="m">\Var(X)=10\text{,}</span> <span class="m">\Var(Y)=4</span> et <span class="m">\Cov(X,Y)=6\text{.}</span> Quelle valeur de <span class="m">a</span> donne la plus petite variance&nbsp;?</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="md">\begin{aligned}\Var(X-aY)&amp;=10+4a^2-2a\times6\\&amp;=4a^2-12a+10\end{aligned}</div>
-<p>C'est un polynôme du second degré en <span class="m">a\text{,}</span> avec un coefficient positif devant <span class="m">a^2</span>&nbsp;: il a un minimum.</p>
+<p>C'est un polynôme du second degré en <span class="m">a\text{,}</span> avec un nombre positif devant <span class="m">a^2\text{.}</span> Sa courbe est une parabole qui a un point le plus bas&nbsp;: c'est le minimum.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Où se trouve ce minimum&nbsp;?</p>
+  <p class="question">Pour quelle valeur de <span class="m">a</span> a-t-on ce minimum&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: le sommet de la parabole, $-\frac{b}{2a}\text{.}$"><span>En <span class="m">a=\frac{12}{2\times4}=1{,}5</span></span></button>
-    <button type="button" data-v="non" data-r="Le sommet est en $-\frac{b}{2a}$&nbsp;: il manque le facteur 2."><span>En <span class="m">a=\frac{12}{4}=3</span></span></button>
-    <button type="button" data-v="non" data-r="En $a=0\text{,}$ la variance vaut 10&nbsp;: elle peut descendre plus bas."><span>En <span class="m">a=0</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: c&#x27;est le sommet de la parabole. On le calcule avec la formule $-\frac{b}{2a}\text{.}$"><span><span class="m">a=\frac{12}{2\times4}=1{,}5</span></span></button>
+    <button type="button" data-v="non" data-r="La formule du sommet est $-\frac{b}{2a}\text{.}$ On a oublié le 2 en bas de la fraction."><span><span class="m">a=\frac{12}{4}=3</span></span></button>
+    <button type="button" data-v="non" data-r="Avec $a=0\text{,}$ la variance est de 10. On peut trouver une variance plus petite."><span><span class="m">a=0</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">4\times1{,}5^2-12\times1{,}5+10=1</div>
-<p>La variance passe de 10 à 1. En général, le meilleur choix est <span class="m">a=\dfrac{\Cov(X,Y)}{\Var(Y)}\text{.}</span></p>
+<p>La variance était de 10. Elle est maintenant de 1. Dans tous les exercices de ce type, le meilleur choix est <span class="m">a=\dfrac{\Cov(X,Y)}{\Var(Y)}\text{.}</span></p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -582,16 +582,16 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Marges&nbsp;: <span class="m">\P(X=1)=0{,}4\text{,}</span> <span class="m">\P(Y=1)=0{,}5</span>&nbsp;; case <span class="m">\P(X=1\text{ et }Y=1)=0{,}3</span></div>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">0{,}4\times0{,}5=0{,}2</span></button>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">0{,}2\neq0{,}3</span>&nbsp;: pas indépendantes</button>
-  <button type="button" class="ligne" data-faux="On divise par la marge de ce que l&#x27;on sait&nbsp;: $\frac{0{,}3}{0{,}5}=0{,}6\text{.}$"><span class="m">\P(X=1\mid Y=1)=\frac{0{,}3}{0{,}4}=0{,}75</span></button>
+  <div class="titre">Copie A · On sait que <span class="m">\P(X=1)=0{,}4\text{,}</span> <span class="m">\P(Y=1)=0{,}5</span> et <span class="m">\P(X=1\text{ et }Y=1)=0{,}3</span></div>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: c&#x27;est le produit des deux marges."><span class="m">0{,}4\times0{,}5=0{,}2</span></button>
+  <button type="button" class="ligne" data-r="Juste."><span class="m">0{,}2\neq0{,}3</span>&nbsp;: <span class="m">X</span> et <span class="m">Y</span> ne sont pas indépendantes</button>
+  <button type="button" class="ligne" data-faux="On sait que $Y=1\text{.}$ Il faut donc diviser par $\P(Y=1)=0{,}5$&nbsp;: $\frac{0{,}3}{0{,}5}=0{,}6\text{.}$"><span class="m">\P(X=1\mid Y=1)=\frac{0{,}3}{0{,}4}=0{,}75</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · <span class="m">\Var(X)=5\text{,}</span> <span class="m">\Var(Y)=3\text{,}</span> <span class="m">\Cov(X,Y)=1</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\Var(X+Y)=5+3+2=10</span></button>
-  <button type="button" class="ligne" data-faux="$\Var(X-Y)=5+3-2\times1=6$&nbsp;: les variances s&#x27;ajoutent, seul le terme de covariance change de signe."><span class="m">\Var(X-Y)=5-3-2=0</span></button>
+  <button type="button" class="ligne" data-faux="$\Var(X-Y)=5+3-2\times1=6$&nbsp;: on additionne toujours les variances. Le signe moins est seulement devant le terme de covariance."><span class="m">\Var(X-Y)=5-3-2=0</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $2^2\times5\text{.}$"><span class="m">\Var(2X)=20</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -599,7 +599,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
   <div class="titre">Copie C · On trouve <span class="m">\Cov(X,Y)=0</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\E(XY)=\E(X)\,\E(Y)</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\Var(X+Y)=\Var(X)+\Var(Y)</span></button>
-  <button type="button" class="ligne" data-faux="Pas forcément. Exemple&nbsp;: $X$ vaut $-1\text{,}$ 0 ou 1 avec la même probabilité et $Y=X^2\text{.}$ La covariance est nulle, mais $Y$ dépend entièrement de $X\text{.}$">Donc <span class="m">X</span> et <span class="m">Y</span> sont indépendantes</button>
+  <button type="button" class="ligne" data-faux="Ce n&#x27;est pas toujours vrai. Par exemple, $X$ est égal à $-1\text{,}$ 0 ou 1 avec la même probabilité, et $Y=X^2\text{.}$ La covariance est nulle. Pourtant, si on connaît $X\text{,}$ on connaît aussi $Y\text{.}$">Donc <span class="m">X</span> et <span class="m">Y</span> sont indépendantes</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -608,7 +608,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="7, 8 (question 3) et 9">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un tableau croisé, ou des variances et une covariance&nbsp;: menez le calcul.</p>
+<p>Calculez une covariance avec un tableau, ou la variance d'une somme avec la formule.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -617,11 +617,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Marges&nbsp;: totaux des lignes et des colonnes du tableau.</li>
-<li>Indépendance&nbsp;: <strong>toutes</strong> les cases égales au produit des marges. Une seule exception suffit à conclure «&nbsp;non&nbsp;».</li>
-<li><span class="m">\Cov(X,Y)=\E(XY)-\E(X)\,\E(Y)</span>&nbsp;; son signe donne le sens du lien.</li>
+<li>Les marges sont les totaux des lignes et des colonnes du tableau.</li>
+<li>Deux variables sont indépendantes si <strong>toutes</strong> les cases sont égales au produit de leurs marges. Si une seule case ne marche pas, la réponse est «&nbsp;non&nbsp;».</li>
+<li><span class="m">\Cov(X,Y)=\E(XY)-\E(X)\,\E(Y)</span>. Son signe indique si les variables varient plutôt dans le même sens (+) ou en sens contraire (−).</li>
 <li><span class="m">\Var(X\pm Y)=\Var(X)+\Var(Y)\pm2\,\Cov(X,Y)\text{.}</span></li>
-<li>Covariance nulle ne veut pas dire indépendance.</li>
+<li>Si la covariance est nulle, les variables ne sont pas forcément indépendantes.</li>
 </ol>
 </div>
 <div class="suite">
@@ -762,7 +762,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -831,7 +831,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -916,7 +916,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1069,7 +1069,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1114,12 +1114,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1488,9 +1488,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1621,10 +1621,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2010,8 +2010,8 @@ const PAGE = "pr3n4";
     $("#t-joint").innerHTML = `<div class="table-defile"><table class="loi"><thead><tr><th>X \\ Y</th><th>0</th><th>1</th><th>2</th><th>Total</th></tr></thead><tbody>${J.map((L, i) => `<tr><th>${i}</th>${L.map((v, j) => c(v, on(i, j))).join("")}${c(.5, "marge" + (vue === 0 ? " on" : ""))}</tr>`).join("")}<tr><th>Total</th>${py.map(v => c(v, "marge" + (vue === 1 ? " on" : ""))).join("")}${c(1, "marge")}</tr></tbody></table></div>`;
     $$("#p-vue button").forEach((b, i) => b.classList.toggle("choisi", i === vue));
     const cov = rond(J[1][1] + 2 * J[1][2] - .5 * .85, 6), cond = i => J[i].map(v => p4(v / .5)).join("$, $");
-    $("#m-joint").innerHTML = avecMaths((vue === 0 ? "On additionne chaque ligne : la loi de $X$. " : vue === 1 ? "On additionne chaque colonne : la loi de $Y$. " : vue > 1 ? `On divise la ligne par son total 0,5 : $Y$ vaut 0, 1, 2 avec les probabilités $${cond(3 - vue)}$. ` : "") +
-      `$\\Cov(X,Y)=${p4(cov)}$ : ` + (t === 0 ? "chaque case est le produit de ses marges, les variables sont <strong>indépendantes</strong>." : cov < 0 ? "les salariés formés font plutôt <strong>moins</strong> d'erreurs." : "les salariés formés font plutôt <strong>plus</strong> d'erreurs."));
+    $("#m-joint").innerHTML = avecMaths((vue === 0 ? "On additionne les cases de chaque ligne : on trouve la loi de $X$. " : vue === 1 ? "On additionne les cases de chaque colonne : on trouve la loi de $Y$. " : vue > 1 ? `On divise chaque case de la ligne par le total de la ligne, 0,5. $Y$ est égal à 0, 1 ou 2 avec les probabilités $${cond(3 - vue)}$. ` : "") +
+      `$\\Cov(X,Y)=${p4(cov)}$ : ` + (t === 0 ? "chaque case est égale au produit de ses deux marges. Les variables sont <strong>indépendantes</strong>." : cov < 0 ? "les salariés formés font plutôt <strong>moins</strong> d'erreurs." : "les salariés formés font plutôt <strong>plus</strong> d'erreurs."));
   }
   $$("#p-vue button").forEach((b, i) => b.addEventListener("click", () => { vue = vue === i ? -1 : i; dessiner(); })); r.addEventListener("input", dessiner); dessiner();
 })();
@@ -2026,29 +2026,29 @@ const lin = (a, b) => (a === 1 ? "" : a) + "X" + (b < 0 ? "-" : "+") + (Math.abs
 function tirerCov() {
   if (Math.random() < .6) {
     const J = jointe(), m = momJ(J);
-    return { consigne: "Loi conjointe du couple $(X,Y)$ :" + tabJ(J) + "Calculez $\\Cov(X,Y)$.", empile: true, depart: "\\Cov(X,Y)=\\E(XY)-\\E(X)\\,\\E(Y)", brut: {val: m.cov, calc: covD(J)},
-      etapes: [pas("que valent $\\E(X)$ et $\\E(Y)$ ?", [`$${p4(m.ex)}$ et $${p4(m.ey)}$`, "Oui, avec les marges."], `Marges : $\\P(X=1)=${p4(m.px)}$ ; $\\P(Y=1)=${p4(m.py[1])}$ et $\\P(Y=2)=${p4(m.py[2])}$.`, [[`$${p4(m.ex)}$ et $${p4(m.py[1] + m.py[2])}$`, "La valeur 2 compte deux fois dans $\\E(Y)$."], [`$${p4(1 - m.ex)}$ et $${p4(m.ey)}$`, "$\\E(X)=\\P(X=1)$ : c'est le total de la seconde ligne."]], `\\E(X)=${p4(m.ex)}\\qquad\\E(Y)=${p4(m.ey)}`, "\\text{Marges}"),
-        pas("que vaut $\\E(XY)$ ?", [`$1\\times${p4(J[1][1])}+2\\times${p4(J[1][2])}=${p4(m.exy)}$`, "Oui : seules les cases où $x=1$ et $y\\neq0$ comptent."], "Pour chaque case : $x\\times y\\times$ probabilité.", [[`$${p4(m.ex)}\\times${p4(m.ey)}=${p4(m.ex * m.ey)}$`, "C'est $\\E(X)\\,\\E(Y)$ : il faut lire le tableau."], [`$${p4(J[1][1])}+${p4(J[1][2])}=${p4(J[1][1] + J[1][2])}$`, "Dans la dernière case, $y=2$ : le produit $xy$ vaut 2."]], `\\E(XY)=${p4(m.exy)}`, "\\text{Produit}")],
-      question: "Que vaut la covariance ? (valeur exacte)", inconnue: "\\Cov(X,Y)", reponse: m.cov, aideFinale: `$${p4(m.exy)}-${p4(m.ex)}\\times${p4(m.ey)}$.`, verif: `Covariance ${m.cov > 0 ? "positive : $X$ et $Y$ varient plutôt dans le même sens" : "négative : $X$ et $Y$ varient plutôt en sens contraire"}.` };
+    return { consigne: "Voici la loi conjointe de $X$ et $Y$ :" + tabJ(J) + "Calculez $\\Cov(X,Y)$.", empile: true, depart: "\\Cov(X,Y)=\\E(XY)-\\E(X)\\,\\E(Y)", brut: {val: m.cov, calc: covD(J)},
+      etapes: [pas("que valent $\\E(X)$ et $\\E(Y)$ ?", [`$${p4(m.ex)}$ et $${p4(m.ey)}$`, "Oui : on utilise les marges (les totaux)."], `Calculez d'abord les totaux : $\\P(X=1)=${p4(m.px)}$ ; $\\P(Y=1)=${p4(m.py[1])}$ et $\\P(Y=2)=${p4(m.py[2])}$.`, [[`$${p4(m.ex)}$ et $${p4(m.py[1] + m.py[2])}$`, "Pour $\\E(Y)$, il faut multiplier $\\P(Y=2)$ par 2."], [`$${p4(1 - m.ex)}$ et $${p4(m.ey)}$`, "Pour $\\E(X)$, on a pris la mauvaise ligne. $\\E(X)=\\P(X=1)$ : c'est le total de la ligne $X=1$."]], `\\E(X)=${p4(m.ex)}\\qquad\\E(Y)=${p4(m.ey)}`, "\\text{Marges}"),
+        pas("que vaut $\\E(XY)$ ?", [`$1\\times${p4(J[1][1])}+2\\times${p4(J[1][2])}=${p4(m.exy)}$`, "Oui : on garde seulement les cases où $x=1$ et $y\\neq0$."], "Pour chaque case, calculez $x\\times y\\times$ probabilité. Puis additionnez.", [[`$${p4(m.ex)}\\times${p4(m.ey)}=${p4(m.ex * m.ey)}$`, "C'est $\\E(X)\\,\\E(Y)$. Pour $\\E(XY)$, il faut utiliser les cases du tableau."], [`$${p4(J[1][1])}+${p4(J[1][2])}=${p4(J[1][1] + J[1][2])}$`, "Dans la dernière case, $x=1$ et $y=2$. Il faut donc multiplier la probabilité par 2."]], `\\E(XY)=${p4(m.exy)}`, "\\text{Produit}")],
+      question: "Quelle est la covariance ? (valeur exacte)", inconnue: "\\Cov(X,Y)", reponse: m.cov, aideFinale: `$${p4(m.exy)}-${p4(m.ex)}\\times${p4(m.ey)}$.`, verif: `La covariance est ${m.cov > 0 ? "positive : $X$ et $Y$ varient plutôt dans le même sens" : "négative : $X$ et $Y$ varient plutôt en sens contraire"}.` };
   }
   const {vx, vy, c, a, b, V} = varC(), Z = lin(a, b), pc = v => v < 0 ? `(${v})` : v;
-  return { consigne: `$\\Var(X)=${vx}$, $\\Var(Y)=${vy}$ et $\\Cov(X,Y)=${c}$. Calculez $\\Var(${Z})$.`, empile: true, depart: `\\Var(${Z})=\\ ?`, brut: {val: V, calc: a * (a * vx + b * c) + b * (a * c + b * vy)},
-    etapes: [pas("quels sont les termes de variance ?", [`$${a * a}\\times${vx}+${b * b}\\times${vy}$`, "Oui : les coefficients au carré, toujours positifs."], "$a^2\\Var(X)+b^2\\Var(Y)$.", [[`$${a}\\times${vx}${b < 0 ? "-" : "+"}${Math.abs(b)}\\times${vy}$`, "Les coefficients doivent être élevés au carré."], [`$${a * a}\\times${vx}-${b * b}\\times${vy}$`, "Le carré d'un nombre est positif : les variances s'ajoutent."]], `${a * a}\\times${vx}+${b * b}\\times${vy}+\\dots`, "a^2\\text{ et }b^2"),
-      pas("et le terme de covariance ?", [`$2\\times${a}\\times${pc(b)}\\times${pc(c)}=${2 * a * b * c}$`, "Oui."], `$2ab\\,\\Cov(X,Y)$ avec $a=${a}$ et $b=${b}$.`, [[`$${a}\\times${pc(b)}\\times${pc(c)}=${a * b * c}$`, "Il manque le facteur 2."], [`$${-2 * a * b * c}$`, "Reprenez les signes."], ["$0$", "Il ne s'annule que si la covariance est nulle."]], `${a * a * vx}+${b * b * vy}${2 * a * b * c < 0 ? "-" : "+"}${Math.abs(2 * a * b * c)}`, "2ab\\,\\text{Cov}")],
-    question: "Quel est le résultat ?", inconnue: `\\Var(${Z})`, reponse: V, aideFinale: `$${a * a * vx}+${b * b * vy}${2 * a * b * c < 0 ? "-" : "+"}${Math.abs(2 * a * b * c)}$.`, verif: "Une variance est toujours positive : c'est bien le cas." };
+  return { consigne: `On sait que $\\Var(X)=${vx}$, $\\Var(Y)=${vy}$ et $\\Cov(X,Y)=${c}$. Calculez $\\Var(${Z})$.`, empile: true, depart: `\\Var(${Z})=\\ ?`, brut: {val: V, calc: a * (a * vx + b * c) + b * (a * c + b * vy)},
+    etapes: [pas("dans la formule, que faut-il écrire avec les deux variances ?", [`$${a * a}\\times${vx}+${b * b}\\times${vy}$`, "Oui : on met $a$ et $b$ au carré."], `Le début de la formule est $a^2\\Var(X)+b^2\\Var(Y)$, avec $a=${a}$ et $b=${b}$.`, [[`$${a}\\times${vx}${b < 0 ? "-" : "+"}${Math.abs(b)}\\times${vy}$`, "Il faut mettre $a$ et $b$ au carré."], [`$${a * a}\\times${vx}-${b * b}\\times${vy}$`, "Un carré est toujours positif. Il faut donc additionner les deux variances."]], `${a * a}\\times${vx}+${b * b}\\times${vy}+\\dots`, "a^2\\text{ et }b^2"),
+      pas("que faut-il écrire avec la covariance ?", [`$2\\times${a}\\times${pc(b)}\\times${pc(c)}=${2 * a * b * c}$`, "Oui."], `Calculez $2ab\\,\\Cov(X,Y)$ avec $a=${a}$ et $b=${b}$.`, [[`$${a}\\times${pc(b)}\\times${pc(c)}=${a * b * c}$`, "On a oublié de multiplier par 2."], [`$${-2 * a * b * c}$`, "Il y a une erreur de signe."], ["$0$", "Ce terme est égal à 0 seulement si la covariance est nulle."]], `${a * a * vx}+${b * b * vy}${2 * a * b * c < 0 ? "-" : "+"}${Math.abs(2 * a * b * c)}`, "2ab\\,\\text{Cov}")],
+    question: `Que vaut $\\Var(${Z})$ ?`, inconnue: `\\Var(${Z})`, reponse: V, aideFinale: `$${a * a * vx}+${b * b * vy}${2 * a * b * c < 0 ? "-" : "+"}${Math.abs(2 * a * b * c)}$.`, verif: "On peut vérifier que le résultat est positif : une variance n'est jamais négative." };
 }
 guide(tirerCov, "les exercices 7, 8 (question 3) et 9 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const J = jointe(), m = momJ(J); return qNum({enonce: "Que vaut $\\P(Y=1)$ ?" + tabJ(J), juste: m.py[1], calcul: 1 - m.py[0] - m.py[2], faux: [[J[1][1], "C'est seulement la case $X=1$ et $Y=1$."], [m.px, "C'est $\\P(X=1)$."], [J[0][1], "C'est seulement la case $X=0$ et $Y=1$."]], corr: `<p>Total de la colonne : $${p4(J[0][1])}+${p4(J[1][1])}=${p4(m.py[1])}$.</p>`}); },
-  () => { const J = jointe(), m = momJ(J), v = J[1][2] / m.py[2]; return qNum({enonce: "Que vaut $\\P(X=1\\mid Y=2)$ ?" + tabJ(J), juste: v, calcul: 1 - J[0][2] / m.py[2], faux: [[J[1][2] / m.px, "On divise par la marge de ce que l'on sait : $Y=2$."], [J[1][2], "C'est la case, il faut encore diviser."], [m.px, "C'est $\\P(X=1)$, sans l'information $Y=2$."]], corr: `<p>$\\dfrac{${p4(J[1][2])}}{${p4(m.py[2])}}${eg(v)}$.</p>`}); },
-  () => { const J = jointe(), m = momJ(J); return qNum({enonce: "Que vaut $\\E(XY)$ ?" + tabJ(J), juste: m.exy, calcul: covD(J) + m.ex * m.ey, faux: [[m.ex * m.ey, "C'est $\\E(X)\\,\\E(Y)$."], [J[1][1] + J[1][2], "Dans la dernière case, $xy=2$."], [m.ey, "Il faut se limiter à la ligne $X=1$."]], corr: `<p>$1\\times${p4(J[1][1])}+2\\times${p4(J[1][2])}=${p4(m.exy)}$.</p>`}); },
-  () => { const ex = alea(2, 5), ey = alea(3, 7), c = choisir([-2, -1.5, 1.5, 2, 3]); return qNum({enonce: `$\\E(X)=${ex}$, $\\E(Y)=${ey}$ et $\\E(XY)=${nt(ex * ey + c)}$. Que vaut $\\Cov(X,Y)$ ?`, juste: c, calcul: (ex * ey + c) - ex * ey, faux: [[-c, "C'est $\\E(XY)-\\E(X)\\,\\E(Y)$, dans cet ordre."], [ex * ey + c - ex - ey, "On retire le produit des espérances, pas leur somme."], [ex * ey + c, "C'est $\\E(XY)$."]], corr: `<p>$${nt(ex * ey + c)}-${ex}\\times${ey}=${nt(c)}$.</p>`}); },
-  () => { const {vx, vy, c} = varC(); return qNum({enonce: `$\\Var(X)=${vx}$, $\\Var(Y)=${vy}$ et $\\Cov(X,Y)=${c}$. Que vaut $\\Var(X+Y)$ ?`, juste: vx + vy + 2 * c, calcul: (vx + c) + (c + vy), faux: [[vx + vy, "Il manque le terme de covariance."], [vx + vy + c, "La covariance compte deux fois."], [vx + vy - 2 * c, "C'est $\\Var(X-Y)$."]], corr: `<p>$${vx}+${vy}+2\\times${c < 0 ? `(${c})` : c}=${vx + vy + 2 * c}$.</p>`}); },
-  () => qTexte("La covariance entre le prix d'un produit et la quantité vendue est négative. Comment l'interpréter ?", "quand le prix est élevé, la quantité vendue est plutôt faible", [["quand le prix est élevé, la quantité vendue est aussi élevée", "Ce serait une covariance positive."], ["le prix et la quantité vendue n'ont aucun lien entre eux", "Sans lien, la covariance serait nulle."], ["la quantité vendue est négative pour certains prix", "Le signe décrit le sens du lien, pas les valeurs."]], "<p>Covariance négative : les variables varient plutôt en sens contraire.</p>"),
-  () => { const a = choisir([.3, .4, .6]), b = choisir([.2, .5, .7]), ind = Math.random() < .5, c = rond(a * b + (ind ? 0 : choisir([.03, -.04])), 6); return qTexte(`$X$ et $Y$ prennent les valeurs 0 et 1, avec $\\P(X=1)=${p4(a)}$, $\\P(Y=1)=${p4(b)}$ et $\\P(X=1\\text{ et }Y=1)=${p4(c)}$. Que peut-on dire ?`, ind ? `$X$ et $Y$ sont indépendantes : $${p4(a)}\\times${p4(b)}=${p4(c)}$` : `$X$ et $Y$ ne sont pas indépendantes : $${p4(a)}\\times${p4(b)}\\neq${p4(c)}$`, [[ind ? "$X$ et $Y$ ne sont pas indépendantes, car la case n'est pas nulle" : "$X$ et $Y$ sont indépendantes, car la case n'est pas nulle", "Il faut comparer la case au produit des marges."], ["on ne peut rien dire sans connaître les espérances", "Les marges et la case suffisent : avec deux valeurs, les autres cases s'en déduisent."]], `<p>Produit des marges : $${p4(a * b)}$. Case : $${p4(c)}$.</p>`); },
-  () => { const {vx, vy, c} = varC(); return qNum({enonce: `$\\Var(X)=${vx}$, $\\Var(Y)=${vy}$ et $\\Cov(X,Y)=${c}$. Que vaut $\\Var(2X-Y)$ ?`, juste: 4 * vx + vy - 4 * c, calcul: 2 * (2 * vx - c) - (2 * c - vy), faux: [[2 * vx - vy - 4 * c, "Les coefficients doivent être élevés au carré."], [4 * vx + vy + 4 * c, "Ici $ab=-2$ : le terme de covariance change de signe."], [4 * vx + vy, "Il manque le terme de covariance."]], corr: `<p>$4\\times${vx}+${vy}+2\\times2\\times(-1)\\times${c < 0 ? `(${c})` : c}=${4 * vx + vy - 4 * c}$.</p>`}); },
+  () => { const J = jointe(), m = momJ(J); return qNum({enonce: "Que vaut $\\P(Y=1)$ ?" + tabJ(J), juste: m.py[1], calcul: 1 - m.py[0] - m.py[2], faux: [[J[1][1], "C'est seulement la case $X=1$ et $Y=1$."], [m.px, "C'est $\\P(X=1)$."], [J[0][1], "C'est seulement la case $X=0$ et $Y=1$."]], corr: `<p>On additionne les cases de la colonne $Y=1$ : $${p4(J[0][1])}+${p4(J[1][1])}=${p4(m.py[1])}$.</p>`}); },
+  () => { const J = jointe(), m = momJ(J), v = J[1][2] / m.py[2]; return qNum({enonce: "Que vaut $\\P(X=1\\mid Y=2)$ ?" + tabJ(J), juste: v, calcul: 1 - J[0][2] / m.py[2], faux: [[J[1][2] / m.px, "On sait que $Y=2$ : il faut diviser par le total de la colonne $Y=2$."], [J[1][2], "C'est $\\P(X=1\\text{ et }Y=2)$. Il faut encore diviser par $\\P(Y=2)$."], [m.px, "C'est $\\P(X=1)$. On n'a pas utilisé l'information $Y=2$."]], corr: `<p>$\\dfrac{${p4(J[1][2])}}{${p4(m.py[2])}}${eg(v)}$.</p>`}); },
+  () => { const J = jointe(), m = momJ(J); return qNum({enonce: "Que vaut $\\E(XY)$ ?" + tabJ(J), juste: m.exy, calcul: covD(J) + m.ex * m.ey, faux: [[m.ex * m.ey, "C'est $\\E(X)\\,\\E(Y)$. Il faut utiliser les cases du tableau."], [J[1][1] + J[1][2], "Dans la dernière case, $xy=2$ : il faut multiplier la probabilité par 2."], [m.ey, "C'est $\\E(Y)$. Il faut utiliser seulement la ligne $X=1$."]], corr: `<p>$1\\times${p4(J[1][1])}+2\\times${p4(J[1][2])}=${p4(m.exy)}$.</p>`}); },
+  () => { const ex = alea(2, 5), ey = alea(3, 7), c = choisir([-2, -1.5, 1.5, 2, 3]); return qNum({enonce: `On sait que $\\E(X)=${ex}$, $\\E(Y)=${ey}$ et $\\E(XY)=${nt(ex * ey + c)}$. Que vaut $\\Cov(X,Y)$ ?`, juste: c, calcul: (ex * ey + c) - ex * ey, faux: [[-c, "La soustraction est à l'envers. Il faut calculer $\\E(XY)-\\E(X)\\,\\E(Y)$."], [ex * ey + c - ex - ey, "Il faut multiplier $\\E(X)$ et $\\E(Y)$, puis soustraire le résultat. Ici, on a soustrait leur somme."], [ex * ey + c, "C'est $\\E(XY)$. Il faut encore soustraire $\\E(X)\\,\\E(Y)$."]], corr: `<p>$${nt(ex * ey + c)}-${ex}\\times${ey}=${nt(c)}$.</p>`}); },
+  () => { const {vx, vy, c} = varC(); return qNum({enonce: `$\\Var(X)=${vx}$, $\\Var(Y)=${vy}$ et $\\Cov(X,Y)=${c}$. Que vaut $\\Var(X+Y)$ ?`, juste: vx + vy + 2 * c, calcul: (vx + c) + (c + vy), faux: [[vx + vy, "On a oublié la covariance : il faut ajouter $2\\,\\Cov(X,Y)$."], [vx + vy + c, "Il faut multiplier la covariance par 2."], [vx + vy - 2 * c, "C'est $\\Var(X-Y)$."]], corr: `<p>$${vx}+${vy}+2\\times${c < 0 ? `(${c})` : c}=${vx + vy + 2 * c}$.</p>`}); },
+  () => qTexte("La covariance entre le prix d'un produit et la quantité vendue est négative. Que veut dire ce résultat ?", "quand le prix est élevé, la quantité vendue est plutôt faible", [["quand le prix est élevé, la quantité vendue est aussi élevée", "Dans ce cas, la covariance serait positive."], ["le prix et la quantité vendue n'ont aucun lien entre eux", "Sans lien, la covariance serait nulle."], ["la quantité vendue est négative pour certains prix", "C'est la covariance qui est négative, pas la quantité vendue."]], "<p>Si la covariance est négative, les variables varient plutôt en sens contraire.</p>"),
+  () => { const a = choisir([.3, .4, .6]), b = choisir([.2, .5, .7]), ind = Math.random() < .5, c = rond(a * b + (ind ? 0 : choisir([.03, -.04])), 6); return qTexte(`$X$ et $Y$ prennent les valeurs 0 et 1, avec $\\P(X=1)=${p4(a)}$, $\\P(Y=1)=${p4(b)}$ et $\\P(X=1\\text{ et }Y=1)=${p4(c)}$. Que peut-on dire ?`, ind ? `$X$ et $Y$ sont indépendantes : $${p4(a)}\\times${p4(b)}=${p4(c)}$` : `$X$ et $Y$ ne sont pas indépendantes : $${p4(a)}\\times${p4(b)}\\neq${p4(c)}$`, [[ind ? "$X$ et $Y$ ne sont pas indépendantes, car $\\P(X=1\\text{ et }Y=1)\\neq0$" : "$X$ et $Y$ sont indépendantes, car $\\P(X=1\\text{ et }Y=1)\\neq0$", "Il ne faut pas comparer avec 0, mais avec $\\P(X=1)\\times\\P(Y=1)$."], ["on ne peut rien dire sans connaître les espérances", "On n'a pas besoin des espérances. Il suffit de comparer $\\P(X=1\\text{ et }Y=1)$ avec $\\P(X=1)\\times\\P(Y=1)$."]], `<p>On calcule $\\P(X=1)\\times\\P(Y=1)=${p4(a * b)}$. On compare avec $\\P(X=1\\text{ et }Y=1)=${p4(c)}$. ${ind ? "C'est égal : $X$ et $Y$ sont indépendantes." : "C'est différent : $X$ et $Y$ ne sont pas indépendantes."}</p>`); },
+  () => { const {vx, vy, c} = varC(); return qNum({enonce: `$\\Var(X)=${vx}$, $\\Var(Y)=${vy}$ et $\\Cov(X,Y)=${c}$. Que vaut $\\Var(2X-Y)$ ?`, juste: 4 * vx + vy - 4 * c, calcul: 2 * (2 * vx - c) - (2 * c - vy), faux: [[2 * vx - vy - 4 * c, "Devant les variances, il faut mettre $2$ et $-1$ au carré."], [4 * vx + vy + 4 * c, "Il y a une erreur de signe dans le terme de covariance : $2\\times2\\times(-1)=-4$."], [4 * vx + vy, "On a oublié la covariance : il faut ajouter $2\\times2\\times(-1)\\times\\Cov(X,Y)$."]], corr: `<p>$4\\times${vx}+${vy}+2\\times2\\times(-1)\\times${c < 0 ? `(${c})` : c}=${4 * vx + vy - 4 * c}$.</p>`}); },
 ]);
 demarrerP();
 </script>

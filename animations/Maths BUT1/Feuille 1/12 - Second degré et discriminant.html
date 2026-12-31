@@ -379,19 +379,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 12 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Second degré et discriminant</h1>
-  <p class="chapeau">Une équation <span class="m">ax^2+bx+c=0</span> peut avoir deux solutions, une seule, ou aucune. Un seul nombre, le <strong>discriminant</strong> <span class="m">\Delta=b^2-4ac</span>, permet de savoir lequel des trois cas on a, puis de calculer les solutions.</p>
+  <p class="chapeau">Une équation <span class="m">ax^2+bx+c=0</span> peut avoir deux solutions, une seule, ou aucune. Pour savoir combien il y a de solutions, on calcule un nombre&nbsp;: le <strong>discriminant</strong> <span class="m">\Delta=b^2-4ac</span>. Il sert ensuite à calculer les solutions.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="16">
   <div class="num">1 · La situation</div>
   <h2>Quel prix pour une recette de 800&nbsp;€&nbsp;?</h2>
-  <p>Au prix de <span class="inc">p</span> euros, une boutique vend <span class="m">120-4p</span> articles par jour. Sa recette est <span class="m">R(p)=p(120-4p)=-4p^2+120p</span>.</p>
+  <p>Une boutique vend un article au prix de <span class="inc">p</span> euros. À ce prix, elle vend <span class="m">120-4p</span> articles par jour. Sa recette par jour est <span class="m">R(p)=p(120-4p)=-4p^2+120p</span>.</p>
   <div class="qcm">
-    <p class="question">Combien de prix donnent exactement 800&nbsp;€ de recette&nbsp;?</p>
+    <p class="question">Combien de prix différents donnent une recette d'exactement 800&nbsp;€&nbsp;?</p>
     <div class="choix">
       <button type="button" data-v="non" data-r="Essayez $p=10$ : $10\times80=800$. Puis $p=20$ : $20\times40=800$ aussi."><span>un seul</span></button>
-      <button type="button" data-v="ok" data-r="Oui : $p=10$ (80 articles) et $p=20$ (40 articles). Prix bas et beaucoup de ventes, ou prix haut et peu de ventes : même recette."><span>deux</span></button>
+      <button type="button" data-v="ok" data-r="Oui : $p=10$ (80 articles) et $p=20$ (40 articles). Avec un prix bas, on vend beaucoup. Avec un prix haut, on vend peu. La recette est la même."><span>deux</span></button>
       <button type="button" data-v="non" data-r="Essayez $p=10$ : $10\times(120-40)=800$."><span>aucun</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
@@ -401,11 +401,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="16">
   <div class="num">2 · L'idée</div>
-  <h2>Deux, une ou zéro intersection</h2>
-  <p>Résoudre <span class="m">R(p)=T</span>, c'est chercher où l'horizontale de hauteur <span class="m">T</span> coupe la parabole. Montez la recette visée <span class="m">T</span>.</p>
+  <h2>La droite coupe la courbe deux fois, une fois ou jamais</h2>
+  <p>Résoudre <span class="m">R(p)=T</span>, c'est chercher où la droite horizontale de hauteur <span class="m">T</span> coupe la courbe de la recette (une parabole). Augmentez la recette voulue <span class="m">T</span> et regardez ce qui se passe.</p>
   <div class="scene">
     <svg class="graphe" id="r-svg" role="img" aria-label="Parabole de la recette et droite horizontale de la recette visée"></svg>
-    <div class="curseur"><label for="r-t">Recette visée <span class="m">T</span>&nbsp;=</label><input id="r-t" type="range" min="300" max="1100" step="50" value="800"><b id="v-t"></b></div>
+    <div class="curseur"><label for="r-t">Recette voulue <span class="m">T</span>&nbsp;=</label><input id="r-t" type="range" min="300" max="1100" step="50" value="800"><b id="v-t"></b></div>
     <p class="mesure" id="m-r" aria-live="polite"></p>
   </div>
   <div class="trois">
@@ -421,11 +421,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>Cinq étapes</h2>
   <div class="encadre">
     <ol>
-      <li>Tout ramener d'un côté&nbsp;: <span class="m">ax^2+bx+c=0</span>.</li>
-      <li>Si une factorisation saute aux yeux (facteur commun, identité remarquable), l'utiliser.</li>
+      <li>Mettre tout du même côté&nbsp;: <span class="m">ax^2+bx+c=0</span>.</li>
+      <li>Si on voit tout de suite une factorisation (facteur commun, identité remarquable), l'utiliser.</li>
       <li>Sinon, lire <span class="m">a</span>, <span class="m">b</span>, <span class="m">c</span> <strong>avec leurs signes</strong>.</li>
       <li>Calculer <span class="m">\Delta=b^2-4ac</span>. Attention&nbsp;: <span class="m">b^2</span> est toujours positif, <span class="m">(-7)^2=49</span>.</li>
-      <li>Selon le signe de <span class="m">\Delta</span>, conclure. Le dénominateur <span class="m">2a</span> divise <strong>tout</strong> le numérateur <span class="m">-b\pm\sqrt\Delta</span>.</li>
+      <li>Regarder le signe de <span class="m">\Delta</span>, puis donner les solutions. Attention&nbsp;: le dénominateur <span class="m">2a</span> divise <strong>tout</strong> le numérateur <span class="m">-b\pm\sqrt\Delta</span>.</li>
     </ol>
   </div>
 
@@ -438,7 +438,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
         <div class="choix">
           <button type="button" data-v="non" data-r="Le signe fait partie du coefficient : $-7x$ donne $b=-7$."><span class="m">a=2,\ b=7,\ c=3</span></button>
           <button type="button" data-v="ok" data-r="Oui, avec les signes."><span class="m">a=2,\ b=-7,\ c=3</span></button>
-          <button type="button" data-v="non" data-r="$a$ est le coefficient de $x^2$, $c$ le terme constant."><span class="m">a=3,\ b=-7,\ c=2</span></button>
+          <button type="button" data-v="non" data-r="$a$ est le nombre devant $x^2$ et $c$ est le nombre tout seul."><span class="m">a=3,\ b=-7,\ c=2</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -469,7 +469,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="etape">
       <div class="md">x^2+6x+9=0</div>
       <div class="qcm">
-        <p class="question"><span class="m">\Delta=36-36=0</span>. Combien de solutions, et laquelle&nbsp;?</p>
+        <p class="question"><span class="m">\Delta=36-36=0</span>. Combien y a-t-il de solutions&nbsp;? Que vaut <span class="m">x</span>&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="ok" data-r="Oui : $-\dfrac{b}{2a}=-\dfrac62=-3$. D'ailleurs $x^2+6x+9=(x+3)^2$."><span>une&nbsp;: <span class="m">x=-3</span></span></button>
           <button type="button" data-v="non" data-r="$-\dfrac{b}{2a}=-\dfrac{6}{2}=-3$ : attention au signe."><span>une&nbsp;: <span class="m">x=3</span></span></button>
@@ -481,10 +481,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="etape">
       <div class="md">x^2+x+1=0</div>
       <div class="qcm">
-        <p class="question">Combien de solutions réelles&nbsp;?</p>
+        <p class="question">Combien de solutions réelles a cette équation&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="non" data-r="$\Delta=1-4=-3<0$."><span>deux</span></button>
-          <button type="button" data-v="ok" data-r="Oui : $\Delta=1^2-4\times1\times1=-3<0$. On ne calcule pas $\sqrt{-3}$ dans $\R$."><span>aucune</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $\Delta=1^2-4\times1\times1=-3<0$. Dans $\R$, la racine d'un nombre négatif n'existe pas."><span>aucune</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -493,12 +493,12 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div data-rappel-equation>
-    <p>L'étape 1, «&nbsp;tout ramener d'un côté&nbsp;», c'est appliquer la même opération aux deux membres&nbsp;:</p>
+    <p>À l'étape 1, on met tout du même côté. Pour cela, on fait la même opération sur les deux membres&nbsp;:</p>
     <div class="md">\begin{aligned} & 2x^2-4x\op{-1}=1\op{-1} \\ \iff{}& 2x^2-4x-1=0 \end{aligned}</div>
-    <p>Erreur classique&nbsp;: lire <span class="m">c=1</span> dans <span class="m">2x^2-4x=1</span>. Le 1 est dans l'autre membre&nbsp;: une fois ramené à gauche, <span class="m">c=-1</span>.</p>
+    <p>Erreur fréquente&nbsp;: croire que <span class="m">c=1</span> dans <span class="m">2x^2-4x=1</span>. Le 1 est dans le membre de droite. Quand on met tout à gauche, on obtient <span class="m">c=-1</span>.</p>
   </div>
 
-  <div class="encadre attention"><p><strong>Un coefficient qui dépend d'une lettre</strong> (exercice 23)&nbsp;: dans <span class="m">mx^2+\ldots=0</span>, traitez d'abord à part le cas <span class="m">m=0</span>, où l'équation n'est plus du second degré. On ne divise jamais par une expression qui peut être nulle.</p></div>
+  <div class="encadre attention"><p><strong>Un coefficient qui dépend d'une lettre</strong> (exercice 23)&nbsp;: dans <span class="m">mx^2+\ldots=0</span>, commencez par le cas <span class="m">m=0</span>. Dans ce cas, il n'y a plus de <span class="m">x^2</span>&nbsp;: ce n'est plus une équation du second degré. Rappel&nbsp;: on ne divise jamais par une expression qui peut être égale à zéro.</p></div>
 </section>
 
 <!-- =============== 4. PIÈGES =============== -->
@@ -510,15 +510,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="copie">
       <div class="titre">Copie A · Résoudre <span class="m">-x^2+4x+5=0</span></div>
       <button type="button" class="ligne" data-faux="Le coefficient de $x^2$ est $-1$ : $a=-1$. Alors $\Delta=16+20=36$, deux solutions ($-1$ et $5$)."><span class="m">a=1,\ b=4,\ c=5</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">\Delta=16-20=-4</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant.">pas de solution réelle</button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\Delta=16-20=-4</span></button>
+      <button type="button" class="ligne" data-r="Avec un discriminant négatif, cette conclusion est juste. Mais la valeur du discriminant est fausse : l&#x27;erreur est plus haut.">pas de solution réelle</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Résoudre <span class="m">x^2-4x+3=0</span></div>
       <button type="button" class="ligne" data-r="Juste."><span class="m">a=1,\ b=-4,\ c=3</span></button>
       <button type="button" class="ligne" data-faux="$b^2=(-4)^2=16$, pas $-16$ : $\Delta=16-12=4$."><span class="m">\Delta=-4^2-4\times1\times3=-28</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant.">pas de solution réelle</button>
+      <button type="button" class="ligne" data-r="Avec un discriminant négatif, cette conclusion est juste. Mais la valeur du discriminant est fausse : l&#x27;erreur est plus haut.">pas de solution réelle</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
@@ -535,7 +535,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="16 et 22">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Coefficients, discriminant, nombre de solutions, puis les solutions.</p>
+  <p>Trouvez les coefficients, calculez le discriminant, donnez le nombre de solutions, puis calculez les solutions.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -545,10 +545,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Forme <span class="m">ax^2+bx+c=0</span>&nbsp;; coefficients lus avec leurs signes.</li>
+      <li>Écrire l'équation sous la forme <span class="m">ax^2+bx+c=0</span>, puis lire les coefficients avec leurs signes.</li>
       <li><span class="m">\Delta=b^2-4ac</span>&nbsp;; <span class="m">b^2\geq0</span> toujours.</li>
       <li><span class="m">\Delta>0</span>&nbsp;: deux solutions <span class="m">\dfrac{-b\pm\sqrt\Delta}{2a}</span>&nbsp;; <span class="m">\Delta=0</span>&nbsp;: <span class="m">-\dfrac{b}{2a}</span>&nbsp;; <span class="m">\Delta&lt;0</span>&nbsp;: aucune.</li>
-      <li>Une factorisation visible va plus vite que <span class="m">\Delta</span>.</li>
+      <li>Si on voit une factorisation, on va plus vite sans calculer <span class="m">\Delta</span>.</li>
       <li>Vérifier en remplaçant.</li>
     </ol>
   </div>
@@ -691,7 +691,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -760,7 +760,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -845,7 +845,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -998,7 +998,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1043,12 +1043,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1417,9 +1417,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1550,10 +1550,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1731,7 +1731,7 @@ const Rp = p => p * (120 - 4 * p);
     $("#v-t").textContent = fr(T, 0) + " €";
     mes.innerHTML = avecMaths(`$-4p^2+120p-${T}=0$ : $\\Delta=120^2-4\\times(-4)\\times(-${T})=${nt(D)}$. `) +
       (D > 0 ? `<strong>Deux prix</strong> donnent ${fr(T, 0)}&nbsp;€&nbsp;: ${sols.every(p => egaux(p, Math.round(p * 100) / 100)) ? "" : "environ "}${sols.map(p => (Number.isInteger(arrondi(p)) ? fr(p, 0) : p.toFixed(2).replace(".", ",")) + "&nbsp;€").join(" et ")}.`
-       : D === 0 ? "<strong>Un seul prix</strong>, 15&nbsp;€&nbsp;: c'est le sommet, la recette maximale."
+       : D === 0 ? "<strong>Un seul prix</strong>, 15&nbsp;€&nbsp;: c'est le sommet de la courbe, donc la recette la plus élevée possible."
        : "<strong>Aucun prix</strong>&nbsp;: la recette ne dépasse jamais 900&nbsp;€.");
   }
   r.addEventListener("input", dessiner); addEventListener("resize", dessiner); dessiner();
@@ -1758,8 +1758,8 @@ function tirerTrinome() {
   const sol = racines.map(val).sort((u, v) => u - v), solTeX = racines.map(([n, d]) => fracTeX(n, d));
   const triOK = `$a=${a},\\ b=${b},\\ c=${c}$`;
   const etapes = [
-    { question: "que valent $a$, $b$, $c$&nbsp;?", choix: triOK, ok: "Oui, avec leurs signes.", indice: "$a$ devant $x^2$, $b$ devant $x$, $c$ seul. Gardez les signes.",
-      faux: [{choix: `$a=${a},\\ b=${-b},\\ c=${c}$`, v: "non", r: "Le signe fait partie du coefficient."}, ...(a !== c ? [{choix: `$a=${c},\\ b=${b},\\ c=${a}$`, v: "non", r: "$a$ est le coefficient de $x^2$, $c$ le terme constant."}] : [])],
+    { question: "que valent $a$, $b$, $c$&nbsp;?", choix: triOK, ok: "Oui, avec leurs signes.", indice: "$a$ est devant $x^2$, $b$ est devant $x$ et $c$ est tout seul. Gardez les signes.",
+      faux: [{choix: `$a=${a},\\ b=${-b},\\ c=${c}$`, v: "non", r: "Le signe fait partie du coefficient."}, ...(a !== c ? [{choix: `$a=${c},\\ b=${b},\\ c=${a}$`, v: "non", r: "$a$ est le nombre devant $x^2$ et $c$ est le nombre tout seul."}] : [])],
       ligne: `a=${a},\\ b=${b},\\ c=${c}`, lien: "\\quad" },
     { question: "combien vaut $\\Delta=b^2-4ac$&nbsp;?", choix: `$\\Delta=${D}$`, ok: `Oui : $${nt(b, true)}^2-4\\times${nt(a, true)}\\times${nt(c, true)}=${b * b}${sg(-4 * a * c)}=${D}$.`, indice: "Attention : $b^2$ est toujours positif.",
       faux: [-b * b - 4 * a * c, b * b + 4 * a * c].filter((v, i, t) => v !== D && t.indexOf(v) === i).map(v => ({choix: `$\\Delta=${v}$`, v: "non", r: v === -b * b - 4 * a * c ? `$b^2=${nt(b, true)}^2=${b * b}$ est positif.` : "C'est $-4ac$, pas $+4ac$."})),
@@ -1769,7 +1769,7 @@ function tirerTrinome() {
       ligne: D > 0 ? `\\text{deux solutions, } \\sqrt\\Delta=${s}` : D === 0 ? "\\text{une solution : } -\\tfrac{b}{2a}" : "\\text{aucune solution réelle}", lien: "\\quad" }];
   if (etapes[1].faux.length === 0) etapes[1].faux.push({choix: `$\\Delta=${D + 2}$`, v: "non", r: "Refaites le calcul."});
   let options;
-  if (cas === "aucune") options = [{choix: "$S=\\varnothing$", v: "ok", r: "Oui : pas de racine carrée d'un négatif dans $\\R$.", sol: []},
+  if (cas === "aucune") options = [{choix: "$S=\\varnothing$", v: "ok", r: "Oui : dans $\\R$, la racine carrée d'un nombre négatif n'existe pas.", sol: []},
     {choix: `$S=${ens(fracTeX(-b, 2 * a))}$`, v: "non", r: "$\\Delta<0$ : aucune solution réelle.", sol: [-b / (2 * a)]}];
   else if (cas === "une") options = [{choix: `$S=${ens(solTeX[0])}$`, v: "ok", r: "Oui : $-\\dfrac{b}{2a}$.", sol},
     {choix: `$S=${ens(fracTeX(b, 2 * a))}$`, v: "non", r: "Attention au signe : $-\\dfrac{b}{2a}$.", sol: [b / (2 * a)]}, {choix: "$S=\\varnothing$", v: "non", r: "$\\Delta=0$ : une solution.", sol: []}];
@@ -1800,8 +1800,8 @@ const QCM = [
     if (Math.abs(a) === 1 || a === c || b === c || a === b || a === -c || b === -b) return QCM[0]();
     return { enonce: `Dans $${trinomeQ(a, b, c)}=0$, les coefficients sont&nbsp;:`,
       choix: [{t: `$a=${a},\\ b=${b},\\ c=${c}$`, ok: true}, {t: `$a=${Math.abs(a)},\\ b=${Math.abs(b)},\\ c=${Math.abs(c)}$`, r: "Le signe fait partie du coefficient."},
-        {t: `$a=${c},\\ b=${b},\\ c=${a}$`, r: "$a$ est le coefficient de $x^2$, $c$ le terme constant."}, {t: `$a=${a},\\ b=${-b},\\ c=${c}$`, r: "Le signe devant $x$ appartient à $b$."}],
-      corr: `<p>$a=${a}$ (devant $x^2$), $b=${b}$ (devant $x$), $c=${c}$ (constante), avec leurs signes.</p>` }; },
+        {t: `$a=${c},\\ b=${b},\\ c=${a}$`, r: "$a$ est le nombre devant $x^2$ et $c$ est le nombre tout seul."}, {t: `$a=${a},\\ b=${-b},\\ c=${c}$`, r: "Le signe devant $x$ appartient à $b$."}],
+      corr: `<p>$a=${a}$ (devant $x^2$), $b=${b}$ (devant $x$), $c=${c}$ (sans $x$), avec leurs signes.</p>` }; },
   () => { const a = nonNul(-4, 4), b = nonNul(-9, 9), c = nonNul(-9, 9), D = b * b - 4 * a * c;
     return qValeur({enonce: `Pour $${trinomeQ(a, b, c)}=0$, combien vaut $\\Delta$&nbsp;?`, juste: D, calcul: Math.pow(b, 2) - 4 * a * c,
       faux: [{v: -b * b - 4 * a * c, r: `$b^2=${nt(b, true)}^2=${b * b}$ : un carré est positif.`}, {v: b * b + 4 * a * c, r: "C'est $b^2-4ac$ : attention au signe de $4ac$."}, {v: b - 4 * a * c, r: "C'est $b^2$, le carré de $b$."}],
@@ -1827,19 +1827,19 @@ const QCM = [
       corr: `<p>$\\Delta=${4 * r * r}-${4 * r * r}=0$ : une solution, $x=-\\frac{b}{2a}=${r}$. D'ailleurs le trinôme vaut $(x${sg(-r)})^2$.</p>`,
       controle: () => r * r - 2 * r * r + r * r === 0 ? [] : ["faux"] }; },
   () => { const a = alea(2, 5), b = nonNul(-7, 7), k = nonNul(-9, 9);
-    return { enonce: `Avant de calculer $\\Delta$, on ramène $${trinomeQ(a, b, 0)}=${k}$ à la forme $ax^2+bx+c=0$. On obtient&nbsp;:`,
-      choix: [{t: `$${trinomeQ(a, b, -k)}=0$, donc $c=${-k}$`, ok: true}, {t: `$${trinomeQ(a, b, k)}=0$, donc $c=${k}$`, r: `On applique $\\fct{z${sg(-k)}}$ aux <strong>deux</strong> membres : le $${k}$ change de membre en devenant $${-k}$.`},
-        {t: `$${trinomeQ(a, b, 0)}=0$, donc $c=0$`, r: `Le $${k}$ ne disparaît pas : il faut le retrancher des deux côtés.`}],
+    return { enonce: `Avant de calculer $\\Delta$, on écrit $${trinomeQ(a, b, 0)}=${k}$ sous la forme $ax^2+bx+c=0$. On obtient&nbsp;:`,
+      choix: [{t: `$${trinomeQ(a, b, -k)}=0$, donc $c=${-k}$`, ok: true}, {t: `$${trinomeQ(a, b, k)}=0$, donc $c=${k}$`, r: `On applique $\\fct{z${sg(-k)}}$ aux <strong>deux</strong> membres : à gauche, on obtient $${-k}$, pas $${k}$.`},
+        {t: `$${trinomeQ(a, b, 0)}=0$, donc $c=0$`, r: `Le $${k}$ ne disparaît pas : il faut le soustraire des deux côtés.`}],
       corr: `$$${trinomeQ(a, b, 0)}\\op{${sg(-k)}}=${k}\\op{${sg(-k)}} \\iff ${trinomeQ(a, b, -k)}=0$$<p>Donc $a=${a}$, $b=${b}$, $c=${-k}$.</p>` }; },
   () => { const m = alea(2, 6), n = nonNul(-9, 9);
     return { enonce: `Résolvez $${trinomeQ(m, -n, 0)}=0$.`,
       choix: [{t: ensQ(["0", fracTeX(n, m)].sort()), ok: true}, {t: ensQ([fracTeX(n, m)]), r: "Diviser par $x$ fait perdre la solution $0$ : on factorise."},
-        {t: ensQ(["0", fracTeX(-n, m)].sort()), r: `$x(${m}x${sg(-n)})=0$ : le second facteur s'annule pour $x=${fracTeX(n, m)}$.`}],
+        {t: ensQ(["0", fracTeX(-n, m)].sort()), r: `$x(${m}x${sg(-n)})=0$ : le second facteur est nul si $x=${fracTeX(n, m)}$.`}],
       corr: `<p>Facteur commun : $x(${m}x${sg(-n)})=0$, donc $x=0$ ou $${m}x${sg(-n)}=0\\iff x=${fracTeX(n, m)}$.</p>`,
       controle: () => egaux(m * (n / m) ** 2 - n * (n / m), 0) ? [] : ["faux"] }; },
   () => { const B = choisir([2, 4, 5]); let p1, p2; do { p1 = alea(4, 15); p2 = alea(4, 25); } while (p1 >= p2);
     const A = B * (p1 + p2), T = B * p1 * p2;
-    return { enonce: `Au prix $p$, une boutique vend $${A}-${B}p$ articles ; sa recette est $R(p)=p(${A}-${B}p)$. Quels prix donnent une recette de ${T}&nbsp;€&nbsp;?`,
+    return { enonce: `Une boutique vend un article au prix de $p$ euros. À ce prix, elle vend $${A}-${B}p$ articles. Sa recette est $R(p)=p(${A}-${B}p)$. Quels prix donnent une recette de ${T}&nbsp;€&nbsp;?`,
       choix: [{t: `${p1}&nbsp;€ et ${p2}&nbsp;€`, ok: true}, {t: `${p1}&nbsp;€ seulement`, r: `Vérifiez $R(${p2})=${p2}\\times${A - B * p2}=${T}$.`}, {t: `${-p2}&nbsp;€ et ${-p1}&nbsp;€`, r: "Le numérateur est $-b\\pm\\sqrt\\Delta$ : attention au signe de $-b$."}, {t: "aucun", r: "$\\Delta>0$ : deux solutions."}],
       corr: `<p>$-${B}p^2+${A}p=${T}\\iff -${B}p^2+${A}p-${T}=0$ $(\\fct{z-${T}})$. $\\Delta=${A * A - 4 * B * T}$, d'où $p=${p1}$ ou $p=${p2}$. Vérification : $${p1}\\times${A - B * p1}=${T}$.</p>`,
       controle: () => p1 * (A - B * p1) === T && p2 * (A - B * p2) === T ? [] : ["faux"] }; },

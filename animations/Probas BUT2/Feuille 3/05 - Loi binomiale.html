@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 5 · environ 11 minutes, plus les exercices et le QCM</div>
   <h1>La loi binomiale&nbsp;: compter les succès</h1>
-  <p class="chapeau">On répète plusieurs fois la même épreuve, de façon indépendante, et on compte les succès&nbsp;: clients qui achètent, pièces défectueuses, messages ouverts. C'est la loi la plus utile en gestion.</p>
+  <p class="chapeau">On fait plusieurs fois la même chose. Chaque essai (on dit «&nbsp;épreuve&nbsp;») est un succès ou un échec, et les essais sont indépendants. On compte les succès&nbsp;: par exemple, le nombre de clients qui achètent. Cette loi est très utile en gestion.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Répondre au hasard</h2>
-<p>Un étudiant répond au hasard à 10 questions «&nbsp;vrai ou faux&nbsp;». En moyenne, il aura 5 bonnes réponses.</p>
+<p>Un étudiant répond au hasard à 10 questions «&nbsp;vrai ou faux&nbsp;». En moyenne, il a 5 bonnes réponses.</p>
 <div class="qcm">
-  <p class="question">Quelle est la probabilité qu'il en ait <strong>exactement</strong> 5&nbsp;?</p>
+  <p class="question">Quelle est la probabilité qu'il ait <strong>exactement</strong> 5 bonnes réponses&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="C&#x27;est la probabilité de réussir une question donnée."><span>50&nbsp;%</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 5 est la valeur la plus probable, mais 4 et 6 sont presque aussi fréquentes."><span>Environ 25&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est la probabilité d&#x27;&lt;strong&gt;une&lt;/strong&gt; liste précise de réponses. Il y a 252 listes avec 5 bonnes réponses."><span>Environ 0,1&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la probabilité d&#x27;avoir juste à une seule question."><span>50&nbsp;%</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: 5 est le résultat le plus probable. Mais avoir 4 ou 6 bonnes réponses est presque aussi probable."><span>Environ 25&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la probabilité d&#x27;&lt;strong&gt;une seule&lt;/strong&gt; liste de réponses. Mais il y a 252 listes différentes avec 5 bonnes réponses."><span>Environ 0,1&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,19 +447,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="11">
 <div class="num">2 · L'idée</div>
-<h2>Tous les chemins qui donnent k succès</h2>
-<p>On contacte 4 clients. Chacun accepte (S) avec la probabilité 0,3 ou refuse (E) avec la probabilité 0,7. Choisissez le nombre de succès&nbsp;: voici toutes les listes possibles.</p>
+<h2>Toutes les listes avec k succès</h2>
+<p>On propose une offre à 4 clients. Chaque client accepte avec la probabilité 0,3&nbsp;: c'est un succès (S). Il refuse avec la probabilité 0,7&nbsp;: c'est un échec (E). Choisissez le nombre de succès. La page affiche toutes les listes possibles.</p>
 <div class="scene">
 <div class="puces" id="p-k" role="group"><button type="button" data-k="0">0 succès</button><button type="button" data-k="1">1 succès</button><button type="button" data-k="2">2 succès</button><button type="button" data-k="3">3 succès</button><button type="button" data-k="4">4 succès</button></div>
 <div class="paquets" id="mots"></div>
 <div class="mesure" id="m-mots" aria-live="polite"></div>
 </div>
 <div class="encadre cle">
-<p><span class="m">X\sim\mathcal{B}(n,p)</span>&nbsp;: nombre de succès en <span class="m">n</span> épreuves <strong>identiques et indépendantes</strong>, de probabilité de succès <span class="m">p\text{.}</span></p>
+<p><span class="m">X\sim\mathcal{B}(n,p)</span>&nbsp;: <span class="m">X</span> est le nombre de succès quand on fait <span class="m">n</span> épreuves <strong>identiques et indépendantes</strong>. À chaque épreuve, la probabilité de succès est <span class="m">p\text{.}</span></p>
 <div class="md">\P(X=k)=\binom{n}{k}\,p^k\,(1-p)^{n-k}</div>
 <div class="md">\E(X)=np\qquad\Var(X)=np(1-p)</div>
 </div>
-<p>Réglez maintenant <span class="m">n\text{,}</span> <span class="m">p\text{,}</span> et la question posée.</p>
+<p>Choisissez une question, puis changez <span class="m">n\text{,}</span> <span class="m">p</span> et <span class="m">k</span> avec les curseurs.</p>
 <div class="scene">
 <div class="puces" id="p-q" role="group"><button type="button" data-k="0"><span class="m">X=k</span></button><button type="button" data-k="1"><span class="m">X\le k</span></button><button type="button" data-k="2"><span class="m">X\ge k</span></button></div>
 <svg class="graphe" id="g-bin" role="img" aria-label="Loi binomiale"></svg>
@@ -475,37 +475,37 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>Justifier, puis calculer</h2>
 <div class="encadre">
 <ol>
-<li>Justifier&nbsp;: même épreuve répétée <span class="m">n</span> fois, indépendance, deux issues, <span class="m">X</span> compte les succès.</li>
+<li>Justifier. On répète <span class="m">n</span> fois la même épreuve. Les épreuves sont indépendantes. Chaque épreuve est un succès ou un échec. <span class="m">X</span> compte les succès.</li>
 <li>Donner les paramètres&nbsp;: <span class="m">X\sim\mathcal{B}(n,p)\text{.}</span></li>
-<li>«&nbsp;Exactement <span class="m">k</span>&nbsp;»&nbsp;: la formule.</li>
-<li>«&nbsp;Au moins un&nbsp;»&nbsp;: <span class="m">1-\P(X=0)=1-(1-p)^n\text{.}</span></li>
-<li>«&nbsp;Au plus 2&nbsp;»&nbsp;: <span class="m">\P(X=0)+\P(X=1)+\P(X=2)\text{.}</span></li>
+<li>Pour «&nbsp;exactement <span class="m">k</span>&nbsp;», utiliser la formule de <span class="m">\P(X=k)\text{.}</span></li>
+<li>Pour «&nbsp;au moins un&nbsp;», calculer <span class="m">1-\P(X=0)=1-(1-p)^n\text{.}</span></li>
+<li>Pour «&nbsp;au plus 2&nbsp;», calculer <span class="m">\P(X=0)+\P(X=1)+\P(X=2)\text{.}</span></li>
 </ol>
 </div>
 <h3>Exemple 1 · Un appel aux dons (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une association écrit à 8 donateurs. Chacun répond avec la probabilité 0,25, indépendamment des autres. <span class="m">X</span> est le nombre de réponses.</p>
+<p>Une association demande un don à 8 personnes. Chaque personne répond avec la probabilité 0,25. Les réponses sont indépendantes. <span class="m">X</span> est le nombre de réponses.</p>
 <div class="qcm">
   <p class="question">Quelle est la loi de <span class="m">X</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 8 épreuves identiques et indépendantes, et l&#x27;on compte les succès."><span><span class="m">\mathcal{B}(8\,;0{,}25)</span></span></button>
-    <button type="button" data-v="non" data-r="Dans l&#x27;ordre&nbsp;: nombre d&#x27;épreuves, puis probabilité de succès."><span><span class="m">\mathcal{B}(0{,}25\,;8)</span></span></button>
-    <button type="button" data-v="non" data-r="Le second paramètre est une probabilité."><span><span class="m">\mathcal{B}(8\,;2)</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il y a 8 épreuves identiques et indépendantes. On compte les succès (les réponses)."><span><span class="m">\mathcal{B}(8\,;0{,}25)</span></span></button>
+    <button type="button" data-v="non" data-r="Les deux nombres sont dans le mauvais ordre. On écrit d&#x27;abord le nombre d&#x27;épreuves, puis la probabilité de succès."><span><span class="m">\mathcal{B}(0{,}25\,;8)</span></span></button>
+    <button type="button" data-v="non" data-r="Le second nombre doit être la probabilité de succès. Ici, 2 est le nombre moyen de réponses."><span><span class="m">\mathcal{B}(8\,;2)</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Exactement 2 réponses&nbsp;: <span class="m">\binom{8}{2}=28</span> listes, chacune de probabilité <span class="m">0{,}25^2\times0{,}75^6\text{.}</span></p>
+<p>On cherche la probabilité d'avoir exactement 2 réponses. Il y a <span class="m">\binom{8}{2}=28</span> listes avec 2 succès et 6 échecs. Chaque liste a la probabilité <span class="m">0{,}25^2\times0{,}75^6\text{.}</span></p>
 <div class="md">\begin{aligned}\P(X=2)&amp;=28\times0{,}25^2\times0{,}75^6\\&amp;\approx0{,}3115\end{aligned}</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Probabilité d'avoir au moins une réponse&nbsp;?</p>
+  <p class="question">Quelle est la probabilité d'avoir au moins une réponse&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: le contraire est «&nbsp;aucune réponse&nbsp;»."><span><span class="m">1-0{,}75^8</span></span></button>
-    <button type="button" data-v="non" data-r="$0{,}25^8$ est la probabilité que les 8 répondent."><span><span class="m">1-0{,}25^8</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: le contraire de «&nbsp;au moins une réponse&nbsp;» est «&nbsp;aucune réponse&nbsp;»."><span><span class="m">1-0{,}75^8</span></span></button>
+    <button type="button" data-v="non" data-r="$0{,}25^8$ est la probabilité que les 8 personnes répondent. Il faut la probabilité que personne ne réponde&nbsp;: $0{,}75^8\text{.}$"><span><span class="m">1-0{,}25^8</span></span></button>
     <button type="button" data-v="non" data-r="C&#x27;est la probabilité d&#x27;avoir &lt;strong&gt;exactement&lt;/strong&gt; une réponse."><span><span class="m">8\times0{,}25\times0{,}75^7</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -513,34 +513,34 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="md">1-0{,}75^8\approx0{,}8999</div>
-<p>En moyenne&nbsp;: <span class="m">\E(X)=8\times0{,}25=2</span> réponses, avec <span class="m">\Var(X)=2\times0{,}75=1{,}5</span> et un écart-type d'environ 1,22.</p>
+<p>En moyenne, l'association reçoit <span class="m">\E(X)=8\times0{,}25=2</span> réponses. La variance est <span class="m">\Var(X)=2\times0{,}75=1{,}5\text{.}</span> L'écart-type est donc d'environ 1,22.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Des colis fragiles (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>On expédie 5 colis fragiles. Chacun arrive abîmé avec la probabilité 0,2, indépendamment des autres.</p>
-<div class="saisie" data-reponse="0.3276800000000001" data-ok="Exact&nbsp;: $0{,}8^5=0{,}32768\text{.}$" data-non="Les 5 colis arrivent intacts." data-aide="$0{,}8^5\text{.}$">
-  <p class="question">Probabilité qu'aucun ne soit abîmé&nbsp;? (valeur exacte)</p>
+<p>Un magasin envoie 5 colis fragiles. Chaque colis arrive abîmé avec la probabilité 0,2. Les colis sont indépendants. <span class="m">X</span> est le nombre de colis abîmés.</p>
+<div class="saisie" data-reponse="0.3276800000000001" data-ok="Exact&nbsp;: $0{,}8^5=0{,}32768\text{.}$" data-non="Les 5 colis arrivent en bon état. Pour un colis, cette probabilité est $1-0{,}2=0{,}8\text{.}$" data-aide="$0{,}8^5\text{.}$">
+  <p class="question">Quelle est la probabilité qu'aucun colis ne soit abîmé&nbsp;? (valeur exacte)</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\P(X=0)=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.4096" data-ok="Exact&nbsp;: $5\times0{,}2\times0{,}8^4=0{,}4096\text{.}$" data-non="N&#x27;oubliez pas les 5 places possibles." data-aide="$5\times0{,}2\times0{,}8^4\text{.}$">
-  <p class="question">Probabilité qu'un seul soit abîmé&nbsp;? (valeur exacte)</p>
+<div class="saisie" data-reponse="0.4096" data-ok="Exact&nbsp;: $5\times0{,}2\times0{,}8^4=0{,}4096\text{.}$" data-non="Le colis abîmé peut être le 1er, le 2e, le 3e, le 4e ou le 5e. Il faut donc multiplier par 5." data-aide="$5\times0{,}2\times0{,}8^4\text{.}$">
+  <p class="question">Quelle est la probabilité qu'un seul colis soit abîmé&nbsp;? (valeur exacte)</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">\P(X=1)=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Probabilité qu'au moins 2 soient abîmés&nbsp;?</p>
+  <p class="question">Quelle est la probabilité qu'au moins 2 colis soient abîmés&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: on retire 0 et 1."><span><span class="m">1-0{,}32768-0{,}4096=0{,}26272</span></span></button>
-    <button type="button" data-v="non" data-r="Il faut aussi retirer $\P(X=0)\text{.}$"><span><span class="m">1-0{,}4096=0{,}5904</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est la probabilité que deux colis &lt;strong&gt;précis&lt;/strong&gt; soient abîmés."><span><span class="m">0{,}2^2=0{,}04</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on enlève les cas «&nbsp;0 colis abîmé&nbsp;» et «&nbsp;1 colis abîmé&nbsp;»."><span><span class="m">1-0{,}32768-0{,}4096=0{,}26272</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut aussi enlever $\P(X=0)\text{.}$"><span><span class="m">1-0{,}4096=0{,}5904</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la probabilité que deux colis choisis à l&#x27;avance soient abîmés (par exemple les deux premiers)."><span><span class="m">0{,}2^2=0{,}04</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -548,7 +548,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Additionner deux lois binomiales</h3>
-<p>Si <span class="m">X\sim\mathcal{B}(n,p)</span> et <span class="m">Y\sim\mathcal{B}(m,p)</span> sont indépendantes, avec le <strong>même</strong> <span class="m">p\text{,}</span> alors <span class="m">X+Y\sim\mathcal{B}(n+m,p)</span>&nbsp;: on compte les succès sur <span class="m">n+m</span> épreuves. Exemple&nbsp;: 5 colis lundi et 3 mardi, avec <span class="m">p=0{,}2\text{,}</span> donnent <span class="m">\mathcal{B}(8\,;0{,}2)\text{.}</span></p>
+<p>On prend <span class="m">X\sim\mathcal{B}(n,p)</span> et <span class="m">Y\sim\mathcal{B}(m,p)\text{,}</span> avec le <strong>même</strong> <span class="m">p\text{.}</span> Si <span class="m">X</span> et <span class="m">Y</span> sont indépendantes, alors <span class="m">X+Y\sim\mathcal{B}(n+m,p)\text{.}</span> En tout, il y a <span class="m">n+m</span> épreuves. Par exemple, le magasin envoie 5 colis lundi et 3 colis mardi, avec <span class="m">p=0{,}2\text{.}</span> Le nombre total de colis abîmés suit la loi <span class="m">\mathcal{B}(8\,;0{,}2)\text{.}</span></p>
 </section>
 
 <section class="bloc" id="pieges" data-exercices="11 et 12">
@@ -558,23 +558,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="copies">
 <div class="copie">
   <div class="titre">Copie A · <span class="m">X\sim\mathcal{B}(6\,;0{,}4)</span></div>
-  <button type="button" class="ligne" data-faux="C&#x27;est la probabilité d&#x27;une seule liste. Il y en a $\binom{6}{2}=15$&nbsp;: $\P(X=2)\approx0{,}3110\text{.}$"><span class="m">\P(X=2)=0{,}4^2\times0{,}6^4\approx0{,}0207</span></button>
+  <button type="button" class="ligne" data-faux="C&#x27;est la probabilité d&#x27;une seule liste. Mais il y a $\binom{6}{2}=15$ listes avec 2 succès&nbsp;: $\P(X=2)\approx0{,}3110\text{.}$"><span class="m">\P(X=2)=0{,}4^2\times0{,}6^4\approx0{,}0207</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\E(X)=2{,}4</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X=0)=0{,}6^6\approx0{,}0467</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Même loi, «&nbsp;au moins 2 succès&nbsp;»</div>
-  <button type="button" class="ligne" data-r="Juste.">Contraire&nbsp;: 0 ou 1 succès</button>
-  <button type="button" class="ligne" data-faux="Cela retire aussi la valeur 2. $\P(X\ge2)=1-\P(X\le1)\text{.}$"><span class="m">\P(X\ge2)=1-\P(X\le2)</span></button>
+  <div class="titre">Copie B · Avec la même loi, on cherche la probabilité d'avoir au moins 2 succès</div>
+  <button type="button" class="ligne" data-r="Juste.">Le contraire est «&nbsp;0 ou 1 succès&nbsp;»</button>
+  <button type="button" class="ligne" data-faux="Avec ce calcul, on enlève aussi la valeur 2. Il faut enlever seulement 0 et 1&nbsp;: $\P(X\ge2)=1-\P(X\le1)\text{.}$"><span class="m">\P(X\ge2)=1-\P(X\le2)</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X=1)=6\times0{,}4\times0{,}6^5\approx0{,}1866</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · On prend ensemble 3 dossiers parmi 10, dont 4 incomplets&nbsp;; <span class="m">X</span>&nbsp;: nombre de dossiers incomplets</div>
-  <button type="button" class="ligne" data-r="Juste, pris isolément.">Chaque dossier a 4 chances sur 10 d'être incomplet</button>
-  <button type="button" class="ligne" data-faux="Les tirages ne sont pas indépendants&nbsp;: sans remise, la composition change. On compte avec des combinaisons.">Donc <span class="m">X\sim\mathcal{B}(3\,;0{,}4)</span></button>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">X</span> prend les valeurs 0, 1, 2 ou 3</button>
+  <div class="titre">Copie C · Il y a 10 dossiers, et 4 sont incomplets. On prend 3 dossiers en même temps. <span class="m">X</span> est le nombre de dossiers incomplets parmi ces 3 dossiers</div>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: 4 dossiers sur 10 sont incomplets.">Si on prend un seul dossier, il a 4 chances sur 10 d'être incomplet</button>
+  <button type="button" class="ligne" data-faux="On ne remet pas les dossiers. Si le premier dossier est incomplet, il reste seulement 3 dossiers incomplets sur 9. Les tirages ne sont donc pas indépendants. Il faut compter avec des combinaisons.">Donc <span class="m">X\sim\mathcal{B}(3\,;0{,}4)</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: on prend 3 dossiers."><span class="m">X</span> peut être égal à 0, 1, 2 ou 3</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -583,7 +583,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="10 à 14">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une situation répétée&nbsp;: paramètres, formule, calcul.</p>
+<p>Trouvez la loi et ses paramètres. Écrivez la formule, puis calculez.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -592,11 +592,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">\mathcal{B}(n,p)</span>&nbsp;: <span class="m">n</span> épreuves identiques et indépendantes, on compte les succès.</li>
-<li><span class="m">\P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}</span>&nbsp;: ne pas oublier <span class="m">\binom{n}{k}\text{.}</span></li>
-<li>Au moins un&nbsp;: <span class="m">1-(1-p)^n\text{.}</span> Au moins 2&nbsp;: on retire 0 <strong>et</strong> 1.</li>
+<li><span class="m">\mathcal{B}(n,p)</span>&nbsp;: on fait <span class="m">n</span> épreuves identiques et indépendantes, et on compte les succès.</li>
+<li><span class="m">\P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}</span>. N'oubliez pas <span class="m">\binom{n}{k}\text{.}</span></li>
+<li>Pour «&nbsp;au moins un succès&nbsp;», on calcule <span class="m">1-(1-p)^n\text{.}</span> Pour «&nbsp;au moins 2&nbsp;», on enlève les cas 0 <strong>et</strong> 1.</li>
 <li><span class="m">\E(X)=np</span> et <span class="m">\Var(X)=np(1-p)\text{.}</span></li>
-<li>Tirage sans remise&nbsp;: pas de loi binomiale.</li>
+<li>Si on tire sans remise, ce n'est pas une loi binomiale.</li>
 </ol>
 </div>
 <div class="suite">
@@ -737,7 +737,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -806,7 +806,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -891,7 +891,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1044,7 +1044,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1089,12 +1089,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1463,9 +1463,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1596,10 +1596,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1981,7 +1981,7 @@ const PAGE = "pr3n5";
   function dessiner() {
     const L = combis([0, 1, 2, 3], k).map(c => suiteN(0, 3).map(i => c.includes(i) ? "S" : "E").join(" ")), q = .3 ** k * .7 ** (4 - k), n = L.length;
     $("#mots").innerHTML = L.map(m => `<span class="paquet"><span class="mot">${m}</span></span>`).join(""); $$("#p-k button").forEach((b, i) => b.classList.toggle("choisi", i === k));
-    $("#m-mots").innerHTML = avecMaths(`${n} ${plur(n, "liste")}, car on choisit la place des succès : $\\binom{4}{${k}}=${n}$. Chaque liste a la probabilité $0{,}3^{${k}}\\times0{,}7^{${4 - k}}=${p4(q, 6)}$.`) + tex(`\\P(X=${k})=${n}\\times${p4(q, 6)}=${p4(n * q, 6)}`, true);
+    $("#m-mots").innerHTML = avecMaths(`On choisit la place des succès dans la liste. Il y a donc $\\binom{4}{${k}}=${n}$ ${plur(n, "liste")}. Chaque liste a la probabilité $0{,}3^{${k}}\\times0{,}7^{${4 - k}}=${p4(q, 6)}$.`) + tex(`\\P(X=${k})=${n}\\times${p4(q, 6)}=${p4(n * q, 6)}`, true);
   }
   $$("#p-k button").forEach((b, i) => b.addEventListener("click", () => { k = i; dessiner(); })); dessiner();
 })();
@@ -1992,45 +1992,45 @@ const PAGE = "pr3n5";
     const n = +rn.value, p = +rp.value; rk.max = n; const k = Math.min(+rk.value, n); $("#v-r-n").textContent = n; $("#v-r-p").textContent = fr(p); $("#v-r-k").textContent = k;
     const ok = [i => i === k, i => i <= k, i => i >= k][m], x = suiteN(0, n), P = x.map(i => pBin(n, p, i)), T = x.reduce((s, i) => s + (ok(i) ? P[i] : 0), 0);
     barresP($("#g-bin"), {x, p: P, coul: i => ok(i) ? "inc" : "op", nomX: "succès"}); $$("#p-q button").forEach((b, i) => b.classList.toggle("choisi", i === m));
-    $("#m-bin").innerHTML = avecMaths(`$\\P(X${["=", "\\le", "\\ge"][m]}${k})${eg(T)}$. En moyenne $np=${p4(n * p)}$, écart-type $${Math.sqrt(n * p * (1 - p)) ? eg(Math.sqrt(n * p * (1 - p)), 2) : "=0"}$.`.replace("écart-type $=", "écart-type $\\sigma=").replace("écart-type $\\approx", "écart-type $\\sigma\\approx"));
+    $("#m-bin").innerHTML = avecMaths(`$\\P(X${["=", "\\le", "\\ge"][m]}${k})${eg(T)}$. L'espérance est $np=${p4(n * p)}$ et l'écart-type est $\\sigma${eg(Math.sqrt(n * p * (1 - p)), 2)}$.`);
   }
   $$("#p-q button").forEach((b, i) => b.addEventListener("click", () => { m = i; dessiner(); })); [rn, rp, rk].forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
 })();
 
 /* ================= Générateur ================= */
-const CTX = [["Un commercial visite", "clients. Chacun passe commande", "commande"], ["Une usine contrôle", "pièces. Chacune est défectueuse", "pièce défectueuse"], ["Un site envoie", "messages. Chacun est ouvert", "message ouvert"], ["Une agence publie", "annonces. Chacune trouve preneur en un mois", "annonce vendue"]];
+const CTX = [["Un commercial visite", "clients. Chaque client passe une commande", "commande", "Les clients sont indépendants"], ["Une usine contrôle", "pièces. Chaque pièce est défectueuse", "pièce défectueuse", "Les pièces sont indépendantes"], ["Un site envoie", "messages. Chaque message est ouvert", "message ouvert", "Les messages sont indépendants"], ["Une agence met en vente", "appartements. Chaque appartement est vendu en moins d'un mois", "appartement vendu", "Les ventes sont indépendantes"]];
 const pluC = (k, s) => k > 1 ? s.split(" ").map(m => m + "s").join(" ") : s;
 const parListes = (n, p, f) => { let s = 0; for (let b = 0; b < 1 << n; b++) { let k = 0; for (let i = 0; i < n; i++) k += b >> i & 1; if (f(k)) s += p ** k * (1 - p) ** (n - k); } return s; }; // toutes les listes
 const parBin = () => { const S = choisir(CTX); return {n: alea(4, 10), p: choisir(/^pièce/.test(S[2]) ? [.1, .15, .2] : [.1, .15, .2, .3, .4, .6]), S}; }; // peu de pièces défectueuses
 function tirerBin() {
-  const {n, p, S} = parBin(), q = rond(1 - p), type = alea(0, 2), C = `${S[0]} ${n} ${S[1]} avec la probabilité ${fr(p)}, indépendamment des autres. $X$ compte les succès.<br>`, e = /^(commande|pièce|annonce)/.test(S[2]) ? "e" : "";
-  const e1 = pas("quelle est la loi de $X$ ?", [`$\\mathcal{B}(${n}\\,;${p4(p)})$`, "Oui : épreuves identiques et indépendantes, on compte les succès."], "$\\mathcal{B}(n,p)$ : nombre d'épreuves, probabilité de succès.", [[`$\\mathcal{B}(${n}\\,;${p4(q)})$`, "Le succès est l'événement que l'on compte."], [`$\\mathcal{P}(${p4(n * p)})$`, "Le nombre d'épreuves est fixé : loi binomiale."]], `X\\sim\\mathcal{B}(${n}\\,;${p4(p)})`, "\\text{Loi}");
+  const {n, p, S} = parBin(), q = rond(1 - p), type = alea(0, 2), C = `${S[0]} ${n} ${S[1]} avec la probabilité ${fr(p)}. ${S[3]}. $X$ est le nombre ${/^a/.test(S[2]) ? "d'" : "de "}${pluC(2, S[2])}.<br>`, e = /^(commande|pièce)/.test(S[2]) ? "e" : "";
+  const e1 = pas("quelle est la loi de $X$ ?", [`$\\mathcal{B}(${n}\\,;${p4(p)})$`, "Oui : les épreuves sont identiques et indépendantes, et on compte les succès."], "Dans $\\mathcal{B}(n,p)$, on écrit d'abord le nombre d'épreuves, puis la probabilité de succès.", [[`$\\mathcal{B}(${n}\\,;${p4(q)})$`, "C'est la probabilité d'un échec. Il faut la probabilité d'un succès : l'événement que $X$ compte."], [`$\\mathcal{P}(${p4(n * p)})$`, "On connaît le nombre d'épreuves : c'est une loi binomiale."]], `X\\sim\\mathcal{B}(${n}\\,;${p4(p)})`, "\\text{Loi}");
   if (type === 0) { const k = alea(1, Math.min(4, n - 1)), val = pBin(n, p, k);
-    return { consigne: C + `Probabilité d'obtenir <strong>exactement ${k}</strong> ${pluC(k, S[2])} ?`, empile: true, depart: `\\P(X=${k})=\\ ?`, brut: {val, calc: parListes(n, p, j => j === k)},
-      etapes: [e1, pas("quelle formule ?", [`$${bin(n, k)}\\times${p4(p)}^{${k}}\\times${p4(q)}^{${n - k}}$`, "Oui."], `${k} succès, ${n - k} ${plur(n - k, "échec")}, et le nombre de listes.`, [[`$${p4(p)}^{${k}}\\times${p4(q)}^{${n - k}}$`, "C'est la probabilité d'une seule liste."], [`$${bin(n, k)}\\times${p4(p)}^{${k}}$`, "Il manque les échecs."], [`$${bin(n, k)}\\times${p4(p)}^{${n - k}}\\times${p4(q)}^{${k}}$`, "Les exposants sont inversés."]], `\\P(X=${k})=${bin(n, k)}\\,${p4(p)}^{${k}}\\,${p4(q)}^{${n - k}}`, "\\text{Formule}")],
-      final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[val / binom(n, k), `Il manque $\\binom{${n}}{${k}}=${binom(n, k)}$.`], [binom(n, k) * p ** k, "Il manque la probabilité des échecs."], [pBin(n, p, n - k), "Les exposants sont inversés."], [1 - val, "C'est la probabilité du contraire."]])}, verif: `$\\binom{${n}}{${k}}=${binom(n, k)}$ et $\\P(X=${k})${eg(val)}$.` }; }
+    return { consigne: C + `Quelle est la probabilité d'avoir <strong>exactement ${k}</strong> ${pluC(k, S[2])} ?`, empile: true, depart: `\\P(X=${k})=\\ ?`, brut: {val, calc: parListes(n, p, j => j === k)},
+      etapes: [e1, pas("quelle formule faut-il écrire ?", [`$${bin(n, k)}\\times${p4(p)}^{${k}}\\times${p4(q)}^{${n - k}}$`, "Oui."], `Il y a ${k} succès et ${n - k} ${plur(n - k, "échec")}. N'oubliez pas le nombre de listes.`, [[`$${p4(p)}^{${k}}\\times${p4(q)}^{${n - k}}$`, "C'est la probabilité d'une seule liste. Il faut multiplier par le nombre de listes."], [`$${bin(n, k)}\\times${p4(p)}^{${k}}$`, "On a oublié la probabilité des échecs."], [`$${bin(n, k)}\\times${p4(p)}^{${n - k}}\\times${p4(q)}^{${k}}$`, "Les deux exposants sont inversés."]], `\\P(X=${k})=${bin(n, k)}\\,${p4(p)}^{${k}}\\,${p4(q)}^{${n - k}}`, "\\text{Formule}")],
+      final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[val / binom(n, k), `On a oublié de multiplier par $\\binom{${n}}{${k}}=${binom(n, k)}$.`], [binom(n, k) * p ** k, "On a oublié la probabilité des échecs."], [pBin(n, p, n - k), "Les deux exposants sont inversés."], [1 - val, "C'est la probabilité du contraire."]])}, verif: `$\\binom{${n}}{${k}}=${binom(n, k)}$ et $\\P(X=${k})${eg(val)}$.` }; }
   if (type === 1) { const val = 1 - q ** n;
-    return { consigne: C + `Probabilité d'obtenir <strong>au moins un${e}</strong> ${S[2]} ?`, empile: true, depart: "\\P(X\\ge1)=\\ ?", brut: {val, calc: parListes(n, p, j => j >= 1)},
-      etapes: [e1, pas("comment calculer ?", ["$1-\\P(X=0)$", "Oui."], `Le contraire de « au moins un${e} » est « aucun${e} ».`, [["$\\P(X=1)$", `« Au moins un${e} » contient aussi 2, 3…`], ["$1-\\P(X=1)$", `Le contraire est « aucun${e} ».`]], "\\P(X\\ge1)=1-\\P(X=0)", "\\text{Contraire}"), pas("que vaut $\\P(X=0)$ ?", [`$${p4(q)}^{${n}}$`, `Oui : ${n} échecs.`], `Il faut ${n} échecs.`, [[`$${p4(p)}^{${n}}$`, `Ce serait ${n} succès.`], [`$${n}\\times${p4(q)}$`, "Épreuves indépendantes : on multiplie les probabilités."]], `1-${p4(q)}^{${n}}`, "\\text{Échecs}")],
-      final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[1 - val, `C'est la probabilité de n'en obtenir aucun${e}.`], [n * p, "On ne peut pas additionner ces probabilités."], [pBin(n, p, 1), `C'est « exactement un${e} ».`], [1 - p ** n, "Attention à la probabilité d'échec."]])}, verif: `$1-${p4(q)}^{${n}}${eg(val)}$.` }; }
+    return { consigne: C + `Quelle est la probabilité d'avoir <strong>au moins un${e}</strong> ${S[2]} ?`, empile: true, depart: "\\P(X\\ge1)=\\ ?", brut: {val, calc: parListes(n, p, j => j >= 1)},
+      etapes: [e1, pas("comment calculer cette probabilité ?", ["$1-\\P(X=0)$", "Oui : on utilise le contraire."], `Le contraire de « au moins un${e} » est « aucun${e} ».`, [["$\\P(X=1)$", `« Au moins un${e} », c'est aussi 2, 3, etc.`], ["$1-\\P(X=1)$", `Le contraire de « au moins un${e} » est « aucun${e} », pas « exactement un${e} ».`]], "\\P(X\\ge1)=1-\\P(X=0)", "\\text{Contraire}"), pas("que vaut $\\P(X=0)$ ?", [`$${p4(q)}^{${n}}$`, `Oui : il faut ${n} échecs.`], `$X=0$ veut dire qu'il y a ${n} échecs. Quelle est la probabilité d'un échec ?`, [[`$${p4(p)}^{${n}}$`, `C'est la probabilité d'avoir ${n} succès.`], [`$${n}\\times${p4(q)}$`, `Il faut multiplier $${p4(q)}$ par lui-même ${n} fois, donc calculer une puissance.`]], `1-${p4(q)}^{${n}}`, "\\text{Échecs}")],
+      final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[1 - val, `C'est la probabilité du contraire : « aucun${e} ».`], [n * p, "C'est l'espérance, pas une probabilité."], [pBin(n, p, 1), `C'est « exactement un${e} ».`], [1 - p ** n, "Il faut utiliser la probabilité d'un échec, pas celle d'un succès."]])}, verif: `$1-${p4(q)}^{${n}}${eg(val)}$.` }; }
   const val = pBin(n, p, 0) + pBin(n, p, 1), ge = Math.random() < .5, V = ge ? 1 - val : val;
-  return { consigne: C + `Probabilité d'obtenir <strong>${ge ? "au moins 2" : "au plus un" + e}</strong> ${ge ? pluC(2, S[2]) : S[2]} ?`, empile: true, depart: ge ? "\\P(X\\ge2)=\\ ?" : "\\P(X\\le1)=\\ ?", brut: {val: V, calc: parListes(n, p, j => ge ? j >= 2 : j <= 1)},
-    etapes: [e1, ge ? pas("comment calculer ?", ["$1-\\P(X=0)-\\P(X=1)$", "Oui : on retire 0 et 1."], "Quelles valeurs ne conviennent pas ?", [["$1-\\P(X=1)$", "Il faut aussi retirer 0."], ["$1-\\P(X\\le2)$", "La valeur 2 convient : on ne la retire pas."]], "1-\\P(X=0)-\\P(X=1)", "\\text{Contraire}") : pas("comment calculer ?", ["$\\P(X=0)+\\P(X=1)$", "Oui."], "Quelles valeurs conviennent ?", [["$1-\\P(X=1)$", `« Au plus un${e} » : 0 ou 1.`], ["$\\P(X=1)$", "0 convient aussi."]], "\\P(X=0)+\\P(X=1)", "\\text{Valeurs}"),
-      pas("que vaut $\\P(X=1)$ ?", [`$${n}\\times${p4(p)}\\times${p4(q)}^{${n - 1}}$`, `Oui : le succès peut occuper ${n} places.`], `Un succès, ${n - 1} échecs, ${n} places.`, [[`$${p4(p)}\\times${p4(q)}^{${n - 1}}$`, `Il manque les ${n} places possibles.`], [`$${n}\\times${p4(p)}$`, "Il manque les échecs."]], `\\begin{gathered}\\P(X=0)${eg(pBin(n, p, 0))}\\\\\\P(X=1)${eg(pBin(n, p, 1))}\\end{gathered}`, "\\text{Deux termes}")],
-    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(V, [[1 - V, "C'est la probabilité du contraire."], [ge ? 1 - pBin(n, p, 1) : pBin(n, p, 1), "Il manque la valeur 0."], [ge ? pBin(n, p, 2) : pBin(n, p, 0), ge ? "C'est « exactement 2 »." : "Il manque la valeur 1."]])}, verif: `$${ge ? "\\P(X\\ge2)" : "\\P(X\\le1)"}${eg(V)}$.` };
+  return { consigne: C + `Quelle est la probabilité d'avoir <strong>${ge ? "au moins 2" : "au plus un" + e}</strong> ${ge ? pluC(2, S[2]) : S[2]} ?`, empile: true, depart: ge ? "\\P(X\\ge2)=\\ ?" : "\\P(X\\le1)=\\ ?", brut: {val: V, calc: parListes(n, p, j => ge ? j >= 2 : j <= 1)},
+    etapes: [e1, ge ? pas("comment calculer cette probabilité ?", ["$1-\\P(X=0)-\\P(X=1)$", "Oui : on enlève les cas 0 et 1."], "On veut au moins 2. Quelles valeurs de $X$ faut-il enlever ?", [["$1-\\P(X=1)$", "Il faut aussi enlever le cas 0."], ["$1-\\P(X\\le2)$", "Avec ce calcul, on enlève aussi la valeur 2. Mais 2 compte dans « au moins 2 »."]], "1-\\P(X=0)-\\P(X=1)", "\\text{Contraire}") : pas("comment calculer cette probabilité ?", ["$\\P(X=0)+\\P(X=1)$", `Oui : « au plus un${e} », c'est 0 ou 1.`], `On veut « au plus un${e} ». Quelles sont les valeurs possibles de $X$ ?`, [["$1-\\P(X=1)$", `« Au plus un${e} », c'est 0 ou 1. Il faut additionner.`], ["$\\P(X=1)$", "On a oublié le cas 0."]], "\\P(X=0)+\\P(X=1)", "\\text{Valeurs}"),
+      pas("que vaut $\\P(X=1)$ ?", [`$${n}\\times${p4(p)}\\times${p4(q)}^{${n - 1}}$`, `Oui : il y a ${n} places possibles pour le succès.`], `Il y a un succès et ${n - 1} échecs. Le succès peut être à ${n} places différentes.`, [[`$${p4(p)}\\times${p4(q)}^{${n - 1}}$`, `Le succès peut être à ${n} places différentes : il faut multiplier par ${n}.`], [`$${n}\\times${p4(p)}$`, "On a oublié la probabilité des échecs."]], `\\begin{gathered}\\P(X=0)${eg(pBin(n, p, 0))}\\\\\\P(X=1)${eg(pBin(n, p, 1))}\\end{gathered}`, "\\text{Deux termes}")],
+    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(V, [[1 - V, "C'est la probabilité du contraire."], [ge ? 1 - pBin(n, p, 1) : pBin(n, p, 1), "On a oublié le cas 0."], [ge ? pBin(n, p, 2) : pBin(n, p, 0), ge ? "C'est « exactement 2 »." : "On a oublié le cas 1."]])}, verif: `$${ge ? "\\P(X\\ge2)" : "\\P(X\\le1)"}${eg(V)}$.` };
 }
 guide(tirerBin, "les exercices 10 à 14 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {n, p} = parBin(), k = alea(1, 3), v = pBin(n, p, k); return qNum({enonce: `$X\\sim\\mathcal{B}(${n}\\,;${p4(p)})$. Que vaut $\\P(X=${k})$ ?`, juste: v, calcul: parListes(n, p, j => j === k), faux: [[v / binom(n, k), "Il manque le nombre de listes."], [binom(n, k) * p ** k, "Il manque les échecs."], [k / n, "Ce n'est pas une proportion."]], corr: `<p>$${binom(n, k)}\\times${p4(p)}^{${k}}\\times${p4(1 - p)}^{${n - k}}${eg(v)}$.</p>`}); },
-  () => { const {n, p} = parBin(), v = 1 - (1 - p) ** n; return qNum({enonce: `$X\\sim\\mathcal{B}(${n}\\,;${p4(p)})$. Que vaut $\\P(X\\ge1)$ ?`, juste: v, calcul: parListes(n, p, j => j > 0), faux: [[1 - v, "C'est $\\P(X=0)$."], [pBin(n, p, 1), "C'est $\\P(X=1)$."], [1 - p ** n, "$\\P(X=0)=(1-p)^n$."]], corr: `<p>$1-${p4(1 - p)}^{${n}}${eg(v)}$.</p>`}); },
-  () => { const n = choisir([20, 40, 50, 100]), p = choisir([.1, .15, .3]); return qNum({enonce: `Une enquête est envoyée à ${n} clients. Chacun répond avec la probabilité $${p4(p)}$. Nombre moyen de réponses ?`, juste: n * p, calcul: sommeDe(0, n, k => k * Math.exp(Math.log(p) * k + Math.log(1 - p) * (n - k) + sommeDe(1, k, i => Math.log((n - k + i) / i)))), faux: [[n * p * (1 - p), "C'est la variance."], [n * (1 - p), "C'est le nombre moyen de clients qui ne répondent pas."], [n / 2, "La moyenne dépend de $p$."]], corr: `<p>$np=${n}\\times${p4(p)}=${p4(n * p)}$.</p>`}); },
+  () => { const {n, p} = parBin(), k = alea(1, 3), v = pBin(n, p, k); return qNum({enonce: `$X\\sim\\mathcal{B}(${n}\\,;${p4(p)})$. Que vaut $\\P(X=${k})$ ?`, juste: v, calcul: parListes(n, p, j => j === k), faux: [[v / binom(n, k), "C'est la probabilité d'une seule liste. Il faut multiplier par le nombre de listes."], [binom(n, k) * p ** k, "On a oublié la probabilité des échecs."], [k / n, `Il ne faut pas diviser ${k} par ${n}. Il faut utiliser la formule de la loi binomiale.`]], corr: `<p>$${binom(n, k)}\\times${p4(p)}^{${k}}\\times${p4(1 - p)}^{${n - k}}${eg(v)}$.</p>`}); },
+  () => { const {n, p} = parBin(), v = 1 - (1 - p) ** n; return qNum({enonce: `$X\\sim\\mathcal{B}(${n}\\,;${p4(p)})$. Que vaut $\\P(X\\ge1)$ ?`, juste: v, calcul: parListes(n, p, j => j > 0), faux: [[1 - v, "C'est $\\P(X=0)$."], [pBin(n, p, 1), "C'est $\\P(X=1)$."], [1 - p ** n, "Il faut utiliser la probabilité d'un échec : $\\P(X=0)=(1-p)^n$."]], corr: `<p>$1-${p4(1 - p)}^{${n}}${eg(v)}$.</p>`}); },
+  () => { const n = choisir([20, 40, 50, 100]), p = choisir([.1, .15, .3]); return qNum({enonce: `Une entreprise envoie un questionnaire à ${n} clients. Chaque client répond avec la probabilité $${p4(p)}$. Combien de réponses va-t-elle recevoir en moyenne ?`, juste: n * p, calcul: sommeDe(0, n, k => k * Math.exp(Math.log(p) * k + Math.log(1 - p) * (n - k) + sommeDe(1, k, i => Math.log((n - k + i) / i)))), faux: [[n * p * (1 - p), "C'est la variance."], [n * (1 - p), "C'est le nombre moyen de clients qui ne répondent pas."], [n / 2, "Ce n'est pas une chance sur deux. Il faut utiliser la probabilité de l'énoncé."]], corr: `<p>$np=${n}\\times${p4(p)}=${p4(n * p)}$.</p>`}); },
   () => { const n = choisir([10, 20, 50]), p = choisir([.1, .2, .4]); return qNum({enonce: `$X\\sim\\mathcal{B}(${n}\\,;${p4(p)})$. Que vaut $\\Var(X)$ ?`, juste: n * p * (1 - p), calcul: n * (p - p * p), faux: [[n * p, "C'est l'espérance."], [Math.sqrt(n * p * (1 - p)), "C'est l'écart-type."], [p * (1 - p), "C'est la variance d'une seule épreuve."]], corr: `<p>$${n}\\times${p4(p)}\\times${p4(1 - p)}=${p4(n * p * (1 - p))}$.</p>`}); },
-  () => { const k = alea(2, 4); return qTexte(`$X$ suit une loi binomiale. Comment calculer $\\P(X\\ge${k})$ ?`, `$1-\\P(X\\le${k - 1})$`, [[`$1-\\P(X\\le${k})$`, `La valeur ${k} convient : on ne la retire pas.`], [`$1-\\P(X=${k - 1})$`, "Il faut retirer toutes les valeurs inférieures."], [`$\\P(X=${k})$`, `« Au moins ${k} » contient aussi les valeurs supérieures.`]], `<p>Le contraire de « au moins ${k} » est « au plus ${k - 1} ».</p>`); },
-  () => qTexte("Dans quelle situation $X$ suit-elle une loi binomiale ?", "20 clients prennent chacun une garantie avec la même probabilité, indépendamment des autres ; $X$ compte les garanties", [["on prélève ensemble 5 articles dans un carton de 12 ; $X$ compte les articles abîmés", "Sans remise : les prélèvements ne sont pas indépendants."], ["on appelle des clients jusqu'au premier accord ; $X$ compte les appels passés", "Le nombre d'épreuves n'est pas fixé à l'avance."], ["une borne reçoit en moyenne 4 clients par heure ; $X$ compte les clients d'une heure", "Il n'y a pas un nombre fixé d'épreuves."]], "<p>Nombre d'épreuves fixé, épreuves identiques et indépendantes, on compte les succès.</p>"),
-  () => { const a = alea(3, 6), b = alea(4, 8), p = choisir([.2, .4]); return qTexte(`$X\\sim\\mathcal{B}(${a}\\,;${p4(p)})$ et $Y\\sim\\mathcal{B}(${b}\\,;${p4(p)})$ sont indépendantes. Quelle est la loi de $X+Y$ ?`, `$\\mathcal{B}(${a + b}\\,;${p4(p)})$`, [[`$\\mathcal{B}(${a + b}\\,;${p4(2 * p)})$`, "Chaque épreuve garde la même probabilité de succès."], [`$\\mathcal{B}(${a * b}\\,;${p4(p)})$`, "On ajoute les nombres d'épreuves."], [`$\\mathcal{B}(${a + b}\\,;${p4(p * p)})$`, "Chaque épreuve garde la même probabilité de succès."]], `<p>Au total, ${a + b} épreuves indépendantes de même probabilité.</p>`); },
-  () => { const n = alea(4, 8), p = choisir([.7, .8, .9]); const v = p ** n; return qNum({enonce: `Chacun des ${n} salariés d'une équipe est présent avec la probabilité $${p4(p)}$, indépendamment des autres. Probabilité que l'équipe soit au complet ?`, juste: v, calcul: parListes(n, p, j => j === n), faux: [[1 - v, "C'est la probabilité qu'il y ait au moins un absent."], [(1 - p) ** n, "C'est la probabilité que tous soient absents."], [p, "Il faut que tous soient présents à la fois."]], corr: `<p>$${p4(p)}^{${n}}${eg(v)}$.</p>`}); },
+  () => { const k = alea(2, 4); return qTexte(`$X$ suit une loi binomiale. Comment calculer $\\P(X\\ge${k})$ ?`, `$1-\\P(X\\le${k - 1})$`, [[`$1-\\P(X\\le${k})$`, `Avec ce calcul, on enlève aussi la valeur ${k}. Mais ${k} compte dans « au moins ${k} ».`], [`$1-\\P(X=${k - 1})$`, `Il faut enlever toutes les valeurs plus petites que ${k}, pas seulement ${k - 1}.`], [`$\\P(X=${k})$`, `« Au moins ${k} », c'est ${k} ou plus. Ici, on compte seulement ${k}.`]], `<p>Le contraire de « au moins ${k} » est « au plus ${k - 1} ».</p>`); },
+  () => qTexte("Dans quelle situation $X$ suit-elle une loi binomiale ?", "on appelle 20 clients indépendants, qui acceptent avec la même probabilité ; $X$ est le nombre de clients qui acceptent", [["on prend 5 articles en même temps dans un carton de 12 articles ; $X$ est le nombre d'articles abîmés", "On ne remet pas les articles dans le carton. Les tirages ne sont donc pas indépendants."], ["on appelle des clients et on s'arrête quand un client accepte ; $X$ est le nombre d'appels", "On ne sait pas à l'avance combien d'appels on va faire."], ["un magasin reçoit en moyenne 4 clients par heure ; $X$ est le nombre de clients en une heure", "Il n'y a pas de nombre d'épreuves. On connaît seulement une moyenne."]], "<p>Pour une loi binomiale, on connaît le nombre d'épreuves. Les épreuves sont identiques et indépendantes. On compte les succès.</p>"),
+  () => { const a = alea(3, 6), b = alea(4, 8), p = choisir([.2, .4]); return qTexte(`$X\\sim\\mathcal{B}(${a}\\,;${p4(p)})$ et $Y\\sim\\mathcal{B}(${b}\\,;${p4(p)})$ sont indépendantes. Quelle est la loi de $X+Y$ ?`, `$\\mathcal{B}(${a + b}\\,;${p4(p)})$`, [[`$\\mathcal{B}(${a + b}\\,;${p4(2 * p)})$`, "Il ne faut pas additionner les probabilités. À chaque épreuve, la probabilité de succès reste la même."], [`$\\mathcal{B}(${a * b}\\,;${p4(p)})$`, "Il faut additionner les nombres d'épreuves, pas les multiplier."], [`$\\mathcal{B}(${a + b}\\,;${p4(p * p)})$`, "Il ne faut pas multiplier les probabilités. À chaque épreuve, la probabilité de succès reste la même."]], `<p>En tout, il y a ${a + b} épreuves indépendantes, avec la même probabilité de succès.</p>`); },
+  () => { const n = alea(4, 8), p = choisir([.7, .8, .9]); const v = p ** n; return qNum({enonce: `Dans une équipe, il y a ${n} salariés. Chaque jour, chaque salarié est présent avec la probabilité $${p4(p)}$. Les salariés sont indépendants. Quelle est la probabilité que tous les salariés soient présents ?`, juste: v, calcul: parListes(n, p, j => j === n), faux: [[1 - v, "C'est la probabilité qu'il y ait au moins un absent."], [(1 - p) ** n, "C'est la probabilité que tous les salariés soient absents."], [p, "C'est la probabilité pour un seul salarié. Ici, tous les salariés doivent être présents."]], corr: `<p>$${p4(p)}^{${n}}${eg(v)}$.</p>`}); },
 ]);
 demarrerP();
 </script>

@@ -432,13 +432,13 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Café et voiture</h2>
-<p>Le prix d'un café varie d'une ville à l'autre avec un écart-type de 0,50&nbsp;€, pour une moyenne de 2&nbsp;€. Le prix d'une voiture d'occasion varie avec un écart-type de 500&nbsp;€, pour une moyenne de 10 000&nbsp;€.</p>
+<p>Le prix d'un café change d'une ville à l'autre. L'écart-type est de 0,50&nbsp;€ et la moyenne est de 2&nbsp;€. Le prix d'une voiture d'occasion change aussi. L'écart-type est de 500&nbsp;€ et la moyenne est de 10 000&nbsp;€.</p>
 <div class="qcm">
-  <p class="question">Quel prix varie le plus, par rapport à sa valeur&nbsp;?</p>
+  <p class="question">Par rapport à sa moyenne, quel prix varie le plus&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 25&nbsp;% pour le café, contre 5&nbsp;% pour la voiture."><span>celui du café&nbsp;: l'écart-type représente un quart du prix moyen</span></button>
-    <button type="button" data-v="bof" data-r="C'est vrai en euros. Mais 500&nbsp;€ pèsent peu dans un prix de 10 000&nbsp;€."><span>celui de la voiture&nbsp;: 500&nbsp;€ est bien plus que 0,50&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="On le peut, avec un indicateur sans unité."><span>on ne peut pas comparer un café et une voiture</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: l'écart-type est égal à 25&nbsp;% de la moyenne pour le café, et à 5&nbsp;% de la moyenne pour la voiture."><span>celui du café&nbsp;: l'écart-type représente un quart du prix moyen</span></button>
+    <button type="button" data-v="bof" data-r="C'est vrai en euros. Mais 500&nbsp;€, c'est peu pour un prix de 10 000&nbsp;€."><span>celui de la voiture&nbsp;: 500&nbsp;€ est bien plus que 0,50&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="On peut les comparer, avec un nombre sans unité&nbsp;: l'écart-type divisé par la moyenne."><span>on ne peut pas comparer un café et une voiture</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -446,25 +446,25 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>L'écart-type rapporté à la moyenne</h2>
-<p>Voici trois prix&nbsp;: 8, 10 et 12. Changez d'unité, ou ajoutez un montant fixe à chaque prix. Observez les deux indicateurs.</p>
+<h2>L'écart-type divisé par la moyenne</h2>
+<p>Voici trois prix&nbsp;: 8, 10 et 12. Changez d'unité, ou ajoutez un montant fixe à chaque prix. Observez l'écart-type <span class="m">\sigma</span> et le coefficient de variation <span class="m">c_V\text{.}</span></p>
 <div class="scene">
 <div class="puces" id="p-cv"><button type="button">Prix de départ</button><button type="button">En centimes (× 100)</button><button type="button">Tous les prix doublés</button><button type="button">Frais fixes&nbsp;: + 10</button><button type="button">Frais fixes&nbsp;: + 90</button></div>
 <svg class="graphe" id="g-cv" role="img" aria-label="Les trois prix et l'écart-type"></svg>
 <div class="mesure" id="m-cv" aria-live="polite"></div>
 </div>
 <div class="qcm">
-  <p class="question">On exprime les prix en centimes au lieu d'euros. Que devient <span class="m">c_V</span>&nbsp;?</p>
+  <p class="question">On écrit les prix en centimes, et plus en euros. Que devient <span class="m">c_V</span>&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: la moyenne et l'écart-type sont tous les deux multipliés par 100."><span>il ne change pas</span></button>
-    <button type="button" data-v="non" data-r="C'est le cas de l'écart-type, mais aussi de la moyenne."><span>il est multiplié par 100</span></button>
-    <button type="button" data-v="non" data-r="Le numérateur et le dénominateur changent ensemble."><span>il est divisé par 100</span></button>
+    <button type="button" data-v="non" data-r="L'écart-type est bien multiplié par 100, mais la moyenne aussi."><span>il est multiplié par 100</span></button>
+    <button type="button" data-v="non" data-r="Le numérateur et le dénominateur sont multipliés par le même nombre."><span>il est divisé par 100</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
 <div class="md">c_V=\frac{\sigma}{\bar X}</div>
-<p>Il s'exprime en pourcentage, sans unité. On l'utilise pour des quantités positives dont le zéro a un sens&nbsp;: prix, durées, effectifs.</p>
+<p>Le coefficient de variation est un pourcentage, sans unité. On l'utilise pour des quantités positives, quand zéro veut vraiment dire «&nbsp;rien&nbsp;»&nbsp;: un prix, une durée, un effectif.</p>
 </div>
 </section>
 
@@ -476,13 +476,13 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <li>Calculer la moyenne et l'écart-type de chaque série.</li>
 <li>Diviser&nbsp;: <span class="m">c_V=\frac\sigma{\bar X}\text{,}</span> avec les valeurs non arrondies.</li>
 <li>Comparer les deux pourcentages.</li>
-<li>Conclure&nbsp;: «&nbsp;par rapport à sa moyenne, la série… varie davantage&nbsp;».</li>
+<li>Conclure&nbsp;: «&nbsp;par rapport à sa moyenne, la série… varie plus que l'autre&nbsp;».</li>
 </ol>
 </div>
 <h3>Exemple 1 · Deux produits (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Ventes hebdomadaires. Stylos&nbsp;: <span class="m">\bar X=400</span> et <span class="m">\sigma=40\text{.}</span> Imprimantes&nbsp;: <span class="m">\bar X=20</span> et <span class="m">\sigma=6\text{.}</span></p>
+<p>Un magasin étudie ses ventes par semaine. Stylos&nbsp;: <span class="m">\bar X=400</span> et <span class="m">\sigma=40\text{.}</span> Imprimantes&nbsp;: <span class="m">\bar X=20</span> et <span class="m">\sigma=6\text{.}</span></p>
 </div>
 <div class="etape">
 <div class="qcm">
@@ -490,7 +490,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui."><span><span class="m">\frac{40}{400}=0{,}1\text{,}</span> soit 10&nbsp;%</span></button>
     <button type="button" data-v="non" data-r="On divise l'écart-type par la moyenne, pas l'inverse."><span><span class="m">\frac{400}{40}=10</span></span></button>
-    <button type="button" data-v="non" data-r="On compare avec un quotient."><span><span class="m">400-40=360</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut faire une division, pas une soustraction."><span><span class="m">400-40=360</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -500,24 +500,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quelle conclusion&nbsp;?</p>
+  <p class="question">Que peut-on conclure&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Elles s'écartent couramment de 30&nbsp;% de la moyenne."><span>les ventes d'imprimantes sont relativement plus irrégulières</span></button>
-    <button type="button" data-v="non" data-r="En nombre d'objets, oui. Mais les niveaux de vente sont très différents."><span>les ventes de stylos sont plus irrégulières, car <span class="m">40&gt;6</span></span></button>
-    <button type="button" data-v="non" data-r="L'écart-type n'est pas une cause."><span>les stylos se vendent mieux grâce à leur écart-type</span></button>
+    <button type="button" data-v="ok" data-r="Oui. L'écart-type est égal à 30&nbsp;% de la moyenne pour les imprimantes, contre 10&nbsp;% pour les stylos."><span>par rapport à la moyenne, les ventes d'imprimantes varient plus</span></button>
+    <button type="button" data-v="non" data-r="L'écart-type est plus grand, mais on vend beaucoup plus de stylos que d'imprimantes. Il faut comparer chaque écart-type à sa moyenne."><span>par rapport à la moyenne, les ventes de stylos varient plus, car <span class="m">40&gt;6</span></span></button>
+    <button type="button" data-v="non" data-r="L'écart-type mesure si les ventes changent beaucoup. Il ne fait pas vendre."><span>les stylos se vendent mieux grâce à leur écart-type</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Pour le responsable des stocks, les imprimantes demandent une marge de sécurité relative plus grande.</p>
+<p>Le responsable des stocks doit donc garder, en proportion, plus d'imprimantes de réserve que de stylos.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Deux équipes (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Équipe A, dossiers traités&nbsp;: 4, 6, 8. Équipe B&nbsp;: <span class="m">\bar X=30</span> et <span class="m">\sigma=3\text{.}</span></p>
+<p>On compte les dossiers traités chaque jour par deux équipes. Équipe A&nbsp;: 4, 6, 8. Équipe B&nbsp;: <span class="m">\bar X=30</span> et <span class="m">\sigma=3\text{.}</span></p>
 <div class="saisie" data-reponse="6" data-ok="Exact." data-non="Additionnez, puis divisez par 3." data-aide="$\frac{18}3\text{.}$">
   <p class="question">Quelle est la moyenne de l'équipe A&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
@@ -533,11 +533,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question"><span class="m">c_V</span> vaut environ 27&nbsp;% pour A et 10&nbsp;% pour B. Que dire&nbsp;?</p>
+  <p class="question"><span class="m">c_V</span> vaut environ 27&nbsp;% pour A et 10&nbsp;% pour B. Que peut-on conclure&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui, même si son écart-type (3) est plus grand que celui de A (1,63)."><span>l'activité de B est relativement plus régulière</span></button>
-    <button type="button" data-v="non" data-r="Le plus petit coefficient indique la plus grande régularité."><span>l'activité de A est relativement plus régulière</span></button>
-    <button type="button" data-v="non" data-r="$c_V$ ne compare pas les niveaux d'activité."><span>B traite 10&nbsp;% de dossiers en plus</span></button>
+    <button type="button" data-v="ok" data-r="Oui, même si son écart-type (3) est plus grand que celui de A (1,63)."><span>par rapport à sa moyenne, l'équipe B est la plus régulière</span></button>
+    <button type="button" data-v="non" data-r="L'équipe la plus régulière est celle qui a le plus petit coefficient."><span>par rapport à sa moyenne, l'équipe A est la plus régulière</span></button>
+    <button type="button" data-v="non" data-r="$c_V$ ne dit pas quelle équipe traite le plus de dossiers."><span>B traite 10&nbsp;% de dossiers en plus</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -555,7 +555,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="titre">Copie A · Loyers&nbsp;: <span class="m">\bar X=800</span>&nbsp;€, <span class="m">\sigma=120</span>&nbsp;€. Salaires&nbsp;: <span class="m">\bar X=2000</span>&nbsp;€, <span class="m">\sigma=200</span>&nbsp;€</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">c_V=\frac{120}{800}=15</span>&nbsp;% pour les loyers</button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">c_V=\frac{200}{2000}=10</span>&nbsp;% pour les salaires</button>
-  <button type="button" class="ligne" data-faux="15&nbsp;% est plus grand que 10&nbsp;%&nbsp;: ce sont les loyers. Les salaires sont plus dispersés en euros seulement.">Les salaires sont plus dispersés en valeur relative</button>
+  <button type="button" class="ligne" data-faux="15&nbsp;% est plus grand que 10&nbsp;%&nbsp;: par rapport à la moyenne, les loyers sont plus dispersés. Les salaires sont plus dispersés en euros seulement.">Par rapport à la moyenne, les salaires sont plus dispersés que les loyers</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
@@ -568,7 +568,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="copie">
   <div class="titre">Copie C · Températures en °C&nbsp;: moyenne 2, écart-type 4</div>
   <button type="button" class="ligne" data-r="Juste.">La variance vaut 16</button>
-  <button type="button" class="ligne" data-faux="Le zéro des degrés Celsius est une convention. En Fahrenheit, le coefficient serait tout autre&nbsp;: il n'a pas de sens ici."><span class="m">c_V=200</span>&nbsp;%&nbsp;: les températures sont extrêmement dispersées</button>
+  <button type="button" class="ligne" data-faux="Zéro degré Celsius ne veut pas dire «&nbsp;pas de température&nbsp;». Avec les degrés Fahrenheit, on trouverait un coefficient très différent. Ici, le coefficient n'a donc pas de sens."><span class="m">c_V=200</span>&nbsp;%&nbsp;: les températures sont extrêmement dispersées</button>
   <button type="button" class="ligne" data-r="Juste.">L'écart-type vaut 4 °C</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -588,15 +588,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="memo">
 <ol>
 <li><span class="m">c_V=\frac\sigma{\bar X}\text{,}</span> en pourcentage, sans unité.</li>
-<li>On l'utilise pour comparer deux séries de niveaux ou d'unités différents.</li>
-<li>Changer d'unité ne le modifie pas. Ajouter une constante le modifie.</li>
-<li>Dispersion absolue <span class="m">\text{(}\sigma\text{)}</span> et dispersion relative <span class="m">\text{(}c_V\text{)}</span> peuvent donner deux classements opposés.</li>
+<li>On l'utilise pour comparer deux séries quand les moyennes ou les unités sont différentes.</li>
+<li>Si on change d'unité, le coefficient ne change pas. Si on ajoute un même nombre à toutes les valeurs, il change.</li>
+<li>Dispersion absolue <span class="m">\text{(}\sigma\text{)}</span> et dispersion relative <span class="m">\text{(}c_V\text{)}</span> ne désignent pas toujours la même série comme la plus dispersée.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 3</b>Exercice 8.</div>
   <div class="carte"><b>Dans le cours</b>Partie IV.3.2.</div>
-  <div class="carte"><b>Notion suivante</b>Regrouper des données en classes et tracer un histogramme.</div>
+  <div class="carte"><b>Notion suivante</b>Regrouper des valeurs en classes et tracer un histogramme.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques pour la gestion · Thibault Caillet</p>
 </section>
@@ -731,7 +731,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -800,7 +800,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -885,7 +885,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1038,7 +1038,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1083,12 +1083,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1457,9 +1457,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1590,10 +1590,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2030,8 +2030,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2129,28 +2129,28 @@ const p2 = v => p4(v, 2), eg2 = v => eg(v, 2), sigP = L => Math.sqrt(sceD(L) / L
 })();
 
 /* ================= Générateur ================= */
-const CTX = [["le café", "la voiture", "€", [2, 4, 5], [5000, 8000, 10000], "prix"], ["le magasin de quartier", "l'hypermarché", "clients", [40, 50, 80], [1000, 2000, 2500], "nombre de clients par heure"], ["la visserie", "les machines", "€", [10, 20, 25], [2000, 4000, 5000], "montant des factures"], ["les colis légers", "les palettes", "kg", [2, 4, 5], [200, 400, 500], "masse"]];
+const CTX = [["le café", "la voiture", "€", [2, 4, 5], [5000, 8000, 10000], "le prix"], ["le magasin de quartier", "l'hypermarché", "clients", [40, 50, 80], [1000, 2000, 2500], "le nombre de clients par heure"], ["les vis", "les machines", "€", [10, 20, 25], [2000, 4000, 5000], "le montant des factures"], ["les colis légers", "les palettes", "kg", [2, 4, 5], [200, 400, 500], "la masse"]];
 function tirerCV() {
   const [a, b, u, A, B, v] = choisir(CTX), m1 = choisir(A), m2 = choisir(B); let c1, c2; do { c1 = choisir([5, 10, 15, 20, 25, 30, 40]); c2 = choisir([5, 10, 15, 20, 25, 30, 40]); } while (c1 === c2);
   const s1 = m1 * c1 / 100, s2 = m2 * c2 / 100, q = c1 > c2, g = q ? a : b, p = q ? b : a;
-  return {consigne: `Pour ${a}, ${v} : moyenne ${fr(m1)} ${u}, écart-type ${fr(s1)} ${u}. Pour ${b} : moyenne ${m2} ${u}, écart-type ${fr(s2)} ${u}. Où la dispersion relative est-elle la plus forte ?`, empile: true, depart: `\\begin{gathered}\\bar X_1=${p2(m1)}\\quad\\sigma_1=${p2(s1)}\\\\ \\bar X_2=${m2}\\quad\\sigma_2=${p2(s2)}\\end{gathered}`, brut: {val: Math.max(c1, c2), calc: 100 * Math.max(s1 / m1, s2 / m2), texte: true},
-    etapes: [pas("quel indicateur faut-il comparer ?", ["le coefficient de variation $\\frac{\\sigma}{\\bar X}$", "Oui : les deux moyennes sont très différentes."], "Les niveaux n'ont rien à voir : il faut un indicateur sans unité.", [["l'écart-type $\\sigma$ seul", "Il dépend du niveau des valeurs."], ["la moyenne $\\bar X$ seule", "Elle ne mesure pas la dispersion."]], "c_V=\\frac{\\sigma}{\\bar X}", "\\text{Indicateur}"),
+  return {consigne: `On étudie ${v}. Pour ${a}, la moyenne est de ${fr(m1)} ${u} et l'écart-type de ${fr(s1)} ${u}. Pour ${b}, la moyenne est de ${m2} ${u} et l'écart-type de ${fr(s2)} ${u}. Où la dispersion relative (par rapport à la moyenne) est-elle la plus forte ?`, empile: true, depart: `\\begin{gathered}\\bar X_1=${p2(m1)}\\quad\\sigma_1=${p2(s1)}\\\\ \\bar X_2=${m2}\\quad\\sigma_2=${p2(s2)}\\end{gathered}`, brut: {val: Math.max(c1, c2), calc: 100 * Math.max(s1 / m1, s2 / m2), texte: true},
+    etapes: [pas("quel indicateur faut-il comparer ?", ["le coefficient de variation $\\frac{\\sigma}{\\bar X}$", "Oui : les deux moyennes sont très différentes."], "Les deux moyennes sont très différentes : il faut diviser chaque écart-type par sa moyenne.", [["l'écart-type $\\sigma$ seul", "Quand les valeurs sont grandes, l'écart-type est souvent grand aussi."], ["la moyenne $\\bar X$ seule", "Elle ne mesure pas la dispersion."]], "c_V=\\frac{\\sigma}{\\bar X}", "\\text{Indicateur}"),
       pas(`quel est le coefficient pour ${a} ?`, [`$\\frac{${p2(s1)}}{${p2(m1)}}=${c1}$ %`, "Oui."], "Écart-type divisé par moyenne.", [[`$\\frac{${p2(m1)}}{${p2(s1)}}${eg2(m1 / s1)}$`, "Le quotient est inversé."], [`$\\frac{${p2(s1)}}{${m2}}${eg(s1 / m2, s1 / m2 < .001 ? 6 : 4)}$`, "Chaque écart-type va avec sa propre moyenne."]], `c_{V,1}=${c1}\\,\\%`, "\\text{Série 1}"),
-      pas(`et pour ${b} ?`, [`$\\frac{${p2(s2)}}{${m2}}=${c2}$ %`, "Oui."], "Même calcul, avec la deuxième série.", [[`$\\frac{${m2}}{${p2(s2)}}${eg2(m2 / s2)}$`, "Le quotient est inversé."], [`$\\frac{${p2(s2)}}{${p2(m1)}}${eg2(s2 / m1)}$`, "Chaque écart-type va avec sa propre moyenne."]], `c_{V,2}=${c2}\\,\\%`, "\\text{Série 2}")],
+      pas(`quel est le coefficient pour ${b} ?`, [`$\\frac{${p2(s2)}}{${m2}}=${c2}$ %`, "Oui."], "Même calcul, avec la deuxième série.", [[`$\\frac{${m2}}{${p2(s2)}}${eg2(m2 / s2)}$`, "Le quotient est inversé."], [`$\\frac{${p2(s2)}}{${p2(m1)}}${eg2(s2 / m1)}$`, "Chaque écart-type va avec sa propre moyenne."]], `c_{V,2}=${c2}\\,\\%`, "\\text{Série 2}")],
     final: {question: "Quelle est la conclusion ?", options: [{choix: `la dispersion relative est plus forte pour ${g}`, v: "ok", r: "Oui."}, {choix: `la dispersion relative est plus forte pour ${p}`, v: "non", r: "Comparez de nouveau les deux pourcentages."}, {choix: "les deux dispersions relatives sont égales", v: "non", r: `${c1} % et ${c2} % sont différents.`}]}, verif: `${Math.max(c1, c2)} % contre ${Math.min(c1, c2)} %.`};
 }
 guide(tirerCV, "l'exercice 8 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const m = choisir([20, 25, 40, 50, 80, 200]), c = choisir([5, 10, 15, 20, 30]), s = m * c / 100; return qNum({enonce: `$\\bar X=${m}$ et $\\sigma=${p2(s)}$. Quel est le coefficient de variation, en % ?`, juste: c, calcul: s / m * 100, d: 2, faux: [[m / s, "Le quotient est inversé."], [s, "C'est l'écart-type."], [s * m / 100, "On divise, on ne multiplie pas."], [100 - c, "Rien à retrancher ici."]], corr: `<p>$\\frac{${p2(s)}}{${m}}=${p4(c / 100)}$, soit ${c} %.</p>`}); },
-  () => { const m = choisir([40, 60, 120, 250]), c = choisir([10, 20, 25]); return qNum({enonce: `Le montant moyen d'un panier est de ${m} € et $c_V=${c}$ %. Quel est l'écart-type ?`, juste: m * c / 100, calcul: m / (100 / c), d: 2, unite: " €", faux: [[c, "C'est le coefficient, en %."], [m / c, "$\\sigma=c_V\\times\\bar X$."], [m + m * c / 100, "Il ne faut pas ajouter la moyenne."]], corr: `<p>$\\sigma=${p4(c / 100)}\\times${m}=${p2(m * c / 100)}$ €.</p>`}); },
+  () => { const m = choisir([20, 25, 40, 50, 80, 200]), c = choisir([5, 10, 15, 20, 30]), s = m * c / 100; return qNum({enonce: `Pour une série, $\\bar X=${m}$ et $\\sigma=${p2(s)}$. Quel est le coefficient de variation, en % ?`, juste: c, calcul: s / m * 100, d: 2, faux: [[m / s, "Le quotient est inversé."], [s, "C'est l'écart-type."], [s * m / 100, "On divise, on ne multiplie pas."], [100 - c, "Il n'y a rien à soustraire ici."]], corr: `<p>$\\frac{${p2(s)}}{${m}}=${p4(c / 100)}$, soit ${c} %.</p>`}); },
+  () => { const m = choisir([40, 60, 120, 250]), c = choisir([10, 20, 25]); return qNum({enonce: `Les clients d'un site dépensent en moyenne ${m} € et $c_V=${c}$ %. Quel est l'écart-type ?`, juste: m * c / 100, calcul: m / (100 / c), d: 2, unite: " €", faux: [[c, "C'est le coefficient, en %."], [m / c, "$\\sigma=c_V\\times\\bar X$."], [m + m * c / 100, "Il ne faut pas ajouter la moyenne."]], corr: `<p>$\\sigma=${p4(c / 100)}\\times${m}=${p2(m * c / 100)}$ €.</p>`}); },
   () => { const L = choisir([[2, 4, 6], [4, 8, 12], [5, 10, 15], [1, 5, 9], [7, 10, 13]]), m = moy(L), s = sigP(L); return qNum({enonce: `Quel est le coefficient de variation de la série ${L.join(", ")}, en % ?`, juste: 100 * s / m, calcul: 100 * Math.sqrt(moy(L.map(v => v * v)) / m / m - 1), d: 1, faux: [[100 * s * s / m, "Il faut l'écart-type, pas la variance."], [100 * m / s, "Le quotient est inversé."], [100 * sdc(L) / m, "Le diviseur est $N$, pas $N-1$."]], corr: `<p>$\\bar X=${m}$, $\\sigma${eg2(s)}$, donc $c_V\\approx${p4(100 * s / m, 1)}$ %.</p>`}); },
-  () => { const k = choisir([100, 1000]); return qTexte(`On multiplie toutes les valeurs d'une série par ${k} (changement d'unité). Que devient $c_V$ ?`, "il ne change pas", [[`il est multiplié par ${k}`, "La moyenne est multipliée aussi."], [`il est divisé par ${k}`, "L'écart-type est multiplié aussi."], [`il est multiplié par $${k}^2$`, "C'est ce qui arrive à la variance."]], "<p>$\\sigma$ et $\\bar X$ sont multipliés par le même nombre : leur quotient ne change pas.</p>"); },
+  () => { const k = choisir([100, 1000]); return qTexte(`On multiplie toutes les valeurs d'une série par ${k} (changement d'unité). Que devient $c_V$ ?`, "il ne change pas", [[`il est multiplié par ${k}`, "La moyenne est multipliée aussi."], [`il est divisé par ${k}`, "L'écart-type est multiplié aussi."], [`il est multiplié par $${k}^2$`, "C'est ce qui arrive à la variance."]], "<p>$\\sigma$ et $\\bar X$ sont multipliés par le même nombre : le résultat de la division ne change pas.</p>"); },
   () => { const m = choisir([10, 20]), s = choisir([2, 4, 5]), k = choisir([10, 30]); return qTexte(`Une série de prix a pour moyenne ${m} € et pour écart-type ${s} €. On ajoute ${k} € de frais fixes à chaque prix. Que se passe-t-il ?`, "$\\sigma$ ne change pas et $c_V$ diminue", [["$\\sigma$ et $c_V$ ne changent pas", "La moyenne augmente, donc le quotient diminue."], ["$\\sigma$ augmente et $c_V$ ne change pas", "Les écarts entre les prix restent les mêmes."], ["$\\sigma$ et $c_V$ augmentent tous les deux", "Les écarts entre les prix restent les mêmes."]], `<p>$c_V$ passe de ${pc(s / m)} à ${pc(s / (m + k))}.</p>`); },
-  () => { const a = choisir([10, 12, 15]), b = a + choisir([10, 15]); return qTexte(`Produit A : $c_V=${a}$ %. Produit B : $c_V=${b}$ %. Pour quel produit la moyenne des ventes est-elle la meilleure prévision ?`, "A, car ses ventes sont relativement plus régulières", [["B, car son coefficient est plus élevé", "Un coefficient élevé signale des ventes irrégulières."], ["A, car il se vend mieux en moyenne", "$c_V$ ne dit rien du niveau des ventes."], ["aucune différence entre les deux produits", "Les coefficients sont nettement différents."]], "<p>Plus $c_V$ est petit, plus les valeurs sont proches de la moyenne en proportion.</p>"); },
-  () => { const s1 = choisir([3, 4]), m1 = 10, s2 = choisir([20, 30]), m2 = 400; return qTexte(`Série 1 : $\\bar X=${m1}$, $\\sigma=${s1}$. Série 2 : $\\bar X=${m2}$, $\\sigma=${s2}$. Quelle phrase est juste ?`, "la série 2 a la plus forte dispersion absolue, la série 1 la plus forte dispersion relative", [["la série 2 a la plus forte dispersion, absolue et relative", `Relatif : ${pc(s1 / m1)} contre ${pc(s2 / m2)}.`], ["la série 1 a la plus forte dispersion, absolue et relative", `Absolu : ${s1} contre ${s2}.`], ["les deux séries ont la même dispersion relative et absolue", "Les deux indicateurs sont différents."]], `<p>Absolu : ${s2} > ${s1}. Relatif : ${pc(s1 / m1)} > ${pc(s2 / m2)}.</p>`); },
-  () => qTexte("Pour laquelle de ces variables le coefficient de variation n'a-t-il pas de sens ?", "la température en degrés Celsius", [["le prix d'un article en euros", "Un prix nul a un sens : le coefficient convient."], ["la durée d'un appel en minutes", "Une durée nulle a un sens : le coefficient convient."], ["le nombre de ventes par jour", "Zéro vente a un sens : le coefficient convient."]], "<p>0 °C ne veut pas dire « absence de température » : le quotient dépendrait de l'échelle choisie.</p>"),
+  () => { const a = choisir([10, 12, 15]), b = a + choisir([10, 15]); return qTexte(`On étudie les ventes de deux produits. Produit A : $c_V=${a}$ %. Produit B : $c_V=${b}$ %. Pour quel produit la moyenne prévoit-elle le mieux les ventes ?`, "A, car ses ventes sont plus proches de la moyenne", [["B, car son coefficient est plus élevé", "Un coefficient élevé veut dire que les ventes changent beaucoup."], ["A, car il se vend mieux en moyenne", "$c_V$ ne dit pas quel produit se vend le mieux."], ["aucune différence entre les deux produits", "Les deux coefficients sont très différents."]], "<p>Plus $c_V$ est petit, plus les valeurs sont proches de la moyenne (en proportion).</p>"); },
+  () => { const s1 = choisir([3, 4]), m1 = 10, s2 = choisir([20, 30]), m2 = 400; return qTexte(`Série 1 : $\\bar X=${m1}$, $\\sigma=${s1}$. Série 2 : $\\bar X=${m2}$, $\\sigma=${s2}$. Quelle phrase est juste ?`, "la série 2 a la plus forte dispersion absolue, la série 1 la plus forte dispersion relative", [["la série 2 a la plus forte dispersion, absolue et relative", `Dispersion relative (par rapport à la moyenne) : ${pc(s1 / m1)} pour la série 1, ${pc(s2 / m2)} pour la série 2.`], ["la série 1 a la plus forte dispersion, absolue et relative", `Dispersion absolue (l'écart-type) : ${s1} pour la série 1, ${s2} pour la série 2.`], ["les deux séries ont la même dispersion relative et absolue", "Les deux indicateurs sont différents."]], `<p>Dispersion absolue ($\\sigma$) : ${s2} > ${s1}. Dispersion relative ($c_V$) : ${pc(s1 / m1)} > ${pc(s2 / m2)}.</p>`); },
+  () => qTexte("Pour laquelle de ces variables le coefficient de variation n'a-t-il pas de sens ?", "la température en degrés Celsius", [["le prix d'un article en euros", "Un prix de zéro veut dire « gratuit » : on peut calculer le coefficient."], ["la durée d'un appel en minutes", "Une durée de zéro a un sens : on peut calculer le coefficient."], ["le nombre de ventes par jour", "Zéro vente veut dire « rien vendu » : on peut calculer le coefficient."]], "<p>0 °C ne veut pas dire « pas de température ». Avec une autre unité (degrés Fahrenheit), le coefficient serait différent.</p>"),
 ]);
 demarrerP();
 </script>

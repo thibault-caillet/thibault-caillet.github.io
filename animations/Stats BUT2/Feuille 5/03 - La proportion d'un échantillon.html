@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 3 · environ 13 minutes, plus les exercices et le QCM</div>
   <h1>La proportion d'un échantillon</h1>
-  <p class="chapeau">Un pourcentage calculé sur quelques cas ne tombe presque jamais juste. Il faut savoir quel écart est normal, et quel écart doit alerter.</p>
+  <p class="chapeau">Quand on calcule un pourcentage sur un échantillon, on ne trouve presque jamais le pourcentage exact de la population. Un petit écart est donc normal. Mais à partir de quand un écart est-il trop grand ?</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Une promesse non tenue ?</h2>
-<p>Un transporteur affirme que 90 % de ses livraisons arrivent à l'heure. Un client en tire 100 au hasard dans l'historique : 86 sont arrivées à l'heure.</p>
+<h2>Le transporteur ment-il ?</h2>
+<p>Un transporteur dit que 90 % de ses livraisons arrivent à l'heure. Un client veut vérifier. Il tire au hasard 100 livraisons déjà faites. Parmi elles, 86 sont arrivées à l'heure.</p>
 <div class="qcm">
-  <p class="question">Le client peut-il accuser le transporteur de mentir ?</p>
+  <p class="question">Le client peut-il dire que le transporteur ment ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Même si la promesse est vraie, on trouve 86 livraisons à l'heure ou moins environ une fois sur dix."><span>Non, un tel écart arrive assez souvent par hasard</span></button>
-    <button type="button" data-v="non" data-r="86 % est le résultat de 100 livraisons. Avec 100 autres, on aurait pu trouver 92 %."><span>Oui, car 86 % est inférieur à 90 %</span></button>
-    <button type="button" data-v="non" data-r="Un échantillon renseigne déjà. Avec 60 livraisons à l'heure sur 100, le client aurait eu raison de se plaindre."><span>On ne peut rien dire sans vérifier toutes les livraisons</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Même si le transporteur dit la vérité, on trouve 86 livraisons à l'heure ou moins un peu plus d'une fois sur dix."><span>Non, un tel écart arrive assez souvent par hasard</span></button>
+    <button type="button" data-v="non" data-r="Le client a trouvé 86 % avec ces 100 livraisons. Avec 100 autres livraisons, il aurait pu trouver 92 %."><span>Oui, car 86 % est inférieur à 90 %</span></button>
+    <button type="button" data-v="non" data-r="Un échantillon donne déjà une information. Avec seulement 60 livraisons à l'heure sur 100, le client aurait eu raison de se plaindre."><span>On ne peut rien dire sans vérifier toutes les livraisons</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Des bâtons et une cloche</h2>
-<p>Dans la population, une proportion $p$ d'individus a une caractéristique. On tire $n$ individus au hasard. Chaque bâton montre la probabilité d'obtenir une certaine proportion dans l'échantillon. Les bâtons jaunes sont ceux qui dépassent $p$ de plus que l'écart choisi.</p>
+<h2>La proportion change d'un échantillon à l'autre</h2>
+<p>Dans la population, une proportion $p$ d'individus a une caractéristique. On tire $n$ individus au hasard. On calcule la proportion dans l'échantillon. Chaque bâton montre la probabilité de trouver une certaine proportion. Avec les curseurs, choisissez $p$, $n$ et un écart. Les bâtons jaunes sont les proportions plus grandes que $p$ + l'écart.</p>
 <div class="scene">
 <svg class="graphe" id="g-prop" role="img" aria-label="Loi de la proportion observée, avec la courbe de la loi normale"></svg>
 <div class="mesure" id="m-prop" aria-live="polite"></div>
@@ -457,22 +457,22 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-e">Écart</label><input id="r-e" type="range" min="1" max="15" step="1" value="5"><b id="v-r-e"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">On garde $p=50\,\%$ et un écart de 5 points. On passe de 100 à 400 individus. Que devient la probabilité de dépasser 55 % ?</p>
+  <p class="question">On garde $p=50\,\%$ et un écart de 5 points. L'échantillon passe de 100 à 400 individus. Comment change la probabilité de trouver plus de 55 % ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : les bâtons se resserrent autour de 50 %. Elle passe d'environ 14 % à 2 %."><span>elle devient beaucoup plus petite</span></button>
+    <button type="button" data-v="ok" data-r="Oui : les bâtons sont plus proches de 50 %. La probabilité passe d'environ 14 % à environ 2 %."><span>elle devient beaucoup plus petite</span></button>
     <button type="button" data-v="non" data-r="Essayez avec les curseurs. Plus l'échantillon est grand, plus la proportion observée est proche de $p$."><span>elle devient quatre fois plus grande</span></button>
-    <button type="button" data-v="non" data-r="$p$ et l'écart ne changent pas, mais la dispersion dépend de $n$."><span>elle ne change pas, car $p$ est la même</span></button>
+    <button type="button" data-v="non" data-r="$p$ et l'écart ne changent pas, mais $n$ change. Avec un grand échantillon, la proportion observée est plus proche de $p$."><span>elle ne change pas, car $p$ est la même</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Proportion observée.</strong> On note $K$ le nombre d'individus de l'échantillon qui ont la caractéristique, et $\hat P=\frac Kn$. Avant le tirage, $\hat P$ dépend du hasard. Elle a pour espérance $p$, et pour écart-type l'<strong>erreur-type</strong> :</p>
+<p><strong>Proportion observée.</strong> On note $K$ le nombre d'individus de l'échantillon qui ont la caractéristique, et $\hat P=\frac Kn$. $\hat P$ dépend du hasard : elle change d'un échantillon à l'autre. Son espérance est $p$. Son écart-type s'appelle l'<strong>erreur-type</strong> :</p>
 <div class="md">\sigma_{\hat P}=\sqrt{\frac{p(1-p)}n}</div>
 <p><strong>Conditions.</strong> Si $np\geq10$ <strong>et</strong> $n(1-p)\geq10$, $\hat P$ suit approximativement une loi normale :</p>
 <div class="md">\hat P\approx\cN\left(p\,,\frac{p(1-p)}n\right)</div>
-<p><strong>Écart courant.</strong> Dans 95 % des échantillons, $\hat P$ se trouve entre $p-1{,}96\,\sigma_{\hat P}$ et $p+1{,}96\,\sigma_{\hat P}$.</p>
+<p><strong>Quels écarts sont courants ?</strong> Dans 95 % des échantillons, $\hat P$ se trouve entre $p-1{,}96\,\sigma_{\hat P}$ et $p+1{,}96\,\sigma_{\hat P}$.</p>
 </div>
-<p><strong>Retour aux livraisons.</strong> Si $p=0{,}9$ et $n=100$, alors $np=90$ et $n(1-p)=10$ : les conditions sont vérifiées, tout juste. L'erreur-type est $\sqrt{\frac{0{,}9\times0{,}1}{100}}=0{,}03$. Dans 95 % des échantillons, la proportion est donc entre 0,841 et 0,959. La valeur 0,86 est dans cet intervalle : elle ne contredit pas la promesse.</p>
+<p><strong>Retour aux livraisons.</strong> Si $p=0{,}9$ et $n=100$, alors $np=90$ et $n(1-p)=10$ : les deux nombres sont au moins égaux à 10, donc les conditions sont vérifiées. L'erreur-type est $\sqrt{\frac{0{,}9\times0{,}1}{100}}=0{,}03$. Dans 95 % des échantillons, la proportion est donc entre 0,841 et 0,959. La valeur 0,86 est dans cet intervalle. Avec ce résultat, on ne peut pas dire que le transporteur ment.</p>
 </section>
 
 <section class="bloc" id="methode" data-exercices="5">
@@ -485,19 +485,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <li><strong>Calculer</strong> l'erreur-type $\sqrt{\frac{p(1-p)}n}$.</li>
 <li><strong>Probabilité</strong> : $z=\frac{\text{valeur}-p}{\text{erreur-type}}$, puis la table.
 <br><strong>Intervalle à 95 %</strong> : $p\pm1{,}96\times\text{erreur-type}$.</li>
-<li><strong>Conclure.</strong> Dans l'intervalle, l'écart est courant. En dehors, le hasard seul l'explique mal.</li>
+<li><strong>Conclure.</strong> Si la proportion observée est dans l'intervalle, l'écart est courant. Si elle est en dehors, le hasard seul explique mal cet écart.</li>
 </ol>
 </div>
 <div data-phi></div>
 <h3>Exemple 1 · L'application d'une banque (guidé)</h3>
-<p>Dans une banque, 80 % des clients utilisent l'application. On tire 256 clients au hasard. On note $\hat P$ la proportion d'utilisateurs parmi eux.</p>
+<p>Dans une banque, 80 % des clients utilisent l'application. On tire 256 clients au hasard. On note $\hat P$ la proportion de clients qui utilisent l'application dans cet échantillon.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
   <p class="question">Que faut-il vérifier pour utiliser une loi normale ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : les deux nombres sont supérieurs à 10."><span>$256\times0{,}8=204{,}8$ et $256\times0{,}2=51{,}2$</span></button>
-    <button type="button" data-v="non" data-r="Pour une proportion, cela ne suffit pas. Avec $p=0{,}01$, on attendrait 2 ou 3 utilisateurs seulement."><span>$256\geq30$, comme pour une moyenne</span></button>
+    <button type="button" data-v="non" data-r="Pour une proportion, cela ne suffit pas. Par exemple, avec $p=0{,}01$, il y aurait seulement 2 ou 3 utilisateurs dans l'échantillon."><span>$256\geq30$, comme pour une moyenne</span></button>
     <button type="button" data-v="non" data-r="Il faut aussi vérifier l'autre groupe, celui des clients qui n'utilisent pas l'application."><span>$256\times0{,}8=204{,}8$ seulement</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -507,35 +507,35 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Quelle est l'erreur-type de $\hat P$ ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : 2,5 points de pourcentage."><span>$\sqrt{\frac{0{,}8\times0{,}2}{256}}=0{,}025$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : l'erreur-type est de 2,5 points de pourcentage."><span>$\sqrt{\frac{0{,}8\times0{,}2}{256}}=0{,}025$</span></button>
     <button type="button" data-v="non" data-r="C'est l'écart-type du <strong>nombre</strong> d'utilisateurs. Pour une proportion, on divise par $n$ sous la racine."><span>$\sqrt{0{,}8\times0{,}2\times256}=6{,}4$</span></button>
-    <button type="button" data-v="non" data-r="C'est la variance : il manque la racine carrée."><span>$\frac{0{,}8\times0{,}2}{256}=0{,}000625$</span></button>
+    <button type="button" data-v="non" data-r="C'est la variance. Il faut encore prendre la racine carrée."><span>$\frac{0{,}8\times0{,}2}{256}=0{,}000625$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>On cherche la probabilité de dépasser 84 % d'utilisateurs :</p>
+<p>On cherche la probabilité de trouver plus de 84 % d'utilisateurs dans l'échantillon. On calcule $z$ :</p>
 <div class="md">z=\frac{0{,}84-0{,}80}{0{,}025}=1{,}6</div>
 <p>La table donne $\Phi(1{,}6)\approx0{,}9452$.</p>
 <div class="qcm">
   <p class="question">Quelle est la probabilité cherchée ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on dépasse 84 % dans 5,5 % des échantillons environ."><span>$1-0{,}9452=0{,}0548$</span></button>
-    <button type="button" data-v="non" data-r="C'est la probabilité de ne pas dépasser 84 %."><span>$0{,}9452$</span></button>
-    <button type="button" data-v="non" data-r="C'est la probabilité d'être entre 76 % et 84 %."><span>$2\times0{,}9452-1=0{,}8904$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : dans environ 5,5 % des échantillons, on trouve plus de 84 % d'utilisateurs."><span>$1-0{,}9452=0{,}0548$</span></button>
+    <button type="button" data-v="non" data-r="C'est la probabilité de trouver moins de 84 %."><span>$0{,}9452$</span></button>
+    <button type="button" data-v="non" data-r="C'est la probabilité de trouver entre 76 % et 84 %."><span>$2\times0{,}9452-1=0{,}8904$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>Quel écart est courant ?</strong> La marge est $1{,}96\times0{,}025=0{,}049$. Dans 95 % des échantillons, la proportion est donc entre 0,751 et 0,849.</p>
+<p><strong>Quel écart est courant ?</strong> La marge est $1{,}96\times0{,}025=0{,}049$. On enlève la marge à 0,8, puis on ajoute la marge à 0,8. Dans 95 % des échantillons, la proportion est donc entre 0,751 et 0,849.</p>
 <div class="qcm">
-  <p class="question">Un an plus tard, on compte 187 utilisateurs sur 256 clients tirés au hasard. Que faut-il penser ?</p>
+  <p class="question">Un an plus tard, on tire de nouveau 256 clients au hasard. Parmi eux, 187 utilisent l'application. Que peut-on dire de ce résultat ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $\frac{187}{256}\approx0{,}730$ est en dehors de l'intervalle. L'utilisation a sans doute baissé."><span>Le hasard seul explique mal ce résultat</span></button>
-    <button type="button" data-v="non" data-r="Calculez la proportion : $\frac{187}{256}\approx0{,}730$. Est-elle entre 0,751 et 0,849 ?"><span>C'est un écart courant, sans raison de s'inquiéter</span></button>
-    <button type="button" data-v="non" data-r="73 % est une estimation, pas la valeur exacte. On ne connaît que 256 clients."><span>Exactement 73 % des clients utilisent l'application</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $\frac{187}{256}\approx0{,}730$ est en dehors de l'intervalle. La proportion d'utilisateurs a sans doute baissé."><span>Le hasard seul explique mal ce résultat</span></button>
+    <button type="button" data-v="non" data-r="Calculez la proportion : $\frac{187}{256}\approx0{,}730$. Est-elle entre 0,751 et 0,849 ?"><span>C'est un écart courant : le hasard l'explique bien</span></button>
+    <button type="button" data-v="non" data-r="73 % est une estimation, pas la valeur exacte. On a interrogé seulement 256 clients."><span>Exactement 73 % des clients utilisent l'application</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -546,28 +546,28 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Dans un théâtre, 36 % des spectateurs sont abonnés. On tire 144 spectateurs au hasard.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="51.84" data-ok="Exact : $144\times0{,}36=51{,}84$. De même, $144\times0{,}64=92{,}16$. Les deux nombres dépassent 10." data-non="Multipliez la taille de l'échantillon par la proportion." data-aide="$144\times0{,}36$.">
+<div class="saisie" data-reponse="51.84" data-ok="Exact : $144\times0{,}36=51{,}84$. De même, $144\times0{,}64=92{,}16$. Les deux nombres sont supérieurs à 10." data-non="Multipliez la taille de l'échantillon par la proportion." data-aide="$144\times0{,}36$.">
   <p class="question">Calculez $np$ pour vérifier la première condition (valeur exacte).</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.04" data-ok="Exact : $\sqrt{\frac{0{,}36\times0{,}64}{144}}=\sqrt{0{,}0016}=0{,}04$." data-non="Calculez $\frac{p(1-p)}n$, puis prenez la racine carrée." data-aide="$\frac{0{,}36\times0{,}64}{144}=0{,}0016$. Il reste la racine carrée.">
+<div class="saisie" data-reponse="0.04" data-ok="Exact : $\sqrt{\frac{0{,}36\times0{,}64}{144}}=\sqrt{0{,}0016}=0{,}04$." data-non="Calculez $\frac{p(1-p)}n$, puis prenez la racine carrée." data-aide="$\frac{0{,}36\times0{,}64}{144}=0{,}0016$. Il faut encore prendre la racine carrée.">
   <p class="question">Quelle est l'erreur-type de la proportion d'abonnés ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="-1.25" data-ok="Exact : $z=\frac{0{,}31-0{,}36}{0{,}04}=-1{,}25$." data-non="Valeur moins $p$, dans cet ordre, puis divisez par l'erreur-type." data-aide="$\frac{0{,}31-0{,}36}{0{,}04}$. Le résultat est négatif.">
+<div class="saisie" data-reponse="-1.25" data-ok="Exact : $z=\frac{0{,}31-0{,}36}{0{,}04}=-1{,}25$." data-non="Calculez la valeur moins $p$, dans cet ordre. Puis divisez par l'erreur-type." data-aide="$\frac{0{,}31-0{,}36}{0{,}04}$. Le résultat est négatif.">
   <p class="question">Calculez $z$ pour une proportion de 31 %.</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.1056" data-ok="Exact : $\Phi(-1{,}25)=1-\Phi(1{,}25)\approx1-0{,}8944=0{,}1056$." data-non="On cherche $\Phi(-1{,}25)$. La table ne donne que les nombres positifs : utilisez la symétrie." data-aide="$1-0{,}8944$.">
+<div class="saisie" data-reponse="0.1056" data-ok="Exact : $\Phi(-1{,}25)=1-\Phi(1{,}25)\approx1-0{,}8944=0{,}1056$." data-non="On cherche $\Phi(-1{,}25)$. La table donne seulement les nombres positifs. Il faut donc calculer $1-\Phi(1{,}25)$." data-aide="$1-0{,}8944$.">
   <p class="question">Quelle est la probabilité d'obtenir moins de 31 % d'abonnés ? La table donne $\Phi(1{,}25)\approx0{,}8944$. Répondez avec 4 décimales.</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -576,11 +576,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="etape">
 <p>Dans 95 % des échantillons, la proportion est entre $0{,}36-1{,}96\times0{,}04\approx0{,}282$ et $0{,}36+1{,}96\times0{,}04\approx0{,}438$.</p>
 <div class="qcm">
-  <p class="question">Un soir de fête, on compte 36 abonnés parmi 144 spectateurs tirés au hasard. Est-ce un résultat courant ?</p>
+  <p class="question">Un soir de fête, on tire 144 spectateurs au hasard. Parmi eux, 36 sont abonnés. Est-ce un résultat courant ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $\frac{36}{144}=0{,}25$ est inférieur à 0,282. Ce soir-là, le public est sans doute différent."><span>Non, cette proportion est en dehors de l'intervalle</span></button>
-    <button type="button" data-v="non" data-r="Attention : 36 est un <strong>nombre</strong> d'abonnés. La proportion est $\frac{36}{144}=0{,}25$, soit 25 %."><span>Oui, car on retrouve bien 36</span></button>
-    <button type="button" data-v="non" data-r="Calculez $\frac{36}{144}=0{,}25$, puis comparez à 0,282."><span>Oui, cette proportion est dans l'intervalle</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $\frac{36}{144}=0{,}25$ est inférieur à 0,282. Ce soir-là, il y avait sans doute moins d'abonnés que d'habitude."><span>Non, cette proportion est en dehors de l'intervalle</span></button>
+    <button type="button" data-v="non" data-r="Attention : 36 est un <strong>nombre</strong> d'abonnés. La proportion est $\frac{36}{144}=0{,}25$, soit 25 %."><span>Oui, car on retrouve le nombre 36</span></button>
+    <button type="button" data-v="non" data-r="Calculez $\frac{36}{144}=0{,}25$, puis comparez avec 0,282."><span>Oui, cette proportion est dans l'intervalle</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -595,25 +595,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Dans une usine, 4 % des pièces ont un défaut ; on en tire 150 au hasard</div>
-  <button type="button" class="ligne" data-r="Juste : $\hat P$ a pour espérance $p$.">En moyenne, la proportion observée vaut 0,04</button>
-  <button type="button" class="ligne" data-faux="Pour une proportion, on vérifie $np$ et $n(1-p)$. Ici, $np=150\times0{,}04=6$ est inférieur à 10 : on n'utilise pas la loi normale.">$150\geq30$, donc on peut utiliser une loi normale</button>
-  <button type="button" class="ligne" data-r="Juste, mais cette condition ne suffit pas.">$n(1-p)=150\times0{,}96=144$</button>
+  <div class="titre">Copie A · Dans une usine, 4 % des pièces ont un défaut. On tire 150 pièces au hasard</div>
+  <button type="button" class="ligne" data-r="Juste : $\hat P$ a pour espérance $p$.">En moyenne, la proportion observée est égale à 0,04</button>
+  <button type="button" class="ligne" data-faux="Pour une proportion, on vérifie $np$ et $n(1-p)$. Ici, $np=150\times0{,}04=6$ est inférieur à 10, donc il ne faut pas utiliser la loi normale.">$150\geq30$, donc on peut utiliser une loi normale</button>
+  <button type="button" class="ligne" data-r="Le calcul est juste. Mais il faut aussi vérifier $np$.">$n(1-p)=150\times0{,}96=144$</button>
   <button type="button" class="ligne" data-r="Juste : avec 250 pièces, les deux conditions seraient vérifiées.">Avec 250 pièces, $np=10$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Une salariée sur deux est cadre dans un groupe : $p=0{,}5$ ; 400 salariées tirées au hasard</div>
+  <div class="titre">Copie B · Dans une grande entreprise, une salariée sur deux est cadre, donc $p=0{,}5$. On tire 400 salariées au hasard</div>
   <button type="button" class="ligne" data-faux="10 est l'écart-type du <strong>nombre</strong> de cadres. Pour la proportion, on divise par $n$ sous la racine : $\sqrt{\frac{0{,}5\times0{,}5}{400}}=0{,}025$.">Erreur-type de la proportion : $\sqrt{0{,}5\times0{,}5\times400}=10$</button>
-  <button type="button" class="ligne" data-r="Juste : les deux nombres dépassent 10.">$np=200$ et $n(1-p)=200$ : les conditions sont vérifiées</button>
-  <button type="button" class="ligne" data-r="Juste : c'est $0{,}5\pm1{,}96\times0{,}025$.">Dans 95 % des échantillons, la proportion est entre 0,451 et 0,549</button>
+  <button type="button" class="ligne" data-r="Juste : les deux nombres sont supérieurs à 10.">$np=200$ et $n(1-p)=200$ : les conditions sont vérifiées</button>
+  <button type="button" class="ligne" data-r="Juste : on calcule $0{,}5\pm1{,}96\times0{,}025$.">Dans 95 % des échantillons, la proportion est entre 0,451 et 0,549</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · 20 % des clients paient en plusieurs fois ; on en tire 100 au hasard ; probabilité d'en compter plus de 26 qui paient en plusieurs fois</div>
+  <div class="titre">Copie C · Dans un magasin, 20 % des clients paient en plusieurs fois. On tire 100 clients au hasard. On cherche la probabilité que plus de 26 clients paient en plusieurs fois</div>
   <button type="button" class="ligne" data-r="Juste.">$np=20$ et $n(1-p)=80$ : les conditions sont vérifiées</button>
   <button type="button" class="ligne" data-r="Juste.">Erreur-type de la proportion : $\sqrt{\frac{0{,}2\times0{,}8}{100}}=0{,}04$</button>
-  <button type="button" class="ligne" data-faux="26 est un <strong>nombre</strong> et 0,2 une <strong>proportion</strong>. On calcule d'abord $\frac{26}{100}=0{,}26$. Donc $z=\frac{0{,}26-0{,}2}{0{,}04}=1{,}5$.">$z=\frac{26-0{,}2}{0{,}04}=645$</button>
+  <button type="button" class="ligne" data-faux="26 est un <strong>nombre</strong> et 0,2 une <strong>proportion</strong>. Il faut d'abord calculer la proportion : $\frac{26}{100}=0{,}26$. Donc $z=\frac{0{,}26-0{,}2}{0{,}04}=1{,}5$.">$z=\frac{26-0{,}2}{0{,}04}=645$</button>
   <button type="button" class="ligne" data-r="Juste : on cherche l'aire à droite.">La probabilité cherchée est environ $1-\Phi(z)$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -623,7 +623,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="5">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Commencez toujours par les conditions : elles ne sont pas toujours vérifiées.</p>
+<p>Commencez toujours par vérifier les deux conditions. Parfois, elles ne sont pas vérifiées.</p>
 <div data-phi></div>
 <div class="scene exo" id="exo"></div>
 </section>
@@ -633,17 +633,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>La proportion observée $\hat P$ varie autour de $p$, avec l'erreur-type $\sqrt{\frac{p(1-p)}n}$.</li>
+<li>La proportion observée $\hat P$ change d'un échantillon à l'autre. Elle est souvent proche de $p$. Son erreur-type est $\sqrt{\frac{p(1-p)}n}$.</li>
 <li>On utilise une loi normale seulement si $np\geq10$ et $n(1-p)\geq10$.</li>
-<li>On travaille avec des proportions : un nombre d'individus se divise d'abord par $n$.</li>
-<li>Dans 95 % des échantillons, $\hat P$ est à moins de 1,96 erreur-type de $p$.</li>
-<li>En dehors de cet intervalle, le hasard seul explique mal l'écart.</li>
+<li>On calcule toujours avec des proportions. Si on a un nombre d'individus, on le divise d'abord par $n$.</li>
+<li>Dans 95 % des échantillons, l'écart entre $\hat P$ et $p$ est inférieur à 1,96 fois l'erreur-type.</li>
+<li>Si l'écart est plus grand, le hasard seul l'explique mal.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 5</b>Exercice 5.</div>
   <div class="carte"><b>Dans le cours</b>Partie V.4.</div>
-  <div class="carte"><b>Notion suivante</b>Dans la réalité, on ne connaît pas $p$. Peut-on l'encadrer à partir d'un seul échantillon ?</div>
+  <div class="carte"><b>Notion suivante</b>Dans la réalité, on ne connaît pas $p$. Comment trouver un intervalle pour $p$ avec un seul échantillon ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -778,7 +778,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -847,7 +847,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -932,7 +932,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1085,7 +1085,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1130,12 +1130,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1504,9 +1504,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1637,10 +1637,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2077,8 +2077,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2373,54 +2373,54 @@ const audela = (n, p, s) => sommeDe(Math.floor(n * s + 1e-9) + 1, n, loiB(n, p))
     R.courbe(x => phiD((x - p) / se) / se / n, {couleur: "var(--texte)", epaisseur: 2.2, tirets: bon ? undefined : "5 5"});
     if (s < 1) { R.segment(s, 0, s, ymax * .92, {couleur: "var(--inc)", epaisseur: 2}); const g = s > .7; R.texte(s, ymax * .92, `plus de ${fr(100 * s)}${NBSP}%`, {couleur: "var(--inc)", ancre: g ? "end" : "start", dx: g ? -5 : 5}).setAttribute("style", HALO); }
     const ex = audela(n, p, s), no = 1 - Phi((s - p) / se), pts = rond(100 * se, 1), part = v => v < .001 ? "moins de 0,1 %" : pc(v);
-    $("#m-prop").innerHTML = avecTypo(`$np=${p4(n * p)}$ et $n(1-p)=${p4(n * (1 - p))}$. Erreur-type : ${exactA(100 * se, 1) ? "" : "environ "}${fr(pts)} point${pts >= 2 ? "s" : ""}. ` + (s >= 1 ? "Aucun échantillon ne peut dépasser 100 %. Réduisez l'écart. " : `La proportion observée dépasse ${fr(100 * s)} % dans <strong>${part(ex)}</strong> des échantillons (bâtons jaunes). `) + (bon ? s >= 1 ? "Les conditions sont vérifiées." : `Les conditions sont vérifiées : la courbe de la loi normale suit bien les bâtons, et elle donne ${part(no)}.` : "<strong>L'un des deux nombres est inférieur à 10</strong> : on n'utilise pas la loi normale (courbe en pointillé)."));
+    $("#m-prop").innerHTML = avecTypo(`$np=${p4(n * p)}$ et $n(1-p)=${p4(n * (1 - p))}$. L'erreur-type est ${exactA(100 * se, 1) ? "de" : "d'environ"} ${fr(pts)} point${pts >= 2 ? "s" : ""}. ` + (s >= 1 ? "Une proportion ne peut pas dépasser 100 %. Choisissez un écart plus petit. " : `La proportion observée dépasse ${fr(100 * s)} % dans <strong>${part(ex)}</strong> des échantillons (bâtons jaunes). `) + (bon ? s >= 1 ? "Les conditions sont vérifiées." : `Les conditions sont vérifiées : la courbe de la loi normale suit bien les bâtons. Avec cette courbe, on trouve ${part(no)}.` : "<strong>L'un des deux nombres est inférieur à 10</strong> : il ne faut pas utiliser la loi normale (courbe en pointillé)."));
   }, {"r-p": v => v + NBSP + "%", "r-n": i => TAILLES[i], "r-e": v => "+" + v + NBSP + "pt" + (v > 1 ? "s" : "")});
 })();
 
 /* ================= Générateur ================= */
 const LIEU = [["Dans un café", "clients", "commandent à emporter", "commandent à emporter"], ["Chez un transporteur", "colis", "partent en point relais", "partent en point relais"], ["Dans une université", "étudiants", "viennent en transports en commun", "viennent en transports en commun"], ["Dans un hôtel", "séjours", "durent une seule nuit", "durent une seule nuit"], ["Dans une mutuelle", "dossiers", "arrivent par internet", "arrivent par internet"]];
-const RARES = [["Chez un transporteur", "colis", "arrivent abîmés"], ["Dans une boutique en ligne", "commandes", "sont annulées"], ["Dans une mutuelle", "dossiers", "se perdent"], ["Dans un hôtel", "séjours", "donnent lieu à une plainte"]]; // proportions de 2 à 5 %
+const RARES = [["Chez un transporteur", "colis", "arrivent abîmés"], ["Dans une boutique en ligne", "commandes", "sont annulées"], ["Dans une mutuelle", "dossiers", "se perdent"], ["Dans un hôtel", "séjours", "finissent par une plainte"]]; // proportions de 2 à 5 %
 const RACINES = {.1: [10, 12, 15, 30], .2: [8, 10, 16], .36: [16, 24], .5: [10, 20, 25], .64: [12, 16, 24], .8: [8, 10, 20], .9: [10, 12, 15, 20]}; // n = r² : erreur-type à trois décimales au plus
 const ZP = [.5, .8, 1, 1.2, 1.25, 1.5, 1.6, 1.8, 2, 2.2, 2.4], PHI = z => .5 + simpson(phiD, 0, z), pct = v => fr(rond(100 * v, 2)) + " %";
 const tirPN = () => { const p = +choisir(Object.keys(RACINES)), r = choisir(RACINES[p]); return {p, q: rond(1 - p), n: r * r, e: rond(seP(p, r * r), 6)}; };
 function tirSeuil(sens) { for (;;) { const D = tirPN(), z = choisir(ZP), s = rond(D.p + sens * z * D.e, 6); if (exactA(s, 3) && s > .02 && s < .98) return {...D, z, s}; } }
-const condPas = ({p, q, n}) => pas("que faut-il vérifier pour utiliser une loi normale ?", [`$np=${p4(n * p)}$ et $n(1-p)=${p4(n * q)}$`, "Oui : les deux nombres sont au moins égaux à 10."], "Pour une proportion, il y a deux conditions.", [[`$n=${n}\\geq30$ seulement`, "C'est la condition pour une moyenne. Pour une proportion, on vérifie $np$ et $n(1-p)$."], [p < .5 ? `$n(1-p)=${p4(n * q)}$ seulement` : `$np=${p4(n * p)}$ seulement`, "Il faut vérifier les deux groupes, surtout le plus petit."]], `\\begin{aligned}np&=${p4(n * p)}\\geq10\\\\n(1-p)&=${p4(n * q)}\\geq10\\end{aligned}`, "\\text{Conditions}");
-const errPas = ({p, q, n, e}) => pas("quelle est l'erreur-type de $\\hat P$ ?", [`$\\sqrt{\\frac{${p4(p)}\\times${p4(q)}}{${n}}}$`, "Oui."], "Le produit $p(1-p)$ est divisé par $n$, sous la racine.", [[`$\\sqrt{${p4(p)}\\times${p4(q)}\\times${n}}$`, "C'est l'écart-type du nombre d'individus, pas celui de la proportion."], [`$\\frac{${p4(p)}\\times${p4(q)}}{${n}}$`, "C'est la variance : il manque la racine carrée."]], `\\sqrt{\\frac{${p4(p)}\\times${p4(q)}}{${n}}}=${p4(e)}`, "\\text{Erreur-type}");
+const condPas = ({p, q, n}) => pas("que faut-il vérifier pour utiliser une loi normale ?", [`$np=${p4(n * p)}$ et $n(1-p)=${p4(n * q)}$`, "Oui : les deux nombres sont au moins égaux à 10."], "Pour une proportion, il y a deux conditions.", [[`$n=${n}\\geq30$ seulement`, "C'est la condition pour une moyenne. Pour une proportion, on vérifie $np$ et $n(1-p)$."], [p < .5 ? `$n(1-p)=${p4(n * q)}$ seulement` : `$np=${p4(n * p)}$ seulement`, "Il faut vérifier les deux conditions. La plus importante est celle du plus petit groupe."]], `\\begin{aligned}np&=${p4(n * p)}\\geq10\\\\n(1-p)&=${p4(n * q)}\\geq10\\end{aligned}`, "\\text{Conditions}");
+const errPas = ({p, q, n, e}) => pas("quelle est l'erreur-type de $\\hat P$ ?", [`$\\sqrt{\\frac{${p4(p)}\\times${p4(q)}}{${n}}}$`, "Oui."], "Le produit $p(1-p)$ est divisé par $n$, sous la racine.", [[`$\\sqrt{${p4(p)}\\times${p4(q)}\\times${n}}$`, "C'est l'écart-type du nombre d'individus, pas celui de la proportion."], [`$\\frac{${p4(p)}\\times${p4(q)}}{${n}}$`, "C'est la variance. Il faut encore prendre la racine carrée."]], `\\sqrt{\\frac{${p4(p)}\\times${p4(q)}}{${n}}}=${p4(e)}`, "\\text{Erreur-type}");
 function tirerProba() {
   const haut = Math.random() < .6, D = tirSeuil(haut ? 1 : -1), {p, q, n, e, z, s} = D, [ou, qui, ind, sub] = choisir(LIEU), P = PhiT(z), F = p4(P), Z = p4(z), g = haut ? "" : "-", val = rond(1 - P);
-  return {consigne: `${ou}, ${pct(p)} des ${qui} ${ind}. On tire ${n} ${qui} au hasard. Quelle est la probabilité que ${haut ? "plus" : "moins"} de ${pct(s)} d'entre eux ${sub} ?`, empile: true, depart: `p=${p4(p)}\\qquad n=${n}`, brut: {val, calc: rond(1 - rond(PHI(Math.abs(n * s - n * p) / Math.sqrt(n * p * q))))}, // recalcul avec les nombres au lieu des proportions
-    etapes: [condPas(D), errPas(D), pas(`que vaut $z$ pour ${pct(s)} ?`, [`$\\frac{${p4(s)}-${p4(p)}}{${p4(e)}}=${g}${Z}$`, "Oui."], "Valeur moins $p$, divisé par l'erreur-type.", [[`$\\frac{${p4(p)}-${p4(s)}}{${p4(e)}}=${haut ? "-" : ""}${Z}$`, "C'est la valeur moins $p$, dans cet ordre."], [`$\\frac{${p4(s)}}{${p4(e)}}${eg2(s / e)}$`, "Il faut d'abord retirer $p$."]], `z=${g}${Z}`, "\\text{Centrer et réduire}"),
-      pas(`la table donne $\\Phi(${Z})\\approx${F}$. Quel calcul faire ?`, [`$1-${F}$`, haut ? "Oui : l'aire à droite." : "Oui : par symétrie, l'aire à gauche de $-z$ est égale à l'aire à droite de $z$."], "Dessinez la cloche et coloriez l'aire cherchée.", [[`$${F}$`, "C'est la probabilité de l'événement contraire."], [`$2\\times${F}-1$`, "C'est la probabilité d'être entre $-z$ et $z$."]], haut ? `1-\\Phi(${Z})` : `\\Phi(-${Z})=1-\\Phi(${Z})`, "\\text{Aire}")],
-    final: {question: "Quelle est la probabilité, à $10^{-4}$ ?", options: choixP(val, [[P, "C'est la probabilité de l'événement contraire."], [2 * P - 1, "C'est la probabilité d'être entre $-z$ et $z$."], [rond(2 * (1 - P)), "On compte un seul côté."]])}, verif: `Cela arrive dans ${pc(val)} des échantillons environ.`};
+  return {consigne: `${ou}, ${pct(p)} des ${qui} ${ind}. On tire ${n} ${qui} au hasard. Quelle est la probabilité que, dans cet échantillon, ${haut ? "plus" : "moins"} de ${pct(s)} des ${qui} ${sub} ?`, empile: true, depart: `p=${p4(p)}\\qquad n=${n}`, brut: {val, calc: rond(1 - rond(PHI(Math.abs(n * s - n * p) / Math.sqrt(n * p * q))))}, // recalcul avec les nombres au lieu des proportions
+    etapes: [condPas(D), errPas(D), pas(`que vaut $z$ pour ${pct(s)} ?`, [`$\\frac{${p4(s)}-${p4(p)}}{${p4(e)}}=${g}${Z}$`, "Oui."], "Calculez la valeur moins $p$, puis divisez par l'erreur-type.", [[`$\\frac{${p4(p)}-${p4(s)}}{${p4(e)}}=${haut ? "-" : ""}${Z}$`, "L'ordre est faux : il faut calculer la valeur moins $p$."], [`$\\frac{${p4(s)}}{${p4(e)}}${eg2(s / e)}$`, "Il faut d'abord enlever $p$ à la valeur."]], `z=${g}${Z}`, "\\text{Centrer et réduire}"),
+      pas(`la table donne $\\Phi(${Z})\\approx${F}$. Quel calcul faire ?`, [`$1-${F}$`, haut ? "Oui : on cherche l'aire à droite de $z$." : "Oui : par symétrie, l'aire à gauche de $-z$ est égale à l'aire à droite de $z$."], "Dessinez la cloche et coloriez l'aire cherchée.", [[`$${F}$`, "C'est la probabilité de l'événement contraire."], [`$2\\times${F}-1$`, "C'est la probabilité d'être entre $-z$ et $z$."]], haut ? `1-\\Phi(${Z})` : `\\Phi(-${Z})=1-\\Phi(${Z})`, "\\text{Aire}")],
+    final: {question: "Quelle est la probabilité cherchée, avec 4 décimales ?", options: choixP(val, [[P, "C'est la probabilité de l'événement contraire."], [2 * P - 1, "C'est la probabilité d'être entre $-z$ et $z$."], [rond(2 * (1 - P)), "Il ne faut pas multiplier par 2 : on cherche l'aire d'un seul côté."]])}, verif: `Cela arrive dans environ ${pc(val)} des échantillons.`};
 }
 function tirVerdict() { for (;;) { const D = tirPN(), t = choisir([-1, 1]) * (Math.random() < .5 ? alea(3, 17) : alea(22, 33)) / 10, k = Math.round(D.n * (D.p + t * D.e)), z = (k / D.n - D.p) / D.e; if (k > 1 && k < D.n && k / D.n !== D.p && (Math.abs(z) < 1.8 || Math.abs(z) > 2.15)) return {...D, k, z, dans: Math.abs(z) <= 1.96}; } }
 function tirerVerdict() {
   const D = tirVerdict(), {p, q, n, e, k, dans} = D, [ou, qui, ind] = choisir(LIEU), a = p - 1.96 * e, b = p + 1.96 * e, f = k / n, I = icT(a, b);
   const D1 = "un écart courant : la proportion est dans l'intervalle", D0 = "un écart rare : la proportion est en dehors de l'intervalle";
-  return {consigne: `D'habitude, ${ou[0].toLowerCase() + ou.slice(1)}, ${pct(p)} des ${qui} ${ind}. Ce mois-ci, on tire ${n} ${qui} au hasard. On en compte ${k} qui ${ind}. Le hasard suffit-il à expliquer cet écart ?`, empile: true, depart: `p=${p4(p)}\\qquad n=${n}\\qquad k=${k}`, brut: {val: dans ? 1 : 0, calc: Math.abs(k - n * p) <= 1.96 * Math.sqrt(n * p * q) ? 1 : 0, texte: true},
-    etapes: [condPas(D), errPas(D), pas("quel intervalle contient $\\hat P$ dans 95 % des échantillons ?", [`$${p4(p)}\\pm1{,}96\\times${p4(e)}$`, "Oui : il est centré en $p$."], "On s'éloigne de $p$ de 1,96 erreur-type de chaque côté.", [[`$${p4(p)}\\pm${p4(e)}$`, "Cet intervalle ne contient $\\hat P$ que dans 68 % des échantillons environ."], [`$${p4(p)}\\pm1{,}96$`, "Il faut multiplier 1,96 par l'erreur-type."]], `${I}`, "\\text{Intervalle, au millième}"),
-      pas("à quoi comparer cet intervalle ?", [`à la proportion $\\frac{${k}}{${n}}${eg3(f)}$`, "Oui : on compare des proportions entre elles."], "L'intervalle contient des proportions.", [[`au nombre ${k}`, "C'est un nombre d'individus. On le divise d'abord par $n$."], [`à la proportion habituelle $${p4(p)}$`, "Elle est toujours au centre de l'intervalle."]], `\\hat p=\\frac{${k}}{${n}}${eg3(f)}`, "\\text{Proportion observée}")],
-    final: {question: "Que faut-il conclure ?", options: [{choix: dans ? D1 : D0, v: "ok", r: "Oui."}, {choix: dans ? D0 : D1, v: "non", r: `Comparez encore $${p4(f, 3)}$ avec $${I}$.`}, {choix: `rien : il faudrait examiner tous les ${qui} du mois`, v: "non", r: "Un échantillon tiré au hasard permet déjà de juger l'écart."}]}, verif: dans ? "Cet écart ne montre pas que la proportion a changé." : "Le hasard seul explique mal cet écart : la proportion a sans doute changé."};
+  return {consigne: `D'habitude, ${ou[0].toLowerCase() + ou.slice(1)}, ${pct(p)} des ${qui} ${ind}. Ce mois-ci, on tire ${n} ${qui} au hasard. Parmi eux, ${k} ${ind}. Peut-on expliquer cet écart seulement par le hasard ?`, empile: true, depart: `p=${p4(p)}\\qquad n=${n}\\qquad k=${k}`, brut: {val: dans ? 1 : 0, calc: Math.abs(k - n * p) <= 1.96 * Math.sqrt(n * p * q) ? 1 : 0, texte: true},
+    etapes: [condPas(D), errPas(D), pas("quel intervalle contient $\\hat P$ dans 95 % des échantillons ?", [`$${p4(p)}\\pm1{,}96\\times${p4(e)}$`, "Oui : $p$ est au centre de cet intervalle."], "De chaque côté de $p$, il faut aller jusqu'à 1,96 fois l'erreur-type.", [[`$${p4(p)}\\pm${p4(e)}$`, "Cet intervalle contient $\\hat P$ dans environ 68 % des échantillons seulement."], [`$${p4(p)}\\pm1{,}96$`, "Il faut multiplier 1,96 par l'erreur-type."]], `${I}`, "\\text{Intervalle, au millième}"),
+      pas("quel nombre faut-il comparer à cet intervalle ?", [`la proportion observée $\\frac{${k}}{${n}}${eg3(f)}$`, "Oui : l'intervalle contient des proportions, donc on compare avec une proportion."], "L'intervalle contient des proportions, pas des nombres d'individus.", [[`le nombre ${k}`, "C'est un nombre d'individus. Il faut d'abord le diviser par $n$."], [`la proportion habituelle $${p4(p)}$`, "Cette proportion est toujours au centre de l'intervalle. Il faut comparer avec la proportion du mois."]], `\\hat p=\\frac{${k}}{${n}}${eg3(f)}`, "\\text{Proportion observée}")],
+    final: {question: "Quelle est la conclusion ?", options: [{choix: dans ? D1 : D0, v: "ok", r: "Oui."}, {choix: dans ? D0 : D1, v: "non", r: `La proportion $${p4(f, 3)}$ est-elle dans l'intervalle $${I}$ ? Vérifiez encore.`}, {choix: `rien : il faut vérifier tous les ${qui} du mois`, v: "non", r: "Un échantillon tiré au hasard suffit pour dire si l'écart est courant ou rare."}]}, verif: dans ? "Cet écart ne montre pas que la proportion a changé." : "Le hasard seul explique mal cet écart : la proportion a sans doute changé."};
 }
 function tirerCond() {
   const p = choisir([.02, .04, .05]), n = choisir([80, 100, 120, 150, 180]), q = rond(1 - p), [ou, qui, ind] = choisir(RARES), val = rond(10 / p, 6);
   return {consigne: `${ou}, ${pct(p)} des ${qui} ${ind}. On tire ${n} ${qui} au hasard. Peut-on utiliser une loi normale pour la proportion observée ? Sinon, quelle taille faut-il ?`, empile: true, depart: `p=${p4(p)}\\qquad n=${n}`, brut: {val, calc: suiteN(1, 1000).find(m => m * p > 10 - 1e-9 && m * q > 10 - 1e-9)},
-    etapes: [pas("les conditions sont-elles vérifiées ?", [`non : $np=${p4(n * p)}<10$`, "Oui : une seule condition non vérifiée suffit pour s'arrêter."], "Calculez $np$ et $n(1-p)$. Il faut au moins 10 pour les deux.", [[`oui : $n(1-p)=${p4(n * q)}\\geq10$`, "Regardez aussi l'autre condition."], [`oui : $n=${n}\\geq30$`, "C'est la condition pour une moyenne."]], `np=${p4(n * p)}<10`, "\\text{Conditions}"),
-      pas("que faire ?", ["ne pas utiliser la loi normale avec cet échantillon", "Oui : l'approximation serait mauvaise."], "Une condition non vérifiée interdit la formule.", [["utiliser la loi normale en arrondissant au millième", "L'arrondi ne corrige pas une mauvaise approximation."], ["remplacer $p$ par 0,5 pour que les conditions soient vérifiées", "On ne change pas la proportion de la population."]], "\\text{Pas de loi normale}", "\\text{Conséquence}"),
-      pas("comment trouver une taille suffisante ?", [`$n\\times${p4(p)}\\geq10$`, `Oui : on divise 10 par ${fr(p)}.`], "Reprenez la condition qui n'est pas vérifiée.", [[`$n\\times${p4(q)}\\geq10$`, "Cette condition est déjà vérifiée."], [`$n\\geq30$`, "Cette condition ne concerne pas les proportions."]], `n\\geq\\frac{10}{${p4(p)}}`, "\\text{Taille}")],
-    final: {question: "Quelle est la plus petite taille possible ?", options: choixP(val, [[30, "Avec 30 individus, $np$ serait encore plus petit."], [Math.ceil(10 / q), "Vous avez utilisé $1-p$ à la place de $p$."], [val / 2, "$np$ ne vaudrait que 5."]], 0)}, verif: `Avec ${fr(val)} ${qui}, $np=10$ et $n(1-p)=${p4(val * q)}$.`};
+    etapes: [pas("les conditions sont-elles vérifiées ?", [`non : $np=${p4(n * p)}<10$`, "Oui : il faut les deux conditions. Ici, l'une des deux est fausse."], "Calculez $np$ et $n(1-p)$. Il faut au moins 10 pour les deux.", [[`oui : $n(1-p)=${p4(n * q)}\\geq10$`, "Il faut aussi vérifier l'autre condition : $np\\geq10$."], [`oui : $n=${n}\\geq30$`, "C'est la condition pour une moyenne."]], `np=${p4(n * p)}<10`, "\\text{Conditions}"),
+      pas("que faire ?", ["ne pas utiliser la loi normale avec cet échantillon", "Oui : avec la loi normale, le résultat ne serait pas fiable."], "Si une condition est fausse, on ne peut pas utiliser la loi normale.", [["utiliser la loi normale en arrondissant au millième", "Le résultat ne sera pas plus fiable si on l'arrondit."], ["remplacer $p$ par 0,5 pour que les conditions soient vérifiées", "$p$ est la proportion dans la population. On ne peut pas la changer."]], "\\text{Pas de loi normale}", "\\text{Conséquence}"),
+      pas("comment trouver une taille suffisante ?", [`$n\\times${p4(p)}\\geq10$`, `Oui : on divise 10 par ${fr(p)}.`], "Utilisez la condition qui n'est pas vérifiée.", [[`$n\\times${p4(q)}\\geq10$`, "Cette condition est déjà vérifiée."], [`$n\\geq30$`, "Cette condition ne concerne pas les proportions."]], `n\\geq\\frac{10}{${p4(p)}}`, "\\text{Taille}")],
+    final: {question: "Quelle est la plus petite taille d'échantillon possible ?", options: choixP(val, [[30, "Avec 30 individus, $np$ serait encore plus petit."], [Math.ceil(10 / q), "Vous avez utilisé $1-p$ à la place de $p$."], [val / 2, "Avec cette taille, $np$ est seulement égal à 5."]], 0)}, verif: `Avec ${fr(val)} ${qui}, $np=10$ et $n(1-p)=${p4(val * q)}$.`};
 }
 guide(() => { const u = Math.random(); return u < .45 ? tirerProba() : u < .8 ? tirerVerdict() : tirerCond(); }, "l'exercice 5 de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {p, q, n, e} = tirPN(); return qNum({enonce: `Dans un magasin, ${pct(p)} des tickets comportent une remise. On tire ${n} tickets au hasard. Quelle est l'erreur-type de la proportion observée ?`, juste: e, calcul: Math.sqrt(p - p * p) / Math.sqrt(n), d: 5, faux: [[p * q / n, "C'est la variance : il manque la racine carrée."], [Math.sqrt(p * q), "Il faut diviser par $n$ sous la racine."], [Math.sqrt(p * q * n), "C'est l'écart-type du nombre de tickets."]], corr: `<p>$\\sqrt{\\frac{${p4(p)}\\times${p4(q)}}{${n}}}=${p4(e)}$.</p>`}); },
-  () => { const {p, q, n, e, z, s} = tirSeuil(1), P = PhiT(z); return qNum({enonce: `Dans une région, ${pct(p)} des entreprises vendent en ligne. On en tire ${n} au hasard. Quelle est la probabilité que plus de ${pct(s)} d'entre elles vendent en ligne ? On donne $\\Phi(${p4(z)})\\approx${p4(P)}$.`, juste: rond(1 - P), calcul: rond(1 - rond(PHI((n * s - n * p) / Math.sqrt(n * p * q)))), faux: [[P, "C'est la probabilité de ne pas dépasser cette valeur."], [2 * P - 1, "C'est la probabilité d'être entre $-z$ et $z$."], [2 * (1 - P), "On compte un seul côté."]], corr: `<p>Erreur-type : $${p4(e)}$. Donc $z=\\frac{${p4(s)}-${p4(p)}}{${p4(e)}}=${p4(z)}$, et $1-${p4(P)}=${p4(1 - P)}$.</p>`}); },
-  () => { let D; do D = tirSeuil(choisir([-1, 1])); while (!Number.isInteger(rond(D.n * D.s, 6))); const {p, q, n, e, s} = D, k = rond(n * s, 6), z = (s - p) / e; return qNum({enonce: `Dans un port, ${pct(p)} des conteneurs repartent vides. Sur ${n} conteneurs tirés au hasard, ${k} sont repartis vides. Que vaut $z$ pour ce résultat ?`, juste: z, calcul: (k - n * p) / Math.sqrt(n * p * q), d: 2, faux: [[-z, "C'est la proportion observée moins $p$, dans cet ordre."], [(k - p) / e, `${k} est un nombre. On le divise d'abord par ${n}.`], [(s - p) / Math.sqrt(p * q), "Vous avez oublié de diviser par $n$ sous la racine."]], corr: `<p>$\\hat p=\\frac{${k}}{${n}}=${p4(s)}$ et l'erreur-type est $${p4(e)}$. Donc $z=\\frac{${p4(s)}-${p4(p)}}{${p4(e)}}=${p4(z)}$.</p>`}); },
-  () => { const {p, q, n, e} = tirPN(), I = (c, v) => [p - c * v, p + c * v]; return qIC({enonce: `Dans une ville, ${pct(p)} des logements sont loués. On en tire ${n} au hasard. Quel intervalle centré en $${p4(p)}$ contient la proportion observée dans 95 % des échantillons ? (bornes au millième)`, juste: I(1.96, e), calcul: [n * p - 1.96 * Math.sqrt(n * p * q), n * p + 1.96 * Math.sqrt(n * p * q)].map(v => v / n), faux: [[...I(1, e), "Il faut multiplier l'erreur-type par 1,96."], [...I(1.645, e), "Avec 1,645, l'intervalle contient seulement 90 % des échantillons."], [...I(1.96, e / 2), "La marge est de 1,96 erreur-type de chaque côté, pas au total."]], corr: `<p>Erreur-type : $${p4(e)}$. Intervalle : $${p4(p)}\\pm1{,}96\\times${p4(e)}$.</p>`}); },
-  () => { const p = choisir([.02, .04, .05, .08, .92, .95, .96, .98]), q = rond(1 - p), m = Math.min(p, q), M = Math.max(p, q); return qNum({enonce: `Dans un atelier, ${pct(p)} des pièces sont ${p < .5 ? "défectueuses" : "conformes"}. Combien de pièces faut-il tirer, au moins, pour utiliser une loi normale pour la proportion observée ?`, juste: 10 / m, calcul: suiteN(1, 1000).find(x => x * p > 10 - 1e-9 && x * q > 10 - 1e-9), d: 0, unite: " pièces", faux: [[30, "C'est le repère pour une moyenne, pas pour une proportion."], [Math.ceil(10 / M), "Il faut vérifier les deux conditions. Le plus petit groupe est le plus exigeant."], [Math.ceil(5 / m), "Le plus petit nombre n'atteindrait que 5 environ, au lieu de 10."]], corr: `<p>Il faut $n\\times${p4(m)}\\geq10$, donc $n\\geq\\frac{10}{${p4(m)}}=${p4(10 / m)}$. L'autre condition est alors vérifiée.</p>`}); },
-  () => { const n = choisir([100, 150, 200]); return qTexte(`On passe d'un échantillon de ${n} clients à un échantillon de ${4 * n} clients. Que devient l'intervalle, centré en $p$, qui contient 95 % des proportions observées ?`, "il est deux fois moins large", [["il est quatre fois moins large", "$n$ est sous une racine carrée : on divise par $\\sqrt4=2$."], ["il est deux fois plus large", "Un échantillon plus grand donne une proportion plus stable."], ["il garde la même largeur", "Sa largeur dépend de l'erreur-type, donc de $n$."]], "<p>L'erreur-type $\\sqrt{\\frac{p(1-p)}n}$ est divisée par $\\sqrt4=2$, et la largeur aussi.</p>"); },
-  () => { const {p, n, e, k, dans} = tirVerdict(), f = `$\\frac{${k}}{${n}}${eg3(k / n)}$`, A = "cet écart est courant : le hasard peut l'expliquer", B = "cet écart est rare : le hasard seul l'explique mal"; return qTexte(`En temps normal, ${pct(p)} des appels d'un service portent sur une facture. Dans 95 % des échantillons de ${n} appels, la proportion est dans $${icT(p - 1.96 * e, p + 1.96 * e)}$. Aujourd'hui, ${k} appels sur ${n} portent sur une facture. Que faut-il en penser ?`, dans ? A : B, [[dans ? B : A, `Calculez ${f} : cette valeur est ${dans ? "dans" : "en dehors de"} l'intervalle.`], ["ce résultat est impossible, il y a une erreur", dans ? "La proportion observée n'est presque jamais égale à $p$." : "Il est rare, mais possible : 5 % des échantillons sont en dehors."], [`la proportion vaut maintenant exactement $${p4(k / n, 3)}$`, "C'est une estimation, calculée sur un seul échantillon."]], `<p>${f} est ${dans ? "dans l'intervalle : rien ne montre que la proportion a changé" : "en dehors de l'intervalle : la proportion a sans doute changé"}.</p>`, () => (Math.abs(k - n * p) <= 1.96 * Math.sqrt(n * p * (1 - p))) === dans ? [] : ["verdict faux"]); },
+  () => { const {p, q, n, e} = tirPN(); return qNum({enonce: `Dans un magasin, il y a une remise sur ${pct(p)} des tickets. On tire ${n} tickets au hasard. Quelle est l'erreur-type de la proportion observée ?`, juste: e, calcul: Math.sqrt(p - p * p) / Math.sqrt(n), d: 5, faux: [[p * q / n, "C'est la variance. Il faut encore prendre la racine carrée."], [Math.sqrt(p * q), "Il faut diviser par $n$ sous la racine."], [Math.sqrt(p * q * n), "C'est l'écart-type du nombre de tickets."]], corr: `<p>$\\sqrt{\\frac{${p4(p)}\\times${p4(q)}}{${n}}}=${p4(e)}$.</p>`}); },
+  () => { const {p, q, n, e, z, s} = tirSeuil(1), P = PhiT(z); return qNum({enonce: `Dans une région, ${pct(p)} des entreprises vendent en ligne. On tire ${n} entreprises au hasard. Quelle est la probabilité que plus de ${pct(s)} de ces ${n} entreprises vendent en ligne ? On donne $\\Phi(${p4(z)})\\approx${p4(P)}$.`, juste: rond(1 - P), calcul: rond(1 - rond(PHI((n * s - n * p) / Math.sqrt(n * p * q)))), faux: [[P, `C'est la probabilité de trouver moins de ${pct(s)}.`], [2 * P - 1, "C'est la probabilité d'être entre $-z$ et $z$."], [2 * (1 - P), "Il ne faut pas multiplier par 2 : on cherche l'aire d'un seul côté."]], corr: `<p>L'erreur-type est $${p4(e)}$. Donc $z=\\frac{${p4(s)}-${p4(p)}}{${p4(e)}}=${p4(z)}$, et $1-${p4(P)}=${p4(1 - P)}$.</p>`}); },
+  () => { let D; do D = tirSeuil(choisir([-1, 1])); while (!Number.isInteger(rond(D.n * D.s, 6))); const {p, q, n, e, s} = D, k = rond(n * s, 6), z = (s - p) / e; return qNum({enonce: `Dans un port, ${pct(p)} des conteneurs repartent vides. Sur ${n} conteneurs tirés au hasard, ${k} sont repartis vides. Combien vaut $z$ pour cette proportion ?`, juste: z, calcul: (k - n * p) / Math.sqrt(n * p * q), d: 2, faux: [[-z, "L'ordre est faux : il faut calculer la proportion observée moins $p$."], [(k - p) / e, `${k} est un nombre de conteneurs. Il faut d'abord le diviser par ${n}.`], [(s - p) / Math.sqrt(p * q), "Vous avez oublié de diviser par $n$ sous la racine."]], corr: `<p>$\\hat p=\\frac{${k}}{${n}}=${p4(s)}$ et l'erreur-type est $${p4(e)}$. Donc $z=\\frac{${p4(s)}-${p4(p)}}{${p4(e)}}=${p4(z)}$.</p>`}); },
+  () => { const {p, q, n, e} = tirPN(), I = (c, v) => [p - c * v, p + c * v]; return qIC({enonce: `Dans une ville, ${pct(p)} des logements sont loués. On tire ${n} logements au hasard. Quel intervalle centré en $${p4(p)}$ contient la proportion observée dans 95 % des échantillons ? (bornes au millième)`, juste: I(1.96, e), calcul: [n * p - 1.96 * Math.sqrt(n * p * q), n * p + 1.96 * Math.sqrt(n * p * q)].map(v => v / n), faux: [[...I(1, e), "Il faut multiplier l'erreur-type par 1,96."], [...I(1.645, e), "Avec 1,645, l'intervalle contient la proportion observée dans 90 % des échantillons seulement."], [...I(1.96, e / 2), "Il faut aller à 1,96 fois l'erreur-type de chaque côté, pas à la moitié."]], corr: `<p>L'erreur-type est $${p4(e)}$. L'intervalle est $${p4(p)}\\pm1{,}96\\times${p4(e)}$.</p>`}); },
+  () => { const p = choisir([.02, .04, .05, .08, .92, .95, .96, .98]), q = rond(1 - p), m = Math.min(p, q), M = Math.max(p, q); return qNum({enonce: `Dans un atelier, ${pct(p)} des pièces sont ${p < .5 ? "défectueuses" : "conformes"}. On veut utiliser une loi normale pour la proportion observée. Combien de pièces faut-il tirer au minimum ?`, juste: 10 / m, calcul: suiteN(1, 1000).find(x => x * p > 10 - 1e-9 && x * q > 10 - 1e-9), d: 0, unite: " pièces", faux: [[30, "On utilise 30 pour une moyenne, pas pour une proportion."], [Math.ceil(10 / M), "Il faut vérifier les deux conditions. Faites le calcul avec le plus petit groupe."], [Math.ceil(5 / m), "Avec cette taille, le plus petit groupe a environ 5 pièces. Il en faut au moins 10."]], corr: `<p>Il faut $n\\times${p4(m)}\\geq10$, donc $n\\geq\\frac{10}{${p4(m)}}=${p4(10 / m)}$. L'autre condition est alors vérifiée.</p>`}); },
+  () => { const n = choisir([100, 150, 200]); return qTexte(`On passe d'un échantillon de ${n} clients à un échantillon de ${4 * n} clients. On regarde l'intervalle centré en $p$ qui contient 95 % des proportions observées. Comment change sa largeur ?`, "il est deux fois moins large", [["il est quatre fois moins large", "$n$ est sous une racine carrée : on divise par $\\sqrt4=2$."], ["il est deux fois plus large", "C'est le contraire : avec un échantillon plus grand, la proportion observée est plus proche de $p$."], ["il garde la même largeur", "La largeur dépend de l'erreur-type, et l'erreur-type dépend de $n$."]], "<p>L'erreur-type $\\sqrt{\\frac{p(1-p)}n}$ est divisée par $\\sqrt4=2$. La largeur est donc aussi divisée par 2.</p>"); },
+  () => { const {p, n, e, k, dans} = tirVerdict(), f = `$\\frac{${k}}{${n}}${eg3(k / n)}$`, A = "cet écart est courant : le hasard peut l'expliquer", B = "cet écart est rare : le hasard seul l'explique mal"; return qTexte(`D'habitude, dans un service client, ${pct(p)} des appels concernent une facture. Dans 95 % des échantillons de ${n} appels, la proportion est dans $${icT(p - 1.96 * e, p + 1.96 * e)}$. Aujourd'hui, ${k} appels sur ${n} concernent une facture. Que peut-on dire ?`, dans ? A : B, [[dans ? B : A, `Calculez ${f} : cette valeur est ${dans ? "dans" : "en dehors de"} l'intervalle.`], ["ce résultat est impossible : il y a une erreur", dans ? "La proportion observée n'est presque jamais égale à $p$." : "Il est rare, mais possible : dans 5 % des échantillons, la proportion est en dehors de l'intervalle."], [`la proportion est maintenant exactement $${p4(k / n, 3)}$`, "C'est seulement une estimation, calculée avec un échantillon."]], `<p>${f} est ${dans ? "dans l'intervalle : rien ne montre que la proportion a changé" : "en dehors de l'intervalle : la proportion a sans doute changé"}.</p>`, () => (Math.abs(k - n * p) <= 1.96 * Math.sqrt(n * p * (1 - p))) === dans ? [] : ["verdict faux"]); },
   () => { const bon = choisir([[.1, 200], [.3, 60], [.9, 150], [.05, 300]]), F = [choisir([[.02, 200], [.01, 500], [.03, 150]]), choisir([[.97, 150], [.98, 300], [.99, 400]]), choisir([[.3, 25], [.2, 40], [.25, 30]])], t = ([p, n]) => `$p=${p4(p)}$ et $n=${n}$`, ok = ([p, n]) => n * p > 10 - 1e-9 && n * (1 - p) > 10 - 1e-9, r = ([p, n]) => n * p < 10 ? `$np=${p4(n * p)}$ est inférieur à 10.` : `$n(1-p)=${p4(n * (1 - p))}$ est inférieur à 10.`; return qTexte("Dans quel cas peut-on utiliser une loi normale pour la proportion observée ?", t(bon), F.map(c => [t(c), r(c)]), `<p>$np=${p4(bon[0] * bon[1])}$ et $n(1-p)=${p4((1 - bon[0]) * bon[1])}$ : les deux nombres sont au moins égaux à 10.</p>`, () => ok(bon) && !F.some(ok) ? [] : ["conditions mal choisies"]); },
 ]);
 

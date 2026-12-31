@@ -399,19 +399,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 3 · environ 14 minutes, plus les exercices et le QCM</div>
   <h1>Lire et construire un tableau d'amortissement</h1>
-  <p class="chapeau">Chaque paiement d'un emprunt fait deux choses&nbsp;: il paie les <strong>intérêts</strong> de la période, et il rembourse une partie du <strong>capital</strong>. Le tableau d'amortissement sépare les deux, ligne après ligne.</p>
+  <p class="chapeau">Quand on rembourse un emprunt, chaque paiement a deux parties. Une partie paie les <strong>intérêts</strong> de la période. L'autre partie rembourse un morceau du <strong>capital</strong>&nbsp;: c'est l'amortissement. Le tableau d'amortissement montre ces deux parties pour chaque paiement.</p>
 </div>
 
 <!-- =============== 1. LA SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="5">
 <div class="num">1 · La situation</div>
-<h2>Un paiement, deux morceaux</h2>
+<h2>Un paiement, deux parties</h2>
 <p>Une entreprise doit 3&nbsp;000&nbsp;€ à sa banque, au taux annuel de 4&nbsp;%. À la fin de l'année, elle paie 1&nbsp;120&nbsp;€.</p><div class="qcm">
   <p class="question">De combien sa dette a-t-elle baissé&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Une partie du paiement rémunère la banque : les intérêts, $0{,}04\times3\,000=120$ €."><span>de 1&nbsp;120&nbsp;€</span></button>
-    <button type="button" data-v="ok" data-r="Oui : $120$ € d'intérêts, et le reste, $1\,120-120=1\,000$ €, rembourse le capital. Il reste 2 000 € à devoir."><span>de 1&nbsp;000&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="120 €, ce sont les intérêts : ils ne réduisent pas la dette."><span>de 120&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="Une partie du paiement sert à payer les intérêts à la banque : $0{,}04\times3\,000=120$ €. Cette partie ne fait pas baisser la dette."><span>de 1&nbsp;120&nbsp;€</span></button>
+    <button type="button" data-v="ok" data-r="Oui : l'entreprise paie $120$ € d'intérêts. Le reste, $1\,120-120=1\,000$ €, rembourse le capital. Elle doit encore 2 000 €."><span>de 1&nbsp;000&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="120 €, ce sont les intérêts. Payer les intérêts ne fait pas baisser la dette."><span>de 120&nbsp;€</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -421,7 +421,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee" data-exercices="5">
 <div class="num">2 · L'idée</div>
 <h2>Une ligne, trois calculs</h2>
-<p>Emprunt de 2&nbsp;000&nbsp;€ à 5&nbsp;% par an. Le capital est remboursé en quatre fois&nbsp;: 500, 700, 500 et 300&nbsp;€. Remplissez le tableau case par case.</p>
+<p>On emprunte 2&nbsp;000&nbsp;€ à 5&nbsp;% par an. On rembourse le capital en quatre fois&nbsp;: 500, 700, 500 et 300&nbsp;€. Cliquez sur «&nbsp;Case suivante&nbsp;» pour remplir le tableau.</p>
 <div class="scene">
   <div id="t-anim"></div>
   <div class="md" id="f-anim" data-manuel></div>
@@ -431,9 +431,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="legende"><span><i class="lm"></i>amortissement (capital remboursé)</span><span><i class="lI"></i>intérêts</span></div>
 </div>
 <div class="encadre cle">
-<p>À la période <span class="m">k</span>, avec <span class="m">C_{k-1}</span> la dette <strong>avant</strong> le paiement&nbsp;:</p>
+<p>Pour la période <span class="m">k</span>, on note <span class="m">C_{k-1}</span> la dette <strong>avant</strong> le paiement et <span class="m">m_k</span> l'amortissement. On calcule&nbsp;:</p>
 <div class="md">\begin{aligned} I_k&=\tau\,C_{k-1} && \text{(intérêts)} \\ a_k&=m_k+I_k && \text{(paiement)} \\ C_k&=C_{k-1}-m_k && \text{(dette après)} \end{aligned}</div>
-<p>Seul l'<strong>amortissement</strong> <span class="m">m_k</span> réduit la dette.</p>
+<p>Seul l'<strong>amortissement</strong> <span class="m">m_k</span> fait baisser la dette. Les intérêts ne la font pas baisser.</p>
 </div>
 </section>
 
@@ -444,36 +444,36 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="encadre">
   <ol>
     <li><strong>Intérêts</strong>&nbsp;: <span class="m">I_k=\tau C_{k-1}</span>, sur la dette <strong>restante</strong>.</li>
-    <li><strong>Le morceau qui manque</strong>&nbsp;: <span class="m">a_k=m_k+I_k</span> si l'amortissement est donné, <span class="m">m_k=a_k-I_k</span> si c'est le paiement.</li>
-    <li><strong>Dette</strong>&nbsp;: <span class="m">C_k=C_{k-1}-m_k</span>. Elle est recopiée au début de la ligne suivante.</li>
-    <li><strong>Trois contrôles</strong>&nbsp;: dette finale nulle&nbsp;; <span class="m">\sum m_k=C_0</span>&nbsp;; <span class="m">\sum a_k=C_0+\sum I_k</span>.</li>
+    <li><strong>Paiement ou amortissement</strong>&nbsp;: si on connaît l'amortissement, on calcule le paiement <span class="m">a_k=m_k+I_k</span>. Si on connaît le paiement, on calcule l'amortissement <span class="m">m_k=a_k-I_k</span>.</li>
+    <li><strong>Dette après le paiement</strong>&nbsp;: <span class="m">C_k=C_{k-1}-m_k</span>. On recopie ce nombre au début de la ligne suivante.</li>
+    <li><strong>Trois vérifications</strong>. À la fin, la dette est égale à zéro. Le total des amortissements est égal au capital emprunté&nbsp;: <span class="m">\sum m_k=C_0</span>. Le total des paiements est égal au capital plus les intérêts&nbsp;: <span class="m">\sum a_k=C_0+\sum I_k</span>.</li>
   </ol>
 
 </div><h3>Exemple 1 · Le paiement est donné (à vous)</h3><div class="scene etapes">
 <div class="etape">
-<p>Dette de 5&nbsp;000&nbsp;€, taux annuel de 3&nbsp;%. Premier paiement&nbsp;: 1&nbsp;650&nbsp;€.</p><div class="saisie" data-reponse="150" data-ok="Exact : $0{,}03\times5\,000=150$ €." data-non="Taux × dette avant le paiement." data-aide="$0{,}03\times5\,000$.">
-  <p class="question">Intérêts de la première année&nbsp;?</p>
+<p>Une entreprise a une dette de 5&nbsp;000&nbsp;€, au taux annuel de 3&nbsp;%. À la fin de la première année, elle paie 1&nbsp;650&nbsp;€.</p><div class="saisie" data-reponse="150" data-ok="Exact : $0{,}03\times5\,000=150$ €." data-non="Calculez le taux × la dette avant le paiement." data-aide="$0{,}03\times5\,000$.">
+  <p class="question">Quels sont les intérêts de la première année&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">I_1=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="1500" data-ok="Exact : $m_1=a_1-I_1=1\,650-150=1\,500$ €." data-non="On retire les intérêts du paiement." data-aide="$1\,650-150$.">
-  <p class="question">Amortissement&nbsp;?</p>
+<div class="saisie" data-reponse="1500" data-ok="Exact : $m_1=a_1-I_1=1\,650-150=1\,500$ €." data-non="Prenez le paiement et retirez les intérêts." data-aide="$1\,650-150$.">
+  <p class="question">Quel est l'amortissement&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">m_1=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="saisie" data-reponse="3500" data-ok="Exact : $C_1=5\,000-1\,500=3\,500$ €." data-non="On retire l'amortissement, pas le paiement entier." data-aide="$5\,000-1\,500$.">
-  <p class="question">Dette après ce paiement&nbsp;?</p>
+  <p class="question">Quelle est la dette après ce paiement&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><span class="m">C_1=</span><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="105" data-ok="Exact : $0{,}03\times3\,500=105$ €. La dette a baissé, les intérêts aussi." data-non="Les intérêts se calculent sur la dette restante." data-aide="$0{,}03\times3\,500$.">
-  <p class="question">Intérêts de la deuxième année&nbsp;?</p>
+<div class="saisie" data-reponse="105" data-ok="Exact : $0{,}03\times3\,500=105$ €. La dette a baissé, donc les intérêts baissent aussi." data-non="On calcule les intérêts sur la dette restante, pas sur la dette de départ." data-aide="$0{,}03\times3\,500$.">
+  <p class="question">Quels sont les intérêts de la deuxième année&nbsp;?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><span class="m">I_2=</span><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -481,12 +481,12 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div><h3>Exemple 2 · Retrouver les données manquantes (guidé)</h3><div class="scene etapes">
 <div class="etape">
-<p>Un emprunt est remboursé en 4 ans. Amortissements&nbsp;: 400, 600, 500 et 500&nbsp;€. Premier paiement&nbsp;: 460&nbsp;€.</p><div class="qcm">
+<p>On rembourse un emprunt en 4 ans. Les amortissements sont de 400, 600, 500 et 500&nbsp;€. Le premier paiement est de 460&nbsp;€. On cherche le capital emprunté et le taux.</p><div class="qcm">
   <p class="question">Peut-on retrouver le capital emprunté&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : la dette est entièrement remboursée, donc $C_0=400+600+500+500=2\,000$ €."><span>oui&nbsp;: 2&nbsp;000&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="Le taux n'est pas nécessaire : le capital est la somme des amortissements."><span>non, il manque le taux</span></button>
-    <button type="button" data-v="non" data-r="$4\times460$ additionne des paiements (avec intérêts), et ils ne sont pas tous égaux."><span>oui&nbsp;: 1&nbsp;840&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="On n'a pas besoin du taux : le capital est la somme des amortissements."><span>non, il manque le taux</span></button>
+    <button type="button" data-v="non" data-r="Avec $4\times460$, on additionne des paiements, qui contiennent des intérêts. En plus, les paiements ne sont pas tous égaux."><span>oui&nbsp;: 1&nbsp;840&nbsp;€</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -495,26 +495,26 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="md">\begin{gathered} I_1=a_1-m_1=460-400=60 \\ \tau=\dfrac{I_1}{C_0}=\dfrac{60}{2\,000}=3\,\% \end{gathered}</div><p>On divise par la dette <strong>avant</strong> le premier paiement, donc par <span class="m">C_0</span>.</p>
 </div>
 <div class="etape">
-<p>On complète alors le tableau dans l'ordre habituel&nbsp;:</p><div data-tableau="liste;2000;0.03;400,600,500,500"></div><p>Contrôles&nbsp;: <span class="m">C_4=0</span> ✓, <span class="m">\sum m_k=2\,000</span> ✓, <span class="m">2\,000+153=2\,153</span> ✓.</p>
+<p>On peut maintenant remplir le tableau, dans l'ordre habituel&nbsp;:</p><div data-tableau="liste;2000;0.03;400,600,500,500"></div><p>Vérifications&nbsp;: <span class="m">C_4=0</span> ✓, <span class="m">\sum m_k=2\,000</span> ✓, <span class="m">2\,000+153=2\,153</span> ✓.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
-</div><h3>Pourquoi les contrôles marchent-ils toujours&nbsp;?</h3><div class="scene etapes">
+</div><h3>Pourquoi ces vérifications marchent-elles toujours&nbsp;?</h3><div class="scene etapes">
 <div class="etape">
-<p>Chaque amortissement est une baisse de la dette&nbsp;: <span class="m">m_k=C_{k-1}-C_k</span>. Pour un emprunt en 4 fois&nbsp;:</p><div class="md">\begin{aligned} \sum m_k&=(C_0-C_1)+(C_1-C_2) \\ &\quad+(C_2-C_3)+(C_3-C_4) \end{aligned}</div><div class="qcm">
-  <p class="question">Que reste-t-il après simplification&nbsp;?</p>
+<p>Chaque amortissement est égal à la baisse de la dette&nbsp;: <span class="m">m_k=C_{k-1}-C_k</span>. Si on rembourse en 4 fois, le total des amortissements est&nbsp;:</p><div class="md">\begin{aligned} \sum m_k&=(C_0-C_1)+(C_1-C_2) \\ &\quad+(C_2-C_3)+(C_3-C_4) \end{aligned}</div><div class="qcm">
+  <p class="question">Que reste-t-il quand on simplifie cette somme&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="$C_4$ apparaît avec un signe moins."><span><span class="m">C_0+C_4</span></span></button>
-    <button type="button" data-v="non" data-r="Ces termes s'annulent deux à deux."><span><span class="m">C_1+C_2+C_3</span></span></button>
-    <button type="button" data-v="ok" data-r="Oui, et $C_4=0$ (dette remboursée) : la somme des amortissements est $C_0$."><span><span class="m">C_0-C_4</span></span></button>
+    <button type="button" data-v="non" data-r="Dans la somme, il y a un signe moins devant $C_4$."><span><span class="m">C_0+C_4</span></span></button>
+    <button type="button" data-v="non" data-r="Chacun de ces termes apparaît deux fois, une fois avec + et une fois avec −. Ils s'annulent."><span><span class="m">C_1+C_2+C_3</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. À la fin, la dette est remboursée, donc $C_4=0$. La somme des amortissements est donc $C_0$."><span><span class="m">C_0-C_4</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>On ajoute les intérêts des deux côtés&nbsp;: <span class="m">\sum a_k=\sum m_k+\sum I_k=C_0+\sum I_k</span>.</p><p>Deux autres relations utiles, dans le modèle exact&nbsp;:</p><div class="md">\begin{gathered} C_k=(1+\tau)\,C_{k-1}-a_k \\ a_{k+1}-a_k=m_{k+1}-(1+\tau)\,m_k \end{gathered}</div>
+<p>On ajoute les intérêts des deux côtés&nbsp;: <span class="m">\sum a_k=\sum m_k+\sum I_k=C_0+\sum I_k</span>.</p><p>Voici deux autres égalités utiles (si on n'arrondit pas les calculs)&nbsp;:</p><div class="md">\begin{gathered} C_k=(1+\tau)\,C_{k-1}-a_k \\ a_{k+1}-a_k=m_{k+1}-(1+\tau)\,m_k \end{gathered}</div>
 </div>
 <div class="etape">
-<p>La première dit&nbsp;: la dette produit ses intérêts, puis on retire le paiement. La seconde vient de <span class="m">I_{k+1}-I_k=\tau(C_k-C_{k-1})=-\tau m_k</span>&nbsp;: les intérêts baissent de <span class="m">\tau</span> fois le capital remboursé.</p>
+<p>Première égalité&nbsp;: on ajoute les intérêts à la dette, puis on retire le paiement. Deuxième égalité&nbsp;: elle vient de <span class="m">I_{k+1}-I_k=\tau(C_k-C_{k-1})=-\tau m_k</span>. Si on rembourse <span class="m">m_k</span> de capital, les intérêts baissent de <span class="m">\tau m_k</span> l'année suivante.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -527,24 +527,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Dette de 4&nbsp;000&nbsp;€ à 5&nbsp;%, premier paiement de 1&nbsp;000&nbsp;€</div>
+  <div class="titre">Copie A · La dette est de 4&nbsp;000&nbsp;€, à 5&nbsp;% par an. Le premier paiement est de 1&nbsp;000&nbsp;€.</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">I_1=0{,}05\times4\,000=200</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">m_1=1\,000-200=800</span></button>
   <button type="button" class="ligne" data-faux="On retire l'amortissement, pas le paiement : $C_1=4\,000-800=3\,200$ €."><span class="m">C_1=4\,000-1\,000=3\,000</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Emprunt de 6&nbsp;000&nbsp;€ à 4&nbsp;%, amortissements de 2&nbsp;000&nbsp;€ par an</div>
+  <div class="titre">Copie B · On emprunte 6&nbsp;000&nbsp;€ à 4&nbsp;% par an. L'amortissement est de 2&nbsp;000&nbsp;€ chaque année.</div>
   <button type="button" class="ligne" data-r="Juste : $0{,}04\times6\,000=240$.">année 1&nbsp;: <span class="m">I_1=240</span>, <span class="m">a_1=2\,240</span></button>
-  <button type="button" class="ligne" data-faux="La dette n'est plus que de 4 000 € : $I_2=0{,}04\times4\,000=160$ €, donc $a_2=2\,160$ €.">année 2&nbsp;: <span class="m">I_2=240</span>, <span class="m">a_2=2\,240</span></button>
-  <button type="button" class="ligne" data-r="Juste : deux amortissements de 2 000 € ont été faits.">dette après l'année 2&nbsp;: <span class="m">2\,000</span></button>
+  <button type="button" class="ligne" data-faux="Après la première année, la dette est de 4 000 €, donc $I_2=0{,}04\times4\,000=160$ € et $a_2=2\,160$ €.">année 2&nbsp;: <span class="m">I_2=240</span>, <span class="m">a_2=2\,240</span></button>
+  <button type="button" class="ligne" data-r="Juste : on a remboursé deux fois 2 000 € de capital.">dette après l'année 2&nbsp;: <span class="m">2\,000</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Amortissements&nbsp;: 300, 500 et 200&nbsp;€&nbsp;; premier paiement&nbsp;: 350&nbsp;€</div>
-  <button type="button" class="ligne" data-r="Juste : la somme des amortissements."><span class="m">C_0=300+500+200=1\,000</span></button>
+  <div class="titre">Copie C · Les amortissements sont de 300, 500 et 200&nbsp;€. Le premier paiement est de 350&nbsp;€. On cherche le taux.</div>
+  <button type="button" class="ligne" data-r="Juste : le capital est la somme des amortissements."><span class="m">C_0=300+500+200=1\,000</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">I_1=350-300=50</span></button>
-  <button type="button" class="ligne" data-faux="Les intérêts portent sur toute la dette, pas sur la part remboursée : $\tau=\dfrac{I_1}{C_0}=\dfrac{50}{1\,000}=5\,\%$."><span class="m">\tau=\dfrac{I_1}{m_1}=\dfrac{50}{300}\approx16{,}7\,\%</span></button>
+  <button type="button" class="ligne" data-faux="On calcule les intérêts sur toute la dette, pas seulement sur la partie remboursée : $\tau=\dfrac{I_1}{C_0}=\dfrac{50}{1\,000}=5\,\%$."><span class="m">\tau=\dfrac{I_1}{m_1}=\dfrac{50}{300}\approx16{,}7\,\%</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -554,7 +554,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="5 et 7">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une ligne de tableau, ou des données manquantes à retrouver. Les nombres tombent juste.</p>
+<p>Il faut remplir une ligne d'un tableau, ou trouver le taux d'un emprunt. Les résultats tombent juste.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -564,11 +564,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
   <ol>
-    <li>Ordre des calculs&nbsp;: <span class="m">I_k=\tau C_{k-1}</span>, puis <span class="m">a_k=m_k+I_k</span> (ou <span class="m">m_k=a_k-I_k</span>), puis <span class="m">C_k=C_{k-1}-m_k</span>.</li>
-    <li>Seul l'amortissement réduit la dette&nbsp;; les intérêts rémunèrent la banque.</li>
-    <li>Les intérêts se calculent sur la dette <strong>restante</strong>&nbsp;: ils diminuent quand la dette baisse.</li>
-    <li>Contrôles&nbsp;: <span class="m">C_n=0</span>, <span class="m">\sum m_k=C_0</span>, <span class="m">\sum a_k=C_0+\sum I_k</span>.</li>
-    <li>Données manquantes&nbsp;: <span class="m">C_0=\sum m_k</span>, <span class="m">I_1=a_1-m_1</span>, <span class="m">\tau=\dfrac{I_1}{C_0}</span>.</li>
+    <li>On calcule dans cet ordre&nbsp;: <span class="m">I_k=\tau C_{k-1}</span>, puis <span class="m">a_k=m_k+I_k</span> (ou <span class="m">m_k=a_k-I_k</span>), puis <span class="m">C_k=C_{k-1}-m_k</span>.</li>
+    <li>Seul l'amortissement fait baisser la dette. Les intérêts sont l'argent gagné par la banque.</li>
+    <li>On calcule les intérêts sur la dette <strong>restante</strong>. Quand la dette baisse, les intérêts baissent aussi.</li>
+    <li>Pour vérifier&nbsp;: <span class="m">C_n=0</span>, <span class="m">\sum m_k=C_0</span>, <span class="m">\sum a_k=C_0+\sum I_k</span>.</li>
+    <li>Pour trouver le capital et le taux&nbsp;: <span class="m">C_0=\sum m_k</span>, <span class="m">I_1=a_1-m_1</span>, <span class="m">\tau=\dfrac{I_1}{C_0}</span>.</li>
   </ol>
 </div>
 <div class="suite">
@@ -710,7 +710,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -779,7 +779,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -864,7 +864,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1017,7 +1017,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1062,12 +1062,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1436,9 +1436,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1569,10 +1569,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1891,14 +1891,14 @@ const PAGE = "mf3n3";
 /* ================= Animation : remplir le tableau ================= */
 (() => {
   const L = echeancier(2000, .05, [500, 700, 500, 300]), N = 3 * L.length, svg = $("#g-anim"); let n = 0;
-  const F = [l => [`I_{${l.k}}=\\tau\\,C_{${l.k - 1}}=0{,}05\\times${mo(l.av)}=${mo(l.I)}`, "Les intérêts se calculent sur la dette avant le paiement."],
-    l => [`a_{${l.k}}=m_{${l.k}}+I_{${l.k}}=${mo(l.m)}+${mo(l.I)}=${mo(l.a)}`, "Le paiement couvre l'amortissement et les intérêts."],
-    l => [`C_{${l.k}}=C_{${l.k - 1}}-m_{${l.k}}=${mo(l.av)}-${mo(l.m)}=${mo(l.ap)}`, l.k < 4 ? "La dette baisse de l'amortissement. Elle est recopiée au début de la ligne suivante." : "La dette est entièrement remboursée."]];
+  const F = [l => [`I_{${l.k}}=\\tau\\,C_{${l.k - 1}}=0{,}05\\times${mo(l.av)}=${mo(l.I)}`, "On calcule les intérêts sur la dette avant le paiement."],
+    l => [`a_{${l.k}}=m_{${l.k}}+I_{${l.k}}=${mo(l.m)}+${mo(l.I)}=${mo(l.a)}`, "Le paiement, c'est l'amortissement plus les intérêts."],
+    l => [`C_{${l.k}}=C_{${l.k - 1}}-m_{${l.k}}=${mo(l.av)}-${mo(l.m)}=${mo(l.ap)}`, l.k < 4 ? "On retire l'amortissement de la dette. On recopie le résultat au début de la ligne suivante." : "La dette est entièrement remboursée."]];
   function dessiner() {
     $("#t-anim").innerHTML = tableauE(L, {montrer: n});
-    const l = L[Math.floor((n - 1) / 3)], [f, m] = n ? F[(n - 1) % 3](l) : ["\\tau=0{,}05", "Les amortissements sont donnés. Première case à calculer&nbsp;: les intérêts de l'année 1."];
+    const l = L[Math.floor((n - 1) / 3)], [f, m] = n ? F[(n - 1) % 3](l) : ["\\tau=0{,}05", "On connaît déjà les amortissements. On commence par calculer les intérêts de l'année 1."];
     $("#f-anim").innerHTML = tex(f, true);
-    $("#m-anim").innerHTML = m + (n === N ? ` Totaux&nbsp;: 2&nbsp;000 + ${euT(totalE(L, "I"))} = ${euT(totalE(L, "a"))}&nbsp;€ payés ✓.` : "");
+    $("#m-anim").innerHTML = m + (n === N ? ` Au total, on a payé&nbsp;: 2&nbsp;000 + ${euT(totalE(L, "I"))} = ${euT(totalE(L, "a"))}&nbsp;€ ✓.` : "");
     $("#b-moins").disabled = n === 0; $("#b-plus").disabled = n === N;
     const vus = Math.floor((n + 1) / 3);
     barresE(svg, L.map((l, i) => i < vus ? l : {...l, m: 0, I: 0, a: 0}).map((l, i) => i < vus ? l : {...l, a: 0}), {ymax: 900, hauteur: 200});
@@ -1913,43 +1913,43 @@ function tirerLigne() {
   const type = choisir(["m", "a", "taux"]);
   if (type === "taux") {
     const t = choisir([.02, .03, .04, .05, .06, .08]), nb = alea(3, 4), ms = Array.from({length: nb}, () => 100 * alea(2, 9)), C0 = ms.reduce((s, x) => s + x, 0), I = arrondi(C0 * t), a1 = arrondi(ms[0] + I);
-    return { consigne: `Un emprunt est remboursé en ${nb} ans. Amortissements&nbsp;: ${ms.map(euT).join("&nbsp;; ")}&nbsp;€. Premier paiement&nbsp;: ${euT(a1)}&nbsp;€. Retrouvez le taux annuel.`, depart: `m_1=${mo(ms[0])}\\qquad a_1=${mo(a1)}`, empile: true, brut: {val: arrondi(t * 100), calc: arrondi(100 * (a1 - ms[0]) / C0)},
-      etapes: [{ question: "quel est le capital emprunté&nbsp;?", choix: eur(C0), ok: "Oui : la somme des amortissements.", indice: "La dette est entièrement remboursée par les amortissements.", faux: [{choix: eur(C0 + I), v: "non", r: "Les intérêts ne font pas partie du capital."}, {choix: eur([C0, arrondi(C0 + I)].includes(arrondi(nb * a1)) ? a1 : nb * a1), v: "non", r: "Ce montant vient des paiements, qui contiennent des intérêts."}], ligne: `C_0=${ms.map(mo).join("+")}=${mo(C0)}`, note: "\\text{Capital}" },
-        { question: "quels sont les intérêts de la première année&nbsp;?", choix: `$a_1-m_1=${mo(I)}$`, ok: "Oui : ce qui reste du paiement une fois l'amortissement retiré.", indice: "Le paiement est la somme de deux morceaux.", faux: [{choix: `$a_1+m_1=${mo(a1 + ms[0])}$`, v: "non", r: "$a_1=m_1+I_1$ : on soustrait."}, {choix: `$C_0-a_1=${mo(C0 - a1)}$`, v: "non", r: "Ce calcul n'a pas de sens ici : il mélange une dette et un paiement."}], ligne: `I_1=${mo(a1)}-${mo(ms[0])}=${mo(I)}`, note: "\\text{Intérêts}" }],
-      question: "Dernière étape : le taux annuel, en %.", inconnue: "\\tau\\text{ (en %)}".replace("%", "\\%"), reponse: arrondi(t * 100), retourFaux: v => egaux(v, t) ? "C'est l'écriture décimale : multipliez par 100." : Math.abs(v - 100 * I / ms[0]) < .06 ? "Divisez par la dette entière $C_0$, pas par $m_1$." : "$\\tau=\\frac{I_1}{C_0}$.", aideFinale: `$\\frac{${mo(I)}}{${mo(C0)}}$.`, verif: `$\\tau=\\frac{${mo(I)}}{${mo(C0)}}=${pctT(t)}$.` };
+    return { consigne: `On rembourse un emprunt en ${nb} ans. Les amortissements sont&nbsp;: ${ms.map(euT).join("&nbsp;; ")}&nbsp;€. Le premier paiement est de ${euT(a1)}&nbsp;€. Quel est le taux annuel&nbsp;?`, depart: `m_1=${mo(ms[0])}\\qquad a_1=${mo(a1)}`, empile: true, brut: {val: arrondi(t * 100), calc: arrondi(100 * (a1 - ms[0]) / C0)},
+      etapes: [{ question: "quel est le capital emprunté&nbsp;?", choix: eur(C0), ok: "Oui : c'est la somme des amortissements.", indice: "Quand on additionne les amortissements, on obtient tout le capital remboursé.", faux: [{choix: eur(C0 + I), v: "non", r: "Les intérêts ne font pas partie du capital."}, {choix: eur([C0, arrondi(C0 + I)].includes(arrondi(nb * a1)) ? a1 : nb * a1), v: "non", r: "Vous avez utilisé les paiements. Mais les paiements contiennent aussi des intérêts."}], ligne: `C_0=${ms.map(mo).join("+")}=${mo(C0)}`, note: "\\text{Capital}" },
+        { question: "quels sont les intérêts de la première année&nbsp;?", choix: `$a_1-m_1=${mo(I)}$`, ok: "Oui : on prend le paiement et on retire l'amortissement.", indice: "Le paiement, c'est l'amortissement plus les intérêts.", faux: [{choix: `$a_1+m_1=${mo(a1 + ms[0])}$`, v: "non", r: "On a $a_1=m_1+I_1$. Pour trouver $I_1$, on fait une soustraction."}, {choix: `$C_0-a_1=${mo(C0 - a1)}$`, v: "non", r: "On ne peut pas faire ce calcul ici : il mélange une dette et un paiement."}], ligne: `I_1=${mo(a1)}-${mo(ms[0])}=${mo(I)}`, note: "\\text{Intérêts}" }],
+      question: "Dernière étape : quel est le taux annuel, en %&nbsp;?", inconnue: "\\tau\\text{ (en %)}".replace("%", "\\%"), reponse: arrondi(t * 100), retourFaux: v => egaux(v, t) ? "C'est l'écriture décimale : multipliez par 100." : Math.abs(v - 100 * I / ms[0]) < .06 ? "Divisez par toute la dette $C_0$, pas par $m_1$." : "Utilisez la formule $\\tau=\\frac{I_1}{C_0}$.", aideFinale: `$\\frac{${mo(I)}}{${mo(C0)}}$.`, verif: `$\\tau=\\frac{${mo(I)}}{${mo(C0)}}=${pctT(t)}$.` };
   }
   const t = choisir([.02, .03, .04, .05, .06]), C = 1000 * alea(3, 20), m = 100 * alea(5, Math.min(25, C / 100 - 5)), k = alea(1, 6), I = arrondi(C * t), a = arrondi(m + I), ap = C - m, donneM = type === "m", CK = `C_{${k - 1}}`;
-  return { consigne: `Année ${k} d'un emprunt à ${pct(t)} par an. Dette avant le paiement&nbsp;: ${euT(C)}&nbsp;€. ${donneM ? `Amortissement&nbsp;: ${euT(m)}` : `Paiement&nbsp;: ${euT(a)}`}&nbsp;€. Complétez la ligne.`, depart: `${CK}=${mo(C)}\\qquad ${donneM ? `m_{${k}}=${mo(m)}` : `a_{${k}}=${mo(a)}`}`, empile: true, brut: {val: ap, calc: arrondi(C * (1 + t) - a)},
-    etapes: [{ question: "les intérêts de l'année&nbsp;?", choix: `$${nt(t)}\\times${mo(C)}=${mo(I)}$`, ok: "Oui : le taux appliqué à la dette avant le paiement.", indice: `$I_{${k}}=\\tau\\,${CK}$.`, faux: [donneM ? {choix: `$${nt(t)}\\times${mo(m)}=${mo(m * t)}$`, v: "non", r: "Les intérêts portent sur toute la dette, pas sur la part remboursée."} : {choix: `$${nt(t)}\\times${mo(a)}=${mo(a * t)}$`, v: "non", r: "Les intérêts portent sur la dette, pas sur le paiement."}, {choix: `$${nt(t)}\\times${mo(C)}\\times${k + 1}=${mo(C * t * (k + 1))}$`, v: "non", r: "Une ligne du tableau ne contient qu'une période d'intérêts."}], ligne: `I_{${k}}=${nt(t)}\\times${mo(C)}=${mo(I)}`, note: "\\text{Intérêts}" },
-      donneM ? { question: "le paiement&nbsp;?", choix: `$${mo(m)}+${mo(I)}=${mo(a)}$`, ok: "Oui : amortissement + intérêts.", indice: "Le paiement contient les deux morceaux.", faux: [{choix: `$${mo(m)}-${mo(I)}=${mo(m - I)}$`, v: "non", r: "Le paiement couvre l'amortissement <strong>et</strong> les intérêts : on additionne."}, {choix: `$${mo(m)}$`, v: "non", r: "Il faut aussi payer les intérêts."}].filter(x => m !== I || !x.choix.includes("-")), ligne: `a_{${k}}=${mo(m)}+${mo(I)}=${mo(a)}`, note: "\\text{Paiement}" }
-        : { question: "l'amortissement&nbsp;?", choix: `$${mo(a)}-${mo(I)}=${mo(m)}$`, ok: "Oui : ce qui reste du paiement après les intérêts.", indice: "Paiement = amortissement + intérêts.", faux: [{choix: `$${mo(a)}+${mo(I)}=${mo(a + I)}$`, v: "non", r: "Les intérêts sont déjà dans le paiement : on les retire."}, {choix: `$${mo(a)}$`, v: "non", r: "Une partie du paiement sert aux intérêts."}], ligne: `m_{${k}}=${mo(a)}-${mo(I)}=${mo(m)}`, note: "\\text{Amortissement}" }],
-    question: "Dernière étape : la dette après le paiement, en euros.", inconnue: `C_{${k}}`, reponse: ap, retourFaux: v => egaux(v, arrondi(C - a)) ? "Vous avez retiré le paiement entier : seul l'amortissement réduit la dette." : "Ce n'est pas la bonne valeur.", aideFinale: `Dette avant, moins l'amortissement : $${mo(C)}-${mo(m)}$.`, verif: `$C_{${k}}=${mo(C)}-${mo(m)}=${mo(ap)}$ €. Contrôle : $${qDe(t)}\\times${mo(C)}-${mo(a)}=${mo(ap)}$ ✓` };
+  return { consigne: `On rembourse un emprunt à ${pct(t)} par an. À l'année ${k}, la dette avant le paiement est de ${euT(C)}&nbsp;€. ${donneM ? `L'amortissement est de ${euT(m)}` : `Le paiement est de ${euT(a)}`}&nbsp;€. Quelle est la dette après le paiement&nbsp;?`, depart: `${CK}=${mo(C)}\\qquad ${donneM ? `m_{${k}}=${mo(m)}` : `a_{${k}}=${mo(a)}`}`, empile: true, brut: {val: ap, calc: arrondi(C * (1 + t) - a)},
+    etapes: [{ question: "quels sont les intérêts de l'année&nbsp;?", choix: `$${nt(t)}\\times${mo(C)}=${mo(I)}$`, ok: "Oui : on multiplie le taux par la dette avant le paiement.", indice: `$I_{${k}}=\\tau\\,${CK}$.`, faux: [donneM ? {choix: `$${nt(t)}\\times${mo(m)}=${mo(m * t)}$`, v: "non", r: "On calcule les intérêts sur toute la dette, pas seulement sur la partie remboursée."} : {choix: `$${nt(t)}\\times${mo(a)}=${mo(a * t)}$`, v: "non", r: "On calcule les intérêts sur la dette, pas sur le paiement."}, {choix: `$${nt(t)}\\times${mo(C)}\\times${k + 1}=${mo(C * t * (k + 1))}$`, v: "non", r: "Sur une ligne du tableau, on compte les intérêts d'une seule année."}], ligne: `I_{${k}}=${nt(t)}\\times${mo(C)}=${mo(I)}`, note: "\\text{Intérêts}" },
+      donneM ? { question: "quel est le paiement&nbsp;?", choix: `$${mo(m)}+${mo(I)}=${mo(a)}$`, ok: "Oui : le paiement, c'est l'amortissement plus les intérêts.", indice: "Le paiement contient l'amortissement et les intérêts.", faux: [{choix: `$${mo(m)}-${mo(I)}=${mo(m - I)}$`, v: "non", r: "On paie l'amortissement <strong>et</strong> les intérêts : on additionne."}, {choix: `$${mo(m)}$`, v: "non", r: "Il faut aussi payer les intérêts."}].filter(x => m !== I || !x.choix.includes("-")), ligne: `a_{${k}}=${mo(m)}+${mo(I)}=${mo(a)}`, note: "\\text{Paiement}" }
+        : { question: "quel est l'amortissement&nbsp;?", choix: `$${mo(a)}-${mo(I)}=${mo(m)}$`, ok: "Oui : on prend le paiement et on retire les intérêts.", indice: "Paiement = amortissement + intérêts.", faux: [{choix: `$${mo(a)}+${mo(I)}=${mo(a + I)}$`, v: "non", r: "Les intérêts sont déjà dans le paiement : on les retire."}, {choix: `$${mo(a)}$`, v: "non", r: "Une partie du paiement sert aux intérêts."}], ligne: `m_{${k}}=${mo(a)}-${mo(I)}=${mo(m)}`, note: "\\text{Amortissement}" }],
+    question: "Dernière étape : quelle est la dette après le paiement, en euros&nbsp;?", inconnue: `C_{${k}}`, reponse: ap, retourFaux: v => egaux(v, arrondi(C - a)) ? "Vous avez retiré tout le paiement. Seul l'amortissement fait baisser la dette." : "Ce n'est pas la bonne valeur.", aideFinale: `Prenez la dette avant le paiement et retirez l'amortissement : $${mo(C)}-${mo(m)}$.`, verif: `$C_{${k}}=${mo(C)}-${mo(m)}=${mo(ap)}$ €. Vérification : $${qDe(t)}\\times${mo(C)}-${mo(a)}=${mo(ap)}$ ✓` };
 }
 exerciceGuide($("#exo"), {tirer: tirerLigne, cle: PAGE, suite: "les exercices 5, 6 et 7 de la feuille 3"});
 
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const C = 1000 * alea(4, 15), t = choisir([.03, .04, .05]), I = C * t, m = 100 * alea(6, 20), a = m + I;
-    return qEuro({enonce: `Dette de ${euT(C)}&nbsp;€ à ${pct(t)}. Paiement en fin d'année&nbsp;: ${euT(a)}&nbsp;€. Quelle est la dette après ce paiement&nbsp;?`, juste: C - m, calcul: C * (1 + t) - a,
-      faux: [{v: C - a, r: "Seul l'amortissement réduit la dette, pas le paiement entier."}, {v: C + I, r: "C'est la dette avec ses intérêts, avant le paiement."}, {v: C - I, r: "Les intérêts ne réduisent pas la dette."}], corr: `<p>Intérêts : $${mo(I)}$ €. Amortissement : $${mo(a)}-${mo(I)}=${mo(m)}$ €. Dette : $${mo(C)}-${mo(m)}=${mo(C - m)}$ €.</p>`}); },
+    return qEuro({enonce: `Une entreprise a une dette de ${euT(C)}&nbsp;€, à ${pct(t)} par an. À la fin de l'année, elle paie ${euT(a)}&nbsp;€. Quelle est la dette après ce paiement&nbsp;?`, juste: C - m, calcul: C * (1 + t) - a,
+      faux: [{v: C - a, r: "Vous avez retiré tout le paiement. Seul l'amortissement fait baisser la dette."}, {v: C + I, r: "C'est la dette avec ses intérêts, avant le paiement."}, {v: C - I, r: "Vous avez retiré les intérêts. Seul l'amortissement fait baisser la dette."}], corr: `<p>Les intérêts sont de $${mo(I)}$ €. L'amortissement est de $${mo(a)}-${mo(I)}=${mo(m)}$ €. La dette est donc de $${mo(C)}-${mo(m)}=${mo(C - m)}$ €.</p>`}); },
   () => { const ms = [100 * alea(2, 9), 100 * alea(2, 9), 100 * alea(2, 9)], C0 = ms[0] + ms[1] + ms[2], t = choisir([.03, .05, .06]), I = totalE(echeancier(C0, t, ms), "I");
-    return qEuro({enonce: `Un emprunt est entièrement remboursé par trois amortissements&nbsp;: ${ms.map(euT).join("&nbsp;; ")}&nbsp;€. Les paiements totalisent ${euT(C0 + I)}&nbsp;€. Quel capital a été emprunté&nbsp;?`, juste: C0, calcul: ms.reduce((s, x) => s + x, 0),
-      faux: [{v: C0 + I, r: "Ce total contient aussi les intérêts."}, {v: I, r: "C'est le total des intérêts."}, {v: C0 / 3, r: "C'est l'amortissement moyen."}], corr: `<p>$C_0=\\sum m_k=${mo(C0)}$ €.</p>`}); },
+    return qEuro({enonce: `On rembourse un emprunt en trois ans. Les amortissements sont&nbsp;: ${ms.map(euT).join("&nbsp;; ")}&nbsp;€. Le total des paiements est de ${euT(C0 + I)}&nbsp;€. Quel capital a-t-on emprunté&nbsp;?`, juste: C0, calcul: ms.reduce((s, x) => s + x, 0),
+      faux: [{v: C0 + I, r: "Ce total contient aussi les intérêts."}, {v: I, r: "C'est le total des intérêts."}, {v: C0 / 3, r: "C'est la moyenne des amortissements. Il faut leur somme."}], corr: `<p>$C_0=\\sum m_k=${mo(C0)}$ €.</p>`}); },
   () => { const C0 = 1000 * alea(3, 9), t = choisir([.02, .04, .05]), m = 1000, v = (C0 - m) * t;
-    return qEuro({enonce: `Emprunt de ${euT(C0)}&nbsp;€ à ${pct(t)}. Le premier amortissement est de 1&nbsp;000&nbsp;€. Intérêts de la <strong>deuxième</strong> année&nbsp;?`, juste: v, calcul: echeancier(C0, t, [m, C0 - m])[1].I,
-      faux: [{v: C0 * t, r: "Ce sont ceux de la première année : la dette a baissé depuis."}, {v: m * t, r: "Les intérêts portent sur la dette restante, pas sur l'amortissement."}, {v: C0 * t * 2, r: "On ne cumule pas les années."}], corr: `<p>Dette restante : $${mo(C0 - m)}$ €. $I_2=${nt(t)}\\times${mo(C0 - m)}=${mo(v)}$ €.</p>`}); },
+    return qEuro({enonce: `On emprunte ${euT(C0)}&nbsp;€ à ${pct(t)} par an. Le premier amortissement est de 1&nbsp;000&nbsp;€. Quels sont les intérêts de la <strong>deuxième</strong> année&nbsp;?`, juste: v, calcul: echeancier(C0, t, [m, C0 - m])[1].I,
+      faux: [{v: C0 * t, r: "Ce sont les intérêts de la première année. Depuis, la dette a baissé."}, {v: m * t, r: "On calcule les intérêts sur la dette restante, pas sur l'amortissement."}, {v: C0 * t * 2, r: "On cherche les intérêts d'une seule année, pas de deux années."}], corr: `<p>La dette restante est de $${mo(C0 - m)}$ €, donc $I_2=${nt(t)}\\times${mo(C0 - m)}=${mo(v)}$ €.</p>`}); },
   () => { const C0 = choisir([2000, 4000, 5000]), t = choisir([.03, .04, .06]), m1 = 800, a1 = m1 + C0 * t;
     const pc1 = x => (Number.isInteger(arrondi(x * 1000)) ? "" : "\\approx") + nt(Math.round(x * 1000) / 10) + "\\,\\%"; // à 0,1 % près
-    return { enonce: `Capital emprunté&nbsp;: ${euT(C0)}&nbsp;€. Premier amortissement&nbsp;: 800&nbsp;€. Premier paiement&nbsp;: ${euT(a1)}&nbsp;€. Quel est le taux&nbsp;?`, choix: [{t: `$${pctT(t)}$`, ok: true}, {t: `$${pc1(C0 * t / m1)}$`, r: "On divise les intérêts par toute la dette, pas par l'amortissement."}, {t: `$${pc1(a1 / C0)}$`, r: "Il faut retirer l'amortissement du paiement avant de diviser."}],
+    return { enonce: `On emprunte ${euT(C0)}&nbsp;€. Le premier amortissement est de 800&nbsp;€ et le premier paiement est de ${euT(a1)}&nbsp;€. Quel est le taux annuel&nbsp;?`, choix: [{t: `$${pctT(t)}$`, ok: true}, {t: `$${pc1(C0 * t / m1)}$`, r: "On divise les intérêts par toute la dette, pas par l'amortissement."}, {t: `$${pc1(a1 / C0)}$`, r: "Il faut retirer l'amortissement du paiement avant de diviser."}],
       corr: `<p>$I_1=${mo(a1)}-800=${mo(C0 * t)}$ €, puis $\\frac{${mo(C0 * t)}}{${mo(C0)}}=${pctT(t)}$.</p>` }; },
-  () => ({ enonce: "Dans un tableau d'amortissement, que calcule-t-on en premier sur chaque ligne&nbsp;?", choix: [{t: "les intérêts", ok: true}, {t: "la dette après paiement", r: "Elle dépend de l'amortissement."}, {t: "le paiement", r: "Il contient les intérêts : il faut les connaître, sauf s'il est donné."}], corr: "<p>$I_k=\\tau C_{k-1}$ : la dette avant paiement est connue.</p>" }),
-  () => ({ enonce: "Un emprunt $C_0$ est entièrement remboursé. On note $a_k$ le paiement de l'année $k$, $m_k$ son amortissement et $I_k$ ses intérêts. Quelle égalité est vraie&nbsp;?", choix: [{t: "$\\sum a_k=C_0+\\sum I_k$", ok: true}, {t: "$\\sum a_k=C_0$", r: "Les paiements contiennent aussi les intérêts."}, {t: "$\\sum m_k=C_0+\\sum I_k$", r: "Les amortissements ne remboursent que le capital."}, {t: "$\\sum I_k=C_0$", r: "Aucune raison que les intérêts égalent le capital."}], corr: "<p>$\\sum m_k=C_0$ et $a_k=m_k+I_k$.</p>" }),
+  () => ({ enonce: "Dans un tableau d'amortissement, que calcule-t-on en premier sur chaque ligne&nbsp;?", choix: [{t: "les intérêts", ok: true}, {t: "la dette après le paiement", r: "Pour la calculer, il faut d'abord connaître l'amortissement."}, {t: "le paiement", r: "Le paiement contient les intérêts. Il faut donc calculer les intérêts d'abord."}], corr: "<p>On connaît déjà la dette avant le paiement, donc on peut calculer $I_k=\\tau C_{k-1}$.</p>" }),
+  () => ({ enonce: "On a remboursé tout un emprunt de capital $C_0$. On note $a_k$ le paiement de l'année $k$, $m_k$ son amortissement et $I_k$ ses intérêts. Quelle égalité est vraie&nbsp;?", choix: [{t: "$\\sum a_k=C_0+\\sum I_k$", ok: true}, {t: "$\\sum a_k=C_0$", r: "Les paiements contiennent aussi les intérêts."}, {t: "$\\sum m_k=C_0+\\sum I_k$", r: "Les amortissements remboursent seulement le capital, pas les intérêts."}, {t: "$\\sum I_k=C_0$", r: "Les intérêts et le capital sont deux montants différents."}], corr: "<p>$\\sum m_k=C_0$ et $a_k=m_k+I_k$.</p>" }),
   () => { const C = choisir([5000, 8000]), t = choisir([.03, .05]), a = 2000, v = C * (1 + t) - a;
-    return { enonce: `On note $C_k$ la dette juste après le paiement $a_k$ de l'année $k$, et $\\tau$ le taux annuel. Avec $C_{k-1}=${mo(C)}$, $\\tau=${nt(t)}$ et $a_k=2\\,000$, quel calcul donne $C_k$&nbsp;?`, choix: [{t: `$${qDe(t)}\\times${mo(C)}-2\\,000$`, ok: true}, {t: `$${qDe(t)}\\times(${mo(C)}-2\\,000)$`, r: "Le paiement a lieu en fin de période, après le calcul des intérêts."}, {t: `$${mo(C)}-2\\,000$`, r: "Il manque les intérêts de la période."}],
+    return { enonce: `On note $C_k$ la dette juste après le paiement $a_k$ de l'année $k$, et $\\tau$ le taux annuel. Avec $C_{k-1}=${mo(C)}$, $\\tau=${nt(t)}$ et $a_k=2\\,000$, quel calcul donne $C_k$&nbsp;?`, choix: [{t: `$${qDe(t)}\\times${mo(C)}-2\\,000$`, ok: true}, {t: `$${qDe(t)}\\times(${mo(C)}-2\\,000)$`, r: "On paie à la fin de l'année. On ajoute donc les intérêts avant de retirer le paiement."}, {t: `$${mo(C)}-2\\,000$`, r: "Vous avez oublié les intérêts de l'année."}],
       corr: `<p>$C_k=(1+\\tau)C_{k-1}-a_k=${mo(v)}$.</p>` }; },
   () => { const m = choisir([400, 600, 900]), t = choisir([.04, .05]);
-    return qEuro({enonce: `À ${pct(t)}, une entreprise vient d'amortir ${euT(m)}&nbsp;€ de sa dette. De combien les intérêts baissent-ils l'année suivante&nbsp;?`, juste: m * t, calcul: 10000 * t - (10000 - m) * t,
-      faux: [{v: m, r: "C'est la baisse de la dette, pas celle des intérêts."}, {v: 0, r: "La dette a baissé : les intérêts aussi."}, {v: m * (1 + t), r: "La baisse des intérêts est $\\tau m_k$."}], corr: `<p>$I_{k+1}-I_k=-\\tau m_k$, soit $${nt(t)}\\times${m}=${mo(m * t)}$ € de moins.</p>`}); },
+    return qEuro({enonce: `Une entreprise a une dette à ${pct(t)} par an. Cette année, l'amortissement est de ${euT(m)}&nbsp;€. De combien les intérêts baissent-ils l'année suivante&nbsp;?`, juste: m * t, calcul: 10000 * t - (10000 - m) * t,
+      faux: [{v: m, r: "C'est la baisse de la dette, pas la baisse des intérêts."}, {v: 0, r: "La dette a baissé, donc les intérêts baissent aussi."}, {v: m * (1 + t), r: "Il faut multiplier l'amortissement par le taux $\\tau$, pas par $1+\\tau$."}], corr: `<p>$I_{k+1}-I_k=-\\tau m_k$. Les intérêts baissent donc de $${nt(t)}\\times${m}=${mo(m * t)}$ €.</p>`}); },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

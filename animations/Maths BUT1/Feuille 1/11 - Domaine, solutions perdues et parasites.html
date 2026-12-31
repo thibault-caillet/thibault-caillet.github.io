@@ -374,19 +374,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 11 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Domaine, solutions perdues et solutions parasites</h1>
-  <p class="chapeau">Certaines opérations ne se défont pas proprement&nbsp;: élever au carré peut <strong>ajouter</strong> des solutions qui n'en sont pas (des <em>parasites</em>), diviser par <span class="inc">x</span> peut en <strong>perdre</strong>. Deux réflexes protègent de tout&nbsp;: le domaine au début, la vérification à la fin.</p>
+  <p class="chapeau">Quand on résout une équation, certaines opérations sont risquées. Élever au carré peut <strong>ajouter</strong> de fausses solutions (on les appelle des solutions <em>parasites</em>). Diviser par <span class="inc">x</span> peut faire <strong>perdre</strong> une solution. Pour éviter ces erreurs, prenez deux réflexes&nbsp;: cherchez le domaine au début et vérifiez vos solutions à la fin.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="20">
   <div class="num">1 · La situation</div>
   <h2>Deux solutions… vraiment&nbsp;?</h2>
-  <p>Un étudiant résout <span class="m">\sqrt{x+6}=x</span>. Il élève au carré, obtient <span class="m">x+6=x^2</span>, puis trouve <span class="m">x=3</span> et <span class="m">x=-2</span>.</p>
+  <p>Un étudiant résout <span class="m">\sqrt{x+6}=x</span>. Il élève les deux membres au carré et obtient <span class="m">x+6=x^2</span>. Il trouve ensuite <span class="m">x=3</span> et <span class="m">x=-2</span>.</p>
   <div class="qcm">
     <p class="question">Lesquelles sont vraiment solutions de l'équation de départ&nbsp;?</p>
     <div class="choix">
       <button type="button" data-v="non" data-r="Vérifiez $x=-2$ : $\sqrt{-2+6}=\sqrt4=2$, et $2\neq-2$."><span>les deux</span></button>
-      <button type="button" data-v="ok" data-r="Oui : $\sqrt{9}=3$ ✓, mais $\sqrt{4}=2\neq-2$ ✗. La valeur $-2$ est une <em>solution parasite</em>, créée par l'élévation au carré."><span>seulement <span class="m">x=3</span></span></button>
+      <button type="button" data-v="ok" data-r="Oui : $\sqrt{9}=3$ ✓, mais $\sqrt{4}=2\neq-2$ ✗. La valeur $-2$ est une <em>solution parasite</em>, apparue quand on a élevé au carré."><span>seulement <span class="m">x=3</span></span></button>
       <button type="button" data-v="non" data-r="Vérifiez $x=3$ : $\sqrt{3+6}=\sqrt9=3$ ✓."><span>seulement <span class="m">x=-2</span></span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
@@ -404,7 +404,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-p" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Pourquoi&nbsp;?</strong> De <span class="m">u=v</span> on déduit <span class="m">u^2=v^2</span>, mais pas l'inverse&nbsp;: <span class="m">u^2=v^2 \iff u=v \text{ ou } u=-v</span>. Le carré n'est pas <strong>injectif</strong> sur <span class="m">\R</span> (cours, II.1). Il l'est sur <span class="m">\R_+</span>&nbsp;: si les deux membres sont <strong>positifs ou nuls</strong>, élever au carré donne une équivalence.</p>
+    <p><strong>Pourquoi&nbsp;?</strong> Si <span class="m">u=v</span>, alors <span class="m">u^2=v^2</span>. Mais l'inverse n'est pas toujours vrai&nbsp;: <span class="m">u^2=v^2 \iff u=v \text{ ou } u=-v</span>. Sur <span class="m">\R</span>, deux nombres différents peuvent avoir le même carré&nbsp;: on dit que le carré n'est pas <strong>injectif</strong> (cours, II.1). Sur <span class="m">\R_+</span>, le carré est injectif. Donc si les deux membres sont <strong>positifs ou nuls</strong>, on peut élever au carré&nbsp;: on obtient une équation équivalente.</p>
   </div>
 </section>
 
@@ -419,25 +419,25 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
         <p class="question">Un étudiant divise par <span class="m">x</span> et trouve <span class="m">x=5</span>. Que manque-t-il&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="non" data-r="Vérifiez $x=-5$ : $25$ et $-25$, différents."><span><span class="m">x=-5</span></span></button>
-          <button type="button" data-v="ok" data-r="Oui : $0^2=5\times0$. Diviser par $x$ suppose $x\neq0$ : la solution $0$ a été jetée sans le dire."><span><span class="m">x=0</span></span></button>
+          <button type="button" data-v="ok" data-r="Oui : $0^2=5\times0$. On a le droit de diviser par $x$ seulement si $x\neq0$. En divisant, l'étudiant a perdu la solution $0$ sans s'en rendre compte."><span><span class="m">x=0</span></span></button>
           <button type="button" data-v="non" data-r="Il manque bien une solution : essayez $x=0$."><span>Rien, c'est juste</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
-      <p>La bonne méthode&nbsp;: tout ramener d'un côté, puis <strong>factoriser</strong>.</p>
+      <p>La bonne méthode&nbsp;: on met tout du même côté, puis on <strong>factorise</strong>.</p>
       <div class="md">\begin{aligned} & x^2=5x \\ \iff{}& x^2-5x=0 && (\fct{z-5x}) \\ \iff{}& x(x-5)=0 \end{aligned}</div>
       <p>Un produit est nul si l'un de ses facteurs est nul&nbsp;: <span class="m">x=0</span> ou <span class="m">x=5</span>.</p>
     </div>
     <div class="etape">
-      <p><strong>Même piège avec une fraction simplifiée</strong>&nbsp;: <span class="m">\dfrac{x^2-9}{x+3}=-6</span>. Domaine&nbsp;: <span class="m">x\neq-3</span>. Pour <span class="m">x\neq-3</span>, <span class="m">\dfrac{(x-3)(x+3)}{x+3}=x-3</span>, donc <span class="m">x-3=-6</span> et <span class="m">x=-3</span>… qui est <strong>interdit</strong>. L'équation n'a aucune solution.</p>
+      <p><strong>Attention aussi quand on simplifie une fraction.</strong> On veut résoudre <span class="m">\dfrac{x^2-9}{x+3}=-6</span>. Le dénominateur ne doit pas être nul, donc le domaine est <span class="m">x\neq-3</span>. Pour <span class="m">x\neq-3</span>, on a <span class="m">\dfrac{(x-3)(x+3)}{x+3}=x-3</span>. On obtient <span class="m">x-3=-6</span>, donc <span class="m">x=-3</span>. Mais cette valeur est <strong>interdite</strong>. L'équation n'a aucune solution.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
 
   <div data-rappel-equation>
-    <p>La règle reste vraie, mais elle ne suffit plus&nbsp;: l'opération doit aussi <strong>pouvoir se défaire</strong> sur les valeurs considérées. Retrancher <span class="m">5x</span> aux deux membres, oui (on peut le rajouter). Diviser les deux membres par <span class="m">x</span>, non&nbsp;: si <span class="m">x=0</span>, cela n'a pas de sens. Élever au carré, seulement si les deux membres sont <span class="m">\geq0</span>.</p>
+    <p>Il faut toujours faire la même opération des deux côtés, mais cela ne suffit pas. Il faut aussi <strong>pouvoir revenir en arrière</strong>. On peut soustraire <span class="m">5x</span> aux deux membres, car on peut ensuite le rajouter. On ne peut pas diviser les deux membres par <span class="m">x</span> sans précaution&nbsp;: si <span class="m">x=0</span>, on diviserait par zéro. On peut élever au carré seulement si les deux membres sont <span class="m">\geq0</span>.</p>
   </div>
 </section>
 
@@ -448,28 +448,28 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="encadre">
     <ol>
       <li><strong>Domaine d'abord</strong> (racines, dénominateurs, logarithmes).</li>
-      <li>Avant d'élever au carré, s'assurer que <strong>les deux membres sont positifs ou nuls</strong>. Une racine est toujours <span class="m">\geq0</span>&nbsp;: si l'autre membre est négatif, il n'y a pas de solution.</li>
-      <li>Ne jamais <strong>diviser</strong> par une expression qui peut s'annuler&nbsp;: ramener tout d'un côté et <strong>factoriser</strong>.</li>
+      <li>Avant d'élever au carré, vérifier que <strong>les deux membres sont positifs ou nuls</strong>. Une racine est toujours <span class="m">\geq0</span>&nbsp;: si l'autre membre est négatif, il n'y a pas de solution.</li>
+      <li>Ne jamais <strong>diviser</strong> par une expression qui peut être égale à zéro&nbsp;: mettre tout du même côté et <strong>factoriser</strong>.</li>
       <li><strong>Vérifier</strong> chaque solution dans l'équation de départ.</li>
     </ol>
   </div>
 
-  <h3>Exemple · <span class="m">\sqrt{x+6}=x</span> proprement (guidé)</h3>
+  <h3>Exemple · <span class="m">\sqrt{x+6}=x</span>, sans se tromper (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
       <p><strong>Domaine</strong>&nbsp;: <span class="m">x+6\geq0</span>, soit <span class="m">x\geq-6</span>.</p>
       <div class="qcm">
         <p class="question">Peut-on élever au carré tout de suite&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="Le membre de droite, $x$, peut être négatif (par exemple pour $x=-2$) : le carré ne serait pas une équivalence."><span>Oui, sans condition</span></button>
-          <button type="button" data-v="ok" data-r="Oui : une racine est $\geq0$, donc une solution vérifie forcément $x\geq0$. Sur $x\geq0$, les deux membres sont positifs : le carré donne une équivalence."><span>Seulement là où <span class="m">x\geq0</span></span></button>
+          <button type="button" data-v="non" data-r="Le membre de droite, $x$, peut être négatif (par exemple si $x=-2$). Dans ce cas, élever au carré peut ajouter une fausse solution."><span>Oui, sans condition</span></button>
+          <button type="button" data-v="ok" data-r="Oui : une racine est toujours $\geq0$, donc il faut aussi $x\geq0$. Quand $x\geq0$, les deux membres sont positifs : on peut élever au carré."><span>Seulement si <span class="m">x\geq0</span></span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">\begin{aligned} & \sqrt{x+6}=x \quad (x\geq0) \\ \iff{}& x+6=x^2 && (\fct{z^2}) \\ \iff{}& x^2-x-6=0 \\ \iff{}& (x-3)(x+2)=0 \end{aligned}</div>
-      <p>Candidats&nbsp;: <span class="m">3</span> et <span class="m">-2</span>. Avec la condition <span class="m">x\geq0</span>, seul <span class="m">3</span> reste.</p>
+      <p>On trouve deux valeurs possibles&nbsp;: <span class="m">3</span> et <span class="m">-2</span>. Mais il faut <span class="m">x\geq0</span>, donc on garde seulement <span class="m">3</span>.</p>
     </div>
     <div class="etape">
       <div class="carte"><p><span class="m">S=\{3\}</span>. Vérification&nbsp;: <span class="m">\sqrt{3+6}=3</span> <span class="m">\okc{\checkmark}</span>.</p></div>
@@ -487,15 +487,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="copie">
       <div class="titre">Copie A · Résoudre <span class="m">\sqrt{x+1}=-2</span></div>
       <button type="button" class="ligne" data-r="Juste.">domaine : <span class="m">x\geq-1</span></button>
-      <button type="button" class="ligne" data-faux="Le membre de droite est négatif : élever au carré n&#x27;est pas une équivalence. Une racine n&#x27;est jamais négative, donc $S=\varnothing$."><span class="m">\iff x+1=4 \quad (\fct{z^2})</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">\iff x=3</span></button>
+      <button type="button" class="ligne" data-faux="Le membre de droite est négatif : on n&#x27;a pas le droit d&#x27;élever au carré ici. Une racine n&#x27;est jamais négative, donc $S=\varnothing$."><span class="m">\iff x+1=4 \quad (\fct{z^2})</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\iff x=3</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Résoudre <span class="m">x^2=7x</span></div>
-      <button type="button" class="ligne" data-faux="Diviser par $x$ suppose $x\neq0$ : la solution $x=0$ est perdue. $x^2-7x=0\iff x(x-7)=0$, donc $S=\{0\,;\,7\}$."><span class="m">\iff x=7 \quad</span> (on divise par <span class="m">x</span> )</button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">S=\{7\}</span></button>
-      <button type="button" class="ligne" data-r="Ce contrôle est juste, mais il ne vérifie que la solution trouvée : il ne dit pas s&#x27;il en manque.">vérif. : <span class="m">7^2=49=7\times7</span></button>
+      <button type="button" class="ligne" data-faux="On a le droit de diviser par $x$ seulement si $x\neq0$. Ici, on a perdu la solution $x=0$. $x^2-7x=0\iff x(x-7)=0$, donc $S=\{0\,;\,7\}$."><span class="m">\iff x=7 \quad</span> (on divise par <span class="m">x</span> )</button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">S=\{7\}</span></button>
+      <button type="button" class="ligne" data-r="Cette vérification est juste : la valeur trouvée est bien une solution. Mais elle ne dit pas s&#x27;il manque une autre solution.">vérif. : <span class="m">7^2=49=7\times7</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
@@ -512,7 +512,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="14, 18 et 20">
   <div class="num">6 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Repérez les précautions à prendre, puis donnez l'ensemble des solutions.</p>
+  <p>Demandez-vous d'abord à quoi il faut faire attention, puis donnez l'ensemble des solutions.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -522,11 +522,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Élever au carré peut créer des <strong>solutions parasites</strong>&nbsp;: d'abord vérifier que les deux membres sont <span class="m">\geq0</span>.</li>
+      <li>Élever au carré peut créer des <strong>solutions parasites</strong>&nbsp;: vérifier d'abord que les deux membres sont <span class="m">\geq0</span>.</li>
       <li>Diviser par <span class="m">x</span> peut faire <strong>perdre</strong> la solution <span class="m">0</span>&nbsp;: factoriser à la place.</li>
-      <li>Simplifier une fraction ne lève pas l'interdit du domaine.</li>
+      <li>Une valeur interdite au départ reste interdite, même quand on a simplifié la fraction.</li>
       <li><span class="m">x^2=c</span> (avec <span class="m">c>0</span>) a deux solutions dans <span class="m">\R</span>, une seule dans <span class="m">\R_+</span>.</li>
-      <li>Domaine au début, vérification à la fin.</li>
+      <li>Chercher le domaine au début, vérifier les solutions à la fin.</li>
     </ol>
   </div>
   <div class="suite">
@@ -668,7 +668,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -737,7 +737,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -822,7 +822,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -975,7 +975,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1020,12 +1020,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1394,9 +1394,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1527,10 +1527,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1711,11 +1711,11 @@ const PAGE = "f1n11";
       R.point(-2, 4, {couleur: "var(--pg)", r: 7}); R.lecture(-2, 4, "var(--pg)");
       R.texte(-2, 4, "parasite", {couleur: "var(--pg)", dx: -10, dy: -12, ancre: "end"});
       R.texte(-6.8, .9, "y = x + 6", {couleur: "var(--op)"}); R.texte(-3.4, 11.4, "y = x²", {couleur: "var(--inc)", ancre: "end"});
-      mes.innerHTML = avecMaths("Après le carré, $x+6=x^2$ : les courbes se croisent <strong>deux fois</strong>. Le point $x=-2$ est nouveau : $\\sqrt{4}=2$ mais $-2$ au carré vaut aussi 4. Le carré a effacé le signe.");
+      mes.innerHTML = avecMaths("Après le carré, $x+6=x^2$ : les courbes se croisent <strong>deux fois</strong>. Le point $x=-2$ est nouveau : $\\sqrt{4}=2$, mais $-2$ au carré vaut aussi 4. Quand on élève au carré, on perd le signe.");
     }
     $$("#p-modes button").forEach(b => b.classList.toggle("choisi", (b.dataset.m === "apres") === apres));
   }
-  [["avant", "Équation de départ"], ["apres", "Après élévation au carré"]].forEach(([m, t]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.m = m; b.textContent = t;
+  [["avant", "Équation de départ"], ["apres", "Après le carré"]].forEach(([m, t]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.m = m; b.textContent = t;
     b.addEventListener("click", () => { apres = m === "apres"; dessiner(); }); $("#p-modes").append(b); });
   addEventListener("resize", dessiner); dessiner();
 })();
@@ -1728,12 +1728,12 @@ const MODELES = [
   { nom: "racine = c", tirer() {
     let a, b, c, x; do { a = alea(1, 4); c = alea(1, 6); b = nonNul(-9, 9); x = (c * c - b) / a; } while (!Number.isInteger(x));
     return { depart: `\\sqrt{${lin(a, b)}}=${c}`, eq: t => a * t + b >= 0 && proches(Math.sqrt(a * t + b), c), sol: [x], reponse: x, cache: "x=\\inc{?}", inconnue: "x", etapes: [
-      { question: "peut-on élever au carré&nbsp;?", choix: `oui : les deux membres sont $\\geq0$`, ok: `Oui : une racine est $\\geq0$ et $${c}>0$. Le carré donne une équivalence.`, indice: "Regardez le signe de chaque membre.",
-        faux: [{choix: "non, jamais", v: "non", r: "Quand les deux membres sont positifs ou nuls, élever au carré est une équivalence."}], ligne: `${lin(a, b)}=${c * c}`, note: "\\fct{z^2}" },
+      { question: "peut-on élever au carré&nbsp;?", choix: `oui : les deux membres sont $\\geq0$`, ok: `Oui : une racine est $\\geq0$ et $${c}>0$. On peut donc élever au carré.`, indice: "Regardez le signe de chaque membre.",
+        faux: [{choix: "non, jamais", v: "non", r: "Si les deux membres sont positifs ou nuls, on a le droit d'élever au carré."}], ligne: `${lin(a, b)}=${c * c}`, note: "\\fct{z^2}" },
       { question: "et maintenant&nbsp;?", choix: `$\\fct{${b < 0 ? `z+${-b}` : `z-${b}`}}$`, ok: "Oui.", indice: `Défaites le $${sg(b)}$.`,
-        faux: [{choix: `$\\fct{${b < 0 ? `z-${-b}` : `z+${b}`}}$`, v: "non", r: "Elle refait l'opération au lieu de la défaire."}], ligne: `${a === 1 ? "" : a}x=${c * c - b}`, note: `\\fct{${b < 0 ? `z+${-b}` : `z-${b}`}}` },
+        faux: [{choix: `$\\fct{${b < 0 ? `z-${-b}` : `z+${b}`}}$`, v: "non", r: "Vous refaites la même opération. Il faut faire l'opération inverse."}], ligne: `${a === 1 ? "" : a}x=${c * c - b}`, note: `\\fct{${b < 0 ? `z+${-b}` : `z-${b}`}}` },
       ...(a === 1 ? [] : [{ question: "et enfin&nbsp;?", choix: `$\\fct{z/${a}}$`, ok: "Oui.", indice: `$x$ est multiplié par $${a}$.`,
-        faux: [{choix: `$\\fct{z-${a}}$`, v: "non", r: "On divise par un facteur, on ne le soustrait pas."}], ligne: `x=${nt(x)}`, note: `\\fct{z/${a}}` }])],
+        faux: [{choix: `$\\fct{z-${a}}$`, v: "non", r: "$x$ est multiplié par ce nombre : il faut donc diviser, pas soustraire."}], ligne: `x=${nt(x)}`, note: `\\fct{z/${a}}` }])],
       question: "Dernière étape : la solution&nbsp;?", aideFinale: "Terminez le calcul, puis vérifiez dans l'équation de départ.",
       verif: `Vérification : $\\sqrt{${nt(a * x + b)}}=${c}$ ✓` };
   }},
@@ -1747,8 +1747,8 @@ const MODELES = [
   { nom: "x² = kx", tirer() {
     let k; do k = nonNul(-9, 9); while (Math.abs(k) === 1);
     return { depart: `x^2=${k}x`, eq: t => proches(t * t, k * t), sol: k < 0 ? [k, 0] : [0, k], etapes: [
-      { question: "que faire&nbsp;?", choix: `$\\fct{z${k < 0 ? "+" + -k : "-" + k}x}$, puis factoriser`, ok: "Oui : tout d'un côté, puis on factorise.", indice: "Peut-on diviser par $x$ sans risque ?",
-        faux: [{choix: "diviser par $x$", v: "non", r: "Diviser par $x$ suppose $x\\neq0$ : on perdrait la solution $x=0$."}], ligne: `x^2${k < 0 ? "+" + -k : "-" + k}x=0` },
+      { question: "que faire&nbsp;?", choix: `$\\fct{z${k < 0 ? "+" + -k : "-" + k}x}$, puis factoriser`, ok: "Oui : on met tout du même côté, puis on factorise.", indice: "Peut-on diviser par $x$ sans risque ?",
+        faux: [{choix: "diviser par $x$", v: "non", r: "On a le droit de diviser par $x$ seulement si $x\\neq0$ : on perdrait la solution $x=0$."}], ligne: `x^2${k < 0 ? "+" + -k : "-" + k}x=0` },
       { question: "comment factoriser&nbsp;?", choix: `$x(x${k < 0 ? "+" + -k : "-" + k})=0$`, ok: "Oui : $x$ est un facteur commun.", indice: "Quel facteur est commun aux deux termes ?",
         faux: [{choix: `$x(x${k < 0 ? "+" + -k : "-" + k})=${k}$`, v: "non", r: "Le membre de droite reste 0."}], ligne: `x(x${k < 0 ? "+" + -k : "-" + k})=0` }],
       final: {question: "Dernière étape : ensemble des solutions&nbsp;?", options: [
@@ -1758,22 +1758,22 @@ const MODELES = [
     const c = alea(2, 9), plus = Math.random() < .5;
     return { depart: `x^2=${c * c} \\text{ dans } ${plus ? "\\R_+" : "\\R"}`, eq: t => (!plus || t >= 0) && proches(t * t, c * c), sol: plus ? [c] : [-c, c], etapes: [
       { question: "en appliquant $\\sqrt{\\ }$ aux deux membres, $\\sqrt{x^2}$ vaut…", choix: plus ? "$x$, car $x\\geq0$" : "$|x|$", ok: plus ? "Oui : dans $\\R_+$, $\\sqrt{x^2}=x$." : "Oui : dans $\\R$, $\\sqrt{x^2}=|x|$.", indice: "Rappel : $\\sqrt{x^2}=|x|$.",
-        faux: [{choix: plus ? "$-x$" : "$x$", v: "non", r: plus ? "Pour $x\\geq0$, $\\sqrt{x^2}=x$." : "$\\sqrt{x^2}=|x|$ : écrire $x$ oublie les négatifs."}], ligne: plus ? `x=${c}` : `|x|=${c}`, note: "\\fct{\\sqrt z}" }],
+        faux: [{choix: plus ? "$-x$" : "$x$", v: "non", r: plus ? "Pour $x\\geq0$, $\\sqrt{x^2}=x$." : "$\\sqrt{x^2}=|x|$ : si on écrit $x$, on oublie les nombres négatifs."}], ligne: plus ? `x=${c}` : `|x|=${c}`, note: "\\fct{\\sqrt z}" }],
       final: {question: "Dernière étape : ensemble des solutions&nbsp;?", options: plus
-        ? [opt([c], "ok", `Oui : $-${c}$ n'est pas dans $\\R_+$.`), opt([-c, c], "non", `On cherche dans $\\R_+$ : $-${c}$ est exclu.`)]
+        ? [opt([c], "ok", `Oui : $-${c}$ n'est pas dans $\\R_+$.`), opt([-c, c], "non", `On cherche seulement les nombres positifs ($\\R_+$) : $-${c}$ ne convient pas.`)]
         : [opt([-c, c], "ok", "Oui : deux nombres opposés ont le même carré."), opt([c], "non", `Il manque $-${c}$ : $(-${c})^2=${c * c}$.`)]} };
   }},
   { nom: "fraction simplifiée", tirer() {
     const a = nonNul(-6, 6), vide = Math.random() < .4, x = vide ? a : a + nonNul(-5, 5), c = x + a;
     const xa = a < 0 ? `x-${-a}` : `x+${a}`, xma = a < 0 ? `x+${-a}` : `x-${a}`;
     return { depart: `\\dfrac{x^2-${a * a}}{${xma}}=${c}`, eq: t => !proches(t, a) && proches((t * t - a * a) / (t - a), c), sol: vide ? [] : [x], etapes: [
-      { question: "première précaution&nbsp;?", choix: `domaine : $x\\neq${nt(a)}$`, ok: "Oui : le dénominateur ne doit pas s'annuler.", indice: "Repérez le dénominateur.",
-        faux: [{choix: "aucune", v: "non", r: `Le dénominateur s'annule en $x=${nt(a)}$ : c'est une valeur interdite.`}], ligne: `x\\neq${nt(a)}`, lien: "\\quad" },
+      { question: "que faut-il écrire en premier&nbsp;?", choix: `domaine : $x\\neq${nt(a)}$`, ok: "Oui : le dénominateur ne doit pas être égal à zéro.", indice: "Repérez le dénominateur.",
+        faux: [{choix: "rien de spécial", v: "non", r: `Si $x=${nt(a)}$, le dénominateur vaut zéro : c'est une valeur interdite.`}], ligne: `x\\neq${nt(a)}`, lien: "\\quad" },
       { question: "pour $x\\neq" + nt(a) + "$, la fraction vaut…", choix: `$${xa}$`, ok: `Oui : $x^2-${a * a}=(${xma})(${xa})$, on simplifie par $${xma}\\neq0$.`, indice: `$x^2-${a * a}$ est une différence de deux carrés.`,
         faux: [{choix: `$${xma}$`, v: "non", r: `$x^2-${a * a}=(${xma})(${xa})$ : après simplification par $${xma}$, il reste $${xa}$.`}], ligne: `${xa}=${c} \\iff x=${nt(x)}` }],
       final: {question: "Dernière étape : ensemble des solutions&nbsp;?", options: vide
-        ? [opt([], "ok", `Oui : $x=${nt(x)}$ est la valeur interdite.`), opt([x], "non", `$${nt(x)}$ annule le dénominateur : il est exclu.`)]
-        : [opt([x], "ok", `Oui : $${nt(x)}\\neq${nt(a)}$, la solution est admissible.`), opt([], "non", `$x=${nt(x)}$ n'est pas la valeur interdite $${nt(a)}$ : il convient.`)]} };
+        ? [opt([], "ok", `Oui : $x=${nt(x)}$ est la valeur interdite.`), opt([x], "non", `Si $x=${nt(x)}$, le dénominateur vaut zéro : cette valeur est interdite.`)]
+        : [opt([x], "ok", `Oui : $${nt(x)}\\neq${nt(a)}$, on peut garder cette solution.`), opt([], "non", `$x=${nt(x)}$ n'est pas la valeur interdite $${nt(a)}$ : c'est bien une solution.`)]} };
   }},
 ];
 function tirerExo() {
@@ -1794,12 +1794,12 @@ const candidatsQ = (...L) => [...new Set([...L, ...L.map(v => -v), 0, 1, -1])];
 const QCM = [
   () => { const c = alea(1, 9), k = alea(1, 6);
     return qEns({enonce: `Résolvez $\\sqrt{x+${c}}=-${k}$.`, eq: x => x >= -c && egaux(Math.sqrt(x + c), -k), juste: [],
-      faux: [{L: [k * k - c], r: `Une racine n'est jamais négative. Élever au carré alors que le membre de droite est négatif crée une solution parasite : $\\sqrt{${k * k}}=${k}\\neq-${k}$.`}, {L: [-k * k - c], r: "Une racine n'est jamais négative : aucune solution."}],
+      faux: [{L: [k * k - c], r: `Une racine n'est jamais négative. Ici, le membre de droite est négatif : si on élève au carré, on crée une solution parasite : $\\sqrt{${k * k}}=${k}\\neq-${k}$.`}, {L: [-k * k - c], r: "Une racine n'est jamais négative : aucune solution."}],
       candidats: candidatsQ(k * k - c, -k * k - c),
       corr: `<p>Domaine : $x\\geq-${c}$. Le membre de gauche est $\\geq0$, celui de droite vaut $-${k}<0$ : aucune solution.</p>`}); },
   () => { let m; do m = nonNul(-9, 9); while (Math.abs(m) === 1);
     return qEns({enonce: `Résolvez $x^2=${nt(m)}x$.`, eq: x => egaux(x * x, m * x), juste: [0, m].sort((a, b) => a - b),
-      faux: [{L: [m], r: "Diviser par $x$ suppose $x\\neq0$ : la solution $0$ est perdue."}, {L: [-Math.abs(m), Math.abs(m)], r: `Vérifiez $x=${nt(-m)}$ : $${m * m}$ et $${nt(-m * m)}$.`}, {L: [0], r: `$x=${nt(m)}$ convient aussi.`}],
+      faux: [{L: [m], r: "On a le droit de diviser par $x$ seulement si $x\\neq0$ : on a perdu la solution $0$."}, {L: [-Math.abs(m), Math.abs(m)], r: `Vérifiez $x=${nt(-m)}$ : $${m * m}$ et $${nt(-m * m)}$.`}, {L: [0], r: `$x=${nt(m)}$ convient aussi.`}],
       candidats: candidatsQ(0, m),
       corr: ali(`x^2=${nt(m)}x`, [`x^2${sg(-m)}x=0`, `z${sg(-m)}x`], [`x(x${sg(-m)})=0`]) + `<p>Un produit est nul si l'un des facteurs est nul : $x=0$ ou $x=${nt(m)}$.</p>`}); },
   () => { const k = alea(2, 9);
@@ -1814,20 +1814,20 @@ const QCM = [
       corr: `<p>Sur $\\R_+$, le carré est injectif : $x=\\sqrt{${k * k}}=${k}$.</p>`}); },
   () => { const r = alea(2, 5), s = 1 - r, a = r * (r - 1);
     return qEns({enonce: `Résolvez $\\sqrt{x+${a}}=x$.`, eq: x => x >= -a && egaux(Math.sqrt(x + a), x), juste: [r],
-      faux: [{L: [s, r], r: `Vérifiez $x=${s}$ : $\\sqrt{${s + a}}=${Math.sqrt(s + a)}\\neq${s}$. C'est une solution parasite, créée par le carré.`}, {L: [s], r: `Vérifiez : $\\sqrt{${s + a}}=${Math.sqrt(s + a)}\\neq${s}$.`}, {L: [], r: `Vérifiez $x=${r}$ : $\\sqrt{${r + a}}=${r}$.`}],
+      faux: [{L: [s, r], r: `Vérifiez $x=${s}$ : $\\sqrt{${s + a}}=${Math.sqrt(s + a)}\\neq${s}$. C'est une solution parasite, apparue quand on a élevé au carré.`}, {L: [s], r: `Vérifiez : $\\sqrt{${s + a}}=${Math.sqrt(s + a)}\\neq${s}$.`}, {L: [], r: `Vérifiez $x=${r}$ : $\\sqrt{${r + a}}=${r}$.`}],
       candidats: candidatsQ(r, s),
-      corr: `<p>Une solution vérifie $x\\geq0$ ; là, les deux membres sont positifs et le carré donne une équivalence : $x+${a}=x^2\\iff x^2-x-${a}=0\\iff(x-${r})(x+${-s})=0$. Candidats $${r}$ et $${s}$ ; seul $${r}\\geq0$ convient.</p>`}); },
+      corr: `<p>Une racine est toujours positive ou nulle, donc il faut $x\\geq0$. Les deux membres sont alors positifs et on peut élever au carré : $x+${a}=x^2\\iff x^2-x-${a}=0\\iff(x-${r})(x+${-s})=0$. On trouve $${r}$ et $${s}$, mais on garde seulement la valeur positive : $x=${r}$.</p>`}); },
   () => { const k = alea(2, 7);
     return qEns({enonce: `Résolvez $\\dfrac{x^2-${k * k}}{x-${k}}=${2 * k}$.`, eq: x => !egaux(x, k) && egaux((x * x - k * k) / (x - k), 2 * k), juste: [],
-      faux: [{L: [k], r: `Domaine : $x\\neq${k}$. Simplifier la fraction ne lève pas l'interdit.`}, {L: [-k], r: `Vérifiez : $\\frac{0}{${-2 * k}}=0\\neq${2 * k}$.`}],
+      faux: [{L: [k], r: `Domaine : $x\\neq${k}$. Cette valeur reste interdite, même quand on a simplifié la fraction.`}, {L: [-k], r: `Vérifiez : $\\frac{0}{${-2 * k}}=0\\neq${2 * k}$.`}],
       candidats: candidatsQ(k),
-      corr: `<p>Domaine : $x\\neq${k}$. Sur ce domaine, $\\frac{(x-${k})(x+${k})}{x-${k}}=x+${k}$ ; $x+${k}=${2 * k}$ donne $x=${k}$, exclu. Aucune solution.</p>`}); },
-  () => ({ enonce: "Appliquée aux deux membres d'une équation, laquelle de ces opérations peut créer une <strong>solution parasite</strong>&nbsp;?",
-      choix: [{t: "élever au carré", ok: true}, {t: "ajouter 5", r: "Elle se défait (on retranche 5) : équivalence."}, {t: "multiplier par 3", r: "Elle se défait (on divise par 3) : équivalence."}, {t: "appliquer $\\fct{e^z}$", r: "L'exponentielle est injective : équivalence."}],
-      corr: "<p>Le carré envoie $u$ et $-u$ sur le même nombre : de $u^2=v^2$ on ne peut pas revenir à $u=v$. D'où des solutions en trop, à éliminer par la vérification.</p>" }),
-  () => ({ enonce: "Appliquée aux deux membres, laquelle de ces opérations peut faire <strong>perdre</strong> une solution&nbsp;?",
-      choix: [{t: "diviser par $x$", ok: true}, {t: "retrancher $x$", r: "On peut toujours rajouter $x$ : équivalence."}, {t: "diviser par 2", r: "2 n'est jamais nul : équivalence."}],
-      corr: "<p>Diviser par $x$ suppose $x\\neq0$ : la valeur $0$ disparaît sans qu'on le dise. On ramène tout d'un côté et on factorise.</p>" }),
+      corr: `<p>Domaine : $x\\neq${k}$. Sur ce domaine, $\\frac{(x-${k})(x+${k})}{x-${k}}=x+${k}$ ; $x+${k}=${2 * k}$ donne $x=${k}$, mais cette valeur est interdite. Il n'y a donc aucune solution.</p>`}); },
+  () => ({ enonce: "On fait la même opération sur les deux membres d'une équation. Quelle opération peut créer une <strong>solution parasite</strong>&nbsp;?",
+      choix: [{t: "élever au carré", ok: true}, {t: "ajouter 5", r: "On peut revenir en arrière en soustrayant 5 : les solutions ne changent pas."}, {t: "multiplier par 3", r: "On peut revenir en arrière en divisant par 3 : les solutions ne changent pas."}, {t: "appliquer $\\fct{e^z}$", r: "L'exponentielle est injective (deux nombres différents ont des exponentielles différentes) : les solutions ne changent pas."}],
+      corr: "<p>Les nombres $u$ et $-u$ ont le même carré. Si $u^2=v^2$, on n'est donc pas sûr que $u=v$. On peut trouver des solutions en trop : il faut vérifier chaque solution dans l'équation de départ.</p>" }),
+  () => ({ enonce: "On fait la même opération sur les deux membres d'une équation. Quelle opération peut faire <strong>perdre</strong> une solution&nbsp;?",
+      choix: [{t: "diviser par $x$", ok: true}, {t: "soustraire $x$", r: "On peut toujours rajouter $x$ : les solutions ne changent pas."}, {t: "diviser par 2", r: "2 n'est pas égal à zéro : les solutions ne changent pas."}],
+      corr: "<p>On a le droit de diviser par $x$ seulement si $x\\neq0$. Si $0$ est une solution, on la perd sans s'en rendre compte. Il vaut mieux mettre tout du même côté et factoriser.</p>" }),
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

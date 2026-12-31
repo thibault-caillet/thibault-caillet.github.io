@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 9 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>La loi exponentielle&nbsp;: durées et pannes</h1>
-  <p class="chapeau">Combien de temps avant la prochaine panne, le prochain client, le prochain appel&nbsp;? Quand l'événement survient sans usure, à un rythme constant, la durée suit une loi exponentielle.</p>
+  <p class="chapeau">Combien de temps va-t-on attendre avant la prochaine panne ou le prochain client&nbsp;? Quand l'événement arrive au hasard, avec toujours la même probabilité à chaque instant, le temps d'attente suit une loi exponentielle.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Au-delà de la moyenne</h2>
-<p>Un composant dure 1&nbsp;000 heures en moyenne. Il tombe en panne au hasard, sans usure.</p>
+<h2>Durer plus longtemps que la moyenne</h2>
+<p>Une ampoule dure 1&nbsp;000 heures en moyenne. Elle tombe en panne au hasard, <strong>sans usure</strong>&nbsp;: une vieille ampoule n'a pas plus de risques de tomber en panne qu'une neuve.</p>
 <div class="qcm">
-  <p class="question">Quelle est la probabilité qu'il dépasse 1&nbsp;000 heures&nbsp;?</p>
+  <p class="question">Quelle est la probabilité que l'ampoule dure plus de 1&nbsp;000 heures&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Moyenne n&#x27;est pas moitié-moitié&nbsp;: quelques composants durent très longtemps et tirent la moyenne vers le haut."><span>50&nbsp;%, puisque c'est la moyenne</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $e^{-1}\approx0{,}3679\text{.}$ Près des deux tiers tombent en panne avant la durée moyenne."><span>Environ 37&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="Une moyenne n&#x27;est pas une limite, et il n&#x27;y a pas d&#x27;usure ici."><span>0&nbsp;%, il est alors usé</span></button>
+    <button type="button" data-v="non" data-r="La moyenne ne coupe pas toujours en deux moitiés. Ici, quelques ampoules durent très longtemps et font monter la moyenne."><span>50&nbsp;%, car c'est la moyenne</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $e^{-1}\approx0{,}3679\text{.}$ Presque deux ampoules sur trois tombent en panne avant 1&nbsp;000 heures."><span>Environ 37&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="Une moyenne n&#x27;est pas une limite. Certaines ampoules durent plus longtemps."><span>0&nbsp;%, car elle est usée</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="19">
 <div class="num">2 · L'idée</div>
-<h2>Une aire qui diminue vite</h2>
-<p>Réglez <span class="m">\lambda</span> et les deux bornes. L'aire jaune est <span class="m">\P(a\le T\le b)\text{.}</span></p>
+<h2>Une courbe qui descend vite</h2>
+<p>La courbe est la densité de la loi. <span class="m">T</span> est la durée. Changez <span class="m">\lambda</span> et les deux bornes <span class="m">a</span> et <span class="m">b</span> avec les curseurs. L'aire jaune est la probabilité <span class="m">\P(a\le T\le b)\text{.}</span></p>
 <div class="scene">
 <svg class="graphe" id="g-exp" role="img" aria-label="Densité exponentielle et aire"></svg>
 <div class="mesure" id="m-exp" aria-live="polite"></div>
@@ -457,17 +457,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-b"><span class="m">b</span></label><input id="r-b" type="range" min="0" max="12" step="0.5" value="4"><b id="v-r-b"></b></div>
 </div>
 <div class="encadre cle">
-<p><span class="m">T\sim\mathcal{E}(\lambda)\text{,}</span> avec une durée moyenne <span class="m">\E(T)=\frac{1}{\lambda}\text{.}</span> Pour <span class="m">t\ge0</span>&nbsp;:</p>
+<p>Si <span class="m">T\sim\mathcal{E}(\lambda)\text{,}</span> la durée moyenne est <span class="m">\E(T)=\frac{1}{\lambda}\text{.}</span> Pour <span class="m">t\ge0\text{,}</span> on a ces formules&nbsp;:</p>
 <div class="md">\P(T\le t)=1-e^{-\lambda t}</div>
 <div class="md">\P(T&gt;t)=e^{-\lambda t}</div>
 <div class="md">\P(a\le T\le b)=e^{-\lambda a}-e^{-\lambda b}</div>
 <p>L'écart-type est aussi égal à <span class="m">\frac1\lambda\text{.}</span></p>
 </div>
-<p><strong>Sans mémoire.</strong> Le composant a déjà fonctionné <span class="m">s</span> heures. La courbe de ce qui reste, ramenée à une aire de 1, est identique à celle du départ&nbsp;:</p>
+<p><strong>Sans mémoire.</strong> L'ampoule marche déjà depuis <span class="m">s</span> heures. Combien de temps va-t-elle encore durer&nbsp;? La nouvelle courbe a la même forme que la courbe du départ. L'ampoule est comme neuve&nbsp;:</p>
 <div class="scene">
 <svg class="graphe" id="g-mem" role="img" aria-label="Durée restante après s"></svg>
 <div class="mesure" id="m-mem" aria-live="polite"></div>
-<div class="curseur"><label for="r-s">Déjà écoulé&nbsp;: <span class="m">s</span></label><input id="r-s" type="range" min="0" max="6" step="0.5" value="2"><b id="v-r-s"></b></div>
+<div class="curseur"><label for="r-s">Heures déjà passées&nbsp;: <span class="m">s</span></label><input id="r-s" type="range" min="0" max="6" step="0.5" value="2"><b id="v-r-s"></b></div>
 </div>
 <div class="encadre">
 <div class="md">\P(T&gt;s+t\mid T&gt;s)=\P(T&gt;t)</div>
@@ -476,85 +476,85 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="methode" data-exercices="19 et 25 (questions 2 à 4)">
 <div class="num">3 · La méthode</div>
-<h2>De la moyenne à λ</h2>
+<h2>Trouver λ, puis calculer</h2>
 <div class="encadre">
 <ol>
-<li>Trouver <span class="m">\lambda</span>&nbsp;: si la durée moyenne est <span class="m">m\text{,}</span> alors <span class="m">\lambda=\frac1m\text{.}</span> Garder la même unité partout.</li>
-<li>«&nbsp;Dépasser <span class="m">t</span>&nbsp;»&nbsp;: <span class="m">e^{-\lambda t}\text{,}</span> directement.</li>
-<li>«&nbsp;Avant <span class="m">t</span>&nbsp;»&nbsp;: <span class="m">1-e^{-\lambda t}\text{.}</span></li>
-<li>Une durée déjà écoulée&nbsp;: l'oublier, et repartir de zéro.</li>
+<li>Trouver <span class="m">\lambda\text{.}</span> Si la durée moyenne est <span class="m">m\text{,}</span> alors <span class="m">\lambda=\frac1m\text{.}</span> Utiliser la même unité partout (des jours, par exemple).</li>
+<li>Pour «&nbsp;durer plus de <span class="m">t</span>&nbsp;», calculer <span class="m">e^{-\lambda t}\text{.}</span></li>
+<li>Pour «&nbsp;durer moins de <span class="m">t</span>&nbsp;», calculer <span class="m">1-e^{-\lambda t}\text{.}</span></li>
+<li>Si une partie du temps est déjà passée, on l'oublie. On recommence à zéro.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Attendre au téléphone (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Le temps d'attente <span class="m">T</span> d'un service client suit une loi exponentielle, de moyenne 5 minutes.</p>
+<p>Vous appelez un service client. <span class="m">T</span> est votre temps d'attente, en minutes. <span class="m">T</span> suit une loi exponentielle. L'attente moyenne est de 5 minutes.</p>
 <div class="qcm">
   <p class="question">Que vaut <span class="m">\lambda</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: l&#x27;inverse de la moyenne."><span><span class="m">\frac15=0{,}2</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est la moyenne. $\lambda$ est son inverse."><span><span class="m">5</span></span></button>
-    <button type="button" data-v="non" data-r="$\lambda$ est l&#x27;inverse de la moyenne."><span><span class="m">e^{-5}</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $\lambda$ est égal à 1 divisé par la moyenne."><span><span class="m">\frac15=0{,}2</span></span></button>
+    <button type="button" data-v="non" data-r="5 est la moyenne. Il faut calculer 1 divisé par 5."><span><span class="m">5</span></span></button>
+    <button type="button" data-v="non" data-r="Il n&#x27;y a pas d&#x27;exponentielle ici. $\lambda$ est égal à 1 divisé par la moyenne."><span><span class="m">e^{-5}</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Attendre 3 minutes au plus&nbsp;:</p>
+<p>On calcule la probabilité d'attendre 3 minutes au plus&nbsp;:</p>
 <div class="md">\P(T\le3)=1-e^{-0{,}6}\approx0{,}4512</div>
 </div>
 <div class="etape">
-<p>Attendre plus de 10 minutes&nbsp;:</p>
+<p>On calcule la probabilité d'attendre plus de 10 minutes&nbsp;:</p>
 <div class="md">\P(T&gt;10)=e^{-2}\approx0{,}1353</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Attendre entre 2 et 6 minutes&nbsp;?</p>
+  <p class="question">Quelle est la probabilité d'attendre entre 2 et 6 minutes&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: dépasser 2, mais pas 6."><span><span class="m">e^{-0{,}4}-e^{-1{,}2}\approx0{,}3691</span></span></button>
-    <button type="button" data-v="non" data-r="Une probabilité n&#x27;est jamais négative&nbsp;: $e^{-\lambda t}$ diminue quand $t$ augmente."><span><span class="m">e^{-1{,}2}-e^{-0{,}4}\approx-0{,}3691</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: c&#x27;est $\P(T&gt;2)$ moins $\P(T&gt;6)\text{.}$"><span><span class="m">e^{-0{,}4}-e^{-1{,}2}\approx0{,}3691</span></span></button>
+    <button type="button" data-v="non" data-r="Une probabilité n&#x27;est jamais négative. La soustraction est à l&#x27;envers&nbsp;: il faut commencer par la petite durée, 2."><span><span class="m">e^{-1{,}2}-e^{-0{,}4}\approx-0{,}3691</span></span></button>
     <button type="button" data-v="non" data-r="C&#x27;est la probabilité d&#x27;attendre au plus 4 minutes, pas entre 2 et 6."><span><span class="m">1-e^{-0{,}8}\approx0{,}5507</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Vous attendez déjà depuis 3 minutes. Probabilité d'attendre encore plus de 5 minutes&nbsp;:</p>
+<p>Vous attendez déjà depuis 3 minutes. On calcule la probabilité d'attendre encore plus de 5 minutes (donc plus de 8 minutes en tout)&nbsp;:</p>
 <div class="md">\begin{aligned}\P(T&gt;8\mid T&gt;3)&amp;=\P(T&gt;5)\\&amp;=e^{-1}\approx0{,}3679\end{aligned}</div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Un serveur (à vous)</h3>
+<h3>Exemple 2 · Un serveur informatique (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un serveur tombe en panne tous les 50 jours en moyenne, sans usure.</p>
-<div class="saisie" data-reponse="0.02" data-ok="Exact&nbsp;: $\frac{1}{50}=0{,}02\text{.}$" data-non="L&#x27;inverse de la moyenne." data-aide="$\frac{1}{50}\text{.}$">
-  <p class="question">Que vaut <span class="m">\lambda\text{,}</span> par jour&nbsp;?</p>
+<p>Un serveur informatique tombe en panne en moyenne tous les 50 jours. Il n'y a pas d'usure. <span class="m">T</span> est le temps avant la prochaine panne, en jours. <span class="m">T</span> suit une loi exponentielle.</p>
+<div class="saisie" data-reponse="0.02" data-ok="Exact&nbsp;: $\frac{1}{50}=0{,}02\text{.}$" data-non="$\lambda$ est égal à 1 divisé par la moyenne." data-aide="$\frac{1}{50}\text{.}$">
+  <p class="question">Que vaut <span class="m">\lambda</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\lambda=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.5488" data-ok="Exact&nbsp;: $e^{-0{,}6}\approx0{,}5488\text{.}$" data-non="$e^{-\lambda t}$ avec $\lambda t=0{,}02\times30\text{.}$" data-aide="$e^{-0{,}6}\text{.}$">
-  <p class="question">Probabilité de tenir plus de 30 jours&nbsp;? (arrondie à <span class="m">10^{-4}\text{)}</span></p>
+<div class="saisie" data-reponse="0.5488" data-ok="Exact&nbsp;: $e^{-0{,}6}\approx0{,}5488\text{.}$" data-non="«&nbsp;Plus de 30 jours&nbsp;»&nbsp;: calculez $e^{-\lambda t}$ avec $\lambda t=0{,}02\times30\text{.}$" data-aide="$e^{-0{,}6}\text{.}$">
+  <p class="question">Quelle est la probabilité que le serveur marche plus de 30 jours sans panne&nbsp;? (arrondie à <span class="m">10^{-4}\text{)}</span></p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">\P(T&gt;30)=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.1813" data-ok="Exact&nbsp;: $1-e^{-0{,}2}\approx0{,}1813\text{.}$" data-non="$1-e^{-\lambda t}\text{.}$" data-aide="$1-e^{-0{,}2}\text{.}$">
-  <p class="question">Probabilité de tomber en panne dans les 10 premiers jours&nbsp;? (arrondie à <span class="m">10^{-4}\text{)}</span></p>
+<div class="saisie" data-reponse="0.1813" data-ok="Exact&nbsp;: $1-e^{-0{,}2}\approx0{,}1813\text{.}$" data-non="«&nbsp;Moins de 10 jours&nbsp;»&nbsp;: calculez $1-e^{-\lambda t}$ avec $\lambda t=0{,}02\times10\text{.}$" data-aide="$1-e^{-0{,}2}\text{.}$">
+  <p class="question">Quelle est la probabilité que le serveur tombe en panne dans les 10 premiers jours&nbsp;? (arrondie à <span class="m">10^{-4}\text{)}</span></p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><span class="m">\P(T\le10)=</span><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Choisir une garantie</h3>
-<p>Un appareil dure 10 ans en moyenne, sans usure. Quelle durée de garantie choisir pour ne pas remplacer plus de 10&nbsp;% des appareils&nbsp;?</p>
+<h3>Choisir la durée d'une garantie</h3>
+<p>Un appareil dure 10 ans en moyenne, sans usure. Si l'appareil tombe en panne pendant la garantie, le magasin le remplace. Le magasin ne veut pas remplacer plus de 10&nbsp;% des appareils. Quelle durée de garantie doit-il choisir&nbsp;?</p>
 <div class="scene etapes">
 <div class="etape">
-<p>On cherche <span class="m">t</span> tel que <span class="m">\P(T\le t)=0{,}1\text{,}</span> avec <span class="m">\lambda=0{,}1</span>&nbsp;:</p>
+<p>On cherche la durée <span class="m">t</span> pour que <span class="m">\P(T\le t)=0{,}1\text{,}</span> avec <span class="m">\lambda=0{,}1</span>&nbsp;:</p>
 <div class="md">1-e^{-0{,}1t}=0{,}1</div>
 </div>
 <div class="etape">
@@ -566,8 +566,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="etape">
 <p>On divise les deux membres par <span class="m">-0{,}1</span>&nbsp;:</p>
 <div class="md">t=\frac{\ln(0{,}9)}{-0{,}1}\approx1{,}05</div>
-<p>Une garantie d'un an convient&nbsp;: <span class="m">\P(T\le1)=1-e^{-0{,}1}\approx0{,}0952\text{,}</span> soit moins de 10&nbsp;%.</p>
-<div data-rappel-equation><p>Ici, de <span class="m">-0{,}1t=\ln(0{,}9)</span> à <span class="m">t</span>&nbsp;: on divise les <strong>deux</strong> membres par <span class="m">-0{,}1\text{,}</span> signe compris.</p></div>
+<p>Le magasin peut choisir une garantie d'un an. En effet, <span class="m">\P(T\le1)=1-e^{-0{,}1}\approx0{,}0952\text{.}</span> Il remplace donc moins de 10&nbsp;% des appareils.</p>
+<div data-rappel-equation><p>Ici, de <span class="m">-0{,}1t=\ln(0{,}9)</span> à <span class="m">t</span>&nbsp;: on divise les <strong>deux</strong> membres par <span class="m">-0{,}1\text{,}</span> sans oublier le signe moins.</p></div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -579,8 +579,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Durée moyenne&nbsp;: 4 ans, sans usure</div>
-  <button type="button" class="ligne" data-faux="$\lambda$ est l&#x27;inverse de la moyenne&nbsp;: $\frac14=0{,}25\text{.}$"><span class="m">\lambda=4</span></button>
+  <div class="titre">Copie A · Une machine dure 4 ans en moyenne, sans usure</div>
+  <button type="button" class="ligne" data-faux="4 est la moyenne. $\lambda$ est égal à 1 divisé par la moyenne&nbsp;: $\frac14=0{,}25\text{.}$"><span class="m">\lambda=4</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(T&gt;t)=e^{-\lambda t}</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $\sigma(T)=\frac1\lambda\text{.}$">L'écart-type est aussi de 4 ans</button>
   <p class="retour" aria-live="polite"></p>
@@ -589,14 +589,14 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
   <div class="titre">Copie B · <span class="m">T\sim\mathcal{E}(0{,}5)</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(T&gt;2)=e^{-1}\approx0{,}3679</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(T\le2)\approx0{,}6321</span></button>
-  <button type="button" class="ligne" data-faux="Il faut l&#x27;exponentielle&nbsp;: $e^{-0{,}5\times2}=e^{-1}\text{.}$ Une durée dépasse rarement une limite à coup sûr."><span class="m">\P(T&gt;2)=0{,}5\times2=1</span></button>
+  <button type="button" class="ligne" data-faux="Il faut l&#x27;exponentielle&nbsp;: $e^{-0{,}5\times2}=e^{-1}\text{.}$ On n&#x27;est jamais sûr qu&#x27;une durée soit plus grande que 2&nbsp;: la probabilité n&#x27;est pas 1."><span class="m">\P(T&gt;2)=0{,}5\times2=1</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Même loi, le composant fonctionne depuis 3 heures</div>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: sans mémoire."><span class="m">\P(T&gt;5\mid T&gt;3)=\P(T&gt;2)</span></button>
-  <button type="button" class="ligne" data-faux="On sait déjà que 3 heures sont passées&nbsp;: il reste 2 heures à tenir, soit $e^{-1}\approx0{,}3679\text{.}$"><span class="m">\P(T&gt;5\mid T&gt;3)=\P(T&gt;5)=e^{-2{,}5}</span></button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: $\frac{1}{0{,}5}=2\text{.}$">Il lui reste 2 heures en moyenne, comme au début</button>
+  <div class="titre">Copie C · Avec la même loi, <span class="m">T</span> est la durée de vie d'une ampoule, en heures. L'ampoule marche déjà depuis 3 heures</div>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: la loi est sans mémoire."><span class="m">\P(T&gt;5\mid T&gt;3)=\P(T&gt;2)</span></button>
+  <button type="button" class="ligne" data-faux="3 heures sont déjà passées. L&#x27;ampoule doit encore durer plus de 2 heures. Il faut donc calculer $\P(T&gt;2)=e^{-1}\approx0{,}3679\text{.}$"><span class="m">\P(T&gt;5\mid T&gt;3)=\P(T&gt;5)=e^{-2{,}5}</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $\frac{1}{0{,}5}=2\text{.}$">L'ampoule va encore durer 2 heures en moyenne, comme au début</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -605,7 +605,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="19 et 25">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une durée moyenne, une question. Commencez par λ.</p>
+<p>On donne une durée moyenne. Commencez par calculer λ, puis répondez à la question.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -614,11 +614,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">\mathcal{E}(\lambda)</span>&nbsp;: durée sans usure, de moyenne <span class="m">\frac1\lambda\text{.}</span></li>
+<li><span class="m">\mathcal{E}(\lambda)</span>&nbsp;: c'est la loi d'une durée sans usure. La moyenne est <span class="m">\frac1\lambda\text{.}</span></li>
 <li><span class="m">\P(T&gt;t)=e^{-\lambda t}</span> et <span class="m">\P(T\le t)=1-e^{-\lambda t}\text{.}</span></li>
-<li><span class="m">\P(a\le T\le b)=e^{-\lambda a}-e^{-\lambda b}</span>&nbsp;: le plus petit <span class="m">t</span> d'abord.</li>
-<li>Sans mémoire&nbsp;: la durée déjà écoulée ne compte pas.</li>
-<li><span class="m">\lambda</span> et <span class="m">t</span> dans la même unité de temps.</li>
+<li><span class="m">\P(a\le T\le b)=e^{-\lambda a}-e^{-\lambda b}</span>. On commence par la petite durée, <span class="m">a\text{.}</span></li>
+<li>La loi est sans mémoire&nbsp;: le temps déjà passé ne change rien pour la suite.</li>
+<li>Il faut utiliser la même unité de temps pour la moyenne et pour <span class="m">t\text{.}</span></li>
 </ol>
 </div>
 <div class="suite">
@@ -759,7 +759,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -828,7 +828,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -913,7 +913,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1066,7 +1066,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1111,12 +1111,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1485,9 +1485,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1618,10 +1618,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2004,41 +2004,41 @@ const PAGE = "pr3n9";
     const l = +rl.value; let a = +ra.value, b = +rb.value; if (a > b) [a, b] = [b, a]; $("#v-r-l").textContent = fr(l); $("#v-r-a").textContent = fr(+ra.value); $("#v-r-b").textContent = fr(+rb.value);
     const f = t => t < 0 ? 0 : l * Math.exp(-l * t); aireD($("#g-exp"), f, {xmin: 0, xmax: 12.5, ymax: Math.max(.45, l * 1.08), a, b, pasX: 2, nomX: "t"});
     const ex = t => t ? `e^{-${p4(l * t)}}` : "1";
-    $("#m-exp").innerHTML = tex(`\\begin{aligned}\\P(${nt(a)}\\le T\\le${nt(b)})&=${ex(a)}-${ex(b)}\\\\&${eg(Math.exp(-l * a) - Math.exp(-l * b))}\\end{aligned}`, true) + avecMaths(`Durée moyenne : $\\frac{1}{${p4(l)}}${eg(1 / l, 2)}$. Dépasser ${fr(b)} : $${b ? ex(b) : "\\P(T>0)"}${eg(Math.exp(-l * b))}$.`);
+    $("#m-exp").innerHTML = tex(`\\begin{aligned}\\P(${nt(a)}\\le T\\le${nt(b)})&=${ex(a)}-${ex(b)}\\\\&${eg(Math.exp(-l * a) - Math.exp(-l * b))}\\end{aligned}`, true) + avecMaths(`La durée moyenne est $\\frac{1}{${p4(l)}}${eg(1 / l, 2)}$. La probabilité de durer plus de ${fr(b)} est $${b ? ex(b) : "\\P(T>0)"}${eg(Math.exp(-l * b))}$.`);
     const s = +rs.value; $("#v-r-s").textContent = fr(s); const R = aireD($("#g-mem"), f, {xmin: 0, xmax: 12.5, ymax: Math.max(.45, l * 1.08), a: s, b: 12.5, pasX: 2, nomX: "t"});
     R.courbe(t => t < s ? NaN : l * Math.exp(-l * (t - s)), {couleur: "var(--inc)", epaisseur: 3}); R.segment(s, 0, s, l, {couleur: "var(--texte)"});
-    $("#m-mem").innerHTML = avecMaths(s === 0 ? "En bleu, la loi de départ. Augmentez $s$." : `Il reste $\\P(T>${nt(s)})${eg(Math.exp(-l * s))}$ de la probabilité (aire jaune). Divisée par ce nombre, elle donne la courbe jaune : la courbe bleue, simplement déplacée de ${fr(s)}.`);
+    $("#m-mem").innerHTML = avecMaths(s === 0 ? "La courbe bleue est la courbe du départ. Augmentez $s$ avec le curseur." : `L'aire jaune est $\\P(T>${nt(s)})${eg(Math.exp(-l * s))}$. La courbe jaune est la nouvelle courbe. On la trouve en divisant par ce nombre, pour avoir de nouveau une aire totale de 1. C'est la courbe bleue, déplacée de ${fr(s)} vers la droite.`);
   }
   [rl, ra, rb, rs].forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
 })();
 
 /* ================= Générateur ================= */
-const DUR = [["Le temps $T$ entre deux clients", "minutes"], ["La durée de vie $T$ d'une pièce", "mois"], ["Le temps $T$ avant le prochain incident", "jours"], ["La durée $T$ d'un appel", "minutes"]];
+const DUR = [["$T$ est le temps entre deux clients", "minutes"], ["$T$ est la durée de vie d'une pièce", "mois"], ["$T$ est le temps avant la prochaine panne", "jours"], ["$T$ est la durée d'un appel", "minutes"]];
 const aireE = (l, a, b) => simpson(t => l * Math.exp(-l * t), a, b, 2000);
 const parExp = () => { const m = choisir([2, 4, 5, 8, 10, 20]), l = 1 / m, u = m >= 8 ? m / 2 : 1; return {m, l, a: alea(1, 3) * u, d: alea(1, 3) * u, S: choisir(DUR)}; };
 function tirerExp() {
-  const {m, l, a, d, S} = parExp(), b = a + d, type = alea(0, 3), C = `${S[0]}, en ${S[1]}, suit une loi exponentielle de moyenne ${m}.<br>`, L = p4(l), ex = t => `e^{-${p4(l * t)}}`, E = t => Math.exp(-l * t);
-  const e1 = pas("que vaut $\\lambda$ ?", [`$\\frac{1}{${m}}=${L}$`, "Oui : l'inverse de la moyenne."], "La moyenne vaut $\\frac1\\lambda$.", [[`$${m}$`, "C'est la moyenne."], [`$\\sqrt{${m}}$`, "$\\lambda$ est l'inverse de la moyenne."]], `\\lambda=${L}`, "\\text{Paramètre}");
-  const T = [[`\\P(T>${b})`, E(b), ex(b), 1 - aireE(l, 0, b), [[`$1-${ex(b)}$`, `C'est $\\P(T\\le${b})$.`], [`$${L}\\,${ex(b)}$`, "C'est la valeur de la densité, pas une aire."]], [[1 - E(b), "C'est le contraire."], [l * E(b), "C'est la densité."], [Math.exp(-b), `Il manque $\\lambda=${L}$ dans l'exposant.`]]],
-    [`\\P(T\\le${b})`, 1 - E(b), `1-${ex(b)}`, aireE(l, 0, b), [[`$${ex(b)}$`, `C'est $\\P(T>${b})$.`], [`$${p4(l * b)}$`, "Il faut l'exponentielle."]], [[E(b), "C'est le contraire."], [1 - Math.exp(-b), `Il manque $\\lambda=${L}$ dans l'exposant.`], [1 - E(b) / 2, "Reprenez $1-e^{-\\lambda t}$."]]],
-    [`\\P(${a}\\le T\\le${b})`, E(a) - E(b), `${ex(a)}-${ex(b)}`, aireE(l, a, b), [[`$${ex(b)}-${ex(a)}$`, "Cet ordre donne un nombre négatif."], [`$1-${ex(d)}$`, `C'est $\\P(T\\le${d})$ : l'intervalle ne commence pas à 0.`]], [[1 - E(d), "L'intervalle ne commence pas à 0."], [1 - E(b), `C'est $\\P(T\\le${b})$.`], [E(a), `C'est $\\P(T\\ge${a})$.`], [E(a) + E(b), "On retire, on n'additionne pas."]]],
-    [`\\P(T>${b}\\mid T>${a})`, E(d), ex(d), (1 - aireE(l, 0, b)) / (1 - aireE(l, 0, a)), [[`$${ex(b)}$`, `C'est $\\P(T>${b})$, sans utiliser l'information.`], [`$${ex(a)}-${ex(b)}$`, `C'est $\\P(${a}\\le T\\le${b})$.`]], [[E(b), "Il faut utiliser l'information donnée."], [1 - E(d), "C'est le contraire."], [E(a), "Cette durée est déjà écoulée : on cherche la suite."]]]][type];
-  return { consigne: C + (type === 3 ? `${a} ${S[1]} sont déjà ${/minutes/.test(S[1]) ? "écoulées" : "écoulés"}. `.replace(/^1 (.*)s sont déjà écoulé(e?)s/, (x, u, f) => `1 ${u === "moi" ? "mois" : u} est déjà écoulé${f}`) : "") + `Calculez $${T[0]}$.`, empile: true, depart: `${T[0]}=\\ ?`, brut: {val: T[1], calc: T[3]},
-    etapes: [e1, pas("quelle formule ?", [`$${T[2]}$`, type === 3 ? `Oui : sans mémoire, il reste ${d} à attendre.` : "Oui."], type === 3 ? "La loi exponentielle est sans mémoire." : "Partez de $\\P(T>t)=e^{-\\lambda t}$.", T[4], `${T[0]}=${T[2]}`, "\\text{Formule}")],
+  const {m, l, a, d, S} = parExp(), b = a + d, type = alea(0, 3), C = `${S[0]}, en ${S[1]}. $T$ suit une loi exponentielle de moyenne ${m}.<br>`, L = p4(l), ex = t => `e^{-${p4(l * t)}}`, E = t => Math.exp(-l * t);
+  const e1 = pas("que vaut $\\lambda$ ?", [`$\\frac{1}{${m}}=${L}$`, "Oui : $\\lambda$ est égal à 1 divisé par la moyenne."], "La moyenne est égale à $\\frac1\\lambda$. Que vaut $\\lambda$ ?", [[`$${m}$`, `C'est la moyenne. Il faut calculer 1 divisé par ${m}.`], [`$\\sqrt{${m}}$`, "Il n'y a pas de racine carrée ici. $\\lambda$ est égal à 1 divisé par la moyenne."]], `\\lambda=${L}`, "\\text{Paramètre}");
+  const T = [[`\\P(T>${b})`, E(b), ex(b), 1 - aireE(l, 0, b), [[`$1-${ex(b)}$`, `C'est $\\P(T\\le${b})$.`], [`$${L}\\,${ex(b)}$`, "C'est la densité, pas une probabilité."]], [[1 - E(b), "C'est la probabilité du contraire."], [l * E(b), "C'est la densité, pas une probabilité."], [Math.exp(-b), `On a oublié $\\lambda=${L}$ dans l'exposant.`]]],
+    [`\\P(T\\le${b})`, 1 - E(b), `1-${ex(b)}`, aireE(l, 0, b), [[`$${ex(b)}$`, `C'est $\\P(T>${b})$.`], [`$${p4(l * b)}$`, "C'est seulement $\\lambda t$. Il faut calculer $1-e^{-\\lambda t}$."]], [[E(b), "C'est la probabilité du contraire."], [1 - Math.exp(-b), `On a oublié $\\lambda=${L}$ dans l'exposant.`], [1 - E(b) / 2, "Il y a une erreur de calcul. Refaites le calcul de $1-e^{-\\lambda t}$."]]],
+    [`\\P(${a}\\le T\\le${b})`, E(a) - E(b), `${ex(a)}-${ex(b)}`, aireE(l, a, b), [[`$${ex(b)}-${ex(a)}$`, "La soustraction est à l'envers : le résultat serait négatif."], [`$1-${ex(d)}$`, `C'est $\\P(T\\le${d})$. Mais ici, l'intervalle commence à ${a}, pas à 0.`]], [[1 - E(d), `L'intervalle commence à ${a}, pas à 0.`], [1 - E(b), `C'est $\\P(T\\le${b})$.`], [E(a), `C'est $\\P(T\\ge${a})$.`], [E(a) + E(b), "Il faut soustraire, pas additionner."]]],
+    [`\\P(T>${b}\\mid T>${a})`, E(d), ex(d), (1 - aireE(l, 0, b)) / (1 - aireE(l, 0, a)), [[`$${ex(b)}$`, `C'est $\\P(T>${b})$. On n'a pas utilisé l'information $T>${a}$.`], [`$${ex(a)}-${ex(b)}$`, `C'est $\\P(${a}\\le T\\le${b})$.`]], [[E(b), `On n'a pas utilisé l'information $T>${a}$.`], [1 - E(d), "C'est la probabilité du contraire."], [E(a), `C'est $\\P(T>${a})$. Mais on sait déjà que $T>${a}$.`]]]][type];
+  return { consigne: C + (type === 3 ? `On sait déjà que $T$ est plus grand que ${a}. ` : "") + `Calculez $${T[0]}$.`, empile: true, depart: `${T[0]}=\\ ?`, brut: {val: T[1], calc: T[3]},
+    etapes: [e1, pas("quelle formule faut-il écrire ?", [`$${T[2]}$`, type === 3 ? `Oui : la loi est sans mémoire, donc on calcule $\\P(T>${d})$.` : "Oui."], type === 3 ? "La loi exponentielle est sans mémoire : on oublie le temps déjà passé." : "Utilisez $\\P(T>t)=e^{-\\lambda t}$.", T[4], `${T[0]}=${T[2]}`, "\\text{Formule}")],
     final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(T[1], T[5])}, verif: `$${T[2]}${eg(T[1])}$.` };
 }
 guide(tirerExp, "les exercices 19 et 25 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const m = choisir([4, 5, 8, 20, 25]); return qNum({enonce: `Une durée suit une loi exponentielle de moyenne ${m} heures. Que vaut $\\lambda$ ?`, juste: 1 / m, calcul: rond(1 / m, 9), faux: [[m, "C'est la moyenne."], [1 / m ** 2, "C'est l'inverse de la variance… ou $\\lambda^2$."], [Math.exp(-m), "$\\lambda$ est l'inverse de la moyenne."]], corr: `<p>$\\lambda=\\frac{1}{${m}}=${p4(1 / m)}$.</p>`}); },
-  () => { const {l, a} = parExp(), t = 2 * a; return qNum({enonce: `$T\\sim\\mathcal{E}(${p4(l)})$. Que vaut $\\P(T>${t})$ ?`, juste: Math.exp(-l * t), calcul: 1 - aireE(l, 0, t), faux: [[1 - Math.exp(-l * t), `C'est $\\P(T\\le${t})$.`], [l * Math.exp(-l * t), "C'est la valeur de la densité."], [l * t, "Il faut l'exponentielle."]], corr: `<p>$e^{-${p4(l)}\\times${t}}=e^{-${p4(l * t)}}${eg(Math.exp(-l * t))}$.</p>`}); },
-  () => { const {l, a} = parExp(); return qNum({enonce: `$T\\sim\\mathcal{E}(${p4(l)})$. Que vaut $\\P(T\\le${a})$ ?`, juste: 1 - Math.exp(-l * a), calcul: aireE(l, 0, a), faux: [[Math.exp(-l * a), `C'est $\\P(T>${a})$.`], [1 - Math.exp(-a), "Il manque $\\lambda$ dans l'exposant."], [l * a, "Il faut l'exponentielle."]], corr: `<p>$1-e^{-${p4(l * a)}}${eg(1 - Math.exp(-l * a))}$.</p>`}); },
-  () => { const {l, a, d} = parExp(), b = a + d, v = Math.exp(-l * a) - Math.exp(-l * b); return qNum({enonce: `$T\\sim\\mathcal{E}(${p4(l)})$. Que vaut $\\P(${a}\\le T\\le${b})$ ?`, juste: v, calcul: aireE(l, a, b), faux: [[1 - Math.exp(-l * d), "L'intervalle ne commence pas à 0."], [-v, "Une probabilité n'est jamais négative."], [1 - Math.exp(-l * b), `C'est $\\P(T\\le${b})$.`]], corr: `<p>$e^{-${p4(l * a)}}-e^{-${p4(l * b)}}${eg(v)}$.</p>`}); },
-  () => { const {l, a, d} = parExp(); return qNum({enonce: `$T\\sim\\mathcal{E}(${p4(l)})$. Que vaut $\\P(T>${a + d}\\mid T>${a})$ ?`, juste: Math.exp(-l * d), calcul: (1 - aireE(l, 0, a + d)) / (1 - aireE(l, 0, a)), faux: [[Math.exp(-l * (a + d)), "Il faut utiliser l'information donnée."], [1 - Math.exp(-l * d), "C'est le contraire."], [Math.exp(-l * a) - Math.exp(-l * (a + d)), `C'est $\\P(${a}\\le T\\le${a + d})$.`]], corr: `<p>Sans mémoire : $\\P(T>${d})=e^{-${p4(l * d)}}${eg(Math.exp(-l * d))}$.</p>`}); },
-  () => qTexte("Un appareil fonctionne depuis 6 ans et suit une loi exponentielle de moyenne 8 ans. Durée moyenne qu'il lui reste ?", "8 ans, comme un appareil neuf", [["2 ans, car il en a déjà fait 6 sur 8", "Il n'y a pas d'usure : la durée écoulée ne compte pas."], ["4 ans, la moitié de sa durée moyenne", "Le modèle est sans mémoire."], ["14 ans, car les 6 ans déjà faits s'ajoutent", "C'est la durée totale moyenne, pas ce qui reste."]], "<p>Loi sans mémoire. C'est aussi une limite du modèle : il ne convient pas à un appareil qui s'use.</p>"),
-  () => { const m = choisir([5, 10, 20]), q = choisir([.05, .1, .2]), v = -Math.log(1 - q) * m; return qNum({d: 2, enonce: `Une durée de vie, en années, suit une loi exponentielle de moyenne ${m}. Pour quelle durée $t$ a-t-on $\\P(T\\le t)=${p4(q)}$ ?`, juste: v, calcul: (() => { let a = 0, b = 200; for (let i = 0; i < 80; i++) { const c = (a + b) / 2; if (1 - Math.exp(-c / m) < q) a = c; else b = c; } return a; })(), faux: [[-Math.log(q) * m, `C'est la durée dépassée par ${fr(100 * q)} % des appareils.`], [q * m, "La loi n'est pas uniforme."], [v / m / m, "On divise par $\\lambda$, on ne multiplie pas."]], corr: `<p>$e^{-t/${m}}=${p4(1 - q)}$, donc $t=-${m}\\ln(${p4(1 - q)})${eg(v, 2)}$.</p>`}); },
-  () => qTexte("Des clients arrivent au hasard, 6 par heure en moyenne. Quelle loi pour le temps, en minutes, entre deux arrivées ?", "$\\mathcal{E}(0{,}1)$", [["$\\mathcal{P}(6)$", "C'est la loi du <strong>nombre</strong> de clients en une heure."], ["$\\mathcal{E}(6)$", "6 par heure, mais la durée est demandée en minutes."], ["$\\mathcal{E}(10)$", "10 minutes est la durée moyenne ; $\\lambda$ est son inverse."]], "<p>6 clients par heure : un toutes les 10 minutes en moyenne, donc $\\lambda=\\frac{1}{10}$.</p>"),
+  () => { const m = choisir([4, 5, 8, 20, 25]); return qNum({enonce: `Une durée suit une loi exponentielle. La durée moyenne est de ${m} heures. Que vaut $\\lambda$ ?`, juste: 1 / m, calcul: rond(1 / m, 9), faux: [[m, `C'est la moyenne. Il faut calculer 1 divisé par ${m}.`], [1 / m ** 2, "C'est $\\lambda^2$. Il ne faut pas mettre la moyenne au carré."], [Math.exp(-m), "Il n'y a pas d'exponentielle ici. $\\lambda$ est égal à 1 divisé par la moyenne."]], corr: `<p>$\\lambda=\\frac{1}{${m}}=${p4(1 / m)}$.</p>`}); },
+  () => { const {l, a} = parExp(), t = 2 * a; return qNum({enonce: `$T\\sim\\mathcal{E}(${p4(l)})$. Que vaut $\\P(T>${t})$ ?`, juste: Math.exp(-l * t), calcul: 1 - aireE(l, 0, t), faux: [[1 - Math.exp(-l * t), `C'est $\\P(T\\le${t})$.`], [l * Math.exp(-l * t), "C'est la densité, pas une probabilité."], [l * t, "C'est seulement $\\lambda t$. Il faut calculer $e^{-\\lambda t}$."]], corr: `<p>$e^{-${p4(l)}\\times${t}}=e^{-${p4(l * t)}}${eg(Math.exp(-l * t))}$.</p>`}); },
+  () => { const {l, a} = parExp(); return qNum({enonce: `$T\\sim\\mathcal{E}(${p4(l)})$. Que vaut $\\P(T\\le${a})$ ?`, juste: 1 - Math.exp(-l * a), calcul: aireE(l, 0, a), faux: [[Math.exp(-l * a), `C'est $\\P(T>${a})$.`], [1 - Math.exp(-a), "On a oublié $\\lambda$ dans l'exposant."], [l * a, "C'est seulement $\\lambda t$. Il faut calculer $1-e^{-\\lambda t}$."]], corr: `<p>$1-e^{-${p4(l * a)}}${eg(1 - Math.exp(-l * a))}$.</p>`}); },
+  () => { const {l, a, d} = parExp(), b = a + d, v = Math.exp(-l * a) - Math.exp(-l * b); return qNum({enonce: `$T\\sim\\mathcal{E}(${p4(l)})$. Que vaut $\\P(${a}\\le T\\le${b})$ ?`, juste: v, calcul: aireE(l, a, b), faux: [[1 - Math.exp(-l * d), `L'intervalle commence à ${a}, pas à 0.`], [-v, "Une probabilité n'est jamais négative. La soustraction est à l'envers."], [1 - Math.exp(-l * b), `C'est $\\P(T\\le${b})$.`]], corr: `<p>$e^{-${p4(l * a)}}-e^{-${p4(l * b)}}${eg(v)}$.</p>`}); },
+  () => { const {l, a, d} = parExp(); return qNum({enonce: `$T\\sim\\mathcal{E}(${p4(l)})$. Que vaut $\\P(T>${a + d}\\mid T>${a})$ ?`, juste: Math.exp(-l * d), calcul: (1 - aireE(l, 0, a + d)) / (1 - aireE(l, 0, a)), faux: [[Math.exp(-l * (a + d)), `On n'a pas utilisé l'information $T>${a}$.`], [1 - Math.exp(-l * d), "C'est la probabilité du contraire."], [Math.exp(-l * a) - Math.exp(-l * (a + d)), `C'est $\\P(${a}\\le T\\le${a + d})$.`]], corr: `<p>La loi est sans mémoire. Il faut donc calculer $\\P(T>${d})=e^{-${p4(l * d)}}${eg(Math.exp(-l * d))}$.</p>`}); },
+  () => qTexte("La durée de vie d'un appareil suit une loi exponentielle de moyenne 8 ans. L'appareil marche déjà depuis 6 ans. En moyenne, combien de temps va-t-il encore durer ?", "8 ans, comme un appareil neuf", [["2 ans, car il a déjà marché 6 ans sur 8", "Il n'y a pas d'usure : le temps déjà passé ne change rien."], ["4 ans, la moitié de la durée moyenne", "La loi est sans mémoire : l'appareil est comme neuf. Il ne faut pas diviser par 2."], ["14 ans, car il faut ajouter les 6 ans", "14 ans est la durée totale moyenne. On demande seulement le temps qui reste."]], "<p>La loi exponentielle est sans mémoire. Si un appareil s'use avec le temps, il ne faut pas utiliser cette loi.</p>"),
+  () => { const m = choisir([5, 10, 20]), q = choisir([.05, .1, .2]), v = -Math.log(1 - q) * m; return qNum({d: 2, enonce: `$T$ est la durée de vie d'un appareil, en années. $T$ suit une loi exponentielle de moyenne ${m}. Pour quelle durée $t$ a-t-on $\\P(T\\le t)=${p4(q)}$ ?`, juste: v, calcul: (() => { let a = 0, b = 200; for (let i = 0; i < 80; i++) { const c = (a + b) / 2; if (1 - Math.exp(-c / m) < q) a = c; else b = c; } return a; })(), faux: [[-Math.log(q) * m, `Avec cette durée, ${fr(100 * q)} % des appareils durent plus longtemps. On veut ${fr(100 * q)} % des appareils qui durent moins longtemps.`], [q * m, "Il ne faut pas multiplier la moyenne par cette probabilité. Il faut résoudre $1-e^{-\\lambda t}=\\P(T\\le t)$."], [v / m / m, "À la fin, il faut diviser par $\\lambda$, pas multiplier."]], corr: `<p>$e^{-t/${m}}=${p4(1 - q)}$, donc $t=-${m}\\ln(${p4(1 - q)})${eg(v, 2)}$.</p>`}); },
+  () => qTexte("Des clients arrivent au hasard. Il y a 6 clients par heure en moyenne. On mesure le temps entre deux clients, en minutes. Quelle est la loi de ce temps ?", "$\\mathcal{E}(0{,}1)$", [["$\\mathcal{P}(6)$", "C'est la loi du <strong>nombre</strong> de clients en une heure."], ["$\\mathcal{E}(6)$", "Il y a 6 clients par heure, mais on mesure le temps en minutes."], ["$\\mathcal{E}(10)$", "10 minutes est le temps moyen. $\\lambda$ est égal à 1 divisé par 10."]], "<p>S'il y a 6 clients par heure, il y a un client toutes les 10 minutes en moyenne. Donc $\\lambda=\\frac{1}{10}=0{,}1$.</p>"),
 ]);
 demarrerP();
 </script>

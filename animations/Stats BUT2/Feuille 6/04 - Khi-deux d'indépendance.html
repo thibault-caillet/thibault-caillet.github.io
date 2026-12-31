@@ -431,19 +431,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 6 · Notion 4 · environ 14 minutes, plus les exercices et le QCM</div>
   <h1>Khi-deux d'indépendance</h1>
-  <p class="chapeau">Deux variables qualitatives sont-elles liées dans la population ? On compare le tableau observé au tableau que l'on aurait sans lien. Un seul nombre résume tous les écarts, et une valeur critique permet de décider.</p>
+  <p class="chapeau">Y a-t-il un lien entre deux variables qualitatives, par exemple l'âge et le choix d'un abonnement ? Pour répondre, on compare deux tableaux : le tableau observé, et le tableau qu'on aurait s'il n'y avait aucun lien. On calcule un seul nombre avec tous les écarts, puis on le compare à une valeur critique.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Un bureau moins ponctuel que l'autre ?</h2>
-<p>Un cabinet comptable a deux bureaux. Il tire au hasard 50 dossiers de Lyon et 50 dossiers de Nantes. À Lyon, 15 déclarations sont parties en retard, soit 30 %. À Nantes, il y en a 9, soit 18 %.</p>
+<h2>Y a-t-il plus de retards dans un bureau ?</h2>
+<p>Un cabinet comptable a deux bureaux. Chaque bureau envoie des déclarations d'impôts pour ses clients. Le cabinet tire au hasard 50 dossiers de Lyon et 50 dossiers de Nantes. À Lyon, 15 déclarations sont parties en retard, c'est-à-dire 30 %. À Nantes, 9 déclarations sont parties en retard, c'est-à-dire 18 %.</p>
 <div class="qcm">
-  <p class="question">Dans l'ensemble des dossiers du cabinet, le retard dépend-il du bureau ?</p>
+  <p class="question">Si on regarde tous les dossiers du cabinet, y a-t-il un lien entre le bureau et le retard ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Deux échantillons donnent presque toujours des pourcentages différents. Il faut savoir si 12 points d'écart sont surprenants."><span>on ne sait pas encore : cet écart peut venir du hasard du tirage</span></button>
-    <button type="button" data-v="non" data-r="C'est vrai dans ces 100 dossiers. Un autre tirage aurait donné d'autres pourcentages."><span>oui : 30 % est bien plus grand que 18 %, l'écart est de 12 points</span></button>
-    <button type="button" data-v="non" data-r="Rien ne le prouve non plus. Il faut un test pour décider."><span>non : avec 50 dossiers par bureau, un écart ne veut jamais rien dire</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Deux échantillons donnent presque toujours des pourcentages différents. Il faut savoir si un écart de 12 points est surprenant."><span>on ne sait pas encore : cet écart peut être dû au hasard</span></button>
+    <button type="button" data-v="non" data-r="C'est vrai pour ces 100 dossiers. Mais avec 100 autres dossiers, on aurait d'autres pourcentages."><span>oui : 30 % est beaucoup plus grand que 18 %, l'écart est de 12 points</span></button>
+    <button type="button" data-v="non" data-r="On ne peut pas le dire non plus. Il faut faire un test."><span>non : avec 50 dossiers par bureau, un écart est toujours dû au hasard</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -451,8 +451,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Additionner les écarts, case par case</h2>
-<p>Dans l'ensemble, 24 % des déclarations sont en retard. Sans lien, on aurait donc 24 % de retards dans chaque bureau. Chaque case qui s'éloigne de cette valeur ajoute une <strong>contribution</strong>. Réglez le pourcentage de Lyon : celui de Nantes s'ajuste. Puis doublez le nombre de dossiers.</p>
+<h2>Calculer l'écart de chaque case, puis additionner</h2>
+<p>Si on regarde les deux bureaux ensemble, 24 % des déclarations sont en retard. S'il n'y avait pas de lien, on aurait donc 24 % de retards dans chaque bureau. Pour chaque case du tableau, on calcule un nombre : la <strong>contribution</strong>. Plus la case est loin de la valeur sans lien, plus sa contribution est grande. Avec le curseur, changez le pourcentage de Lyon : celui de Nantes change aussi. Ensuite, passez de 100 à 200 dossiers.</p>
 <div class="scene">
 <div class="puces" id="p-n"><button type="button">100 dossiers</button><button type="button">200 dossiers</button></div>
 <div id="t-OE"></div>
@@ -461,21 +461,21 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-x">À Lyon</label><input id="r-x" type="range" min="6" max="18" step="1" value="15"><b id="v-r-x"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Avec 30 % et 18 % de retards, on a $\Qobs\approx1{,}97$ pour 100 dossiers. Que vaudrait $\Qobs$ pour 1000 dossiers, avec les mêmes pourcentages ?</p>
+  <p class="question">Avec 30 % et 18 % de retards, on a $\Qobs\approx1{,}97$ pour 100 dossiers. On garde les mêmes pourcentages, mais avec 1000 dossiers. Que vaut maintenant $\Qobs$ ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Tous les effectifs sont multipliés par 10. Les écarts au carré sont multipliés par 100, puis divisés par des effectifs théoriques 10 fois plus grands."><span>environ 19,7 : dix fois plus</span></button>
-    <button type="button" data-v="non" data-r="Regardez l'animation : à pourcentages égaux, $\Qobs$ double quand le nombre de dossiers double."><span>environ 1,97 : la même valeur</span></button>
-    <button type="button" data-v="non" data-r="Les écarts au carré sont bien multipliés par 100. Mais on les divise par des effectifs théoriques 10 fois plus grands."><span>environ 197 : cent fois plus</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Tous les effectifs sont multipliés par 10. Les écarts au carré sont multipliés par 100, puis divisés par des effectifs théoriques 10 fois plus grands."><span>environ 19,7 : c'est dix fois plus</span></button>
+    <button type="button" data-v="non" data-r="Regardez l'animation. Avec deux fois plus de dossiers et les mêmes pourcentages, $\Qobs$ est deux fois plus grand."><span>environ 1,97 : c'est la même valeur</span></button>
+    <button type="button" data-v="non" data-r="Les écarts au carré sont bien multipliés par 100. Mais on les divise par des effectifs théoriques 10 fois plus grands."><span>environ 197 : c'est cent fois plus</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Hypothèses.</strong> $H_0$ : les deux variables sont indépendantes. $H_1$ : elles sont liées.</p>
-<p><strong>Statistique de test.</strong> $O$ est un effectif observé, $E$ l'effectif théorique de la même case. On additionne sur toutes les cases, sans les totaux :</p>
+<p><strong>Hypothèses.</strong> $H_0$ : les deux variables sont indépendantes (il n'y a pas de lien). $H_1$ : les deux variables sont liées (il y a un lien).</p>
+<p><strong>Statistique de test.</strong> $O$ est l'effectif observé d'une case. $E$ est l'effectif théorique de la même case, c'est-à-dire l'effectif qu'on aurait sans lien. On fait le calcul pour toutes les cases, sauf les totaux, puis on additionne :</p>
 <div class="md">\Qobs=\sum\frac{(O-E)^2}{E}</div>
-<p><strong>Degrés de liberté.</strong> Pour un tableau de $l$ lignes et $c$ colonnes, sans compter les totaux :</p>
+<p><strong>Degrés de liberté.</strong> $l$ est le nombre de lignes du tableau et $c$ le nombre de colonnes, sans compter les totaux :</p>
 <div class="md">\nu=(l-1)(c-1)</div>
-<p><strong>Décision.</strong> Au seuil de 5 %, on rejette $H_0$ si $\Qobs\geq\chi^2_{0{,}95\,;\,\nu}$. Un $\Qobs$ proche de 0 veut dire que le tableau ressemble au tableau sans lien.</p>
+<p><strong>Décision.</strong> Au seuil de 5 %, on rejette $H_0$ si $\Qobs\geq\chi^2_{0{,}95\,;\,\nu}$. Si $\Qobs$ est proche de 0, le tableau observé ressemble au tableau sans lien.</p>
 </div>
 </section>
 
@@ -485,39 +485,39 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="encadre">
 <ol>
 <li>Écrire $H_0$ et $H_1$ avec les noms des deux variables.</li>
-<li>Calculer les effectifs théoriques : $E=\frac{\text{total ligne}\times\text{total colonne}}{n}$. Ils doivent tous valoir <strong>au moins 5</strong>.</li>
+<li>Calculer les effectifs théoriques : $E=\frac{\text{total ligne}\times\text{total colonne}}{n}$. Ils doivent tous être <strong>supérieurs ou égaux à 5</strong>.</li>
 <li>Calculer les contributions $\frac{(O-E)^2}{E}$, puis leur somme $\Qobs$.</li>
 <li>Calculer $\nu=(l-1)(c-1)$ et lire la valeur critique dans la table.</li>
-<li>Comparer, décider, puis conclure avec les mots de l'énoncé.</li>
-<li>Si l'on rejette $H_0$, décrire le lien : regarder les plus grandes contributions et comparer des pourcentages.</li>
+<li>Comparer $\Qobs$ à la valeur critique et donner la décision. Puis conclure avec les mots de l'énoncé.</li>
+<li>Si on rejette $H_0$, décrire le lien. Pour cela, regarder les plus grandes contributions et comparer des pourcentages.</li>
 </ol>
 </div>
 <div data-khi2></div>
 <h3>Exemple 1 · Le petit-déjeuner de l'hôtel (guidé)</h3>
-<p>Un hôtel tire au hasard 150 séjours. Le choix du petit-déjeuner dépend-il du type de séjour ?</p>
+<p>Un hôtel veut savoir si les clients en voyage d'affaires prennent plus souvent le petit-déjeuner que les clients en vacances. Il tire au hasard 150 séjours. Y a-t-il un lien entre le type de séjour et le petit-déjeuner ?</p>
 <div class="table-defile"><table class="loi"><thead><tr><th>Observé</th><th>Pris</th><th>Non pris</th><th>Total</th></tr></thead><tbody><tr><th>Affaires</th><td>48</td><td>12</td><td class="marge">60</td></tr><tr><th>Loisirs</th><td>52</td><td>38</td><td class="marge">90</td></tr><tr><th>Total</th><td class="marge">100</td><td class="marge">50</td><td class="marge">150</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
   <p class="question">Quelle est l'hypothèse $H_0$ ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $H_0$ est toujours l'absence de lien. $H_1$ : le choix dépend du type de séjour."><span>le choix du petit-déjeuner ne dépend pas du type de séjour</span></button>
-    <button type="button" data-v="non" data-r="C'est $H_1$, ce que l'on cherche à montrer."><span>le choix du petit-déjeuner dépend du type de séjour</span></button>
-    <button type="button" data-v="non" data-r="Sans lien, les pourcentages sont les mêmes dans chaque ligne. Les effectifs, eux, dépendent des totaux."><span>les quatre cases du tableau ont le même effectif</span></button>
+    <button type="button" data-v="ok" data-r="Oui. $H_0$ dit toujours qu'il n'y a pas de lien. $H_1$ dit que le choix dépend du type de séjour."><span>le choix du petit-déjeuner ne dépend pas du type de séjour</span></button>
+    <button type="button" data-v="non" data-r="C'est $H_1$ : c'est ce qu'on veut montrer."><span>le choix du petit-déjeuner dépend du type de séjour</span></button>
+    <button type="button" data-v="non" data-r="S'il n'y a pas de lien, on a les mêmes pourcentages dans chaque ligne, mais pas les mêmes effectifs."><span>les quatre cases du tableau ont le même effectif</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Effectif théorique de la case « Affaires ; Pris » : $\frac{60\times100}{150}=40$. Les autres sont 20, 60 et 30. Ils valent tous au moins 5 : on peut faire le test.</p>
+<p>L'effectif théorique de la case « Affaires ; Pris » est $\frac{60\times100}{150}=40$. Les autres effectifs théoriques sont 20, 60 et 30. Ils sont tous plus grands que 5, donc on peut faire le test.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quelle est la contribution de la case « Affaires ; Non pris » ? On y observe 12 séjours, au lieu de 20.</p>
+  <p class="question">Dans la case « Affaires ; Non pris », l'effectif observé est 12 et l'effectif théorique est 20. Quelle est la contribution de cette case ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : l'écart au carré, divisé par l'effectif théorique."><span>$\frac{(12-20)^2}{20}=3{,}2$</span></button>
-    <button type="button" data-v="non" data-r="On divise par l'effectif théorique, pas par l'effectif observé."><span>$\frac{(12-20)^2}{12}\approx5{,}33$</span></button>
-    <button type="button" data-v="non" data-r="Il manque le carré. Sans lui, les écarts positifs et négatifs se compenseraient."><span>$\frac{12-20}{20}=-0{,}4$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on met l'écart au carré, puis on divise par l'effectif théorique."><span>$\frac{(12-20)^2}{20}=3{,}2$</span></button>
+    <button type="button" data-v="non" data-r="Il faut diviser par l'effectif théorique, pas par l'effectif observé."><span>$\frac{(12-20)^2}{12}\approx5{,}33$</span></button>
+    <button type="button" data-v="non" data-r="Vous avez oublié de mettre l'écart au carré. Sans le carré, la somme des écarts est toujours 0."><span>$\frac{12-20}{20}=-0{,}4$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -526,48 +526,48 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>On additionne les quatre contributions :</p>
 <div class="md">\Qobs=\frac{8^2}{40}+\frac{(-8)^2}{20}+\frac{(-8)^2}{60}+\frac{8^2}{30}</div>
 <div class="md">\Qobs\approx1{,}6+3{,}2+1{,}07+2{,}13=8</div>
-<p>Dans un tableau à deux lignes et deux colonnes, les quatre écarts ont toujours la même taille : ici, 8.</p>
+<p>Dans un tableau à deux lignes et deux colonnes, les quatre écarts sont toujours égaux, au signe près. Ici, chaque écart est 8 ou $-8$.</p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Combien y a-t-il de degrés de liberté ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $(2-1)(2-1)=1$. Quand les totaux sont fixés, une seule case suffit pour trouver les trois autres."><span>1</span></button>
-    <button type="button" data-v="non" data-r="C'est le nombre de cases moins 1. Ici, on retire 1 au nombre de lignes et 1 au nombre de colonnes."><span>3</span></button>
-    <button type="button" data-v="non" data-r="Vous avez compté la ligne et la colonne des totaux."><span>4</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $(2-1)(2-1)=1$. Quand on connaît les totaux et une seule case, on peut calculer les trois autres cases."><span>1</span></button>
+    <button type="button" data-v="non" data-r="Vous avez calculé le nombre de cases moins 1. Il faut retirer 1 au nombre de lignes et 1 au nombre de colonnes, puis multiplier."><span>3</span></button>
+    <button type="button" data-v="non" data-r="Vous avez compté la ligne et la colonne des totaux. Il ne faut pas les compter."><span>4</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">La valeur critique est $\chi^2_{0{,}95\,;\,1}=3{,}841$. Que faut-il conclure ?</p>
+  <p class="question">La valeur critique est $\chi^2_{0{,}95\,;\,1}=3{,}841$. Quelle est la conclusion au seuil de 5 % ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $8\geq3{,}841$. On rejette aussi $H_0$ au seuil de 1 %, car $8\geq6{,}635$."><span>on rejette $H_0$ : le choix du petit-déjeuner dépend du type de séjour</span></button>
-    <button type="button" data-v="non" data-r="Comparez : 8 est supérieur à 3,841."><span>on ne rejette pas $H_0$ : les données ne montrent pas de lien</span></button>
-    <button type="button" data-v="non" data-r="Le test montre un lien. Il n'en donne pas la raison."><span>on rejette $H_0$ : voyager pour affaires donne faim le matin</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $8\geq3{,}841$. Au seuil de 1 %, la valeur critique est $6{,}635$. On rejette aussi $H_0$, car $8\geq6{,}635$."><span>on rejette $H_0$ : le choix du petit-déjeuner dépend du type de séjour</span></button>
+    <button type="button" data-v="non" data-r="Comparez encore les deux nombres : 8 est plus grand que 3,841."><span>on ne rejette pas $H_0$ : les données ne montrent pas de lien</span></button>
+    <button type="button" data-v="non" data-r="Le test montre un lien. Il ne donne pas la raison de ce lien."><span>on rejette $H_0$ : les clients en voyage d'affaires ont plus faim le matin</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>On décrit le lien avec des pourcentages. Le petit-déjeuner est pris dans $\frac{48}{60}=80\,\%$ des séjours d'affaires, contre $\frac{52}{90}\approx57{,}8\,\%$ des séjours de loisirs. Ce n'est pas une cause : le petit-déjeuner est peut-être compris dans le tarif des entreprises.</p>
+<p>On décrit le lien avec des pourcentages. Pour les séjours d'affaires, le petit-déjeuner est pris dans $\frac{48}{60}=80\,\%$ des cas. Pour les séjours de loisirs, il est pris dans $\frac{52}{90}\approx57{,}8\,\%$ des cas. Attention, le test ne donne pas la cause de ce lien. Par exemple, le petit-déjeuner est peut-être déjà payé par l'entreprise du client.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Les formules d'une salle de sport (à vous)</h3>
-<p>Une salle de sport tire au hasard 240 adhérents. La formule choisie dépend-elle de l'ancienneté ? Les effectifs théoriques sont entre parenthèses.</p>
+<h3>Exemple 2 · Les abonnements d'une salle de sport (à vous)</h3>
+<p>Une salle de sport propose trois abonnements : Essentiel, Confort et Premium. Elle tire au hasard 240 clients. Elle regarde leur abonnement et leur ancienneté, c'est-à-dire depuis combien de temps ils sont inscrits. Y a-t-il un lien entre l'ancienneté et l'abonnement ? Les effectifs théoriques sont entre parenthèses.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th></th><th>Essentiel</th><th>Confort</th><th>Premium</th><th>Total</th></tr></thead><tbody><tr><th>Moins d'un an</th><td>48 <small>(40)</small></td><td>20 <small>(24)</small></td><td>12 <small>(16)</small></td><td class="marge">80</td></tr><tr><th>De 1 à 3 ans</th><td>56 <small>(60)</small></td><td>42 <small>(36)</small></td><td>22 <small>(24)</small></td><td class="marge">120</td></tr><tr><th>Plus de 3 ans</th><td>16 <small>(20)</small></td><td>10 <small>(12)</small></td><td class="on">14 <small>(?)</small></td><td class="marge">40</td></tr><tr><th>Total</th><td class="marge">120</td><td class="marge">72</td><td class="marge">48</td><td class="marge">240</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="8" data-ok="Exact : $\frac{40\times48}{240}=8$. Tous les effectifs théoriques valent au moins 5." data-non="Total de la ligne, fois total de la colonne, divisé par 240." data-aide="Calculez $\frac{40\times48}{240}$.">
+<div class="saisie" data-reponse="8" data-ok="Exact : $\frac{40\times48}{240}=8$. Tous les effectifs théoriques sont supérieurs à 5, donc on peut faire le test." data-non="Multipliez le total de la ligne par le total de la colonne, puis divisez par 240." data-aide="Calculez $\frac{40\times48}{240}$.">
   <p class="question">Quel est l'effectif théorique qui manque ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="4.5" data-ok="Exact : $\frac{(14-8)^2}{8}=\frac{36}8=4{,}5$." data-non="Écart entre 14 et 8, au carré, puis divisé par l'effectif théorique." data-aide="L'écart est 6. Son carré est 36. Divisez par 8.">
+<div class="saisie" data-reponse="4.5" data-ok="Exact : $\frac{(14-8)^2}{8}=\frac{36}8=4{,}5$." data-non="Calculez l'écart entre 14 et 8. Mettez l'écart au carré, puis divisez par l'effectif théorique." data-aide="L'écart est 6. Le carré de 6 est 36. Divisez 36 par 8.">
   <p class="question">Quelle est la contribution de cette case ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -575,13 +575,13 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="saisie" data-reponse="10.33" data-ok="Exact : $\Qobs\approx5{,}83+4{,}5=10{,}33$." data-non="Ajoutez la contribution que vous venez de calculer." data-aide="Calculez $5{,}83+4{,}5$.">
-  <p class="question">Les huit autres contributions ont pour somme 5,83 (au centième). Que vaut $\Qobs$, au centième ?</p>
+  <p class="question">La somme des huit autres contributions est 5,83 (au centième près). Que vaut $\Qobs$, au centième près ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="4" data-ok="Exact : $(3-1)(3-1)=4$." data-non="Nombre de lignes moins 1, fois nombre de colonnes moins 1, sans les totaux." data-aide="Il y a 3 lignes et 3 colonnes : calculez $2\times2$.">
+<div class="saisie" data-reponse="4" data-ok="Exact : $(3-1)(3-1)=4$." data-non="Retirez 1 au nombre de lignes et 1 au nombre de colonnes, puis multipliez. Ne comptez pas les totaux." data-aide="Il y a 3 lignes et 3 colonnes sans les totaux. Calculez $2\times2$.">
   <p class="question">Combien y a-t-il de degrés de liberté ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -589,11 +589,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">La valeur critique est 9,488. Quelle phrase écrire dans le rapport ?</p>
+  <p class="question">La valeur critique au seuil de 5 % est 9,488. Quelle est la bonne conclusion ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $10{,}33\geq9{,}488$. La case qui contribue le plus est « Plus de 3 ans ; Premium », avec 14 adhérents au lieu de 8."><span>la formule dépend de l'ancienneté : les plus anciens prennent plus souvent la formule Premium</span></button>
-    <button type="button" data-v="non" data-r="Il y a 22 adhérents dans cette case, au lieu de 24 : c'est un peu moins que prévu. On compare toujours à l'effectif théorique."><span>la formule dépend de l'ancienneté : les adhérents de 1 à 3 ans prennent plus souvent la formule Premium</span></button>
-    <button type="button" data-v="non" data-r="Comparez : 10,33 est supérieur à 9,488."><span>les données ne montrent pas de lien entre la formule et l'ancienneté des adhérents</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $10{,}33\geq9{,}488$. La plus grande contribution est dans la case « Plus de 3 ans ; Premium » : il y a 14 clients au lieu de 8."><span>il y a un lien : les clients inscrits depuis plus de 3 ans prennent plus souvent l'abonnement Premium</span></button>
+    <button type="button" data-v="non" data-r="Il faut comparer avec l'effectif théorique. Il y a 22 clients dans cette case, au lieu de 24. C'est un peu moins, pas plus."><span>il y a un lien : les clients inscrits depuis 1 à 3 ans prennent plus souvent l'abonnement Premium</span></button>
+    <button type="button" data-v="non" data-r="Comparez encore les deux nombres : 10,33 est plus grand que 9,488."><span>les données ne montrent pas de lien entre l'abonnement et l'ancienneté des clients</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -608,27 +608,27 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · 400 commandes tirées au hasard : 200 sur le site, dont 26 retournées ; 200 en boutique, dont 14 retournées. Seuil de 5 %</div>
-  <button type="button" class="ligne" data-r="Juste.">Effectif théorique des retours du site : $\frac{200\times40}{400}=20$</button>
-  <button type="button" class="ligne" data-r="Juste : $\frac{26}{200}=13\,\%$ et $\frac{14}{200}=7\,\%$.">13 % de retours sur le site, 7 % en boutique</button>
-  <button type="button" class="ligne" data-faux="Le test se fait sur des <strong>effectifs</strong>. Ici, on fait comme si l'enquête portait sur 200 commandes, et non 400. Le bon calcul : $\frac{36}{20}+\frac{36}{180}+\frac{36}{20}+\frac{36}{180}=4$. Comme $4\geq3{,}841$, on rejette $H_0$.">Avec les pourcentages : $\Qobs=\frac{9}{10}+\frac{9}{90}+\frac{9}{10}+\frac{9}{90}=2$, donc on ne rejette pas $H_0$</button>
+  <div class="titre">Copie A · On tire au hasard 200 commandes faites sur le site et 200 commandes faites en boutique. Les clients ont retourné 26 commandes du site et 14 commandes de la boutique. Le seuil est de 5 %</div>
+  <button type="button" class="ligne" data-r="Juste.">L'effectif théorique des retours du site est $\frac{200\times40}{400}=20$</button>
+  <button type="button" class="ligne" data-r="Juste : $\frac{26}{200}=13\,\%$ et $\frac{14}{200}=7\,\%$.">Il y a 13 % de retours pour le site et 7 % pour la boutique</button>
+  <button type="button" class="ligne" data-faux="Il faut faire le test avec les <strong>effectifs</strong>, pas avec les pourcentages. Ici, on fait comme s'il y avait 200 commandes, mais il y en a 400. Le bon calcul est $\frac{36}{20}+\frac{36}{180}+\frac{36}{20}+\frac{36}{180}=4$. Comme $4\geq3{,}841$, on rejette $H_0$.">On calcule avec les pourcentages : $\Qobs=\frac{9}{10}+\frac{9}{90}+\frac{9}{10}+\frac{9}{90}=2$, donc on ne rejette pas $H_0$</button>
   <button type="button" class="ligne" data-r="Juste : le tableau a deux lignes et deux colonnes.">$\nu=1$ et la valeur critique est 3,841</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Un tableau croise 3 régions et 4 gammes de produits. Il a aussi une ligne et une colonne de totaux</div>
-  <button type="button" class="ligne" data-r="Juste : c'est l'absence de lien.">$H_0$ : la gamme achetée ne dépend pas de la région</button>
-  <button type="button" class="ligne" data-faux="On ne compte jamais les totaux : $\nu=(3-1)(4-1)=6$. La valeur critique au seuil de 5 % est 12,592.">Avec les totaux, il y a 4 lignes et 5 colonnes : $\nu=(4-1)(5-1)=12$</button>
+  <div class="titre">Copie B · Un magasin veut savoir si les clients de chaque région achètent les mêmes types de produits. Son tableau a 3 lignes (les régions) et 4 colonnes (les types de produits). Il y a aussi une ligne et une colonne de totaux</div>
+  <button type="button" class="ligne" data-r="Juste : $H_0$ dit qu'il n'y a pas de lien.">$H_0$ : le type de produit acheté ne dépend pas de la région</button>
+  <button type="button" class="ligne" data-faux="Il ne faut jamais compter les totaux : $\nu=(3-1)(4-1)=6$. La valeur critique au seuil de 5 % est 12,592.">Avec les totaux, il y a 4 lignes et 5 colonnes : $\nu=(4-1)(5-1)=12$</button>
   <button type="button" class="ligne" data-r="Juste : $3\times4=12$ cases, sans les totaux.">$\Qobs$ est la somme de 12 contributions</button>
-  <button type="button" class="ligne" data-r="Juste : tous les effectifs théoriques doivent valoir au moins 5.">Si un effectif théorique vaut 3, la condition du test n'est pas remplie</button>
+  <button type="button" class="ligne" data-r="Juste : tous les effectifs théoriques doivent être supérieurs ou égaux à 5.">Si un effectif théorique est égal à 3, on ne peut pas faire le test</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · 300 salariés tirés au hasard. Horaires libres : 62 satisfaits sur 100. Horaires fixes : 90 satisfaits sur 200. $\Qobs\approx7{,}71$ et la valeur critique est 3,841</div>
+  <div class="titre">Copie C · On interroge 300 salariés tirés au hasard. Parmi les 100 salariés qui choisissent leurs horaires, 62 sont satisfaits. Parmi les 200 salariés qui ont des horaires fixes, 90 sont satisfaits. On trouve $\Qobs\approx7{,}71$ et la valeur critique est 3,841</div>
   <button type="button" class="ligne" data-r="Juste : $7{,}71\geq3{,}841$.">On rejette $H_0$ au seuil de 5 %</button>
-  <button type="button" class="ligne" data-r="Juste.">La satisfaction et le type d'horaires sont liés</button>
-  <button type="button" class="ligne" data-r="Juste : $\frac{90}{200}=45\,\%$.">Avec des horaires libres, on est plus souvent satisfait : 62 % contre 45 %</button>
-  <button type="button" class="ligne" data-faux="Un lien n'est pas une cause. Les horaires libres sont peut-être réservés à des postes mieux payés.">Donner des horaires libres à tous rendra donc les salariés plus satisfaits</button>
+  <button type="button" class="ligne" data-r="Juste.">Il y a un lien entre la satisfaction et le type d'horaires</button>
+  <button type="button" class="ligne" data-r="Juste : $\frac{90}{200}=45\,\%$.">Les salariés qui choisissent leurs horaires sont plus souvent satisfaits : 62 % contre 45 %</button>
+  <button type="button" class="ligne" data-faux="Un lien n'est pas une cause. Les salariés qui choisissent leurs horaires sont peut-être aussi mieux payés.">Donc, si tous les salariés choisissent leurs horaires, ils seront plus satisfaits</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -637,7 +637,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="7 et 8">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Prenez votre calculatrice. Certains exercices demandent de faire le test, d'autres de décrire le lien.</p>
+<p>Prenez votre calculatrice. Il y a deux types d'exercices : faire le test, ou décrire le lien.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -646,18 +646,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>$H_0$ : les deux variables sont indépendantes. $H_1$ : elles sont liées.</li>
-<li>Les effectifs théoriques doivent tous valoir au moins 5. On ne les arrondit pas.</li>
-<li>$\Qobs=\sum\frac{(O-E)^2}{E}$, sur toutes les cases, avec des <strong>effectifs</strong>, jamais des pourcentages.</li>
+<li>$H_0$ : les deux variables sont indépendantes (pas de lien). $H_1$ : les deux variables sont liées (il y a un lien).</li>
+<li>Tous les effectifs théoriques doivent être supérieurs ou égaux à 5. Il ne faut pas les arrondir.</li>
+<li>$\Qobs=\sum\frac{(O-E)^2}{E}$. On additionne pour toutes les cases, sauf les totaux. On utilise des <strong>effectifs</strong>, jamais des pourcentages.</li>
 <li>$\nu=(l-1)(c-1)$, sans compter les totaux. On rejette $H_0$ si $\Qobs$ est supérieur ou égal à la valeur critique.</li>
-<li>Après un rejet, on décrit le lien avec les plus grandes contributions et des pourcentages.</li>
+<li>Si on rejette $H_0$, on décrit le lien avec les plus grandes contributions et avec des pourcentages.</li>
 <li>Un lien n'est pas une cause.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 6</b>Exercices 7 et 8.</div>
   <div class="carte"><b>Dans le cours</b>Partie VII.3.</div>
-  <div class="carte"><b>Notion suivante</b>Et avec une seule variable ? Le même calcul permet de vérifier une répartition annoncée.</div>
+  <div class="carte"><b>Notion suivante</b>Avec une seule variable, on fait le même type de calcul pour vérifier une répartition annoncée.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -792,7 +792,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -861,7 +861,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -946,7 +946,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1099,7 +1099,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1144,12 +1144,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1518,9 +1518,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1651,10 +1651,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2091,8 +2091,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2394,21 +2394,21 @@ function cascadeK(svg, {noms, K, c, max}) {
     const O = [[x, 50 - x], [24 - x, 26 + x]].map(r => r.map(v => v * k)), {E, K, Q} = khi2(O), r = Q >= 3.841;
     $("#t-OE").innerHTML = avecTypo(tabX({l: ["Lyon", "Nantes"], c: ["En retard", "À l'heure"], coin: "Observé (théorique)", O: O.map((L, i) => L.map((v, j) => `${v} <small>(${E[i][j]})</small>`)), marges: false}));
     cascadeK($("#g-cas"), {noms: ["Lyon, en retard", "Lyon, à l'heure", "Nantes, en retard", "Nantes, à l'heure", "Somme des quatre"], K: K.flat(), c: 3.841, max: 16});
-    $("#m-cas").innerHTML = avecTypo(x === 12 ? `Lyon et Nantes ont tous les deux 24 % de retards. Chaque effectif observé est égal à l'effectif théorique : $\\Qobs=0$.`
-      : `Lyon : ${2 * x} % de retards. Nantes : ${48 - 2 * x} %. $\\Qobs\\approx${n2(Q)}${r ? "\\geq" : "<"}3{,}841$ : ${r ? "<strong>on rejette $H_0$</strong>. Un tel écart serait rare sans lien." : "on ne rejette pas $H_0$. Un tel écart peut venir du hasard du tirage."}`);
+    $("#m-cas").innerHTML = avecTypo(x === 12 ? `Il y a 24 % de retards à Lyon et à Nantes. Chaque effectif observé est égal à l'effectif théorique : $\\Qobs=0$.`
+      : `Il y a ${2 * x} % de retards à Lyon et ${48 - 2 * x} % à Nantes. $\\Qobs\\approx${n2(Q)}${r ? "\\geq" : "<"}3{,}841$ : ${r ? "<strong>on rejette $H_0$</strong>. S'il n'y avait pas de lien, un tel écart serait rare." : "on ne rejette pas $H_0$. Un tel écart peut être dû au hasard."}`);
   }, {"r-x": x => 2 * x + NBSP + "%"});
 })();
 
 /* ================= Contextes et tirages ================= */
 const KX = {
   "22": [{a: "le statut du salarié", b: "la présence au séminaire", l: ["Cadre", "Employé"], c: ["Présent", "Absent"], u: "salariés", dL: ["les cadres", "les employés"]},
-    {a: "le mode de commande", b: "le retour du colis", l: ["Site", "Téléphone"], c: ["Retourné", "Gardé"], u: "commandes", dL: ["les commandes du site", "les commandes par téléphone"]},
+    {a: "la façon de commander", b: "le retour du colis", l: ["Site", "Téléphone"], c: ["Retourné", "Gardé"], u: "commandes", dL: ["les commandes du site", "les commandes par téléphone"]},
     {a: "la saison", b: "l'annulation du séjour", l: ["Été", "Hiver"], c: ["Annulé", "Maintenu"], u: "séjours", dL: ["les séjours d'été", "les séjours d'hiver"]}],
-  "23": [{a: "le statut du donateur", b: "le mode de versement", l: ["Adhérent", "Extérieur"], c: ["Carte", "Chèque", "Espèces"], u: "dons", dL: ["les dons des adhérents", "les dons extérieurs"]},
-    {a: "la zone de livraison", b: "le motif de la réclamation", l: ["Nord", "Sud"], c: ["Délai", "Prix", "Qualité"], u: "réclamations", dL: ["les réclamations du Nord", "les réclamations du Sud"]},
+  "23": [{a: "le type de donateur", b: "le moyen de paiement", l: ["Adhérent", "Non adhérent"], c: ["Carte", "Chèque", "Espèces"], u: "dons", dL: ["les dons des adhérents", "les dons des non-adhérents"]},
+    {a: "la zone de livraison", b: "la raison de la réclamation", l: ["Nord", "Sud"], c: ["Délai", "Prix", "Qualité"], u: "réclamations", dL: ["les réclamations du Nord", "les réclamations du Sud"]},
     {a: "la taille de l'entreprise", b: "la durée du crédit", l: ["Petite", "Grande"], c: ["Courte", "Moyenne", "Longue"], u: "crédits", dL: ["les crédits des petites entreprises", "les crédits des grandes entreprises"]}],
   "33": [{a: "le service", b: "l'horaire choisi", l: ["Achats", "Ventes", "Paie"], c: ["Matin", "Journée", "Soir"], u: "salariés", dL: ["les salariés des achats", "les salariés des ventes", "les salariés de la paie"]},
-    {a: "la catégorie de l'hôtel", b: "la note laissée", l: ["2 étoiles", "3 étoiles", "4 étoiles"], c: ["Faible", "Moyenne", "Élevée"], u: "avis", dL: ["les avis des hôtels 2 étoiles", "les avis des hôtels 3 étoiles", "les avis des hôtels 4 étoiles"]},
+    {a: "la catégorie de l'hôtel", b: "la note donnée", l: ["2 étoiles", "3 étoiles", "4 étoiles"], c: ["Faible", "Moyenne", "Élevée"], u: "avis", dL: ["les avis des hôtels 2 étoiles", "les avis des hôtels 3 étoiles", "les avis des hôtels 4 étoiles"]},
     {a: "l'agence", b: "le placement choisi", l: ["Centre", "Gare", "Port"], c: ["Livret", "Actions", "Mixte"], u: "contrats", dL: ["les contrats de l'agence Centre", "les contrats de l'agence Gare", "les contrats de l'agence Port"]}]};
 const partage = (N, k, pas, min) => { for (;;) { const L = []; let r = N; for (let i = 1; i < k; i++) { const v = pas * alea(Math.ceil(min / pas), Math.floor(N / pas)); L.push(v); r -= v; } L.push(r); if (r >= min && new Set(L).size === k) return L; } };
 // Tableau observé entier ; effectifs théoriques entiers ou en demi, tous au moins égaux à 6 ; Q loin des valeurs critiques ; l'arrondi des sommes tombe juste.
@@ -2430,19 +2430,19 @@ const tabOE = (S, on) => tabX({l: S.T.l, c: S.T.c, coin: "Observé (théorique)"
 const differents = (...V) => new Set(V.map(v => rond(v, 2))).size === V.length;
 
 /* ================= Générateur ================= */
-const TABLE5 = "Les valeurs critiques sont 3,841 pour $\\nu=1$, 5,991 pour $\\nu=2$ et 9,488 pour $\\nu=4$.";
+const TABLE5 = "Au seuil de 5 %, les valeurs critiques sont 3,841 pour $\\nu=1$, 5,991 pour $\\nu=2$ et 9,488 pour $\\nu=4$.";
 function tirerTest() {
   let S, i, j, o, e, k, reste, autre;
   do { S = tirK(); i = alea(0, S.nl - 1); j = alea(0, S.nc - 1); o = S.O[i][j]; e = S.E[i][j]; k = S.K[i][j]; reste = S.Q - k; autre = S.E[(i + 1) % S.nl][j]; }
   while (Math.abs(o - e) < 1 || rond(rond(reste, 2) + rond(k, 2), 2) !== rond(S.Q, 2) || !differents(e, S.n / S.nl / S.nc, autre, o) || !differents(k, (o - e) ** 2 / o, Math.abs(o - e) / e) || !differents(rond(k, 2), rond(Math.abs(o - e), 2)));
   const {T, L, C, n, Q, nu, nl, nc} = S, c = chiq(.05, nu), rej = Q >= c, cas = nomK(S, i, j), d = o - e, lien = `entre ${T.a} et ${T.b}`, cases = nl * nc;
   return {consigne: `On tire au hasard ${n} ${T.u}. Y a-t-il un lien ${lien} ? Faites le test au seuil de 5 %. ${TABLE5}${tabK(S, (a, b) => a === i && b === j)}`, empile: true, depart: `n=${n}`, brut: {val: rond(Q, 8), calc: rond(khi2bis(S.O), 8), texte: true, rej, pv: pvC(Q, nu), alpha: .05},
-    etapes: [pas(`quel est l'effectif théorique de la case ${cas} ?`, [`$\\frac{${L[i]}\\times${C[j]}}{${n}}=${p4(e, 1)}$`, "Oui. On calcule les autres de la même façon : tous valent au moins 5."], "Total de la ligne, fois total de la colonne, divisé par le total général.", [[`$\\frac{${n}}{${cases}}${eg1(n / cases)}$`, "Sans lien, les cases ne sont pas toutes égales : elles dépendent des totaux."], [`$\\frac{${L[(i + 1) % nl]}\\times${C[j]}}{${n}}=${p4(autre, 1)}$`, "Vous avez pris le total d'une autre ligne."]], `E=${p4(e, 1)}`, "\\text{Effectif théorique}"),
-      pas("quelle est la contribution de cette case ?", [`$\\frac{(${o}-${p4(e, 1)})^2}{${p4(e, 1)}}${eg2(k)}$`, "Oui : l'écart au carré, divisé par l'effectif théorique."], "Écart entre l'observé et le théorique, au carré, puis division.", [[`$\\frac{(${o}-${p4(e, 1)})^2}{${o}}${eg2(d * d / o)}$`, "On divise par l'effectif théorique, pas par l'effectif observé."], [`$\\frac{${o}-${p4(e, 1)}}{${p4(e, 1)}}${eg2(d / e)}$`, "L'écart doit être élevé au carré."]], `\\frac{${par(rond(d, 1))}^2}{${p4(e, 1)}}${eg2(k)}`, "\\text{Contribution}"),
-      pas(`les ${cases - 1} autres contributions ont pour somme ${fr(rond(reste, 2), 2)} (au centième). Que vaut $\\Qobs$ ?`, [`$${n2(reste)}+${n2(k)}=${n2(Q)}$`, "Oui : on additionne toutes les cases, sans les totaux."], "Ajoutez la contribution de la case en jaune.", [[`$${n2(reste)}+${p4(Math.abs(d), 1)}=${n2(rond(reste, 2) + Math.abs(d))}$`, "Vous avez ajouté l'écart. Il faut ajouter la contribution."], [`$\\frac{${n2(reste)}+${n2(k)}}{${cases}}${eg2(rond(Q, 2) / cases)}$`, "On ne fait pas la moyenne des contributions : on les additionne."]], `\\Qobs${eg2(Q)}`, "\\text{Statistique de test}"),
-      pas("quelle est la valeur critique ?", [`$\\nu=(${nl}-1)(${nc}-1)=${nu}$, donc ${fr(c, 3)}`, "Oui."], "Nombre de lignes moins 1, fois nombre de colonnes moins 1, sans les totaux.", [["22", "23", "33"].filter(t => t !== S.t).map(t => { const v = (t[0] - 1) * (t[1] - 1); return [`$\\nu=${v}$, donc ${fr(chiq(.05, v), 3)}`, `Le tableau a ${nl} lignes et ${nc} colonnes, sans les totaux.`]; })].flat(), `\\chi^2_{0{,}95\\,;\\,${nu}}=${n3(c)}`, "\\text{Valeur critique}")],
-    final: {question: "Que faut-il conclure au seuil de 5 % ?", options: finalTest(rej, `il y a un lien ${lien}`, `les données ne montrent pas de lien ${lien}`, compTeX(rond(Q, 2), c, "d")).map((x, r) => r < 2 ? x : rej ? {choix: `On rejette $H_0$ : ${T.a} est la cause des différences observées`, v: "non", r: "Un lien n'est pas une cause."} : {choix: `On accepte $H_0$ : l'absence de lien est prouvée`, v: "non", r: "Ne pas rejeter n'est pas prouver."})},
-    verif: rej ? "Il reste à décrire ce lien avec des pourcentages." : "Cela ne prouve pas l'absence de lien : un échantillon plus grand pourrait en montrer un."};
+    etapes: [pas(`quel est l'effectif théorique de la case ${cas} ?`, [`$\\frac{${L[i]}\\times${C[j]}}{${n}}=${p4(e, 1)}$`, "Oui. On calcule les autres de la même façon. Ils sont tous plus grands que 5, donc on peut faire le test."], "Multipliez le total de la ligne par le total de la colonne, puis divisez par le total général.", [[`$\\frac{${n}}{${cases}}${eg1(n / cases)}$`, "Les cases n'ont pas toutes le même effectif théorique : il dépend du total de la ligne et du total de la colonne."], [`$\\frac{${L[(i + 1) % nl]}\\times${C[j]}}{${n}}=${p4(autre, 1)}$`, "Vous avez pris le total d'une autre ligne."]], `E=${p4(e, 1)}`, "\\text{Effectif théorique}"),
+      pas("quelle est la contribution de cette case ?", [`$\\frac{(${o}-${p4(e, 1)})^2}{${p4(e, 1)}}${eg2(k)}$`, "Oui : on met l'écart au carré, puis on divise par l'effectif théorique."], "Calculez l'effectif observé moins l'effectif théorique. Mettez cet écart au carré, puis divisez par l'effectif théorique.", [[`$\\frac{(${o}-${p4(e, 1)})^2}{${o}}${eg2(d * d / o)}$`, "Il faut diviser par l'effectif théorique, pas par l'effectif observé."], [`$\\frac{${o}-${p4(e, 1)}}{${p4(e, 1)}}${eg2(d / e)}$`, "Vous avez oublié de mettre l'écart au carré."]], `\\frac{${par(rond(d, 1))}^2}{${p4(e, 1)}}${eg2(k)}`, "\\text{Contribution}"),
+      pas(`la somme des ${cases - 1} autres contributions est ${fr(rond(reste, 2), 2)} (au centième près). Que vaut $\\Qobs$ ?`, [`$${n2(reste)}+${n2(k)}=${n2(Q)}$`, "Oui : on additionne les contributions de toutes les cases."], "Ajoutez la contribution de la case en jaune à cette somme.", [[`$${n2(reste)}+${p4(Math.abs(d), 1)}=${n2(rond(reste, 2) + Math.abs(d))}$`, "Vous avez ajouté l'écart. Il faut ajouter la contribution de la case."], [`$\\frac{${n2(reste)}+${n2(k)}}{${cases}}${eg2(rond(Q, 2) / cases)}$`, "Il ne faut pas faire la moyenne des contributions. Il faut seulement les additionner."]], `\\Qobs${eg2(Q)}`, "\\text{Statistique de test}"),
+      pas("quelle est la valeur critique ?", [`$\\nu=(${nl}-1)(${nc}-1)=${nu}$, donc ${fr(c, 3)}`, "Oui."], "Retirez 1 au nombre de lignes et 1 au nombre de colonnes, puis multipliez. Ne comptez pas les totaux.", [["22", "23", "33"].filter(t => t !== S.t).map(t => { const v = (t[0] - 1) * (t[1] - 1); return [`$\\nu=${v}$, donc ${fr(chiq(.05, v), 3)}`, `Comptez encore : le tableau a ${nl} lignes et ${nc} colonnes, sans les totaux.`]; })].flat(), `\\chi^2_{0{,}95\\,;\\,${nu}}=${n3(c)}`, "\\text{Valeur critique}")],
+    final: {question: "Quelle est la conclusion au seuil de 5 % ?", options: finalTest(rej, `il y a un lien ${lien}`, `les données ne montrent pas de lien ${lien}`, compTeX(rond(Q, 2), c, "d")).map((x, r) => r < 2 ? x : rej ? {choix: `On rejette $H_0$ : ${T.a} est la cause des différences observées`, v: "non", r: "Le test montre un lien, pas une cause."} : {choix: `On accepte $H_0$ : on a prouvé qu'il n'y a pas de lien`, v: "non", r: "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."})},
+    verif: rej ? "Ensuite, il faut décrire ce lien avec des pourcentages." : "Cela ne prouve pas qu'il n'y a pas de lien. Avec un échantillon plus grand, on trouverait peut-être un lien."};
 }
 function tirerDecrire() {
   let S, P, m, i, j;
@@ -2450,27 +2450,27 @@ function tirerDecrire() {
   while (S.Q < chiq(.05, S.nu) || m - P[1][0] < .4 || Math.abs(S.O[i][j] / S.L[i] - S.C[j] / S.n) < .06 || S.O.flat().indexOf(Math.max(...S.O.flat())) === i * S.nc + j || !differents(S.O[i][j] / S.L[i], S.O[i][j] / S.n, S.O[i][j] / S.C[j]) || S.O.flat().filter(v => v === Math.max(...S.O.flat())).length > 1);
   const {T, O, E, K, L, C, n, Q, nu, nc} = S, c = chiq(.05, nu), F = O.flat(), g = F.indexOf(Math.max(...F)), o = O[i][j], e = E[i][j], plus = o > e, A = pc(o / L[i]), B = pc(C[j] / n), cc = `« ${T.c[j]} »`, k2 = P[P.length - 1];
   const phr = (t, x = A, y = B) => `${cc} est ${t} fréquent parmi ${T.dL[i]} (${x}) que dans l'ensemble (${y})`;
-  return {consigne: `On tire au hasard ${n} ${T.u}. Le test montre un lien entre ${T.a} et ${T.b} : $\\Qobs\\approx${n2(Q)}\\geq${n3(c)}$. Décrivez ce lien.${tabOE(S)}<p>Contributions :</p>${tabX({l: T.l, c: T.c, O: K.map(r => r.map(v => rond(v, 2))), marges: false})}`, empile: true, depart: `\\Qobs\\approx${n2(Q)}`, brut: {val: rond(m, 8), calc: rond(Math.max(...F.map((v, r) => { const t = E[Math.floor(r / nc)][r % nc]; return v * v / t - 2 * v + t; })), 8), texte: true},
-    etapes: [pas("quelle case explique le plus ce lien ?", [nomK(S, i, j), "Oui : c'est la plus grande contribution."], "Cherchez la plus grande contribution, pas le plus grand effectif.", [[nomK(S, Math.floor(g / nc), g % nc), "C'est le plus grand effectif observé. Regardez plutôt les contributions."], [nomK(S, k2[1], k2[2]), "Sa contribution est la plus petite : cette case est proche de l'effectif théorique."]], `\\text{contribution}\\approx${n2(m)}`, "\\text{Case la plus éloignée}"),
-      pas("dans quel sens cette case s'écarte-t-elle ?", [`${o} observés au lieu de ${fr(e, 1)} : ${plus ? "plus" : "moins"} que prévu sans lien`, "Oui."], "Comparez l'effectif observé à l'effectif théorique, entre parenthèses.", [[`${fr(e, 1)} observés au lieu de ${o} : ${plus ? "moins" : "plus"} que prévu sans lien`, "Vous avez échangé l'observé et le théorique, qui est entre parenthèses."], ["on ne peut pas le savoir, car la contribution est un carré", "La contribution ne donne pas le sens, mais les deux effectifs le donnent."]], `O=${o}\\quad E=${p4(e, 1)}`, "\\text{Sens de l'écart}"),
-      pas(`quel pourcentage de la ligne « ${T.l[i]} » est dans la colonne ${cc} ?`, [`$\\frac{${o}}{${L[i]}}${egP(o / L[i])}$`, "Oui : on divise par le total de la ligne."], `Le total de la ligne « ${T.l[i]} » est ${L[i]} : additionnez ses effectifs observés.`, [[`$\\frac{${o}}{${n}}${egP(o / n)}$`, "C'est la part dans l'ensemble du tableau."], [`$\\frac{${o}}{${C[j]}}${egP(o / C[j])}$`, "Vous avez divisé par le total de la colonne."]], `\\frac{${o}}{${L[i]}}${egP(o / L[i])}`, "\\text{Fréquence dans la ligne}")],
-    final: {question: "Quelle phrase écrire dans le rapport ?", options: [{choix: phr(plus ? "plus" : "moins"), v: "ok", r: "Oui."}, {choix: phr(plus ? "moins" : "plus"), v: "non", r: `Comparez les deux pourcentages : ${A} et ${B}.`}, {choix: `${T.a} est la cause de l'écart observé pour ${cc} : le test le prouve`, v: "non", r: "Le test montre un lien, pas une cause."}]}, verif: `Dans l'ensemble, la part de la colonne ${cc} est $\\frac{${C[j]}}{${n}}${egP(C[j] / n)}$.`};
+  return {consigne: `On tire au hasard ${n} ${T.u}. Le test montre un lien entre ${T.a} et ${T.b} : $\\Qobs\\approx${n2(Q)}\\geq${n3(c)}$. Décrivez ce lien.${tabOE(S)}<p>Voici les contributions :</p>${tabX({l: T.l, c: T.c, O: K.map(r => r.map(v => rond(v, 2))), marges: false})}`, empile: true, depart: `\\Qobs\\approx${n2(Q)}`, brut: {val: rond(m, 8), calc: rond(Math.max(...F.map((v, r) => { const t = E[Math.floor(r / nc)][r % nc]; return v * v / t - 2 * v + t; })), 8), texte: true},
+    etapes: [pas("quelle case est la plus éloignée du tableau sans lien ?", [nomK(S, i, j), "Oui : c'est la plus grande contribution."], "Cherchez la plus grande contribution, pas le plus grand effectif.", [[nomK(S, Math.floor(g / nc), g % nc), "C'est le plus grand effectif observé. Il faut chercher la plus grande contribution."], [nomK(S, k2[1], k2[2]), "C'est la plus petite contribution. Dans cette case, l'effectif observé est proche de l'effectif théorique."]], `\\text{contribution}\\approx${n2(m)}`, "\\text{Case la plus éloignée}"),
+      pas("dans cette case, l'effectif observé est-il trop grand ou trop petit ?", [`on observe ${o} au lieu de ${fr(e, 1)} : c'est ${plus ? "plus" : "moins"} que sans lien`, "Oui."], "Comparez l'effectif observé à l'effectif théorique, entre parenthèses.", [[`on observe ${fr(e, 1)} au lieu de ${o} : c'est ${plus ? "moins" : "plus"} que sans lien`, "Vous avez échangé les deux effectifs. L'effectif théorique est entre parenthèses."], ["on ne peut pas le savoir, car la contribution est un carré", "Si, on peut le savoir : il suffit de comparer les deux effectifs de la case."]], `O=${o}\\quad E=${p4(e, 1)}`, "\\text{Sens de l'écart}"),
+      pas(`quel pourcentage de la ligne « ${T.l[i]} » est dans la colonne ${cc} ?`, [`$\\frac{${o}}{${L[i]}}${egP(o / L[i])}$`, "Oui : on divise par le total de la ligne."], `Il faut diviser par le total de la ligne « ${T.l[i]} ». Ce total est ${L[i]}.`, [[`$\\frac{${o}}{${n}}${egP(o / n)}$`, "Vous avez divisé par le total du tableau. Il faut diviser par le total de la ligne."], [`$\\frac{${o}}{${C[j]}}${egP(o / C[j])}$`, "Vous avez divisé par le total de la colonne. Il faut diviser par le total de la ligne."]], `\\frac{${o}}{${L[i]}}${egP(o / L[i])}`, "\\text{Fréquence dans la ligne}")],
+    final: {question: "Quelle phrase décrit bien ce lien ?", options: [{choix: phr(plus ? "plus" : "moins"), v: "ok", r: "Oui."}, {choix: phr(plus ? "moins" : "plus"), v: "non", r: `Comparez les deux pourcentages : ${A} et ${B}.`}, {choix: `${T.a} est la cause de l'écart observé pour ${cc} : le test le prouve`, v: "non", r: "Le test montre un lien, pas une cause."}]}, verif: `Dans l'ensemble du tableau, le pourcentage de la colonne ${cc} est $\\frac{${C[j]}}{${n}}${egP(C[j] / n)}$.`};
 }
 guide(() => Math.random() < .6 ? tirerTest() : tirerDecrire(), "les exercices 7 et 8 de la feuille 6");
 
 /* ================= QCM final ================= */
-const CAUSES = [["la possession de la carte de fidélité et le niveau de dépense (faible, moyen ou élevé)","La carte fait-elle dépenser davantage ?", "ceux qui dépensaient déjà beaucoup ont peut-être pris la carte"],
-  ["l'usage du logiciel de paie et la présence d'erreurs dans le dossier","Le logiciel est-il la cause des erreurs ?", "il est peut-être utilisé pour les dossiers les plus difficiles"],
-  ["la participation au tutorat et l'échec à l'examen", "Le tutorat fait-il échouer ?", "il est peut-être suivi par ceux qui avaient déjà des difficultés"]];
+const CAUSES = [["la possession de la carte de fidélité et le niveau de dépense (faible, moyen ou élevé)","Est-ce que la carte fait dépenser plus ?", "les gros clients ont peut-être pris la carte"],
+  ["l'utilisation d'un logiciel de paie et les erreurs dans les dossiers","Le logiciel est-il la cause des erreurs ?", "il sert peut-être aux dossiers les plus difficiles"],
+  ["la participation au tutorat et l'échec à l'examen", "Est-ce que le tutorat fait échouer ?", "ces étudiants avaient peut-être déjà des difficultés"]];
 qcmP([
-  () => { const l = alea(2, 4), c = alea(3, 5), a = (l - 1) * (c - 1); return qNum({enonce: `Un tableau croise une variable à ${l} modalités (en lignes) et une variable à ${c} modalités (en colonnes). Il contient aussi les totaux. Combien y a-t-il de degrés de liberté ?`, juste: a, calcul: l * c - l - c + 1, d: 0, faux: [[l * c, "Vous avez compté la ligne et la colonne des totaux."], [l * c - 1, "On retire 1 au nombre de lignes et 1 au nombre de colonnes, puis on multiplie."], [l + c - 2, "On multiplie les deux nombres, on ne les additionne pas."]], corr: `<p>$(${l}-1)(${c}-1)=${a}$.</p>`}); },
-  () => { let S, i, j, o, e, k; do { S = tirK(); i = alea(0, S.nl - 1); j = alea(0, S.nc - 1); o = S.O[i][j]; e = S.E[i][j]; k = S.K[i][j]; } while (Math.abs(o - e) < 1.5 || !differents(k, (o - e) ** 2 / o, Math.abs(o - e) / e, Math.abs(o - e))); return qNum({enonce: `${tabK(S, (a, b) => a === i && b === j)}Quelle est la contribution au khi-deux de la case ${nomK(S, i, j)} ?`, juste: k, calcul: o * o / e - 2 * o + e, d: 2, faux: [[(o - e) ** 2 / o, "On divise par l'effectif théorique, pas par l'effectif observé."], [Math.abs(o - e) / e, "L'écart doit être élevé au carré."], [Math.abs(o - e), "C'est l'écart : il faut l'élever au carré, puis diviser par l'effectif théorique."]], corr: `<p>$E=\\frac{${S.L[i]}\\times${S.C[j]}}{${S.n}}=${p4(e, 1)}$, puis $\\frac{(${o}-${p4(e, 1)})^2}{${p4(e, 1)}}${eg2(k)}$.</p>`}); },
-  () => { let S, d; do { S = tirK("22"); d = Math.abs(S.O[0][0] - S.E[0][0]); } while (d < 1.5); return qNum({enonce: `Les effectifs théoriques sont entre parenthèses.${tabOE(S)}Que vaut $\\Qobs$ ?`, juste: S.Q, calcul: khi2bis(S.O), d: 2, faux: [[somme(S.O.flat().map(o => d * d / o)), "On divise par les effectifs théoriques, pas par les effectifs observés."], [4 * d * d / S.n, "Chaque écart au carré est divisé par l'effectif théorique de sa case."], [S.K[0][0], "C'est la contribution d'une seule case."]], corr: `<p>L'écart est de ${fr(d, 1)} dans chaque case. $\\Qobs\\approx${S.K.flat().map(v => p4(v, 3)).join("+")}\\approx${n2(S.Q)}$.</p>`}); },
-  () => { const q = choisir([1.2, 2.4, 2.8, 3.2]), m = choisir([2, 3, 4]); return qNum({enonce: `Une enquête sur 100 personnes donne $\\Qobs=${p4(q)}$. On interroge ${100 * m} personnes et l'on retrouve exactement les mêmes pourcentages. Que vaut alors $\\Qobs$ ?`, juste: q * m, calcul: 100 * m * q / 100, d: 2, faux: [[q, "Avec plus d'observations, le même écart est plus surprenant : $\\Qobs$ augmente."], [q * m * m, `Les écarts au carré sont multipliés par ${m * m}, mais les effectifs théoriques le sont par ${m}.`], [q / m, "$\\Qobs$ augmente avec la taille de l'échantillon."]], corr: `<p>À pourcentages égaux, $\\Qobs$ est proportionnel à la taille de l'échantillon : $${p4(q)}\\times${m}=${p4(q * m)}$.</p>`}); },
-  () => { const T = choisir(KX[choisir(["22", "23", "33"])]); return qTexte(`On cherche un lien entre ${T.a} et ${T.b}. Que dit l'hypothèse $H_0$ ?`, `il n'y a pas de lien entre ${T.a} et ${T.b}`, [[`il y a un lien entre ${T.a} et ${T.b}`, "C'est $H_1$ : ce que l'on cherche à montrer."], ["toutes les cases du tableau ont le même effectif", "Sans lien, les pourcentages sont les mêmes dans chaque ligne, pas les effectifs."], [`${T.a} est la cause des écarts observés`, "Un test ne porte pas sur les causes, et $H_0$ dit qu'il n'y a pas de lien."]], "<p>$H_0$ : les deux variables sont indépendantes.</p>"); },
-  () => { const S = tirK(), {T, Q, nu} = S, c = chiq(.05, nu), r = Q >= c, cp = compTeX(rond(Q, 2), c, "d"), y = `il y a un lien entre ${T.a} et ${T.b}`, z = `les données ne montrent pas de lien entre ${T.a} et ${T.b}`; return qTexte(`On étudie le lien entre ${T.a} et ${T.b}. On trouve $\\Qobs\\approx${n2(Q)}$ et la valeur critique à 5 % est ${fr(c, 3)}. Que conclure ?`, r ? y : z, [[r ? z : y, `Comparez encore : $${cp}$.`], [`on a prouvé qu'il n'y a aucun lien entre ${T.a} et ${T.b}`, "Un test ne prouve jamais $H_0$."], [`${T.a} est la cause des différences observées`, "Le test du khi-deux ne montre jamais une cause."]], `<p>$${cp}$ : on ${r ? "rejette" : "ne rejette pas"} $H_0$.</p>`, () => r === (pvC(Q, nu) <= .05) ? [] : ["décision fausse"]); },
-  () => { const [v, q, r] = choisir(CAUSES); return qTexte(`Un test du khi-deux montre un lien entre ${v}. ${q}`, `on ne peut pas le dire : ${r}`, [["oui : le test montre un lien au seuil de 5 %, donc une cause", "Un lien n'est pas une cause."], ["oui, à condition de rejeter aussi $H_0$ au seuil de 1 %", "Un seuil plus petit ne transforme pas un lien en cause."], ["non : le test montre au contraire que les deux variables sont indépendantes", "Le test a montré un lien. C'est la cause qui reste inconnue."]], "<p>Le test montre un lien. Une troisième variable, ou un lien dans l'autre sens, peut l'expliquer.</p>"); },
-  () => { const [L, k, n] = choisir([[12, 10, 40], [15, 12, 60], [20, 10, 50]]), e = L * k / n; return qTexte(`Dans une enquête sur ${n} salariés, ${L} sont cadres et ${k} suivent une formation. On croise ces deux variables. Peut-on faire le test du khi-deux ?`, `non : l'effectif théorique des cadres en formation est ${fr(e, 1)}`, [["oui : l'échantillon contient au moins 30 salariés", "La condition porte sur les effectifs théoriques, pas sur la taille de l'échantillon."], ["oui : chaque total du tableau est supérieur à 5", "La condition porte sur les effectifs théoriques des cases, pas sur les totaux."], [`non : il faudrait autant de cadres que de non-cadres dans l'enquête`, "Les groupes peuvent avoir des tailles différentes."]], `<p>$\\frac{${L}\\times${k}}{${n}}=${p4(e)}<5$. Il faut un échantillon plus grand.</p>`, () => e < 5 && k * (1 - (n - L) / n) - e < 1e-9 ? [] : ["condition remplie"]); },
+  () => { const l = alea(2, 4), c = alea(3, 5), a = (l - 1) * (c - 1); return qNum({enonce: `Un tableau a ${l} lignes et ${c} colonnes, sans compter les totaux. Il a aussi une ligne et une colonne de totaux. Combien y a-t-il de degrés de liberté ?`, juste: a, calcul: l * c - l - c + 1, d: 0, faux: [[l * c, "Il faut retirer 1 au nombre de lignes et 1 au nombre de colonnes avant de multiplier."], [l * c - 1, "Il faut retirer 1 au nombre de lignes et 1 au nombre de colonnes, puis multiplier."], [l + c - 2, "Il faut multiplier les deux nombres, pas les additionner."]], corr: `<p>$(${l}-1)(${c}-1)=${a}$.</p>`}); },
+  () => { let S, i, j, o, e, k; do { S = tirK(); i = alea(0, S.nl - 1); j = alea(0, S.nc - 1); o = S.O[i][j]; e = S.E[i][j]; k = S.K[i][j]; } while (Math.abs(o - e) < 1.5 || !differents(k, (o - e) ** 2 / o, Math.abs(o - e) / e, Math.abs(o - e))); return qNum({enonce: `${tabK(S, (a, b) => a === i && b === j)}Quelle est la contribution au khi-deux de la case ${nomK(S, i, j)} ?`, juste: k, calcul: o * o / e - 2 * o + e, d: 2, faux: [[(o - e) ** 2 / o, "Il faut diviser par l'effectif théorique, pas par l'effectif observé."], [Math.abs(o - e) / e, "Vous avez oublié de mettre l'écart au carré."], [Math.abs(o - e), "C'est l'écart. Il faut encore le mettre au carré, puis diviser par l'effectif théorique."]], corr: `<p>L'effectif théorique est $E=\\frac{${S.L[i]}\\times${S.C[j]}}{${S.n}}=${p4(e, 1)}$. La contribution est $\\frac{(${o}-${p4(e, 1)})^2}{${p4(e, 1)}}${eg2(k)}$.</p>`}); },
+  () => { let S, d; do { S = tirK("22"); d = Math.abs(S.O[0][0] - S.E[0][0]); } while (d < 1.5); return qNum({enonce: `Les effectifs théoriques sont entre parenthèses.${tabOE(S)}Que vaut $\\Qobs$ ?`, juste: S.Q, calcul: khi2bis(S.O), d: 2, faux: [[somme(S.O.flat().map(o => d * d / o)), "Il faut diviser par les effectifs théoriques, pas par les effectifs observés."], [4 * d * d / S.n, "Il faut diviser chaque écart au carré par l'effectif théorique de sa case."], [S.K[0][0], "C'est la contribution d'une seule case. Il faut additionner les quatre contributions."]], corr: `<p>Dans chaque case, l'écart est de ${fr(d, 1)} (en plus ou en moins). $\\Qobs\\approx${S.K.flat().map(v => p4(v, 3)).join("+")}\\approx${n2(S.Q)}$.</p>`}); },
+  () => { const q = choisir([1.2, 2.4, 2.8, 3.2]), m = choisir([2, 3, 4]); return qNum({enonce: `Avec une enquête sur 100 personnes, on trouve $\\Qobs=${p4(q)}$. On fait une nouvelle enquête sur ${100 * m} personnes. Les pourcentages sont exactement les mêmes. Que vaut maintenant $\\Qobs$ ?`, juste: q * m, calcul: 100 * m * q / 100, d: 2, faux: [[q, "Les pourcentages sont les mêmes, mais il y a plus de personnes : $\\Qobs$ augmente."], [q * m * m, `Les écarts au carré sont multipliés par ${m * m}, mais les effectifs théoriques sont multipliés par ${m}.`], [q / m, "Avec plus de personnes, $\\Qobs$ augmente, il ne diminue pas."]], corr: `<p>Si les pourcentages ne changent pas, $\\Qobs$ est proportionnel à la taille de l'échantillon : $${p4(q)}\\times${m}=${p4(q * m)}$.</p>`}); },
+  () => { const T = choisir(KX[choisir(["22", "23", "33"])]); return qTexte(`On cherche un lien entre ${T.a} et ${T.b}. Que dit l'hypothèse $H_0$ ?`, `il n'y a pas de lien entre ${T.a} et ${T.b}`, [[`il y a un lien entre ${T.a} et ${T.b}`, "C'est $H_1$ : c'est ce qu'on veut montrer."], ["toutes les cases du tableau ont le même effectif", "S'il n'y a pas de lien, on a les mêmes pourcentages dans chaque ligne, mais pas les mêmes effectifs."], [`${T.a} est la cause des écarts observés`, "Ce test ne parle jamais de cause. $H_0$ dit qu'il n'y a pas de lien."]], "<p>$H_0$ dit toujours que les deux variables sont indépendantes, donc qu'il n'y a pas de lien.</p>"); },
+  () => { const S = tirK(), {T, Q, nu} = S, c = chiq(.05, nu), r = Q >= c, cp = compTeX(rond(Q, 2), c, "d"), y = `il y a un lien entre ${T.a} et ${T.b}`, z = `les données ne montrent pas de lien entre ${T.a} et ${T.b}`; return qTexte(`On cherche un lien entre ${T.a} et ${T.b}. On trouve $\\Qobs\\approx${n2(Q)}$. La valeur critique au seuil de 5 % est ${fr(c, 3)}. Quelle est la conclusion ?`, r ? y : z, [[r ? z : y, `Comparez encore les deux nombres : $${cp}$.`], [`on a prouvé qu'il n'y a aucun lien entre ${T.a} et ${T.b}`, "Un test ne prouve jamais que $H_0$ est vraie."], [`${T.a} est la cause des différences observées`, "Le test du khi-deux ne montre jamais une cause."]], `<p>$${cp}$ : on ${r ? "rejette" : "ne rejette pas"} $H_0$.</p>`, () => r === (pvC(Q, nu) <= .05) ? [] : ["décision fausse"]); },
+  () => { const [v, q, r] = choisir(CAUSES); return qTexte(`Un test du khi-deux montre un lien entre ${v}. ${q}`, `on ne sait pas : ${r}`, [["oui : le test montre un lien au seuil de 5 %, donc une cause", "Le test montre un lien. Mais un lien n'est pas une cause."], ["oui, si on rejette aussi $H_0$ au seuil de 1 %", "Même avec un seuil plus petit, le test ne donne pas la cause."], ["non : le test montre que les deux variables sont indépendantes", "Si, le test a montré un lien. Mais on ne connaît pas la cause de ce lien."]], "<p>Le test montre un lien, mais il ne donne pas la raison de ce lien. Il peut y avoir plusieurs explications.</p>"); },
+  () => { const [L, k, n] = choisir([[12, 10, 40], [15, 12, 60], [20, 10, 50]]), e = L * k / n; return qTexte(`On interroge ${n} salariés : ${L} sont cadres et ${k} suivent une formation. On cherche un lien entre être cadre et suivre une formation. Peut-on faire le test du khi-deux ?`, `non : l'effectif théorique des cadres en formation est ${fr(e, 1)}`, [["oui : il y a au moins 30 salariés dans l'échantillon", "Ce n'est pas la bonne condition. Il faut regarder les effectifs théoriques, pas la taille de l'échantillon."], ["oui : chaque total du tableau est supérieur à 5", "Ce n'est pas la bonne condition. Il faut regarder l'effectif théorique de chaque case, pas les totaux."], [`non : il faut autant de cadres que de non-cadres dans l'enquête`, "Non, les groupes peuvent avoir des tailles différentes."]], `<p>L'effectif théorique est $\\frac{${L}\\times${k}}{${n}}=${p4(e)}<5$. Tous les effectifs théoriques doivent être supérieurs ou égaux à 5. Il faut donc un échantillon plus grand.</p>`, () => e < 5 && k * (1 - (n - L) / n) - e < 1e-9 ? [] : ["condition remplie"]); },
 ]);
 
 demarrerD({N: 1500, nombres: () => { const A = khi2([[15, 35], [9, 41]]), A2 = khi2([[30, 70], [18, 82]]), H = khi2([[48, 12], [52, 38]]), G = khi2([[48, 20, 12], [56, 42, 22], [16, 10, 14]]), R = khi2([[26, 174], [14, 186]]), S = khi2([[62, 38], [90, 110]]); return [

@@ -389,20 +389,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 2 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Intérêts composés&nbsp;: les intérêts produisent des intérêts</h1>
-  <p class="chapeau">En intérêts composés, les intérêts de chaque période sont ajoutés au capital et rapportent à leur tour. Chaque période multiplie le capital par <span class="m">1+\tau</span>&nbsp;: c'est une suite géométrique, <span class="m">C_n=C_0(1+\tau)^n</span>.</p>
+  <p class="chapeau">En intérêts composés, on ajoute les intérêts au capital à la fin de chaque période (chaque année ou chaque mois). Ensuite, ces intérêts rapportent aussi des intérêts. À chaque période, on multiplie le capital par <span class="m">1+\tau</span>. C'est donc une suite géométrique&nbsp;: <span class="m">C_n=C_0(1+\tau)^n</span>.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="4">
   <div class="num">1 · La situation</div>
   <h2>Deux ans à 5&nbsp;%</h2>
-  <p>On place 1&nbsp;000&nbsp;€ à intérêts composés, au taux annuel de 5&nbsp;%. La première année rapporte 50&nbsp;€.</p>
+  <p>On place 1&nbsp;000&nbsp;€ à intérêts composés, au taux annuel de 5&nbsp;%. La première année, on gagne 50&nbsp;€ d'intérêts.</p>
   <div class="qcm">
-    <p class="question">Quel capital après deux ans&nbsp;?</p>
+    <p class="question">Quel est le capital après deux ans&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="1 100 €, c'est le résultat en intérêts simples : deux fois 50 €. Ici, la deuxième année rapporte 5 % de 1 050 €."><span>1&nbsp;100&nbsp;€</span></button>
-      <button type="button" data-v="ok" data-r="Oui : la deuxième année rapporte $1\,050\times0{,}05=52{,}50$ €. $C_2=1\,000\times1{,}05^2=1\,102{,}50$ €. Les 2,50 € de plus sont les intérêts des 50 € d'intérêts."><span>1&nbsp;102,50&nbsp;€</span></button>
-      <button type="button" data-v="non" data-r="Ce serait compter 55 € la deuxième année, c'est-à-dire 5 % de 1 100 €. Or le capital au début de la deuxième année est 1 050 €."><span>1&nbsp;105&nbsp;€</span></button>
+      <button type="button" data-v="non" data-r="1 100 €, c'est le résultat en intérêts simples : deux fois 50 €. Ici, la deuxième année, on gagne 5 % de 1 050 €."><span>1&nbsp;100&nbsp;€</span></button>
+      <button type="button" data-v="ok" data-r="Oui : la deuxième année, on gagne $1\,050\times0{,}05=52{,}50$ €. $C_2=1\,000\times1{,}05^2=1\,102{,}50$ €. Les 2,50 € de plus sont les intérêts gagnés sur les 50 € d'intérêts de la première année."><span>1&nbsp;102,50&nbsp;€</span></button>
+      <button type="button" data-v="non" data-r="Avec ce résultat, on gagnerait 55 € la deuxième année, c'est-à-dire 5 % de 1 100 €. Mais au début de la deuxième année, le capital est de 1 050 €."><span>1&nbsp;105&nbsp;€</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -411,8 +411,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="4">
   <div class="num">2 · L'idée</div>
-  <h2>Les intérêts sur intérêts grossissent</h2>
-  <p>Chaque barre est le capital à la fin d'une année. En bleu, le capital placé&nbsp;; en jaune, les intérêts qu'on aurait en intérêts simples&nbsp;; en corail, les <strong>intérêts produits par les intérêts</strong>.</p>
+  <h2>Les intérêts rapportent aussi des intérêts</h2>
+  <p>Chaque barre montre le capital à la fin d'une année. Le bleu montre le capital placé. Le jaune montre les intérêts qu'on aurait en intérêts simples. Le rouge clair montre les <strong>intérêts sur intérêts</strong>, c'est-à-dire l'argent gagné grâce aux intérêts des années d'avant.</p>
   <div class="scene">
     <div class="reglages">
       <div class="curseur"><label for="r-t">Taux annuel</label><input id="r-t" type="range" min="1" max="12" step="0.5" value="5"><b id="v-t"></b></div>
@@ -424,9 +424,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-pile" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Intérêts composés</strong>, taux <span class="m">\tau</span> par période, <span class="m">n</span> périodes&nbsp;:</p>
+    <p><strong>Intérêts composés.</strong> On place un capital <span class="m">C_0</span> au taux <span class="m">\tau</span> par période, pendant <span class="m">n</span> périodes. Le capital acquis (la somme à la fin) est <span class="m">C_n</span>&nbsp;:</p>
     <div class="md">\begin{gathered} C_{k}=C_{k-1}+C_{k-1}\tau=(1+\tau)\,C_{k-1} \\ C_n=C_0\,(1+\tau)^n \end{gathered}</div>
-    <p>Les intérêts de la <span class="m">k</span>-ième période valent <span class="m">I_k=C_{k-1}\,\tau</span>&nbsp;: ils augmentent chaque année. Les intérêts totaux valent <span class="m">C_n-C_0</span>.</p>
+    <p>Les intérêts de la <span class="m">k</span>-ième période sont <span class="m">I_k=C_{k-1}\,\tau</span>&nbsp;: ils augmentent à chaque période. Les intérêts totaux sont <span class="m">C_n-C_0</span>.</p>
   </div>
 </section>
 
@@ -437,10 +437,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="encadre">
     <ol>
       <li><strong>Coefficient</strong>&nbsp;: un taux de <span class="m">t\,\%</span> donne <span class="m">1+\tau</span> (3&nbsp;% donne <span class="m">1{,}03</span>).</li>
-      <li><strong>Nombre de périodes</strong> dans l'unité du taux&nbsp;: un taux mensuel sur 2 ans donne <span class="m">n=24</span>.</li>
-      <li><strong>Formule</strong>&nbsp;: <span class="m">C_n=C_0(1+\tau)^n</span>, puis les intérêts <span class="m">C_n-C_0</span> si on les demande.</li>
+      <li><strong>Nombre de périodes</strong>&nbsp;: on compte dans l'unité du taux. Avec un taux mensuel, on compte les mois. Pour 2 ans, <span class="m">n=24</span>.</li>
+      <li><strong>Formule</strong>&nbsp;: <span class="m">C_n=C_0(1+\tau)^n</span>, puis <span class="m">C_n-C_0</span> si on demande les intérêts.</li>
     </ol>
-    <p>Calculatrice&nbsp;: <code>2000*1.03^4</code>. Arrondir au centime à la fin seulement.</p>
+    <p>À la calculatrice, on tape par exemple <code>2000*1.03^4</code>. On arrondit au centime seulement à la fin.</p>
   </div>
 
   <h3>Exemple 1 · Capital et intérêts (guidé)</h3>
@@ -451,9 +451,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Intérêts totaux sur 4 ans&nbsp;?</p>
+        <p class="question">Combien d'intérêts gagne-t-on en tout sur 4 ans&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="$4\times60=240$ € serait le résultat en intérêts simples : chaque année rapporterait 60 €."><span>240&nbsp;€</span></button>
+          <button type="button" data-v="non" data-r="$4\times60=240$ €, c'est le résultat en intérêts simples, quand on gagne 60 € chaque année."><span>240&nbsp;€</span></button>
           <button type="button" data-v="ok" data-r="Oui : $C_4-C_0\approx2\,251{,}02-2\,000=251{,}02$ €. Les 11,02 € de plus sont les intérêts sur intérêts."><span>≈&nbsp;251,02&nbsp;€</span></button>
           <button type="button" data-v="non" data-r="Les intérêts, c'est le capital final moins le capital placé."><span>≈&nbsp;2&nbsp;251,02&nbsp;€</span></button>
         </div>
@@ -466,9 +466,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Les intérêts d'une année (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>5&nbsp;000&nbsp;€ à intérêts composés, 4&nbsp;% par an. Le capital au début de la 3<sup>e</sup> année est <span class="m">C_2=5\,000\times1{,}04^2=5\,408</span>&nbsp;€.</p>
-      <div class="saisie" data-reponse="216.32" data-ok="Exact : $I_3=C_2\times0{,}04=5\,408\times0{,}04=216{,}32$ €, contre 200 € la première année." data-non="Les intérêts de la 3<sup>e</sup> année portent sur le capital au début de cette année, $C_2$." data-aide="$5\,408\times0{,}04$.">
-        <p class="question">Intérêts de la 3<sup>e</sup> année, en euros&nbsp;?</p>
+      <p>On place 5&nbsp;000&nbsp;€ à intérêts composés, à 4&nbsp;% par an. Le capital au début de la 3<sup>e</sup> année est <span class="m">C_2=5\,000\times1{,}04^2=5\,408</span>&nbsp;€.</p>
+      <div class="saisie" data-reponse="216.32" data-ok="Exact : $I_3=C_2\times0{,}04=5\,408\times0{,}04=216{,}32$ €, contre 200 € la première année." data-non="On calcule les intérêts de la 3<sup>e</sup> année sur le capital au début de cette année : $C_2$." data-aide="$5\,408\times0{,}04$.">
+        <p class="question">Quels sont les intérêts de la 3<sup>e</sup> année, en euros&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Intérêts de la troisième année</label><span class="m">I_3=</span><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -479,12 +479,12 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 3 · Un taux mensuel (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>1&nbsp;000&nbsp;€ à intérêts composés, au taux <strong>mensuel</strong> de 0,5&nbsp;%, pendant 2 ans.</p>
+      <p>On place 1&nbsp;000&nbsp;€ à intérêts composés, au taux <strong>mensuel</strong> de 0,5&nbsp;%, pendant 2 ans.</p>
       <div class="qcm">
-        <p class="question">Quel exposant&nbsp;?</p>
+        <p class="question">Quel nombre de périodes <span class="m">n</span> faut-il mettre en exposant&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="Le taux est mensuel : on compte des mois."><span class="m">n=2</span></button>
-          <button type="button" data-v="ok" data-r="Oui : 24 mois. $C=1\,000\times1{,}005^{24}\approx1\,127{,}16$ €."><span class="m">n=24</span></button>
+          <button type="button" data-v="non" data-r="Le taux est mensuel : il faut compter les mois."><span class="m">n=2</span></button>
+          <button type="button" data-v="ok" data-r="Oui : 2 ans font 24 mois. $C=1\,000\times1{,}005^{24}\approx1\,127{,}16$ €."><span class="m">n=24</span></button>
           <button type="button" data-v="non" data-r="2 ans font 24 mois, pas 12."><span class="m">n=12</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -501,24 +501,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · 1&nbsp;200&nbsp;€ à 4&nbsp;% par an, composés, pendant 3 ans</div>
+      <div class="titre">Copie A · On place 1&nbsp;200&nbsp;€ à 4&nbsp;% par an pendant 3 ans, à intérêts composés</div>
       <button type="button" class="ligne" data-r="Juste."><span>coefficient&nbsp;: <span class="m">1{,}04</span></span></button>
-      <button type="button" class="ligne" data-faux="On multiplie trois fois par $1{,}04$ : $C_3=1\,200\times1{,}04^3\approx1\,349{,}84$ €, et les intérêts valent environ 149,84 €."><span class="m">C_3=1\,200\times1{,}04\times3=3\,744</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant : plus de 2 500 € d&#x27;intérêts en 3 ans à 4 % doit alerter.">intérêts&nbsp;: <span class="m">3\,744-1\,200=2\,544</span></button>
+      <button type="button" class="ligne" data-faux="On multiplie trois fois par $1{,}04$ : $C_3=1\,200\times1{,}04^3\approx1\,349{,}84$ €, et les intérêts sont d'environ 149,84 €."><span class="m">C_3=1\,200\times1{,}04\times3=3\,744</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut. Gagner plus de 2 500 € d&#x27;intérêts en 3 ans à 4 %, c&#x27;est beaucoup trop.">intérêts&nbsp;: <span class="m">3\,744-1\,200=2\,544</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · 2&nbsp;500&nbsp;€ à 2&nbsp;% par an, composés, pendant 10 ans</div>
+      <div class="titre">Copie B · On place 2&nbsp;500&nbsp;€ à 2&nbsp;% par an pendant 10 ans, à intérêts composés</div>
       <button type="button" class="ligne" data-r="Juste : la première année, $2\,500\times0{,}02=50$ €.">intérêts de la 1<sup>re</sup> année&nbsp;: 50&nbsp;€</button>
-      <button type="button" class="ligne" data-faux="Les intérêts ne sont pas les mêmes chaque année : ils portent sur un capital qui grossit. $C_{10}=2\,500\times1{,}02^{10}\approx3\,047{,}49$ €, soit environ 547,49 € d'intérêts."><span>intérêts sur 10 ans&nbsp;: <span class="m">10\times50=500</span>&nbsp;€</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">C_{10}=3\,000</span>&nbsp;€</button>
+      <button type="button" class="ligne" data-faux="Les intérêts augmentent chaque année, car le capital augmente aussi. $C_{10}=2\,500\times1{,}02^{10}\approx3\,047{,}49$ €, soit environ 547,49 € d'intérêts."><span>intérêts sur 10 ans&nbsp;: <span class="m">10\times50=500</span>&nbsp;€</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">C_{10}=3\,000</span>&nbsp;€</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · 3&nbsp;000&nbsp;€ à 0,4&nbsp;% par mois, composés, pendant 3 ans</div>
+      <div class="titre">Copie C · On place 3&nbsp;000&nbsp;€ à 0,4&nbsp;% par mois pendant 3 ans, à intérêts composés</div>
       <button type="button" class="ligne" data-r="Juste : 0,4 % donne $1{,}004$.">coefficient mensuel&nbsp;: <span class="m">1{,}004</span></button>
-      <button type="button" class="ligne" data-r="Juste : taux mensuel, durée en mois.">nombre de périodes&nbsp;: <span class="m">n=36</span></button>
-      <button type="button" class="ligne" data-faux="Le coefficient est $1{,}004$, pas $1{,}04$ : $C=3\,000\times1{,}004^{36}\approx3\,463{,}66$ €. Avec $1{,}04^{36}$, le capital serait multiplié par plus de 4."><span class="m">C=3\,000\times1{,}04^{36}</span></button>
+      <button type="button" class="ligne" data-r="Juste : le taux est mensuel, donc on compte les mois.">nombre de périodes&nbsp;: <span class="m">n=36</span></button>
+      <button type="button" class="ligne" data-faux="Le coefficient est $1{,}004$, pas $1{,}04$ : $C=3\,000\times1{,}004^{36}\approx3\,463{,}66$ €. Avec $1{,}04^{36}$, le capital serait multiplié par plus de 4 en 3 ans : c'est impossible à ce taux."><span class="m">C=3\,000\times1{,}04^{36}</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -528,7 +528,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="4">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Capital acquis ou intérêts d'une année, à intérêts composés. Calculatrice nécessaire.</p>
+  <p>Tous les placements sont à intérêts composés. Il faut calculer le capital acquis ou les intérêts d'une année. Prenez une calculatrice.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -539,9 +539,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="memo">
     <ol>
       <li>Intérêts composés&nbsp;: <span class="m">C_n=C_0(1+\tau)^n</span>, une suite géométrique de raison <span class="m">1+\tau</span>.</li>
-      <li><span class="m">n</span> compte les périodes du taux&nbsp;: mois pour un taux mensuel.</li>
-      <li>Intérêts de la <span class="m">k</span>-ième période&nbsp;: <span class="m">I_k=C_{k-1}\tau</span>&nbsp;; ils augmentent.</li>
-      <li>Intérêts totaux&nbsp;: <span class="m">C_n-C_0</span>, plus que <span class="m">n</span> fois les intérêts de la première année.</li>
+      <li><span class="m">n</span> est le nombre de périodes, dans l'unité du taux. Avec un taux mensuel, on compte les mois.</li>
+      <li>Intérêts de la <span class="m">k</span>-ième période&nbsp;: <span class="m">I_k=C_{k-1}\tau</span>. Ils augmentent à chaque période.</li>
+      <li>Intérêts totaux&nbsp;: <span class="m">C_n-C_0</span>. Dès la deuxième période, c'est plus que <span class="m">n</span> fois les intérêts de la première.</li>
     </ol>
   </div>
   <div class="suite">
@@ -683,7 +683,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -752,7 +752,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -837,7 +837,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -990,7 +990,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1035,12 +1035,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1409,9 +1409,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1542,10 +1542,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1640,7 +1640,7 @@ const c2 = v => Math.round(v * 100);
     }).join("");
     axe.innerHTML = Array.from({length: N + 1}, (_, n) => `<span>${N > 12 && n % 2 ? "" : n}</span>`).join("");
     const CN = C0 * (1 + t) ** N, simples = C0 * t * N;
-    $("#m-pile").innerHTML = `Après ${N} ans&nbsp;: <i>C</i><sub>${N}</sub> ${egMontant(CN)}&nbsp;€. Intérêts ${egMontant(CN - C0)}&nbsp;€, dont ${montant(simples)}&nbsp;€ «&nbsp;simples&nbsp;» (${N} × ${montant(C0 * t)}&nbsp;€) et <strong>${montant(CN - C0 - simples)}&nbsp;€ d'intérêts sur intérêts</strong>.`;
+    $("#m-pile").innerHTML = `Après ${N} ans&nbsp;: <i>C</i><sub>${N}</sub> ${egMontant(CN)}&nbsp;€. Total des intérêts&nbsp;: ${egMontant(CN - C0)}&nbsp;€, dont ${montant(simples)}&nbsp;€ «&nbsp;simples&nbsp;» (${N} × ${montant(C0 * t)}&nbsp;€) et <strong>${montant(CN - C0 - simples)}&nbsp;€ d'intérêts sur intérêts</strong>.`;
   }
   rt.addEventListener("input", dessiner); rn.addEventListener("input", dessiner); addEventListener("resize", dessiner);
   dessiner();
@@ -1651,30 +1651,30 @@ function tirerCapital2() {
   const C0 = choisir([1000, 1500, 2000, 2500, 4000, 5000, 10000]), mensuel = Math.random() < .35;
   const t = mensuel ? choisir([.002, .003, .004, .005, .01]) : choisir([.015, .02, .025, .03, .035, .04, .05, .06]);
   const ans = mensuel ? alea(1, 5) : alea(3, 15), n = mensuel ? 12 * ans : ans, q = arrondi(1 + t), C = C0 * q ** n;
-  const fauxN = mensuel ? [{choix: `$n=${ans}$`, v: "non", r: "Le taux est mensuel : on compte des mois."}, {choix: `$n=${4 * ans}$`, v: "non", r: `Il y a 4 trimestres par an, mais 12 mois : ${ans} an${ans > 1 ? "s" : ""} font $${12 * ans}$ mois.`}] : [{choix: `$n=${12 * ans}$`, v: "non", r: "Le taux est annuel : on compte des années."}, {choix: `$n=${ans + 1}$`, v: "non", r: `${ans} années, ${ans} périodes.`}];
-  const fv = [[C0 * (1 + t * n), "C'est le résultat en intérêts simples."], [C0 * q ** (n - 1), "Une période de moins."], [C0 * q * n, "Une puissance, pas un produit par $n$."]].filter(([v]) => c2(v) !== c2(C)).slice(0, 3);
-  return { consigne: `On place ${fr(C0)}&nbsp;€ à intérêts composés, au taux ${mensuel ? "mensuel" : "annuel"} de ${pc2(t)}&nbsp;%, pendant ${ans} an${ans > 1 ? "s" : ""}. Capital acquis&nbsp;?`, depart: "C_n=C_0\\,(1+\\tau)^n", empile: true, brut: {C0, q, n, C},
+  const fauxN = mensuel ? [{choix: `$n=${ans}$`, v: "non", r: "Le taux est mensuel : il faut compter les mois."}, {choix: `$n=${4 * ans}$`, v: "non", r: `Il y a 4 trimestres dans une année, mais 12 mois : ${ans} an${ans > 1 ? "s" : ""} font $${12 * ans}$ mois.`}] : [{choix: `$n=${12 * ans}$`, v: "non", r: "Le taux est annuel : il faut compter les années."}, {choix: `$n=${ans + 1}$`, v: "non", r: `Le taux est annuel : ${ans} années font ${ans} périodes.`}];
+  const fv = [[C0 * (1 + t * n), "C'est le résultat en intérêts simples."], [C0 * q ** (n - 1), "Vous avez compté une période de moins."], [C0 * q * n, "Il faut une puissance $n$, pas une multiplication par $n$."]].filter(([v]) => c2(v) !== c2(C)).slice(0, 3);
+  return { consigne: `On place ${fr(C0)}&nbsp;€ à intérêts composés, au taux ${mensuel ? "mensuel" : "annuel"} de ${pc2(t)}&nbsp;%, pendant ${ans} an${ans > 1 ? "s" : ""}. Quel est le capital acquis à la fin&nbsp;?`, depart: "C_n=C_0\\,(1+\\tau)^n", empile: true, brut: {C0, q, n, C},
     etapes: [
-      { question: "quel coefficient par période&nbsp;?", choix: `$1+\\tau=${nt(q)}$`, ok: "Oui.", indice: `$${pt2(t)}\\,\\%$ s'écrit $${nt(t)}$.`,
-        faux: [{choix: `$1+\\tau=${nt(arrondi(1 + t * 10))}$`, v: "non", r: `$${pt2(t)}\\,\\%=${nt(t)}$, donc $1+${nt(t)}$.`}, {choix: `$\\tau=${pt2(t)}$`, v: "non", r: "Dans une formule, un taux s'écrit en décimal."}].filter(f => f.choix !== `$1+\\tau=${nt(q)}$`),
+      { question: "par quel coefficient multiplie-t-on le capital à chaque période&nbsp;?", choix: `$1+\\tau=${nt(q)}$`, ok: "Oui.", indice: `$${pt2(t)}\\,\\%$ s'écrit $${nt(t)}$.`,
+        faux: [{choix: `$1+\\tau=${nt(arrondi(1 + t * 10))}$`, v: "non", r: `$${pt2(t)}\\,\\%=${nt(t)}$, donc $1+${nt(t)}$.`}, {choix: `$\\tau=${pt2(t)}$`, v: "non", r: "Dans une formule, on écrit le taux en écriture décimale."}].filter(f => f.choix !== `$1+\\tau=${nt(q)}$`),
         ligne: `1+\\tau=${nt(q)}`, note: "\\text{Coefficient}" },
-      { question: "combien de périodes&nbsp;?", choix: `$n=${n}$`, ok: mensuel ? `Oui : ${ans} × 12 mois.` : "Oui.", indice: "Comptez dans l'unité du taux.", faux: fauxN, ligne: `n=${n}`, note: "\\text{Périodes}" },
-      { question: "quelle formule&nbsp;?", choix: `$C=${e2(C0)}\\times${nt(q)}^{${n}}$`, ok: "Oui.", indice: "Le capital est multiplié $n$ fois par le coefficient.",
-        faux: [{choix: `$C=${e2(C0)}\\times(1+${n}\\times${nt(t)})$`, v: "non", r: "C'est la formule des intérêts simples."}, {choix: `$C=${e2(C0)}\\times${nt(q)}\\times${n}$`, v: "non", r: "Une puissance, pas un produit."}],
+      { question: "combien y a-t-il de périodes&nbsp;?", choix: `$n=${n}$`, ok: mensuel ? `Oui : ${ans} × 12 mois, car le taux est mensuel.` : "Oui.", indice: "Taux annuel : comptez les années. Taux mensuel : comptez les mois.", faux: fauxN, ligne: `n=${n}`, note: "\\text{Périodes}" },
+      { question: "quelle formule faut-il utiliser&nbsp;?", choix: `$C=${e2(C0)}\\times${nt(q)}^{${n}}$`, ok: "Oui.", indice: "Le capital est multiplié $n$ fois par le coefficient.",
+        faux: [{choix: `$C=${e2(C0)}\\times(1+${n}\\times${nt(t)})$`, v: "non", r: "C'est la formule des intérêts simples."}, {choix: `$C=${e2(C0)}\\times${nt(q)}\\times${n}$`, v: "non", r: "Il faut une puissance, pas une multiplication."}],
         ligne: `C=${e2(C0)}\\times${nt(q)}^{${n}}`, note: "\\text{Formule}" }],
-    final: {question: "Dernière étape&nbsp;: le capital acquis (au centime)&nbsp;?", options: [{choix: eur2(C), v: "ok", r: "Oui."}, ...fv.map(([v, r]) => ({choix: eur2(v), v: "non", r}))]},
+    final: {question: "Dernière étape&nbsp;: quel est le capital acquis (au centime)&nbsp;?", options: [{choix: eur2(C), v: "ok", r: "Oui."}, ...fv.map(([v, r]) => ({choix: eur2(v), v: "non", r}))]},
     verif: `$C=${e2(C0)}\\times${nt(q)}^{${n}}${centimes(egTeX(C))}$ €, dont $${centimes(nbTeX(C - C0))}$ € d'intérêts.` };
 }
 function tirerAnnee2() {
   const C0 = choisir([1000, 2000, 3000, 5000, 8000]), t = choisir([.02, .03, .04, .05, .06]), k = alea(2, 6), q = arrondi(1 + t), Ck = C0 * q ** (k - 1), I = Ck * t;
-  const fv = [[C0 * t, "Ce sont les intérêts de la première année."], [C0 * q ** k * t, `On prend le capital au <strong>début</strong> de l'année ${k}, $C_{${k - 1}}$.`], [C0 * q ** k - C0, `Ce sont les intérêts cumulés sur ${k} ans.`]].filter(([v]) => c2(v) !== c2(I));
-  return { consigne: `${fr(C0)}&nbsp;€ à intérêts composés, ${pc2(t)}&nbsp;% par an. Intérêts de la ${k}<sup>e</sup> année&nbsp;?`, depart: `I_{${k}}=C_{${k - 1}}\\times\\tau`, empile: true, brut: {C0, q, n: k - 1, C: Ck, I},
+  const fv = [[C0 * t, "Ce sont les intérêts de la première année."], [C0 * q ** k * t, `Il faut prendre le capital au <strong>début</strong> de l'année ${k}, $C_{${k - 1}}$.`], [C0 * q ** k - C0, `C'est le total des intérêts sur ${k} ans.`]].filter(([v]) => c2(v) !== c2(I));
+  return { consigne: `On place ${fr(C0)}&nbsp;€ à intérêts composés, à ${pc2(t)}&nbsp;% par an. Quels sont les intérêts de la ${k}<sup>e</sup> année&nbsp;?`, depart: `I_{${k}}=C_{${k - 1}}\\times\\tau`, empile: true, brut: {C0, q, n: k - 1, C: Ck, I},
     etapes: [
-      { question: `sur quel capital portent les intérêts de l'année ${k}&nbsp;?`, choix: `$C_{${k - 1}}$, capital au début de l'année ${k}`, ok: "Oui : celui de la fin de l'année précédente.", indice: "Les intérêts d'une année portent sur le capital présent au début de cette année.",
-        faux: [{choix: "$C_0$, capital placé", v: "non", r: "Ce seraient des intérêts simples."}, {choix: `$C_{${k}}$`, v: "non", r: `$C_{${k}}$ contient déjà les intérêts de l'année ${k}.`}], ligne: `C_{${k - 1}}=${e2(C0)}\\times${nt(q)}${k === 2 ? "" : `^{${k - 1}}`}${centimes(egTeX(Ck))}`, note: "\\text{Capital}" },
-      { question: "puis&nbsp;?", choix: `$I_{${k}}=C_{${k - 1}}\\times${nt(t)}$`, ok: "Oui.", indice: "Intérêts = capital × taux.",
-        faux: [{choix: `$I_{${k}}=C_{${k - 1}}\\times${nt(q)}$`, v: "non", r: "Multiplier par $1+\\tau$ donne le capital suivant, pas les intérêts."}, {choix: `$I_{${k}}=C_{${k - 1}}\\times${nt(t)}\\times${k}$`, v: "non", r: "Une seule année."}], ligne: `I_{${k}}=C_{${k - 1}}\\times${nt(t)}`, note: "\\text{Intérêts}" }],
-    final: {question: "Dernière étape&nbsp;: intérêts de cette année (au centime)&nbsp;?", options: [{choix: eur2(I), v: "ok", r: "Oui."}, ...fv.slice(0, 3).map(([v, r]) => ({choix: eur2(v), v: "non", r}))]},
+      { question: `sur quel capital calcule-t-on les intérêts de l'année ${k}&nbsp;?`, choix: `$C_{${k - 1}}$, capital au début de l'année ${k}`, ok: "Oui : c'est aussi le capital à la fin de l'année précédente.", indice: "On calcule les intérêts d'une année sur le capital qu'on a au début de cette année.",
+        faux: [{choix: "$C_0$, capital placé", v: "non", r: "On ferait ça en intérêts simples."}, {choix: `$C_{${k}}$`, v: "non", r: `$C_{${k}}$ contient déjà les intérêts de l'année ${k}.`}], ligne: `C_{${k - 1}}=${e2(C0)}\\times${nt(q)}${k === 2 ? "" : `^{${k - 1}}`}${centimes(egTeX(Ck))}`, note: "\\text{Capital}" },
+      { question: "quel calcul donne les intérêts&nbsp;?", choix: `$I_{${k}}=C_{${k - 1}}\\times${nt(t)}$`, ok: "Oui.", indice: "Intérêts = capital × taux.",
+        faux: [{choix: `$I_{${k}}=C_{${k - 1}}\\times${nt(q)}$`, v: "non", r: "Si on multiplie par $1+\\tau$, on obtient le capital de l'année suivante, pas les intérêts."}, {choix: `$I_{${k}}=C_{${k - 1}}\\times${nt(t)}\\times${k}$`, v: "non", r: "On cherche les intérêts d'une seule année."}], ligne: `I_{${k}}=C_{${k - 1}}\\times${nt(t)}`, note: "\\text{Intérêts}" }],
+    final: {question: "Dernière étape&nbsp;: quels sont les intérêts de cette année (au centime)&nbsp;?", options: [{choix: eur2(I), v: "ok", r: "Oui."}, ...fv.slice(0, 3).map(([v, r]) => ({choix: eur2(v), v: "non", r}))]},
     verif: `$I_{${k}}=${centimes(nbTeX(Ck).replace("\\approx ", ""))}\\times${nt(t)}${centimes(egTeX(I))}$ €, contre $${centimes(nbTeX(C0 * t))}$ € la première année.` };
 }
 const tirerExo = () => Math.random() < .65 ? tirerCapital2() : tirerAnnee2();
@@ -1683,31 +1683,31 @@ exerciceGuide($("#exo"), {tirer: tirerExo, cle: PAGE, suite: "l'exercice 4 de la
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const C0 = choisir([1000, 3000, 6000]), t = choisir([.02, .03, .04, .05]), n = alea(3, 12), v = C0 * (1 + t) ** n;
-    return qValeur({enonce: `${fr(C0)}&nbsp;€ à intérêts composés, ${pc2(t)}&nbsp;% par an, pendant ${n} ans. Capital acquis&nbsp;?`, juste: v, calcul: C0 * Math.pow(1 + t, n), unite: "&nbsp;€",
-      faux: [{v: C0 * (1 + n * t), r: "C'est le calcul en intérêts simples."}, {v: C0 * (1 + t) ** (n - 1), r: "Une année de moins."}, {v: C0 * (1 + t) * n, r: "Une puissance, pas un produit."}],
+    return qValeur({enonce: `On place ${fr(C0)}&nbsp;€ à intérêts composés, à ${pc2(t)}&nbsp;% par an, pendant ${n} ans. Quel est le capital acquis à la fin&nbsp;?`, juste: v, calcul: C0 * Math.pow(1 + t, n), unite: "&nbsp;€",
+      faux: [{v: C0 * (1 + n * t), r: "C'est le calcul en intérêts simples."}, {v: C0 * (1 + t) ** (n - 1), r: "Vous avez compté une année de moins."}, {v: C0 * (1 + t) * n, r: "Il faut une puissance, pas une multiplication."}],
       corr: `<p>$${e2(C0)}\\times${nt(1 + t)}^{${n}}${centimes(egTeX(v))}$ €.</p>`}); },
   () => { const C0 = choisir([2000, 4000, 5000]), t = choisir([.03, .04, .05]), n = alea(4, 10), v = C0 * ((1 + t) ** n - 1);
-    return qValeur({enonce: `${fr(C0)}&nbsp;€ à intérêts composés, ${pc2(t)}&nbsp;% par an. Intérêts totaux sur ${n} ans&nbsp;?`, juste: v, calcul: C0 * Math.pow(1 + t, n) - C0, unite: "&nbsp;€",
-      faux: [{v: n * C0 * t, r: "$n$ fois les intérêts de la première année : c'est le calcul en intérêts simples."}, {v: C0 * (1 + t) ** n, r: "C'est le capital final, pas les intérêts."}, {v: C0 * t * (1 + t) ** (n - 1), r: "Ce sont les intérêts de la dernière année seule."}],
+    return qValeur({enonce: `On place ${fr(C0)}&nbsp;€ à intérêts composés, à ${pc2(t)}&nbsp;% par an. Combien d'intérêts gagne-t-on en tout sur ${n} ans&nbsp;?`, juste: v, calcul: C0 * Math.pow(1 + t, n) - C0, unite: "&nbsp;€",
+      faux: [{v: n * C0 * t, r: "Vous avez pris $n$ fois les intérêts de la première année. C'est le calcul en intérêts simples."}, {v: C0 * (1 + t) ** n, r: "C'est le capital final, pas les intérêts."}, {v: C0 * t * (1 + t) ** (n - 1), r: "Ce sont seulement les intérêts de la dernière année."}],
       corr: `<p>$C_{${n}}-C_0=${e2(C0)}\\times(${nt(1 + t)}^{${n}}-1)${centimes(egTeX(v))}$ €.</p>`}); },
   () => { const t = choisir([.2, .3, .4, .5, .6]), a = alea(2, 5);
-    return { enonce: `Taux <strong>mensuel</strong> de ${fr(t)}&nbsp;%, placement de ${a} ans : quelle formule&nbsp;?`, choix: [{t: `$C=C_0\\times${nt(1 + t / 100)}^{${12 * a}}$`, ok: true}, {t: `$C=C_0\\times${nt(1 + t / 100)}^{${a}}$`, r: "Taux mensuel : l'exposant compte des mois."}, {t: `$C=C_0\\times${nt(1 + t)}^{${12 * a}}$`, r: `$${nt(t)}\\,\\%=${nt(t / 100)}$ : le coefficient est $${nt(1 + t / 100)}$.`}, {t: `$C=C_0\\times(1+${12 * a}\\times${nt(t / 100)})$`, r: "C'est la formule des intérêts simples."}],
-      corr: `<p>Coefficient mensuel $${nt(1 + t / 100)}$, ${a} ans = ${12 * a} mois.</p>` }; },
+    return { enonce: `On place $C_0$ pendant ${a} ans à intérêts composés, au taux <strong>mensuel</strong> de ${fr(t)}&nbsp;%. Quelle formule donne le capital acquis&nbsp;?`, choix: [{t: `$C=C_0\\times${nt(1 + t / 100)}^{${12 * a}}$`, ok: true}, {t: `$C=C_0\\times${nt(1 + t / 100)}^{${a}}$`, r: "Le taux est mensuel : en exposant, il faut le nombre de mois."}, {t: `$C=C_0\\times${nt(1 + t)}^{${12 * a}}$`, r: `$${nt(t)}\\,\\%=${nt(t / 100)}$ : le coefficient est $${nt(1 + t / 100)}$.`}, {t: `$C=C_0\\times(1+${12 * a}\\times${nt(t / 100)})$`, r: "C'est la formule des intérêts simples."}],
+      corr: `<p>Le coefficient mensuel est $${nt(1 + t / 100)}$, et ${a} ans font ${12 * a} mois.</p>` }; },
   () => { const C0 = choisir([1000, 2000, 4000]), t = choisir([.04, .05, .06]), k = alea(3, 5), v = C0 * (1 + t) ** (k - 1) * t;
-    return qValeur({enonce: `${fr(C0)}&nbsp;€ à intérêts composés, ${pc2(t)}&nbsp;% par an. Intérêts de la ${k}<sup>e</sup> année&nbsp;?`, juste: v, calcul: (C0 * Math.pow(1 + t, k) - C0 * Math.pow(1 + t, k - 1)), unite: "&nbsp;€",
-      faux: [{v: C0 * t, r: "Ce sont les intérêts de la première année."}, {v: C0 * (1 + t) ** k * t, r: `Capital au début de l'année ${k} : $C_{${k - 1}}$.`}, {v: C0 * ((1 + t) ** k - 1), r: "Ce sont les intérêts cumulés."}],
+    return qValeur({enonce: `On place ${fr(C0)}&nbsp;€ à intérêts composés, à ${pc2(t)}&nbsp;% par an. Quels sont les intérêts de la ${k}<sup>e</sup> année&nbsp;?`, juste: v, calcul: (C0 * Math.pow(1 + t, k) - C0 * Math.pow(1 + t, k - 1)), unite: "&nbsp;€",
+      faux: [{v: C0 * t, r: "Ce sont les intérêts de la première année."}, {v: C0 * (1 + t) ** k * t, r: `Il faut prendre le capital au début de l'année ${k} : $C_{${k - 1}}$.`}, {v: C0 * ((1 + t) ** k - 1), r: "C'est le total des intérêts depuis le début."}],
       corr: `<p>$I_{${k}}=C_{${k - 1}}\\,\\tau=${e2(C0)}\\times${nt(1 + t)}^{${k - 1}}\\times${nt(t)}${centimes(egTeX(v))}$ €.</p>`}); },
   () => { const t = choisir([1.5, 2.5, 3.2, 4.75, 0.8]);
-    return { enonce: `Un taux de ${fr(t)}&nbsp;% par an correspond au coefficient annuel&nbsp;:`, choix: [{t: `$${nt(1 + t / 100)}$`, ok: true}, {t: `$${nt(1 + t / 10)}$`, r: `$${nt(t)}\\,\\%=${nt(t / 100)}$.`}, {t: `$${nt(t / 100)}$`, r: "C'est le taux ; le coefficient est $1+\\tau$."}, {t: `$${nt(1 + t)}$`, r: "Le taux s'écrit en décimal avant d'ajouter 1."}],
+    return { enonce: `Le taux est de ${fr(t)}&nbsp;% par an. Par quel coefficient multiplie-t-on le capital chaque année&nbsp;?`, choix: [{t: `$${nt(1 + t / 100)}$`, ok: true}, {t: `$${nt(1 + t / 10)}$`, r: `$${nt(t)}\\,\\%=${nt(t / 100)}$.`}, {t: `$${nt(t / 100)}$`, r: "C'est le taux ; le coefficient est $1+\\tau$."}, {t: `$${nt(1 + t)}$`, r: "Il faut mettre le taux en écriture décimale avant d'ajouter 1."}],
       corr: `<p>$1+\\frac{${nt(t)}}{100}=${nt(1 + t / 100)}$.</p>` }; },
   () => { const n = alea(2, 15);
-    return { enonce: `Même capital, même taux annuel positif, ${n} années entières : quel modèle donne le plus&nbsp;?`, choix: [{t: "les intérêts composés", ok: true}, {t: "les intérêts simples", r: "Pour $n\\geq2$, les intérêts sur intérêts s'ajoutent."}, {t: "ils donnent toujours la même chose", r: "Seulement pour $n=1$ (ou $n=0$)."}],
+    return { enonce: `On place le même capital, au même taux annuel positif, pendant ${n} ans. Avec quels intérêts gagne-t-on le plus&nbsp;?`, choix: [{t: "les intérêts composés", ok: true}, {t: "les intérêts simples", r: "À partir de 2 ans, il y a en plus les intérêts sur intérêts."}, {t: "ils donnent toujours la même chose", r: "C'est vrai seulement pour $n=1$ (ou $n=0$)."}],
       corr: `<p>Pour $n\\geq2$ : $(1+\\tau)^n>1+n\\tau$. Par exemple $(1+\\tau)^2=1+2\\tau+\\tau^2$.</p>` }; },
   () => { const C0 = choisir([1000, 2000]), t = choisir([.03, .05]), n = choisir([10, 15, 20]);
-    return { enonce: `${fr(C0)}&nbsp;€ à ${pc2(t)}&nbsp;% composés pendant ${n} ans. Les intérêts totaux sont&nbsp;:`, choix: [{t: `supérieurs à ${n} fois ${fr(C0 * t)}&nbsp;€`, ok: true}, {t: `égaux à ${n} fois ${fr(C0 * t)}&nbsp;€`, r: "Ce seraient des intérêts simples."}, {t: `inférieurs à ${n} fois ${fr(C0 * t)}&nbsp;€`, r: "Chaque année rapporte plus que la précédente."}],
-      corr: `<p>Les intérêts annuels augmentent (ils portent sur un capital qui grossit) : total $${centimes(nbTeX(C0 * ((1 + t) ** n - 1)))}$ € $>${nt(n * C0 * t)}$ €.</p>` }; },
+    return { enonce: `On place ${fr(C0)}&nbsp;€ à intérêts composés, à ${pc2(t)}&nbsp;% par an, pendant ${n} ans. Les intérêts totaux sont&nbsp;:`, choix: [{t: `supérieurs à ${n} fois ${fr(C0 * t)}&nbsp;€`, ok: true}, {t: `égaux à ${n} fois ${fr(C0 * t)}&nbsp;€`, r: "C'est le résultat en intérêts simples."}, {t: `inférieurs à ${n} fois ${fr(C0 * t)}&nbsp;€`, r: "Chaque année, on gagne plus que l'année d'avant."}],
+      corr: `<p>Les intérêts augmentent chaque année, car le capital augmente aussi. Au total, on gagne $${centimes(nbTeX(C0 * ((1 + t) ** n - 1)))}$ € $>${nt(n * C0 * t)}$ €.</p>` }; },
   () => { const C0 = choisir([1500, 2500, 3000]), t = choisir([.02, .04]), n = alea(3, 8);
-    return { enonce: `${fr(C0)}&nbsp;€ à intérêts composés au taux annuel $\\tau=${nt(t)}$ : la suite $(C_n)$ est&nbsp;:`, choix: [{t: `géométrique de raison $${nt(1 + t)}$`, ok: true}, {t: `géométrique de raison $${nt(t)}$`, r: "La raison est le coefficient $1+\\tau$."}, {t: `arithmétique de raison $${nt(C0 * t)}$`, r: "Ce seraient des intérêts simples."}],
+    return { enonce: `On place ${fr(C0)}&nbsp;€ à intérêts composés, au taux annuel $\\tau=${nt(t)}$. On note $C_n$ le capital après $n$ années. La suite $(C_n)$ est&nbsp;:`, choix: [{t: `géométrique de raison $${nt(1 + t)}$`, ok: true}, {t: `géométrique de raison $${nt(t)}$`, r: "La raison est le coefficient $1+\\tau$."}, {t: `arithmétique de raison $${nt(C0 * t)}$`, r: "C'est le cas en intérêts simples."}],
       corr: `<p>$C_{n+1}=${nt(1 + t)}\\,C_n$ : géométrique de raison $${nt(1 + t)}$.</p>` }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});

@@ -430,19 +430,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 4 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Choisir la bonne méthode</h1>
-  <p class="chapeau">Six outils, une question. Au contrôle comme en entreprise, personne ne dit lequel utiliser. Deux réflexes suffisent&nbsp;: regarder la nature des données, puis le but.</p>
+  <p class="chapeau">Vous connaissez maintenant six méthodes de statistiques. En contrôle ou en entreprise, on ne vous dit pas toujours laquelle utiliser. Pour choisir, posez-vous deux questions&nbsp;: quel type de données a-t-on&nbsp;? Que veut-on savoir&nbsp;?</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Un même fichier, deux questions</h2>
-<p>Un fichier contient l'âge, la ville et le montant dépensé par 300 clients. Le directeur demande&nbsp;: «&nbsp;Le montant moyen dépasse-t-il 40&nbsp;€&nbsp;?&nbsp;» Puis&nbsp;: «&nbsp;Les villes ont-elles les parts prévues&nbsp;?&nbsp;»</p>
+<p>Un magasin a un fichier avec 300 clients. Pour chaque client, on connaît son âge, sa ville et le montant de ses achats. Le directeur pose deux questions. Première question&nbsp;: «&nbsp;Le montant moyen des achats est-il supérieur à 40&nbsp;€&nbsp;?&nbsp;» Deuxième question&nbsp;: «&nbsp;Le pourcentage de clients de chaque ville est-il celui qu'on avait prévu&nbsp;?&nbsp;»</p>
 <div class="qcm">
   <p class="question">Peut-on utiliser le même test pour les deux questions&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. C'est la question qui choisit la méthode, pas le fichier."><span>non&nbsp;: la première porte sur une moyenne, la seconde sur une répartition</span></button>
-    <button type="button" data-v="non" data-r="La méthode dépend de la question."><span>oui&nbsp;: les données viennent des mêmes clients</span></button>
-    <button type="button" data-v="non" data-r="Il porte sur des effectifs, pas sur une moyenne."><span>oui&nbsp;: le khi-deux convient toujours</span></button>
+    <button type="button" data-v="ok" data-r="Oui. On choisit la méthode selon la question posée, pas selon le fichier."><span>non&nbsp;: la première question parle d'une moyenne, la deuxième parle de pourcentages</span></button>
+    <button type="button" data-v="non" data-r="Ce sont les mêmes clients, mais les deux questions sont différentes. La méthode dépend de la question."><span>oui&nbsp;: les données viennent des mêmes clients</span></button>
+    <button type="button" data-v="non" data-r="Non. Avec le khi-deux, on étudie des effectifs, pas une moyenne."><span>oui&nbsp;: on peut toujours utiliser le khi-deux</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -450,19 +450,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Deux questions, six outils</h2>
-<p>Choisissez la nature des données, puis votre but.</p>
+<h2>Deux questions, six méthodes</h2>
+<p>Choisissez le type de données, puis ce que vous voulez faire.</p>
 <div class="scene">
-<div class="puces" id="p-nat"><button type="button">oui ou non</button><button type="button">une quantité</button><button type="button">plusieurs catégories</button><button type="button">deux variables croisées</button></div>
+<div class="puces" id="p-nat"><button type="button">oui ou non</button><button type="button">une quantité</button><button type="button">plusieurs catégories</button><button type="button">un tableau avec deux variables</button></div>
 <div class="puces" id="p-but"><button type="button">estimer</button><button type="button">comparer ou tester</button></div>
 <div class="mesure" id="m-c" aria-live="polite"></div>
 <svg class="graphe" id="g-c" role="img" aria-label="Loi ou intervalle associé à la méthode"></svg>
 </div>
 <div class="qcm">
-  <p class="question">On mesure une durée et on veut la comparer à 15 minutes. Quel outil&nbsp;?</p>
+  <p class="question">On mesure la durée de plusieurs appels. On veut savoir si la durée moyenne est de 15 minutes. Quelle méthode faut-il utiliser&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: une quantité, une comparaison."><span>le test sur une moyenne</span></button>
-    <button type="button" data-v="non" data-r="Il compare des effectifs à des proportions annoncées."><span>le khi-deux d'ajustement</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: une durée est une quantité, et on compare la moyenne à un nombre donné."><span>le test sur une moyenne</span></button>
+    <button type="button" data-v="non" data-r="Avec ce test, on compare des effectifs à des proportions annoncées. Ici, on a une moyenne."><span>le khi-deux d'ajustement</span></button>
     <button type="button" data-v="non" data-r="Une durée n'est pas une réponse oui ou non."><span>l'intervalle de confiance d'une proportion</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -471,40 +471,42 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="methode" data-exercices="6">
 <div class="num">3 · La méthode</div>
-<h2>Le tableau de choix</h2>
-<div class="table-defile"><table class="loi"><thead><tr><th>Données</th><th>Estimer</th><th>Tester</th></tr></thead><tbody><tr><th>Oui ou non</th><td>IC d'une proportion</td><td>test sur une proportion</td></tr><tr><th>Une quantité</th><td>IC d'une moyenne</td><td>test sur une moyenne</td></tr><tr><th>Plusieurs catégories</th><td>—</td><td>khi-deux d'ajustement</td></tr><tr><th>Deux variables croisées</th><td>—</td><td>khi-deux d'indépendance</td></tr></tbody></table></div>
+<h2>Un tableau pour choisir</h2>
+<p>Dans ce tableau, IC veut dire «&nbsp;intervalle de confiance&nbsp;».</p>
+<div class="table-defile"><table class="loi"><thead><tr><th>Données</th><th>Estimer</th><th>Tester</th></tr></thead><tbody><tr><th>Oui ou non</th><td>IC d'une proportion</td><td>test sur une proportion</td></tr><tr><th>Une quantité</th><td>IC d'une moyenne</td><td>test sur une moyenne</td></tr><tr><th>Plusieurs catégories</th><td>—</td><td>khi-deux d'ajustement</td></tr><tr><th>Tableau avec deux variables</th><td>—</td><td>khi-deux d'indépendance</td></tr></tbody></table></div>
 <div class="encadre">
 <ol>
-<li>Que relève-t-on sur <strong>un</strong> individu&nbsp;? Un oui ou non, une quantité, une catégorie, deux catégories&nbsp;?</li>
-<li>Veut-on estimer une valeur, ou comparer et tester&nbsp;?</li>
-<li>Vérifier les conditions. Proportion&nbsp;: au moins 10 succès et 10 échecs attendus. Moyenne&nbsp;: population normale ou grand échantillon. Khi-deux&nbsp;: attendus d'au moins 5.</li>
+<li>Que note-t-on pour <strong>un seul</strong> individu&nbsp;? Une réponse oui ou non, une quantité, une catégorie ou deux catégories&nbsp;?</li>
+<li>Que veut-on faire&nbsp;? Estimer une valeur inconnue, ou bien faire un test pour comparer&nbsp;?</li>
+<li>Vérifier les conditions. Pour une proportion&nbsp;: au moins 10 succès et 10 échecs (attendus, si on fait un test). Pour une moyenne&nbsp;: une population normale ou un grand échantillon. Pour un khi-deux&nbsp;: tous les effectifs attendus sont supérieurs ou égaux à 5.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Un tableau trop petit (guidé)</h3>
+<p>Une entreprise pose une question à 40 salariés, cadres ou employés. Ils répondent oui ou non.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th>Observés</th><th>Oui</th><th>Non</th><th>Total</th></tr></thead><tbody><tr><th>Cadres</th><td>5</td><td>7</td><td>12</td></tr><tr><th>Employés</th><td>5</td><td>23</td><td>28</td></tr><tr><th>Total</th><td>10</td><td>30</td><td>40</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
-  <p class="question">On cherche un lien entre le statut et la réponse. Quel outil&nbsp;?</p>
+  <p class="question">On cherche un lien entre le statut (cadre ou employé) et la réponse. Quelle méthode faut-il choisir&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: deux variables qualitatives croisées."><span>khi-deux d'indépendance</span></button>
-    <button type="button" data-v="non" data-r="Aucune répartition n'est annoncée."><span>khi-deux d'ajustement</span></button>
-    <button type="button" data-v="non" data-r="On ne mesure pas une quantité."><span>test sur une moyenne</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on a un tableau avec deux variables qualitatives, et on cherche un lien."><span>khi-deux d'indépendance</span></button>
+    <button type="button" data-v="non" data-r="Pour ce test, il faut des proportions annoncées. Ici, il n'y en a pas."><span>khi-deux d'ajustement</span></button>
+    <button type="button" data-v="non" data-r="Les salariés répondent oui ou non. On ne mesure pas une quantité."><span>test sur une moyenne</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Le plus petit attendu est celui de la case «&nbsp;Cadres, oui&nbsp;»&nbsp;:</p>
+<p>Il faut vérifier les effectifs attendus. Le plus petit est dans la case «&nbsp;Cadres, oui&nbsp;»&nbsp;:</p>
 <div class="md">E=\frac{12\times10}{40}=3</div>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Peut-on faire le test&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Il faut plus de données ou une méthode exacte."><span>non&nbsp;: un attendu est inférieur à 5</span></button>
-    <button type="button" data-v="non" data-r="La règle porte sur les attendus."><span>oui&nbsp;: tous les observés valent au moins 5</span></button>
-    <button type="button" data-v="non" data-r="Pour le khi-deux, la règle porte sur les attendus."><span>oui&nbsp;: <span class="m">n=40</span> dépasse 30</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Il faut interroger plus de salariés, ou utiliser une autre méthode (hors du cours)."><span>non&nbsp;: un effectif attendu est inférieur à 5</span></button>
+    <button type="button" data-v="non" data-r="Il faut regarder les effectifs attendus, pas les effectifs observés."><span>oui&nbsp;: tous les effectifs observés sont supérieurs ou égaux à 5</span></button>
+    <button type="button" data-v="non" data-r="Pour le khi-deux, on ne regarde pas si $n$ est grand. Il faut regarder les effectifs attendus."><span>oui&nbsp;: <span class="m">n=40</span> est plus grand que 30</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -512,29 +514,29 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Regrouper des catégories (à vous)</h3>
-<p>Une enquête prévoit 10&nbsp;% de «&nbsp;très satisfaits&nbsp;», 30&nbsp;% de «&nbsp;satisfaits&nbsp;», 20&nbsp;% de «&nbsp;neutres&nbsp;», 30&nbsp;% d'«&nbsp;insatisfaits&nbsp;» et 10&nbsp;% de «&nbsp;très insatisfaits&nbsp;». On interroge 40 clients.</p>
+<p>Une entreprise veut connaître l'avis de ses clients. Elle pense avoir 10&nbsp;% de clients «&nbsp;très satisfaits&nbsp;», 30&nbsp;% de «&nbsp;satisfaits&nbsp;», 20&nbsp;% de «&nbsp;neutres&nbsp;», 30&nbsp;% d'«&nbsp;insatisfaits&nbsp;» et 10&nbsp;% de «&nbsp;très insatisfaits&nbsp;». Elle interroge 40 clients.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="4" data-ok="Exact&nbsp;: moins de 5. Même chose pour les «&nbsp;très insatisfaits&nbsp;»." data-non="$n$ fois la proportion." data-aide="$40\times0{,}1\text{.}$">
-  <p class="question">Combien de «&nbsp;très satisfaits&nbsp;» attend-on&nbsp;?</p>
+<div class="saisie" data-reponse="4" data-ok="Exact. C'est moins de 5, donc on ne peut pas faire le test. C'est pareil pour les «&nbsp;très insatisfaits&nbsp;»." data-non="Multipliez $n$ par la proportion de «&nbsp;très satisfaits&nbsp;»." data-aide="$40\times0{,}1\text{.}$">
+  <p class="question">Quel est l'effectif attendu pour la catégorie «&nbsp;très satisfaits&nbsp;»&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quel regroupement a un sens&nbsp;?</p>
+  <p class="question">Pour avoir des effectifs attendus plus grands, on peut regrouper des catégories. Quel regroupement est logique&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les attendus deviennent 16, 8 et 16."><span>«&nbsp;très satisfaits&nbsp;» avec «&nbsp;satisfaits&nbsp;», et «&nbsp;très insatisfaits&nbsp;» avec «&nbsp;insatisfaits&nbsp;»</span></button>
-    <button type="button" data-v="non" data-r="Ces deux avis sont opposés&nbsp;: la catégorie n'aurait pas de sens."><span>«&nbsp;très satisfaits&nbsp;» avec «&nbsp;très insatisfaits&nbsp;»</span></button>
-    <button type="button" data-v="non" data-r="On ne choisit pas un regroupement pour obtenir le résultat voulu."><span>celui qui donne un résultat significatif</span></button>
+    <button type="button" data-v="ok" data-r="Oui, ces avis se ressemblent. On regroupe aussi « très insatisfaits » avec « insatisfaits ». Les effectifs attendus sont alors 16, 8 et 16. On peut faire le test."><span>«&nbsp;très satisfaits&nbsp;» avec «&nbsp;satisfaits&nbsp;»</span></button>
+    <button type="button" data-v="non" data-r="Ces deux avis sont opposés. Il n'est pas logique de les mettre ensemble."><span>«&nbsp;très satisfaits&nbsp;» avec «&nbsp;très insatisfaits&nbsp;»</span></button>
+    <button type="button" data-v="non" data-r="On n'a pas le droit de choisir un regroupement pour obtenir le résultat qu'on veut."><span>celui qui donne un résultat significatif</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="2" data-ok="Exact&nbsp;: trois catégories, donc $3-1\text{.}$" data-non="Nombre de catégories moins 1." data-aide="$3-1\text{.}$">
-  <p class="question">Après regroupement, combien de degrés de liberté&nbsp;?</p>
+<div class="saisie" data-reponse="2" data-ok="Exact&nbsp;: trois catégories, donc $3-1\text{.}$" data-non="Comptez les nouvelles catégories, puis retirez 1." data-aide="$3-1\text{.}$">
+  <p class="question">Après ce regroupement, combien y a-t-il de degrés de liberté&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -551,22 +553,22 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="copie">
   <div class="titre">Copie A · «&nbsp;62&nbsp;% des 200 clients sont satisfaits. Est-ce plus que 55&nbsp;%&nbsp;?&nbsp;»</div>
   <button type="button" class="ligne" data-r="Juste.">Chaque client répond oui ou non</button>
-  <button type="button" class="ligne" data-r="Juste.">On compare à une référence&nbsp;: 55&nbsp;%</button>
-  <button type="button" class="ligne" data-faux="C'est un test sur une proportion&nbsp;: la réponse est oui ou non.">On utilise un test sur une moyenne</button>
+  <button type="button" class="ligne" data-r="Juste.">On compare le résultat à un nombre donné&nbsp;: 55&nbsp;%</button>
+  <button type="button" class="ligne" data-faux="Il faut un test sur une proportion, car chaque client répond oui ou non.">On utilise un test sur une moyenne</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Dépense moyenne dans deux magasins</div>
+  <div class="titre">Copie B · On veut comparer la dépense moyenne des clients dans deux magasins</div>
   <button type="button" class="ligne" data-r="Juste.">On mesure une quantité</button>
   <button type="button" class="ligne" data-r="Juste.">Il y a deux moyennes inconnues</button>
-  <button type="button" class="ligne" data-faux="Il compare une moyenne à une référence fixée. Ici, il faut un test à deux échantillons.">Le test de Student du cours convient</button>
+  <button type="button" class="ligne" data-faux="Avec ce test, on compare une seule moyenne à un nombre donné. Ici, on compare deux moyennes&nbsp;: il faut un autre test (à deux échantillons).">On peut utiliser le test de Student du cours</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Trois offres, parts prévues 60&nbsp;%, 25&nbsp;%, 15&nbsp;%, <span class="m">n=20</span></div>
-  <button type="button" class="ligne" data-r="Juste.">On pense au khi-deux d'ajustement</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: $20\times0{,}15\text{.}$">Le plus petit attendu vaut 3</button>
-  <button type="button" class="ligne" data-faux="Un attendu est inférieur à 5.">Le test est applicable</button>
+  <div class="titre">Copie C · Une entreprise a trois offres. Elle pense faire 60&nbsp;%, 25&nbsp;% et 15&nbsp;% de ses ventes avec ces offres. On observe <span class="m">n=20</span> ventes.</div>
+  <button type="button" class="ligne" data-r="Juste.">La méthode possible est le khi-deux d'ajustement</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $20\times0{,}15\text{.}$">Le plus petit effectif attendu est 3</button>
+  <button type="button" class="ligne" data-faux="On ne peut pas faire le test, car un effectif attendu est inférieur à 5.">On peut faire le test</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -575,7 +577,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="6">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une situation, une méthode. Pensez aux conditions.</p>
+<p>On vous donne une situation. Choisissez la bonne méthode. N'oubliez pas de vérifier les conditions.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -584,11 +586,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>La question choisit la méthode, pas le fichier.</li>
-<li>Oui ou non&nbsp;: proportion. Quantité&nbsp;: moyenne. Catégories&nbsp;: khi-deux.</li>
-<li>Estimer&nbsp;: intervalle de confiance. Comparer&nbsp;: test.</li>
-<li>Vérifier les conditions <strong>avant</strong> de calculer.</li>
-<li>Regrouper des catégories seulement si cela a un sens.</li>
+<li>On choisit la méthode selon la question posée, pas selon le fichier.</li>
+<li>Si la réponse est oui ou non, on étudie une proportion. Si on mesure une quantité, on étudie une moyenne. S'il y a plusieurs catégories, on utilise un khi-deux.</li>
+<li>Pour estimer une valeur, on calcule un intervalle de confiance. Pour comparer, on fait un test.</li>
+<li>On vérifie les conditions <strong>avant</strong> de calculer.</li>
+<li>On regroupe des catégories seulement si c'est logique.</li>
 </ol>
 </div>
 <div class="suite">
@@ -729,7 +731,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -798,7 +800,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -883,7 +885,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1036,7 +1038,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1081,12 +1083,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1455,9 +1457,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1588,10 +1590,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2028,8 +2030,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2116,8 +2118,8 @@ function demarrerS({N = 2500, controle = () => [], autres = () => []} = {}) {
 const PAGE = "st5n4";
 /* ================= Animation : le choix ================= */
 (() => {
-  const R = [[["Intervalle de confiance d'une proportion", "Quelle est la part de clients satisfaits ?", 0], ["Test sur une proportion", "Le taux de satisfaction dépasse-t-il 80 % ?", 1]], [["Intervalle de confiance d'une moyenne", "Quelle est la durée moyenne d'un appel ?", 0], ["Test sur une moyenne", "La durée moyenne diffère-t-elle de 6 minutes ?", 2]],
-    [["Hors du cours", "On peut estimer chaque part séparément, comme une proportion.", 4], ["Khi-deux d'ajustement", "Les ventes suivent-elles les parts annoncées ?", 3]], [["Hors du cours", "On décrit le lien avec des pourcentages par ligne.", 4], ["Khi-deux d'indépendance", "L'avis dépend-il de l'âge ?", 3]]];
+  const R = [[["Intervalle de confiance d'une proportion", "Quel est le pourcentage de clients satisfaits ?", 0], ["Test sur une proportion", "Y a-t-il plus de 80 % de clients satisfaits ?", 1]], [["Intervalle de confiance d'une moyenne", "Quelle est la durée moyenne d'un appel ?", 0], ["Test sur une moyenne", "La durée moyenne d'un appel est-elle différente de 6 minutes ?", 2]],
+    [["Hors du cours", "On peut estimer chaque pourcentage séparément, comme une proportion.", 4], ["Khi-deux d'ajustement", "Les ventes de chaque produit correspondent-elles aux pourcentages annoncés ?", 3]], [["Hors du cours", "On peut décrire le lien avec le pourcentage de chaque ligne.", 4], ["Khi-deux d'indépendance", "Y a-t-il un lien entre l'âge et l'avis ?", 3]]];
   let a = 0, b = 1; const maj = () => {
     const [t, q, d] = R[a][b], S = $("#g-c"); $("#m-c").innerHTML = avecTypo(`<strong>${t}</strong>${d === 4 ? ". " : ", par exemple : « "}${q}${d === 4 ? "" : " »"}`); S.style.display = d === 4 ? "none" : "";
     if (d === 0) icS(S, {min: 0, max: 10, pas: 2, L: [{a: 3, b: 7, m: 5, nom: "valeurs plausibles"}], haut: 56, fmt: () => ""}); else if (d === 1) rejetS(S, {c: 1.96, hauteur: 200}); else if (d === 2) rejetS(S, {f: densT(8), c: 2.306, hauteur: 200}); else if (d === 3) rejetS(S, {f: x => .5 * Math.exp(-x / 2), xmin: 0, xmax: 16, ymax: .52, pasX: 2, c: 5.991, sens: "d", hauteur: 200});
@@ -2128,40 +2130,40 @@ const PAGE = "st5n4";
 /* ================= Situations ================= */
 const NOM = {icp: "intervalle de confiance d'une proportion", icm: "intervalle de confiance d'une moyenne", tp: "test sur une proportion", tm: "test sur une moyenne", aj: "khi-deux d'ajustement", ind: "khi-deux d'indépendance"};
 const NAT = {icp: "une réponse oui ou non", tp: "une réponse oui ou non", icm: "une quantité mesurée", tm: "une quantité mesurée", aj: "une catégorie parmi plusieurs", ind: "deux catégories, une par variable"};
-const BUT = {icp: "estimer une valeur inconnue", icm: "estimer une valeur inconnue", tp: "comparer à une référence", tm: "comparer à une référence", aj: "comparer à une référence", ind: "chercher un lien entre deux variables"};
+const BUT = {icp: "estimer une valeur inconnue", icm: "estimer une valeur inconnue", tp: "comparer à une valeur annoncée", tm: "comparer à une valeur annoncée", aj: "comparer à une valeur annoncée", ind: "chercher un lien entre deux variables"};
 const VOIS = {icp: ["tp", "icm"], icm: ["tm", "icp"], tp: ["icp", "tm"], tm: ["icm", "tp"], aj: ["ind", "tp"], ind: ["aj", "tm"]};
-const POURQUOI = {icp: "Il estime une part.", icm: "Il estime la moyenne d'une quantité.", tp: "Il compare une part à une référence.", tm: "Il compare la moyenne d'une quantité à une référence.", aj: "Il compare une répartition à des parts annoncées.", ind: "Il cherche un lien entre deux variables."};
+const POURQUOI = {icp: "Cette méthode sert à estimer un pourcentage.", icm: "Cette méthode sert à estimer la moyenne d'une quantité.", tp: "Cette méthode sert à comparer un pourcentage à une valeur annoncée.", tm: "Cette méthode sert à comparer une moyenne à une valeur annoncée.", aj: "Cette méthode sert à comparer plusieurs effectifs à des pourcentages annoncés.", ind: "Cette méthode sert à chercher un lien entre deux variables."};
 // Chaque situation : texte, ligne de vérification, plus petite valeur à contrôler, règle ; val et calc sont calculées de deux façons.
 const SIT = {
-  icp: () => { const n = choisir([80, 150, 250]), x = Math.round(n * choisir([.3, .6, .7])), v = Math.min(x, n - x); return {t: `Sur ${n} clients, ${x} recommandent la marque. Quelle est la part de clients qui la recommandent dans toute la clientèle ?`, L: `${x}\\text{ oui},\\ ${n - x}\\text{ non}`, v, calc: n * Math.min(x / n, 1 - x / n), s: 10}; },
-  tp: () => { const p = choisir([.1, .2, .9]), n = choisir([40, 60, 200]), v = n * Math.min(p, 1 - p); return {t: `Un fournisseur annonce ${p === .9 ? "90 % de livraisons à l'heure" : `${fr(p * 100)} % de retours`}. Sur ${n} ${p === .9 ? "livraisons" : "commandes"}, veut-on savoir si ce taux a changé ?`.replace("veut-on savoir si ce taux a changé ?", "le taux a-t-il changé ?"), L: `np_0=${p4(n * p)},\\ n(1-p_0)=${p4(n * (1 - p))}`, v: rond(v, 6), calc: Math.min(n * p, n - n * p), s: 10}; },
+  icp: () => { const n = choisir([80, 150, 250]), x = Math.round(n * choisir([.3, .6, .7])), v = Math.min(x, n - x); return {t: `Une marque interroge ${n} clients. ${x} clients recommandent la marque. On veut estimer le pourcentage de clients qui recommandent la marque, parmi tous les clients.`, L: `${x}\\text{ oui},\\ ${n - x}\\text{ non}`, v, calc: n * Math.min(x / n, 1 - x / n), s: 10}; },
+  tp: () => { const p = choisir([.1, .2, .9]), n = choisir([40, 60, 200]), v = n * Math.min(p, 1 - p); return {t: `Un fournisseur dit que ${p === .9 ? "90 % de ses livraisons arrivent à l'heure" : `ses clients retournent ${fr(p * 100)} % des commandes`}. On contrôle ${n} ${p === .9 ? "livraisons" : "commandes"}. On veut savoir si ce pourcentage a changé.`, L: `np_0=${p4(n * p)},\\ n(1-p_0)=${p4(n * (1 - p))}`, v: rond(v, 6), calc: Math.min(n * p, n - n * p), s: 10}; },
   icm: () => { const n = choisir([12, 20, 25]); return {t: `On mesure la durée de ${n} rendez-vous. Les durées suivent une loi normale. Quelle est la durée moyenne d'un rendez-vous ?`, L: `\\text{population normale},\\ \\nu=${n - 1}`, v: n - 1, calc: n + 1 - 2, s: 0}; },
-  tm: () => { const n = choisir([10, 16, 25]), m = choisir([12, 20, 35]); return {t: `On relève le montant de ${n} factures. Les montants suivent une loi normale. Le montant moyen diffère-t-il de ${m} € ?`, L: `\\text{population normale},\\ \\nu=${n - 1}`, v: n - 1, calc: n + 1 - 2, s: 0}; },
-  aj: () => { const P = choisir([[60, 25, 15], [50, 40, 10], [70, 20, 10]]), n = choisir([20, 30, 100, 200]), m = Math.min(...P); return {t: `Une enseigne prévoit ${P[0]} % de ventes en magasin, ${P[1]} % en ligne et ${P[2]} % par téléphone. Les ${n} dernières ventes suivent-elles cette prévision ?`, L: `\\text{plus petit attendu : }${n}\\times${p4(m / 100)}=${p4(n * m / 100)}`, v: rond(n * m / 100, 6), calc: Math.min(...P.map(p => n / 100 * p)), s: 5}; },
-  ind: () => { const L = choisir([[12, 28], [20, 60], [50, 50], [60, 90]]), n = L[0] + L[1], c = choisir([10, 20, 30]), k = Math.min(c, n - c), v = L[0] * k / n; return {t: `On demande à ${n} salariés, dont ${L[0]} cadres, s'ils utilisent la salle de sport. En tout, ${c} répondent oui. L'usage dépend-il du statut ?`, L: `\\text{plus petit attendu : }\\frac{${L[0]}\\times${k}}{${n}}${eg(v, 2)}`, v, calc: Math.min(...khi2([[1, L[0] - 1], [c - 1, L[1] - c + 1]]).E.flat()), s: 5}; }};
-const AUCUNE = "aucune en l'état : une condition n'est pas remplie";
+  tm: () => { const n = choisir([10, 16, 25]), m = choisir([12, 20, 35]); return {t: `On note le montant de ${n} factures. Les montants suivent une loi normale. Le montant moyen est-il différent de ${m} € ?`, L: `\\text{population normale},\\ \\nu=${n - 1}`, v: n - 1, calc: n + 1 - 2, s: 0}; },
+  aj: () => { const P = choisir([[60, 25, 15], [50, 40, 10], [70, 20, 10]]), n = choisir([20, 30, 100, 200]), m = Math.min(...P); return {t: `Une marque pense faire ${P[0]} % de ses ventes en magasin, ${P[1]} % en ligne et ${P[2]} % par téléphone. On regarde les ${n} dernières ventes. Correspondent-elles à cette prévision ?`, L: `\\text{plus petit effectif attendu : }${n}\\times${p4(m / 100)}=${p4(n * m / 100)}`, v: rond(n * m / 100, 6), calc: Math.min(...P.map(p => n / 100 * p)), s: 5}; },
+  ind: () => { const L = choisir([[12, 28], [20, 60], [50, 50], [60, 90]]), n = L[0] + L[1], c = choisir([10, 20, 30]), k = Math.min(c, n - c), v = L[0] * k / n; return {t: `On interroge ${n} salariés, dont ${L[0]} cadres. On leur demande s'ils utilisent la salle de sport de l'entreprise. En tout, ${c} salariés répondent oui. Les cadres utilisent-ils plus souvent, ou moins souvent, la salle de sport que les autres ?`, L: `\\text{plus petit effectif attendu : }\\frac{${L[0]}\\times${k}}{${n}}${eg(v, 2)}`, v, calc: Math.min(...khi2([[1, L[0] - 1], [c - 1, L[1] - c + 1]]).E.flat()), s: 5}; }};
+const AUCUNE = "aucune pour le moment : une condition n'est pas vérifiée";
 const tirS = k => { const c = k || choisir(Object.keys(SIT)), S = SIT[c](); return {k: c, ...S, ok: S.v >= S.s}; };
 
 /* ================= Générateur ================= */
 function tirerCh() {
   const S = tirS(), {k, t, L, v, s, ok} = S, bon = ok ? NOM[k] : AUCUNE, autres = [...new Set(Object.values(NAT))].filter(x => x !== NAT[k]), buts = [...new Set(Object.values(BUT))].filter(x => x !== BUT[k]);
-  const cond = s === 10 ? ["au moins 10 dans chaque groupe, oui et non", "les effectifs « oui » et « non », attendus ou observés"] : s === 5 ? ["des effectifs attendus d'au moins 5", "tous les attendus"] : ["une population normale ou un grand échantillon", "la normalité"];
-  const C = ["au moins 10 dans chaque groupe, oui et non", "des effectifs attendus d'au moins 5", "une population normale ou un grand échantillon"].filter(x => x !== cond[0]);
+  const cond = s === 10 ? ["au moins 10 « oui » et au moins 10 « non »", "les effectifs « oui » et « non », attendus ou observés"] : s === 5 ? ["des effectifs attendus supérieurs ou égaux à 5", "tous les attendus"] : ["une population normale ou un grand échantillon", "la normalité"];
+  const C = ["au moins 10 « oui » et au moins 10 « non »", "des effectifs attendus supérieurs ou égaux à 5", "une population normale ou un grand échantillon"].filter(x => x !== cond[0]);
   return {consigne: t, empile: true, depart: "\\text{Quelle méthode ?}", brut: {val: v, calc: S.calc, texte: true, ok, s},
-    etapes: [pas("que relève-t-on sur chaque individu ?", [NAT[k], "Oui."], "Imaginez la fiche d'un seul individu.", autres.map(x => [x, "Imaginez la fiche d'un seul individu."]).slice(0, 3), `\\text{${NAT[k][0].toUpperCase() + NAT[k].slice(1)}}`, "\\text{Données}"),
-      pas("quel est le but ?", [BUT[k], "Oui."], "Y a-t-il une valeur ou une répartition annoncée ? Cherche-t-on un lien ?", buts.map(x => [x, x.startsWith("estimer") ? "La question ne demande pas la valeur : elle demande une décision." : x.startsWith("comparer") ? "Aucune référence n'est annoncée." : "Il n'y a qu'une variable."]), `\\text{${BUT[k][0].toUpperCase() + BUT[k].slice(1)}}`, "\\text{But}"),
-      pas("quelle condition faut-il vérifier ?", [cond[0], "Oui."], "Elle dépend de la nature des données.", C.map(x => [x, x.startsWith("une pop") ? "Cette condition concerne les moyennes." : x.startsWith("au") ? "Cette condition concerne les proportions." : "Cette condition concerne le khi-deux."]), L, "\\text{Condition}")],
-    final: {question: "Quelle méthode choisir ?", options: [{choix: bon, v: "ok", r: "Oui."}, ...(ok ? [{choix: AUCUNE, v: "non", r: "Les conditions sont remplies ici."}] : [{choix: NOM[k], v: "non", r: `C'est le bon outil, mais la plus petite valeur est ${fr(rond(v, 2), 2)}, en dessous de ${s}.`}]), ...VOIS[k].map(x => ({choix: NOM[x], v: "non", r: POURQUOI[x]}))]}, verif: ok ? "" + POURQUOI[k] : "Il faudrait plus de données, ou une méthode exacte."};
+    etapes: [pas("que note-t-on pour chaque individu ?", [NAT[k], "Oui."], "Pensez à un seul individu : quelle information note-t-on pour lui ?", autres.map(x => [x, "Pensez à un seul individu : quelle information note-t-on pour lui ?"]).slice(0, 3), `\\text{${NAT[k][0].toUpperCase() + NAT[k].slice(1)}}`, "\\text{Données}"),
+      pas("quel est le but ?", [BUT[k], "Oui."], "L'énoncé donne-t-il une valeur ou des pourcentages annoncés ? Cherche-t-on un lien ?", buts.map(x => [x, x.startsWith("estimer") ? "On ne demande pas de trouver une valeur inconnue. On doit répondre par oui ou par non." : x.startsWith("comparer") ? "Dans l'énoncé, il n'y a pas de valeur annoncée pour comparer." : "Il y a une seule variable, donc on ne peut pas chercher un lien."]), `\\text{${BUT[k][0].toUpperCase() + BUT[k].slice(1)}}`, "\\text{But}"),
+      pas("quelle condition faut-il vérifier ?", [cond[0], "Oui."], "La condition dépend du type de données.", C.map(x => [x, x.startsWith("une pop") ? "Cette condition concerne les moyennes." : x.startsWith("au") ? "Cette condition concerne les proportions." : "Cette condition concerne le khi-deux."]), L, "\\text{Condition}")],
+    final: {question: "Quelle méthode faut-il choisir ?", options: [{choix: bon, v: "ok", r: "Oui."}, ...(ok ? [{choix: AUCUNE, v: "non", r: "Ici, les conditions sont vérifiées."}] : [{choix: NOM[k], v: "non", r: `C'est la bonne méthode, mais on ne peut pas l'utiliser ici : la plus petite valeur est ${fr(rond(v, 2), 2)}, et il faut au moins ${s}.`}]), ...VOIS[k].map(x => ({choix: NOM[x], v: "non", r: POURQUOI[x]}))]}, verif: ok ? "" + POURQUOI[k] : "Il faudrait plus de données, ou une autre méthode (hors du cours)."};
 }
 guide(tirerCh, "l'exercice 6 de la feuille 5");
 
 /* ================= QCM final ================= */
-const qSit = k => () => { let S; do S = tirS(k()); while (!S.ok); return qTexte(`${S.t} Quel outil choisir ?`, NOM[S.k], [...VOIS[S.k], ...Object.keys(NOM).filter(x => x !== S.k && !VOIS[S.k].includes(x))].slice(0, 3).map(x => [NOM[x], POURQUOI[x]]), `<p>On relève ${NAT[S.k]}. Le but : ${BUT[S.k]}.</p>`, () => S.v >= S.s && proches(S.v, S.calc) ? [] : ["condition non remplie"]); };
+const qSit = k => () => { let S; do S = tirS(k()); while (!S.ok); return qTexte(`${S.t} Quelle méthode faut-il choisir ?`, NOM[S.k], [...VOIS[S.k], ...Object.keys(NOM).filter(x => x !== S.k && !VOIS[S.k].includes(x))].slice(0, 3).map(x => [NOM[x], POURQUOI[x]]), `<p>Pour chaque individu, on note ${NAT[S.k]}. On veut ${BUT[S.k]}.</p>`, () => S.v >= S.s && proches(S.v, S.calc) ? [] : ["condition non remplie"]); };
 qcmP([
   qSit(() => choisir(["icp", "icm"])), qSit(() => "tp"), qSit(() => "tm"), qSit(() => "aj"), qSit(() => "ind"),
-  () => { const P = choisir([[60, 30, 10], [55, 40, 5], [50, 42, 8]]), n = choisir([40, 30]), m = P[2] * n / 100; return qTexte(`Les parts prévues sont ${P.join(" %, ")} %. On observe ${n} ventes. Peut-on faire le khi-deux d'ajustement ?`, `non : un attendu vaut ${fr(rond(m, 2))}`, [["oui : il y a trois catégories", "Il faut vérifier les attendus."], ["oui : $n\\geq30$", "Pour le khi-deux, la règle porte sur les attendus."], ["non : les parts prévues sont différentes", "Elles peuvent être différentes."]], `<p>$${n}\\times${p4(P[2] / 100)}=${p4(m)}<5$.</p>`, () => m < 5 ? [] : ["attendu trop grand"]); },
-  () => qTexte("Un résultat n'est pas significatif. Un collègue propose de regrouper des catégories jusqu'à ce qu'il le devienne. Que répondre ?", "non : un regroupement se justifie par le sens, pas par le résultat", [["oui : c'est une méthode reconnue", "Chercher le résultat voulu fausse le risque d'erreur."], ["oui, si le seuil reste à 5 %", "En essayant plusieurs regroupements, on augmente le risque de fausse alerte."], ["non : on ne regroupe jamais", "C'est possible quand le regroupement a un sens."]], "<p>La règle se fixe avant de voir le résultat.</p>"),
-  () => { const [t, r] = choisir([["comparer les salaires moyens de deux services", "il y a deux moyennes inconnues"], ["comparer le stress des mêmes salariés avant et après un déménagement", "les mesures vont par paires"], ["étudier le lien entre l'âge en années et le salaire en euros", "ce sont deux quantités, pas deux catégories"]]); return qTexte(`On veut ${t}. Que dire des outils du cours (intervalles de confiance et tests pour une proportion ou une moyenne, tests du khi-deux) ?`, `aucun ne convient : ${r}`, [["le test sur une moyenne convient", "Il compare une seule moyenne à une référence fixée."], ["le khi-deux d'indépendance convient", "Il croise deux variables qualitatives, avec des effectifs."], ["l'intervalle de confiance d'une proportion convient", "On ne relève pas une réponse oui ou non."]], "<p>Il existe d'autres méthodes pour ces questions, hors de ce cours.</p>"); },
+  () => { const P = choisir([[60, 30, 10], [55, 40, 5], [50, 42, 8]]), n = choisir([40, 30]), m = P[2] * n / 100; return qTexte(`Une entreprise vend trois produits. Elle pense faire ${P.join(" %, ")} % de ses ventes avec ces produits. On observe ${n} ventes. Peut-on faire un khi-deux d'ajustement ?`, `non : un effectif attendu est égal à ${fr(rond(m, 2))}`, [["oui : il y a trois catégories", "Cela ne suffit pas. Il faut aussi vérifier les effectifs attendus."], ["oui : $n\\geq30$", "Pour le khi-deux, il faut regarder les effectifs attendus, pas seulement $n$."], ["non : les pourcentages prévus sont différents", "Les pourcentages prévus peuvent être différents. Ce n'est pas un problème."]], `<p>$${n}\\times${p4(P[2] / 100)}=${p4(m)}<5$.</p>`, () => m < 5 ? [] : ["attendu trop grand"]); },
+  () => qTexte("Le résultat d'un test n'est pas significatif. Un collègue veut regrouper des catégories jusqu'à trouver un résultat significatif. A-t-il le droit ?", "non : on regroupe si c'est logique, pas pour changer le résultat", [["oui : c'est une méthode normale en statistiques", "Non. Si on cherche le résultat qu'on veut, le test n'est plus fiable."], ["oui, si le seuil reste à 5 %", "Si on essaie plusieurs regroupements, le risque de se tromper devient plus grand que 5 %."], ["non : on ne regroupe jamais", "On peut regrouper des catégories quand c'est logique."]], "<p>Il faut choisir les catégories avant de voir le résultat du test.</p>"),
+  () => { const [t, r] = choisir([["comparer les salaires moyens de deux services", "il y a deux moyennes inconnues"], ["comparer le stress des mêmes salariés avant et après un déménagement", "chaque salarié a deux mesures"], ["étudier le lien entre l'âge en années et le salaire en euros", "ce sont deux quantités, pas deux catégories"]]); return qTexte(`On veut ${t}. Peut-on utiliser une des six méthodes du cours (intervalles de confiance, tests sur une proportion ou une moyenne, tests du khi-deux) ?`, `non, aucune : ${r}`, [["oui, le test sur une moyenne", "Ce test compare une seule moyenne à une valeur annoncée."], ["oui, le khi-deux d'indépendance", "Pour ce test, il faut deux variables qualitatives et des effectifs."], ["oui, l'intervalle de confiance d'une proportion", "Pour une proportion, il faut des réponses oui ou non. Ce n'est pas le cas ici."]], "<p>Il existe d'autres méthodes pour ces questions, mais elles ne sont pas dans ce cours.</p>"); },
 ]);
 demarrerS({N: 1500, controle: (e, b) => (b.val >= b.s) === b.ok ? [] : ["condition mal évaluée"]});
 </script>

@@ -427,20 +427,20 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 1 · environ 13 minutes, plus les exercices et le QCM</div>
   <h1>De l'échantillon à la population</h1>
-  <p class="chapeau">On interroge quelques personnes pour en connaître des milliers. Cela marche, à une condition : bien les choisir. Reste à calculer les bons nombres.</p>
+  <p class="chapeau">On interroge quelques personnes pour connaître l'avis de milliers de personnes. Cela marche seulement si on choisit bien les personnes interrogées. Ensuite, il faut savoir quels nombres calculer.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Que pensent les salariés de la cantine ?</h2>
-<p>Un groupe compte 6000 salariés. La direction veut connaître la part de salariés satisfaits de la cantine. On lui remet deux enquêtes.</p>
-<p><strong>Enquête A</strong> : 900 salariés interrogés à la sortie de la cantine. <strong>Enquête B</strong> : 100 salariés tirés au hasard dans le fichier du personnel.</p>
+<p>Une grande entreprise a 6000 salariés. La direction veut savoir quelle part des salariés est satisfaite de la cantine. On a fait deux enquêtes.</p>
+<p><strong>Enquête A</strong> : on a interrogé 900 salariés à la sortie de la cantine. <strong>Enquête B</strong> : on a tiré au hasard 100 salariés dans la liste de tous les salariés, puis on les a interrogés.</p>
 <div class="qcm">
-  <p class="question">À quelle enquête faut-il se fier ?</p>
+  <p class="question">Quel résultat faut-il croire ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Chaque salarié avait la même chance d'être tiré, y compris ceux qui évitent la cantine."><span>À l'enquête B, malgré ses 100 réponses</span></button>
-    <button type="button" data-v="non" data-r="Les salariés mécontents mangent souvent ailleurs. À la sortie de la cantine, on ne les rencontre pas."><span>À l'enquête A, neuf fois plus grande</span></button>
-    <button type="button" data-v="non" data-r="On mélangerait un bon échantillon et un mauvais. Le résultat resterait faussé."><span>À la moyenne des deux résultats</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Tous les salariés avaient la même chance d'être tirés, même ceux qui ne vont pas à la cantine."><span>Celui de l'enquête B, même avec 100 réponses</span></button>
+    <button type="button" data-v="non" data-r="Les salariés qui n'aiment pas la cantine mangent souvent ailleurs. À la sortie de la cantine, on ne peut pas les interroger."><span>Celui de l'enquête A, car il y a neuf fois plus de réponses</span></button>
+    <button type="button" data-v="non" data-r="On mélange alors un bon échantillon et un mauvais échantillon. Le résultat est encore faux."><span>La moyenne des deux résultats</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,87 +448,87 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Le hasard s'atténue, le biais reste</h2>
-<p>Voici les 600 salariés d'un site. Un point jaune est satisfait, un point bleu ne l'est pas. Ici, on connaît la vérité : la moitié des salariés sont satisfaits, donc $p=0{,}5$. On tire 40 échantillons de même taille. Les gros points sont les salariés de l'un d'eux. Changez le lieu du tirage, puis la taille.</p>
+<h2>Un grand échantillon ne corrige pas un mauvais choix</h2>
+<p>Dans une usine, il y a 600 salariés. Chaque point est un salarié. Les points jaunes sont les salariés satisfaits, les points bleus sont les salariés qui ne sont pas satisfaits. Ici, on connaît la vraie proportion : la moitié des salariés sont satisfaits, donc $p=0{,}5$. On tire 40 échantillons de même taille. Les gros points montrent un de ces échantillons. Changez le lieu où on interroge les salariés, puis la taille de l'échantillon.</p>
 <div class="scene">
-<div class="puces" id="p-lieu"><button type="button">Au hasard sur tout le site</button><button type="button">Seulement à la cantine</button></div>
-<svg class="graphe" id="g-pop" role="img" aria-label="Les 600 salariés du site ; les salariés interrogés sont en couleur vive"></svg>
+<div class="puces" id="p-lieu"><button type="button">Au hasard dans toute l'usine</button><button type="button">Seulement à la cantine</button></div>
+<svg class="graphe" id="g-pop" role="img" aria-label="Les 600 salariés de l'usine ; les salariés interrogés sont en couleur vive"></svg>
 <svg class="graphe" id="g-est" role="img" aria-label="Les 40 estimations obtenues, une par échantillon"></svg>
 <div class="mesure" id="m-ech" aria-live="polite"></div>
 <div class="curseur"><label for="r-n">Taille n</label><input id="r-n" type="range" min="20" max="120" step="20" value="20"><b id="v-r-n"></b></div>
 <div class="boutons"><button type="button" id="b-tir">Tirer 40 autres échantillons</button></div>
 </div>
 <div class="qcm">
-  <p class="question">On interroge six fois plus de salariés, toujours à la cantine. Que deviennent les estimations ?</p>
+  <p class="question">On interroge six fois plus de salariés, mais toujours à la cantine. Qu'est-ce qui change pour les estimations ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : elles se regroupent autour de 0,75, alors que la vraie proportion est 0,5. L'erreur vient du lieu, pas de la taille."><span>elles se resserrent autour d'une valeur fausse</span></button>
-    <button type="button" data-v="non" data-r="Essayez avec le curseur. Les salariés qui évitent la cantine manquent toujours, quelle que soit la taille."><span>elles se rapprochent de la vraie proportion</span></button>
-    <button type="button" data-v="non" data-r="Elles sont moins dispersées : un grand échantillon réduit bien l'effet du hasard."><span>elles restent aussi dispersées qu'avant</span></button>
+    <button type="button" data-v="ok" data-r="Oui : elles sont toutes assez proches de 0,75, mais la vraie proportion est 0,5. L'erreur vient du lieu, pas de la taille."><span>elles sont plus proches les unes des autres, mais autour d'une valeur fausse</span></button>
+    <button type="button" data-v="non" data-r="Essayez avec le curseur. Même avec un grand échantillon, on n'interroge jamais les salariés qui ne vont pas à la cantine."><span>elles se rapprochent de la vraie proportion</span></button>
+    <button type="button" data-v="non" data-r="Avec un grand échantillon, l'effet du hasard est plus petit : les estimations sont plus proches les unes des autres."><span>rien : elles sont aussi différentes les unes des autres qu'avant</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Paramètre.</strong> C'est un nombre qui décrit toute la population. Il est fixe, mais inconnu.</p>
-<p><strong>Estimation.</strong> C'est la valeur approchée, calculée sur un échantillon de taille $n$. Elle est connue, mais elle change d'un échantillon à l'autre.</p>
+<p><strong>Paramètre.</strong> C'est un nombre qui décrit toute la population. Il ne change pas, mais on ne le connaît pas.</p>
+<p><strong>Estimation.</strong> C'est une valeur approchée du paramètre. On la calcule avec un échantillon de taille $n$. On la connaît, mais elle change d'un échantillon à l'autre.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th></th><th>Population (inconnu)</th><th>Échantillon (calculé)</th></tr></thead><tbody><tr><th>Moyenne</th><td>$\mu$</td><td>$\bar x$</td></tr><tr><th>Écart-type</th><td>$\sigma$</td><td>$s$</td></tr><tr><th>Proportion</th><td>$p$</td><td>$\hat p=\frac kn$</td></tr></tbody></table></div>
-<p>Dans $\hat p=\frac kn$, $k$ est le nombre d'individus qui ont la caractéristique étudiée.</p>
+<p>Dans $\hat p=\frac kn$, $k$ est le nombre d'individus de l'échantillon qui ont la caractéristique étudiée (par exemple, le nombre de salariés satisfaits).</p>
 </div>
 <div class="encadre cle">
 <p><strong>Écart-type corrigé.</strong> Pour estimer $\sigma$, on divise par $n-1$ :</p>
 <div class="md">s=\sqrt{\frac{\sum(x_i-\bar x)^2}{n-1}}</div>
-<p>Avec le diviseur $n$, on obtient $\sigma_x$, qui est en général un peu trop petit. Les écarts sont en effet mesurés à partir de $\bar x$, calculée sur ces mêmes observations. On passe de l'un à l'autre par $s=\sigma_x\sqrt{\frac n{n-1}}$.</p>
-<p><strong>Biais.</strong> Un échantillon est biaisé quand certains individus ont plus de chances que d'autres d'être choisis. Augmenter sa taille ne corrige pas ce défaut.</p>
+<p>Si on divise par $n$, on obtient $\sigma_x$. En général, ce nombre est un peu trop petit pour estimer $\sigma$. En effet, on calcule les écarts avec $\bar x$, qui vient des mêmes valeurs, et pas avec la vraie moyenne $\mu$. Si on connaît $\sigma_x$, on peut calculer $s$ : $s=\sigma_x\sqrt{\frac n{n-1}}$.</p>
+<p><strong>Biais.</strong> Un échantillon est biaisé quand certains individus ont plus de chances que d'autres d'être choisis. Avec un échantillon plus grand, le biais est toujours là.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="1 et 2">
 <div class="num">3 · La méthode</div>
-<h2>Vérifier le tirage, puis estimer</h2>
+<h2>Vérifier l'échantillon, puis calculer les estimations</h2>
 <div class="encadre">
 <ol>
-<li><strong>Tirage.</strong> De qui veut-on parler ? Tous ces individus ont-ils la même chance d'être choisis ? Sinon, qui manque ?</li>
+<li><strong>Tirage.</strong> Quelle est la population ? Tous les individus de la population ont-ils la même chance d'être choisis ? Sinon, quels individus ne peut-on pas choisir ?</li>
 <li><strong>Moyenne.</strong> On estime $\mu$ par $\bar x$.</li>
-<li><strong>Écart-type.</strong> On estime $\sigma$ par $s$, avec le diviseur $n-1$. C'est la touche $s_x$ de la calculatrice.</li>
+<li><strong>Écart-type.</strong> On estime $\sigma$ par $s$ : on divise par $n-1$. Sur la calculatrice, ce nombre s'appelle $s_x$.</li>
 <li><strong>Proportion.</strong> On estime $p$ par $\hat p=\frac kn$.</li>
-<li><strong>Précision.</strong> L'<strong>erreur-type</strong> $\frac s{\sqrt n}$ indique de combien $\bar x$ varie d'un échantillon à l'autre. La notion 2 explique cette formule.</li>
+<li><strong>Précision.</strong> L'<strong>erreur-type</strong> $\frac s{\sqrt n}$ indique de combien, en général, $\bar x$ change d'un échantillon à l'autre. Cette formule est expliquée dans la notion 2.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Des repas d'affaires (guidé)</h3>
-<p>Un cabinet d'audit rembourse 3000 repas par an. La comptable en tire 9 au hasard dans la liste complète. Voici les montants, en euros : 13, 15, 16, 18, 18, 19, 20, 20, 23.</p>
+<p>Une entreprise rembourse 3000 repas d'affaires par an à ses salariés. La comptable veut connaître le prix moyen de ces repas. Elle tire 9 repas au hasard dans la liste complète. Voici leurs prix, en euros : 13, 15, 16, 18, 18, 19, 20, 20, 23.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
   <p class="question">Cet échantillon est-il biaisé ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Il est petit, donc peu précis, mais il n'est pas biaisé."><span>Non, les 3000 repas avaient la même chance d'être tirés</span></button>
-    <button type="button" data-v="non" data-r="Une petite taille donne une estimation peu précise. Ce n'est pas un biais : aucun type de repas n'est écarté."><span>Oui, car 9 repas, c'est trop peu pour les 3000</span></button>
-    <button type="button" data-v="non" data-r="Il n'est pas nécessaire de tout étudier. Il faut que chaque repas puisse être tiré."><span>Oui, car on ne regarde pas les 2991 autres repas</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Il est petit, donc peu précis, mais il n'est pas biaisé."><span>Non, car les 3000 repas avaient la même chance d'être tirés</span></button>
+    <button type="button" data-v="non" data-r="Avec un petit échantillon, l'estimation est peu précise. Mais ce n'est pas un biais : on pouvait tirer tous les repas."><span>Oui, car 9 repas, ce n'est pas assez pour 3000 repas</span></button>
+    <button type="button" data-v="non" data-r="Il n'est pas obligatoire d'étudier tous les repas. Il faut seulement que tous les repas aient la même chance d'être tirés."><span>Oui, car on ne regarde pas les 2991 autres repas</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>La somme des 9 montants est 162. Donc $\bar x=\frac{162}9=18$ €.</p>
+<p>La somme des 9 prix est 162. Donc $\bar x=\frac{162}9=18$ €.</p>
 <div class="qcm">
-  <p class="question">Que représente ce nombre ?</p>
+  <p class="question">Que veut dire ce nombre, 18 € ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Avec 9 autres repas, on aurait trouvé un nombre un peu différent."><span>Une estimation du montant moyen des 3000 repas</span></button>
-    <button type="button" data-v="non" data-r="$\mu$ est la moyenne des 3000 repas. Elle reste inconnue tant qu'on ne les étudie pas tous."><span>Le montant moyen exact $\mu$ des 3000 repas</span></button>
-    <button type="button" data-v="non" data-r="Une moyenne ne dit pas combien de repas coûtent plus ou moins."><span>Le montant payé pour la plupart des 3000 repas</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec 9 autres repas, on aurait trouvé un nombre un peu différent."><span>C'est une estimation du prix moyen des 3000 repas</span></button>
+    <button type="button" data-v="non" data-r="$\mu$ est la moyenne des 3000 repas. Pour la connaître, il faudrait étudier tous les repas."><span>C'est le prix moyen exact $\mu$ des 3000 repas</span></button>
+    <button type="button" data-v="non" data-r="Avec la moyenne, on ne sait pas combien de repas ont ce prix."><span>C'est le prix de la plupart des 3000 repas</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Voici les écarts à la moyenne et leurs carrés.</p>
+<p>Pour chaque repas, voici l'écart à la moyenne et le carré de cet écart.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>$x_i-\bar x$</th><td>−5</td><td>−3</td><td>−2</td><td>0</td><td>0</td><td>1</td><td>2</td><td>2</td><td>5</td></tr><tr><th>Carré</th><td>25</td><td>9</td><td>4</td><td>0</td><td>0</td><td>1</td><td>4</td><td>4</td><td>25</td></tr></tbody></table></div>
 <p>La somme des carrés est 72.</p>
 <div class="qcm">
-  <p class="question">Comment estimer l'écart-type des 3000 repas ?</p>
+  <p class="question">Comment estimer l'écart-type des prix des 3000 repas ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on divise par $n-1=8$. L'écart-type des 3000 repas est estimé à 3 €."><span>$s=\sqrt{\frac{72}8}=3$ €</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on divise par $n-1=8$. On estime que l'écart-type des prix des 3000 repas est de 3 €."><span>$s=\sqrt{\frac{72}8}=3$ €</span></button>
     <button type="button" data-v="non" data-r="C'est $\sigma_x$. Il décrit les 9 repas tirés, pas les 3000."><span>$\sqrt{\frac{72}9}\approx2{,}83$ €</span></button>
-    <button type="button" data-v="non" data-r="C'est la variance : il manque la racine carrée."><span>$\frac{72}8=9$ €</span></button>
+    <button type="button" data-v="non" data-r="C'est la variance : il faut encore prendre la racine carrée."><span>$\frac{72}8=9$ €</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -536,55 +536,55 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="etape">
 <p>L'erreur-type est $\frac s{\sqrt n}=\frac3{\sqrt9}=1$ €.</p>
 <div class="qcm">
-  <p class="question">On a deux nombres : 3 € et 1 €. Que mesure le second ?</p>
+  <p class="question">On a trouvé un écart-type de 3 € et une erreur-type de 1 €. Que mesure l'erreur-type ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Et $s=3$ € mesure la variation des montants d'un repas à l'autre."><span>La variation de $\bar x$ d'un échantillon à l'autre</span></button>
-    <button type="button" data-v="non" data-r="C'est le rôle de $s=3$ €."><span>La variation des montants d'un repas à l'autre</span></button>
-    <button type="button" data-v="non" data-r="Il n'y a pas d'erreur de calcul. C'est le hasard du tirage qui fait varier $\bar x$."><span>L'erreur commise en additionnant les montants</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Et l'écart-type $s=3$ € mesure de combien les prix changent d'un repas à l'autre."><span>De combien $\bar x$ change d'un échantillon à l'autre</span></button>
+    <button type="button" data-v="non" data-r="C'est l'écart-type $s=3$ € qui mesure cela."><span>De combien les prix changent d'un repas à l'autre</span></button>
+    <button type="button" data-v="non" data-r="Il n'y a pas d'erreur de calcul. $\bar x$ change d'un échantillon à l'autre à cause du hasard."><span>L'erreur de calcul dans la somme des prix</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>Avec 36 repas</strong> et le même $s$, l'erreur-type serait $\frac3{\sqrt{36}}=0{,}50$ €. Quatre fois plus de repas : l'erreur-type est divisée par $\sqrt4=2$.</p>
-<p><strong>Une proportion.</strong> Trois repas sur neuf dépassent 19 €. On estime donc que $\hat p=\frac39\approx33\,\%$ des 3000 repas dépassent 19 €. Avec 9 repas, cette estimation est très imprécise.</p>
+<p><strong>Avec 36 repas</strong> et le même $s$, l'erreur-type serait $\frac3{\sqrt{36}}=0{,}50$ €. Il y a quatre fois plus de repas, donc l'erreur-type est divisée par $\sqrt4=2$.</p>
+<p><strong>Une proportion.</strong> Dans l'échantillon, trois repas sur neuf coûtent plus de 19 €. On estime donc que $\hat p=\frac39\approx33\,\%$ des 3000 repas coûtent plus de 19 €. Avec seulement 9 repas, cette estimation n'est pas du tout précise.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Des bénévoles (à vous)</h3>
-<p>Une association compte 900 bénévoles. Elle en tire 16 au hasard et relève leurs heures du mois dernier. Le total est de 192 heures. La somme des carrés des écarts à la moyenne est 240.</p>
+<p>Une association a 900 bénévoles. Elle tire 16 bénévoles au hasard et leur demande combien d'heures ils ont donné le mois dernier. Au total, ils ont donné 192 heures. La somme des carrés des écarts à la moyenne est 240.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="12" data-ok="Exact : $\frac{192}{16}=12$ heures." data-non="Divisez le total par le nombre de bénévoles tirés." data-aide="$\frac{192}{16}$.">
-  <p class="question">À combien d'heures estimez-vous la moyenne $\mu$ des 900 bénévoles ?</p>
+<div class="saisie" data-reponse="12" data-ok="Exact : $\frac{192}{16}=12$ heures." data-non="Divisez le total des heures par le nombre de bénévoles tirés." data-aide="Calculez $\frac{192}{16}$.">
+  <p class="question">Quelle est votre estimation de la moyenne $\mu$ pour les 900 bénévoles, en heures ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="4" data-ok="Exact : $s=\sqrt{\frac{240}{15}}=\sqrt{16}=4$ heures." data-non="Pour estimer $\sigma$, le diviseur est $n-1$. Pensez ensuite à la racine carrée." data-aide="$\sqrt{\frac{240}{15}}$.">
-  <p class="question">Estimez l'écart-type $\sigma$ des 900 bénévoles, en heures.</p>
+<div class="saisie" data-reponse="4" data-ok="Exact : $s=\sqrt{\frac{240}{15}}=\sqrt{16}=4$ heures." data-non="Pour estimer $\sigma$, il faut diviser par $n-1$. Puis prenez la racine carrée." data-aide="Calculez $\sqrt{\frac{240}{15}}$.">
+  <p class="question">Quelle est votre estimation de l'écart-type $\sigma$ pour les 900 bénévoles, en heures ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="1" data-ok="Exact : $\frac4{\sqrt{16}}=1$ heure." data-non="Divisez $s$ par la racine carrée de $n$." data-aide="$\frac4{\sqrt{16}}=\frac44$.">
+<div class="saisie" data-reponse="1" data-ok="Exact : $\frac4{\sqrt{16}}=1$ heure." data-non="Divisez $s$ par la racine carrée de $n$." data-aide="Calculez $\frac4{\sqrt{16}}=\frac44$.">
   <p class="question">Quelle est l'erreur-type de $\bar x$, en heures ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.5" data-ok="Exact : $\frac4{\sqrt{64}}=0{,}5$ heure. Quatre fois plus de bénévoles, une erreur-type deux fois plus petite." data-non="Reprenez la formule, avec $n=64$." data-aide="$\sqrt{64}=8$, puis $\frac48$.">
-  <p class="question">Que deviendrait l'erreur-type avec 64 bénévoles, si $s$ ne changeait pas ?</p>
+<div class="saisie" data-reponse="0.5" data-ok="Exact : $\frac4{\sqrt{64}}=0{,}5$ heure. Il y a quatre fois plus de bénévoles, donc l'erreur-type est deux fois plus petite." data-non="Utilisez la même formule, avec $n=64$." data-aide="On a $\sqrt{64}=8$. Calculez ensuite $\frac48$.">
+  <p class="question">On tire maintenant 64 bénévoles et $s$ ne change pas. Quelle est l'erreur-type, en heures ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="25" data-ok="Exact : $\hat p=\frac4{16}=25\,\%$." data-non="Divisez le nombre de bénévoles concernés par le nombre de bénévoles tirés." data-aide="$\frac4{16}=0{,}25$.">
-  <p class="question">Parmi les 16 bénévoles, 4 ont donné plus de 15 heures. À quel pourcentage estimez-vous la part de ces bénévoles parmi les 900 ?</p>
+<div class="saisie" data-reponse="25" data-ok="Exact : $\hat p=\frac4{16}=25\,\%$." data-non="Divisez le nombre de bénévoles qui ont donné plus de 15 heures par le nombre de bénévoles tirés." data-aide="Calculez $\frac4{16}=0{,}25$, puis écrivez ce nombre en pourcentage.">
+  <p class="question">Parmi les 16 bénévoles, 4 ont donné plus de 15 heures. Parmi les 900 bénévoles, quel pourcentage a donné plus de 15 heures, selon votre estimation ?</p>
   <div class="champ"><label for="s5" class="sr">Réponse</label><input id="s5" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -599,25 +599,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Ancienneté de 10 salariés tirés au hasard : $\bar x=7$ ans ; somme des carrés des écarts : 90</div>
-  <button type="button" class="ligne" data-r="Juste.">On estime l'ancienneté moyenne de tous les salariés à 7 ans</button>
-  <button type="button" class="ligne" data-r="Juste : avec le diviseur $n$, on décrit l'échantillon.">Écart-type de ces 10 anciennetés : $\sigma_x=\sqrt{\frac{90}{10}}=3$ ans</button>
-  <button type="button" class="ligne" data-faux="Pour estimer l'écart-type de <strong>toutes</strong> les anciennetés, on divise par $n-1=9$ : $s=\sqrt{\frac{90}9}\approx3{,}16$ ans.">On estime aussi l'écart-type de toutes les anciennetés à 3 ans</button>
-  <button type="button" class="ligne" data-r="Juste : une estimation dépend de l'échantillon tiré.">Avec 10 autres salariés, on trouverait sans doute d'autres valeurs</button>
+  <div class="titre">Copie A · On tire 10 salariés au hasard et on note leur ancienneté (depuis combien d'années ils travaillent dans l'entreprise). La moyenne est $\bar x=7$ ans et la somme des carrés des écarts est 90.</div>
+  <button type="button" class="ligne" data-r="Juste.">On estime que l'ancienneté moyenne de tous les salariés est de 7 ans</button>
+  <button type="button" class="ligne" data-r="Juste : on divise par $n$ quand on veut seulement décrire l'échantillon.">L'écart-type de ces 10 anciennetés est $\sigma_x=\sqrt{\frac{90}{10}}=3$ ans</button>
+  <button type="button" class="ligne" data-faux="Pour estimer l'écart-type de <strong>toutes</strong> les anciennetés, on divise par $n-1=9$ : $s=\sqrt{\frac{90}9}\approx3{,}16$ ans.">On estime aussi que l'écart-type de toutes les anciennetés est de 3 ans</button>
+  <button type="button" class="ligne" data-r="Juste : une estimation dépend de l'échantillon tiré.">Avec 10 autres salariés, on trouverait sans doute des nombres différents</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Un journal a 30000 abonnés. Enquête 1 : 2500 réponses à un questionnaire en ligne. Enquête 2 : 150 abonnés tirés au hasard, tous interrogés</div>
+  <div class="titre">Copie B · Un journal a 30000 abonnés. Pour l'enquête 1, il met un questionnaire en ligne et reçoit 2500 réponses. Pour l'enquête 2, il tire 150 abonnés au hasard et les 150 abonnés répondent.</div>
   <button type="button" class="ligne" data-r="Juste : seuls les volontaires ont répondu.">Dans l'enquête 1, les abonnés choisissent de répondre ou non</button>
-  <button type="button" class="ligne" data-faux="La taille ne corrige pas un biais. Les volontaires n'ont peut-être pas le même avis que les autres. On retient l'enquête 2.">On retient l'enquête 1 : avec 2500 réponses, elle est plus fiable</button>
-  <button type="button" class="ligne" data-r="Juste : c'est ce qui permet de parler de tous les abonnés.">Dans l'enquête 2, chaque abonné avait la même chance d'être choisi</button>
+  <button type="button" class="ligne" data-faux="Un grand échantillon ne corrige pas un biais. Les volontaires n'ont peut-être pas le même avis que les autres abonnés. Il faut choisir l'enquête 2.">On choisit l'enquête 1, car 2500 réponses, c'est plus sûr</button>
+  <button type="button" class="ligne" data-r="Juste : on peut donc utiliser cette enquête pour parler de tous les abonnés.">Dans l'enquête 2, chaque abonné avait la même chance d'être choisi</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · 5000 nuits vendues par un hôtel cette année ; 200 nuits tirées au hasard ; prix moyen de ces 200 nuits : 84 €</div>
-  <button type="button" class="ligne" data-faux="84 € est la moyenne des 200 nuits tirées : $\bar x=84$. La moyenne $\mu$ des 5000 nuits reste inconnue. 84 € en est une estimation.">$\mu=84$ €</button>
+  <div class="titre">Copie C · Un hôtel a vendu 5000 nuits cette année. On tire 200 nuits au hasard. Le prix moyen de ces 200 nuits est de 84 €.</div>
+  <button type="button" class="ligne" data-faux="84 € est la moyenne des 200 nuits tirées : $\bar x=84$. On ne connaît pas la moyenne $\mu$ des 5000 nuits. 84 € est seulement une estimation de $\mu$.">$\mu=84$ €</button>
   <button type="button" class="ligne" data-r="Juste : c'est la taille de l'échantillon.">$n=200$</button>
-  <button type="button" class="ligne" data-r="Juste : l'échantillon est une petite part de la population.">On a étudié $\frac{200}{5000}=4\,\%$ des nuits</button>
+  <button type="button" class="ligne" data-r="Juste : l'échantillon est une petite partie de la population.">On a étudié $\frac{200}{5000}=4\,\%$ des nuits</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -626,7 +626,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="1 et 2">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Deux types d'exercices sont tirés au hasard : juger une enquête, ou calculer des estimations.</p>
+<p>Il y a deux types d'exercices. Dans le premier, il faut dire si une enquête est bien faite. Dans le deuxième, il faut calculer des estimations.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -635,17 +635,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>$\mu$, $\sigma$ et $p$ décrivent la population : ils sont fixes et inconnus. $\bar x$, $s$ et $\hat p$ sont calculés sur l'échantillon.</li>
-<li>Un bon échantillon est tiré au hasard : tous les individus ont la même chance d'être choisis.</li>
-<li>Un grand échantillon réduit l'effet du hasard. Il ne corrige pas un biais.</li>
-<li>Pour estimer $\sigma$, on calcule $s$, avec le diviseur $n-1$.</li>
-<li>$s$ mesure la variation d'un individu à l'autre. L'erreur-type $\frac s{\sqrt n}$ mesure la précision de $\bar x$.</li>
+<li>$\mu$, $\sigma$ et $p$ décrivent la population. Ils ne changent pas, mais on ne les connaît pas. On calcule $\bar x$, $s$ et $\hat p$ avec l'échantillon.</li>
+<li>Pour avoir un bon échantillon, on tire au hasard dans toute la population. Tous les individus ont alors la même chance d'être choisis.</li>
+<li>Avec un grand échantillon, l'effet du hasard est plus petit. Mais un grand échantillon ne corrige pas un biais.</li>
+<li>Pour estimer $\sigma$, on calcule $s$ : on divise par $n-1$.</li>
+<li>$s$ mesure de combien les valeurs changent d'un individu à l'autre. L'erreur-type $\frac s{\sqrt n}$ mesure de combien $\bar x$ change d'un échantillon à l'autre.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 5</b>Exercices 1 et 2.</div>
   <div class="carte"><b>Dans le cours</b>Partie V.1.</div>
-  <div class="carte"><b>Notion suivante</b>Un appel peut durer 2 minutes ou 20 minutes. Pourquoi la moyenne de 100 appels, elle, ne change-t-elle presque pas ?</div>
+  <div class="carte"><b>Notion suivante</b>Un appel peut durer 2 minutes ou 20 minutes. Pourquoi la moyenne de 100 appels ne change-t-elle presque pas ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -780,7 +780,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -849,7 +849,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -934,7 +934,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1087,7 +1087,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1132,12 +1132,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1506,9 +1506,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1639,10 +1639,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2079,8 +2079,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2373,7 +2373,7 @@ const CANT = {n: 200, oui: 150}, AILL = {n: 400, oui: 150}; // salariés présen
     const svg = $("#g-pop"), W0 = Math.max(270, Math.round(svg.clientWidth) || 640), C = W0 < 560 ? 30 : 60, l = POP.length / C, pas1 = (W0 - 12) / (C + 1.5), {W, add} = cadreP(svg, Math.ceil(pas1 * l) + 40), vus = new Set(ech[0]), c1 = C / 3;
     const X = c => 6 + pas1 * (c + .5) + (c >= c1 ? 1.5 * pas1 : 0), Y = r => 30 + pas1 * (r + .5);
     add("rect", {x: 2, y: 26, width: c1 * pas1 + 8, height: pas1 * l + 8, fill: "none", stroke: "var(--texte)", "stroke-width": 1.4, "stroke-dasharray": "5 4"});
-    add("text", {x: 3, y: 16, class: "etiquette", fill: "var(--texte)", style: "font-size:14px"}, "cantine"); add("text", {x: W - 4, y: 16, "text-anchor": "end", class: "etiquette", fill: "var(--texte)", style: "font-size:14px"}, "ailleurs sur le site");
+    add("text", {x: 3, y: 16, class: "etiquette", fill: "var(--texte)", style: "font-size:14px"}, "cantine"); add("text", {x: W - 4, y: 16, "text-anchor": "end", class: "etiquette", fill: "var(--texte)", style: "font-size:14px"}, "ailleurs dans l'usine");
     let a = 0, b = CANT.n;
     for (let r = 0; r < l; r++) for (let c = 0; c < C; c++) { const i = c < c1 ? a++ : b++, v = vus.has(i); add("circle", {cx: X(c), cy: Y(r), r: pas1 * (v ? .46 : .32), fill: POP[i] ? "var(--inc)" : "var(--op)", opacity: v ? 1 : .22, stroke: v ? "var(--texte)" : "none", "stroke-width": 1}); }
     const E = ech.map(L => L.filter(i => POP[i]).length / n), H = 190, F = cadreP($("#g-est"), H), Xe = v => 16 + (v - .1) / .9 * (F.W - 32), base = H - 28, cpt = {}, g = Math.ceil(9 * n * .9 / (F.W - 32)), col = v => Math.round((Math.round(v * n) - n / 2) / g); // colonnes de g effectifs voisins, centrées sur p
@@ -2383,7 +2383,7 @@ const CANT = {n: 200, oui: 150}, AILL = {n: 400, oui: 150}; // salariés présen
     F.add("line", {x1: Xe(.5), y1: 22, x2: Xe(.5), y2: base, stroke: "var(--texte)", "stroke-width": 2, "stroke-dasharray": "5 4"}); F.add("text", {x: Xe(.5), y: 15, "text-anchor": "middle", class: "etiquette", fill: "var(--texte)"}, "p = 0,5");
     E.forEach((v, i) => { const c = col(v); k[c] = (k[c] || 0) + 1; F.add("circle", {cx: Xe(.5 + c * g / n), cy: base - 5 - (k[c] - 1) * h, r: 4, fill: i ? "var(--op)" : "var(--inc)"}); });
     const x = Math.round(E[0] * n), min = Math.min(...E), max = Math.max(...E);
-    $("#m-ech").innerHTML = avecTypo(`Échantillon affiché, en jaune sur l'axe : $\\hat p=\\frac{${x}}{${n}}${eg2(E[0])}$. Les 40 estimations vont de ${fr(rond(min, 2), 2)} à ${fr(rond(max, 2), 2)}. ` + (lieu ? "Elles se répartissent autour de 0,75, la proportion à la cantine. " + (n > 60 ? "<strong>Le hasard joue peu, mais presque toutes les estimations sont trop élevées.</strong>" : "La plupart sont trop élevées.") : "Elles se répartissent autour de la vraie proportion 0,5. " + (n > 60 ? "<strong>Plus l'échantillon est grand, plus elles sont proches de 0,5.</strong>" : "Avec si peu de salariés, le hasard joue beaucoup.")));
+    $("#m-ech").innerHTML = avecTypo(`Pour l'échantillon affiché (en jaune sur l'axe), l'estimation est $\\hat p=\\frac{${x}}{${n}}${eg2(E[0])}$. Les 40 estimations vont de ${fr(rond(min, 2), 2)} à ${fr(rond(max, 2), 2)}. ` + (lieu ? "Elles sont autour de 0,75. C'est la proportion de salariés satisfaits à la cantine, pas dans toute l'usine. " + (n > 60 ? "<strong>L'échantillon est grand, mais presque toutes les estimations sont trop élevées.</strong>" : "La plupart sont trop élevées.") : "Elles sont autour de la vraie proportion, 0,5. " + (n > 60 ? "<strong>Plus l'échantillon est grand, plus elles sont proches de 0,5.</strong>" : "Avec si peu de salariés, le hasard a un grand effet.")));
   }
   tirer(); pucesS("#p-lieu", k => { lieu = k; tirer(); dessiner(); });
   maj = curseursS(["r-n"], v => { if (v !== n) { n = v; tirer(); } dessiner(); }); $("#b-tir").addEventListener("click", () => { tirer(); maj(); });
@@ -2391,46 +2391,46 @@ const CANT = {n: 200, oui: 150}, AILL = {n: 400, oui: 150}; // salariés présen
 
 /* ================= Générateur ================= */
 const ENQ = [ // texte, population, échantillon, hors sujet, tirage juste ?, réponse sur le tirage, trois fois plus de la même façon, meilleure méthode
-  ["Une entreprise veut connaître le temps de trajet moyen de ses 3000 salariés. Elle interroge 200 personnes sur son parking, un matin.", "les 3000 salariés de l'entreprise", "les 200 personnes interrogées", "tous les salariés de la région", 0, "non : ceux qui viennent en train ou à vélo manquent", "600 personnes sur le parking", "tirer 200 salariés dans le fichier du personnel"],
-  ["Un assureur veut connaître la part d'assurés prêts à changer de contrat, parmi ses 20000 assurés. Il interroge les 400 assurés qui ont appelé pour une réclamation.", "les 20000 assurés", "les 400 assurés interrogés", "tous les habitants du pays", 0, "non : ceux qui n'ont fait aucune réclamation manquent", "1200 assurés après une réclamation", "tirer 400 assurés dans la liste complète"],
-  ["Un hôtel veut connaître la dépense moyenne de ses 8000 séjours de l'année. Il étudie 250 séjours du mois d'août.", "les 8000 séjours de l'année", "les 250 séjours étudiés", "les séjours de tous les hôtels de la ville", 0, "non : les séjours des autres mois manquent", "750 séjours du mois d'août", "tirer 250 séjours parmi ceux de toute l'année"],
-  ["Un fabricant veut connaître la durée de vie moyenne de ses 5000 machines vendues. Il étudie 120 machines rapportées en atelier.", "les 5000 machines vendues", "les 120 machines étudiées", "les machines de tous les fabricants", 0, "non : les machines qui marchent encore manquent", "360 machines rapportées en atelier", "tirer 120 machines dans la liste des ventes"],
-  ["Une banque veut connaître la part de comptes à découvert, parmi ses 10000 comptes. Un logiciel tire 250 comptes au hasard dans la liste complète.", "les 10000 comptes de la banque", "les 250 comptes tirés", "les comptes de toutes les banques", 1, "oui : le tirage se fait dans la liste complète", "750 comptes", "retenir la part trouvée comme une estimation"],
-  ["Une auto-école veut connaître la distance moyenne parcourue pendant ses 6000 leçons de l'année. Elle en tire 180 au hasard dans le registre de l'année.", "les 6000 leçons de l'année", "les 180 leçons tirées", "les leçons de toutes les auto-écoles", 1, "oui : le tirage se fait dans tout le registre", "540 leçons", "retenir la moyenne trouvée comme une estimation"],
-  ["Une mairie veut connaître la part de foyers équipés d'un composteur, parmi les 15000 foyers de la commune. Elle tire 300 foyers au hasard dans son fichier et obtient toutes les réponses.", "les 15000 foyers de la commune", "les 300 foyers tirés", "tous les foyers du département", 1, "oui : le tirage se fait dans tout le fichier", "900 foyers", "retenir la part trouvée comme une estimation"]];
+  ["Une entreprise veut connaître le temps de trajet moyen de ses 3000 salariés. Elle interroge 200 personnes sur son parking, un matin.", "les 3000 salariés de l'entreprise", "les 200 personnes interrogées", "tous les salariés de la région", 0, "non : on n'a pas interrogé ceux qui viennent en train ou à vélo", "600 personnes sur le parking", "tirer 200 salariés dans la liste de tous les salariés"],
+  ["Une assurance a 20000 clients. Elle veut savoir quelle part de ses clients veut changer de contrat. Elle interroge 400 clients qui ont appelé pour se plaindre.", "les 20000 clients de l'assurance", "les 400 clients interrogés", "tous les habitants du pays", 0, "non : on n'a pas interrogé ceux qui ne se sont pas plaints", "1200 clients qui ont appelé pour se plaindre", "tirer 400 clients dans la liste complète"],
+  ["Un hôtel a vendu 8000 séjours cette année. Il veut savoir combien les clients dépensent en moyenne pendant un séjour. Il étudie 250 séjours du mois d'août.", "les 8000 séjours de l'année", "les 250 séjours étudiés", "les séjours de tous les hôtels de la ville", 0, "non : on n'a pas étudié les séjours des autres mois", "750 séjours du mois d'août", "tirer 250 séjours parmi ceux de toute l'année"],
+  ["Une entreprise a vendu 5000 machines à laver. Elle veut savoir combien de temps ces machines marchent en moyenne. Elle étudie 120 machines rapportées en panne par des clients.", "les 5000 machines vendues", "les 120 machines étudiées", "les machines de toutes les marques", 0, "non : on n'a pas étudié les machines qui marchent encore", "360 machines rapportées en panne", "tirer 120 machines dans la liste des ventes"],
+  ["Une banque a 10000 comptes. Elle veut savoir quelle part de ces comptes est à découvert. Un logiciel tire 250 comptes au hasard dans la liste complète.", "les 10000 comptes de la banque", "les 250 comptes tirés", "les comptes de toutes les banques", 1, "oui : le tirage se fait dans la liste complète", "750 comptes", "utiliser la part trouvée comme une estimation"],
+  ["Une auto-école a donné 6000 leçons cette année. Elle veut connaître la distance moyenne parcourue pendant une leçon. Elle en tire 180 au hasard dans la liste de toutes les leçons.", "les 6000 leçons de l'année", "les 180 leçons tirées", "les leçons de toutes les auto-écoles", 1, "oui : le tirage se fait dans la liste de toutes les leçons", "540 leçons", "utiliser la moyenne trouvée comme une estimation"],
+  ["Dans une ville, il y a 15000 logements. La mairie veut savoir dans quelle part des logements les habitants trient leurs déchets. Elle tire 300 logements au hasard dans la liste complète et obtient toutes les réponses.", "les 15000 logements de la ville", "les 300 logements tirés", "tous les logements du département", 1, "oui : le tirage se fait dans la liste complète", "900 logements", "utiliser la part trouvée comme une estimation"]];
 function tirerEnquete() {
   const [t, pop, ech, hors, bon, qui, plus, mieux] = choisir(ENQ), N = pop.match(/\d+/)[0], n = ech.match(/\d+/)[0], reste = +N - +n;
-  return {consigne: `${t} Peut-on se fier au résultat ?`, empile: true, depart: `\\text{Échantillon : }n=${n}`, brut: {val: bon, calc: /tire \d+|en tire/.test(t) ? 1 : 0, texte: true},
-    etapes: [pas("quelle est la population ?", [pop, "Oui : c'est l'ensemble que l'on veut connaître."], "De qui, ou de quoi, veut-on parler à la fin ?", [[ech, "C'est l'échantillon."], [hors, "L'étude ne porte pas sur un ensemble aussi grand."]], `\\text{Population : ${N} individus}`, "\\text{Qui ?}"),
-      pas("tous avaient-ils la même chance d'être choisis ?", [qui, bon ? "Oui : c'est ce qu'il faut vérifier en premier." : "Oui : l'échantillon est biaisé."], "Cherchez si une partie de la population ne peut pas être choisie.", bon ? [[`non : ${reste} individus n'ont pas été tirés`, "C'est normal. Chacun pouvait l'être."], ["non : il fallait choisir les cas les plus intéressants", "Choisir soi-même créerait un biais."]] : [[`oui : ${n} individus suffisent pour tout représenter`, "La taille ne dit pas comment on a choisi."], ["oui : on n'a écarté personne volontairement", "Même sans le vouloir, on a laissé de côté une partie de la population."]], bon ? "\\text{Tirage au hasard}" : "\\text{Échantillon biaisé}", "\\text{Tirage}"),
-      pas(`et si l'on étudiait trois fois plus d'individus de la même façon (${plus}) ?`, bon ? ["l'estimation serait plus précise, sans être exacte", "Oui : le hasard jouerait moins."] : ["l'estimation resterait faussée par le même défaut", "Oui : la taille ne corrige pas un biais."], "La taille réduit l'effet du hasard. Que fait-elle au biais ?", bon ? [["l'estimation serait exacte", "Il reste toujours un effet du hasard."], ["l'estimation serait moins précise", "C'est le contraire : plus de données, plus de précision."]] : [["l'estimation deviendrait fiable, grâce à la taille", "Les mêmes individus manqueraient toujours."], ["l'estimation serait exacte", "Le défaut du tirage ne disparaît pas."]], bon ? "\\text{Plus grand : plus précis}" : "\\text{Plus grand : toujours biaisé}", "\\text{Taille}")],
-    final: {question: "Que conseillez-vous ?", options: bon ? [{choix: mieux, v: "ok", r: "Oui."}, {choix: "refaire l'enquête avec des volontaires", v: "non", r: "Les volontaires peuvent être différents des autres."}, {choix: "annoncer le résultat comme la valeur exacte", v: "non", r: "Un échantillon donne une valeur approchée."}]
-      : [{choix: mieux.replace("tirer", "tirer au hasard"), v: "ok", r: "Oui."}, {choix: `étudier plutôt ${plus}`, v: "non", r: "Le biais resterait le même."}, {choix: "garder ce résultat, faute de mieux", v: "non", r: "Un échantillon biaisé peut conduire à une mauvaise décision."}]}, verif: bon ? "Le tirage au hasard permet de passer de l'échantillon à la population." : "On corrige d'abord la façon de choisir, puis on s'occupe de la taille."};
+  return {consigne: `${t} Peut-on faire confiance au résultat ?`, empile: true, depart: `\\text{Échantillon : }n=${n}`, brut: {val: bon, calc: /tire \d+|en tire/.test(t) ? 1 : 0, texte: true},
+    etapes: [pas("quelle est la population ?", [pop, "Oui : c'est l'ensemble que l'on veut connaître."], "La population, c'est l'ensemble que l'on veut connaître. Relisez le début de l'énoncé.", [[ech, "C'est l'échantillon, pas la population."], [hors, "C'est trop grand : l'énoncé ne parle pas de cet ensemble."]], `\\text{Population : ${N} individus}`, "\\text{Qui ?}"),
+      pas("dans la population, tous avaient-ils la même chance d'être choisis ?", [qui, bon ? "Oui : c'est ce qu'il faut vérifier en premier." : "Oui : l'échantillon est biaisé."], "Est-ce qu'il y a une partie de la population que l'on ne peut pas choisir ?", bon ? [[`non : ${reste} individus n'ont pas été tirés`, "C'est normal. Mais tous pouvaient être tirés, avec la même chance."], ["non : il fallait choisir les cas les plus intéressants", "Si on choisit soi-même, l'échantillon est biaisé."]] : [[`oui : avec ${n} individus, l'échantillon est assez grand`, "La taille ne suffit pas. Il faut regarder comment on a choisi les individus."], ["oui : on n'a pas fait exprès d'oublier quelqu'un", "Même sans faire exprès, on a oublié une partie de la population."]], bon ? "\\text{Tirage au hasard}" : "\\text{Échantillon biaisé}", "\\text{Tirage}"),
+      pas(`que se passe-t-il si on étudie trois fois plus d'individus, choisis de la même façon (${plus}) ?`, bon ? ["l'estimation est plus précise, mais pas exacte", "Oui : l'effet du hasard est plus petit."] : ["l'estimation est encore fausse, à cause du biais", "Oui : un grand échantillon ne corrige pas un biais."], "Avec un grand échantillon, l'effet du hasard est plus petit. Mais est-ce que cela corrige un biais ?", bon ? [["l'estimation est exacte", "Il y a toujours un effet du hasard."], ["l'estimation est moins précise", "C'est le contraire : avec plus de données, l'estimation est plus précise."]] : [["l'estimation est bonne, car l'échantillon est grand", "On oublie toujours la même partie de la population."], ["l'estimation est exacte", "L'échantillon est toujours mal choisi."]], bon ? "\\text{Plus grand : plus précis}" : "\\text{Plus grand : toujours biaisé}", "\\text{Taille}")],
+    final: {question: "Que conseillez-vous de faire ?", options: bon ? [{choix: mieux, v: "ok", r: "Oui."}, {choix: "refaire l'enquête avec des volontaires", v: "non", r: "Les volontaires sont peut-être différents des autres : l'échantillon serait biaisé."}, {choix: "dire que le résultat est la valeur exacte", v: "non", r: "Avec un échantillon, on a seulement une valeur approchée."}]
+      : [{choix: mieux.replace("tirer", "tirer au hasard"), v: "ok", r: "Oui."}, {choix: `étudier plutôt ${plus}`, v: "non", r: "Le biais serait toujours là."}, {choix: "garder ce résultat, car on n'a rien d'autre", v: "non", r: "Avec un échantillon biaisé, on risque de prendre une mauvaise décision."}]}, verif: bon ? "L'échantillon est tiré au hasard, donc on peut l'utiliser pour parler de la population." : "Il faut d'abord bien choisir les individus. On s'occupe de la taille après."};
 }
-const DON = [["interventions d'un dépanneur", "la durée", "minutes", 20, 60], ["paniers vendus par une ferme", "le poids", "kg", 8, 16], ["chambres d'un hôtel", "le prix d'une nuit", "euros", 60, 120], ["dossiers d'un cabinet comptable", "le temps passé", "heures", 9, 25]];
+const DON = [["interventions d'un dépanneur", "la durée", "minutes", 20, 60], ["paniers vendus par une ferme", "le poids", "kg", 8, 16], ["chambres d'un hôtel", "le prix d'une nuit", "euros", 60, 120], ["dossiers d'un cabinet comptable", "le temps de travail", "heures", 9, 25]];
 function donneesS(m) { // valeurs entières, moyenne m, écart-type corrigé entier
   for (;;) { const n = choisir([5, 6, 9, 10]), e = Array.from({length: n - 1}, () => alea(-6, 6)); e.push(-somme(e)); const Q = somme(e.map(v => v * v)), s = Math.sqrt(Q / (n - 1)); if (Math.abs(e[n - 1]) <= 7 && s >= 2 && Number.isInteger(s)) return {n, x: trie(e.map(v => m + v)), Q, s}; }
 }
 function tirerEstim() {
   const [quoi, v, u, a, b] = choisir(DON), m = alea(a, b), {n, x, Q, s} = donneesS(m), T = n * m, val = s / Math.sqrt(n), les = quoi.split(" ")[0], tous = les === "paniers" || les === "dossiers" ? "tous" : "toutes";
-  return {consigne: `On tire au hasard ${n} ${quoi}. On relève ${v}, en ${u} : ${x.join(", ")}. Estimez la moyenne et l'écart-type pour ${tous} les ${les}, puis donnez l'erreur-type de la moyenne.`, empile: true, depart: `n=${n}\\qquad\\textstyle\\sum x_i=${T}`, brut: {val, calc: sdc(x) / Math.sqrt(x.length)},
-    etapes: [pas(`comment estimer la moyenne $\\mu$ pour ${tous} les ${les} ?`, [`$\\bar x=\\frac{${T}}{${n}}=${m}$`, "Oui : la moyenne de l'échantillon."], "On calcule la moyenne des valeurs tirées.", [[`$\\bar x=\\frac{${T}}{${n - 1}}${eg2(T / (n - 1))}$`, "Le diviseur $n-1$ sert pour l'écart-type, pas pour la moyenne."], [`on ne peut pas, sans étudier ${tous} les ${les}`, "On ne peut pas la connaître exactement, mais on peut l'estimer."]], `\\bar x=${m}`, "\\text{Moyenne}"),
-      pas(`la somme des carrés des écarts à $\\bar x$ vaut ${Q}. Comment estimer $\\sigma$ ?`, [`$\\sqrt{\\frac{${Q}}{${n - 1}}}$`, `Oui : le diviseur est $n-1=${n - 1}$.`], "On veut l'écart-type de la population, pas celui de l'échantillon.", [[`$\\sqrt{\\frac{${Q}}{${n}}}$`, "C'est $\\sigma_x$ : il décrit seulement l'échantillon."], [`$\\frac{${Q}}{${n - 1}}$`, "C'est une variance : il manque la racine carrée."]], `s=\\sqrt{\\frac{${Q}}{${n - 1}}}=${s}`, "\\text{Écart-type}"),
-      pas("comment mesurer la précision de $\\bar x$ ?", [`$\\frac{${s}}{\\sqrt{${n}}}$`, "Oui : c'est l'erreur-type."], "Plus $n$ est grand, plus la moyenne est précise. Mais $n$ est sous une racine.", [[`$\\frac{${s}}{${n}}$`, "On divise par $\\sqrt n$, pas par $n$."], [`$${s}$`, `C'est $s$ : il mesure la variation d'une valeur à l'autre, pas celle de la moyenne.`]], `\\frac s{\\sqrt n}=\\frac{${s}}{\\sqrt{${n}}}`, "\\text{Erreur-type}")],
-    final: {question: `Que vaut l'erreur-type, en ${u}${exactA(val, 2) ? "" : ", au centième"} ?`, options: choixP(val, [[s / n, "On divise par $\\sqrt n$."], [Math.sqrt(Q / n / n), "Utilisez $s$, pas $\\sigma_x$."], [s * Math.sqrt(n), "On divise, on ne multiplie pas."]], 2, ` ${u}`).map(o => ({...o, choix: o.choix.replace(/^(\$[01](?:\{,\}\d+)?\$ [a-z]+)s$/, "$1")}))}, verif: `$s=${s}$ : variation d'une valeur à l'autre. $\\frac s{\\sqrt n}${eg2(val)}$ : variation de la moyenne d'un échantillon à l'autre.`};
+  return {consigne: `On tire au hasard ${n} ${quoi}. On note ${v}, en ${u} : ${x.join(", ")}. Estimez la moyenne et l'écart-type pour ${tous} les ${les}. Puis calculez l'erreur-type de la moyenne.`, empile: true, depart: `n=${n}\\qquad\\textstyle\\sum x_i=${T}`, brut: {val, calc: sdc(x) / Math.sqrt(x.length)},
+    etapes: [pas(`comment estimer la moyenne $\\mu$ pour ${tous} les ${les} ?`, [`$\\bar x=\\frac{${T}}{${n}}=${m}$`, "Oui : on prend la moyenne de l'échantillon."], "Calculez la moyenne des valeurs tirées.", [[`$\\bar x=\\frac{${T}}{${n - 1}}${eg2(T / (n - 1))}$`, "On divise par $n-1$ pour l'écart-type, pas pour la moyenne."], [`on ne peut pas : il faut étudier ${tous} les ${les}`, "On ne peut pas connaître la moyenne exacte, mais on peut faire une estimation."]], `\\bar x=${m}`, "\\text{Moyenne}"),
+      pas(`la somme des carrés des écarts à $\\bar x$ est ${Q}. Comment estimer $\\sigma$ ?`, [`$\\sqrt{\\frac{${Q}}{${n - 1}}}$`, `Oui : on divise par $n-1=${n - 1}$.`], "On veut l'écart-type de la population, pas celui de l'échantillon.", [[`$\\sqrt{\\frac{${Q}}{${n}}}$`, "C'est $\\sigma_x$ : il décrit seulement l'échantillon."], [`$\\frac{${Q}}{${n - 1}}$`, "C'est la variance : il faut encore prendre la racine carrée."]], `s=\\sqrt{\\frac{${Q}}{${n - 1}}}=${s}`, "\\text{Écart-type}"),
+      pas("comment mesurer la précision de $\\bar x$ ?", [`$\\frac{${s}}{\\sqrt{${n}}}$`, "Oui : c'est l'erreur-type."], "Utilisez l'erreur-type : on divise $s$ par la racine carrée de $n$.", [[`$\\frac{${s}}{${n}}$`, "Il faut diviser par $\\sqrt n$, pas par $n$."], [`$${s}$`, `C'est $s$ : ce nombre mesure de combien les valeurs changent, pas de combien la moyenne change.`]], `\\frac s{\\sqrt n}=\\frac{${s}}{\\sqrt{${n}}}`, "\\text{Erreur-type}")],
+    final: {question: `Que vaut l'erreur-type, en ${u}${exactA(val, 2) ? "" : ", au centième"} ?`, options: choixP(val, [[s / n, "Il faut diviser par $\\sqrt n$, pas par $n$."], [Math.sqrt(Q / n / n), "Il faut utiliser $s$, pas $\\sigma_x$."], [s * Math.sqrt(n), "Il faut diviser par $\\sqrt n$, pas multiplier."]], 2, ` ${u}`).map(o => ({...o, choix: o.choix.replace(/^(\$[01](?:\{,\}\d+)?\$ [a-z]+)s$/, "$1")}))}, verif: `$s=${s}$ mesure de combien les valeurs changent entre elles. $\\frac s{\\sqrt n}${eg2(val)}$ mesure de combien la moyenne change d'un échantillon à l'autre.`};
 }
 guide(() => Math.random() < .5 ? tirerEnquete() : tirerEstim(), "les exercices 1 et 2 de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const n = choisir([5, 6, 8, 10, 12]), s = alea(2, 9), Q = (n - 1) * s * s; return qNum({enonce: `On tire ${n} trajets au hasard et on relève leur durée, en minutes. La somme des carrés des écarts à $\\bar x$ vaut ${Q}. À combien de minutes estime-t-on l'écart-type des durées de tous les trajets ?`, juste: s, calcul: Math.exp(Math.log(Q / (n - 1)) / 2), d: 2, faux: [[Math.sqrt(Q / n), "C'est $\\sigma_x$, qui décrit seulement l'échantillon. Le diviseur est $n-1$."], [s * s, "C'est la variance : il manque la racine carrée."], [Math.sqrt(Q), "Il faut d'abord diviser par $n-1$."]], corr: `<p>$s=\\sqrt{\\frac{${Q}}{${n - 1}}}=${s}$.</p>`}); },
-  () => { const n = choisir([10, 17, 26, 37]), x = alea(8, 24) / 2; return qNum({enonce: `On relève l'âge de ${n} clients tirés au hasard. La calculatrice donne $\\sigma_x=${p4(x)}$ ans. Que vaut l'écart-type corrigé $s$, en années ?`, juste: x * Math.sqrt(n / (n - 1)), calcul: Math.sqrt(x * x * n / (n - 1)), d: 2, faux: [[x * Math.sqrt((n - 1) / n), "$s$ est plus grand que $\\sigma_x$ : la fraction est inversée."], [x, "C'est $\\sigma_x$, sans correction."], [x * n / (n - 1), "Il manque la racine carrée sur la fraction."]], corr: `<p>$s=\\sigma_x\\sqrt{\\frac n{n-1}}=${p4(x)}\\times\\sqrt{\\frac{${n}}{${n - 1}}}${eg2(x * Math.sqrt(n / (n - 1)))}$.</p>`}); },
-  () => { const n = choisir([40, 50, 80, 125, 200]), q = choisir([12, 18, 24, 30, 36, 42, 64, 70]), k = Math.round(n * q / 100); return qNum({enonce: `Sur ${n} contrats tirés au hasard, ${k} ont été signés en ligne. À combien estime-t-on la proportion de contrats signés en ligne ?`, juste: k / n, calcul: 1 - (n - k) / n, d: 3, faux: [[1 - k / n, "C'est la proportion des autres contrats."], [k / (n - 1), "Le diviseur $n-1$ sert pour l'écart-type, pas pour une proportion."], [k / 100, "On divise par la taille de l'échantillon."]], corr: `<p>$\\hat p=\\frac{${k}}{${n}}${eg3(k / n)}$.</p>`}); },
-  () => { const r = choisir([4, 5, 8, 10]), s = r * alea(2, 9) / 2; return qNum({enonce: `Pour ${r * r} achats tirés au hasard, $s=${p4(s)}$ €. Quelle est l'erreur-type de la moyenne $\\bar x$ ?`, juste: s / r, calcul: Math.sqrt(s * s / (r * r)), ecrire: v => `$${euT(v)}$ €`, faux: [[s / r / r, "On divise par $\\sqrt n$, pas par $n$."], [s, "C'est la variation d'un achat à l'autre, pas la précision de la moyenne."], [s * r, "On divise, on ne multiplie pas."]], corr: `<p>$\\frac{${p4(s)}}{\\sqrt{${r * r}}}=\\frac{${p4(s)}}{${r}}${egE(s / r)}$ €.</p>`}); },
-  () => { const k = choisir([2, 3]), n = choisir([20, 25, 40]), e = k * choisir([.4, .6, 1.2, 1.5, 2]); return qNum({enonce: `Avec ${n} dossiers, l'erreur-type est de ${fr(e)} jour${e >= 2 ? "s" : ""}. On suppose que $s$ ne change pas. Que devient-elle avec ${n * k * k} dossiers ?`, juste: e / k, calcul: e * Math.sqrt(n) / Math.sqrt(n * k * k), ecrire: v => `$${p4(v, 3)}$ jour${v >= 2 ? "s" : ""}`, faux: [[e / k / k, `La taille est multipliée par ${k * k}, mais on divise par $\\sqrt{${k * k}}=${k}$.`], [e * k, "Plus de données donnent plus de précision."], [e, "La précision s'améliore quand $n$ augmente."]], corr: `<p>$n$ est multiplié par ${k * k}, donc l'erreur-type est divisée par $\\sqrt{${k * k}}=${k}$ : $\\frac{${p4(e)}}{${k}}=${p4(e / k)}$ jour${e / k >= 2 ? "s" : ""}.</p>`}); },
-  () => { const a = choisir([68, 72, 76]), b = choisir([44, 48, 52]); return qTexte(`Une radio demande à ses auditeurs de donner leur avis : 5000 répondent, et ${a} % sont contre un péage urbain. Un institut interroge 400 habitants tirés au hasard : ${b} % sont contre. Quelle estimation retenir pour tous les habitants ?`, `${b} %, car les 400 habitants ont été tirés au hasard`, [[`${a} %, car 5000 réponses sont plus sûres que 400`, "La taille ne corrige pas un biais : seuls des volontaires ont répondu."], [`${(a + b) / 2} %, car c'est la moyenne des deux résultats`, "On mélangerait un bon échantillon et un échantillon biaisé."], ["aucune, car les deux résultats se contredisent", "L'écart s'explique : l'enquête de la radio est biaisée."]], "<p>Les auditeurs qui répondent ne représentent pas tous les habitants. Le tirage au hasard compte plus que la taille.</p>"); },
-  () => { const n = 10 * alea(5, 20), N = 1000 * alea(5, 30), m = alea(40, 90); return qTexte(`Une entreprise a émis ${N} factures. Elle en tire ${n} au hasard : leur montant moyen est de ${m} €. Quelle phrase est juste ?`, `$\\bar x=${m}$ € est une estimation de $\\mu$`, [[`$\\mu=${m}$ € est la moyenne de l'échantillon`, "$\\mu$ désigne la moyenne de toutes les factures."], [`$\\mu=${m}$ € est la moyenne de toutes les factures`, "On ne connaît que la moyenne des factures tirées."], [`$\\hat p=${m}$ € est une estimation de $p$`, "$\\hat p$ et $p$ sont des proportions, pas des montants."]], `<p>$\\mu$ est la moyenne des ${N} factures. Elle reste inconnue, et $\\bar x$ en est une valeur approchée.</p>`); },
-  () => { const [qui, quoi, A, B, C, D] = choisir([["Une mutuelle", "la part de ses adhérents qui portent des lunettes", "300 adhérents tirés dans le fichier complet", "2000 adhérents qui répondent à un message", "1000 adhérents venus en agence ce mois-ci", "800 clients d'un magasin d'optique"], ["Un réseau de bus", "la part de ses abonnés qui voyagent le week-end", "250 abonnés tirés dans la liste complète", "1500 abonnés interrogés dans un bus le samedi", "900 abonnés qui répondent sur le site", "700 abonnés interrogés à 8 heures un lundi"]]); return qTexte(`${qui} veut connaître ${quoi}. Quel échantillon choisir ?`, A, [[B, "Il est plus grand, mais certaines personnes y ont plus de chances d'être choisies."], [C, "Les absents peuvent être différents des présents."], [D, "Ce lieu ou ce moment attire des personnes particulières."]], "<p>Dans la liste complète, chacun a la même chance d'être tiré.</p>"); },
+  () => { const n = choisir([5, 6, 8, 10, 12]), s = alea(2, 9), Q = (n - 1) * s * s; return qNum({enonce: `On tire ${n} trajets au hasard et on note leur durée, en minutes. La somme des carrés des écarts à $\\bar x$ est ${Q}. Quelle est l'estimation de l'écart-type pour tous les trajets, en minutes ?`, juste: s, calcul: Math.exp(Math.log(Q / (n - 1)) / 2), d: 2, faux: [[Math.sqrt(Q / n), "C'est $\\sigma_x$, qui décrit seulement l'échantillon. Pour estimer, il faut diviser par $n-1$."], [s * s, "C'est la variance : il faut encore prendre la racine carrée."], [Math.sqrt(Q), "Il faut d'abord diviser par $n-1$."]], corr: `<p>$s=\\sqrt{\\frac{${Q}}{${n - 1}}}=${s}$.</p>`}); },
+  () => { const n = choisir([10, 17, 26, 37]), x = alea(8, 24) / 2; return qNum({enonce: `On tire ${n} clients au hasard et on note leur âge. La calculatrice donne $\\sigma_x=${p4(x)}$ ans. Quel est l'écart-type corrigé $s$, en années ?`, juste: x * Math.sqrt(n / (n - 1)), calcul: Math.sqrt(x * x * n / (n - 1)), d: 2, faux: [[x * Math.sqrt((n - 1) / n), "Vous avez inversé la fraction : $s$ doit être plus grand que $\\sigma_x$."], [x, "C'est $\\sigma_x$. Il faut encore le corriger."], [x * n / (n - 1), "Il faut prendre la racine carrée de la fraction."]], corr: `<p>$s=\\sigma_x\\sqrt{\\frac n{n-1}}=${p4(x)}\\times\\sqrt{\\frac{${n}}{${n - 1}}}${eg2(x * Math.sqrt(n / (n - 1)))}$.</p>`}); },
+  () => { const n = choisir([40, 50, 80, 125, 200]), q = choisir([12, 18, 24, 30, 36, 42, 64, 70]), k = Math.round(n * q / 100); return qNum({enonce: `Sur ${n} contrats tirés au hasard, ${k} ont été signés en ligne. Quelle est l'estimation de la proportion de contrats signés en ligne, parmi tous les contrats ?`, juste: k / n, calcul: 1 - (n - k) / n, d: 3, faux: [[1 - k / n, "C'est la proportion de contrats qui ne sont pas signés en ligne."], [k / (n - 1), "On divise par $n-1$ pour l'écart-type, pas pour une proportion."], [k / 100, "Il faut diviser par la taille de l'échantillon, pas par 100."]], corr: `<p>$\\hat p=\\frac{${k}}{${n}}${eg3(k / n)}$.</p>`}); },
+  () => { const r = choisir([4, 5, 8, 10]), s = r * alea(2, 9) / 2; return qNum({enonce: `On tire ${r * r} achats au hasard. L'écart-type corrigé de leurs montants est $s=${p4(s)}$ €. Quelle est l'erreur-type de la moyenne $\\bar x$ ?`, juste: s / r, calcul: Math.sqrt(s * s / (r * r)), ecrire: v => `$${euT(v)}$ €`, faux: [[s / r / r, "Il faut diviser par $\\sqrt n$, pas par $n$."], [s, "C'est $s$ : ce nombre mesure de combien les montants changent, pas de combien la moyenne change."], [s * r, "Il faut diviser par $\\sqrt n$, pas multiplier."]], corr: `<p>$\\frac{${p4(s)}}{\\sqrt{${r * r}}}=\\frac{${p4(s)}}{${r}}${egE(s / r)}$ €.</p>`}); },
+  () => { const k = choisir([2, 3]), n = choisir([20, 25, 40]), e = k * choisir([.4, .6, 1.2, 1.5, 2]); return qNum({enonce: `On étudie le temps de traitement de ${n} dossiers tirés au hasard. L'erreur-type est de ${fr(e)} jour${e >= 2 ? "s" : ""}. On tire maintenant ${n * k * k} dossiers et $s$ ne change pas. Quelle est la nouvelle erreur-type ?`, juste: e / k, calcul: e * Math.sqrt(n) / Math.sqrt(n * k * k), ecrire: v => `$${p4(v, 3)}$ jour${v >= 2 ? "s" : ""}`, faux: [[e / k / k, `La taille est multipliée par ${k * k}, mais l'erreur-type est divisée par $\\sqrt{${k * k}}=${k}$.`], [e * k, "C'est le contraire : avec plus de dossiers, l'erreur-type est plus petite."], [e, "L'erreur-type change : elle est plus petite quand $n$ est plus grand."]], corr: `<p>$n$ est multiplié par ${k * k}, donc l'erreur-type est divisée par $\\sqrt{${k * k}}=${k}$ : $\\frac{${p4(e)}}{${k}}=${p4(e / k)}$ jour${e / k >= 2 ? "s" : ""}.</p>`}); },
+  () => { const a = choisir([68, 72, 76]), b = choisir([44, 48, 52]); return qTexte(`Une ville veut faire payer les voitures qui entrent dans le centre. Une radio demande l'avis de ses auditeurs : 5000 personnes répondent, et ${a} % sont contre. Un institut de sondage interroge 400 habitants tirés au hasard : ${b} % sont contre. Quelle estimation faut-il choisir pour tous les habitants ?`, `${b} %, car les 400 habitants ont été tirés au hasard`, [[`${a} %, car 5000 réponses sont plus sûres que 400`, "À la radio, seulement des volontaires ont répondu. Un grand échantillon ne corrige pas ce biais."], [`${(a + b) / 2} %, car c'est la moyenne des deux résultats`, "On mélange alors un bon échantillon et un échantillon biaisé."], ["aucune, car les deux résultats sont trop différents", "C'est normal que les résultats soient différents : l'enquête de la radio est biaisée."]], "<p>Les auditeurs qui répondent ne représentent pas tous les habitants. Il est plus important de tirer au hasard que d'avoir un grand échantillon.</p>"); },
+  () => { const n = 10 * alea(5, 20), N = 1000 * alea(5, 30), m = alea(40, 90); return qTexte(`Une entreprise a envoyé ${N} factures à ses clients. Elle tire ${n} factures au hasard. Leur montant moyen est de ${m} €. Quelle phrase est juste ?`, `$\\bar x=${m}$ € est une estimation de $\\mu$`, [[`$\\mu=${m}$ € est la moyenne de l'échantillon`, "$\\mu$ est la moyenne de toutes les factures, pas de l'échantillon."], [`$\\mu=${m}$ € est la moyenne de toutes les factures`, "On connaît seulement la moyenne des factures tirées."], [`$\\hat p=${m}$ € est une estimation de $p$`, "$\\hat p$ et $p$ sont des proportions, pas des montants."]], `<p>$\\mu$ est la moyenne des ${N} factures. On ne la connaît pas, mais $\\bar x$ est une valeur approchée de $\\mu$.</p>`); },
+  () => { const [qui, quoi, A, B, C, D] = choisir([["Une mutuelle", "quelle part de ses clients porte des lunettes", "300 clients tirés dans la liste complète", "2000 clients qui répondent à un message", "1000 clients venus en agence ce mois-ci", "800 clients d'un magasin de lunettes"], ["Une société de bus", "quelle part de ses abonnés voyage le week-end", "250 abonnés tirés dans la liste complète", "1500 abonnés interrogés dans un bus le samedi", "900 abonnés qui répondent sur son site internet", "700 abonnés interrogés à 8 heures un lundi"]]); return qTexte(`${qui} veut savoir ${quoi}. Quel échantillon faut-il choisir ?`, A, [[B, "L'échantillon est plus grand, mais certaines personnes ont plus de chances que les autres d'être choisies."], [C, "Les personnes qui ne sont pas dans cet échantillon sont peut-être différentes."], [D, "Dans ce lieu ou à ce moment, on ne trouve pas tous les types de personnes."]], "<p>Quand on tire au hasard dans la liste complète, tout le monde a la même chance d'être choisi.</p>"); },
 ]);
 
 demarrerD({nombres: () => { const R = [13, 15, 16, 18, 18, 19, 20, 20, 23], m = moy(R); return [["part de satisfaits sur le site", (CANT.oui + AILL.oui) / (CANT.n + AILL.n), .5], ["part à la cantine", CANT.oui / CANT.n, .75], ["salariés du site", CANT.n + AILL.n, 600],

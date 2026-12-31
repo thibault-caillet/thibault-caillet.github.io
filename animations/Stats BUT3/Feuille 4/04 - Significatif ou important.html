@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 4 · Notion 4 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>Significatif ou important&nbsp;?</h1>
-  <p class="chapeau">«&nbsp;La différence est significative.&nbsp;» En statistique, cela veut seulement dire que le hasard l'explique mal. Elle peut être minuscule. Avant d'agir, il faut regarder sa taille.</p>
+  <p class="chapeau">En statistique, «&nbsp;la différence est significative&nbsp;» veut seulement dire que le hasard explique mal cette différence. Mais une différence significative peut être très petite. Avant de prendre une décision, il faut regarder si la différence est grande ou petite.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Trois secondes de gagnées</h2>
-<p>Un centre d'appels teste un nouveau logiciel sur 10 000 appels. La durée moyenne baisse de 3 secondes. Le test est très significatif. Le logiciel coûte 200 000&nbsp;€.</p>
+<h2>Les appels durent 3 secondes de moins</h2>
+<p>Un centre d'appels essaie un nouveau logiciel pendant 10 000 appels. Avec ce logiciel, un appel dure en moyenne 3 secondes de moins. On fait un test&nbsp;: la baisse est très significative. Le logiciel coûte 200 000&nbsp;€.</p>
 <div class="qcm">
-  <p class="question">Faut-il l'acheter&nbsp;?</p>
+  <p class="question">Faut-il acheter ce logiciel&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Le test dit que l'écart existe. Il ne dit pas qu'il est utile."><span>il faut d'abord se demander si 3 secondes changent quelque chose pour l'entreprise</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Le test dit que la baisse n'est sans doute pas due au hasard. Il ne dit pas si cette baisse est utile à l'entreprise."><span>il faut d'abord se demander si gagner 3 secondes est utile à l'entreprise</span></button>
     <button type="button" data-v="non" data-r="«&nbsp;Significatif&nbsp;» ne veut pas dire «&nbsp;important&nbsp;»."><span>oui&nbsp;: le résultat est significatif</span></button>
-    <button type="button" data-v="non" data-r="Le test a bien détecté un vrai écart, mais petit."><span>non&nbsp;: le test est faux</span></button>
+    <button type="button" data-v="non" data-r="Non, le test n'est pas faux. Il montre une baisse, mais cette baisse est petite."><span>non&nbsp;: le test est faux</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>L'intervalle se resserre</h2>
-<p>Un écart est jugé important à partir de 20 secondes. La zone grise contient les écarts trop petits pour compter. L'écart-type est de 30 secondes. Changez la taille de l'échantillon.</p>
+<h2>Avec plus d'appels, l'intervalle devient plus petit</h2>
+<p>Pour l'entreprise, un écart est important à partir de 20 secondes. La zone grise montre les écarts trop petits pour l'entreprise. L'écart-type est de 30 secondes. Avec le curseur, changez le nombre d'appels.</p>
 <div class="scene">
 <div class="puces" id="p-ec"><button type="button">écart observé&nbsp;: 3 s</button><button type="button">écart observé&nbsp;: 25 s</button></div>
 <svg class="graphe" id="g-im" role="img" aria-label="Intervalle de confiance de l'écart"></svg>
@@ -456,18 +456,18 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="curseur"><label for="r-im">Nombre d'appels</label><input id="r-im" type="range" min="0" max="5" step="1" value="0"><b id="v-r-im"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">L'écart de 3 secondes devient significatif à partir de 400 appels. Est-il devenu plus grand&nbsp;?</p>
+  <p class="question">Choisissez l'écart de 3 secondes. Il devient significatif quand on a 400 appels. Est-ce que l'écart est devenu plus grand&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. L'erreur-type diminue. L'écart, lui, ne change pas."><span>non&nbsp;: il est le même, mais on le mesure mieux</span></button>
-    <button type="button" data-v="non" data-r="L'intervalle reste loin de 20 secondes."><span>oui&nbsp;: il dépasse maintenant 20 secondes</span></button>
-    <button type="button" data-v="bof" data-r="La statistique augmente parce que l'erreur-type diminue."><span>oui&nbsp;: la statistique a augmenté</span></button>
+    <button type="button" data-v="ok" data-r="Oui. L'écart ne change pas. Mais avec plus d'appels, l'erreur-type est plus petite."><span>non&nbsp;: l'écart est le même, mais on le mesure mieux</span></button>
+    <button type="button" data-v="non" data-r="Non. L'écart est toujours de 3 secondes, et tout l'intervalle est loin de 20 secondes."><span>oui&nbsp;: l'écart est maintenant plus grand que 20 secondes</span></button>
+    <button type="button" data-v="bof" data-r="C'est vrai, la statistique de test a augmenté. Mais c'est parce que l'erreur-type a diminué. L'écart n'a pas changé."><span>oui&nbsp;: la statistique de test a augmenté</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Significatif</strong>&nbsp;: 0 est en dehors de l'intervalle de l'écart <span class="m">\mu-\mu_0\text{.}</span></p>
-<p><strong>Important</strong>&nbsp;: les valeurs de l'intervalle dépassent un seuil fixé par l'entreprise.</p>
-<p>L'intervalle de confiance de l'écart répond aux deux questions.</p>
+<p>L'écart est <strong>significatif</strong> si 0 est en dehors de l'intervalle de l'écart <span class="m">\mu-\mu_0\text{.}</span></p>
+<p>L'écart est <strong>important</strong> si toutes les valeurs de l'intervalle dépassent une limite. C'est l'entreprise qui choisit cette limite.</p>
+<p>Avec l'intervalle de confiance de l'écart, on peut répondre aux deux questions.</p>
 </div>
 </section>
 
@@ -476,24 +476,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>Deux questions, dans l'ordre</h2>
 <div class="encadre">
 <ol>
-<li>Fixer à l'avance l'écart qui compte pour l'entreprise.</li>
-<li>Construire l'intervalle de <span class="m">\mu\text{,}</span> puis soustraire <span class="m">\mu_0</span> aux deux bornes&nbsp;: c'est l'intervalle de l'écart.</li>
-<li>0 est-il dedans&nbsp;? Si oui, l'écart n'est pas significatif.</li>
-<li>Comparer les bornes à l'écart qui compte. Conclure sur les deux points.</li>
+<li>Avant l'étude, choisir la limite&nbsp;: à partir de quelle valeur un écart est-il important pour l'entreprise&nbsp;?</li>
+<li>Calculer l'intervalle de confiance de <span class="m">\mu\text{.}</span> Puis retirer <span class="m">\mu_0</span> aux deux bornes&nbsp;: on obtient l'intervalle de l'écart.</li>
+<li>Regarder si 0 est dans l'intervalle de l'écart. Si oui, l'écart n'est pas significatif.</li>
+<li>Comparer les bornes à la limite de l'entreprise. Puis conclure&nbsp;: l'écart est-il significatif&nbsp;? Est-il important&nbsp;?</li>
 </ol>
 </div>
 <h3>Exemple 1 · Un temps de livraison (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Le temps moyen était de 48 minutes. Sur 900 livraisons récentes, l'intervalle à 95&nbsp;% de <span class="m">\mu</span> est <span class="m">[46{,}4\,;\,47{,}2]\text{.}</span> L'entreprise ne s'intéresse qu'aux écarts d'au moins 5 minutes.</p>
+<p>Avant, une livraison durait en moyenne 48 minutes. L'entreprise a changé son organisation. Elle mesure la durée de 900 livraisons récentes. L'intervalle de confiance à 95&nbsp;% de la nouvelle moyenne <span class="m">\mu</span> est <span class="m">[46{,}4\,;\,47{,}2]\text{.}</span> Pour l'entreprise, un écart est important à partir de 5 minutes.</p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Quel est l'intervalle de l'écart <span class="m">\mu-48</span>&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: on retire 48 aux deux bornes."><span><span class="m">[-1{,}6\,;\,-0{,}8]</span></span></button>
-    <button type="button" data-v="non" data-r="Les temps ont baissé&nbsp;: l'écart est négatif."><span><span class="m">[0{,}8\,;\,1{,}6]</span></span></button>
-    <button type="button" data-v="non" data-r="C'est l'intervalle de $\mu\text{.}$"><span><span class="m">[46{,}4\,;\,47{,}2]</span></span></button>
+    <button type="button" data-v="non" data-r="Il y a une erreur de signe. Les livraisons durent moins longtemps qu'avant&nbsp;: l'écart est négatif."><span><span class="m">[0{,}8\,;\,1{,}6]</span></span></button>
+    <button type="button" data-v="non" data-r="C'est l'intervalle de $\mu\text{.}$ Il faut encore retirer 48 aux deux bornes."><span><span class="m">[46{,}4\,;\,47{,}2]</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -503,19 +503,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
   <p class="question">L'écart est-il significatif au seuil de 5&nbsp;%&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui."><span>oui&nbsp;: 0 n'est pas dans l'intervalle</span></button>
-    <button type="button" data-v="non" data-r="La taille ne décide pas de la signification."><span>non&nbsp;: l'écart est petit</span></button>
-    <button type="button" data-v="non" data-r="Une baisse peut être significative."><span>non&nbsp;: l'intervalle est négatif</span></button>
+    <button type="button" data-v="non" data-r="Un petit écart peut être significatif. Il faut regarder si 0 est dans l'intervalle."><span>non&nbsp;: l'écart est petit</span></button>
+    <button type="button" data-v="non" data-r="Les nombres négatifs montrent une baisse. Une baisse peut être significative."><span>non&nbsp;: les deux bornes sont négatives</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Est-il important pour l'entreprise&nbsp;?</p>
+  <p class="question">L'écart est-il important pour l'entreprise&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. L'écart est réel, mais négligeable."><span>non&nbsp;: la baisse est de 1,6 minute au plus, loin des 5 minutes</span></button>
-    <button type="button" data-v="non" data-r="Ce sont deux questions différentes."><span>oui&nbsp;: il est significatif</span></button>
-    <button type="button" data-v="non" data-r="Toutes les valeurs plausibles sont sous 5 minutes."><span>on ne peut pas savoir</span></button>
+    <button type="button" data-v="ok" data-r="Oui. L'écart est significatif, mais il est trop petit pour l'entreprise."><span>non&nbsp;: la baisse est au maximum de 1,6 minute, c'est loin de 5 minutes</span></button>
+    <button type="button" data-v="non" data-r="Non. Un écart peut être significatif sans être important&nbsp;: ce sont deux questions différentes."><span>oui&nbsp;: l'écart est significatif</span></button>
+    <button type="button" data-v="non" data-r="Si, on peut le savoir. Toutes les baisses plausibles sont plus petites que 5 minutes."><span>on ne peut pas savoir</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -525,30 +525,30 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h3>Exemple 2 · Un petit échantillon (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un nouveau rayonnage est testé dans 9 magasins. La hausse moyenne des ventes est de 40&nbsp;€ par jour, avec un intervalle à 95&nbsp;% de <span class="m">[-10\,;\,90]\text{.}</span> Une hausse de 30&nbsp;€ serait déjà intéressante.</p>
+<p>Une entreprise essaie de nouvelles étagères dans 9 magasins. Dans ces magasins, les ventes augmentent en moyenne de 40&nbsp;€ par jour. L'intervalle de confiance à 95&nbsp;% de cette hausse est <span class="m">[-10\,;\,90]\text{.}</span> Pour l'entreprise, une hausse est importante à partir de 30&nbsp;€ par jour.</p>
 <div class="qcm">
   <p class="question">Que peut-on dire&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui. Il faut plus de données avant de décider."><span>la hausse n'est pas significative, mais une hausse importante reste possible</span></button>
-    <button type="button" data-v="non" data-r="0 est dans l'intervalle&nbsp;: on ne sait même pas s'il y a une hausse."><span>la hausse est importante&nbsp;: 40 dépasse 30</span></button>
-    <button type="button" data-v="non" data-r="Une hausse de 80&nbsp;€ reste plausible."><span>le rayonnage n'a aucun effet</span></button>
+    <button type="button" data-v="non" data-r="0 est dans l'intervalle&nbsp;: on n'est même pas sûr qu'il y a une hausse."><span>la hausse est importante, car 40 est plus grand que 30</span></button>
+    <button type="button" data-v="non" data-r="On ne l'a pas prouvé. Par exemple, une hausse de 80&nbsp;€ est plausible, car 80 est dans l'intervalle."><span>les nouvelles étagères n'ont aucun effet</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quelle est la meilleure suite&nbsp;?</p>
+  <p class="question">Que doit faire l'entreprise maintenant&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: l'intervalle se resserrera."><span>tester dans plus de magasins</span></button>
-    <button type="button" data-v="non" data-r="Les données ne montrent pas que l'effet est nul."><span>abandonner le projet</span></button>
-    <button type="button" data-v="non" data-r="Le seuil se fixe à l'avance."><span>passer au seuil de 20&nbsp;% pour obtenir un résultat</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec plus de magasins, l'intervalle sera plus petit. On pourra mieux conclure."><span>essayer les étagères dans plus de magasins</span></button>
+    <button type="button" data-v="non" data-r="C'est trop tôt. Les données ne prouvent pas que les étagères n'ont aucun effet."><span>abandonner le projet</span></button>
+    <button type="button" data-v="non" data-r="Non. Il faut choisir le seuil avant l'étude et ne plus le changer."><span>choisir un seuil de 20&nbsp;% pour avoir un résultat significatif</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Un résultat non significatif n'est pas un résultat nul.</p>
+<p>Un écart non significatif ne prouve pas qu'il n'y a pas d'écart.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -560,24 +560,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · <span class="m">n=10\,000\text{,}</span> écart de 0,1&nbsp;%, valeur p = 0,001</div>
-  <button type="button" class="ligne" data-r="Juste.">L'écart est significatif</button>
-  <button type="button" class="ligne" data-faux="La valeur p dépend aussi de $n\text{.}$ Un écart de 0,1&nbsp;% reste minuscule.">L'écart est très important, car la valeur p est très petite</button>
-  <button type="button" class="ligne" data-r="Juste.">Un grand échantillon détecte de très petits écarts</button>
+  <div class="titre">Copie A · Avec <span class="m">n=10\,000\text{,}</span> on observe un écart de 0,1&nbsp;%. La valeur p est 0,001</div>
+  <button type="button" class="ligne" data-r="Juste.">L'écart est significatif au seuil de 5&nbsp;%</button>
+  <button type="button" class="ligne" data-faux="La valeur p est très petite parce que $n$ est très grand. Mais un écart de 0,1&nbsp;% est très petit.">L'écart est très important, car la valeur p est très petite</button>
+  <button type="button" class="ligne" data-r="Juste.">Avec un grand échantillon, un très petit écart peut être significatif</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · IC de l'écart&nbsp;: <span class="m">[-2\,;\,12]</span>&nbsp;; écart qui compte&nbsp;: 10</div>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: 0 est dedans.">L'écart n'est pas significatif</button>
-  <button type="button" class="ligne" data-faux="10 est dans l'intervalle&nbsp;: il reste plausible.">Un écart de 10 est impossible</button>
-  <button type="button" class="ligne" data-r="Juste.">Il faudrait plus de données</button>
+  <div class="titre">Copie B · L'intervalle de confiance de l'écart est <span class="m">[-2\,;\,12]\text{.}</span> Un écart est important à partir de 10</div>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: 0 est dans l'intervalle.">L'écart n'est pas significatif</button>
+  <button type="button" class="ligne" data-faux="Si, c'est possible&nbsp;: 10 est dans l'intervalle, donc c'est une valeur plausible.">Un écart de 10 est impossible</button>
+  <button type="button" class="ligne" data-r="Juste.">Il faut plus de données pour conclure</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Deux études&nbsp;: même écart, <span class="m">n=25</span> puis <span class="m">n=400</span></div>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: $\sqrt{400/25}=4\text{.}$">L'erreur-type est 4 fois plus petite dans la seconde</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: une erreur-type plus petite donne une statistique plus grande.">Il est possible que seule la seconde soit significative</button>
-  <button type="button" class="ligne" data-faux="L'écart est le même. Il est seulement mieux mesuré.">L'écart est donc plus grand dans la seconde</button>
+  <div class="titre">Copie C · Dans deux études, on trouve le même écart et le même <span class="m">s\text{.}</span> La première a <span class="m">n=25\text{,}</span> la deuxième a <span class="m">n=400</span></div>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $\sqrt{400/25}=4\text{.}$">L'erreur-type est 4 fois plus petite dans la deuxième étude</button>
+  <button type="button" class="ligne" data-r="Juste. Dans la deuxième étude, l'erreur-type est plus petite, donc la statistique de test est plus grande.">L'écart peut être significatif seulement dans la deuxième étude</button>
+  <button type="button" class="ligne" data-faux="Non, l'écart est le même dans les deux études. Il est seulement mieux mesuré dans la deuxième.">Donc l'écart est plus grand dans la deuxième étude</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -586,7 +586,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="5">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Significatif&nbsp;? Important&nbsp;? Répondez aux deux questions.</p>
+<p>L'écart est-il significatif&nbsp;? Est-il important&nbsp;? Répondez aux deux questions.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -595,11 +595,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Significatif&nbsp;: le hasard explique mal l'écart.</li>
-<li>Important&nbsp;: l'écart compte pour l'entreprise. C'est elle qui fixe la limite.</li>
-<li>Avec un grand échantillon, un écart minuscule devient significatif.</li>
-<li>Avec un petit échantillon, un écart important peut passer inaperçu.</li>
-<li>L'intervalle de confiance de l'écart répond aux deux questions.</li>
+<li>Un écart est significatif quand le hasard l'explique mal.</li>
+<li>Un écart est important quand il est assez grand pour l'entreprise. C'est l'entreprise qui choisit la limite.</li>
+<li>Avec un très grand échantillon, même un écart très petit peut être significatif.</li>
+<li>Avec un petit échantillon, un écart important peut être non significatif.</li>
+<li>Avec l'intervalle de confiance de l'écart, on peut répondre aux deux questions.</li>
 </ol>
 </div>
 <div class="suite">
@@ -740,7 +740,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -809,7 +809,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -894,7 +894,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1047,7 +1047,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1092,12 +1092,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1466,9 +1466,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1599,10 +1599,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2039,8 +2039,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2130,36 +2130,36 @@ const PAGE = "st4n4";
   const E = [3, 25], NN = [100, 225, 400, 900, 2500, 10000]; let k = 0, maj = () => {}; pucesS("#p-ec", i => { k = i; maj(); });
   maj = curseursS(["r-im"], i => {
     const n = NN[i], e = E[k], g = 1.96 * 30 / Math.sqrt(n), a = e - g, b = e + g, sig = a > 0; icS($("#g-im"), {min: -25, max: 35, pas: 10, L: [{a, b, m: e, nom: "écart, IC à 95 %", coul: sig ? "var(--ok)" : "var(--op)"}], ref: {v: 0, nom: "aucun écart"}, bandes: [[-20, 20, "var(--doux)"]], haut: 56, nomX: "secondes"});
-    $("#m-im").innerHTML = avecTypo(`${fr(n)} appels : écart entre ${fr(rond(a, 1), 1)} et ${fr(rond(b, 1), 1)} secondes. ${sig ? "<strong>Significatif</strong>" : "Non significatif"}, ${a > 20 ? "et <strong>important</strong>." : b < 20 ? `${sig ? "mais" : "et"} trop petit pour compter.` : "et on ne sait pas s'il atteint 20 secondes."}`);
+    $("#m-im").innerHTML = avecTypo(`Avec ${fr(n)} appels, l'intervalle de l'écart va de ${fr(rond(a, 1), 1)} à ${fr(rond(b, 1), 1)} secondes. L'écart est ${sig ? "<strong>significatif</strong>" : "non significatif"}, ${a > 20 ? "et <strong>important</strong>." : b < 20 ? `${sig ? "mais" : "et"} trop petit pour l'entreprise.` : "et on ne sait pas s'il est plus grand que 20 secondes."}`);
   }, {"r-im": i => fr(NN[i])});
 })();
 
 /* ================= Générateur ================= */
 const IMP = [["le temps moyen de traitement", "minutes", 40, 10], ["le panier moyen", "euros", 60, 8], ["la masse moyenne des colis", "grammes", 500, 20], ["la durée moyenne d'appel", "secondes", 240, 30]];
-const BIL = {non: "écart non significatif", petit: "écart significatif, mais trop petit pour compter", gros: "écart significatif et important"};
+const BIL = {non: "écart non significatif", petit: "écart significatif, mais pas important", gros: "écart significatif et important"};
 function tirerIm() {
   const [nom, u, m0, S] = choisir(IMP), cas = choisir(["non", "petit", "gros"]), sg1 = choisir([-1, 1]); let d, g;
   if (cas === "non") { g = S * alea(3, 7) / 10; d = g * alea(1, 8) / 10; if (d + g >= S) return tirerIm(); } else if (cas === "petit") { d = S * alea(3, 6) / 10; g = d * alea(3, 7) / 10; } else { d = S * alea(15, 25) / 10; g = (d - S) * alea(3, 8) / 10; }
   d = rond(d, 1) * sg1; g = rond(g, 1); const a = rond(d - g, 1), b = rond(d + g, 1), A = rond(m0 + a, 1), B = rond(m0 + b, 1), dedans = a < 0 && b > 0, mn = Math.min(Math.abs(a), Math.abs(b)), mx = Math.max(Math.abs(a), Math.abs(b)); if (!a || !b || mn === S || mx === S || d === 0) return tirerIm();
   const R = dedans ? "non" : mx < S ? "petit" : mn > S ? "gros" : null; if (R !== cas) return tirerIm(); const L = (x, y) => `$${icT(x, y, 1)}$`;
-  return {consigne: `La référence pour ${nom} est de ${m0} ${u}. L'intervalle à 95 % de $\\mu$ est ${L(A, B)}. L'entreprise juge un écart important à partir de ${S} ${u}.`, empile: true, depart: `\\mu_0=${m0}\\qquad\\text{IC de }\\mu:\\ ${icT(A, B, 1)}`, brut: {val: a, calc: A - m0, texte: true, a, b, S, cas},
-    etapes: [pas("quel est l'intervalle de l'écart $\\mu-\\mu_0$ ?", [L(a, b), "Oui."], "Retirez la référence aux deux bornes.", [[L(-b, -a), "C'est $\\mu_0-\\mu$ : le signe est inversé."], [L(A, B), "C'est l'intervalle de $\\mu$."]], `\\mu-\\mu_0:\\ ${icT(a, b, 1)}`, "\\text{Écart}"),
-      pas("0 est-il dans cet intervalle ?", [dedans ? "oui : l'écart n'est pas significatif au seuil de 5 %" : "non : l'écart est significatif au seuil de 5 %", "Oui."], "Regardez les signes des deux bornes.", [[dedans ? "non : l'écart est significatif au seuil de 5 %" : "oui : l'écart n'est pas significatif au seuil de 5 %", dedans ? "Une borne est négative, l'autre positive." : "Les deux bornes ont le même signe."], ["on ne peut pas savoir sans $\\tobs$", "L'intervalle suffit."]], dedans ? "0\\text{ est dedans}" : "0\\text{ est dehors}", "\\text{Signification}"),
-      pas(`les valeurs de l'intervalle atteignent-elles ${S} ${u}, en hausse ou en baisse ?`, [cas === "gros" ? "oui, toutes" : "non, aucune", "Oui."], "Comparez les bornes, sans leur signe, à la limite de l'entreprise.", [[cas === "gros" ? "non, aucune" : "oui, toutes", `Comparez ${fr(mn)} et ${fr(mx)} à ${S}.`], ["une partie seulement", `Comparez ${fr(mn)} et ${fr(mx)} à ${S}.`]], cas === "gros" ? `\\text{Toutes dépassent }${S}` : `\\text{Toutes sous }${S}`, "\\text{Importance}")],
-    final: {question: "Quel est le bilan ?", options: Object.entries(BIL).map(([k, t]) => ({choix: t, v: k === cas ? "ok" : "non", r: k === cas ? "Oui." : "Reprenez les deux questions : 0 est-il dedans ? La limite est-elle dépassée ?"}))}, verif: cas === "non" ? "On ne peut pas affirmer qu'il y a un écart." : cas === "petit" ? "L'écart existe, mais il ne change rien pour l'entreprise." : "L'écart existe et il mérite une décision."};
+  return {consigne: `Une entreprise étudie ${nom}. La valeur de référence est ${m0} ${u}. L'intervalle de confiance à 95 % de la moyenne $\\mu$ est ${L(A, B)}. Pour l'entreprise, un écart est important à partir de ${S} ${u}.`, empile: true, depart: `\\mu_0=${m0}\\qquad\\text{IC de }\\mu:\\ ${icT(A, B, 1)}`, brut: {val: a, calc: A - m0, texte: true, a, b, S, cas},
+    etapes: [pas("quel est l'intervalle de l'écart $\\mu-\\mu_0$ ?", [L(a, b), "Oui."], "Retirez la valeur de référence aux deux bornes.", [[L(-b, -a), "Il y a une erreur de signe : vous avez calculé $\\mu_0-\\mu$."], [L(A, B), "C'est l'intervalle de $\\mu$. Il faut encore retirer $\\mu_0$ aux deux bornes."]], `\\mu-\\mu_0:\\ ${icT(a, b, 1)}`, "\\text{Écart}"),
+      pas("0 est-il dans cet intervalle ?", [dedans ? "oui : l'écart n'est pas significatif au seuil de 5 %" : "non : l'écart est significatif au seuil de 5 %", "Oui."], "Regardez si les deux bornes ont le même signe.", [[dedans ? "non : l'écart est significatif au seuil de 5 %" : "oui : l'écart n'est pas significatif au seuil de 5 %", dedans ? "Une borne est négative et l'autre est positive, donc 0 est dans l'intervalle." : "Les deux bornes ont le même signe, donc 0 n'est pas dans l'intervalle."], ["on ne peut pas savoir sans $\\tobs$", "Si, on peut le savoir : l'intervalle suffit."]], dedans ? "0\\text{ est dedans}" : "0\\text{ est dehors}", "\\text{Signification}"),
+      pas(`est-ce que les valeurs de l'intervalle sont des écarts d'au moins ${S} ${u}, en plus ou en moins ?`, [cas === "gros" ? "oui, toutes" : "non, aucune", "Oui."], "Ne regardez pas le signe des bornes. Comparez les deux nombres à la limite de l'entreprise.", [[cas === "gros" ? "non, aucune" : "oui, toutes", `Comparez ${fr(mn)} et ${fr(mx)} à ${S}.`], ["une partie seulement", `Comparez ${fr(mn)} et ${fr(mx)} à ${S}.`]], cas === "gros" ? `\\text{Toutes dépassent }${S}` : `\\text{Toutes sous }${S}`, "\\text{Importance}")],
+    final: {question: "Quelle est la conclusion ?", options: Object.entries(BIL).map(([k, t]) => ({choix: t, v: k === cas ? "ok" : "non", r: k === cas ? "Oui." : "Reprenez les deux questions. 0 est-il dans l'intervalle ? Les valeurs sont-elles plus grandes que la limite de l'entreprise ?"}))}, verif: cas === "non" ? "On ne peut pas affirmer qu'il y a un écart." : cas === "petit" ? "L'écart est significatif, mais il est trop petit pour être important pour l'entreprise." : "L'écart est significatif et il est important : l'entreprise doit prendre une décision."};
 }
 guide(tirerIm, "l'exercice 5 de la feuille 4");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => qTexte("Un journal écrit : « Baisse significative du temps d'attente. » Que sait-on ?", "que la baisse n'est sans doute pas due au hasard", [["que la baisse est importante", "Elle peut être minuscule."], ["que tous les clients attendent moins", "Le test porte sur la moyenne."], ["que la baisse est certaine à 100 %", "Il reste un risque d'erreur."]], "<p>« Significatif » a un sens technique : l'écart est difficile à expliquer par le hasard.</p>"),
-  () => { const m = choisir([50, 80, 120]), a = alea(2, 5), b = a + alea(1, 4); return qIC({enonce: `L'intervalle à 95 % de $\\mu$ est $[${m + a}\\,;\\,${m + b}]$ et $\\mu_0=${m}$. Quel est l'intervalle de l'écart $\\mu-\\mu_0$ ?`, juste: [a, b], calcul: [m + a - m, m + b - m], d: 1, faux: [[-b, -a, "C'est $\\mu_0-\\mu$."], [m + a, m + b, "C'est l'intervalle de $\\mu$."], [-a, b, "On retire la même valeur aux deux bornes."]], corr: `<p>On retire ${m} aux deux bornes.</p>`}); },
-  () => { const a = alea(1, 3), b = a + 2, S = alea(10, 20); return qTexte(`L'intervalle de l'écart est $[${a}\\,;\\,${b}]$ minutes. Un écart compte à partir de ${S} minutes. Quel est le bilan ?`, BIL.petit, [[BIL.non, "0 n'est pas dans l'intervalle."], [BIL.gros, `Toutes les valeurs sont sous ${S}.`]], `<p>0 est dehors, et ${b} est inférieur à ${S}.</p>`); },
-  () => { const S = alea(4, 8), a = S + alea(1, 4), b = a + alea(3, 6); return qTexte(`L'intervalle de l'écart est $[${a}\\,;\\,${b}]$ euros. Un écart compte à partir de ${S} euros. Quel est le bilan ?`, BIL.gros, [[BIL.non, "0 n'est pas dans l'intervalle."], [BIL.petit, `Toutes les valeurs dépassent ${S}.`]], `<p>0 est dehors, et ${a} dépasse ${S}.</p>`); },
-  () => { const n = choisir([25, 100]), k = choisir([4, 9, 16]), r = Math.sqrt(k); return qNum({enonce: `Le même écart est observé avec ${n} puis ${n * k} observations, et le même $s$. Par combien la statistique de test est-elle multipliée ?`, juste: r, calcul: Math.sqrt(n * k) / Math.sqrt(n), faux: [[k, "L'erreur-type dépend de $\\sqrt n$."], [1, "L'erreur-type diminue."], [1 / r, "C'est l'erreur-type qui est divisée."]], corr: `<p>$\\sqrt{${k}}=${r}$.</p>`}); },
-  () => { const S = choisir([10, 15, 20]); return qTexte(`L'intervalle de l'écart est $[-3\\,;\\,${S + 8}]$. Un écart de ${S} serait important. Que faut-il faire ?`, "recueillir plus de données", [["conclure qu'il n'y a pas d'écart", "Des écarts importants restent plausibles."], ["conclure que l'écart est important", "0 est aussi plausible."], ["choisir un autre seuil jusqu'à obtenir un rejet", "Le seuil se fixe à l'avance."]], "<p>L'intervalle est trop large pour décider.</p>"); },
-  () => qTexte("Qui décide qu'un écart est important ?", "l'entreprise, selon le contexte et avant l'étude", [["le logiciel de statistique", "Il calcule, il ne connaît pas les enjeux."], ["le seuil de 5 %", "Il règle le risque de fausse alerte."], ["la taille de l'échantillon", "Elle règle la précision."]], "<p>L'importance est une question de gestion, pas de calcul.</p>"),
-  () => { const s = choisir([10, 20]), e = choisir([.5, 1]), t = choisir([400, 2500]), z = e / (s / Math.sqrt(t)), n2 = (1.96 * s / e) ** 2; return qTexte(`Un écart de ${fr(e)} avec $s=${s}$ n'est pas significatif sur ${choisir([50, 100])} observations. Peut-il le devenir avec un échantillon bien plus grand ?`, "oui : l'erreur-type diminue quand $n$ augmente", [["non : l'écart est trop petit", "Tout écart non nul finit par être détecté."], ["non : la décision ne dépend pas de $n$", "La statistique dépend de $\\sqrt n$."], ["oui, mais seulement si l'écart augmente", "L'écart peut rester le même."]], `<p>Il faudrait environ ${fr(Math.ceil(n2 / 100) * 100)} observations. L'écart resterait aussi petit.</p>`, () => e / (s / 10) < 1.96 ? [] : ["déjà significatif"]); },
+  () => qTexte("Une étude statistique dit : « Le temps d'attente moyen a baissé de façon significative. » Que sait-on ?", "la baisse n'est sans doute pas due au hasard", [["la baisse est importante", "On ne le sait pas. Une baisse significative peut être très petite."], ["tous les clients attendent moins longtemps", "Le test parle de la moyenne, pas de chaque client."], ["la baisse est certaine à 100 %", "Non. Avec un test, il y a toujours un risque d'erreur."]], "<p>En statistique, « significatif » veut dire que le hasard explique mal l'écart.</p>"),
+  () => { const m = choisir([50, 80, 120]), a = alea(2, 5), b = a + alea(1, 4); return qIC({enonce: `L'intervalle de confiance à 95 % de $\\mu$ est $[${m + a}\\,;\\,${m + b}]$ et $\\mu_0=${m}$. Quel est l'intervalle de l'écart $\\mu-\\mu_0$ ?`, juste: [a, b], calcul: [m + a - m, m + b - m], d: 1, faux: [[-b, -a, "Il y a une erreur de signe : vous avez calculé $\\mu_0-\\mu$."], [m + a, m + b, "C'est l'intervalle de $\\mu$. Il faut encore retirer $\\mu_0$ aux deux bornes."], [-a, b, "Il y a une erreur de signe sur la première borne."]], corr: `<p>Il faut retirer ${m} aux deux bornes.</p>`}); },
+  () => { const a = alea(1, 3), b = a + 2, S = alea(10, 20); return qTexte(`L'intervalle de confiance de l'écart est $[${a}\\,;\\,${b}]$ minutes. Pour l'entreprise, un écart est important à partir de ${S} minutes. Quelle est la conclusion ?`, BIL.petit, [[BIL.non, "0 n'est pas dans l'intervalle, donc l'écart est significatif."], [BIL.gros, `Toutes les valeurs de l'intervalle sont plus petites que ${S}, donc l'écart n'est pas important.`]], `<p>0 est en dehors de l'intervalle, donc l'écart est significatif. Mais ${b} est plus petit que ${S}, donc l'écart n'est pas important.</p>`); },
+  () => { const S = alea(4, 8), a = S + alea(1, 4), b = a + alea(3, 6); return qTexte(`L'intervalle de confiance de l'écart est $[${a}\\,;\\,${b}]$ euros. Pour l'entreprise, un écart est important à partir de ${S} euros. Quelle est la conclusion ?`, BIL.gros, [[BIL.non, "0 n'est pas dans l'intervalle, donc l'écart est significatif."], [BIL.petit, `Toutes les valeurs de l'intervalle sont plus grandes que ${S}, donc l'écart est important.`]], `<p>0 est en dehors de l'intervalle, donc l'écart est significatif. Et ${a} est plus grand que ${S}, donc l'écart est important.</p>`); },
+  () => { const n = choisir([25, 100]), k = choisir([4, 9, 16]), r = Math.sqrt(k); return qNum({enonce: `On fait une étude avec ${n} observations, puis une autre avec ${n * k} observations. On trouve le même écart et le même $s$. Par combien la statistique de test est-elle multipliée ?`, juste: r, calcul: Math.sqrt(n * k) / Math.sqrt(n), faux: [[k, "C'est $n$ qui est multiplié par ce nombre. Mais dans l'erreur-type, on divise par $\\sqrt n$."], [1, "L'erreur-type diminue, donc la statistique change."], [1 / r, "C'est l'erreur-type qui diminue. La statistique augmente."]], corr: `<p>L'erreur-type est divisée par $\\sqrt{${k}}=${r}$. La statistique est donc multipliée par ${r}.</p>`}); },
+  () => { const S = choisir([10, 15, 20]); return qTexte(`L'intervalle de confiance de l'écart est $[-3\\,;\\,${S + 8}]$. Pour l'entreprise, un écart est important à partir de ${S}. Que faut-il faire ?`, "chercher plus de données", [["conclure qu'il n'y a pas d'écart", "On ne l'a pas prouvé. L'intervalle contient aussi des écarts importants."], ["conclure que l'écart est important", "On ne l'a pas prouvé : 0 est aussi dans l'intervalle."], ["changer le seuil du test jusqu'à rejeter $H_0$", "Non. Il faut choisir le seuil avant l'étude et ne plus le changer."]], "<p>L'intervalle est trop grand : on ne peut pas conclure.</p>"); },
+  () => qTexte("Qui décide qu'un écart est important ?", "l'entreprise, avant de faire l'étude", [["le logiciel de statistique", "Le logiciel fait les calculs. Il ne sait pas ce qui est utile à l'entreprise."], ["le seuil de 5 %", "Le seuil est le risque de rejeter $H_0$ quand $H_0$ est vraie. Il ne dit pas si l'écart est important."], ["la taille de l'échantillon", "Avec un grand échantillon, on mesure mieux l'écart. Mais cela ne dit pas si l'écart est important."]], "<p>Pour savoir si un écart est important, il faut connaître l'entreprise. Un calcul ne suffit pas.</p>"),
+  () => { const s = choisir([10, 20]), e = choisir([.5, 1]), t = choisir([400, 2500]), z = e / (s / Math.sqrt(t)), n2 = (1.96 * s / e) ** 2; return qTexte(`Avec ${choisir([50, 100])} observations, on trouve un écart de ${fr(e)} et $s=${s}$. Cet écart n'est pas significatif. Avec un échantillon beaucoup plus grand, le même écart peut-il être significatif ?`, "oui : l'erreur-type diminue quand $n$ augmente", [["non : l'écart est trop petit", "Si, c'est possible. Avec assez d'observations, même un très petit écart est significatif."], ["non : la décision ne dépend pas de $n$", "Si, elle dépend de $n$ : il y a $\\sqrt n$ dans le calcul de la statistique."], ["oui, mais seulement si l'écart augmente", "Non. L'écart peut rester le même : c'est l'erreur-type qui diminue."]], `<p>Il faut environ ${fr(Math.ceil(n2 / 100) * 100)} observations. L'écart est alors significatif, mais il est toujours aussi petit.</p>`, () => e / (s / 10) < 1.96 ? [] : ["déjà significatif"]); },
 ]);
 demarrerS({controle: (e, b) => { const z = b.a > 0 || b.b < 0, g = Math.min(Math.abs(b.a), Math.abs(b.b)) > b.S; return b.cas === (!z ? "non" : g ? "gros" : "petit") ? [] : ["bilan faux"]; }});
 </script>

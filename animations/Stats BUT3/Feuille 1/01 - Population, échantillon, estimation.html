@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 1 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>Population, échantillon, estimation</h1>
-  <p class="chapeau">Interroger tous les clients coûte trop cher&nbsp;: on en interroge quelques-uns. Que sait-on alors de tous les autres&nbsp;? Toute la statistique de ce cours répond à cette question.</p>
+  <p class="chapeau">Une entreprise veut connaître l'avis de ses clients. Interroger tous les clients coûte trop cher, donc elle interroge seulement une partie des clients. Que peut-on dire alors de tous les autres&nbsp;? Tout ce cours de statistiques répond à cette question.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>71&nbsp;% de satisfaits, vraiment&nbsp;?</h2>
-<p>Une salle de sport compte 12&nbsp;000 abonnés. Elle en tire 300 au hasard et les interroge&nbsp;: 213 comptent renouveler leur abonnement, soit 71&nbsp;%.</p>
+<h2>71&nbsp;% des abonnés vont-ils vraiment rester&nbsp;?</h2>
+<p>Une salle de sport a 12&nbsp;000 abonnés. Elle choisit 300 abonnés au hasard et les interroge. Parmi eux, 213 veulent renouveler leur abonnement, c'est-à-dire 71&nbsp;%.</p>
 <div class="qcm">
-  <p class="question">Que peut-on dire des 12&nbsp;000 abonnés&nbsp;?</p>
+  <p class="question">Parmi les 12&nbsp;000 abonnés, combien vont renouveler leur abonnement&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Ce chiffre ne décrit que les 300 personnes interrogées. Avec 300 autres, on aurait trouvé un peu plus, ou un peu moins."><span>Exactement 71&nbsp;% d'entre eux vont renouveler</span></button>
-    <button type="button" data-v="ok" data-r="Oui. Le vrai pourcentage est fixe, mais inconnu. 71&nbsp;% en est une estimation, qui dépend des personnes tirées au sort."><span>Environ 71&nbsp;%&nbsp;: c'est une estimation</span></button>
-    <button type="button" data-v="non" data-r="Un tirage au hasard renseigne sur l&#x27;ensemble. Il reste une incertitude, que ce cours apprend à mesurer."><span>Rien du tout, on n'a pas interrogé tout le monde</span></button>
+    <button type="button" data-v="non" data-r="Ce pourcentage est exact seulement pour les 300 personnes interrogées. Avec 300 autres personnes, on aurait trouvé un peu plus ou un peu moins."><span>Exactement 71&nbsp;% des abonnés</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Le vrai pourcentage est fixe, mais inconnu. 71&nbsp;% est une estimation de ce vrai pourcentage. Elle dépend des personnes tirées au hasard."><span>Environ 71&nbsp;%&nbsp;: c'est une estimation</span></button>
+    <button type="button" data-v="non" data-r="Si. Ces personnes sont tirées au hasard, donc leurs réponses donnent une idée de tous les abonnés. On n&#x27;est pas sûr du résultat exact, et ce cours apprend à mesurer cette incertitude."><span>On ne peut rien dire, car on n'a pas interrogé tout le monde</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,22 +447,22 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee" data-exercices="1 (questions 1 à 3)">
 <div class="num">2 · L'idée</div>
-<h2>Un chiffre fixe, des estimations qui bougent</h2>
-<p>Voici 600 clients. Une partie d'entre eux est satisfaite, mais on ne sait pas laquelle (points gris). Tirez des échantillons de 60 clients&nbsp;: les satisfaits apparaissent en jaune, les autres en bleu.</p>
+<h2>La vraie proportion ne change pas, les estimations changent</h2>
+<p>Chaque point est un client. Il y a 600 clients. Certains sont satisfaits, mais on ne sait pas lesquels&nbsp;: les points sont gris. Tirez des échantillons de 60 clients. Les clients satisfaits deviennent jaunes, les autres deviennent bleus.</p>
 <div class="scene">
 <div class="puces" id="p-mode" role="group"><button type="button" data-k="0">Tirage au hasard</button><button type="button" data-k="1">Réponses volontaires</button></div>
-<div class="boutons"><button type="button" class="principal" id="b-tir">Tirer 60 clients</button><button type="button" class="" id="b-tir20">Tirer 20 fois</button><button type="button" class="" id="b-rev">Montrer la vérité</button><button type="button" class="" id="b-neuf">Autre population</button></div>
+<div class="boutons"><button type="button" class="principal" id="b-tir">Tirer 60 clients</button><button type="button" class="" id="b-tir20">Tirer 20 fois</button><button type="button" class="" id="b-rev">Montrer la vraie proportion</button><button type="button" class="" id="b-neuf">Autre population</button></div>
 <svg class="graphe" id="g-pop" role="img" aria-label="Population de 600 clients, dont 60 interrogés"></svg>
 <svg class="graphe" id="g-est" role="img" aria-label="Estimations obtenues, une par échantillon"></svg>
 <div class="mesure" id="m-pop" aria-live="polite"></div>
 </div>
 <div class="encadre cle">
 <p><strong>Le paramètre</strong> <span class="m">p</span> décrit la <strong>population</strong>&nbsp;: il est fixe, mais inconnu.</p>
-<p><strong>L'estimation</strong> <span class="m">\hat p</span> se calcule sur <strong>l'échantillon</strong>&nbsp;: elle est connue, mais elle change d'un échantillon à l'autre.</p>
+<p><strong>L'estimation</strong> <span class="m">\hat p</span> se calcule avec <strong>l'échantillon</strong>&nbsp;: elle est connue, mais elle change quand on prend un autre échantillon.</p>
 </div>
 <div class="table-defile"><table class="loi"><thead><tr><th></th><th>Population</th><th>Échantillon</th></tr></thead><tbody><tr><th>Effectif</th><td class="">souvent très grand</td><td class=""><span class="m">n</span></td></tr><tr><th>Proportion</th><td class=""><span class="m">p</span> (inconnue)</td><td class=""><span class="m">\hat p=\frac{k}{n}</span></td></tr><tr><th>Moyenne</th><td class=""><span class="m">\mu</span> (inconnue)</td><td class=""><span class="m">\bar x</span></td></tr><tr><th>Écart-type</th><td class=""><span class="m">\sigma</span> (inconnu)</td><td class=""><span class="m">s</span></td></tr></tbody></table></div>
 <div class="encadre attention">
-<p><strong>Un grand échantillon ne corrige pas un biais.</strong> Avec le mode «&nbsp;Réponses volontaires&nbsp;», les clients satisfaits répondent trois fois plus souvent&nbsp;: les estimations sont regroupées, mais autour d'une mauvaise valeur.</p>
+<p><strong>Un grand échantillon ne corrige pas un biais.</strong> Un biais est une erreur qui va presque toujours dans le même sens. Exemple&nbsp;: choisissez «&nbsp;Réponses volontaires&nbsp;». Dans ce mode, les clients satisfaits répondent plus souvent que les autres. Les estimations sont proches les unes des autres, mais elles sont presque toutes trop grandes.</p>
 </div>
 </section>
 
@@ -471,21 +471,21 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>Cinq questions à se poser</h2>
 <div class="encadre">
 <ol>
-<li><strong>Population</strong>&nbsp;: de qui veut-on parler&nbsp;?</li>
-<li><strong>Variable</strong>&nbsp;: que relève-t-on sur chaque individu&nbsp;? Qualitative (une catégorie), quantitative discrète (un comptage) ou quantitative continue (une mesure).</li>
-<li><strong>Paramètre</strong>&nbsp;: quel nombre inconnu cherche-t-on&nbsp;? Une proportion <span class="m">p</span> ou une moyenne <span class="m">\mu\text{.}</span></li>
+<li><strong>Population</strong>&nbsp;: de qui (ou de quoi) veut-on parler&nbsp;?</li>
+<li><strong>Variable</strong>&nbsp;: que note-t-on pour chaque individu&nbsp;? La variable est qualitative (une catégorie), quantitative discrète (on compte) ou quantitative continue (on mesure).</li>
+<li><strong>Paramètre</strong>&nbsp;: quel nombre inconnu cherche-t-on&nbsp;? C'est une proportion <span class="m">p</span> ou une moyenne <span class="m">\mu\text{.}</span></li>
 <li><strong>Estimation</strong>&nbsp;: que vaut ce nombre dans l'échantillon&nbsp;?</li>
-<li><strong>Biais</strong>&nbsp;: les individus ont-ils été tirés au hasard&nbsp;? Ont-ils tous répondu&nbsp;?</li>
+<li><strong>Biais</strong>&nbsp;: a-t-on tiré les individus au hasard&nbsp;? Ont-ils tous répondu&nbsp;?</li>
 </ol>
 </div>
 <h3>Exemple 1 · L'attente au téléphone (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une mutuelle a reçu 25&nbsp;000 appels en novembre. Elle en tire 500 au hasard et relève la durée d'attente. La moyenne obtenue est de 4,2 minutes.</p>
+<p>Une mutuelle a reçu 25&nbsp;000 appels en novembre. Elle choisit 500 appels au hasard. Pour chaque appel, elle note combien de temps le client a attendu. En moyenne, l'attente est de 4,2 minutes.</p>
 <div class="qcm">
   <p class="question">Quelle est la population&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: c&#x27;est l&#x27;ensemble dont on veut parler."><span>Les 25&nbsp;000 appels de novembre</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on veut parler de tous ces appels."><span>Les 25&nbsp;000 appels de novembre</span></button>
     <button type="button" data-v="non" data-r="C&#x27;est l&#x27;échantillon."><span>Les 500 appels tirés</span></button>
     <button type="button" data-v="non" data-r="On étudie des appels, pas des personnes&nbsp;: un adhérent peut appeler plusieurs fois."><span>Tous les adhérents de la mutuelle</span></button>
   </div>
@@ -496,18 +496,18 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="qcm">
   <p class="question">De quel type est la variable «&nbsp;durée d'attente&nbsp;»&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: c&#x27;est une mesure, elle peut prendre toutes les valeurs d&#x27;un intervalle."><span>Quantitative continue</span></button>
-    <button type="button" data-v="non" data-r="Ce serait un comptage, comme le nombre d&#x27;appels d&#x27;un adhérent."><span>Quantitative discrète</span></button>
-    <button type="button" data-v="non" data-r="Ce serait une catégorie, comme le motif de l&#x27;appel."><span>Qualitative</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on mesure un temps. Il peut prendre toutes les valeurs d&#x27;un intervalle, par exemple 4,25 minutes."><span>Quantitative continue</span></button>
+    <button type="button" data-v="non" data-r="Non&nbsp;: une variable est discrète quand on compte. Exemple&nbsp;: le nombre d&#x27;appels d&#x27;un adhérent."><span>Quantitative discrète</span></button>
+    <button type="button" data-v="non" data-r="Non&nbsp;: une variable est qualitative quand on note une catégorie. Exemple&nbsp;: la raison de l&#x27;appel."><span>Qualitative</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que représente 4,2&nbsp;?</p>
+  <p class="question">Que représente le nombre 4,2&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: elle est calculée sur 500 appels."><span>Une estimation <span class="m">\bar x</span> de la moyenne <span class="m">\mu</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: cette moyenne est calculée seulement avec les 500 appels de l&#x27;échantillon."><span>Une estimation <span class="m">\bar x</span> de la moyenne <span class="m">\mu</span></span></button>
     <button type="button" data-v="non" data-r="$\mu$ est la moyenne des 25000 appels. Elle reste inconnue."><span>Le paramètre <span class="m">\mu</span></span></button>
     <button type="button" data-v="bof" data-r="Une moyenne n&#x27;est pas la valeur la plus fréquente."><span>La durée d'attente la plus fréquente</span></button>
   </div>
@@ -515,15 +515,15 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 </div>
 <div class="etape">
-<p><strong>Majuscule ou minuscule&nbsp;?</strong> Avant le tirage, la moyenne de l'échantillon est au hasard&nbsp;: on la note <span class="m">\bar X\text{,}</span> c'est un <strong>estimateur</strong>. Après le tirage, on a un nombre&nbsp;: <span class="m">\bar x=4{,}2\text{,}</span> c'est une <strong>estimation</strong>.</p>
+<p><strong>Majuscule ou minuscule&nbsp;?</strong> Avant le tirage, la moyenne de l'échantillon dépend du hasard. On la note <span class="m">\bar X\text{,}</span> avec une majuscule. C'est un <strong>estimateur</strong>. Après le tirage, on a un nombre&nbsp;: <span class="m">\bar x=4{,}2\text{,}</span> avec une minuscule. C'est une <strong>estimation</strong>.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Une enquête en ligne (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un site marchand affiche un questionnaire à ses visiteurs. 1&nbsp;500 personnes répondent, dont 1&nbsp;140 se disent satisfaites.</p>
-<div class="saisie" data-reponse="0.76" data-ok="Exact&nbsp;: $\frac{1140}{1500}=0{,}76\text{.}$" data-non="Nombre de satisfaits, divisé par le nombre de réponses." data-aide="$\frac{1140}{1500}\text{.}$">
+<p>Un site de vente en ligne affiche un questionnaire à ses visiteurs. 1&nbsp;500 personnes répondent. Parmi elles, 1&nbsp;140 disent qu'elles sont satisfaites.</p>
+<div class="saisie" data-reponse="0.76" data-ok="Exact&nbsp;: $\frac{1140}{1500}=0{,}76\text{.}$" data-non="Divisez le nombre de personnes satisfaites par le nombre de réponses." data-aide="$\frac{1140}{1500}\text{.}$">
   <p class="question">Calculez l'estimation <span class="m">\hat p\text{.}</span></p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\hat p=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -531,19 +531,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Peut-on faire confiance à cette estimation pour l'ensemble des clients&nbsp;?</p>
+  <p class="question">Cette estimation est-elle fiable pour tous les clients du site&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: c&#x27;est un biais de sélection. Les volontaires ne ressemblent pas forcément aux autres."><span>Non, car seuls des volontaires ont répondu</span></button>
-    <button type="button" data-v="non" data-r="L&#x27;effectif réduit les fluctuations. Il ne corrige pas la façon dont les réponses ont été obtenues."><span>Oui, car 1&nbsp;500 réponses, c'est beaucoup</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: c&#x27;est un biais de sélection. Les personnes qui choisissent de répondre n&#x27;ont peut-être pas le même avis que les autres clients."><span>Non, car seuls des volontaires ont répondu</span></button>
+    <button type="button" data-v="non" data-r="Avec beaucoup de réponses, l&#x27;estimation change moins d&#x27;un échantillon à l&#x27;autre. Mais le problème reste le même&nbsp;: ces personnes n&#x27;ont pas été tirées au hasard."><span>Oui, car 1&nbsp;500 réponses, c'est beaucoup</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Le mois suivant, avec la même méthode, on trouve 0,74. Est-ce une contradiction&nbsp;?</p>
+  <p class="question">Le mois suivant, avec la même méthode, on trouve 0,74. Y a-t-il forcément une erreur&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: ces écarts sont des fluctuations d&#x27;échantillonnage."><span>Non, une estimation varie d'un échantillon à l'autre</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: c&#x27;est normal. Ces petites différences s&#x27;appellent des fluctuations d&#x27;échantillonnage."><span>Non, une estimation varie d'un échantillon à l'autre</span></button>
     <button type="button" data-v="non" data-r="Deux échantillons différents donnent presque toujours deux estimations différentes."><span>Oui, l'un des deux calculs est faux</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -559,17 +559,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · 9&nbsp;000 clients, 400 tirés au hasard, 260 utilisent l'application</div>
+  <div class="titre">Copie A · Un magasin a 9&nbsp;000 clients. On tire 400 clients au hasard&nbsp;: 260 utilisent l'application.</div>
   <button type="button" class="ligne" data-r="Juste.">Population&nbsp;: les 9&nbsp;000 clients</button>
   <button type="button" class="ligne" data-faux="$p$ est la proportion parmi les 9000 clients&nbsp;: elle est inconnue. Le calcul donne l&#x27;estimation $\hat p=0{,}65\text{.}$"><span class="m">p=\frac{260}{400}=0{,}65</span></button>
   <button type="button" class="ligne" data-r="Juste.">Taille de l'échantillon&nbsp;: <span class="m">n=400</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Variables relevées sur une commande</div>
+  <div class="titre">Copie B · Pour chaque commande, on note quatre variables. Quel est leur type&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste.">Mode de livraison&nbsp;: qualitative</button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: on compte.">Nombre d'articles&nbsp;: quantitative discrète</button>
-  <button type="button" class="ligne" data-faux="Un code postal désigne un lieu. Calculer sa moyenne n&#x27;a aucun sens&nbsp;: la variable est qualitative.">Code postal&nbsp;: quantitative, car c'est un nombre</button>
+  <button type="button" class="ligne" data-faux="Un code postal indique un lieu, pas une quantité. Une moyenne de codes postaux n&#x27;a aucun sens. La variable est donc qualitative.">Code postal&nbsp;: quantitative, car c'est un nombre</button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: on mesure.">Poids du colis&nbsp;: quantitative continue</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -578,7 +578,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
   <button type="button" class="ligne" data-r="Juste.">Enquête 1&nbsp;: 300 clients tirés au hasard</button>
   <button type="button" class="ligne" data-r="Juste.">Enquête 2&nbsp;: 5&nbsp;000 volontaires sur un réseau social</button>
   <button type="button" class="ligne" data-r="Juste.">Les deux résultats peuvent être différents</button>
-  <button type="button" class="ligne" data-faux="Le tirage au hasard compte plus que l&#x27;effectif. Les 5000 volontaires peuvent former un groupe très particulier.">On retient l'enquête 2, plus fiable car plus grande</button>
+  <button type="button" class="ligne" data-faux="Il vaut mieux 300 clients tirés au hasard que 5000 volontaires. Les volontaires ne ressemblent peut-être pas aux autres clients.">On choisit l'enquête 2&nbsp;: elle est plus fiable car elle a plus de réponses</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -587,7 +587,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="1">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une enquête, tirée au hasard. Identifiez chaque élément, puis calculez l'estimation.</p>
+<p>Voici une enquête. Trouvez la population, le paramètre et la bonne notation. Puis calculez l'estimation.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -596,17 +596,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Population&nbsp;: tous ceux dont on veut parler. Échantillon&nbsp;: ceux que l'on observe.</li>
-<li><span class="m">p</span> et <span class="m">\mu</span>&nbsp;: paramètres, fixes et inconnus. <span class="m">\hat p</span> et <span class="m">\bar x</span>&nbsp;: estimations, connues et variables.</li>
-<li>Majuscule <span class="m">\text{(}\widehat P\text{,}</span> <span class="m">\bar X\text{)}</span> avant le tirage&nbsp;; minuscule <span class="m">\text{(}\hat p\text{,}</span> <span class="m">\bar x\text{)}</span> après.</li>
+<li>La population, c'est tous les individus dont on veut parler. L'échantillon, c'est seulement les individus qu'on observe.</li>
+<li><span class="m">p</span> et <span class="m">\mu</span> sont des paramètres&nbsp;: ils sont fixes et inconnus. <span class="m">\hat p</span> et <span class="m">\bar x</span> sont des estimations&nbsp;: elles sont connues, mais elles changent avec l'échantillon.</li>
+<li>Avant le tirage, on écrit une majuscule <span class="m">\text{(}\widehat P\text{,}</span> <span class="m">\bar X\text{).}</span> Après le tirage, on écrit une minuscule <span class="m">\text{(}\hat p\text{,}</span> <span class="m">\bar x\text{).}</span></li>
 <li>Deux échantillons donnent deux estimations différentes&nbsp;: c'est normal.</li>
-<li>Un grand effectif ne corrige pas un biais de sélection.</li>
+<li>Un biais de sélection ne disparaît pas quand on interroge plus de personnes.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 1</b>Exercice 1.</div>
   <div class="carte"><b>Dans le cours</b>Parties 1 et 3.1.</div>
-  <div class="carte"><b>Notion suivante</b>L'espérance et la variance, pour décrire ce qui est au hasard.</div>
+  <div class="carte"><b>Notion suivante</b>L'espérance et la variance, pour décrire un résultat qui dépend du hasard.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 3 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -741,7 +741,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -810,7 +810,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -895,7 +895,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1048,7 +1048,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1093,12 +1093,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1467,9 +1467,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1600,10 +1600,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2040,8 +2040,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2141,9 +2141,9 @@ const PAGE = "st1n1";
     add("line", {x1: 10, y1: H - 26, x2: W - 10, y2: H - 26, stroke: "var(--doux)"});
     if (vu) { add("line", {x1: X(p), y1: 20, x2: X(p), y2: H - 26, stroke: "var(--texte)", "stroke-width": 2, "stroke-dasharray": "5 4"}); add("text", {x: X(p), y: 14, "text-anchor": "middle", class: "etiquette", fill: "var(--texte)"}, "p = " + fr(p)); }
     L.forEach((v, i) => { const k = Math.round(v * n), h = cpt[k] = (cpt[k] || 0) + 1; add("circle", {cx: X(v), cy: H - 32 - Math.min(h - 1, 13) * 7, r: 3.6, fill: i === L.length - 1 ? "var(--inc)" : "var(--op)"}); });
-    $("#b-rev").textContent = vu ? "Cacher la vérité" : "Montrer la vérité";
-    $("#m-pop").innerHTML = avecTypo((L.length ? `Dernier échantillon : $\\hat p=\\frac{${Math.round(L[L.length - 1] * n)}}{60}${eg3(L[L.length - 1])}$. ` : "Aucun échantillon tiré pour l'instant. ") +
-      (L.length > 9 ? `Moyenne des ${L.length} estimations : ${exactA(moy(L), 3) ? "" : "environ "}${fr(rond(moy(L), 3), 3)}. ` : "") + (vu ? `Vraie proportion : $p=${p4(p)}$.` + (mode && L.length > 9 ? " <strong>Les estimations se trompent presque toutes dans le même sens.</strong>" : L.length > 9 ? " Les estimations se répartissent des deux côtés." : "") : ""));
+    $("#b-rev").textContent = vu ? "Cacher la vraie proportion" : "Montrer la vraie proportion";
+    $("#m-pop").innerHTML = avecTypo((L.length ? `Dernier échantillon : $\\hat p=\\frac{${Math.round(L[L.length - 1] * n)}}{60}${eg3(L[L.length - 1])}$. ` : "Vous n'avez pas encore tiré d'échantillon. ") +
+      (L.length > 9 ? `Moyenne des ${L.length} estimations : ${exactA(moy(L), 3) ? "" : "environ "}${fr(rond(moy(L), 3), 3)}. ` : "") + (vu ? `Vraie proportion : $p=${p4(p)}$.` + (mode && L.length > 9 ? " <strong>Les estimations sont presque toutes trop grandes : c'est un biais.</strong>" : L.length > 9 ? " Certaines estimations sont trop petites, d'autres sont trop grandes." : "") : ""));
   }
   pucesS("#p-mode", k => { mode = k; ech = new Set(); dessiner(); });
   $("#b-tir").addEventListener("click", () => { tirage(); dessiner(); });
@@ -2153,31 +2153,31 @@ const PAGE = "st1n1";
 })();
 
 /* ================= Générateur ================= */
-const ENQ = [["clients d'une enseigne", "clients", "paient sans contact"], ["salariés d'un groupe", "salariés", "télétravaillent chaque semaine"], ["adhérents d'une association", "adhérents", "lisent la lettre d'information"], ["abonnés d'un journal", "abonnés", "lisent la version numérique"]];
-const MES = [["factures d'un cabinet", "factures", "le montant", "euros", 80, 400], ["livraisons d'un transporteur", "livraisons", "la distance", "km", 10, 60], ["appels d'un standard", "appels", "la durée", "minutes", 2, 12]];
+const ENQ = [["clients d'un magasin", "clients", "paient sans contact"], ["salariés d'un groupe", "salariés", "télétravaillent chaque semaine"], ["adhérents d'une association", "adhérents", "lisent la lettre d'information"], ["abonnés d'un journal", "abonnés", "lisent la version numérique"]];
+const MES = [["factures d'une entreprise", "factures", "le montant", "euros", 80, 400], ["livraisons d'un transporteur", "livraisons", "la distance", "km", 10, 60], ["appels d'un standard", "appels", "la durée", "minutes", 2, 12]];
 function tirerEnq() {
   const N = 1000 * alea(3, 40), n = 100 * alea(1, 5), bin = Math.random() < .6;
   const suite = (q, el, par, sym, est, al, dep, val, calc, unite, question, aide) => ({consigne: q, empile: true, depart: dep, brut: {val, calc},
-    etapes: [pas("quelle est la population ?", [`les ${N} ${el}`, "Oui : l'ensemble dont on veut parler."], "De qui veut-on tirer une conclusion ?", [[`les ${n} ${el} tirés au hasard`.replace("factures tirés", "factures tirées").replace("livraisons tirés", "livraisons tirées"), "C'est l'échantillon."], [`les ${el} de tout le pays`, "L'étude ne porte que sur cette organisation."]], `N=${N}\\qquad n=${n}`, "\\text{Population et échantillon}"),
-      pas("quel est le paramètre recherché ?", [`${par} dans la population`, "Oui : un nombre fixe, mais inconnu."], "Un paramètre décrit toute la population.", [[`${par} dans l'échantillon`, "Ce nombre-là se calcule : c'est l'estimation."], [`le nombre ${n}`, "C'est la taille de l'échantillon."]], `${sym}=\\ ?\\quad\\text{(inconnu)}`, "\\text{Paramètre}"),
-      pas("comment noter la valeur calculée sur l'échantillon ?", [`$${est}$`, "Oui : une estimation, en minuscule."], "Après le tirage, on dispose d'un nombre : une minuscule.", [[`$${sym}$`, "Cette lettre désigne le paramètre de la population."], [`$${al}$`, "La majuscule désigne l'estimateur, avant le tirage."]], `${est}=\\ ?`, "\\text{Estimation}")],
+    etapes: [pas("quelle est la population ?", [`les ${N} ${el}`, "Oui : on veut parler de tout ce groupe."], "De qui (ou de quoi) veut-on parler à la fin de l'étude ?", [[`les ${n} ${el} tirés au hasard`.replace("factures tirés", "factures tirées").replace("livraisons tirés", "livraisons tirées"), "C'est l'échantillon."], [`les ${el} de tout le pays`, "C'est trop large. Relisez la première phrase de l'énoncé."]], `N=${N}\\qquad n=${n}`, "\\text{Population et échantillon}"),
+      pas("quel paramètre cherche-t-on ?", [`${par} dans la population`, "Oui : c'est un nombre fixe, mais inconnu."], "Un paramètre décrit toute la population.", [[`${par} dans l'échantillon`, "On peut calculer ce nombre : c'est l'estimation, pas le paramètre."], [`le nombre ${n}`, "C'est la taille de l'échantillon."]], `${sym}=\\ ?\\quad\\text{(inconnu)}`, "\\text{Paramètre}"),
+      pas("comment note-t-on le nombre calculé avec l'échantillon ?", [`$${est}$`, "Oui : c'est une estimation, on l'écrit en minuscule."], "Après le tirage, on connaît le nombre : on écrit une minuscule.", [[`$${sym}$`, "Cette lettre est pour le paramètre de la population."], [`$${al}$`, "La majuscule est pour l'estimateur, avant le tirage."]], `${est}=\\ ?`, "\\text{Estimation}")],
     question, inconnue: est, reponse: val, retourFaux: () => "Vérifiez le numérateur et le dénominateur.", aideFinale: aide, verif: `C'est une estimation : avec un autre échantillon, on trouverait une valeur un peu différente.`});
-  if (bin) { const [qui, el, car] = choisir(ENQ), k = Math.round(n * alea(15, 85) / 100); return suite(`On étudie les ${N} ${qui}. On en tire ${n} au hasard : ${k} ${car}.`, el, `la proportion de ceux qui ${car}`, "p", "\\hat p", "\\widehat P", `k=${k}\\qquad n=${n}`, k / n, 1 - (n - k) / n, "", "Calculez $\\hat p$ (valeur exacte).", `$\\frac{${k}}{${n}}$.`); }
+  if (bin) { const [qui, el, car] = choisir(ENQ), k = Math.round(n * alea(15, 85) / 100); return suite(`On étudie les ${N} ${qui}. On tire ${n} ${el} au hasard. Parmi eux, ${k} ${car}.`, el, `la proportion de ceux qui ${car}`, "p", "\\hat p", "\\widehat P", `k=${k}\\qquad n=${n}`, k / n, 1 - (n - k) / n, "", "Calculez $\\hat p$ (valeur exacte).", `$\\frac{${k}}{${n}}$.`); }
   const [qui, el, v, u, a, b] = choisir(MES), m = alea(a * 10, b * 10) / 10, T = rond(n * m, 1);
-  return suite(`On étudie les ${N} ${qui}. On en tire ${n} au hasard : ${v} total${v.startsWith("la") ? "e" : ""} de ces ${n} ${el} est de ${fr(T)} ${u}.`, el, `la moyenne (${v})`, "\\mu", "\\bar x", "\\bar X", `\\textstyle\\sum x_i=${p4(T)}\\qquad n=${n}`, rond(T / n, 6), m, u, `Calculez $\\bar x$, en ${u}.`, `$\\frac{${p4(T)}}{${n}}$.`);
+  return suite(`On étudie les ${N} ${qui}. On tire ${n} ${el} au hasard. Pour ces ${n} ${el}, ${v} total${v.startsWith("la") ? "e" : ""} est de ${fr(T)} ${u}.`, el, `${v} moyen${v.startsWith("la") ? "ne" : ""}`, "\\mu", "\\bar x", "\\bar X", `\\textstyle\\sum x_i=${p4(T)}\\qquad n=${n}`, rond(T / n, 6), m, u, `Calculez $\\bar x$, en ${u}.`, `$\\frac{${p4(T)}}{${n}}$.`);
 }
 guide(tirerEnq, "l'exercice 1 de la feuille 1");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const [q, t] = choisir([["le mode de paiement", 0], ["le secteur d'activité", 0], ["le nombre d'enfants", 1], ["le nombre de retards dans l'année", 1], ["le temps de trajet", 2], ["le poids d'un colis", 2]]), T = ["qualitative", "quantitative discrète", "quantitative continue"]; return qTexte(`On relève ${q}. Quel est le type de cette variable ?`, T[t], T.filter((_, i) => i !== t).map(x => [x, "Qualitative : une catégorie. Discrète : un comptage. Continue : une mesure."]), `<p>${["C'est une catégorie, pas une quantité.", "C'est un comptage : 0, 1, 2…", "C'est une mesure, qui peut prendre toutes les valeurs d'un intervalle."][t]}</p>`); },
-  () => { const n = 100 * alea(2, 9), k = Math.round(n * alea(20, 80) / 100); return qNum({d: 3, enonce: `Sur ${n} clients tirés au hasard, ${k} ont une carte de fidélité. Que vaut $\\hat p$ ?`, juste: k / n, calcul: 1 - (n - k) / n, faux: [[1 - k / n, "C'est la proportion de ceux qui n'en ont pas."], [k / 100, "On divise par la taille de l'échantillon."], [rond(n / k, 3), "Le rapport est inversé : une proportion ne dépasse pas 1."]], corr: `<p>$\\hat p=\\frac{${k}}{${n}}=${n3(k / n)}$.</p>`}); },
-  () => { const N = 1000 * alea(5, 30), n = 100 * alea(2, 6); return qTexte(`Une banque a ${N} clients. Elle en interroge ${n}, tirés au hasard, sur leur satisfaction. Quel nombre est fixe mais inconnu ?`, `la proportion de satisfaits parmi les ${N} clients`, [[`la proportion de satisfaits parmi les ${n} interrogés`, "Elle se calcule, et elle change avec l'échantillon."], [`le nombre de satisfaits parmi les ${n} interrogés`, "On le compte : il est connu après l'enquête."], [`la taille de l'échantillon, c'est-à-dire ${n}`, "On la choisit."]], "<p>C'est le paramètre $p$.</p>"); },
-  () => { const [a, b] = choisir([[.62, .59], [.41, .44], [.73, .7], [.28, .31]]); return qTexte(`Deux échantillons de 200 clients, tirés au hasard dans la même population, donnent $\\hat p=${p4(a)}$ puis $\\hat p=${p4(b)}$. Que peut-on dire ?`, "l'écart peut venir des fluctuations d'échantillonnage", [["la proportion $p$ a changé entre les deux tirages", "La population est la même : $p$ n'a pas bougé."], ["l'un des deux échantillons a été mal tiré", "Deux tirages corrects donnent en général deux valeurs différentes."], ["la vraie valeur de $p$ est la moyenne des deux", "La moyenne est une meilleure estimation, mais pas la vraie valeur."]], "<p>Une estimation varie d'un échantillon à l'autre, même quand tout est bien fait.</p>"); },
-  () => { const n = 1000 * alea(2, 8); return qTexte(`${n} internautes répondent spontanément à un sondage en ligne sur un magasin. Quel est le principal problème ?`, "les volontaires peuvent différer des autres clients", [["l'échantillon est trop petit pour être utilisé", "L'effectif est grand. Le problème est la façon dont les réponses sont obtenues."], ["une proportion ne se calcule pas sur internet", "Le calcul est possible, mais il décrit les volontaires."], ["il fallait interroger tous les clients du magasin", "Un échantillon tiré au hasard aurait suffi."]], "<p>C'est un biais de sélection. Augmenter l'effectif ne le corrige pas.</p>"); },
-  () => { const m = alea(20, 90) / 10; return qTexte(`Avant le tirage de l'échantillon, comment note-t-on la moyenne que l'on va calculer ?`, "$\\bar X$, car sa valeur dépend du hasard", [["$\\bar x$, car on connaît déjà sa valeur", "La minuscule désigne la valeur obtenue, après le tirage."], ["$\\mu$, car c'est la moyenne de la population", "$\\mu$ est le paramètre, pas la moyenne de l'échantillon."], ["$s$, car elle mesure une dispersion", "$s$ est l'écart-type de l'échantillon."]], `<p>Après le tirage, on écrit par exemple $\\bar x=${p4(m)}$.</p>`); },
-  () => { const n = choisir([20, 25, 40, 50]), m = alea(30, 150) / 10, T = rond(n * m, 1); return qNum({d: 3, enonce: `Les ${n} dossiers d'un échantillon ont demandé ${fr(T)} heures de travail au total. Quelle est l'estimation de la durée moyenne d'un dossier ?`, juste: m, calcul: T / n, unite: " heures", faux: [[rond(T / (n - 1), 3), "Pour une moyenne, on divise par $n$."], [rond(n / T, 3), "Le rapport est inversé."], [T, "C'est la durée totale."]], corr: `<p>$\\bar x=\\frac{${p4(T)}}{${n}}=${p4(m)}$ heures.</p>`}); },
-  () => { const [e, p, x] = choisir([["500 factures tirées parmi les 18000 factures de l'année", "les 18000 factures de l'année", "les 500 factures tirées"], ["120 pièces prélevées dans la production du jour", "toute la production du jour", "les 120 pièces prélevées"], ["250 étudiants tirés au sort parmi les inscrits de l'université", "tous les inscrits de l'université", "les 250 étudiants tirés au sort"]]); return qTexte(`Une étude porte sur ${e}. Quelle est la population ?`, p, [[x, "C'est l'échantillon."], ["toutes les entreprises du même secteur", "L'échantillon n'a pas été tiré dans cet ensemble."], ["les personnes qui réalisent l'étude", "La population est l'ensemble étudié."]], "<p>La population est l'ensemble dans lequel l'échantillon a été tiré.</p>"); },
+  () => { const [q, t] = choisir([["le mode de paiement", 0], ["le secteur d'activité", 0], ["le nombre d'enfants", 1], ["le nombre de retards dans l'année", 1], ["le temps de trajet", 2], ["le poids d'un colis", 2]]), T = ["qualitative", "quantitative discrète", "quantitative continue"]; return qTexte(`On note ${q}. Quel est le type de cette variable ?`, T[t], T.filter((_, i) => i !== t).map(x => [x, "Une variable est qualitative si on note une catégorie, discrète si on compte, continue si on mesure."]), `<p>${["C'est une catégorie, pas une quantité.", "On compte : 0, 1, 2…", "On mesure : la variable peut prendre toutes les valeurs d'un intervalle."][t]}</p>`); },
+  () => { const n = 100 * alea(2, 9), k = Math.round(n * alea(20, 80) / 100); return qNum({d: 3, enonce: `Sur ${n} clients tirés au hasard, ${k} ont une carte de fidélité. Que vaut $\\hat p$ ?`, juste: k / n, calcul: 1 - (n - k) / n, faux: [[1 - k / n, "C'est la proportion des clients qui n'ont pas de carte."], [k / 100, "Il faut diviser par la taille de l'échantillon, pas par 100."], [rond(n / k, 3), "La division est à l'envers : une proportion ne dépasse jamais 1."]], corr: `<p>$\\hat p=\\frac{${k}}{${n}}=${n3(k / n)}$.</p>`}); },
+  () => { const N = 1000 * alea(5, 30), n = 100 * alea(2, 6); return qTexte(`Une banque a ${N} clients. Elle tire ${n} clients au hasard et leur demande s'ils sont satisfaits. Quel nombre est fixe mais inconnu ?`, `la proportion de satisfaits parmi les ${N} clients`, [[`la proportion de satisfaits parmi les ${n} interrogés`, "On peut la calculer, et elle change avec l'échantillon."], [`le nombre de satisfaits parmi les ${n} interrogés`, "On le compte : il est connu après l'enquête."], [`la taille de l'échantillon, c'est-à-dire ${n}`, "On connaît ce nombre : c'est la banque qui l'a choisi."]], "<p>C'est le paramètre $p$.</p>"); },
+  () => { const [a, b] = choisir([[.62, .59], [.41, .44], [.73, .7], [.28, .31]]); return qTexte(`Deux échantillons de 200 clients, tirés au hasard dans la même population, donnent $\\hat p=${p4(a)}$ puis $\\hat p=${p4(b)}$. Que peut-on dire ?`, "l'écart peut être dû aux fluctuations d'échantillonnage", [["la proportion $p$ a changé entre les deux tirages", "La population est la même : $p$ n'a pas bougé."], ["l'un des deux échantillons a été mal tiré", "Même avec deux tirages bien faits, on trouve presque toujours deux valeurs différentes."], ["la vraie valeur de $p$ est la moyenne des deux", "La moyenne est une meilleure estimation, mais pas la vraie valeur."]], "<p>Une estimation varie d'un échantillon à l'autre, même quand tout est bien fait.</p>"); },
+  () => { const n = 1000 * alea(2, 8); return qTexte(`Un magasin met un sondage sur internet. Répond qui veut : ${n} personnes répondent. Quel est le principal problème ?`, "les volontaires sont peut-être différents des autres clients", [["l'échantillon est trop petit pour être utilisé", "Il y a beaucoup de réponses. Le problème est que les personnes ne sont pas tirées au hasard."], ["une proportion ne se calcule pas sur internet", "On peut faire le calcul, mais le résultat décrit seulement les volontaires."], ["il fallait interroger tous les clients du magasin", "Un échantillon tiré au hasard aurait suffi."]], "<p>C'est un biais de sélection. Même avec plus de réponses, ce biais reste.</p>"); },
+  () => { const m = alea(20, 90) / 10; return qTexte(`Avant le tirage de l'échantillon, comment note-t-on la moyenne qu'on va calculer ?`, "$\\bar X$, car sa valeur dépend du hasard", [["$\\bar x$, car on connaît déjà sa valeur", "On écrit une minuscule après le tirage, quand on connaît la valeur."], ["$\\mu$, car c'est la moyenne de la population", "$\\mu$ est le paramètre, pas la moyenne de l'échantillon."], ["$s$, car elle mesure une dispersion", "$s$ est l'écart-type de l'échantillon, pas sa moyenne."]], `<p>Après le tirage, on écrit par exemple $\\bar x=${p4(m)}$.</p>`); },
+  () => { const n = choisir([20, 25, 40, 50]), m = alea(30, 150) / 10, T = rond(n * m, 1); return qNum({d: 3, enonce: `On tire ${n} dossiers au hasard. Au total, il a fallu ${fr(T)} heures de travail pour ces ${n} dossiers. À combien estime-t-on le temps de travail moyen pour un dossier ?`, juste: m, calcul: T / n, unite: " heures", faux: [[rond(T / (n - 1), 3), "Pour une moyenne, on divise par $n$, pas par $n-1$."], [rond(n / T, 3), "La division est à l'envers."], [T, "C'est le temps total pour tous les dossiers, pas la moyenne."]], corr: `<p>$\\bar x=\\frac{${p4(T)}}{${n}}=${p4(m)}$ heures.</p>`}); },
+  () => { const [e, p, x] = choisir([["500 factures tirées parmi les 18000 factures de l'année", "les 18000 factures de l'année", "les 500 factures tirées"], ["120 pièces choisies parmi toutes les pièces fabriquées aujourd'hui", "toutes les pièces fabriquées aujourd'hui", "les 120 pièces choisies"], ["250 étudiants tirés au sort parmi les inscrits de l'université", "tous les inscrits de l'université", "les 250 étudiants tirés au sort"]]); return qTexte(`Une étude porte sur ${e}. Quelle est la population ?`, p, [[x, "C'est l'échantillon."], ["toutes les entreprises du même secteur", "On n'a pas tiré l'échantillon parmi toutes ces entreprises."], ["les personnes qui font l'étude", "La population, c'est ce qu'on étudie, pas les personnes qui font l'étude."]], "<p>La population est le groupe complet dans lequel on a tiré l'échantillon.</p>"); },
 ]);
 demarrerS();
 </script>

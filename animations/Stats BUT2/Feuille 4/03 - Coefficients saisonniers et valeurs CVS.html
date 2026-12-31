@@ -428,19 +428,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 4 · Notion 3 · environ 14 minutes, plus les exercices et le QCM</div>
   <h1>Coefficients saisonniers et valeurs CVS</h1>
-  <p class="chapeau">On ne compare pas directement un hiver et un été. On mesure d'abord l'effet de chaque saison, puis on le retire.</p>
+  <p class="chapeau">On ne peut pas comparer directement les ventes d'un hiver et les ventes d'un été. Il faut d'abord mesurer l'effet de chaque saison, puis enlever cet effet.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Après la neige</h2>
-<p>Un hôtel de montagne vend 2400 nuitées au premier trimestre, puis 810 au deuxième. D'habitude, le premier trimestre dépasse la tendance de 60 %, et le deuxième est 50 % au-dessous.</p>
+<h2>Un hôtel à la montagne</h2>
+<p>Un hôtel à la montagne compte ses nuitées (une nuitée, c'est une personne qui dort une nuit). Il a 2400 nuitées au premier trimestre, puis 810 au deuxième. D'habitude, le premier trimestre est 60 % au-dessus de la tendance, et le deuxième trimestre est 50 % au-dessous.</p>
 <div class="qcm">
-  <p class="question">Une fois l'effet des saisons retiré, comment l'activité a-t-elle évolué ?</p>
+  <p class="question">Si on enlève l'effet des saisons, l'activité de l'hôtel a-t-elle augmenté ou baissé ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $\frac{2400}{1{,}6}=1500$, puis $\frac{810}{0{,}5}=1620$. Hors effet de saison, l'activité progresse de 8 %."><span>elle a progressé</span></button>
-    <button type="button" data-v="non" data-r="C'est la baisse observée. Mais une forte baisse est normale quand la neige fond."><span>elle a baissé d'environ 66 %</span></button>
-    <button type="button" data-v="non" data-r="Ramenez chaque valeur à la tendance : 2400 vaut 1,6 fois la tendance, 810 en vaut la moitié."><span>on ne peut pas le savoir</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $\frac{2400}{1{,}6}=1500$, puis $\frac{810}{0{,}5}=1620$. Sans l'effet de la saison, l'activité augmente de 8 %."><span>elle a augmenté</span></button>
+    <button type="button" data-v="non" data-r="Cette baisse contient l'effet de la saison. Chaque année, il y a beaucoup moins de clients après la saison de ski."><span>elle a baissé d'environ 66 %</span></button>
+    <button type="button" data-v="non" data-r="On peut le savoir : 2400 est égal à 1,6 fois la tendance, et 810 est la moitié de la tendance. On peut donc calculer la tendance pour chaque trimestre."><span>on ne peut pas le savoir</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,26 +448,26 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Retirer la saison</h2>
-<p>Une compagnie de bateaux de promenade compte ses passagers, en milliers. Le modèle est multiplicatif. Les coefficients des trimestres T1 à T4, mesurés sur les années passées, sont 0,60 ; 1,10 ; 1,50 et 0,80. Déplacez le curseur pour retirer peu à peu l'effet des saisons.</p>
+<h2>Enlever l'effet de la saison</h2>
+<p>Une entreprise organise des promenades en bateau. Elle compte ses passagers à chaque trimestre, en milliers. Le modèle est multiplicatif. Les coefficients saisonniers des trimestres T1 à T4 sont 0,60 ; 1,10 ; 1,50 et 0,80. On les a calculés avec les années d'avant. Déplacez le curseur vers la droite pour enlever peu à peu l'effet des saisons.</p>
 <div class="scene">
 <svg class="graphe" id="g-c" role="img" aria-label="Passagers observés en gris, passagers corrigés en bleu"></svg>
 <div class="mesure" id="m-c" aria-live="polite"></div>
-<div class="curseur"><label for="r-c">Retiré</label><input id="r-c" type="range" min="0" max="100" step="10" value="0"><b id="v-r-c"></b></div>
+<div class="curseur"><label for="r-c">Effet enlevé</label><input id="r-c" type="range" min="0" max="100" step="10" value="0"><b id="v-r-c"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Retirez toute la saison. Quel trimestre a été anormalement mauvais ?</p>
+  <p class="question">Mettez le curseur à 100 %. Un trimestre est beaucoup plus bas que la tendance. Lequel ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Avec 128 milliers de passagers, c'était le meilleur trimestre de son année. Mais pour un T3, c'est peu : $\frac{128}{1{,}50}\approx85{,}3$."><span>le troisième trimestre de l'année 2 ($t=7$)</span></button>
-    <button type="button" data-v="non" data-r="C'est la plus petite valeur observée, mais un T1 est toujours faible. Une fois corrigée, elle suit la tendance."><span>le premier trimestre de l'année 1 ($t=1$)</span></button>
-    <button type="button" data-v="non" data-r="La baisse entre $t=11$ et $t=12$ vient de la saison. Une fois corrigée, la valeur augmente."><span>le quatrième trimestre de l'année 3 ($t=12$)</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec 128 milliers de passagers, c'était le meilleur trimestre de son année. Mais pour un T3, ce n'est pas beaucoup : $\frac{128}{1{,}50}\approx85{,}3$."><span>le troisième trimestre de l'année 2 ($t=7$)</span></button>
+    <button type="button" data-v="non" data-r="C'est la plus petite valeur, mais il y a toujours peu de passagers au T1. Sans l'effet de la saison, ce trimestre suit la tendance."><span>le premier trimestre de l'année 1 ($t=1$)</span></button>
+    <button type="button" data-v="non" data-r="La baisse entre $t=11$ et $t=12$ vient de la saison. Sans l'effet de la saison, la valeur augmente."><span>le quatrième trimestre de l'année 3 ($t=12$)</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Coefficient saisonnier $S_t$.</strong> Il mesure l'effet d'une saison. C'est la moyenne des rapports $\frac{y_t}{M_t}$ de cette saison (modèle multiplicatif), ou la moyenne de ses différences $y_t-M_t$ (modèle additif).</p>
-<p><strong>Contrôle.</strong> Pour des trimestres, la somme des quatre coefficients vaut <strong>4</strong> dans le modèle multiplicatif (leur moyenne est 1), et <strong>0</strong> dans le modèle additif.</p>
-<p><strong>Valeur CVS</strong> : valeur <strong>c</strong>orrigée des <strong>v</strong>ariations <strong>s</strong>aisonnières.</p>
+<p><strong>Coefficient saisonnier $S_t$.</strong> Il mesure l'effet d'une saison. On note $y_t$ la valeur et $M_t$ la moyenne mobile. Avec le modèle multiplicatif, le coefficient est la moyenne des rapports $\frac{y_t}{M_t}$ de cette saison. Avec le modèle additif, c'est la moyenne des différences $y_t-M_t$ de cette saison.</p>
+<p><strong>Vérification.</strong> Pour des trimestres, la somme des quatre coefficients doit être égale à <strong>4</strong> avec le modèle multiplicatif (la moyenne est alors 1), et à <strong>0</strong> avec le modèle additif.</p>
+<p><strong>Valeur CVS</strong> : valeur <strong>c</strong>orrigée des <strong>v</strong>ariations <strong>s</strong>aisonnières. C'est la valeur sans l'effet de la saison.</p>
 <div class="md">y_t^{\text{CVS}}=\frac{y_t}{S_t}\quad\text{(multiplicatif)}</div>
 <div class="md">y_t^{\text{CVS}}=y_t-S_t\quad\text{(additif)}</div>
 </div>
@@ -475,44 +475,44 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="methode" data-exercices="3 (questions 2 et 4), 4 (questions 3 à 5), 5 (questions 1 à 3) et 6 (questions 3 et 4)">
 <div class="num">3 · La méthode</div>
-<h2>Mesurer la saison, puis la retirer</h2>
+<h2>Mesurer l'effet de la saison, puis l'enlever</h2>
 <div class="encadre">
 <ol>
-<li>Comparer chaque valeur à sa moyenne mobile : rapport $\frac{y_t}{M_t}$ (multiplicatif) ou différence $y_t-M_t$ (additif).</li>
-<li>Pour chaque saison, faire la moyenne de ces résultats.</li>
-<li>Contrôler la somme : 4 ou 0. Sinon, <strong>corriger</strong> :
-<br>modèle multiplicatif : diviser chaque coefficient par leur moyenne ;
-<br>modèle additif : retirer leur moyenne à chaque coefficient.</li>
-<li>Calculer les valeurs CVS : diviser par $S_t$ (multiplicatif) ou soustraire $S_t$ (additif).</li>
-<li>Comparer les valeurs CVS, et non les valeurs observées.</li>
+<li>Comparer chaque valeur à sa moyenne mobile. On calcule le rapport $\frac{y_t}{M_t}$ (modèle multiplicatif) ou la différence $y_t-M_t$ (modèle additif).</li>
+<li>Pour chaque saison, faire la moyenne de ses rapports (ou de ses différences).</li>
+<li>Vérifier la somme des quatre moyennes. Elle doit être égale à 4 (modèle multiplicatif) ou à 0 (modèle additif). Sinon, il faut <strong>corriger</strong>. On calcule d'abord la moyenne de ces quatre nombres. Ensuite :
+<br>avec le modèle multiplicatif, on divise chaque nombre par cette moyenne ;
+<br>avec le modèle additif, on soustrait cette moyenne à chaque nombre.</li>
+<li>Calculer les valeurs CVS : on divise par $S_t$ (modèle multiplicatif) ou on soustrait $S_t$ (modèle additif).</li>
+<li>Comparer les valeurs CVS, pas les valeurs observées (les vraies valeurs, avec l'effet de la saison).</li>
 </ol>
 </div>
 <h3>Exemple 1 · Une brasserie, modèle multiplicatif (guidé)</h3>
-<p>Une brasserie artisanale relève ses ventes trimestrielles en hectolitres (hL). Elle a déjà calculé les moyennes mobiles et choisi le modèle multiplicatif.</p>
+<p>Une petite entreprise fabrique de la bière. Elle note ses ventes à chaque trimestre, en hectolitres (1 hL = 100 litres). Elle a déjà calculé les moyennes mobiles et choisi le modèle multiplicatif.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
-  <p class="question">Au T3 de l'année 2, les ventes sont de 166&nbsp;hL et la moyenne mobile vaut 125&nbsp;hL. Quel calcul mesure l'effet de la saison ?</p>
+  <p class="question">Au T3 de l'année 2, les ventes sont de 166&nbsp;hL et la moyenne mobile est de 125&nbsp;hL. Quel calcul faut-il faire pour mesurer l'effet de la saison ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : les ventes dépassent la tendance d'environ 33 %."><span>$\frac{166}{125}=1{,}328$</span></button>
-    <button type="button" data-v="non" data-r="Le rapport est à l'envers : on divise la valeur par la moyenne mobile."><span>$\frac{125}{166}\approx0{,}753$</span></button>
-    <button type="button" data-v="non" data-r="C'est la différence : elle sert dans le modèle additif."><span>$166-125=41$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : les ventes sont environ 33 % au-dessus de la tendance."><span>$\frac{166}{125}=1{,}328$</span></button>
+    <button type="button" data-v="non" data-r="C'est dans le mauvais sens : il faut diviser la valeur par la moyenne mobile."><span>$\frac{125}{166}\approx0{,}753$</span></button>
+    <button type="button" data-v="non" data-r="C'est la différence. On l'utilise avec le modèle additif."><span>$166-125=41$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Voici tous les rapports. Les deux premières et les deux dernières dates n'ont pas de moyenne mobile, donc pas de rapport.</p>
+<p>Voici tous les rapports. Pour les deux premières et les deux dernières dates, il n'y a pas de moyenne mobile. On ne peut donc pas calculer le rapport.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th></th><th>T1</th><th>T2</th><th>T3</th><th>T4</th></tr></thead><tbody><tr><th>Année 1</th><td></td><td></td><td>1,318</td><td>0,830</td></tr><tr><th>Année 2</th><td>0,731</td><td>1,024</td><td class="on">1,328</td><td>0,836</td></tr><tr><th>Année 3</th><td>0,739</td><td>1,034</td><td></td><td></td></tr><tr><th>Moyenne</th><td class="marge">0,735</td><td class="marge">1,029</td><td class="marge">1,323</td><td class="marge">0,833</td></tr></tbody></table></div>
-<p>Pour le troisième trimestre : $\frac{1{,}318+1{,}328}2=1{,}323$.</p>
+<p>La dernière ligne donne la moyenne de chaque trimestre. Par exemple, pour le troisième trimestre : $\frac{1{,}318+1{,}328}2=1{,}323$.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">La somme des quatre moyennes est $3{,}92$. Que faire ?</p>
+  <p class="question">La somme des quatre moyennes est $3{,}92$. Que faut-il faire ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : leur moyenne est $\frac{3{,}92}4=0{,}98$. Après division, la somme vaut 4."><span>diviser chacune par $0{,}98$</span></button>
-    <button type="button" data-v="non" data-r="La somme vaudrait alors 1. Elle doit valoir 4 : on divise par la <strong>moyenne</strong>."><span>diviser chacune par $3{,}92$</span></button>
-    <button type="button" data-v="non" data-r="Ajouter ou retirer un nombre, c'est la correction du modèle additif."><span>ajouter $0{,}02$ à chacune</span></button>
+    <button type="button" data-v="ok" data-r="Oui. La somme doit être 4. On calcule la moyenne des quatre nombres : $\frac{3{,}92}4=0{,}98$. Si on divise chaque nombre par 0,98, la somme devient 4."><span>diviser chaque moyenne par $0{,}98$</span></button>
+    <button type="button" data-v="non" data-r="Avec ce calcul, la somme est 1. Elle doit être 4 : il faut diviser par la <strong>moyenne</strong>."><span>diviser chaque moyenne par $3{,}92$</span></button>
+    <button type="button" data-v="non" data-r="On ajoute ou on soustrait un nombre seulement avec le modèle additif."><span>ajouter $0{,}02$ à chaque moyenne</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -520,17 +520,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="etape">
 <p>On obtient les coefficients saisonniers. Par exemple, $S_3=\frac{1{,}323}{0{,}98}=1{,}35$.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th></th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>Somme</th></tr></thead><tbody><tr><th>$S_t$</th><td>0,75</td><td>1,05</td><td>1,35</td><td>0,85</td><td class="marge">4</td></tr></tbody></table></div>
-<p>Au troisième trimestre, les ventes sont 35 % au-dessus de la tendance. Au premier, elles sont 25 % au-dessous.</p>
+<p>Au troisième trimestre, les ventes sont 35 % au-dessus de la tendance. Au premier trimestre, elles sont 25 % au-dessous.</p>
 </div>
 <div class="etape">
-<p>L'année 3, les ventes passent de 189&nbsp;hL au T3 à 123&nbsp;hL au T4 : une baisse de 34,9 %. On retire l'effet de la saison.</p>
+<p>L'année 3, les ventes passent de 189&nbsp;hL au T3 à 123&nbsp;hL au T4 : c'est une baisse de 34,9 %. On enlève l'effet de la saison :</p>
 <div class="md">\frac{189}{1{,}35}=140\qquad\frac{123}{0{,}85}\approx144{,}7</div>
 <div class="qcm">
-  <p class="question">Que conclure ?</p>
+  <p class="question">Que peut-on conclure sur l'activité de la brasserie ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $\frac{144{,}7}{140}-1\approx3{,}4\,\%$. La baisse observée vient de la saison."><span>hors effet de saison, l'activité progresse d'environ 3,4 %</span></button>
-    <button type="button" data-v="non" data-r="On juge l'activité sur les valeurs CVS, qui augmentent."><span>hors effet de saison, l'activité recule de 34,9 %</span></button>
-    <button type="button" data-v="non" data-r="Les valeurs CVS ne sont pas des ventes. Elles disent ce que l'on aurait vendu sans effet de saison."><span>la brasserie a vendu 144,7&nbsp;hL au quatrième trimestre</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $\frac{144{,}7}{140}-1\approx3{,}4\,\%$. La baisse des ventes vient de la saison."><span>sans l'effet de la saison, l'activité augmente d'environ 3,4 %</span></button>
+    <button type="button" data-v="non" data-r="Cette baisse contient l'effet de la saison. Il faut comparer les valeurs CVS, et elles augmentent."><span>sans l'effet de la saison, l'activité baisse de 34,9 %</span></button>
+    <button type="button" data-v="non" data-r="Non, elle a vendu 123 hL. La valeur CVS n'est pas une vraie vente. Elle indique combien on aurait vendu s'il n'y avait pas d'effet de la saison."><span>la brasserie a vendu 144,7&nbsp;hL au quatrième trimestre</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -538,44 +538,44 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Des déménagements, modèle additif (à vous)</h3>
-<p>Une société de déménagement compte ses chantiers. Voici la moyenne des différences $y_t-M_t$ pour chaque trimestre.</p>
+<p>Une entreprise de déménagement compte ses déménagements à chaque trimestre. Le modèle est additif. Voici la moyenne des différences $y_t-M_t$ pour chaque trimestre.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th></th><th>T1</th><th>T2</th><th>T3</th><th>T4</th></tr></thead><tbody><tr><th>Moyenne</th><td>−17</td><td>8</td><td>21</td><td>−14</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="-0.5" data-ok="Exact : la somme vaut $-17+8+21-14=-2$, et $\frac{-2}4=-0{,}5$. Elle devrait valoir 0 : il faut corriger." data-non="Additionnez les quatre nombres avec leur signe, puis divisez par 4." data-aide="$-17+8+21-14=-2$.">
+<div class="saisie" data-reponse="-0.5" data-ok="Exact : la somme est $-17+8+21-14=-2$, et $\frac{-2}4=-0{,}5$. La somme devrait être 0 : il faut donc corriger les quatre nombres." data-non="Additionnez les quatre nombres avec leur signe, puis divisez par 4." data-aide="La somme est $-17+8+21-14=-2$.">
   <p class="question">Quelle est la moyenne de ces quatre nombres ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="21.5" data-ok="Exact : $21-(-0{,}5)=21{,}5$. Les quatre coefficients sont $-16{,}5$ ; $8{,}5$ ; $21{,}5$ et $-13{,}5$. Leur somme vaut 0." data-non="On retire la moyenne. Attention, elle est négative." data-aide="$21-(-0{,}5)$ : retirer $-0{,}5$, c'est ajouter 0,5.">
+<div class="saisie" data-reponse="21.5" data-ok="Exact : $21-(-0{,}5)=21{,}5$. Les quatre coefficients sont $-16{,}5$ ; $8{,}5$ ; $21{,}5$ et $-13{,}5$. Leur somme est 0." data-non="Il faut soustraire la moyenne au nombre du T3. Attention, la moyenne est négative." data-aide="Calculez $21-(-0{,}5)$. Soustraire $-0{,}5$, c'est ajouter 0,5.">
   <p class="question">Quel est le coefficient corrigé du troisième trimestre ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="74.5" data-ok="Exact : $96-21{,}5=74{,}5$ chantiers." data-non="Modèle additif : on soustrait le coefficient du T3." data-aide="$96-21{,}5$.">
-  <p class="question">La société fait 96 chantiers au T3 de l'année suivante. Quelle est la valeur CVS ?</p>
+<div class="saisie" data-reponse="74.5" data-ok="Exact : $96-21{,}5=74{,}5$ déménagements." data-non="Le modèle est additif : il faut soustraire le coefficient du T3." data-aide="Calculez $96-21{,}5$.">
+  <p class="question">Au T3 de l'année suivante, l'entreprise fait 96 déménagements. Quelle est la valeur CVS ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="76.5" data-ok="Exact : $63-(-13{,}5)=76{,}5$ chantiers." data-non="On soustrait $S_4$, qui est négatif. La saison est faible : la valeur CVS doit dépasser 63." data-aide="$63-(-13{,}5)=63+13{,}5$.">
-  <p class="question">Elle en fait 63 au T4. Quelle est la valeur CVS ?</p>
+<div class="saisie" data-reponse="76.5" data-ok="Exact : $63-(-13{,}5)=76{,}5$ déménagements." data-non="Il faut soustraire $S_4$, qui est négatif. Le T4 est une saison faible, donc la valeur CVS doit être plus grande que 63." data-aide="Calculez $63-(-13{,}5)=63+13{,}5$.">
+  <p class="question">Au T4, l'entreprise fait 63 déménagements. Quelle est la valeur CVS ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Entre T3 et T4, la société perd 33 chantiers. Faut-il s'inquiéter ?</p>
+  <p class="question">Au T4, l'entreprise fait 33 déménagements de moins qu'au T3. Faut-il s'inquiéter ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : de 74,5 à 76,5."><span>non : hors effet de saison, l'activité gagne 2 chantiers</span></button>
-    <button type="button" data-v="non" data-r="La saison explique une baisse de $21{,}5-(-13{,}5)=35$ chantiers. On en perd seulement 33."><span>oui : la baisse dépasse nettement l'effet de la saison</span></button>
-    <button type="button" data-v="non" data-r="Les valeurs CVS changent un peu : 74,5, puis 76,5."><span>non : hors effet de saison, l'activité est exactement stable</span></button>
+    <button type="button" data-v="ok" data-r="Oui : les valeurs CVS passent de 74,5 à 76,5."><span>non : sans l'effet de la saison, il y a 2 déménagements de plus</span></button>
+    <button type="button" data-v="non" data-r="À cause de la saison, on attend une baisse de $21{,}5-(-13{,}5)=35$ déménagements. La baisse est seulement de 33."><span>oui : la baisse est beaucoup plus grande que l'effet de la saison</span></button>
+    <button type="button" data-v="non" data-r="Les valeurs CVS changent un peu : 74,5, puis 76,5."><span>non : sans l'effet de la saison, l'activité ne change pas du tout</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -590,24 +590,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Modèle multiplicatif. Une imprimerie réalise 252 milliers d'euros au T4. Le coefficient du T4 est 1,20.</div>
-  <button type="button" class="ligne" data-r="Juste : $1{,}20=1+0{,}20$.">Un T4 dépasse la tendance de 20 %</button>
-  <button type="button" class="ligne" data-faux="Multiplier <strong>ajoute</strong> la saison une seconde fois. Pour la retirer, on divise : $\frac{252}{1{,}20}=210$.">Valeur CVS : $252\times1{,}20=302{,}4$ milliers d'euros</button>
-  <button type="button" class="ligne" data-r="Juste : la saison est favorable, donc la valeur observée est gonflée.">La valeur CVS est plus petite que la valeur observée</button>
+  <div class="titre">Copie A · Une imprimerie fait 252 milliers d'euros de ventes au T4. Le modèle est multiplicatif et le coefficient du T4 est 1,20.</div>
+  <button type="button" class="ligne" data-r="Juste : $1{,}20=1+0{,}20$.">Les ventes du T4 sont 20 % au-dessus de la tendance</button>
+  <button type="button" class="ligne" data-faux="Quand on multiplie, on <strong>ajoute</strong> l'effet de la saison une deuxième fois. Pour enlever cet effet, il faut diviser : $\frac{252}{1{,}20}=210$.">La valeur CVS est $252\times1{,}20=302{,}4$ milliers d'euros</button>
+  <button type="button" class="ligne" data-r="Juste : on vend plus au T4 que pendant les autres trimestres. Sans l'effet de la saison, la valeur est donc plus petite.">La valeur CVS est plus petite que la valeur observée</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Modèle additif. Les coefficients de T1, T2 et T3 sont $-12$, $5$ et $18$. La valeur observée au T4 est 40.</div>
-  <button type="button" class="ligne" data-r="Juste : la somme des quatre coefficients vaut 0.">$S_4=0-(-12+5+18)=-11$</button>
+  <div class="titre">Copie B · Le modèle est additif. Les coefficients de T1, T2 et T3 sont $-12$, $5$ et $18$. Au T4, la valeur observée est 40.</div>
+  <button type="button" class="ligne" data-r="Juste : la somme des quatre coefficients doit être 0.">$S_4=0-(-12+5+18)=-11$</button>
   <button type="button" class="ligne" data-r="Juste : son coefficient est négatif.">Le T4 est une saison faible, au-dessous de la tendance</button>
-  <button type="button" class="ligne" data-faux="On soustrait le coefficient <strong>avec son signe</strong> : $40-(-11)=51$. La saison est faible : la valeur CVS dépasse la valeur observée.">Valeur CVS du T4 : $40-11=29$</button>
+  <button type="button" class="ligne" data-faux="On soustrait le coefficient <strong>avec son signe</strong> : $40-(-11)=51$. Le T4 est une saison faible, donc la valeur CVS est plus grande que la valeur observée.">La valeur CVS du T4 est $40-11=29$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Modèle multiplicatif, ventes en milliers d'euros. T2 : ventes 180, coefficient 1,25. T3 : ventes 120, coefficient 0,75.</div>
-  <button type="button" class="ligne" data-faux="On ne juge pas l'activité sur les valeurs observées. Les valeurs CVS passent de 144 à 160 : hors effet de saison, l'activité progresse.">Les ventes baissent d'un tiers : l'activité recule</button>
-  <button type="button" class="ligne" data-r="Juste.">Valeur CVS du T2 : $\frac{180}{1{,}25}=144$</button>
-  <button type="button" class="ligne" data-r="Juste.">Valeur CVS du T3 : $\frac{120}{0{,}75}=160$</button>
+  <div class="titre">Copie C · Le modèle est multiplicatif. Au T2, les ventes sont de 180 milliers d'euros et le coefficient est 1,25. Au T3, les ventes sont de 120 milliers d'euros et le coefficient est 0,75.</div>
+  <button type="button" class="ligne" data-faux="La baisse des ventes contient l'effet de la saison. Il faut comparer les valeurs CVS. Elles passent de 144 à 160 : sans l'effet de la saison, l'activité augmente.">Les ventes baissent d'un tiers, donc l'activité va mal</button>
+  <button type="button" class="ligne" data-r="Juste.">La valeur CVS du T2 est $\frac{180}{1{,}25}=144$</button>
+  <button type="button" class="ligne" data-r="Juste.">La valeur CVS du T3 est $\frac{120}{0{,}75}=160$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -616,7 +616,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="3 (questions 2 et 4), 4 (questions 3 à 5), 5 (questions 1 à 3) et 6 (questions 3 et 4)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Deux types d'exercices : corriger des coefficients, ou comparer deux trimestres. Regardez d'abord le modèle : additif ou multiplicatif ?</p>
+<p>Il y a deux types d'exercices. Dans le premier, il faut corriger des coefficients. Dans le deuxième, il faut comparer deux trimestres. Regardez d'abord si le modèle est additif ou multiplicatif.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -625,18 +625,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Le coefficient d'une saison est la moyenne de ses rapports $\frac{y_t}{M_t}$ (multiplicatif) ou de ses différences $y_t-M_t$ (additif).</li>
-<li>Somme des coefficients d'un cycle : 4 pour des trimestres et 12 pour des mois (multiplicatif), toujours 0 (additif).</li>
-<li>Si la somme est fausse : diviser par la moyenne (multiplicatif), retirer la moyenne (additif).</li>
-<li>Valeur CVS : $\frac{y_t}{S_t}$ (multiplicatif) ou $y_t-S_t$ (additif), avec le signe de $S_t$.</li>
-<li>Saison favorable : la valeur CVS est plus petite que la valeur observée. Saison défavorable : elle est plus grande.</li>
+<li>Le coefficient d'une saison est la moyenne de ses rapports $\frac{y_t}{M_t}$ (modèle multiplicatif) ou de ses différences $y_t-M_t$ (modèle additif).</li>
+<li>Avec le modèle multiplicatif, la somme des coefficients d'une année est 4 pour des trimestres et 12 pour des mois. Avec le modèle additif, la somme est toujours 0.</li>
+<li>Si la somme n'est pas la bonne, il faut corriger les coefficients : on divise chaque coefficient par leur moyenne (modèle multiplicatif) ou on soustrait leur moyenne (modèle additif).</li>
+<li>La valeur CVS est $\frac{y_t}{S_t}$ (modèle multiplicatif) ou $y_t-S_t$ (modèle additif). Attention au signe de $S_t$.</li>
+<li>Si la saison fait monter les ventes, la valeur CVS est plus petite que la valeur observée. Si la saison fait baisser les ventes, la valeur CVS est plus grande.</li>
 <li>Pour comparer deux trimestres différents, on compare leurs valeurs CVS.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 4</b>Exercice 3 (questions 2 et 4), exercice 4 (questions 3 à 5), exercice 5 (questions 1 à 3) et exercice 6 (questions 3 et 4).</div>
   <div class="carte"><b>Dans le cours</b>Partie IV.3.</div>
-  <div class="carte"><b>Notion suivante</b>Vous savez retirer la saison. Pour prévoir l'année prochaine, il faudra la remettre.</div>
+  <div class="carte"><b>Notion suivante</b>Vous savez enlever l'effet de la saison. Pour faire une prévision, il faudra remettre cet effet.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -771,7 +771,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -840,7 +840,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -925,7 +925,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1078,7 +1078,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1123,12 +1123,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1497,9 +1497,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1630,10 +1630,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2070,8 +2070,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2360,12 +2360,12 @@ const BATEAUX = [60, 112, 158, 86, 66, 123, 128, 94, 72, 134, 188, 102], SB = [.
 curseursS(["r-c"], p => {
   const Z = BATEAUX.map((y, i) => y + p / 100 * (y / SB[i % 4] - y)), R = chronoD($("#g-c"), {y: Z, ymax: 210, pasY: 50, hauteur: 270, nomY: "milliers de passagers"});
   if (p) BATEAUX.slice(1).forEach((y, i) => R.segment(i + 1, BATEAUX[i], i + 2, y, {couleur: "var(--doux)", epaisseur: 1.3, tirets: "3 4"}));
-  $("#m-c").innerHTML = avecTypo(`T3 et T4 de l'année 3 : ${fr(rond(Z[10], 1), 1)}, puis ${fr(rond(Z[11], 1), 1)} milliers de passagers. ${p === 0 ? "Ce sont les valeurs observées : les saisons cachent le reste." : p === 100 ? `Ce sont les <strong>valeurs CVS</strong> : $\\frac{188}{1{,}50}\\approx125{,}3$ et $\\frac{102}{0{,}80}=127{,}5$. La courbe suit la tendance, sauf à une date.` : "Les saisons s'effacent peu à peu. En pointillés : les valeurs observées."}`);
+  $("#m-c").innerHTML = avecTypo(`Pour le T3 et le T4 de l'année 3, la courbe indique ${fr(rond(Z[10], 1), 1)}, puis ${fr(rond(Z[11], 1), 1)} milliers de passagers. ${p === 0 ? "Ce sont les valeurs observées (les vraies valeurs). À cause des saisons, on ne voit pas bien la tendance." : p === 100 ? `Ce sont les <strong>valeurs CVS</strong> : $\\frac{188}{1{,}50}\\approx125{,}3$ et $\\frac{102}{0{,}80}=127{,}5$. La courbe suit la tendance, sauf pour un trimestre.` : "L'effet des saisons diminue peu à peu. Les pointillés montrent les valeurs observées."}`);
 }, {"r-c": x => x + NBSP + "%"});
 
 /* ================= Générateur ================= */
-const MUL = [["un paysagiste", [.8, 1.15, 1.3, .75]], ["un vendeur de bois de chauffage", [1.25, .9, .65, 1.2]], ["une librairie", [.65, .95, 1.1, 1.3]], ["un cabinet de conseil fiscal", [1.4, 1.05, .65, .9]], ["un loueur de salles", [.9, 1.2, 1.15, .75]]].map(([c, P]) => ({add: false, P, nom: `Les ventes d'${c} sont en milliers d'euros.`, u: " milliers d'euros", ct: "milliers d'euros"}));
-const ADD = [["Une compagnie d'autocars compte ses voyageurs, en milliers.", [-15, 5, 25, -15], " milliers de voyageurs"], ["Un entrepôt relève sa consommation d'électricité, en MWh.", [30, -10, -35, 15], " MWh"], ["Une cantine d'entreprise compte ses repas, en milliers.", [10, 5, -30, 15], " milliers de repas"], ["Un club de tennis compte ses heures de location, en centaines.", [-20, 25, 10, -15], " centaines d'heures"]].map(([nom, P, u]) => ({add: true, P, nom, u, ct: u.trim()}));
+const MUL = [["un paysagiste", [.8, 1.15, 1.3, .75]], ["un vendeur de bois de chauffage", [1.25, .9, .65, 1.2]], ["une librairie", [.65, .95, 1.1, 1.3]], ["un cabinet comptable", [1.4, 1.05, .65, .9]], ["une entreprise qui loue des salles", [.9, 1.2, 1.15, .75]]].map(([c, P]) => ({add: false, P, nom: `Les ventes d'${c} sont en milliers d'euros.`, u: " milliers d'euros", ct: "milliers d'euros"}));
+const ADD = [["Une compagnie d'autocars compte ses voyageurs, en milliers.", [-15, 5, 25, -15], " milliers de voyageurs"], ["Un entrepôt note sa consommation d'électricité, en MWh.", [30, -10, -35, 15], " MWh"], ["Une cantine d'entreprise compte ses repas, en milliers.", [10, 5, -30, 15], " milliers de repas"], ["Un club de tennis loue ses terrains et compte les heures de location, en centaines.", [-20, 25, 10, -15], " centaines d'heures"]].map(([nom, P, u]) => ({add: true, P, nom, u, ct: u.trim()}));
 const tirSaison = (add = Math.random() < .5) => { const c = choisir(add ? ADD : MUL); return {...c, a: add ? alea(75, 125) : 20 * alea(5, 14)}; };
 const obs = (S, c, k) => rond(S.add ? c + S.P[k] : c * S.P[k], 6), cvsTeX = (S, y, k) => S.add ? `${nt(y)}-${par(S.P[k])}` : `\\frac{${nt(y)}}{${p4(S.P[k])}}`, modele = S => `Modèle ${S.add ? "additif" : "multiplicatif"}.`, nk = L => L.map(v => `$${p4(v, 3)}$`);
 // Type 1 : un coefficient manque, on compare deux trimestres successifs.
@@ -2373,35 +2373,35 @@ function tirerCmp() {
   const S = tirSaison(), {add, P, a, u} = S, i = alea(0, 2), j = i + 1, k = choisir([i, j]), b = a + (add ? choisir([-4, -3, 2, 3, 5].filter(e => Math.abs(e + P[j] - P[i]) > 1)) : choisir([-20, 20])), y1 = obs(S, a, i), y2 = obs(S, b, j), reste = P.filter((_, l) => l !== k), tot = add ? 0 : 4;
   const ev = add ? b - a : 100 * (b / a - 1), brute = add ? y2 - y1 : 100 * (y2 / y1 - 1), calc = add ? (y2 - y1) - (P[j] - P[i]) : 100 * ((y2 * P[i]) / (y1 * P[j]) - 1), inv = [add ? y1 + P[i] : y1 * P[i], add ? y2 + P[j] : y2 * P[j]];
   const op = add ? ["soustraire à chaque valeur le coefficient de son trimestre", "ajouter à chaque valeur le coefficient de son trimestre", "diviser chaque valeur par le coefficient de son trimestre"] : ["diviser chaque valeur par le coefficient de son trimestre", "multiplier chaque valeur par le coefficient de son trimestre", "soustraire à chaque valeur le coefficient de son trimestre"];
-  return {consigne: `${modele(S)} ${S.nom} On connaît trois coefficients saisonniers.${tabT([["$S_t$", ...P.map((v, l) => l === k ? "?" : v)]])}Au cours d'une année, on observe ${fr(y1)} au ${TR[i]}, puis ${fr(y2)} au ${TR[j]}. Comment l'activité évolue-t-elle, hors effet de saison ?`, empile: true, depart: add ? "S_1+S_2+S_3+S_4=0" : "S_1+S_2+S_3+S_4=4", brut: {val: ev, calc, S},
-    etapes: [pas(`quel est le coefficient du ${TR[k]} ?`, [`$${tot}-(${reste.map((v, l) => l ? sg(v) : nt(v)).join("")})=${p4(P[k])}$`, "Oui."], `Modèle ${add ? "additif" : "multiplicatif"} : la somme des quatre coefficients vaut ${tot}.`, [add ? [`$${reste.map((v, l) => l ? sg(v) : nt(v)).join("")}=${p4(somme(reste))}$`, "La somme des <strong>quatre</strong> coefficients doit valoir 0 : il faut l'opposé."] : [`$1$, comme la moyenne des coefficients`, "Rien ne dit que ce trimestre se situe exactement sur la tendance."], [`$\\frac{${reste.map((v, l) => l ? sg(v) : nt(v)).join("")}}3${eg(somme(reste) / 3, 2)}$`, `C'est la moyenne des trois autres. Il faut que la somme des quatre vaille ${tot}.`]], `S_{${k + 1}}=${p4(P[k])}`, "\\text{Coefficient manquant}"),
-      pas("comment retirer l'effet de la saison ?", [op[0], "Oui."], add ? "Dans le modèle additif, la saison a été ajoutée à la tendance." : "Dans le modèle multiplicatif, la tendance a été multipliée par le coefficient.", [[op[1], "Vous remettez la saison une seconde fois."], [op[2], `C'est la formule du modèle ${add ? "multiplicatif" : "additif"}.`]], add ? "y_t^{\\text{CVS}}=y_t-S_t" : "y_t^{\\text{CVS}}=\\frac{y_t}{S_t}", "\\text{Formule}"),
-      pas("quelles sont les deux valeurs CVS ?", [`$${cvsTeX(S, y1, i)}=${a}$ et $${cvsTeX(S, y2, j)}=${b}$`, "Oui."], add ? "Attention aux signes : soustraire un nombre négatif, c'est ajouter." : "Chaque valeur a son propre coefficient.", [[add ? `$${nt(y1)}${sg(P[i])}=${nt(inv[0])}$ et $${nt(y2)}${sg(P[j])}=${nt(inv[1])}$` : `$${nt(y1)}\\times${p4(P[i])}=${p4(inv[0], 2)}$ et $${nt(y2)}\\times${p4(P[j])}=${p4(inv[1], 2)}$`, "Vous remettez la saison au lieu de la retirer."], add ? [`$${nt(y1)}-${par(P[j])}=${nt(y1 - P[j])}$ et $${nt(y2)}-${par(P[i])}=${nt(y2 - P[i])}$`, "Les deux coefficients sont échangés."] : [`$\\frac{${nt(y1)}}{${p4(P[j])}}${eg(y1 / P[j], 1)}$ et $\\frac{${nt(y2)}}{${p4(P[i])}}${eg(y2 / P[i], 1)}$`, "Les deux coefficients sont échangés."]], `\\text{CVS : }${a}\\ \\text{ puis }\\ ${b}`, "\\text{Valeurs corrigées}")],
-    final: {question: add ? `Hors effet de saison, quelle est l'évolution entre ${TR[i]} et ${TR[j]} ?` : `Hors effet de saison, quelle est l'évolution entre ${TR[i]} et ${TR[j]}, au dixième de pourcentage ?`, options: choixP(ev, [[brute, "C'est l'évolution des valeurs observées, saison comprise."], [-ev, "Le sens est inversé : on part de la première valeur CVS."], add ? [inv[1] - inv[0], "Vous avez ajouté les coefficients aux valeurs observées, au lieu de les soustraire."] : [100 * (b / a), "C'est le coefficient multiplicateur : il faut retirer 100 %."]], 1, add ? u : " %")},
-    verif: `Les valeurs observées ${y2 > y1 ? "augmentent" : y2 < y1 ? "baissent" : "ne changent pas"}${y1 === y2 ? "" : ` de ${fr(rond(Math.abs(brute), 1), 1)}${add ? u : " %"}`}. ${(y2 - y1) * (b - a) < 0 ? "Hors effet de saison, l'activité va dans l'autre sens." : "Cette évolution mélange l'activité et la saison."}`};
+  return {consigne: `${modele(S)} ${S.nom} Voici trois des quatre coefficients saisonniers.${tabT([["$S_t$", ...P.map((v, l) => l === k ? "?" : v)]])}Pendant une année, on note la valeur ${fr(y1)} au ${TR[i]}, puis ${fr(y2)} au ${TR[j]}. Sans l'effet de la saison, l'activité augmente-t-elle ou baisse-t-elle, et de combien ?`, empile: true, depart: add ? "S_1+S_2+S_3+S_4=0" : "S_1+S_2+S_3+S_4=4", brut: {val: ev, calc, S},
+    etapes: [pas(`quel est le coefficient du ${TR[k]} ?`, [`$${tot}-(${reste.map((v, l) => l ? sg(v) : nt(v)).join("")})=${p4(P[k])}$`, "Oui."], `Avec le modèle ${add ? "additif" : "multiplicatif"}, la somme des quatre coefficients est ${tot}.`, [add ? [`$${reste.map((v, l) => l ? sg(v) : nt(v)).join("")}=${p4(somme(reste))}$`, "C'est la somme des trois autres. Pour que la somme des <strong>quatre</strong> coefficients soit 0, il faut changer le signe."] : [`$1$, comme la moyenne des coefficients`, "C'est la moyenne des quatre coefficients. Le coefficient de ce trimestre peut être plus grand ou plus petit."], [`$\\frac{${reste.map((v, l) => l ? sg(v) : nt(v)).join("")}}3${eg(somme(reste) / 3, 2)}$`, `C'est la moyenne des trois autres. Il faut que la somme des quatre coefficients soit ${tot}.`]], `S_{${k + 1}}=${p4(P[k])}`, "\\text{Coefficient manquant}"),
+      pas("comment enlever l'effet de la saison ?", [op[0], "Oui."], add ? "Avec le modèle additif, on a ajouté le coefficient à la tendance. Il faut faire l'opération inverse." : "Avec le modèle multiplicatif, on a multiplié la tendance par le coefficient. Il faut faire l'opération inverse.", [[op[1], "Avec ce calcul, on ajoute l'effet de la saison une deuxième fois."], [op[2], `C'est la formule du modèle ${add ? "multiplicatif" : "additif"}.`]], add ? "y_t^{\\text{CVS}}=y_t-S_t" : "y_t^{\\text{CVS}}=\\frac{y_t}{S_t}", "\\text{Formule}"),
+      pas("quelles sont les deux valeurs CVS ?", [`$${cvsTeX(S, y1, i)}=${a}$ et $${cvsTeX(S, y2, j)}=${b}$`, "Oui."], add ? "Attention aux signes : soustraire un nombre négatif, c'est ajouter." : "Pour chaque valeur, utilisez le coefficient de son trimestre.", [[add ? `$${nt(y1)}${sg(P[i])}=${nt(inv[0])}$ et $${nt(y2)}${sg(P[j])}=${nt(inv[1])}$` : `$${nt(y1)}\\times${p4(P[i])}=${p4(inv[0], 2)}$ et $${nt(y2)}\\times${p4(P[j])}=${p4(inv[1], 2)}$`, "Avec ce calcul, on ajoute l'effet de la saison au lieu de l'enlever."], add ? [`$${nt(y1)}-${par(P[j])}=${nt(y1 - P[j])}$ et $${nt(y2)}-${par(P[i])}=${nt(y2 - P[i])}$`, "Vous avez inversé les deux coefficients."] : [`$\\frac{${nt(y1)}}{${p4(P[j])}}${eg(y1 / P[j], 1)}$ et $\\frac{${nt(y2)}}{${p4(P[i])}}${eg(y2 / P[i], 1)}$`, "Vous avez inversé les deux coefficients."]], `\\text{CVS : }${a}\\ \\text{ puis }\\ ${b}`, "\\text{Valeurs corrigées}")],
+    final: {question: add ? `Sans l'effet de la saison, quelle est l'évolution entre ${TR[i]} et ${TR[j]} ?` : `Sans l'effet de la saison, quelle est l'évolution entre ${TR[i]} et ${TR[j]}, au dixième de pourcentage ?`, options: choixP(ev, [[brute, "C'est l'évolution des valeurs observées, avec l'effet de la saison."], [-ev, "Le signe est faux : il faut partir de la première valeur CVS."], add ? [inv[1] - inv[0], "Vous avez ajouté les coefficients aux valeurs observées, au lieu de les soustraire."] : [100 * (b / a), "C'est le coefficient multiplicateur : il faut encore enlever 100 %."]], 1, add ? u : " %")},
+    verif: `Les valeurs observées ${y2 > y1 ? "augmentent" : y2 < y1 ? "baissent" : "ne changent pas"}${y1 === y2 ? "" : ` de ${fr(rond(Math.abs(brute), 1), 1)}${add ? u : " %"}`}. ${(y2 - y1) * (b - a) < 0 ? "Sans l'effet de la saison, l'activité va dans l'autre sens." : "Cette évolution contient aussi l'effet de la saison."}`};
 }
 // Type 2 : coefficients à calculer et à corriger, puis une valeur CVS.
 function tirerCoef() {
   const S = tirSaison(), {add, P, a, u} = S, k = choisir(suiteN(0, 3).filter(l => P[l] !== 1)), m = add ? choisir([-1.5, -1, -.5, .5, 1, 1.5]) : choisir([.96, .98, 1.02, 1.04]), R = P.map(v => rond(add ? v + m : v * m, 4)), D = R.map(() => add ? alea(1, 3) : choisir([.003, .005, .008, .012])), g = R.map(() => choisir([-1, 1])), A1 = R.map((v, l) => rond(v + g[l] * D[l], 4)), A2 = R.map((v, l) => rond(v - g[l] * D[l], 4));
   const T = rond(somme(R), 4), y = obs(S, a, k), mot = add ? "différences" : "rapports", op = add ? "$y_t-M_t$" : "$\\frac{y_t}{M_t}$", r = R[k], mauvais = add ? r + m : r * m, brutS = (A1[k] + A2[k]) / 2, moyS = (somme(A1) + somme(A2)) / 8;
-  return {consigne: `${modele(S)} ${S.nom} Voici les ${mot} ${op} de deux années successives, A puis B.${tabT([["Année A", ...A1], ["Année B", ...A2]])}Plus tard, on observe ${fr(y)} au ${TR[k]}. Calculez les coefficients saisonniers, puis la valeur CVS.`, empile: true, depart: add ? "\\text{Somme attendue : }0" : "\\text{Somme attendue : }4", brut: {val: a, calc: add ? y - (brutS - moyS) : y / (brutS / moyS), S},
-    etapes: [pas(`quelle est la moyenne des deux ${mot} du ${TR[k]} ?`, [`$\\frac{${nt(A1[k])}${sg(A2[k])}}2=${p4(r)}$`, "Oui."], `Additionnez les deux ${mot} du ${TR[k]}, puis divisez par 2.`, [[`$${nt(A1[k])}${sg(A2[k])}=${p4(2 * r)}$`, "C'est la somme : il reste à diviser par 2."], [`$${nt(A2[k])}$, ${add ? "la différence" : "le rapport"} de l'année la plus récente`, "Une seule année peut être marquée par un imprévu : on fait la moyenne."]], `\\begin{array}{ll}${R.map((v, l) => `\\text{T${l + 1} : }${p4(v)}`).join("&").replace(/^([^&]*&[^&]*)&/, "$1\\\\")}\\end{array}`, "\\text{Avant correction}"),
-      pas(`la somme des quatre moyennes vaut $${p4(T)}$. Que faire ?`, add ? [`retirer leur moyenne, $${p4(m)}$, à chacune`, `Oui : $\\frac{${p4(T)}}4=${p4(m)}$.`] : [`diviser chacune par leur moyenne, $${p4(m)}$`, `Oui : $\\frac{${p4(T)}}4=${p4(m)}$.`], add ? "Dans le modèle additif, la somme des coefficients doit valoir 0." : "Dans le modèle multiplicatif, la moyenne des coefficients doit valoir 1.", [add ? [`diviser chacune par leur moyenne, $${p4(m)}$`, "C'est la correction du modèle multiplicatif."] : [`retirer leur moyenne, $${p4(m)}$, à chacune`, "C'est la correction du modèle additif."], add ? [`retirer leur somme, $${p4(T)}$, à chacune`, `La nouvelle somme vaudrait $${p4(T - 4 * T)}$, pas 0.`] : [`diviser chacune par leur somme, $${p4(T)}$`, "La nouvelle somme vaudrait 1, pas 4."], ["rien : la somme n'a pas d'importance", `Elle doit valoir ${add ? 0 : 4}.`]], add ? `\\text{Moyenne : }\\frac{${p4(T)}}4=${p4(m)}` : `\\text{Moyenne : }\\frac{${p4(T)}}4=${p4(m)}`, "\\text{Contrôle}"),
-      pas(`quel est le coefficient corrigé du ${TR[k]} ?`, [add ? `$${nt(r)}-${par(m)}=${p4(P[k])}$` : `$\\frac{${nt(r)}}{${p4(m)}}=${p4(P[k])}$`, "Oui."], add ? "Moyenne du trimestre, moins la moyenne des quatre." : "Moyenne du trimestre, divisée par la moyenne des quatre.", [[add ? `$${nt(r)}${sg(m)}=${p4(mauvais)}$` : `$${nt(r)}\\times${p4(m)}${eg(mauvais, 3)}$`, add ? "Vous ajoutez la moyenne au lieu de la retirer." : "Vous multipliez au lieu de diviser."], [`$${nt(r)}$, sans changement`, "C'est la valeur avant correction."]], `S_{${k + 1}}=${p4(P[k])}`, "\\text{Coefficient corrigé}")],
-    final: {question: `Quelle est la valeur CVS du ${TR[k]}, au dixième ?`, options: choixP(a, [[add ? y + P[k] : y * P[k], "Vous remettez la saison au lieu de la retirer."], [add ? y - r : y / r, "Vous avez utilisé le coefficient avant correction."], [y, "C'est la valeur observée."]], 1, u)}, verif: `Coefficients corrigés : ${nk(P).join(" ; ")}. $${cvsTeX(S, y, k)}=${a}$.`};
+  return {consigne: `${modele(S)} ${S.nom} Voici les ${mot} ${op} de deux années qui se suivent, A puis B.${tabT([["Année A", ...A1], ["Année B", ...A2]])}Plus tard, on note la valeur ${fr(y)} au ${TR[k]}. Calculez les coefficients saisonniers, puis la valeur CVS de ce trimestre.`, empile: true, depart: add ? "\\text{Somme attendue : }0" : "\\text{Somme attendue : }4", brut: {val: a, calc: add ? y - (brutS - moyS) : y / (brutS / moyS), S},
+    etapes: [pas(`quelle est la moyenne des deux ${mot} du ${TR[k]} ?`, [`$\\frac{${nt(A1[k])}${sg(A2[k])}}2=${p4(r)}$`, "Oui."], `Additionnez les deux ${mot} du ${TR[k]}, puis divisez par 2.`, [[`$${nt(A1[k])}${sg(A2[k])}=${p4(2 * r)}$`, "C'est la somme : il faut encore diviser par 2."], [`$${nt(A2[k])}$, ${add ? "la différence" : "le rapport"} de l'année la plus récente`, "Il a pu y avoir un imprévu cette année-là. On fait donc la moyenne des deux années."]], `\\begin{array}{ll}${R.map((v, l) => `\\text{T${l + 1} : }${p4(v)}`).join("&").replace(/^([^&]*&[^&]*)&/, "$1\\\\")}\\end{array}`, "\\text{Avant correction}"),
+      pas(`la somme des quatre moyennes est $${p4(T)}$. Que faut-il faire ?`, add ? [`soustraire $${p4(m)}$ (la moyenne des quatre) à chaque nombre`, `Oui : $\\frac{${p4(T)}}4=${p4(m)}$.`] : [`diviser chaque nombre par $${p4(m)}$ (la moyenne des quatre)`, `Oui : $\\frac{${p4(T)}}4=${p4(m)}$.`], add ? "Avec le modèle additif, la somme des coefficients doit être 0." : "Avec le modèle multiplicatif, la moyenne des coefficients doit être 1.", [add ? [`diviser chaque nombre par $${p4(m)}$ (la moyenne des quatre)`, "C'est la correction du modèle multiplicatif."] : [`soustraire $${p4(m)}$ (la moyenne des quatre) à chaque nombre`, "C'est la correction du modèle additif."], add ? [`soustraire $${p4(T)}$ (la somme des quatre) à chaque nombre`, `Avec ce calcul, la nouvelle somme est $${p4(T - 4 * T)}$, pas 0.`] : [`diviser chaque nombre par $${p4(T)}$ (la somme des quatre)`, "Avec ce calcul, la nouvelle somme est 1, pas 4."], ["rien : la somme n'a pas d'importance", `La somme doit être ${add ? 0 : 4}.`]], add ? `\\text{Moyenne : }\\frac{${p4(T)}}4=${p4(m)}` : `\\text{Moyenne : }\\frac{${p4(T)}}4=${p4(m)}`, "\\text{Contrôle}"),
+      pas(`quel est le coefficient corrigé du ${TR[k]} ?`, [add ? `$${nt(r)}-${par(m)}=${p4(P[k])}$` : `$\\frac{${nt(r)}}{${p4(m)}}=${p4(P[k])}$`, "Oui."], add ? "Calculez la moyenne du trimestre moins la moyenne des quatre nombres." : "Divisez la moyenne du trimestre par la moyenne des quatre nombres.", [[add ? `$${nt(r)}${sg(m)}=${p4(mauvais)}$` : `$${nt(r)}\\times${p4(m)}${eg(mauvais, 3)}$`, add ? "Il faut soustraire la moyenne, pas l'ajouter." : "Il faut diviser par la moyenne, pas multiplier."], [`$${nt(r)}$, sans changement`, "C'est la valeur avant correction. La somme n'est pas la bonne, donc il faut corriger."]], `S_{${k + 1}}=${p4(P[k])}`, "\\text{Coefficient corrigé}")],
+    final: {question: `Quelle est la valeur CVS du ${TR[k]}, au dixième ?`, options: choixP(a, [[add ? y + P[k] : y * P[k], "Avec ce calcul, on ajoute l'effet de la saison au lieu de l'enlever."], [add ? y - r : y / r, "C'est le calcul avec le coefficient avant correction. Il faut utiliser le coefficient corrigé."], [y, "C'est la valeur observée. Il faut encore enlever l'effet de la saison."]], 1, u)}, verif: `Les coefficients corrigés sont ${nk(P).join(" ; ")}. La valeur CVS est $${cvsTeX(S, y, k)}=${a}$.`};
 }
 guide(() => Math.random() < .5 ? tirerCmp() : tirerCoef(), "les exercices 3 à 6 de la feuille 4");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const S = tirSaison(false), k = alea(0, 3), y = obs(S, S.a, k), s = S.P[k]; return qNum({enonce: `${modele(S)} ${S.nom} On observe ${fr(y)} au ${TR[k]}, dont le coefficient est ${fr(s)}. Quelle est la valeur CVS ?`, juste: S.a, calcul: y / s, d: 2, unite: S.u, faux: [[y * s, "On divise pour retirer la saison. Multiplier la remet."], [y - s, "C'est la formule du modèle additif."], [y * (2 - s), "Retirer un pourcentage ne se fait pas en changeant son signe : on divise."]], corr: `<p>$\\frac{${nt(y)}}{${p4(s)}}=${S.a}$.</p>`}); },
-  () => { const S = tirSaison(true), k = choisir(suiteN(0, 3).filter(l => S.P[l] < 0)), y = obs(S, S.a, k), s = S.P[k]; return qNum({enonce: `${modele(S)} ${S.nom} On observe ${fr(y)} au ${TR[k]}, dont le coefficient est ${fr(s)}. Quelle est la valeur CVS ?`, juste: S.a, calcul: y + Math.abs(s), d: 1, unite: S.u, faux: [[y + s, "On soustrait le coefficient avec son signe : soustraire un nombre négatif, c'est ajouter."], [y, "C'est la valeur observée : la saison n'est pas retirée."], [s, "C'est le coefficient du trimestre, sans la valeur observée."]], corr: `<p>$${nt(y)}-(${nt(s)})=${S.a}$.</p>`}); },
-  () => { const S = tirSaison(), k = alea(0, 3), t = S.add ? 0 : 4, r = S.P.filter((_, l) => l !== k), v = S.P[k]; return qNum({enonce: `${modele(S)} Les coefficients saisonniers des trimestres ${TR.filter((_, l) => l !== k).join(", ").replace(/, (T\d)$/, " et $1")} sont ${fr(r[0])} ; ${fr(r[1])} et ${fr(r[2])}. Quel est celui du ${TR[k]} ?`, juste: v, calcul: t - somme(r), d: 2, faux: S.add ? [[-v, "La somme des quatre coefficients doit valoir 0."], [rond(somme(r) / 3, 2), "C'est la moyenne des trois autres."], [4 - somme(r), "La somme vaut 4 dans le modèle multiplicatif, mais 0 dans le modèle additif."]] : [[rond(somme(r) / 3, 2), "C'est la moyenne des trois autres."], [1, "Rien ne dit que ce trimestre se situe exactement sur la tendance."], [rond(somme(r) - 1, 2), "La somme des <strong>quatre</strong> coefficients vaut 4."]], corr: `<p>La somme des quatre coefficients vaut ${t} : $${t}-(${r.map((x, l) => l ? sg(x) : nt(x)).join("")})=${p4(v)}$.</p>`}); },
-  () => { const add = Math.random() < .5, m = add ? choisir([1, 2, -1, -2, 3]) : choisir([.95, .98, 1.02, 1.05]), s = add ? choisir([-20, -10, 15, 25]) : choisir([.6, .8, 1.2, 1.4]), r = rond(add ? s + m : s * m, 4), T = rond(4 * m, 2); return qNum({enonce: `Modèle ${add ? "additif" : "multiplicatif"}. Avant correction, la somme des coefficients des quatre trimestres vaut ${fr(T)}. Celui du T2 vaut ${fr(r)}. Que vaut-il après correction ?`, juste: s, calcul: add ? r - T / 4 : 4 * r / T, d: 3, faux: add ? [[r + m, "On <strong>retire</strong> la moyenne des coefficients."], [r - T, "On retire leur moyenne, pas leur somme."], [r, "La somme doit valoir 0 : il faut corriger."]] : [[r * m, "On <strong>divise</strong> par la moyenne des coefficients."], [r / T, "On divise par leur moyenne, pas par leur somme."], [r, "La somme doit valoir 4 : il faut corriger."]], corr: `<p>Leur moyenne vaut $\\frac{${nt(T)}}4=${nt(m)}$. $${add ? `${nt(r)}-${par(m)}` : `\\frac{${nt(r)}}{${nt(m)}}`}=${nt(s)}$.</p>`}); },
-  () => { let S, i, b; do { S = tirSaison(false); i = alea(0, 2); b = S.a + choisir([20, 40]); } while (S.P[i] <= S.P[i + 1] || Math.abs(b * S.P[i + 1] / (S.a * S.P[i]) - 1) < .02); const {P, a} = S, y1 = obs(S, a, i), y2 = obs(S, b, i + 1), e = v => sgP(v); return qNum({enonce: `${modele(S)} Le coefficient du ${TR[i]} est ${fr(P[i])}, celui du ${TR[i + 1]} est ${fr(P[i + 1])}. Les ventes passent de ${fr(y1)} à ${fr(y2)} milliers d'euros. Quelle est l'évolution hors effet de saison, au dixième de pourcentage ?`, juste: b / a - 1, calcul: y2 * P[i] / (y1 * P[i + 1]) - 1, ecrire: e, faux: [[y2 / y1 - 1, "C'est l'évolution des valeurs observées, saison comprise."], [1 - b / a, "Le sens est inversé : la valeur CVS augmente."], [P[i + 1] / P[i] - 1, "C'est l'effet de la saison seule, sans l'activité."]], corr: `<p>Valeurs CVS : $\\frac{${nt(y1)}}{${p4(P[i])}}=${a}$ et $\\frac{${nt(y2)}}{${p4(P[i + 1])}}=${b}$. Évolution : $\\frac{${b}}{${a}}-1${egP(b / a - 1)}$.</p>`}); },
-  () => { const S = tirSaison(false), k = choisir(suiteN(0, 3).filter(l => Math.abs(S.P[l] - 1) > .04)), y = obs(S, S.a, k), fav = S.P[k] > 1; return qTexte(`Au cours d'un trimestre, une entreprise réalise ${fr(y)} milliers d'euros. La valeur CVS est ${S.a} milliers d'euros. Que peut-on dire de ce trimestre ?`, `la saison est ${fav ? "favorable" : "défavorable"} : elle ${fav ? "augmente" : "réduit"} les ventes`, [[`la saison est ${fav ? "défavorable" : "favorable"} : elle ${fav ? "réduit" : "augmente"} les ventes`, "Comparez : que deviennent les ventes quand on retire l'effet de la saison ?"], [`la saison n'a aucun effet : seule la tendance compte`, "Les deux valeurs seraient alors égales."], [`les ventes ${fav ? "baissent" : "augmentent"} par rapport au trimestre précédent`, "La valeur CVS concerne le même trimestre : elle ne dit rien du précédent."]], `<p>Sans effet de saison, les ventes auraient été ${fav ? "plus faibles" : "plus élevées"} : ${S.a} au lieu de ${fr(y)}.</p>`, () => (y > S.a) === fav ? [] : ["saison"]); },
-  () => { let S, i, d; do { S = tirSaison(false); i = alea(0, 2); d = choisir([-20, 20]); } while ((obs(S, S.a + d, i + 1) - obs(S, S.a, i)) * d >= 0); const y1 = obs(S, S.a, i), y2 = obs(S, S.a + d, i + 1), up = d > 0; return qTexte(`Entre ${TR[i]} et ${TR[i + 1]}, les ventes d'un magasin passent de ${fr(y1)} à ${fr(y2)} milliers d'euros. Les valeurs CVS passent de ${S.a} à ${S.a + d}. Que conclure ?`, `hors effet de saison, l'activité ${up ? "progresse" : "recule"}`, [[`l'activité ${up ? "recule" : "progresse"}, comme les ventes observées`, "Cette évolution vient de la saison. On juge l'activité sur les valeurs CVS."], ["une des deux séries est fausse : elles se contredisent", "Elles ne mesurent pas la même chose : l'une contient l'effet de la saison, l'autre non."], ["l'activité est stable : les deux effets se compensent", "Les valeurs CVS changent : elles ne sont pas stables."]], `<p>Les ventes observées ${up ? "baissent" : "augmentent"} à cause de la saison. Les valeurs CVS ${up ? "augmentent" : "baissent"}.</p>`, () => ((y2 / S.P[i + 1] - y1 / S.P[i]) > 0) === up ? [] : ["sens"]); },
-  () => { const [q, n, f] = choisir([["mensuelle et d'un modèle multiplicatif", 12, [[4, "Ce serait le cas pour des trimestres."], [1, "C'est la moyenne des coefficients, pas leur somme."], [0, "C'est la somme dans le modèle additif."]]], ["trimestrielle et d'un modèle multiplicatif", 4, [[1, "C'est la moyenne des coefficients, pas leur somme."], [12, "Ce serait le cas pour des mois."], [0, "C'est la somme dans le modèle additif."]]], ["mensuelle et d'un modèle additif", 0, [[12, "C'est la somme dans le modèle multiplicatif."], [1, "C'est la moyenne des coefficients dans le modèle multiplicatif."], [4, "C'est la somme pour des trimestres et un modèle multiplicatif."]]]]); return qTexte(`Il s'agit d'une série ${q}. Combien doit valoir la somme des coefficients saisonniers d'un cycle ?`, `$${n}$`, f.map(([v, r]) => [`$${v}$`, r]), n ? `<p>Il y a ${n} coefficients et leur moyenne vaut 1 : leur somme est ${n}.</p>` : "<p>Dans le modèle additif, ce que certaines saisons ajoutent, les autres le retirent : la somme est nulle.</p>"); },
+  () => { const S = tirSaison(false), k = alea(0, 3), y = obs(S, S.a, k), s = S.P[k]; return qNum({enonce: `${modele(S)} ${S.nom} La valeur du ${TR[k]} est ${fr(y)} et le coefficient de ce trimestre est ${fr(s)}. Quelle est la valeur CVS ?`, juste: S.a, calcul: y / s, d: 2, unite: S.u, faux: [[y * s, "Pour enlever l'effet de la saison, il faut diviser, pas multiplier."], [y - s, "C'est la formule du modèle additif."], [y * (2 - s), "Pour enlever l'effet d'un pourcentage, on ne change pas son signe. Il faut diviser par le coefficient."]], corr: `<p>$\\frac{${nt(y)}}{${p4(s)}}=${S.a}$.</p>`}); },
+  () => { const S = tirSaison(true), k = choisir(suiteN(0, 3).filter(l => S.P[l] < 0)), y = obs(S, S.a, k), s = S.P[k]; return qNum({enonce: `${modele(S)} ${S.nom} La valeur du ${TR[k]} est ${fr(y)} et le coefficient de ce trimestre est ${fr(s)}. Quelle est la valeur CVS ?`, juste: S.a, calcul: y + Math.abs(s), d: 1, unite: S.u, faux: [[y + s, "Il faut soustraire le coefficient, avec son signe. Soustraire un nombre négatif, c'est ajouter."], [y, "C'est la valeur observée. Il faut encore enlever l'effet de la saison."], [s, "C'est seulement le coefficient du trimestre."]], corr: `<p>$${nt(y)}-(${nt(s)})=${S.a}$.</p>`}); },
+  () => { const S = tirSaison(), k = alea(0, 3), t = S.add ? 0 : 4, r = S.P.filter((_, l) => l !== k), v = S.P[k]; return qNum({enonce: `${modele(S)} Les coefficients saisonniers des trimestres ${TR.filter((_, l) => l !== k).join(", ").replace(/, (T\d)$/, " et $1")} sont ${fr(r[0])} ; ${fr(r[1])} et ${fr(r[2])}. Quel est le coefficient du ${TR[k]} ?`, juste: v, calcul: t - somme(r), d: 2, faux: S.add ? [[-v, "Le signe est faux : la somme des quatre coefficients doit être 0."], [rond(somme(r) / 3, 2), "C'est la moyenne des trois autres coefficients."], [4 - somme(r), "La somme est 4 avec le modèle multiplicatif. Ici, le modèle est additif : la somme est 0."]] : [[rond(somme(r) / 3, 2), "C'est la moyenne des trois autres coefficients."], [1, "C'est la moyenne des quatre coefficients. Le coefficient de ce trimestre peut être plus grand ou plus petit."], [rond(somme(r) - 1, 2), "La somme des <strong>quatre</strong> coefficients doit être 4."]], corr: `<p>La somme des quatre coefficients est ${t}. On calcule donc $${t}-(${r.map((x, l) => l ? sg(x) : nt(x)).join("")})=${p4(v)}$.</p>`}); },
+  () => { const add = Math.random() < .5, m = add ? choisir([1, 2, -1, -2, 3]) : choisir([.95, .98, 1.02, 1.05]), s = add ? choisir([-20, -10, 15, 25]) : choisir([.6, .8, 1.2, 1.4]), r = rond(add ? s + m : s * m, 4), T = rond(4 * m, 2); return qNum({enonce: `Le modèle est ${add ? "additif" : "multiplicatif"}. Avant correction, la somme des coefficients des quatre trimestres est ${fr(T)}. Le coefficient du T2 est ${fr(r)}. Quel est le coefficient du T2 après correction ?`, juste: s, calcul: add ? r - T / 4 : 4 * r / T, d: 3, faux: add ? [[r + m, "Il faut <strong>soustraire</strong> la moyenne des coefficients."], [r - T, "Il faut soustraire la moyenne des coefficients, pas leur somme."], [r, "La somme doit être 0. Il faut donc corriger."]] : [[r * m, "Il faut <strong>diviser</strong> par la moyenne des coefficients."], [r / T, "Il faut diviser par la moyenne des coefficients, pas par leur somme."], [r, "La somme doit être 4. Il faut donc corriger."]], corr: `<p>La moyenne des quatre coefficients est $\\frac{${nt(T)}}4=${nt(m)}$. Le coefficient corrigé est $${add ? `${nt(r)}-${par(m)}` : `\\frac{${nt(r)}}{${nt(m)}}`}=${nt(s)}$.</p>`}); },
+  () => { let S, i, b; do { S = tirSaison(false); i = alea(0, 2); b = S.a + choisir([20, 40]); } while (S.P[i] <= S.P[i + 1] || Math.abs(b * S.P[i + 1] / (S.a * S.P[i]) - 1) < .02); const {P, a} = S, y1 = obs(S, a, i), y2 = obs(S, b, i + 1), e = v => sgP(v); return qNum({enonce: `${modele(S)} Le coefficient du ${TR[i]} est ${fr(P[i])}, et celui du ${TR[i + 1]} est ${fr(P[i + 1])}. Entre ces deux trimestres, les ventes passent de ${fr(y1)} à ${fr(y2)} milliers d'euros. Sans l'effet de la saison, quelle est l'évolution, au dixième de pourcentage ?`, juste: b / a - 1, calcul: y2 * P[i] / (y1 * P[i + 1]) - 1, ecrire: e, faux: [[y2 / y1 - 1, "C'est l'évolution des valeurs observées, avec l'effet de la saison."], [1 - b / a, "Le signe est faux : la valeur CVS augmente."], [P[i + 1] / P[i] - 1, "C'est seulement l'effet de la saison. Il faut comparer les valeurs CVS."]], corr: `<p>Les valeurs CVS sont $\\frac{${nt(y1)}}{${p4(P[i])}}=${a}$ et $\\frac{${nt(y2)}}{${p4(P[i + 1])}}=${b}$. L'évolution est $\\frac{${b}}{${a}}-1${egP(b / a - 1)}$.</p>`}); },
+  () => { const S = tirSaison(false), k = choisir(suiteN(0, 3).filter(l => Math.abs(S.P[l] - 1) > .04)), y = obs(S, S.a, k), fav = S.P[k] > 1; return qTexte(`Pendant un trimestre, une entreprise fait ${fr(y)} milliers d'euros de ventes. La valeur CVS est ${S.a} milliers d'euros. Que peut-on dire de ce trimestre ?`, `à cette saison, les ventes sont plus ${fav ? "hautes" : "basses"} que la tendance`, [[`à cette saison, les ventes sont plus ${fav ? "basses" : "hautes"} que la tendance`, "Comparez les ventes et la valeur CVS. Laquelle est la plus grande ?"], [`la saison n'a aucun effet : seule la tendance compte`, "Dans ce cas, les ventes et la valeur CVS seraient égales."], [`les ventes ${fav ? "baissent" : "augmentent"} par rapport au trimestre d'avant`, "Les deux nombres sont pour le même trimestre. On ne connaît pas les ventes du trimestre d'avant."]], `<p>Sans l'effet de la saison, les ventes seraient ${fav ? "plus faibles" : "plus élevées"} : ${S.a} au lieu de ${fr(y)}.</p>`, () => (y > S.a) === fav ? [] : ["saison"]); },
+  () => { let S, i, d; do { S = tirSaison(false); i = alea(0, 2); d = choisir([-20, 20]); } while ((obs(S, S.a + d, i + 1) - obs(S, S.a, i)) * d >= 0); const y1 = obs(S, S.a, i), y2 = obs(S, S.a + d, i + 1), up = d > 0; return qTexte(`Entre ${TR[i]} et ${TR[i + 1]}, les ventes d'un magasin passent de ${fr(y1)} à ${fr(y2)} milliers d'euros. Les valeurs CVS passent de ${S.a} à ${S.a + d}. Que peut-on conclure ?`, `sans l'effet de la saison, l'activité ${up ? "augmente" : "baisse"}`, [[`l'activité ${up ? "baisse" : "augmente"}, comme les ventes`, "Cette évolution vient de la saison. Il faut comparer les valeurs CVS."], ["il y a une erreur de calcul : les deux évolutions sont contraires", "C'est possible, sans erreur. Il y a l'effet de la saison dans les ventes, mais pas dans les valeurs CVS."], ["l'activité est stable, car une évolution annule l'autre", "Les valeurs CVS changent, donc l'activité n'est pas stable."]], `<p>Les ventes observées ${up ? "baissent" : "augmentent"} à cause de la saison. Les valeurs CVS ${up ? "augmentent" : "baissent"}.</p>`, () => ((y2 / S.P[i + 1] - y1 / S.P[i]) > 0) === up ? [] : ["sens"]); },
+  () => { const [q, n, f] = choisir([["On a une valeur par mois et le modèle est multiplicatif", 12, [[4, "C'est la somme pour des trimestres, pas pour des mois."], [1, "C'est la moyenne des coefficients, pas leur somme."], [0, "C'est la somme avec le modèle additif."]]], ["On a une valeur par trimestre et le modèle est multiplicatif", 4, [[1, "C'est la moyenne des coefficients, pas leur somme."], [12, "C'est la somme pour des mois, pas pour des trimestres."], [0, "C'est la somme avec le modèle additif."]]], ["On a une valeur par mois et le modèle est additif", 0, [[12, "C'est la somme avec le modèle multiplicatif."], [1, "C'est la moyenne des coefficients avec le modèle multiplicatif."], [4, "C'est la somme pour des trimestres et un modèle multiplicatif."]]]]); return qTexte(`${q}. Quelle doit être la somme des coefficients saisonniers d'une année ?`, `$${n}$`, f.map(([v, r]) => [`$${v}$`, r]), n ? `<p>Il y a ${n} coefficients et leur moyenne est 1, donc leur somme est ${n}.</p>` : "<p>Avec le modèle additif, certains coefficients sont positifs et les autres sont négatifs. Leur somme est 0.</p>"); },
 ]);
 
 demarrerD({N: 1500, controle: (e, b) => proches(1 + somme(b.S.P), b.S.add ? 1 : 5) ? [] : ["somme des coefficients"], nombres: () => { const R = [[.731, .739], [1.024, 1.034], [1.318, 1.328], [.83, .836]].map(moy), D = [-17, 8, 21, -14];

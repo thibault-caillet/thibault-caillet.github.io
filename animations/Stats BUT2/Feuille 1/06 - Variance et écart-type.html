@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 6 · environ 14 minutes, plus les exercices et le QCM</div>
   <h1>Variance et écart-type</h1>
-  <p class="chapeau">La moyenne donne le centre d'une série. L'écart-type dit si les valeurs restent près de ce centre ou s'en éloignent.</p>
+  <p class="chapeau">La moyenne est le centre d'une série. L'écart-type indique si les valeurs sont proches de la moyenne ou loin de la moyenne.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>De combien s'écarte-t-on de la moyenne ?</h2>
-<p>Un petit hôtel relève le nombre de chambres occupées pendant cinq nuits : 36, 38, 39, 42 et 45. La moyenne est de 40 chambres. La gérante veut mesurer l'irrégularité de l'activité.</p>
-<p>Elle calcule l'écart de chaque nuit à la moyenne, avec son signe : par exemple $36-40=-4$. Puis elle fait la moyenne des cinq écarts.</p>
+<h2>Les valeurs sont-elles loin de la moyenne ?</h2>
+<p>Un hôtel note le nombre de chambres occupées pendant cinq nuits : 36, 38, 39, 42 et 45. La moyenne est de 40 chambres. La gérante veut savoir si ce nombre change beaucoup d'une nuit à l'autre.</p>
+<p>Pour chaque nuit, elle calcule l'écart à la moyenne (la valeur moins la moyenne). Elle garde le signe : par exemple $36-40=-4$. Puis elle fait la moyenne des cinq écarts.</p>
 <div class="qcm">
   <p class="question">Quel résultat trouve-t-elle ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $-4-2-1+2+5=0$. Les écarts négatifs et positifs se compensent toujours. Cette idée ne marche pas : il en faut une autre."><span>0 chambre</span></button>
-    <button type="button" data-v="non" data-r="Vous avez oublié les signes : $4+2+1+2+5=14$, et $\frac{14}5=2{,}8$. Avec les signes, les écarts se compensent."><span>2,8 chambres</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $-4-2-1+2+5=0$. Les écarts négatifs et positifs s'annulent toujours. Ce calcul ne sert donc à rien : il faut une autre idée."><span>0 chambre</span></button>
+    <button type="button" data-v="non" data-r="Vous avez oublié les signes : $4+2+1+2+5=14$, et $\frac{14}5=2{,}8$. Avec les signes, les écarts s'annulent."><span>2,8 chambres</span></button>
     <button type="button" data-v="non" data-r="C'est l'écart de la dernière nuit, le plus grand des cinq."><span>5 chambres</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -448,8 +448,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Des carrés qui ne se compensent plus</h2>
-<p>Regardez d'abord les écarts, puis les carrés construits sur ces écarts. Le curseur étale la série : à 2, tous les écarts sont doublés.</p>
+<h2>Mettre les écarts au carré</h2>
+<p>Un carré n'est jamais négatif. Si on met les écarts au carré, ils ne s'annulent plus. Regardez d'abord les écarts, puis leurs carrés. Avec le curseur « étalement », on éloigne les valeurs de la moyenne : à 2, tous les écarts sont multipliés par deux.</p>
 <div class="scene">
 <div class="puces" id="p-vue"><button type="button">les écarts</button><button type="button">les carrés des écarts</button></div>
 <svg class="graphe" id="g-car" role="img" aria-label="Écarts à la moyenne, dessinés comme des flèches ou comme des carrés"></svg>
@@ -457,22 +457,22 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-k">Étalement</label><input id="r-k" type="range" min="0" max="3" step="1" value="1"><b id="v-r-k"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">On double tous les écarts à la moyenne. Que devient la moyenne des <strong>carrés</strong> des écarts ?</p>
+  <p class="question">On multiplie par deux tous les écarts à la moyenne. Que devient la moyenne des <strong>carrés</strong> des écarts ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : un carré de côté double a une aire 4 fois plus grande. Affichez les carrés et passez l'étalement de 1 à 2 : la moyenne passe de 10 à 40."><span>elle est multipliée par 4</span></button>
-    <button type="button" data-v="non" data-r="C'est vrai pour le côté des carrés, pas pour leur aire. Comparez les étalements 1 et 2."><span>elle est multipliée par 2</span></button>
-    <button type="button" data-v="non" data-r="La moyenne de la série ne change pas, mais les carrés grandissent."><span>elle ne change pas</span></button>
+    <button type="button" data-v="ok" data-r="Oui : si le côté d'un carré est deux fois plus grand, son aire est 4 fois plus grande. Vérifiez : affichez les carrés et changez l'étalement de 1 à 2. La moyenne passe de 10 à 40."><span>elle est multipliée par 4</span></button>
+    <button type="button" data-v="non" data-r="C'est vrai pour le côté des carrés, pas pour leur aire. Affichez les carrés et comparez l'étalement 1 et l'étalement 2."><span>elle est multipliée par 2</span></button>
+    <button type="button" data-v="non" data-r="C'est la moyenne de la série qui ne change pas. Les carrés, eux, sont plus grands."><span>elle ne change pas</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
 <p><strong>Variance.</strong> C'est la moyenne des carrés des écarts à la moyenne :</p>
 <div class="md">\Var(x)=\frac1N\sum n_i(x_i-\bar x)^2</div>
-<p><strong>Écart-type.</strong> $\sigma_x=\sqrt{\Var(x)}$. La racine carrée ramène à l'unité de départ : ici, des chambres. C'est lui que l'on interprète.</p>
-<p><strong>Formule de König-Huygens.</strong> La même variance, plus vite : la moyenne des carrés, moins le carré de la moyenne.</p>
+<p><strong>Écart-type.</strong> $\sigma_x=\sqrt{\Var(x)}$. Grâce à la racine carrée, l'écart-type a la même unité que les valeurs : ici, des chambres. C'est donc l'écart-type que l'on utilise pour conclure.</p>
+<p><strong>Formule de König-Huygens.</strong> On trouve la même variance, mais le calcul est plus rapide : la moyenne des carrés moins le carré de la moyenne.</p>
 <div class="md">\Var(x)=\frac1N\sum n_ix_i^2-\bar x^2</div>
-<p><strong>Étendue.</strong> C'est la plus grande valeur moins la plus petite. Elle n'utilise que deux valeurs, l'écart-type les utilise toutes.</p>
-<p>Dans ces formules, $N$ est le nombre d'observations. Dans une liste sans effectifs, chaque $n_i$ vaut 1.</p>
+<p><strong>Étendue.</strong> C'est la plus grande valeur moins la plus petite valeur. Pour l'étendue, on utilise seulement deux valeurs. Pour l'écart-type, on utilise toutes les valeurs.</p>
+<p>Dans ces formules, $N$ est le nombre d'observations. Dans une simple liste, sans effectifs, chaque $n_i$ est égal à 1.</p>
 </div>
 </section>
 
@@ -483,14 +483,14 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <ol>
 <li>Calculer la moyenne $\bar x$ : le total divisé par $N$.</li>
 <li>Calculer la variance.
-<br>Avec la définition : les écarts, leurs carrés, puis la moyenne des carrés.
-<br>Avec König-Huygens : ajouter les lignes $n_ix_i$ et $n_ix_i^2$. On élève $x_i$ au carré, pas $n_i$.</li>
+<br>Avec la définition : calculer les écarts, puis leurs carrés, puis la moyenne des carrés.
+<br>Avec König-Huygens : ajouter dans le tableau les lignes $n_ix_i$ et $n_ix_i^2$. On met $x_i$ au carré, mais pas $n_i$.</li>
 <li>Prendre la racine carrée. Arrondir seulement à la fin et donner l'unité.</li>
-<li>Contrôler : la somme des écarts est nulle, la variance n'est jamais négative. Sur la calculatrice, lire $\sigma_x$ (diviseur $N$) et non $s_x$ (diviseur $N-1$).</li>
+<li>Vérifier : la somme des écarts est égale à 0, et la variance n'est jamais négative. Sur la calculatrice, lire $\sigma_x$ (on divise par $N$). Ne pas lire $s_x$ (on divise par $N-1$).</li>
 </ol>
 </div>
 <h3>Exemple 1 · Le déchargement des camions (guidé)</h3>
-<p>Un entrepôt note la durée de déchargement de cinq camions, en minutes : 25, 27, 29, 33 et 36.</p>
+<p>Dans un entrepôt, on décharge cinq camions. On note la durée pour chaque camion, en minutes : 25, 27, 29, 33 et 36.</p>
 <div class="scene etapes">
 <div class="etape">
 <p>Le total est $25+27+29+33+36=150$, donc $\bar x=\frac{150}5=30$ minutes. On calcule les écarts, puis leurs carrés.</p>
@@ -498,9 +498,9 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Quel écart manque ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui, et la somme des écarts est bien nulle : $-5-3-1+3+6=0$."><span>$25-30=-5$</span></button>
-    <button type="button" data-v="non" data-r="On calcule « valeur moins moyenne » : une valeur sous la moyenne donne un écart négatif."><span>$30-25=5$</span></button>
-    <button type="button" data-v="non" data-r="On compare à la moyenne, pas à la valeur suivante."><span>$25-27=-2$</span></button>
+    <button type="button" data-v="ok" data-r="Oui, et la somme des écarts est bien égale à 0 : $-5-3-1+3+6=0$."><span>$25-30=-5$</span></button>
+    <button type="button" data-v="non" data-r="Il faut calculer « la valeur moins la moyenne ». Ici, la valeur est plus petite que la moyenne, donc l'écart est négatif."><span>$30-25=5$</span></button>
+    <button type="button" data-v="non" data-r="Il faut enlever la moyenne, pas la valeur suivante."><span>$25-27=-2$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -510,38 +510,38 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Quelle est la variance ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : c'est une moyenne, donc on divise par le nombre de camions."><span>$\frac{80}5=16$</span></button>
-    <button type="button" data-v="non" data-r="Le diviseur est $N=5$. Diviser par $N-1$ donne le carré de $s_x$, qui servira plus tard, pour un échantillon."><span>$\frac{80}4=20$</span></button>
-    <button type="button" data-v="non" data-r="C'est la somme des carrés. Il reste à en faire la moyenne."><span>$25+9+1+9+36=80$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la variance est une moyenne, donc on divise par le nombre de camions."><span>$\frac{80}5=16$</span></button>
+    <button type="button" data-v="non" data-r="Il faut diviser par $N=5$. Si on divise par $N-1$, on trouve le carré de $s_x$. Vous utiliserez $s_x$ plus tard, avec un échantillon."><span>$\frac{80}4=20$</span></button>
+    <button type="button" data-v="non" data-r="C'est la somme des carrés. Il faut encore la diviser par le nombre de camions."><span>$25+9+1+9+36=80$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que vaut l'écart-type, avec son unité ?</p>
+  <p class="question">Quel est l'écart-type, avec son unité ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $\sqrt{16}=4$. Les durées s'écartent d'environ 4 minutes de la moyenne."><span>4 minutes</span></button>
-    <button type="button" data-v="non" data-r="C'est la valeur de la variance. Il manque la racine carrée."><span>16 minutes</span></button>
-    <button type="button" data-v="non" data-r="On prend la racine carrée, pas la moitié : $4\times4=16$."><span>8 minutes</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $\sqrt{16}=4$. En général, l'écart entre une durée et la moyenne est d'environ 4 minutes."><span>4 minutes</span></button>
+    <button type="button" data-v="non" data-r="C'est la valeur de la variance. Il faut encore prendre la racine carrée."><span>16 minutes</span></button>
+    <button type="button" data-v="non" data-r="Il faut prendre la racine carrée, pas la moitié. Cherchez le nombre positif dont le carré est 16."><span>8 minutes</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Avec König-Huygens, on n'a pas besoin des écarts. On élève chaque durée au carré :</p>
+<p>Avec König-Huygens, on n'a pas besoin des écarts. On met chaque durée au carré :</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>$x_i$</th><td>25</td><td>27</td><td>29</td><td>33</td><td>36</td></tr><tr><th>$x_i^2$</th><td>625</td><td>729</td><td>841</td><td>1089</td><td>1296</td></tr></tbody></table></div>
 <p>La somme des carrés est 4580.</p>
 <div class="md">\begin{gathered}\Var(x)=\frac{4580}5-30^2\\=916-900=16\end{gathered}</div>
-<p>On retrouve la même variance.</p>
+<p>On trouve la même variance qu'avec la définition.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Un sixième camion est déchargé en 30 minutes, exactement la moyenne. Que devient l'écart-type ?</p>
+  <p class="question">On décharge un sixième camion en 30 minutes. C'est exactement la moyenne. Que devient l'écart-type ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : la moyenne reste 30 et la somme des carrés reste 80, mais on divise par 6. $\sqrt{\frac{80}6}\approx3{,}65$ minutes."><span>il diminue</span></button>
-    <button type="button" data-v="non" data-r="La somme des carrés reste 80, mais elle est partagée entre 6 camions au lieu de 5."><span>il ne change pas</span></button>
-    <button type="button" data-v="non" data-r="Une valeur égale à la moyenne n'ajoute aucun écart."><span>il augmente</span></button>
+    <button type="button" data-v="non" data-r="La somme des carrés reste 80, mais il faut maintenant la diviser par 6, et non par 5."><span>il ne change pas</span></button>
+    <button type="button" data-v="non" data-r="L'écart du sixième camion est 0, donc la somme des carrés n'augmente pas."><span>il augmente</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -549,26 +549,26 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Les pièces changées (à vous)</h3>
-<p>Une société de dépannage relève le nombre de pièces changées pendant ses 80 interventions du mois. Chaque pièce lui coûte 15 €.</p>
+<p>Ce mois-ci, une entreprise a fait 80 réparations. Pour chaque réparation, elle a noté le nombre de pièces changées. Une pièce coûte 15 € à l'entreprise.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="table-defile"><table class="loi"><tbody><tr><th>Pièces $x_i$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td class="marge">Total</td></tr><tr><th>Effectif $n_i$</th><td>20</td><td>22</td><td>20</td><td>14</td><td>4</td><td class="marge">80</td></tr><tr><th>$n_ix_i$</th><td>0</td><td>22</td><td>40</td><td>42</td><td>16</td><td class="marge">120</td></tr></tbody></table></div>
-<div class="saisie" data-reponse="1.5" data-ok="Exact : $\frac{120}{80}=1{,}5$ pièce par intervention." data-non="La moyenne est le nombre total de pièces divisé par le nombre d'interventions." data-aide="Il y a 120 pièces pour 80 interventions.">
-  <p class="question">Combien de pièces change-t-on en moyenne par intervention ?</p>
+<div class="saisie" data-reponse="1.5" data-ok="Exact : $\frac{120}{80}=1{,}5$ pièce par réparation." data-non="Divisez le nombre total de pièces par le nombre de réparations." data-aide="Il y a 120 pièces pour 80 réparations.">
+  <p class="question">En moyenne, combien de pièces change-t-on par réparation ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="126" data-ok="Exact : $14\times3^2=14\times9=126$." data-non="On élève au carré la valeur 3, puis on multiplie par l'effectif 14." data-aide="$3^2=9$, puis $14\times9$.">
-  <p class="question">On ajoute la ligne $n_ix_i^2$. Que vaut-elle dans la colonne de 3 pièces ?</p>
+<div class="saisie" data-reponse="126" data-ok="Exact : $14\times3^2=14\times9=126$." data-non="Mettez d'abord la valeur 3 au carré, puis multipliez par l'effectif 14." data-aide="$3^2=9$, puis $14\times9$.">
+  <p class="question">On ajoute la ligne $n_ix_i^2$ dans le tableau. Quel nombre faut-il écrire dans la colonne « 3 pièces » ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>La ligne complète est 0, 22, 80, 126 et 64. Sa somme est 292.</p>
-<div class="saisie" data-reponse="1.4" data-ok="Exact : $\frac{292}{80}-1{,}5^2=3{,}65-2{,}25=1{,}4$." data-non="Moyenne des carrés, moins carré de la moyenne." data-aide="$\frac{292}{80}=3{,}65$ et $1{,}5^2=2{,}25$.">
+<p>La ligne $n_ix_i^2$ est 0, 22, 80, 126 et 64. La somme de ces nombres est 292.</p>
+<div class="saisie" data-reponse="1.4" data-ok="Exact : $\frac{292}{80}-1{,}5^2=3{,}65-2{,}25=1{,}4$." data-non="Calculez la moyenne des carrés, puis enlevez le carré de la moyenne." data-aide="$\frac{292}{80}=3{,}65$ et $1{,}5^2=2{,}25$.">
   <p class="question">Quelle est la variance ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -582,25 +582,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="1800" data-ok="Exact : $120\times15=1800$ €, soit $\frac{1800}{80}=22{,}50$ € par intervention." data-non="Partez du nombre total de pièces, déjà calculé dans le tableau." data-aide="On a changé 120 pièces, à 15 € chacune.">
-  <p class="question">Combien les pièces du mois ont-elles coûté au total, en euros ?</p>
+<div class="saisie" data-reponse="1800" data-ok="Exact : $120\times15=1800$ €, soit $\frac{1800}{80}=22{,}50$ € par réparation." data-non="Le nombre total de pièces est déjà dans le tableau. Multipliez ce nombre par le prix d'une pièce." data-aide="On a changé 120 pièces. Chaque pièce coûte 15 €.">
+  <p class="question">Combien les pièces de ce mois ont-elles coûté en tout, en euros ?</p>
   <div class="champ"><label for="s5" class="sr">Réponse</label><input id="s5" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Et si l'on tire au hasard ?</h3>
-<p>On tire au hasard une intervention parmi les 80. On note $X$ son nombre de pièces. Alors $X$ est une variable aléatoire : chaque fréquence devient une probabilité. Par exemple, $\P(X=4)=\frac4{80}=0{,}05$.</p>
+<h3>Le lien avec les probabilités</h3>
+<p>On choisit au hasard une des 80 réparations. On note $X$ le nombre de pièces changées pour cette réparation. $X$ est une variable aléatoire : chaque fréquence devient une probabilité. Par exemple, $\P(X=4)=\frac4{80}=0{,}05$.</p>
 <div class="encadre cle">
-<p>Quand les données couvrent toute la population : $\E(X)=\bar x$, $\Var(X)=\Var(x)$ et $\sigma_X=\sigma_x$.</p>
+<p>Quand on a les données de toute la population, on a $\E(X)=\bar x$, $\Var(X)=\Var(x)$ et $\sigma_X=\sigma_x$.</p>
 </div>
 <div class="qcm">
-  <p class="question">Ici, que valent $\E(X)$ et $\sigma_X$ ?</p>
+  <p class="question">Ici, quelles sont les valeurs de $\E(X)$ et de $\sigma_X$ ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : aucun nouveau calcul. Ce sont la moyenne et l'écart-type du tableau."><span>$\E(X)=1{,}5$ et $\sigma_X\approx1{,}18$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : ce sont la moyenne et l'écart-type du tableau. Il n'y a pas de nouveau calcul à faire."><span>$\E(X)=1{,}5$ et $\sigma_X\approx1{,}18$</span></button>
     <button type="button" data-v="non" data-r="1,4 est la variance. L'écart-type est sa racine carrée."><span>$\E(X)=1{,}5$ et $\sigma_X=1{,}4$</span></button>
-    <button type="button" data-v="non" data-r="120 est le total des pièces. L'espérance est la moyenne."><span>$\E(X)=120$ et $\sigma_X\approx1{,}18$</span></button>
+    <button type="button" data-v="non" data-r="120 est le nombre total de pièces. L'espérance est la moyenne."><span>$\E(X)=120$ et $\sigma_X\approx1{,}18$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -612,25 +612,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Enfants par famille cliente : valeurs 1, 2, 3 ; effectifs 10, 6, 4</div>
+  <div class="titre">Copie A · Une crèche note le nombre d'enfants de 20 familles. Les valeurs sont 1, 2 et 3. Leurs effectifs sont 10, 6 et 4</div>
   <button type="button" class="ligne" data-r="Juste : $10+12+12=34$ et $10+6+4=20$.">$\bar x=\frac{34}{20}=1{,}7$ enfant</button>
-  <button type="button" class="ligne" data-faux="L'effectif n'est pas au carré : on calcule $n_i\times x_i^2$. La bonne somme est $10\times1+6\times4+4\times9=70$.">$\sum n_ix_i^2=10^2+12^2+12^2=388$</button>
+  <button type="button" class="ligne" data-faux="Il ne faut pas mettre l'effectif au carré : on calcule $n_i\times x_i^2$. La bonne somme est $10\times1+6\times4+4\times9=70$.">$\sum n_ix_i^2=10^2+12^2+12^2=388$</button>
   <button type="button" class="ligne" data-r="Juste : $3-1=2$.">L'étendue est de 2 enfants</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Montant de 50 tickets, en euros : $\bar x=8$ et $\sum n_ix_i^2=3650$</div>
+  <div class="titre">Copie B · On a noté le montant de 50 tickets de caisse, en euros. On sait que $\bar x=8$ et $\sum n_ix_i^2=3650$</div>
   <button type="button" class="ligne" data-r="Juste : $50\times8=400$.">Le total des tickets est 400 €</button>
   <button type="button" class="ligne" data-r="Juste : $\frac{3650}{50}=73$.">La moyenne des carrés est 73</button>
   <button type="button" class="ligne" data-r="Juste : $8^2=64$.">Le carré de la moyenne est 64</button>
-  <button type="button" class="ligne" data-faux="On retranche le <strong>carré</strong> de la moyenne : $73-64=9$, donc $\sigma_x=3$ €.">$\Var(x)=73-8=65$</button>
+  <button type="button" class="ligne" data-faux="Il faut soustraire le <strong>carré</strong> de la moyenne : $73-64=9$, donc $\sigma_x=3$ €.">$\Var(x)=73-8=65$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Contrats signés par 40 conseillers : valeurs 0, 1, 2, 3 ; somme des $n_i(x_i-\bar x)^2$ égale à 36</div>
-  <button type="button" class="ligne" data-faux="On divise par le nombre de conseillers, pas par le nombre de valeurs différentes : $\frac{36}{40}=0{,}9$.">Il y a 4 valeurs, donc $\Var(x)=\frac{36}4=9$</button>
-  <button type="button" class="ligne" data-r="Juste : c'est toujours vrai, avec les effectifs.">La somme des $n_i(x_i-\bar x)$ est nulle</button>
-  <button type="button" class="ligne" data-r="Juste : la racine carrée ramène à l'unité de départ.">L'écart-type s'exprime en contrats</button>
+  <div class="titre">Copie C · On a noté le nombre de contrats signés par 40 conseillers. Les valeurs sont 0, 1, 2 et 3. La somme des $n_i(x_i-\bar x)^2$ est 36</div>
+  <button type="button" class="ligne" data-faux="Il faut diviser par le nombre de conseillers, pas par le nombre de valeurs différentes : $\frac{36}{40}=0{,}9$.">Il y a 4 valeurs, donc $\Var(x)=\frac{36}4=9$</button>
+  <button type="button" class="ligne" data-r="Juste : c'est toujours vrai, avec les effectifs.">La somme des $n_i(x_i-\bar x)$ est égale à 0</button>
+  <button type="button" class="ligne" data-r="Juste : l'écart-type a la même unité que les valeurs.">L'unité de l'écart-type est le contrat</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -639,7 +639,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="7 et 8 (questions 1, 3 et 5)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Deux types d'exercices alternent : une courte liste de valeurs, ou un tableau avec des effectifs.</p>
+<p>Il y a deux sortes d'exercices : une petite liste de valeurs, ou un tableau avec des effectifs.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -648,12 +648,12 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>La somme des écarts à la moyenne est toujours nulle. C'est pourquoi on les élève au carré.</li>
-<li>Variance : moyenne des carrés des écarts. Écart-type : $\sigma_x=\sqrt{\Var(x)}$, dans l'unité des données.</li>
-<li>Plus vite : $\Var(x)=\frac1N\sum n_ix_i^2-\bar x^2$, la moyenne des carrés moins le carré de la moyenne.</li>
+<li>La somme des écarts à la moyenne est toujours égale à 0. C'est pour cela qu'on met les écarts au carré.</li>
+<li>La variance est la moyenne des carrés des écarts. L'écart-type est $\sigma_x=\sqrt{\Var(x)}$. Il a la même unité que les valeurs.</li>
+<li>Pour calculer plus vite : $\Var(x)=\frac1N\sum n_ix_i^2-\bar x^2$, la moyenne des carrés moins le carré de la moyenne.</li>
 <li>On élève $x_i$ au carré, jamais $n_i$. On divise par $N$, le nombre d'observations.</li>
-<li>Une variance négative signale une erreur de calcul. À la calculatrice, on lit $\sigma_x$.</li>
-<li>Pour un individu tiré au hasard dans la population : $\E(X)=\bar x$ et $\sigma_X=\sigma_x$.</li>
+<li>Si vous trouvez une variance négative, il y a une erreur de calcul. Sur la calculatrice, lisez $\sigma_x$.</li>
+<li>Si on choisit un individu au hasard dans la population, on a $\E(X)=\bar x$ et $\sigma_X=\sigma_x$.</li>
 </ol>
 </div>
 <div class="suite">
@@ -794,7 +794,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -863,7 +863,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -948,7 +948,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1101,7 +1101,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1146,12 +1146,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1520,9 +1520,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1653,10 +1653,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2093,8 +2093,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2390,7 +2390,7 @@ const PAGE = "sb1n6";
         if (e) { add("line", {x1: X(0), y1: y, x2: X(e), y2: y, stroke: "var(--op)", "stroke-width": 5}); add("path", {d: `M${X(e)} ${y}l${g ? 9 : -9} -7v14Z`, fill: "var(--op)"}); }
         add("text", {x: X(0) + (g ? 10 : -10), y: y + 5, "text-anchor": g ? "start" : "end", class: "graduation", style: "fill:var(--texte)"}, `${40 + e} ch.`); add("text", {x: X(e) + (g ? -8 : 8), y: y + 5, "text-anchor": g ? "end" : "start", class: "etiquette", fill: "var(--op)"}, signe(e)); });
       add("line", {x1: X(0), y1: 28, x2: X(0), y2: H - 14, stroke: "var(--texte)", "stroke-width": 2}); add("text", {x: X(0), y: 18, "text-anchor": "middle", class: "etiquette", fill: "var(--texte)"}, fine("moyenne : 40 chambres"));
-      $("#m-car").innerHTML = avecTypo(`Occupation : ${F.map(e => 40 + e).join(", ")}. ` + (k ? `Somme des écarts : $${F.map((e, i) => (i && e > 0 ? "+" : "") + e).join("")}=0$. Leur moyenne est nulle, quel que soit l'étalement.` : "Toutes les nuits sont identiques : aucun écart."));
+      $("#m-car").innerHTML = avecTypo(`Chambres occupées : ${F.map(e => 40 + e).join(", ")}. ` + (k ? `Somme des écarts : $${F.map((e, i) => (i && e > 0 ? "+" : "") + e).join("")}=0$. La moyenne des écarts est donc toujours égale à 0.` : "Il y a 40 chambres occupées toutes les nuits : tous les écarts sont égaux à 0."));
       return;
     }
     F.forEach(e => { const c = Math.abs(e) * u; if (c) add("rect", {x: Math.min(X(0), X(e)), y: haut - c, width: c, height: c, fill: "var(--op)", opacity: .2, stroke: "var(--op)", "stroke-width": 1.5}); });
@@ -2399,13 +2399,13 @@ const PAGE = "sb1n6";
     add("line", {x1: X(-12) - 8, y1: haut, x2: X(15) + 8, y2: haut, stroke: "var(--doux)", "stroke-width": 1.6}); add("line", {x1: X(0), y1: 4, x2: X(0), y2: haut + 6, stroke: "var(--texte)", "stroke-width": 2});
     [...new Set(F)].forEach(e => add("circle", {cx: X(e), cy: haut, r: 4.5, fill: "var(--texte)"}));
     [...new Set([0, F[0], F[4]])].forEach(e => add("text", {x: X(e), y: haut + 21, "text-anchor": "middle", class: "graduation", style: e ? "" : "fill:var(--texte);font-weight:600"}, 40 + e));
-    $("#m-car").innerHTML = avecTypo(k ? `Carrés des écarts : ${F.map(e => e * e).join(", ")}. Leur moyenne est $\\frac{${50 * k * k}}5=${V}$. Le carré jaune a cette aire. Son côté, $\\sqrt{${V}}${eg2(s)}$ chambres, mesure l'étalement.` : "Tous les écarts sont nuls : la moyenne des carrés vaut 0.");
+    $("#m-car").innerHTML = avecTypo(k ? `Carrés des écarts : ${F.map(e => e * e).join(", ")}. Leur moyenne est $\\frac{${50 * k * k}}5=${V}$. C'est la variance : l'aire du carré jaune. Le côté de ce carré est l'écart-type : $\\sqrt{${V}}${eg2(s)}$ chambres.` : "Tous les écarts sont égaux à 0, donc la moyenne des carrés est 0.");
   });
 })();
 
 /* ================= Générateur ================= */
-const TAB = ["contrats signés par jour", "réclamations reçues par jour", "articles par commande", "formations suivies par salarié", "défauts relevés par lot"];
-const LIS = [["Factures saisies par jour", "factures"], ["Durée de cinq réunions, en minutes", "minutes"], ["Dossiers traités par semaine", "dossiers"], ["Entrées vendues par soirée", "entrées"], ["Kilomètres parcourus par tournée", "km"]];
+const TAB = ["contrats signés par jour", "réclamations reçues par jour", "articles par commande", "formations suivies par salarié", "défauts trouvés par carton"];
+const LIS = [["Voici le nombre de factures enregistrées chaque jour pendant cinq jours", "factures"], ["Voici la durée de cinq réunions, en minutes", "minutes"], ["Voici le nombre de dossiers traités chaque semaine pendant cinq semaines", "dossiers"], ["Voici le nombre de billets vendus chaque soir pendant cinq soirs", "billets"], ["Voici la longueur de cinq trajets, en kilomètres", "km"]];
 function tirTab() { // variance exacte à 4 décimales (N = 20, 25 ou 50) ; la moyenne sans les effectifs doit être différente
   const x = choisir([[0, 1, 2, 3], [1, 2, 3, 4], [0, 1, 2, 3, 4], [1, 2, 3, 4, 5]]); let S; do { S = serie1(x, x.map(() => alea(2, 14))); } while (![20, 25, 50].includes(S.N) || S.m === 1 || Math.abs(S.m - moy(x)) < .02);
   return S;
@@ -2419,33 +2419,33 @@ function tirerV() {
   if (Math.random() < .45) {
     const {L, m, E, Q, V, C} = tirListe(), [nom, u] = choisir(LIS), s = Math.sqrt(V), S = 5 * m, K = E.map(e => e * e);
     return {consigne: `${nom} : ${L.join(", ")}. Calculez l'écart-type avec la définition.`, empile: true, depart: `x_i:\\ ${L.join("\\,;\\ ")}`, brut: {val: s, calc: Math.sqrt(C / 5 - (S / 5) ** 2)},
-      etapes: [pas("quelle est la moyenne ?", [`$\\frac{${S}}5=${m}$`, `Oui : le total ${S}, divisé par 5 valeurs.`], "Le total des valeurs, divisé par leur nombre.", [[`$\\frac{${L[0]}+${L[4]}}2${eg1((L[0] + L[4]) / 2)}$`, "C'est le milieu entre la plus petite et la plus grande valeur, pas la moyenne."], [`$\\frac{${S}}4${eg2(S / 4)}$`, "Il y a 5 valeurs : on divise par 5."]], `\\bar x=${m}`, "\\text{Moyenne}"),
-        pas("quels sont les écarts à la moyenne ?", [`$${E.join("\\,;\\ ")}$`, "Oui : leur somme est nulle."], `On calcule $x_i-${m}$, en gardant le signe.`, [[`$${E.map(Math.abs).join("\\,;\\ ")}$`, `Une valeur inférieure à ${m} donne un écart négatif.`], [`$${L.map(v => v - L[0]).join("\\,;\\ ")}$`, "On compare chaque valeur à la moyenne, pas à la plus petite valeur."]], `x_i-\\bar x:\\ ${E.join("\\,;\\ ")}`, "\\text{Écarts}"),
-        pas("que faire de ces écarts ?", ["les élever au carré, puis les additionner", `Oui : la somme des carrés est ${Q}.`], "Ils se compensent : il faut les rendre positifs, comme dans la définition.", [["les additionner directement", "Leur somme est toujours nulle : elle n'apprend rien."], ["les additionner, puis élever le total au carré", "Le total est nul, donc son carré aussi. On élève chaque écart au carré avant d'additionner."]], `${K.join("+")}=${Q}`, "\\text{Carrés}"),
-        pas("quelle est la variance ?", [`$\\frac{${Q}}5${eg(V)}$`, "Oui : la moyenne des carrés."], "La variance est une moyenne : par combien divise-t-on ?", [[`$\\frac{${Q}}4${eg(Q / 4)}$`, "Le diviseur est $N=5$. Avec 4, on obtient le carré de $s_x$."], [`$\\sqrt{${Q}}${eg2(Math.sqrt(Q))}$`, "On divise d'abord par 5. La racine vient après."]], `\\Var(x)${eg(V)}`, "\\text{Variance}")],
-      final: {question: `Quel est l'écart-type, en ${u}, arrondi au centième ?`, options: choixP(s, [[V, "C'est la variance : il reste la racine carrée."], [V / 2, "On prend la racine carrée, pas la moitié."], [Math.sqrt(Q / 4), "C'est $s_x$, avec le diviseur $N-1$."]], 2)}, verif: `$\\sigma_x=\\sqrt{${p4(V)}}${eg2(s)}$, en ${u}.`};
+      etapes: [pas("quelle est la moyenne ?", [`$\\frac{${S}}5=${m}$`, `Oui : on divise le total ${S} par le nombre de valeurs, 5.`], "Il faut diviser le total des valeurs par le nombre de valeurs.", [[`$\\frac{${L[0]}+${L[4]}}2${eg1((L[0] + L[4]) / 2)}$`, "C'est le milieu entre la plus petite et la plus grande valeur, pas la moyenne."], [`$\\frac{${S}}4${eg2(S / 4)}$`, "Il y a 5 valeurs : il faut diviser par 5."]], `\\bar x=${m}`, "\\text{Moyenne}"),
+        pas("quels sont les écarts à la moyenne ?", [`$${E.join("\\,;\\ ")}$`, "Oui : la somme des écarts est bien égale à 0."], `On calcule $x_i-${m}$, en gardant le signe.`, [[`$${E.map(Math.abs).join("\\,;\\ ")}$`, `Vous avez oublié les signes : quand la valeur est plus petite que ${m}, l'écart est négatif.`], [`$${L.map(v => v - L[0]).join("\\,;\\ ")}$`, "Il faut enlever la moyenne à chaque valeur, pas la plus petite valeur."]], `x_i-\\bar x:\\ ${E.join("\\,;\\ ")}`, "\\text{Écarts}"),
+        pas("que faut-il faire avec ces écarts ?", ["les mettre au carré, puis les additionner", `Oui : la somme des carrés est ${Q}.`], "Les écarts s'annulent. Il faut d'abord les rendre positifs, comme dans la définition de la variance.", [["les additionner directement", "La somme des écarts est toujours égale à 0 : elle ne sert à rien."], ["les additionner, puis mettre le total au carré", "Le total est 0, donc son carré est 0 aussi. Il faut mettre chaque écart au carré avant d'additionner."]], `${K.join("+")}=${Q}`, "\\text{Carrés}"),
+        pas("quelle est la variance ?", [`$\\frac{${Q}}5${eg(V)}$`, "Oui : c'est la moyenne des carrés des écarts."], "La variance est une moyenne. Par quel nombre faut-il diviser ?", [[`$\\frac{${Q}}4${eg(Q / 4)}$`, "Il faut diviser par $N=5$. Si on divise par 4, on trouve le carré de $s_x$."], [`$\\sqrt{${Q}}${eg2(Math.sqrt(Q))}$`, "Il faut d'abord diviser par 5. On prend la racine carrée après."]], `\\Var(x)${eg(V)}`, "\\text{Variance}")],
+      final: {question: `Quel est l'écart-type, en ${u}, arrondi au centième ?`, options: choixP(s, [[V, "C'est la variance : il faut encore prendre la racine carrée."], [V / 2, "Il faut prendre la racine carrée, pas la moitié."], [Math.sqrt(Q / 4), "C'est $s_x$ : vous avez divisé par $N-1$. Il faut diviser par $N$."]], 2)}, verif: `$\\sigma_x=\\sqrt{${p4(V)}}${eg2(s)}$, en ${u}.`};
   }
   const S = tirTab(), nom = choisir(TAB), {x, n, N, m, V, s, C} = S, faux = somme(x.map((v, i) => (n[i] * v) ** 2));
-  return {consigne: `Nombre ${/^a/.test(nom) ? "d'" : "de "}${nom}, relevé ${N} fois.${tabL([["$x_i$", ...x], ["$n_i$", ...n]])}Calculez l'écart-type avec la formule de König-Huygens.`, empile: true, depart: `N=${N}`, brut: {val: s, calc: Math.sqrt(varBis(x, n))},
-    etapes: [pas("quelle est la moyenne ?", [`$\\frac{${S.S}}{${N}}${eg(m)}$`, `Oui : ${S.S} est la somme des $n_ix_i$.`], "Additionnez les produits $n_ix_i$, puis divisez par l'effectif total.", [[`$\\frac{${somme(x)}}{${x.length}}${eg2(moy(x))}$`, "Ce calcul oublie les effectifs."], [`$\\frac{${S.S}}{${x.length}}${eg2(S.S / x.length)}$`, `On divise par ${N} observations, pas par le nombre de valeurs différentes.`]], `\\bar x${eg(m)}`, "\\text{Moyenne}"),
-      pas("quelle est la somme des $n_ix_i^2$ ?", [`$${x.map((v, i) => `${n[i]}\\times${v * v}`).join("+")}=${C}$`, "Oui : seules les valeurs sont au carré."], "Élevez d'abord $x_i$ au carré, puis multipliez par $n_i$.", [[`$${x.map((v, i) => (n[i] * v) ** 2).join("+")}=${faux}$`, "Ce sont les carrés des $n_ix_i$. L'effectif ne doit pas être au carré."], [`$${S.S}^2=${S.S ** 2}$`, "Le carré de la somme n'est pas la somme des carrés."]], `\\textstyle\\sum n_ix_i^2=${C}`, "\\text{Carrés}"),
-      pas("quelle est la variance ?", [`$\\frac{${C}}{${N}}-${p4(m)}^2${eg(V)}$`, "Oui : la moyenne des carrés, moins le carré de la moyenne."], "Moyenne des carrés, moins carré de la moyenne.", [[`$\\frac{${C}}{${N}}-${p4(m)}${eg(C / N - m)}$`, "On retranche le <strong>carré</strong> de la moyenne."], [`$\\frac{${C}}{${N}}${eg(C / N)}$`, "Il reste à retrancher le carré de la moyenne."]], `\\Var(x)${eg(V)}`, "\\text{Variance}")],
-    final: {question: "Quel est l'écart-type, arrondi au centième ?", options: choixP(s, [[V, "C'est la variance : il reste la racine carrée."], [Math.sqrt(C / N), "Il faut retrancher $\\bar x^2$ avant de prendre la racine."], [V / 2, "On prend la racine carrée, pas la moitié."], [m, "C'est la moyenne."]], 2)}, verif: `$\\sigma_x=\\sqrt{${p4(V)}}${eg2(s)}$. La moyenne est ${fr(rond(m, 2), 2)}, et les valeurs s'en écartent d'environ ${fr(rond(s, 1), 1)}.`};
+  return {consigne: `On a noté ${N} fois le nombre ${/^a/.test(nom) ? "d'" : "de "}${nom}.${tabL([["$x_i$", ...x], ["$n_i$", ...n]])}Calculez l'écart-type avec la formule de König-Huygens.`, empile: true, depart: `N=${N}`, brut: {val: s, calc: Math.sqrt(varBis(x, n))},
+    etapes: [pas("quelle est la moyenne ?", [`$\\frac{${S.S}}{${N}}${eg(m)}$`, `Oui : ${S.S} est la somme des $n_ix_i$.`], "Additionnez les produits $n_ix_i$, puis divisez par l'effectif total.", [[`$\\frac{${somme(x)}}{${x.length}}${eg2(moy(x))}$`, "Vous avez oublié les effectifs."], [`$\\frac{${S.S}}{${x.length}}${eg2(S.S / x.length)}$`, `Il faut diviser par ${N}, le nombre d'observations, pas par le nombre de valeurs différentes.`]], `\\bar x${eg(m)}`, "\\text{Moyenne}"),
+      pas("quelle est la somme des $n_ix_i^2$ ?", [`$${x.map((v, i) => `${n[i]}\\times${v * v}`).join("+")}=${C}$`, "Oui : on met les valeurs au carré, mais pas les effectifs."], "Mettez d'abord $x_i$ au carré, puis multipliez par $n_i$.", [[`$${x.map((v, i) => (n[i] * v) ** 2).join("+")}=${faux}$`, "Vous avez aussi mis les effectifs au carré. Il faut mettre au carré seulement les valeurs."], [`$${S.S}^2=${S.S ** 2}$`, "Le carré de la somme n'est pas la somme des carrés."]], `\\textstyle\\sum n_ix_i^2=${C}`, "\\text{Carrés}"),
+      pas("quelle est la variance ?", [`$\\frac{${C}}{${N}}-${p4(m)}^2${eg(V)}$`, "Oui : c'est la moyenne des carrés moins le carré de la moyenne."], "Calculez la moyenne des carrés, puis enlevez le carré de la moyenne.", [[`$\\frac{${C}}{${N}}-${p4(m)}${eg(C / N - m)}$`, "Il faut soustraire le <strong>carré</strong> de la moyenne."], [`$\\frac{${C}}{${N}}${eg(C / N)}$`, "Il faut encore soustraire le carré de la moyenne."]], `\\Var(x)${eg(V)}`, "\\text{Variance}")],
+    final: {question: "Quel est l'écart-type, arrondi au centième ?", options: choixP(s, [[V, "C'est la variance : il faut encore prendre la racine carrée."], [Math.sqrt(C / N), "Il faut soustraire $\\bar x^2$ avant de prendre la racine carrée."], [V / 2, "Il faut prendre la racine carrée, pas la moitié."], [m, "C'est la moyenne."]], 2)}, verif: `$\\sigma_x=\\sqrt{${p4(V)}}${eg2(s)}$. La moyenne est ${fr(rond(m, 2), 2)}, et l'écart entre une valeur et la moyenne est, en général, d'environ ${fr(rond(s, 1), 1)}.`};
 }
 guide(tirerV, "les exercices 7 et 8 (questions 1, 3 et 5) de la feuille 1");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {L, m, Q, V, C} = tirListe(); return qNum({enonce: `Quelle est la variance de la série ${L.join(", ")} ?`, juste: V, calcul: C / 5 - m * m, d: 2, faux: [[Math.sqrt(V), "C'est l'écart-type, la racine carrée de la variance."], [Q / 4, "Le diviseur est $N=5$, pas $N-1$."], [Q, "C'est la somme des carrés des écarts : il faut encore diviser par 5."], [L[4] - L[0], "C'est l'étendue."]], corr: `<p>$\\bar x=${m}$. La somme des carrés des écarts est ${Q}, donc $\\Var(x)=\\frac{${Q}}5=${n2(V)}$.</p>`}); },
-  () => { const N = choisir([20, 50, 80]), m = alea(5, 12), s = alea(2, 4), C = N * (m * m + s * s); return qNum({enonce: `Une série de ${N} montants a pour moyenne $\\bar x=${m}$ €, et $\\sum n_ix_i^2=${C}$. Quel est l'écart-type ?`, juste: s, calcul: Math.sqrt(C / N - m ** 2), d: 2, unite: " €", faux: [[s * s, "C'est la valeur de la variance : il reste la racine carrée."], [Math.sqrt(C / N), "Il faut retrancher $\\bar x^2$ avant de prendre la racine."], [Math.sqrt(C / N - m), "On retranche le carré de la moyenne, pas la moyenne."]], corr: `<p>$\\Var(x)=\\frac{${C}}{${N}}-${m}^2=${C / N}-${m * m}=${s * s}$, donc $\\sigma_x=${s}$ €.</p>`}); },
-  () => { const S = tirTab(), {x, n, C} = S; return qNum({enonce: `${tabL([["$x_i$", ...x], ["$n_i$", ...n]])}Que vaut $\\sum n_ix_i^2$ ?`, juste: C, calcul: somme(S.T.map(v => v * v)), d: 0, faux: [[somme(x.map((v, i) => (n[i] * v) ** 2)), "Vous avez aussi élevé les effectifs au carré."], [S.S, "C'est $\\sum n_ix_i$ : les valeurs ne sont pas au carré."], [S.S ** 2, "C'est le carré de la somme, pas la somme des carrés."]], corr: `<p>$${x.map((v, i) => `${n[i]}\\times${v * v}`).join("+")}=${C}$.</p>`}); },
-  () => { const S = tirTab(), c = choisir([12, 25, 40, 60]), [q, w] = choisir([["Nombre d'heures supplémentaires par salarié", "heure"], ["Nombre de repas livrés par client", "repas"], ["Nombre de licences utilisées par service", "licence"]]); return qNum({enonce: `${q} :${tabL([["$x_i$", ...S.x], ["$n_i$", ...S.n]])}Un${w === "repas" ? "" : "e"} ${w} coûte ${c} €. Quel est le coût total ?`, juste: S.S * c, calcul: c * somme(S.T), d: 0, unite: " €", faux: [[S.N * c, `Cela compte une seule unité par observation, soit ${S.N} au total.`], [somme(S.x) * c, "Ce calcul oublie les effectifs."], [S.C * c, "Le coût dépend de $\\sum n_ix_i$, sans carré."]], corr: `<p>$\\sum n_ix_i=${S.S}$, donc $${S.S}\\times${c}=${S.S * c}$ €.</p>`}); },
-  () => { const r = alea(2, 9), [q, u] = choisir([["Le montant d'un achat", "€"], ["La durée d'un appel", "min"], ["La masse d'un colis", "kg"], ["La longueur d'une tournée", "km"]]); return qTexte(`${q}, en ${u}, a une variance de ${r * r}. Quel est l'écart-type ?`, `${r} ${u}`, [[`${r * r} ${u}`, "C'est la valeur de la variance."], [`${r} ${u}²`, "La racine carrée ramène à l'unité de départ."], [r === 2 ? `16 ${u}` : `${fr(r * r / 2)} ${u}`, "On prend la racine carrée de la variance."]], `<p>$\\sigma_x=\\sqrt{${r * r}}=${r}$, dans l'unité des données.</p>`, () => []); },
-  () => { if (Math.random() < .5) { const v = -alea(2, 19) / 2; return qTexte(`Un étudiant trouve une variance de $${n2(v)}$. Que faut-il en conclure ?`, "son calcul contient une erreur", [["la série est très peu dispersée", "Une série sans aucune dispersion a une variance nulle, pas négative."], ["la plupart des valeurs sont négatives", "Les écarts sont élevés au carré : la variance n'est jamais négative."], ["les valeurs sont surtout sous la moyenne", "Même sous la moyenne, un écart au carré est positif."]], "<p>Une moyenne de carrés ne peut pas être négative. Souvent, la moyenne ou une ligne $n_ix_i^2$ est fausse.</p>"); }
-    const {L, m} = tirListe(); return qTexte(`La série ${L.join(", ")} a pour moyenne ${m}. Que vaut la somme des écarts à la moyenne, avec leur signe ?`, "0", [[String(somme(L.map(v => Math.abs(v - m)))), "Vous avez additionné les écarts sans leur signe."], [String(L[4] - L[0]), "C'est l'étendue."], [String(L[4] - m), "C'est seulement l'écart de la plus grande valeur."]], `<p>$${plus(L.map(v => v - m))}=0$. C'est vrai pour toutes les séries.</p>`, () => []); },
-  () => { const L = tirListe(), s = Math.sqrt(L.V), t = Math.sqrt(L.Q / 4); return qTexte(`Pour la série ${L.L.join(", ")}, la calculatrice affiche $s_x${eg2(t)}$ et $\\sigma_x${eg2(s)}$. Lequel est l'écart-type de cette série, et pourquoi ?`, `${fr(rond(s, 2), 2)}, car son diviseur est $N$`, [[`${fr(rond(t, 2), 2)}, car son diviseur est $N$`, "$s_x$ est calculé avec le diviseur $N-1$."], [`${fr(rond(s, 2), 2)}, car c'est toujours le plus grand`, "C'est $s_x$ qui est le plus grand des deux : son diviseur est plus petit."], ["les deux, car ils mesurent la même chose", "Les diviseurs sont différents, donc les valeurs aussi."]], "<p>$\\sigma_x$ divise par $N$ : il décrit la série observée. $s_x$ divise par $N-1$ : il servira pour un échantillon.</p>", () => Math.abs(s - Math.sqrt(varBis(L.L, L.L.map(() => 1)))) < 1e-9 ? [] : ["sigma faux"]); },
-  () => { const S = tirTab(); if (Math.random() < .5) return qTexte(`Pour ${S.N} clients, le nombre d'achats a pour moyenne $\\bar x=${p4(S.m)}$ et pour variance $${p4(S.V)}$. On tire un client au hasard et on note $X$ son nombre d'achats. Que peut-on dire ?`, `$\\E(X)=${p4(S.m)}$ et $\\Var(X)=${p4(S.V)}$`, [[`$\\E(X)=${p4(S.S)}$ et $\\Var(X)=${p4(S.V)}$`, "L'espérance est la moyenne, pas le nombre total d'achats."], [`$\\E(X)=${p4(S.m)}$ et $\\sigma_X=${p4(S.V)}$`, "L'écart-type est la racine carrée de la variance."], ["rien, car le client est tiré au hasard", "Le tirage au hasard relie justement les fréquences et les probabilités."]], "<p>Les fréquences deviennent des probabilités : l'espérance est la moyenne et la variance est la même.</p>", () => Math.abs(S.V - Math.sqrt(S.V)) < 1e-4 ? ["variance égale à l'écart-type"] : []);
-    const m = alea(12, 40), s = alea(2, 5), N = choisir([8, 10, 12]); return qTexte(`${N} livraisons durent ${m} minutes en moyenne, avec un écart-type de ${s} minutes. Une livraison de plus dure exactement ${m} minutes. Que se passe-t-il ?`, "la moyenne ne change pas et l'écart-type diminue", [["la moyenne et l'écart-type ne changent pas", `La somme des carrés est maintenant divisée par ${N + 1}.`], ["la moyenne ne change pas et l'écart-type augmente", "La nouvelle valeur n'ajoute aucun écart."], ["la moyenne augmente et l'écart-type diminue", "Une valeur égale à la moyenne ne la déplace pas."]], `<p>La somme des carrés des écarts reste la même, mais on la divise par ${N + 1} au lieu de ${N}.</p>`, () => Math.sqrt(N * s * s / (N + 1)) < s ? [] : ["écart-type non diminué"]); },
+  () => { const {L, m, Q, V, C} = tirListe(); return qNum({enonce: `Quelle est la variance de la série ${L.join(", ")} ?`, juste: V, calcul: C / 5 - m * m, d: 2, faux: [[Math.sqrt(V), "C'est l'écart-type, la racine carrée de la variance."], [Q / 4, "Il faut diviser par $N=5$, pas par $N-1$."], [Q, "C'est la somme des carrés des écarts : il faut encore diviser par 5."], [L[4] - L[0], "C'est l'étendue, pas la variance."]], corr: `<p>$\\bar x=${m}$. La somme des carrés des écarts est ${Q}, donc $\\Var(x)=\\frac{${Q}}5=${n2(V)}$.</p>`}); },
+  () => { const N = choisir([20, 50, 80]), m = alea(5, 12), s = alea(2, 4), C = N * (m * m + s * s); return qNum({enonce: `La moyenne de ${N} montants est $\\bar x=${m}$ €. On sait aussi que $\\sum n_ix_i^2=${C}$. Quel est l'écart-type ?`, juste: s, calcul: Math.sqrt(C / N - m ** 2), d: 2, unite: " €", faux: [[s * s, "C'est la valeur de la variance : il faut encore prendre la racine carrée."], [Math.sqrt(C / N), "Il faut soustraire $\\bar x^2$ avant de prendre la racine carrée."], [Math.sqrt(C / N - m), "Il faut soustraire le carré de la moyenne, pas la moyenne."]], corr: `<p>$\\Var(x)=\\frac{${C}}{${N}}-${m}^2=${C / N}-${m * m}=${s * s}$, donc $\\sigma_x=${s}$ €.</p>`}); },
+  () => { const S = tirTab(), {x, n, C} = S; return qNum({enonce: `${tabL([["$x_i$", ...x], ["$n_i$", ...n]])}Calculez $\\sum n_ix_i^2$.`, juste: C, calcul: somme(S.T.map(v => v * v)), d: 0, faux: [[somme(x.map((v, i) => (n[i] * v) ** 2)), "Vous avez aussi mis les effectifs au carré."], [S.S, "C'est $\\sum n_ix_i$ : vous avez oublié de mettre les valeurs au carré."], [S.S ** 2, "C'est le carré de la somme, pas la somme des carrés."]], corr: `<p>$${x.map((v, i) => `${n[i]}\\times${v * v}`).join("+")}=${C}$.</p>`}); },
+  () => { const S = tirTab(), c = choisir([12, 25, 40, 60]), [q, w] = choisir([["Nombre d'heures supplémentaires par salarié", "heure"], ["Nombre de repas livrés par client", "repas"], ["Nombre de licences utilisées par service", "licence"]]); return qNum({enonce: `${q} :${tabL([["$x_i$", ...S.x], ["$n_i$", ...S.n]])}Un${w === "repas" ? "" : "e"} ${w} coûte ${c} €. Quel est le coût total ?`, juste: S.S * c, calcul: c * somme(S.T), d: 0, unite: " €", faux: [[S.N * c, `Vous avez multiplié par ${S.N}, le nombre d'observations. Il faut multiplier par le nombre total.`], [somme(S.x) * c, "Vous avez oublié les effectifs."], [S.C * c, "Il ne faut pas de carrés ici : on utilise $\\sum n_ix_i$."]], corr: `<p>$\\sum n_ix_i=${S.S}$, donc $${S.S}\\times${c}=${S.S * c}$ €.</p>`}); },
+  () => { const r = alea(2, 9), [q, u] = choisir([["Le montant d'un achat", "€"], ["La durée d'un appel", "min"], ["La masse d'un colis", "kg"], ["La longueur d'une tournée", "km"]]); return qTexte(`${q} est en ${u}. Sa variance est ${r * r}. Quel est l'écart-type ?`, `${r} ${u}`, [[`${r * r} ${u}`, "C'est la valeur de la variance, pas de l'écart-type."], [`${r} ${u}²`, `L'écart-type a la même unité que les valeurs : ${u}.`], [r === 2 ? `16 ${u}` : `${fr(r * r / 2)} ${u}`, "Il faut prendre la racine carrée de la variance."]], `<p>$\\sigma_x=\\sqrt{${r * r}}=${r}$, avec la même unité que les valeurs.</p>`, () => []); },
+  () => { if (Math.random() < .5) { const v = -alea(2, 19) / 2; return qTexte(`Un étudiant trouve une variance de $${n2(v)}$. Que peut-on dire ?`, "son calcul contient une erreur", [["la série est très peu dispersée", "Même si toutes les valeurs sont égales, la variance est 0. Elle n'est jamais négative."], ["la plupart des valeurs sont négatives", "On met les écarts au carré, donc la variance n'est jamais négative."], ["les valeurs sont surtout plus petites que la moyenne", "Même si l'écart est négatif, son carré est positif."]], "<p>La variance est une moyenne de carrés : elle ne peut pas être négative. Souvent, l'erreur est dans la moyenne ou dans la ligne $n_ix_i^2$.</p>"); }
+    const {L, m} = tirListe(); return qTexte(`La série ${L.join(", ")} a une moyenne de ${m}. On calcule tous les écarts à la moyenne, avec leur signe. Quelle est leur somme ?`, "0", [[String(somme(L.map(v => Math.abs(v - m)))), "Vous avez oublié les signes des écarts."], [String(L[4] - L[0]), "C'est l'étendue, pas la somme des écarts."], [String(L[4] - m), "C'est seulement l'écart de la plus grande valeur."]], `<p>$${plus(L.map(v => v - m))}=0$. C'est vrai pour toutes les séries.</p>`, () => []); },
+  () => { const L = tirListe(), s = Math.sqrt(L.V), t = Math.sqrt(L.Q / 4); return qTexte(`Pour la série ${L.L.join(", ")}, la calculatrice affiche $s_x${eg2(t)}$ et $\\sigma_x${eg2(s)}$. Quel nombre est l'écart-type de cette série, et pourquoi ?`, `${fr(rond(s, 2), 2)}, car on divise par $N$`, [[`${fr(rond(t, 2), 2)}, car on divise par $N$`, "Pour $s_x$, on divise par $N-1$, pas par $N$."], [`${fr(rond(s, 2), 2)}, car c'est toujours le plus grand`, "C'est $s_x$ le plus grand des deux, car on divise par un nombre plus petit."], ["les deux, car ils mesurent la même chose", "On ne divise pas par le même nombre, donc les résultats sont différents."]], "<p>Pour $\\sigma_x$, on divise par $N$ : c'est l'écart-type de la série. Pour $s_x$, on divise par $N-1$ : vous utiliserez $s_x$ plus tard, avec un échantillon.</p>", () => Math.abs(s - Math.sqrt(varBis(L.L, L.L.map(() => 1)))) < 1e-9 ? [] : ["sigma faux"]); },
+  () => { const S = tirTab(); if (Math.random() < .5) return qTexte(`Un magasin note le nombre d'achats de ses ${S.N} clients. La moyenne est $\\bar x=${p4(S.m)}$ et la variance est $${p4(S.V)}$. On choisit un client au hasard. On note $X$ son nombre d'achats. Quelle phrase est juste ?`, `$\\E(X)=${p4(S.m)}$ et $\\Var(X)=${p4(S.V)}$`, [[`$\\E(X)=${p4(S.S)}$ et $\\Var(X)=${p4(S.V)}$`, "L'espérance est la moyenne, pas le nombre total d'achats."], [`$\\E(X)=${p4(S.m)}$ et $\\sigma_X=${p4(S.V)}$`, "L'écart-type est la racine carrée de la variance."], ["on ne peut rien dire, car on choisit au hasard", "On peut : quand on choisit au hasard, les fréquences deviennent des probabilités."]], "<p>Les fréquences deviennent des probabilités : l'espérance est la moyenne et la variance est la même.</p>", () => Math.abs(S.V - Math.sqrt(S.V)) < 1e-4 ? ["variance égale à l'écart-type"] : []);
+    const m = alea(12, 40), s = alea(2, 5), N = choisir([8, 10, 12]); return qTexte(`On a noté la durée de ${N} livraisons. La moyenne est de ${m} minutes et l'écart-type est de ${s} minutes. On ajoute une livraison qui dure exactement ${m} minutes. Qu'est-ce qui change ?`, "la moyenne ne change pas et l'écart-type diminue", [["la moyenne et l'écart-type ne changent pas", `La somme des carrés ne change pas, mais il faut maintenant la diviser par ${N + 1}.`], ["la moyenne ne change pas et l'écart-type augmente", "L'écart de la nouvelle valeur est 0, donc la somme des carrés n'augmente pas."], ["la moyenne augmente et l'écart-type diminue", "Si on ajoute une valeur égale à la moyenne, la moyenne ne change pas."]], `<p>La somme des carrés des écarts reste la même, mais on la divise par ${N + 1} au lieu de ${N}.</p>`, () => Math.sqrt(N * s * s / (N + 1)) < s ? [] : ["écart-type non diminué"]); },
 ]);
 
 demarrerD({nombres: () => { const u = L => L.map(() => 1), H = [36, 38, 39, 42, 45], D = [25, 27, 29, 33, 36], P = serie1([0, 1, 2, 3, 4], [20, 22, 20, 14, 4]), A = serie1([1, 2, 3], [10, 6, 4]);

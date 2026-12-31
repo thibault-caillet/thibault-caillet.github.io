@@ -384,7 +384,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 13c · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Impôt par tranches et effets de seuil</h1>
-  <p class="chapeau">Dans un impôt par tranches, chaque taux ne s'applique qu'à la <strong>part</strong> du revenu comprise dans sa tranche. C'est ce qui garantit qu'on ne gagne jamais moins en gagnant plus. Barème fictif utilisé sur toute la page&nbsp;:</p>
+  <p class="chapeau">Dans un impôt par tranches, on découpe le revenu en plusieurs parts. Chaque <strong>part</strong> a son propre taux d'impôt. Grâce à ce système, si votre salaire augmente, il vous reste toujours plus d'argent après l'impôt. Sur toute la page, on utilise les taux inventés de ce tableau (on dit&nbsp;: le <em>barème</em>)&nbsp;:</p>
   <div class="table-defile"><table class="donnees"><thead><tr><th>Part du revenu annuel</th><th>Taux</th></tr></thead>
     <tbody><tr><td>jusqu'à 12&nbsp;000&nbsp;€</td><td>0&nbsp;%</td></tr><tr><td>de 12&nbsp;000 à 40&nbsp;000&nbsp;€</td><td>15&nbsp;%</td></tr><tr><td>au-delà de 40&nbsp;000&nbsp;€</td><td>35&nbsp;%</td></tr></tbody></table></div>
 </div>
@@ -393,12 +393,12 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="situation" data-exercices="30">
   <div class="num">1 · La situation</div>
   <h2>«&nbsp;Je refuse l'augmentation, je vais changer de tranche&nbsp;»</h2>
-  <p>Un salarié gagne 40&nbsp;000&nbsp;€ par an. On lui propose 41&nbsp;000&nbsp;€. Il refuse&nbsp;: «&nbsp;Je passerais dans la tranche à 35&nbsp;%, je paierais plus d'impôt que ce que je gagne&nbsp;».</p>
+  <p>Un salarié gagne 40&nbsp;000&nbsp;€ par an. Son patron lui propose de passer à 41&nbsp;000&nbsp;€. Il refuse&nbsp;: «&nbsp;Je vais passer dans la tranche à 35&nbsp;%. L'impôt en plus va me coûter plus cher que l'augmentation.&nbsp;»</p>
   <div class="qcm">
     <p class="question">A-t-il raison&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="Le taux de 35 % ne s'applique qu'à la part au-delà de 40 000 €, c'est-à-dire aux 1 000 € supplémentaires : 350 € d'impôt en plus."><span>Oui, tout son revenu serait taxé à 35&nbsp;%</span></button>
-      <button type="button" data-v="ok" data-r="Oui, il a tort : seuls les 1 000 € supplémentaires sont taxés à 35 %, soit 350 €. Il gagne 650 € de plus après impôt."><span>Non, il gagne 650&nbsp;€ de plus après impôt</span></button>
+      <button type="button" data-v="non" data-r="Le taux de 35 % s'applique seulement à la part au-dessus de 40 000 €, c'est-à-dire aux 1 000 € en plus. Il paie donc 350 € d'impôt en plus."><span>Oui, tout son revenu serait taxé à 35&nbsp;%</span></button>
+      <button type="button" data-v="ok" data-r="Oui, il a tort : seuls les 1 000 € en plus sont taxés à 35 %, soit 350 €. Il gagne 650 € de plus après impôt."><span>Non, il gagne 650&nbsp;€ de plus après impôt</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -407,8 +407,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. TRANCHES =============== -->
 <section class="bloc" id="idee" data-exercices="30">
   <div class="num">2 · L'idée</div>
-  <h2>Chaque taux ne voit que sa tranche</h2>
-  <p>Le revenu est découpé comme une barre&nbsp;: la première part n'est pas taxée, la deuxième l'est à 15&nbsp;%, la troisième à 35&nbsp;%. Faites varier le revenu.</p>
+  <h2>Chaque tranche a son taux</h2>
+  <p>Le revenu est découpé comme une barre&nbsp;: la première part n'est pas taxée, la deuxième est taxée à 15&nbsp;% et la troisième est taxée à 35&nbsp;%. Faites varier le revenu.</p>
   <div class="scene">
     <div class="curseur"><label for="r-r">Revenu&nbsp;:</label><input id="r-r" type="range" min="5000" max="90000" step="1000" value="55000"><b id="v-r"></b></div>
     <div class="tranches" id="barre"></div>
@@ -416,12 +416,12 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-r" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>La formule</strong>, morceau par morceau&nbsp;:</p>
+    <p><strong>La formule</strong> dépend du revenu&nbsp;:</p>
     <div class="table-defile"><table class="donnees"><thead><tr><th>Revenu <span class="m">R</span></th><th>Impôt <span class="m">I(R)</span></th></tr></thead><tbody>
       <tr><td><span class="m">R\leq12\,000</span></td><td><span class="m">0</span></td></tr>
       <tr><td><span class="m">12\,000&lt;R\leq40\,000</span></td><td><span class="m">0{,}15\,(R-12\,000)</span></td></tr>
       <tr><td><span class="m">R>40\,000</span></td><td><span class="m">4\,200+0{,}35\,(R-40\,000)</span></td></tr></tbody></table></div>
-    <p>Le <span class="m">4\,200</span>, c'est la deuxième tranche pleine&nbsp;: <span class="m">0{,}15\times28\,000</span>. Les morceaux se <strong>raccordent</strong> aux seuils&nbsp;: la courbe de <span class="m">I</span> n'a pas de saut (elle est <em>continue</em>).</p>
+    <p>Le nombre <span class="m">4\,200</span> est l'impôt sur toute la deuxième tranche&nbsp;: <span class="m">0{,}15\times28\,000</span>. Quand on change de tranche, l'impôt ne fait pas de saut&nbsp;: les morceaux de la courbe de <span class="m">I</span> se <strong>rejoignent</strong>. On dit que la fonction est <em>continue</em>.</p>
   </div>
 </section>
 
@@ -429,24 +429,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="seuil" data-exercices="30">
   <div class="num">3 · Effet de seuil</div>
   <h2>Le piège d'un barème «&nbsp;à paliers&nbsp;»</h2>
-  <p>Imaginons un autre barème, où <strong>tout</strong> le revenu est taxé au taux de sa tranche&nbsp;: <span class="m">J(R)=0{,}15R</span> entre 12&nbsp;000 et 40&nbsp;000&nbsp;€, <span class="m">J(R)=0{,}35R</span> au-delà. Comparez les revenus après impôt.</p>
+  <p>Imaginons un autre système&nbsp;: quand on passe dans une nouvelle tranche, <strong>tout</strong> le revenu est taxé au taux de cette tranche. On note <span class="m">J(R)</span> cet impôt&nbsp;: <span class="m">J(R)=0{,}15R</span> entre 12&nbsp;000 et 40&nbsp;000&nbsp;€, <span class="m">J(R)=0{,}35R</span> au-dessus. Comparez ce qu'il reste après l'impôt avec les deux systèmes.</p>
   <div class="scene">
     <svg class="graphe" id="s-svg" role="img" aria-label="Revenu après impôt avec le barème par tranches et avec le barème à paliers"></svg>
     <div class="curseur"><label for="r-s">Revenu&nbsp;:</label><input id="r-s" type="range" min="30000" max="70000" step="500" value="41000"><b id="v-s"></b></div>
     <p class="mesure" id="m-s" aria-live="polite"></p>
   </div>
-  <div class="encadre attention"><p>Avec les paliers, passer de 40&nbsp;000 à 41&nbsp;000&nbsp;€ fait <strong>perdre 7&nbsp;350&nbsp;€</strong> après impôt. Tous les revenus entre 40&nbsp;000 et environ 52&nbsp;308&nbsp;€ rapportent moins que 40&nbsp;000&nbsp;€&nbsp;: <span class="m">0{,}65R&lt;34\,000 \iff R&lt;\dfrac{34\,000}{0{,}65}\approx52\,308</span>. La fonction <span class="m">J</span> fait un <strong>saut</strong> en 40&nbsp;000&nbsp;: c'est ce défaut que l'impôt par tranches évite.</p></div>
+  <div class="encadre attention"><p>Avec le barème à paliers, si on passe de 40&nbsp;000 à 41&nbsp;000&nbsp;€, on <strong>perd 7&nbsp;350&nbsp;€</strong> après impôt. Une personne qui gagne entre 40&nbsp;000 et environ 52&nbsp;308&nbsp;€ garde moins d'argent qu'une personne qui gagne 40&nbsp;000&nbsp;€&nbsp;: <span class="m">0{,}65R&lt;34\,000 \iff R&lt;\dfrac{34\,000}{0{,}65}\approx52\,308</span>. La fonction <span class="m">J</span> fait un <strong>saut</strong> en 40&nbsp;000&nbsp;: l'impôt par tranches n'a pas ce défaut.</p></div>
 </section>
 
 <!-- =============== 4. MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="30">
   <div class="num">4 · La méthode</div>
-  <h2>Calculer, comparer, remonter</h2>
+  <h2>Calculer l'impôt, puis retrouver le revenu</h2>
   <div class="encadre">
     <ul>
       <li><strong>Calculer l'impôt</strong>&nbsp;: découper le revenu en tranches, taxer chaque part à son taux, additionner.</li>
-      <li><strong>Taux marginal</strong>&nbsp;: le taux de la dernière tranche atteinte (celui du dernier euro gagné). <strong>Taux moyen</strong>&nbsp;: <span class="m">\dfrac{I(R)}{R}</span>, plus petit dès qu'on paie de l'impôt.</li>
-      <li><strong>Retrouver le revenu</strong> à partir de l'impôt&nbsp;: comparer l'impôt aux valeurs aux seuils (<span class="m">I(12\,000)=0</span>, <span class="m">I(40\,000)=4\,200</span>) pour trouver la bonne tranche, puis résoudre l'équation affine.</li>
+      <li><strong>Taux marginal</strong>&nbsp;: le taux de la dernière tranche atteinte (celui du dernier euro gagné). <strong>Taux moyen</strong>&nbsp;: <span class="m">\dfrac{I(R)}{R}</span>, l'impôt divisé par le revenu. Dès qu'on paie de l'impôt, le taux moyen est plus petit que le taux marginal.</li>
+      <li><strong>Retrouver le revenu</strong> à partir de l'impôt&nbsp;: trouver d'abord la bonne tranche, en comparant l'impôt payé avec <span class="m">I(12\,000)=0</span> et <span class="m">I(40\,000)=4\,200</span>. Ensuite, résoudre l'équation.</li>
     </ul>
   </div>
 
@@ -454,10 +454,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="scene etapes">
     <div class="etape">
       <div class="qcm">
-        <p class="question">Combien rapporte la tranche à 15&nbsp;%&nbsp;?</p>
+        <p class="question">Combien d'impôt paie-t-on dans la tranche à 15&nbsp;%&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="non" data-r="Seule la part entre 12 000 et 40 000 € est taxée à 15 %, pas tout le revenu."><span class="m">0{,}15\times55\,000=8\,250</span></button>
-          <button type="button" data-v="ok" data-r="Oui : la tranche est pleine, $40\,000-12\,000=28\,000$ €."><span class="m">0{,}15\times28\,000=4\,200</span></button>
+          <button type="button" data-v="ok" data-r="Oui : le revenu dépasse 40 000 €, donc on compte toute la tranche : $40\,000-12\,000=28\,000$ €."><span class="m">0{,}15\times28\,000=4\,200</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -467,9 +467,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Taux moyen d'imposition&nbsp;?</p>
+        <p class="question">Quel est le taux moyen d'imposition&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="35 % est le taux <em>marginal</em> (celui du dernier euro). Le taux moyen divise l'impôt total par le revenu."><span>35&nbsp;%</span></button>
+          <button type="button" data-v="non" data-r="35 % est le taux <em>marginal</em> (celui du dernier euro). Pour le taux moyen, on divise l'impôt total par le revenu."><span>35&nbsp;%</span></button>
           <button type="button" data-v="ok" data-r="Oui : $\dfrac{9\,450}{55\,000}\approx0{,}172$, soit 17,2 %, bien moins que 35 %."><span>environ 17,2&nbsp;%</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -478,15 +478,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
 
-  <h3>Exemple 2 · Remonter au revenu (à vous)</h3>
+  <h3>Exemple 2 · Retrouver le revenu (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Un contribuable a payé 3&nbsp;000&nbsp;€ d'impôt. Quel est son revenu&nbsp;?</p>
+      <p>Une personne a payé 3&nbsp;000&nbsp;€ d'impôt. Quel est son revenu&nbsp;?</p>
       <div class="qcm">
-        <p class="question">Dans quelle tranche se trouve-t-il&nbsp;?</p>
+        <p class="question">Dans quelle tranche se termine son revenu&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : $0<3\,000<4\,200=I(40\,000)$, il est dans la tranche à 15 %."><span>entre 12&nbsp;000 et 40&nbsp;000&nbsp;€</span></button>
-          <button type="button" data-v="non" data-r="Au-delà de 40 000 €, l'impôt dépasse 4 200 €. Ici il n'est que de 3 000 €."><span>au-delà de 40&nbsp;000&nbsp;€</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $0<3\,000<4\,200=I(40\,000)$, son revenu se termine dans la tranche à 15 %."><span>entre 12&nbsp;000 et 40&nbsp;000&nbsp;€</span></button>
+          <button type="button" data-v="non" data-r="Au-delà de 40 000 €, l'impôt est plus grand que 4 200 €. Ici, l'impôt est de 3 000 €."><span>au-delà de 40&nbsp;000&nbsp;€</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -494,7 +494,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="etape">
       <div class="md">0{,}15\,(R-12\,000)=3\,000 \underset{z\mapsto z/0{,}15}{\iff} R-12\,000=20\,000</div>
       <div class="saisie" data-reponse="32000" data-ok="Exact : $R=32\,000$ €. Contrôle : $0{,}15\times20\,000=3\,000$ ✓."
-           data-non="Pas tout à fait : appliquez $z\mapsto z+12\,000$."
+           data-non="Ce n'est pas le bon revenu : appliquez $z\mapsto z+12\,000$ aux deux membres."
            data-aide="$R=20\,000+12\,000$.">
         <p class="question">Revenu <span class="m">R</span> (en euros)&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Revenu</label><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
@@ -505,9 +505,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div data-rappel-equation>
-    <p>Dans la tranche à 35&nbsp;%, l'équation a trois opérations à défaire, dans l'ordre inverse. Pour un impôt de 5&nbsp;950&nbsp;€&nbsp;:</p>
+    <p>Dans la tranche à 35&nbsp;%, il faut enlever trois opérations, en commençant par la dernière. Exemple avec un impôt de 5&nbsp;950&nbsp;€&nbsp;:</p>
     <div class="md">\begin{aligned} & 4\,200+0{,}35\,(R-40\,000)=5\,950 \\ \underset{\fct{z-4\,200}}{\iff}{}& 0{,}35\,(R-40\,000)=1\,750 \\ \underset{\fct{z/0{,}35}}{\iff}{}& R-40\,000=5\,000 \\ \underset{\fct{z+40\,000}}{\iff}{}& R=45\,000 \end{aligned}</div>
-    <p>Diviser par 0,35 avant d'avoir enlevé 4&nbsp;200 obligerait à diviser <strong>aussi</strong> le 4&nbsp;200&nbsp;: tout le membre.</p>
+    <p>Enlevez d'abord 4&nbsp;200. Si vous divisez par 0,35 en premier, il faut diviser tout le membre, donc <strong>aussi</strong> le 4&nbsp;200.</p>
   </div>
 </section>
 
@@ -520,22 +520,22 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="copie">
       <div class="titre">Copie A · Impôt pour un revenu de 50 000 €</div>
       <button type="button" class="ligne" data-r="Juste.">tranche à <span class="m">0\,\% : 0</span> €</button>
-      <button type="button" class="ligne" data-r="Juste : la tranche est pleine.">tranche à <span class="m">15\,\% : 0{,}15\times28\,000=4\,200</span> €</button>
-      <button type="button" class="ligne" data-faux="Le taux de 35 % ne porte que sur la part au-delà de 40 000 € : $0{,}35\times10\,000=3\,500$ €. Impôt total : 7 700 €.">tranche à <span class="m">35\,\% : 0{,}35\times50\,000=17\,500</span> €</button>
+      <button type="button" class="ligne" data-r="Juste : le revenu dépasse 40 000 €, donc on compte toute la tranche.">tranche à <span class="m">15\,\% : 0{,}15\times28\,000=4\,200</span> €</button>
+      <button type="button" class="ligne" data-faux="Le taux de 35 % s'applique seulement à la part au-dessus de 40 000 € : $0{,}35\times10\,000=3\,500$ €. Impôt total : 7 700 €.">tranche à <span class="m">35\,\% : 0{,}35\times50\,000=17\,500</span> €</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Impôt payé 5 950 € : quel revenu ?</div>
       <button type="button" class="ligne" data-faux="$5\,950&gt;4\,200=I(40\,000)$ : on est dans la tranche à 35 %. $4\,200+0{,}35(R-40\,000)=5\,950$ donne $R=45\,000$ €."><span class="m">5\,950&lt;4\,200 :</span> tranche à <span class="m">15\,\%</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">0{,}15\,(R-12\,000)=5\,950</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">R\approx51\,667</span> €</button>
+      <button type="button" class="ligne" data-r="Cette ligne utilise un résultat faux trouvé plus haut. Ce n&#x27;est pas ici que se trouve l&#x27;erreur."><span class="m">0{,}15\,(R-12\,000)=5\,950</span></button>
+      <button type="button" class="ligne" data-r="Cette ligne utilise un résultat faux trouvé plus haut. Ce n&#x27;est pas ici que se trouve l&#x27;erreur."><span class="m">R\approx51\,667</span> €</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · Passer de 40 000 € à 41 000 € : y gagne-t-on ?</div>
+      <div class="titre">Copie C · Passer de 40 000 € à 41 000 € : est-ce qu'on gagne plus ?</div>
       <button type="button" class="ligne" data-r="Juste.">impôt à <span class="m">40\,000</span> € : <span class="m">4\,200</span> €</button>
       <button type="button" class="ligne" data-faux="Seule la part au-delà de 40 000 € est taxée à 35 % : $4\,200+0{,}35\times1\,000=4\,550$ €. On gagne 650 € de plus après impôt.">impôt à <span class="m">41\,000</span> € : <span class="m">0{,}35\times41\,000=14\,350</span> €</button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant.">après impôt : <span class="m">26\,650&lt;35\,800</span> , on perd</button>
+      <button type="button" class="ligne" data-r="Cette ligne utilise un résultat faux trouvé plus haut. Ce n&#x27;est pas ici que se trouve l&#x27;erreur.">après impôt : <span class="m">26\,650&lt;35\,800</span> , on perd</button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -545,7 +545,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="30">
   <div class="num">6 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Toujours avec le barème de cette page&nbsp;: calculer un impôt, retrouver un revenu.</p>
+  <p>Calculez un impôt ou retrouvez un revenu. Utilisez toujours les taux de cette page.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -555,11 +555,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Chaque taux ne s'applique qu'à la part du revenu située dans sa tranche.</li>
+      <li>Chaque taux s'applique seulement à la part du revenu qui est dans sa tranche.</li>
       <li>Taux marginal (dernier euro) <span class="m">\neq</span> taux moyen <span class="m">\dfrac{I(R)}{R}</span>.</li>
-      <li>L'impôt par tranches est continu et le revenu après impôt est croissant&nbsp;: gagner plus fait toujours gagner plus.</li>
-      <li>Un barème à paliers saute aux seuils et crée des effets de seuil.</li>
-      <li>Pour retrouver le revenu&nbsp;: comparer l'impôt aux valeurs aux seuils, puis résoudre une équation affine.</li>
+      <li>L'impôt par tranches est une fonction continue (sans saut). Quand le revenu augmente, le revenu après impôt augmente toujours aussi.</li>
+      <li>Avec un barème à paliers, l'impôt fait un saut quand on change de tranche&nbsp;: c'est un <strong>effet de seuil</strong>. On peut perdre de l'argent en gagnant un peu plus.</li>
+      <li>Pour retrouver le revenu&nbsp;: trouver la bonne tranche avec le montant de l'impôt, puis résoudre une équation.</li>
     </ol>
   </div>
   <div class="suite">
@@ -701,7 +701,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -770,7 +770,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -855,7 +855,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1008,7 +1008,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1053,12 +1053,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1427,9 +1427,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1560,10 +1560,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1756,7 +1756,7 @@ const eur = v => fr(Math.round(v), 0) + NBSP + "€";
     G.point(R, R - I(R), {couleur: "var(--ok)"}); G.point(R, R - J(R), {couleur: "var(--pg)"});
     G.texte(62000, 62000 - I(62000), "par tranches", {couleur: "var(--ok)", ancre: "end", dy: -12}); G.texte(69000, 69000 - J(69000), "à paliers", {couleur: "var(--pg)", ancre: "end", dy: 18});
     $("#v-s").textContent = eur(R);
-    mes.innerHTML = `Revenu ${eur(R)}&nbsp;: après impôt <span class="okc">${eur(R - I(R))}</span> par tranches, <span class="pg">${eur(R - J(R))}</span> à paliers.` +
+    mes.innerHTML = `Avec un revenu de ${eur(R)}, il reste après impôt <span class="okc">${eur(R - I(R))}</span> avec les tranches et <span class="pg">${eur(R - J(R))}</span> avec les paliers.` +
       (R > S2 && R - J(R) < 34000 ? ` Avec les paliers, c'est moins qu'avec 40&nbsp;000&nbsp;€ (34&nbsp;000&nbsp;€ après impôt)&nbsp;!` : "");
   }
   r.addEventListener("input", dessiner); addEventListener("resize", dessiner); dessiner();
@@ -1769,29 +1769,29 @@ const MODELES = [
     const R = 500 * alea(16, 180), t = R <= S1 ? 0 : R <= S2 ? 1 : 2, imp = I(R);
     const noms = ["jusqu'à 12 000 €", "entre 12 000 et 40 000 €", "au-delà de 40 000 €"];
     const ligne = t === 0 ? "I=0" : t === 1 ? `I=0{,}15\\times(${n0(R)}-12\\,000)` : `I=4\\,200+0{,}35\\times(${n0(R)}-40\\,000)`;
-    return { consigne: `Revenu de $${n0(R)}$ €. Combien d'impôt&nbsp;?`, depart: `R=${n0(R)}`, R, reponse: imp, etapes: [
+    return { consigne: `Une personne gagne $${n0(R)}$ € par an. Combien d'impôt paie-t-elle&nbsp;?`, depart: `R=${n0(R)}`, R, reponse: imp, etapes: [
       { question: "dans quelle tranche se termine le revenu&nbsp;?", choix: noms[t], ok: "Oui.", indice: "Comparez le revenu aux seuils 12 000 € et 40 000 €.",
         faux: noms.filter((_, i) => i !== t).map(x => ({choix: x, v: "non", r: "Comparez le revenu aux seuils 12 000 € et 40 000 €."})), ligne: `\\text{dernière tranche : } ${[0, 15, 35][t]}\\,\\%`, lien: "\\quad" },
-      ...(t === 0 ? [] : [{ question: "quelle formule&nbsp;?", choix: `$${ligne}$`, ok: t === 2 ? "Oui : la tranche à 15 % est pleine (4 200 €), puis 35 % sur le reste." : "Oui : 15 % sur la part au-dessus de 12 000 €.", indice: "Chaque taux ne porte que sur la part dans sa tranche.",
+      ...(t === 0 ? [] : [{ question: "quelle formule donne l'impôt&nbsp;?", choix: `$${ligne}$`, ok: t === 2 ? "Oui : on paie 4 200 € pour toute la tranche à 15 %, puis 35 % sur le reste." : "Oui : 15 % sur la part au-dessus de 12 000 €.", indice: "Chaque taux s'applique seulement à la part qui est dans sa tranche.",
         faux: [{choix: `$I=${t === 2 ? "0{,}35" : "0{,}15"}\\times${n0(R)}$`, v: "non", r: "Le taux ne s'applique pas à tout le revenu, seulement à la part dans sa tranche."}], ligne, lien: "\\quad" }])],
-      finale: t === 0 ? {lien: "\\quad", ligne: "I=0"} : {lien: "=", ligne: n0(imp)}, question: "Dernière étape : l'impôt (en euros)&nbsp;?", aideFinale: t === 0 ? "Dans cette tranche, le taux est de 0 %." : "Faites le calcul de la formule choisie.",
+      finale: t === 0 ? {lien: "\\quad", ligne: "I=0"} : {lien: "=", ligne: n0(imp)}, question: "Dernière étape : combien vaut l'impôt (en euros)&nbsp;?", aideFinale: t === 0 ? "Dans cette tranche, le taux est de 0 %." : "Faites le calcul de la formule choisie.",
       retourFaux: v => proches(v, J(R)) && t > 0 ? "Vous avez taxé tout le revenu au taux de sa tranche : ce n'est pas un impôt par tranches." : "Ce n'est pas le bon montant.",
       verif: `$I=${n0(imp)}$ €, taux moyen $${nt(Math.round(imp / R * 1000) / 10)}\\,\\%$.` };
   }},
   { nom: "retrouver le revenu", tirer() {
     const haut = Math.random() < .5, R = haut ? 500 * alea(81, 180) : 500 * alea(25, 79), imp = I(R);
     const eq = haut ? `4\\,200+0{,}35\\,(R-40\\,000)=${n0(imp)}` : `0{,}15\\,(R-12\\,000)=${n0(imp)}`;
-    return { consigne: `Impôt payé : $${n0(imp)}$ €. Quel est le revenu&nbsp;?`, depart: `I(R)=${n0(imp)}`, R, reponse: R, cache: "R=\\inc{?}", inconnue: "R", etapes: [
+    return { consigne: `Une personne a payé $${n0(imp)}$ € d'impôt. Quel est son revenu&nbsp;?`, depart: `I(R)=${n0(imp)}`, R, reponse: R, cache: "R=\\inc{?}", inconnue: "R", etapes: [
       { question: "dans quelle tranche&nbsp;?", choix: haut ? "au-delà de 40 000 €" : "entre 12 000 et 40 000 €", ok: `Oui : $${n0(imp)}${haut ? ">" : "<"}4\\,200=I(40\\,000)$.`, indice: "Comparez l'impôt à $I(40\\,000)=4\\,200$.",
-        faux: [{choix: haut ? "entre 12 000 et 40 000 €" : "au-delà de 40 000 €", v: "non", r: `L'impôt maximal de la tranche à 15 % est 4 200 € ; ici $${n0(imp)}$ €.`}], ligne: eq },
-      { question: "quelle fonction appliquer d'abord&nbsp;?", choix: haut ? "$\\fct{z-4\\,200}$" : "$\\fct{z/0{,}15}$", ok: "Oui.", indice: "Défaites la dernière opération.",
-        faux: [{choix: haut ? "$\\fct{z/0{,}35}$" : "$\\fct{z-12\\,000}$", v: haut ? "bof" : "non", r: haut ? "Possible, mais il faudrait diviser tout le membre : enlevez d'abord 4 200." : "Le 12 000 est dans la parenthèse : on défait d'abord la multiplication par 0,15."}],
+        faux: [{choix: haut ? "entre 12 000 et 40 000 €" : "au-delà de 40 000 €", v: "non", r: `Jusqu'à 40 000 € de revenu, on paie au maximum 4 200 € d'impôt. Ici, l'impôt est de $${n0(imp)}$ €.`}], ligne: eq },
+      { question: "quelle fonction appliquer d'abord&nbsp;?", choix: haut ? "$\\fct{z-4\\,200}$" : "$\\fct{z/0{,}15}$", ok: "Oui.", indice: "Commencez par enlever la dernière opération.",
+        faux: [{choix: haut ? "$\\fct{z/0{,}35}$" : "$\\fct{z-12\\,000}$", v: haut ? "bof" : "non", r: haut ? "C'est possible, mais il faut alors diviser tout le membre. Enlevez plutôt 4 200 en premier." : "Le 12 000 est dans la parenthèse : il faut d'abord enlever la multiplication par 0,15."}],
         ligne: haut ? `0{,}35\\,(R-40\\,000)=${n0(imp - 4200)}` : `R-12\\,000=${n0(imp / .15)}`, note: haut ? "\\fct{z-4\\,200}" : "\\fct{z/0{,}15}" },
-      ...(haut ? [{ question: "et ensuite&nbsp;?", choix: "$\\fct{z/0{,}35}$", ok: "Oui.", indice: "Défaites la multiplication par 0,35.",
+      ...(haut ? [{ question: "et ensuite&nbsp;?", choix: "$\\fct{z/0{,}35}$", ok: "Oui.", indice: "Il faut enlever la multiplication par 0,35.",
         faux: [{choix: "$\\fct{z-0{,}35}$", v: "non", r: "0,35 multiplie la parenthèse : on divise."}], ligne: `R-40\\,000=${n0((imp - 4200) / .35)}`, note: "\\fct{z/0{,}35}" }] : []),
       { question: "et enfin&nbsp;?", choix: haut ? "$\\fct{z+40\\,000}$" : "$\\fct{z+12\\,000}$", ok: "Oui.", indice: "Défaites la soustraction.",
-        faux: [{choix: haut ? "$\\fct{z-40\\,000}$" : "$\\fct{z-12\\,000}$", v: "non", r: "Elle refait l'opération au lieu de la défaire."}], ligne: `R=${n0(R)}`, note: haut ? "\\fct{z+40\\,000}" : "\\fct{z+12\\,000}" }],
-      question: "Dernière étape : le revenu (en euros)&nbsp;?", aideFinale: "Terminez le calcul.", verif: `Contrôle : $I(${n0(R)})=${n0(imp)}$ ✓` };
+        faux: [{choix: haut ? "$\\fct{z-40\\,000}$" : "$\\fct{z-12\\,000}$", v: "non", r: "Vous refaites la même opération. Il faut faire l'opération inverse."}], ligne: `R=${n0(R)}`, note: haut ? "\\fct{z+40\\,000}" : "\\fct{z+12\\,000}" }],
+      question: "Dernière étape : combien vaut le revenu (en euros)&nbsp;?", aideFinale: "Terminez le calcul.", verif: `Contrôle : $I(${n0(R)})=${n0(imp)}$ ✓` };
   }},
 ];
 function tirerExo() { const M = choisir(MODELES), e = M.tirer(); e.nom = M.nom; return e; }
@@ -1804,40 +1804,40 @@ const mQ = v => milliers(nt(v)); // nombre en TeX avec espaces fines
 const QCM = [
   () => { const R = 12000 + 1000 * alea(2, 27), I = impotQ(R);
     return qValeur({enonce: `Avec le barème de la page, quel est l'impôt pour un revenu de ${fr(R)}&nbsp;€&nbsp;?`, juste: I, calcul: arrondi(0.15 * (R - 12000)), unite: "&nbsp;€",
-      faux: [{v: 0.15 * R, r: "Les 12 000 premiers euros ne sont pas taxés : 15 % ne porte que sur la part au-delà."}, {v: 4200, r: `La tranche à 15 % n'est pas pleine : on taxe $${mQ(R)}-12\\,000=${mQ(R - 12000)}$ €.`}, {v: 0.35 * (R - 12000), r: `${fr(R)} € est sous 40 000 € : le taux est 15 %.`}],
+      faux: [{v: 0.15 * R, r: "Les 12 000 premiers euros ne sont pas taxés : on applique 15 % seulement à la part au-dessus."}, {v: 4200, r: `Le revenu ne va pas jusqu'au bout de la tranche à 15 % : on taxe seulement $${mQ(R)}-12\\,000=${mQ(R - 12000)}$ €.`}, {v: 0.35 * (R - 12000), r: `${fr(R)} €, c'est moins que 40 000 € : le taux est 15 %.`}],
       corr: `<p>$I=0{,}15\\times(${mQ(R)}-12\\,000)=0{,}15\\times${mQ(R - 12000)}=${mQ(I)}$ €.</p>`}); },
   () => { const R = 40000 + 1000 * alea(2, 40), I = impotQ(R);
     return qValeur({enonce: `Avec le barème de la page, quel est l'impôt pour un revenu de ${fr(R)}&nbsp;€&nbsp;?`, juste: I, calcul: 0.15 * 28000 + 0.35 * (R - 40000), unite: "&nbsp;€",
-      faux: [{v: 0.35 * R, r: "Le taux de 35 % ne porte que sur la part au-delà de 40 000 €."}, {v: 0.35 * (R - 40000), r: "Il faut ajouter les 4 200 € de la tranche à 15 % (pleine)."}, {v: 0.15 * 28000 + 0.35 * R, r: "35 % seulement sur la part au-delà de 40 000 €."}],
+      faux: [{v: 0.35 * R, r: "Le taux de 35 % s'applique seulement à la part au-dessus de 40 000 €."}, {v: 0.35 * (R - 40000), r: "Il faut ajouter les 4 200 € payés pour toute la tranche à 15 %."}, {v: 0.15 * 28000 + 0.35 * R, r: "On applique 35 % seulement à la part au-dessus de 40 000 €."}],
       corr: `<p>$I=0+0{,}15\\times28\\,000+0{,}35\\times(${mQ(R)}-40\\,000)=4\\,200+${mQ(0.35 * (R - 40000))}=${mQ(I)}$ €.</p>`}); },
   () => { const R = choisir([8000, 10000, 20000, 30000, 38000, 45000, 60000, 80000]), tm = R <= 12000 ? 0 : R <= 40000 ? 15 : 35, moy = impotQ(R) / R * 100;
     return { enonce: `Pour un revenu de ${fr(R)}&nbsp;€, quel est le <strong>taux marginal</strong> (le taux du dernier euro gagné)&nbsp;?`,
       choix: [0, 15, 35].map(t => ({t: `${t}&nbsp;%`, ok: t === tm, r: "Regardez dans quelle tranche se trouve le dernier euro."})),
-      corr: `<p>${fr(R)} € est dans la tranche à ${tm} % : le dernier euro gagné est taxé à ${tm} %. Le taux moyen, lui, vaut ${moy ? "environ " + fr(Math.round(moy * 10) / 10) : "0"} %.</p>` }; },
+      corr: `<p>${fr(R)} € est dans la tranche à ${tm} % : le dernier euro gagné est taxé à ${tm} %. Le taux moyen vaut ${moy ? "environ " + fr(Math.round(moy * 10) / 10) : "0"} %.</p>` }; },
   () => { const R = 40000 + 5000 * alea(1, 12), I = impotQ(R), m = I / R * 100;
     return { enonce: `Pour un revenu de ${fr(R)}&nbsp;€, l'impôt est de ${fr(I)}&nbsp;€. Quel est le taux <strong>moyen</strong> d'imposition&nbsp;?`,
       choix: [{t: `environ ${fr(Math.round(m * 10) / 10)}&nbsp;%`, ok: true}, {t: "environ 35,0&nbsp;%", r: "35 % est le taux marginal, celui du dernier euro."}, {t: "environ 15,0&nbsp;%", r: "Le taux moyen est $\\frac{I}{R}$."}],
       corr: `<p>Taux moyen $=\\frac{${mQ(I)}}{${mQ(R)}}\\approx${nt(Math.round(m * 10) / 1000)}$, soit environ ${fr(Math.round(m * 10) / 10)} %, bien moins que 35 %.</p>`,
       controle: () => Math.abs(Math.round(m * 10) / 10 - 15) > .05 && Math.abs(Math.round(m * 10) / 10 - 35) > .05 ? [] : ["valeur ambiguë"] }; },
   () => { const k = alea(2, 27), R = 12000 + 1000 * k, I = 150 * k;
-    return qValeur({enonce: `Un contribuable a payé ${fr(I)}&nbsp;€ d'impôt (barème de la page). Quel est son revenu&nbsp;?`, juste: R, calcul: I / 0.15 + 12000, unite: "&nbsp;€",
-      faux: [{v: I / 0.15, r: "On a oublié d'ajouter les 12 000 € de la première tranche : $z\\mapsto z+12\\,000$."}, {v: I / 0.15 - 12000, r: `On défait $-12\\,000$ en <strong>ajoutant</strong> 12 000 aux deux membres.`}, {v: 40000 + I / 0.35, r: `$${mQ(I)}<4\\,200=I(40\\,000)$ : on est dans la tranche à 15 %.`}],
+    return qValeur({enonce: `Avec le barème de la page, une personne a payé ${fr(I)}&nbsp;€ d'impôt. Quel est son revenu&nbsp;?`, juste: R, calcul: I / 0.15 + 12000, unite: "&nbsp;€",
+      faux: [{v: I / 0.15, r: "Il faut encore ajouter les 12 000 € de la première tranche : $z\\mapsto z+12\\,000$."}, {v: I / 0.15 - 12000, r: `Pour enlever $-12\\,000$, on <strong>ajoute</strong> 12 000 aux deux membres.`}, {v: 40000 + I / 0.35, r: `$${mQ(I)}<4\\,200=I(40\\,000)$ : on est dans la tranche à 15 %.`}],
       corr: `$$\\begin{aligned} & 0{,}15\\,(R-12\\,000)=${mQ(I)} \\\\ \\underset{\\fct{z/0{,}15}}{\\iff}{}& R-12\\,000=${mQ(I / 0.15)} \\\\ \\underset{\\fct{z+12\\,000}}{\\iff}{}& R=${mQ(R)} \\end{aligned}$$`}); },
   () => { const k = alea(1, 40), R = 40000 + 1000 * k, I = 4200 + 350 * k;
-    return qValeur({enonce: `Un contribuable a payé ${fr(I)}&nbsp;€ d'impôt (barème de la page). Quel est son revenu&nbsp;?`, juste: R, calcul: 40000 + (I - 4200) / 0.35, unite: "&nbsp;€",
-      faux: [{v: 12000 + I / 0.15, r: `$${mQ(I)}>4\\,200=I(40\\,000)$ : on est dans la tranche à 35 %.`}, {v: 40000 + I / 0.35, r: "On enlève d'abord les 4 200 € aux deux membres, puis on divise par 0,35."}, {v: 40000 + I / 0.35 - 4200, r: "Diviser par 0,35 doit porter sur <strong>tout</strong> le membre : enlevez d'abord 4 200."}],
+    return qValeur({enonce: `Avec le barème de la page, une personne a payé ${fr(I)}&nbsp;€ d'impôt. Quel est son revenu&nbsp;?`, juste: R, calcul: 40000 + (I - 4200) / 0.35, unite: "&nbsp;€",
+      faux: [{v: 12000 + I / 0.15, r: `$${mQ(I)}>4\\,200=I(40\\,000)$ : on est dans la tranche à 35 %.`}, {v: 40000 + I / 0.35, r: "On enlève d'abord les 4 200 € aux deux membres, puis on divise par 0,35."}, {v: 40000 + I / 0.35 - 4200, r: "Quand on divise par 0,35, on divise <strong>tout</strong> le membre. Il faut donc enlever 4 200 avant."}],
       corr: `$$\\begin{aligned} & 4\\,200+0{,}35\\,(R-40\\,000)=${mQ(I)} \\\\ \\underset{\\fct{z-4\\,200}}{\\iff}{}& 0{,}35\\,(R-40\\,000)=${mQ(I - 4200)} \\\\ \\underset{\\fct{z/0{,}35}}{\\iff}{}& R-40\\,000=${mQ(R - 40000)} \\\\ \\underset{\\fct{z+40\\,000}}{\\iff}{}& R=${mQ(R)} \\end{aligned}$$`}); },
   () => { const a = 1000 * alea(1, 10), R0 = 40000;
     return qValeur({enonce: `Un salarié gagne 40&nbsp;000&nbsp;€. Avec une augmentation de ${fr(a)}&nbsp;€, de combien augmente son revenu <strong>après impôt</strong>&nbsp;?`, juste: 0.65 * a, calcul: (R0 + a - impotQ(R0 + a)) - (R0 - impotQ(R0)), unite: "&nbsp;€",
-      faux: [{v: (R0 + a) * 0.65 - (R0 - 4200), r: "Le taux de 35 % ne s'applique pas à tout le revenu : seulement aux euros au-delà de 40 000."}, {v: 0.35 * a, r: "C'est l'impôt supplémentaire, pas le gain."}, {v: a, r: "Les euros supplémentaires sont taxés à 35 %."}],
-      corr: `<p>Seuls les ${fr(a)} € supplémentaires sont taxés à 35 % : impôt en plus $0{,}35\\times${mQ(a)}=${mQ(0.35 * a)}$ €, gain net $${mQ(0.65 * a)}$ €.</p>`}); },
+      faux: [{v: (R0 + a) * 0.65 - (R0 - 4200), r: "Le taux de 35 % ne s'applique pas à tout le revenu. Il s'applique seulement aux euros au-dessus de 40 000."}, {v: 0.35 * a, r: "C'est l'impôt en plus. On demande ce que le salarié gagne en plus après l'impôt."}, {v: a, r: "Il y a un impôt de 35 % sur les euros en plus."}],
+      corr: `<p>Seuls les ${fr(a)} € en plus sont taxés à 35 %. L'impôt augmente de $0{,}35\\times${mQ(a)}=${mQ(0.35 * a)}$ €. Le salarié gagne donc en plus, après impôt, $${mQ(0.65 * a)}$ €.</p>`}); },
   () => { const k = alea(2, 30), I = 4200 + 350 * k;
-    return { enonce: `On résout $4\\,200+0{,}35\\,(R-40\\,000)=${mQ(I)}$. Quelle première ligne est juste&nbsp;?`,
+    return { enonce: `On veut résoudre $4\\,200+0{,}35\\,(R-40\\,000)=${mQ(I)}$. Quelle ligne peut-on écrire ensuite&nbsp;?`,
       choix: [{t: `$\\iff 0{,}35\\,(R-40\\,000)=${mQ(I - 4200)}\\quad(\\fct{z-4\\,200})$`, ok: true},
         {t: `$\\iff 0{,}35\\,(R-40\\,000)=${mQ(I + 4200)}\\quad(\\fct{z-4\\,200})$`, r: "À droite, on a ajouté 4 200 au lieu de l'enlever."},
-        {t: `$\\iff 4\\,200+R-40\\,000=${mQ(I / 0.35)}\\quad(\\fct{z/0{,}35})$`, r: "En divisant par 0,35, il faut diviser <strong>tout</strong> le membre, le 4 200 compris."},
-        {t: `$\\iff 0{,}35R-40\\,000=${mQ(I - 4200)}\\quad(\\fct{z-4\\,200})$`, r: "$0{,}35$ multiplie toute la parenthèse : $0{,}35\\times40\\,000$ aussi."}],
-      corr: `<p>On défait d'abord la dernière opération, $+4\\,200$, des <strong>deux</strong> côtés. Puis $\\fct{z/0{,}35}$ et $\\fct{z+40\\,000}$ : $R=${mQ(40000 + 1000 * k)}$ €.</p>`,
+        {t: `$\\iff 4\\,200+R-40\\,000=${mQ(I / 0.35)}\\quad(\\fct{z/0{,}35})$`, r: "En divisant par 0,35, il faut diviser <strong>tout</strong> le membre, donc aussi le 4 200."},
+        {t: `$\\iff 0{,}35R-40\\,000=${mQ(I - 4200)}\\quad(\\fct{z-4\\,200})$`, r: "$0{,}35$ multiplie toute la parenthèse : il faut donc aussi calculer $0{,}35\\times40\\,000$."}],
+      corr: `<p>On enlève d'abord $4\\,200$ des <strong>deux</strong> côtés. Ensuite on applique $\\fct{z/0{,}35}$ et $\\fct{z+40\\,000}$ : $R=${mQ(40000 + 1000 * k)}$ €.</p>`,
       controle: () => egaux(impotQ(40000 + 1000 * k), I) ? [] : ["faux"] }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});

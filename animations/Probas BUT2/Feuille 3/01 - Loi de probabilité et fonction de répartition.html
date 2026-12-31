@@ -427,19 +427,20 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 1 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Loi de probabilité et fonction de répartition</h1>
-  <p class="chapeau">Une variable aléatoire associe un nombre à chaque issue&nbsp;: un gain, un nombre de ventes, un nombre de retours. Sa loi dit quelles valeurs elle prend, et avec quelles probabilités.</p>
+  <p class="chapeau">Une variable aléatoire est un nombre qui dépend du hasard. C'est par exemple un gain, un nombre de ventes ou un nombre d'articles retournés. Sa loi indique toutes les valeurs possibles et la probabilité de chaque valeur.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Combien de ventes demain&nbsp;?</h2>
-<p>Un commercial peut signer 0, 1, 2 ou 3 contrats dans la journée, avec les probabilités 0,2&nbsp;; 0,4&nbsp;; 0,3 et 0,1.</p>
+<p>Un commercial peut signer 0, 1, 2 ou 3 contrats dans la journée. Voici la probabilité de chaque résultat.</p>
+<div class="table-defile"><table class="loi"><tbody><tr><th>Nombre de contrats</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>Probabilité</th><td>0,2</td><td>0,4</td><td>0,3</td><td>0,1</td></tr></tbody></table></div>
 <div class="qcm">
-  <p class="question">Quelle est la probabilité qu'il en signe <strong>au moins 2</strong>&nbsp;?</p>
+  <p class="question">Quelle est la probabilité qu'il signe <strong>au moins 2</strong> contrats&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="C&#x27;est la probabilité d&#x27;en signer &lt;strong&gt;exactement&lt;/strong&gt; 2."><span>0,3</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la probabilité de signer &lt;strong&gt;exactement&lt;/strong&gt; 2 contrats."><span>0,3</span></button>
     <button type="button" data-v="ok" data-r="Oui&nbsp;: $0{,}3+0{,}1\text{.}$ «&nbsp;Au moins 2&nbsp;», c&#x27;est 2 ou 3."><span>0,4</span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est la probabilité d&#x27;en signer &lt;strong&gt;au plus&lt;/strong&gt; 2."><span>0,9</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la probabilité de signer &lt;strong&gt;au plus&lt;/strong&gt; 2 contrats (0, 1 ou 2)."><span>0,9</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +448,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="3 (question 1)">
 <div class="num">2 · L'idée</div>
-<h2>Des bâtons à l'escalier</h2>
-<p>Le premier graphique donne <span class="m">\P(X=x)\text{.}</span> Le second cumule&nbsp;: <span class="m">F(x)=\P(X\le x)\text{.}</span> Déplacez <span class="m">x\text{,}</span> y compris entre deux valeurs.</p>
+<h2>On additionne les probabilités au fur et à mesure</h2>
+<p><span class="m">X</span> est le nombre de contrats signés. Le premier graphique montre la probabilité de chaque valeur&nbsp;: <span class="m">\P(X=x)\text{.}</span> Le second graphique montre la probabilité d'avoir <span class="m">x</span> ou moins&nbsp;: <span class="m">F(x)=\P(X\le x)\text{.}</span> Déplacez le curseur pour changer <span class="m">x\text{.}</span> Essayez aussi entre deux valeurs, par exemple 1,5.</p>
 <div class="scene">
 <svg class="graphe" id="g-bat" role="img" aria-label="Diagramme en bâtons de la loi"></svg>
 <svg class="graphe" id="g-esc" role="img" aria-label="Fonction de répartition en escalier"></svg>
@@ -456,11 +457,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="mesure" id="m-esc" aria-live="polite"></div>
 </div>
 <div class="encadre cle">
-<p><strong>Loi de <span class="m">X</span></strong>&nbsp;: toutes les valeurs possibles, avec leurs probabilités. Leur somme vaut 1.</p>
-<p><strong>Fonction de répartition</strong>&nbsp;: <span class="m">F(x)=\P(X\le x)\text{.}</span> Elle va de 0 à 1 et ne descend jamais. En chaque valeur <span class="m">x_i\text{,}</span> elle monte de <span class="m">\P(X=x_i)\text{.}</span></p>
+<p><strong>Loi de <span class="m">X</span></strong>&nbsp;: ce sont toutes les valeurs possibles, avec leurs probabilités. La somme de ces probabilités est égale à 1.</p>
+<p><strong>Fonction de répartition</strong>&nbsp;: <span class="m">F(x)=\P(X\le x)\text{.}</span> Elle va de 0 à 1 et ne descend jamais. Quand on arrive à une valeur possible <span class="m">x_i\text{,}</span> elle monte de <span class="m">\P(X=x_i)\text{.}</span></p>
 </div>
 <div class="encadre">
-<p><strong>Lire avec <span class="m">F</span></strong></p>
+<p><strong>Calculer une probabilité avec <span class="m">F</span></strong></p>
 <div class="md">\P(X&gt;a)=1-F(a)</div>
 <div class="md">\P(a&lt;X\le b)=F(b)-F(a)</div>
 </div>
@@ -468,25 +469,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="methode" data-exercices="1 (questions 1 à 3)">
 <div class="num">3 · La méthode</div>
-<h2>Un tableau, une somme égale à 1</h2>
+<h2>Faire un tableau et vérifier que la somme est 1</h2>
 <div class="encadre">
 <ol>
-<li>Lister toutes les valeurs possibles de <span class="m">X\text{.}</span></li>
-<li>Calculer la probabilité de chacune (dénombrement, arbre, formule donnée).</li>
-<li>Vérifier que la somme vaut 1. S'il y a une constante inconnue, c'est cette égalité qui la donne.</li>
-<li>Traduire la question en liste de valeurs&nbsp;: «&nbsp;plus de 2&nbsp;» donne 3, 4…&nbsp;; «&nbsp;au moins 2&nbsp;» donne 2, 3, 4…</li>
+<li>Écrire toutes les valeurs possibles de <span class="m">X\text{.}</span></li>
+<li>Calculer la probabilité de chaque valeur (avec un dénombrement, un arbre ou la formule de l'énoncé).</li>
+<li>Vérifier que la somme des probabilités est égale à 1. S'il y a une constante inconnue, on la trouve avec cette égalité.</li>
+<li>Chercher les valeurs dont parle la question. «&nbsp;Plus de 2&nbsp;», c'est 3, 4… «&nbsp;Au moins 2&nbsp;», c'est 2, 3, 4…</li>
 </ol>
 </div>
-<h3>Exemple 1 · Une constante à trouver (guidé)</h3>
+<h3>Exemple 1 · Trouver une constante (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
 <p><span class="m">X</span> prend les valeurs 1, 2, 3 et 4, avec <span class="m">\P(X=k)=c\,k\text{.}</span> On cherche <span class="m">c\text{.}</span></p>
 <div class="qcm">
   <p class="question">Quelle égalité permet de trouver <span class="m">c</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: la somme des probabilités vaut 1."><span><span class="m">c+2c+3c+4c=1</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: la somme des probabilités est égale à 1."><span><span class="m">c+2c+3c+4c=1</span></span></button>
     <button type="button" data-v="non" data-r="Les 4 valeurs n&#x27;ont pas la même probabilité."><span><span class="m">c=\frac14\text{,}</span> car il y a 4 valeurs</span></button>
-    <button type="button" data-v="non" data-r="Une somme de probabilités vaut 1."><span><span class="m">c+2c+3c+4c=10</span></span></button>
+    <button type="button" data-v="non" data-r="La somme des probabilités est égale à 1, pas à 10."><span><span class="m">c+2c+3c+4c=10</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -497,11 +498,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div data-rappel-equation><p>Ici, <span class="m">10c=1</span>&nbsp;: on divise les <strong>deux</strong> membres par 10, et on obtient <span class="m">c=0{,}1\text{.}</span></p></div>
 </div>
 <div class="etape">
-<p>La loi complète, et le cumul&nbsp;:</p>
+<p>On remplace <span class="m">c</span> par 0,1. On calcule aussi <span class="m">F(x)</span>&nbsp;: on additionne les probabilités au fur et à mesure.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><th>P(X = x)</th><td>0,1</td><td>0,2</td><td>0,3</td><td>0,4</td></tr><tr><th>F(x)</th><td>0,1</td><td>0,3</td><td>0,6</td><td>1</td></tr></tbody></table></div>
 </div>
 <div class="etape">
-<p>Une fois <span class="m">F</span> connue, tout s'en déduit&nbsp;:</p>
+<p>Avec <span class="m">F\text{,}</span> on peut calculer d'autres probabilités&nbsp;:</p>
 <div class="md">\P(X&gt;2)=1-F(2)=0{,}7</div>
 <div class="md">\P(1&lt;X\le3)=F(3)-F(1)=0{,}5</div>
 </div>
@@ -510,22 +511,22 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h3>Exemple 2 · Construire une loi (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Deux clients entrent dans une boutique. Chacun achète avec la probabilité 0,4, indépendamment de l'autre. <span class="m">X</span> est le nombre d'acheteurs&nbsp;: 0, 1 ou 2.</p>
-<div class="saisie" data-reponse="0.36" data-ok="Exact&nbsp;: $0{,}6\times0{,}6=0{,}36\text{.}$" data-non="Aucun des deux n&#x27;achète." data-aide="$0{,}6\times0{,}6\text{.}$">
+<p>Deux clients entrent dans une boutique. Chaque client a une probabilité 0,4 d'acheter quelque chose. Les deux clients sont indépendants. <span class="m">X</span> est le nombre de clients qui achètent&nbsp;: 0, 1 ou 2.</p>
+<div class="saisie" data-reponse="0.36" data-ok="Exact&nbsp;: $0{,}6\times0{,}6=0{,}36\text{.}$" data-non="$X=0$ veut dire que le premier client n&#x27;achète pas, et le second non plus." data-aide="$0{,}6\times0{,}6\text{.}$">
   <p class="question">Que vaut <span class="m">\P(X=0)</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.48" data-ok="Exact&nbsp;: $2\times0{,}4\times0{,}6=0{,}48\text{.}$" data-non="Un seul des deux achète&nbsp;: le premier ou le second." data-aide="$0{,}4\times0{,}6+0{,}6\times0{,}4\text{.}$">
+<div class="saisie" data-reponse="0.48" data-ok="Exact&nbsp;: $2\times0{,}4\times0{,}6=0{,}48\text{.}$" data-non="Un seul des deux clients achète. Il y a deux cas&nbsp;: c&#x27;est le premier ou c&#x27;est le second." data-aide="$0{,}4\times0{,}6+0{,}6\times0{,}4\text{.}$">
   <p class="question">Que vaut <span class="m">\P(X=1)</span>&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.84" data-ok="Exact&nbsp;: $0{,}36+0{,}48=0{,}84\text{.}$ Contrôle&nbsp;: $1-0{,}4^2=0{,}84\text{.}$" data-non="$F(1)=\P(X\le1)\text{.}$" data-aide="$0{,}36+0{,}48\text{.}$">
+<div class="saisie" data-reponse="0.84" data-ok="Exact&nbsp;: $0{,}36+0{,}48=0{,}84\text{.}$ On peut vérifier&nbsp;: $1-0{,}4^2=0{,}84\text{.}$" data-non="$F(1)=\P(X\le1)$&nbsp;: c&#x27;est la probabilité d&#x27;avoir 0 ou 1 client qui achète." data-aide="$0{,}36+0{,}48\text{.}$">
   <p class="question">Que vaut <span class="m">F(1)</span>&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -542,14 +543,14 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="copies">
 <div class="copie">
   <div class="titre">Copie A · Loi&nbsp;: <span class="m">\P(X=0)=0{,}3\text{,}</span> <span class="m">\P(X=1)=0{,}5\text{,}</span> <span class="m">\P(X=2)=0{,}2</span></div>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: c&#x27;est bien une loi."><span class="m">0{,}3+0{,}5+0{,}2=1</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: la somme des probabilités est bien égale à 1."><span class="m">0{,}3+0{,}5+0{,}2=1</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $0{,}3+0{,}5\text{.}$"><span class="m">F(1)=0{,}8</span></button>
-  <button type="button" class="ligne" data-faux="$1-F(1)$ donne $\P(X&gt;1)\text{.}$ $\P(X\ge1)=1-F(0)=0{,}7\text{.}$"><span class="m">\P(X\ge1)=1-F(1)=0{,}2</span></button>
+  <button type="button" class="ligne" data-faux="$1-F(1)$ est égal à $\P(X&gt;1)\text{.}$ Ici, il faut aussi compter la valeur 1&nbsp;: $\P(X\ge1)=1-F(0)=0{,}7\text{.}$"><span class="m">\P(X\ge1)=1-F(1)=0{,}2</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Même loi, au point <span class="m">x=1{,}5</span></div>
-  <button type="button" class="ligne" data-faux="$\P(X=1{,}5)=0\text{,}$ mais $F(1{,}5)=\P(X\le1{,}5)=\P(X=0)+\P(X=1)=0{,}8\text{.}$"><span class="m">F(1{,}5)=0\text{,}</span> car <span class="m">X</span> ne prend pas la valeur 1,5</button>
+  <div class="titre">Copie B · Avec la même loi, on calcule des probabilités pour <span class="m">x=1{,}5</span></div>
+  <button type="button" class="ligne" data-faux="C&#x27;est $\P(X=1{,}5)$ qui est égal à 0. $F(1{,}5)$ compte toutes les valeurs plus petites que 1,5&nbsp;: $F(1{,}5)=\P(X\le1{,}5)=\P(X=0)+\P(X=1)=0{,}8\text{.}$"><span class="m">F(1{,}5)=0\text{,}</span> car <span class="m">X</span> ne prend pas la valeur 1,5</button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X=1{,}5)=0</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $X$ ne dépasse jamais 2."><span class="m">F(2)=1</span></button>
   <p class="retour" aria-live="polite"></p>
@@ -557,8 +558,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="copie">
   <div class="titre">Copie C · <span class="m">\P(X=k)=c\,k^2</span> pour <span class="m">k=1,2,3</span></div>
   <button type="button" class="ligne" data-r="Juste.">Les probabilités sont <span class="m">c\text{,}</span> <span class="m">4c</span> et <span class="m">9c</span></button>
-  <button type="button" class="ligne" data-faux="La somme vaut 1&nbsp;: $14c=1\text{,}$ donc $c=\frac{1}{14}\text{.}$"><span class="m">c=\frac13\text{,}</span> car il y a trois valeurs</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: $\P(X=3)=9c\text{.}$">La plus probable des trois valeurs est 3</button>
+  <button type="button" class="ligne" data-faux="Les trois probabilités ne sont pas égales. Leur somme est égale à 1&nbsp;: $14c=1\text{,}$ donc $c=\frac{1}{14}\text{.}$"><span class="m">c=\frac13\text{,}</span> car il y a trois valeurs</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $\P(X=3)=9c\text{,}$ c&#x27;est la plus grande des trois probabilités.">La valeur la plus probable est 3</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -567,7 +568,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="1 et 3 (premières questions)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une loi donnée par une constante, ou à compléter&nbsp;: trouvez, cumulez, concluez.</p>
+<p>Il manque une probabilité ou une constante dans la loi. Trouvez-la, puis calculez la probabilité demandée.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -576,8 +577,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>La loi&nbsp;: toutes les valeurs, avec leurs probabilités, de somme 1.</li>
-<li><span class="m">F(x)=\P(X\le x)</span>&nbsp;: on cumule. <span class="m">F</span> existe aussi entre deux valeurs.</li>
+<li>La loi, c'est toutes les valeurs possibles avec leurs probabilités. La somme des probabilités est égale à 1.</li>
+<li><span class="m">F(x)=\P(X\le x)</span>&nbsp;: on additionne les probabilités de toutes les valeurs jusqu'à <span class="m">x\text{.}</span> On peut aussi calculer <span class="m">F(x)</span> quand <span class="m">x</span> est entre deux valeurs.</li>
 <li><span class="m">\P(X&gt;a)=1-F(a)</span> et <span class="m">\P(a&lt;X\le b)=F(b)-F(a)\text{.}</span></li>
 <li>«&nbsp;Au moins 2&nbsp;» contient 2, «&nbsp;plus de 2&nbsp;» ne le contient pas.</li>
 </ol>
@@ -720,7 +721,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -789,7 +790,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -874,7 +875,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1027,7 +1028,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1072,12 +1073,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1446,9 +1447,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1579,10 +1580,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1970,7 +1971,7 @@ const PAGE = "pr3n1";
     x.forEach(v => { E.segment(v, F(v - .01), v, F(v), {couleur: "var(--op)"}); E.point(v, F(v), {couleur: "var(--op)", r: 5}); E.point(v, F(v - .01), {couleur: "var(--op)", r: 5, creux: true}); });
     E.lecture(t, F(t)); E.point(t, F(t));
     const L = x.filter(v => v <= t + 1e-9);
-    $("#m-esc").innerHTML = avecMaths(`$F(${nt(t)})=\\P(X\\le${nt(t)})=${L.length > 1 ? L.map(v => nt(p[v])).join("+") + "=" : ""}${nt(F(t))}$ : ` + (L.length ? `on cumule ${L.length > 1 ? "les bâtons jaunes" : "le bâton jaune"}, de la valeur 0 à la valeur ${L[L.length - 1]}.` : "aucune valeur n'est encore atteinte."));
+    $("#m-esc").innerHTML = avecMaths(`$F(${nt(t)})=\\P(X\\le${nt(t)})=${L.length > 1 ? L.map(v => nt(p[v])).join("+") + "=" : ""}${nt(F(t))}$ : ` + (L.length ? `${L.length > 1 ? "on additionne les bâtons jaunes, de la valeur 0 à la valeur " + L[L.length - 1] : "on compte seulement le bâton jaune, pour la valeur 0"}.` : "toutes les valeurs possibles sont plus grandes que ce nombre."));
   }
   r.addEventListener("input", dessiner); redessiner(dessiner);
 })();
@@ -1980,36 +1981,36 @@ const tabLoi = (x, p, plus = "") => `<div class="table-defile"><table class="loi
 function loiH(n) { for (;;) { const c = suiteN(1, n).map(() => alea(1, 9)), s = c.reduce((a, b) => a + b, 0); if (s === 20) return c.map(v => v * 5 / 100); } }
 function questionF(x) { // question, valeurs concernées, avec F, piège
   const n = x.length, a = alea(1, n - 3), b = alea(a + 1, n - 2);
-  return choisir([[`\\P(X>${x[a]})`, v => v > x[a], `1-F(${x[a]})`, `1-F(${x[a] - 1})`, `« Strictement plus de ${x[a]} » : ${x[a]} n'est pas compté.`], [`\\P(X\\ge${x[a]})`, v => v >= x[a], `1-F(${x[a] - 1})`, `1-F(${x[a]})`, `« Au moins ${x[a]} » : ${x[a]} est compté.`],
-    [`\\P(${x[a]}<X\\le${x[b + 1] ?? x[b]})`, v => v > x[a] && v <= (x[b + 1] ?? x[b]), `F(${x[b + 1] ?? x[b]})-F(${x[a]})`, `F(${x[b + 1] ?? x[b]})-F(${x[a] - 1})`, `La borne ${x[a]} est exclue.`]]);
+  return choisir([[`\\P(X>${x[a]})`, v => v > x[a], `1-F(${x[a]})`, `1-F(${x[a] - 1})`, `On veut strictement plus de ${x[a]} : la valeur ${x[a]} ne compte pas.`], [`\\P(X\\ge${x[a]})`, v => v >= x[a], `1-F(${x[a] - 1})`, `1-F(${x[a]})`, `On veut au moins ${x[a]} : la valeur ${x[a]} compte aussi.`],
+    [`\\P(${x[a]}<X\\le${x[b + 1] ?? x[b]})`, v => v > x[a] && v <= (x[b + 1] ?? x[b]), `F(${x[b + 1] ?? x[b]})-F(${x[a]})`, `F(${x[b + 1] ?? x[b]})-F(${x[a] - 1})`, `Avec le signe $<$, la valeur ${x[a]} ne compte pas.`]]);
 }
 function tirerLoi() {
   if (Math.random() < .5) { // constante
     const n = alea(3, 4), t = choisir([["k", k => k], ["(k+1)", k => k + 1], ["(k+2)", k => k + 2], ["k^2", k => k * k], ["(5-k)", k => 5 - k]]), deb = 1, x = suiteN(deb, deb + n - 1), w = x.map(t[1]), s = w.reduce((a, b) => a + b, 0), a = alea(2, n), val = sommeDe(a, n, k => t[1](k)) / s;
     return { consigne: `$X$ prend les valeurs ${x.slice(0, -1).join(", ")} et ${n}, avec $\\P(X=k)=c\\,${t[0]}$.<br>Trouvez $c$, puis $\\P(X\\ge${a})$.`, empile: true, depart: `\\P(X=k)=c\\,${t[0]}`, brut: {val, calc: 1 - w.slice(0, a - 1).reduce((u, v) => u + v / s, 0)},
-      etapes: [pas("quelles sont les probabilités ?", [`$${w.map(v => (v === 1 ? "" : v) + "c").join("$, $")}$`, "Oui."], `Remplacez $k$ par ${x.join(", ")}.`, [[`$${x.map(() => "c").join("$, $")}$`, "La formule dépend de $k$."], [`$${w.map(v => (v + 1) + "c").join("$, $")}$`, `Pour $k=1$, on trouve $${w[0] === 1 ? "" : w[0]}c$.`]], `${w.map(v => (v === 1 ? "" : v) + "c").join("+")}=1`, "\\text{Somme égale à 1}"),
-        pas("que vaut $c$ ?", [`$\\frac{1}{${s}}$`, `Oui : $${s}c=1$, on divise les deux membres par ${s}.`], `Ajoutez : $${s}c=1$.`, [[`$\\frac{1}{${n}}$`, `Ce serait vrai si les ${n} valeurs avaient la même probabilité.`], [`$${s}$`, `De $${s}c=1$, on tire $c=\\frac{1}{${s}}$.`]], `${s}c=1\\iff c=\\dfrac{1}{${s}}`, "\\text{Diviser par }" + s)],
-      final: {question: `Que vaut $\\P(X\\ge${a})$, arrondi à $10^{-4}$ ?`, options: choixP(val, [[1 - val, `C'est $\\P(X<${a})$.`], a < n ? [val - w[a - 1] / s, `« Au moins ${a} » : la valeur ${a} est comptée.`] : [1 / s, `C'est $c$, pas $\\P(X=${a})$.`], [w[a - 1] / s, `C'est $\\P(X=${a})$ seulement.`], [1 / s, "C'est $c$."]])}, verif: `$\\P(X\\ge${a})=${x.filter(k => k >= a).map(k => `\\frac{${w[k - 1]}}{${s}}`).join("+")}${eg(val)}$.` };
+      etapes: [pas("quelles sont les probabilités ?", [`$${w.map(v => (v === 1 ? "" : v) + "c").join("$, $")}$`, "Oui."], `Remplacez $k$ par ${x.join(", ")}.`, [[`$${x.map(() => "c").join("$, $")}$`, "Dans la formule, il y a $k$. Les probabilités ne sont donc pas toutes égales."], [`$${w.map(v => (v + 1) + "c").join("$, $")}$`, `Pour $k=1$, on trouve $${w[0] === 1 ? "" : w[0]}c$.`]], `${w.map(v => (v === 1 ? "" : v) + "c").join("+")}=1`, "\\text{Somme égale à 1}"),
+        pas("que vaut $c$ ?", [`$\\frac{1}{${s}}$`, `Oui : $${s}c=1$, on divise les deux membres par ${s}.`], `Additionnez tous les $c$ : $${s}c=1$.`, [[`$\\frac{1}{${n}}$`, `Ce serait vrai si les ${n} valeurs avaient la même probabilité.`], [`$${s}$`, `Si $${s}c=1$, il faut diviser par ${s} : $c=\\frac{1}{${s}}$.`]], `${s}c=1\\iff c=\\dfrac{1}{${s}}`, "\\text{Diviser par }" + s)],
+      final: {question: `Que vaut $\\P(X\\ge${a})$, arrondi à $10^{-4}$ ?`, options: choixP(val, [[1 - val, `C'est $\\P(X<${a})$.`], a < n ? [val - w[a - 1] / s, `On veut $X\\ge${a}$ : la valeur ${a} compte aussi.`] : [1 / s, `C'est $c$, pas $\\P(X=${a})$.`], [w[a - 1] / s, `C'est $\\P(X=${a})$ seulement.`], [1 / s, "C'est $c$."]])}, verif: `$\\P(X\\ge${a})=${x.filter(k => k >= a).map(k => `\\frac{${w[k - 1]}}{${s}}`).join("+")}${eg(val)}$.` };
   }
   const n = 5, x = suiteN(0, 4), p = loiH(n), h = alea(0, 4), F = x.map((_, i) => rond(p.slice(0, i + 1).reduce((a, b) => a + b, 0), 6)), q = questionF(x), val = rond(x.reduce((s, v, i) => s + (q[1](v) ? p[i] : 0), 0), 6), fz = e => rond(new Function("F", "return " + e.replace(/F\(/g, "F("))(k => k < 0 ? 0 : F[k]), 6);
-  return { consigne: `Nombre de commandes par heure, avec une valeur effacée :` + tabLoi(x, p.map((v, i) => i === h ? "?" : v)) + `Calculez $${q[0]}$ avec la fonction de répartition.`, empile: true, depart: `${q[0]}=\\ ?`, brut: {val, calc: fz(q[2])},
-    etapes: [pas("quelle est la valeur effacée ?", [`$${p4(p[h])}$`, "Oui : la somme des probabilités vaut 1."], "Additionnez les quatre autres et complétez à 1.", [[`$${p4(1 - p[h])}$`, "C'est la somme des quatre autres."], [`$0{,}2$`, "Les cinq valeurs n'ont pas forcément la même probabilité."], [`$${p4(p[h] + .1)}$`, "La somme dépasserait 1."]], `\\P(X=${h})=${p4(p[h])}`, "\\text{Compléter à 1}"),
-      pas("comment écrire la question avec $F$ ?", [`$${q[2]}$`, "Oui."], "$F(x)=\\P(X\\le x)$. Quelles valeurs faut-il garder ?", [[`$${q[3]}$`, q[4]], [`$F(${x[3]})+F(${x[1]})$`, "On retire un cumul d'un autre, on ne les ajoute pas."]], `${q[0]}=${q[2]}`, "\\text{Traduire}")],
-    question: "Quel est le résultat ? (valeur exacte)", inconnue: q[0], reponse: val, aideFinale: `Le cumul : ${F.map((v, i) => `$F(${i})=${p4(v)}$`).join(", ")}.`, verif: `Contrôle par addition directe : $${x.filter(q[1]).map(v => p4(p[v])).join("+")}=${p4(val)}$.` };
+  return { consigne: `$X$ est le nombre de commandes qu'un site reçoit en une heure. Dans le tableau, il manque une probabilité.` + tabLoi(x, p.map((v, i) => i === h ? "?" : v)) + `Calculez $${q[0]}$ avec la fonction de répartition.`, empile: true, depart: `${q[0]}=\\ ?`, brut: {val, calc: fz(q[2])},
+    etapes: [pas("quelle est la probabilité qui manque ?", [`$${p4(p[h])}$`, "Oui : la somme des probabilités est égale à 1."], "Additionnez les quatre autres probabilités. Combien manque-t-il pour arriver à 1 ?", [[`$${p4(1 - p[h])}$`, "C'est la somme des quatre autres probabilités."], [`$0{,}2$`, "Rien ne dit que les cinq valeurs ont la même probabilité."], [`$${p4(p[h] + .1)}$`, "Avec cette valeur, la somme des probabilités est plus grande que 1."]], `\\P(X=${h})=${p4(p[h])}`, "\\text{Compléter à 1}"),
+      pas("comment écrire la question avec $F$ ?", [`$${q[2]}$`, "Oui."], "$F(x)=\\P(X\\le x)$. Quelles valeurs faut-il garder ?", [[`$${q[3]}$`, q[4]], [`$F(${x[3]})+F(${x[1]})$`, "Il ne faut pas additionner deux valeurs de $F$. Il faut faire une soustraction."]], `${q[0]}=${q[2]}`, "\\text{Traduire}")],
+    question: "Quel est le résultat ? (valeur exacte)", inconnue: q[0], reponse: val, aideFinale: `Voici les valeurs de $F$ : ${F.map((v, i) => `$F(${i})=${p4(v)}$`).join(", ")}.`, verif: `On peut vérifier en additionnant les probabilités : $${x.filter(q[1]).map(v => p4(p[v])).join("+")}=${p4(val)}$.` };
 }
 guide(tirerLoi, "les premières questions des exercices 1 et 3 de la feuille 3");
 
 /* ================= QCM final ================= */
 const loiQ = () => { const p = loiH(5), x = suiteN(0, 4), F = x.map((_, i) => rond(p.slice(0, i + 1).reduce((a, b) => a + b, 0), 6)); return {p, x, F}; };
 qcmP([
-  () => { const {p, x, F} = loiQ(), h = alea(1, 3); return qNum({enonce: "Quelle est la valeur manquante ?" + tabLoi(x, p.map((v, i) => i === h ? "?" : v)), juste: p[h], calcul: F[h] - F[h - 1], faux: [[1 - p[h], "C'est la somme des autres probabilités."], [.2, "Les valeurs n'ont pas forcément la même probabilité."], [p[h] / 2, "La somme des probabilités doit valoir 1."]], corr: `<p>On complète à 1 : $${p4(p[h])}$.</p>`}); },
-  () => { const {p, x, F} = loiQ(), k = alea(1, 3); return qNum({enonce: `Que vaut $F(${k})$ ?` + tabLoi(x, p), juste: F[k], calcul: 1 - sommeDe(k + 1, 4, i => p[i]), faux: [[p[k], `C'est $\\P(X=${k})$.`], [1 - F[k], `C'est $\\P(X>${k})$.`], [F[k - 1], `La valeur ${k} doit être comptée.`]], corr: `<p>$F(${k})=${p.slice(0, k + 1).map(v => p4(v)).join("+")}=${p4(F[k])}$.</p>`}); },
-  () => { const {p, x, F} = loiQ(), k = alea(1, 3); return qNum({enonce: `Que vaut $\\P(X\\ge${k})$ ?` + tabLoi(x, p), juste: 1 - F[k - 1], calcul: sommeDe(k, 4, i => p[i]), faux: [[1 - F[k], `« Au moins ${k} » : la valeur ${k} est comptée.`], [F[k], `C'est $\\P(X\\le${k})$.`], [p[k], `C'est $\\P(X=${k})$.`]], corr: `<p>$1-F(${k - 1})=${p4(1 - F[k - 1])}$.</p>`}); },
-  () => { const {p, x, F} = loiQ(); return qNum({enonce: "Que vaut $\\P(1<X\\le3)$ ?" + tabLoi(x, p), juste: F[3] - F[1], calcul: p[2] + p[3], faux: [[p[1] + p[2] + p[3], "La valeur 1 est exclue."], [p[2], "La valeur 3 est comprise."], [F[3], "Il faut retirer $F(1)$."]], corr: `<p>$F(3)-F(1)=${p4(F[3])}-${p4(F[1])}=${p4(F[3] - F[1])}$.</p>`}); },
-  () => { const n = alea(3, 5), b = alea(1, 4), s = sommeDe(1, n, k => k + b); return qTexte(`$X$ prend les valeurs de 1 à ${n}, avec $\\P(X=k)=c(k+${b})$. Que vaut $c$ ?`, `$\\dfrac{1}{${s}}$`, [[`$\\dfrac{1}{${n}}$`, "Les probabilités ne sont pas toutes égales."], [`$${s}$`, "La somme des probabilités vaut 1, pas $c$."], [`$\\dfrac{1}{${s - b}}$`, "Recalculez la somme des $k+" + b + "$."]], `<p>$${suiteN(1, n).map(k => (k + b) + "c").join("+")}=${s}c=1$.</p>`, () => Math.abs(n * (n + 1) / 2 + n * b - s) < 1e-9 ? [] : ["somme"]); },
-  () => { const {p, x, F} = loiQ(), k = alea(1, 2); return qNum({enonce: `Que vaut $F(${k}{,}5)$ ?` + tabLoi(x, p), juste: F[k], calcul: sommeDe(0, k, i => p[i]), faux: [[0, `C'est $\\P(X=${k}{,}5)$ qui est nulle. $F$ cumule toutes les valeurs inférieures.`], [(F[k] + F[k + 1]) / 2, "$F$ reste constante entre deux valeurs : c'est un escalier."], [F[k + 1], `La valeur ${k + 1} n'est pas encore atteinte.`]], corr: `<p>$F(${k}{,}5)=F(${k})=${p4(F[k])}$.</p>`}); },
-  () => qTexte("Laquelle de ces fonctions peut être une fonction de répartition aux points 0, 1, 2, 3 ?", "0,1 ; 0,4 ; 0,4 ; 1", [["0,1 ; 0,4 ; 0,3 ; 1", "$F$ ne descend jamais."], ["0,2 ; 0,5 ; 0,9 ; 1,1", "$F$ ne dépasse jamais 1."], ["0,3 ; 0,3 ; −0,1 ; 1", "Une probabilité n'est jamais négative."]], "<p>$F$ peut rester constante (une valeur de probabilité nulle), mais elle ne descend pas.</p>"),
-  () => { const p = choisir([.2, .3, .7]); return qNum({enonce: `Deux appels indépendants aboutissent chacun avec la probabilité $${p4(p)}$. $X$ est le nombre d'appels qui aboutissent. Que vaut $\\P(X=1)$ ?`, juste: 2 * p * (1 - p), calcul: 1 - p * p - (1 - p) ** 2, faux: [[p * (1 - p), "Il y a deux cas : le premier aboutit, ou le second."], [p, "Il faut aussi que l'autre n'aboutisse pas."], [p * p, "C'est la probabilité que les deux aboutissent."]], corr: `<p>$2\\times${p4(p)}\\times${p4(1 - p)}=${p4(2 * p * (1 - p))}$.</p>`}); },
+  () => { const {p, x, F} = loiQ(), h = alea(1, 3); return qNum({enonce: "Voici la loi de $X$. Quelle est la probabilité qui manque ?" + tabLoi(x, p.map((v, i) => i === h ? "?" : v)), juste: p[h], calcul: F[h] - F[h - 1], faux: [[1 - p[h], "C'est la somme des autres probabilités."], [.2, "Rien ne dit que toutes les valeurs ont la même probabilité."], [p[h] / 2, "Avec cette valeur, la somme des probabilités est plus petite que 1."]], corr: `<p>La somme des probabilités est égale à 1. On fait 1 moins la somme des autres : on trouve $${p4(p[h])}$.</p>`}); },
+  () => { const {p, x, F} = loiQ(), k = alea(1, 3); return qNum({enonce: `Que vaut $F(${k})$ ?` + tabLoi(x, p), juste: F[k], calcul: 1 - sommeDe(k + 1, 4, i => p[i]), faux: [[p[k], `C'est $\\P(X=${k})$.`], [1 - F[k], `C'est $\\P(X>${k})$.`], [F[k - 1], `Il manque la probabilité de la valeur ${k}.`]], corr: `<p>$F(${k})=${p.slice(0, k + 1).map(v => p4(v)).join("+")}=${p4(F[k])}$.</p>`}); },
+  () => { const {p, x, F} = loiQ(), k = alea(1, 3); return qNum({enonce: `Que vaut $\\P(X\\ge${k})$ ?` + tabLoi(x, p), juste: 1 - F[k - 1], calcul: sommeDe(k, 4, i => p[i]), faux: [[1 - F[k], `On veut $X\\ge${k}$ : la valeur ${k} compte aussi.`], [F[k], `C'est $\\P(X\\le${k})$.`], [p[k], `C'est $\\P(X=${k})$.`]], corr: `<p>$1-F(${k - 1})=${p4(1 - F[k - 1])}$.</p>`}); },
+  () => { const {p, x, F} = loiQ(); return qNum({enonce: "Que vaut $\\P(1<X\\le3)$ ?" + tabLoi(x, p), juste: F[3] - F[1], calcul: p[2] + p[3], faux: [[p[1] + p[2] + p[3], "On veut $1<X$ : la valeur 1 ne compte pas."], [p[2], "On veut $X\\le3$ : la valeur 3 compte aussi."], [F[3], "C'est $F(3)$. Il faut encore enlever $F(1)$."]], corr: `<p>$F(3)-F(1)=${p4(F[3])}-${p4(F[1])}=${p4(F[3] - F[1])}$.</p>`}); },
+  () => { const n = alea(3, 5), b = alea(1, 4), s = sommeDe(1, n, k => k + b); return qTexte(`$X$ prend les valeurs de 1 à ${n}, avec $\\P(X=k)=c(k+${b})$. Que vaut $c$ ?`, `$\\dfrac{1}{${s}}$`, [[`$\\dfrac{1}{${n}}$`, "Les probabilités ne sont pas toutes égales."], [`$${s}$`, `On a $${s}c=1$. Il faut encore diviser par ${s}.`], [`$\\dfrac{1}{${s - b}}$`, "Recalculez la somme des $k+" + b + "$."]], `<p>$${suiteN(1, n).map(k => (k + b) + "c").join("+")}=${s}c=1$.</p>`, () => Math.abs(n * (n + 1) / 2 + n * b - s) < 1e-9 ? [] : ["somme"]); },
+  () => { const {p, x, F} = loiQ(), k = alea(1, 2); return qNum({enonce: `Que vaut $F(${k}{,}5)$ ?` + tabLoi(x, p), juste: F[k], calcul: sommeDe(0, k, i => p[i]), faux: [[0, `C'est $\\P(X=${k}{,}5)$ qui est égal à 0. $F$ compte toutes les valeurs plus petites.`], [(F[k] + F[k + 1]) / 2, "Entre deux valeurs, $F$ ne change pas (le graphique est un escalier)."], [F[k + 1], `${k + 1} est plus grand que ${k},5 : la valeur ${k + 1} ne compte pas.`]], corr: `<p>$F(${k}{,}5)=F(${k})=${p4(F[k])}$.</p>`}); },
+  () => qTexte("On a calculé une fonction de répartition $F$ pour $x$ égal à 0, 1, 2 et 3. Quels résultats sont possibles ?", "0,1 ; 0,4 ; 0,4 ; 1", [["0,1 ; 0,4 ; 0,3 ; 1", "$F$ ne descend jamais."], ["0,2 ; 0,5 ; 0,9 ; 1,1", "$F$ ne dépasse jamais 1."], ["0,3 ; 0,3 ; −0,1 ; 1", "Une probabilité n'est jamais négative."]], "<p>$F$ peut garder la même valeur (ici, 0,4 deux fois), mais elle ne descend jamais. Elle reste entre 0 et 1.</p>"),
+  () => { const p = choisir([.2, .3, .7]); return qNum({enonce: `Un vendeur appelle deux clients. Pour chaque appel, la probabilité que le client réponde est $${p4(p)}$. Les deux appels sont indépendants. $X$ est le nombre de clients qui répondent. Que vaut $\\P(X=1)$ ?`, juste: 2 * p * (1 - p), calcul: 1 - p * p - (1 - p) ** 2, faux: [[p * (1 - p), "Il y a deux cas : seul le premier client répond, ou seul le second répond."], [p, "Il faut aussi que l'autre client ne réponde pas."], [p * p, "C'est la probabilité que les deux clients répondent."]], corr: `<p>$2\\times${p4(p)}\\times${p4(1 - p)}=${p4(2 * p * (1 - p))}$.</p>`}); },
 ]);
 demarrerP();
 </script>

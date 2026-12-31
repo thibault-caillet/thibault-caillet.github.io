@@ -427,20 +427,20 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 1 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Population, individus, variables</h1>
-  <p class="chapeau">Avant de calculer, deux questions : qui étudie-t-on, et que relève-t-on ? Le type de la variable décide des calculs et des graphiques possibles.</p>
+  <p class="chapeau">Avant de calculer, il faut répondre à deux questions. Qui (ou quoi) étudie-t-on ? Quelle information a-t-on notée ? Selon le type de cette information, on ne fait pas les mêmes calculs ni les mêmes graphiques.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Une moyenne juste, mais inutile</h2>
-<p>Une banque exporte son fichier clients. Un stagiaire calcule la moyenne de chaque ligne. Voici quatre clients.</p>
+<h2>Une moyenne qui ne sert à rien</h2>
+<p>Une banque a mis des informations sur ses clients dans un tableau. Voici quatre clients : A, B, C et D. Un stagiaire calcule la moyenne de chaque ligne.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>Moyenne</th></tr></thead><tbody><tr><th>Code de l'agence</th><td>105</td><td>212</td><td>330</td><td>417</td><td class="on">266</td></tr><tr><th>Nombre de comptes</th><td>1</td><td>3</td><td>2</td><td>2</td><td class="on">2</td></tr></tbody></table></div>
 <div class="qcm">
-  <p class="question">Que penser de la moyenne 266 ?</p>
+  <p class="question">La moyenne des codes est 266. Que pensez-vous de ce résultat ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Un code sert à désigner une agence. Il ne mesure rien. La moyenne 2, elle, a un sens : deux comptes par client."><span>le calcul est juste, mais il ne veut rien dire</span></button>
-    <button type="button" data-v="non" data-r="Les agences 105 et 417 ne sont pas « autour » de l'agence 266. Elle n'existe peut-être même pas."><span>le client moyen dépend de l'agence 266</span></button>
-    <button type="button" data-v="non" data-r="$\frac{105+212+330+417}4=\frac{1064}4=266$ : le calcul est juste. Le problème est ailleurs."><span>le calcul est faux, il faut le refaire</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Un code sert seulement à reconnaître une agence. Il ne mesure rien. Mais la moyenne 2 veut dire quelque chose : un client a deux comptes en moyenne."><span>le calcul est juste, mais il ne veut rien dire</span></button>
+    <button type="button" data-v="non" data-r="Aucun de ces quatre clients n'est à l'agence 266. Cette agence n'existe peut-être même pas."><span>en moyenne, les clients vont à l'agence 266</span></button>
+    <button type="button" data-v="non" data-r="$\frac{105+212+330+417}4=\frac{1064}4=266$ : le calcul est juste. Demandez-vous plutôt ce que ce nombre veut dire."><span>le calcul est faux, il faut le refaire</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,10 +448,10 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Deux questions donnent le type</h2>
-<p>Un hôtel étudie ses 20 séjours de la semaine. Choisissez une variable, puis répondez aux deux questions. Le bon graphique apparaît à la fin.</p>
+<h2>Deux questions pour trouver le type d'une variable</h2>
+<p>Cette semaine, un hôtel a eu 20 séjours. Pour chaque séjour, il a noté cinq informations. Choisissez une information (une variable), puis répondez aux deux questions. Le bon graphique apparaît à la fin.</p>
 <div class="scene">
-<div class="puces" id="p-var"><button type="button">Canal de réservation</button><button type="button">Nombre de personnes</button><button type="button">Avis du client</button><button type="button">Montant payé</button><button type="button">Indicatif du pays</button></div>
+<div class="puces" id="p-var"><button type="button">Moyen de réservation</button><button type="button">Nombre de personnes</button><button type="button">Avis du client</button><button type="button">Montant payé</button><button type="button">Indicatif téléphonique du pays</button></div>
 <div class="decision" id="d-var" aria-live="polite"></div>
 <svg class="graphe" id="g-var" role="img" aria-label="Graphique adapté à la variable choisie"></svg>
 <div class="mesure" id="m-var" aria-live="polite"></div>
@@ -459,14 +459,14 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">L'hôtel remplace « décevant », « correct », « très bon » par 1, 2, 3. Quel est alors le type de la variable ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Seule l'écriture change. Les chiffres 1, 2, 3 donnent un ordre, pas une quantité."><span>toujours qualitative ordinale</span></button>
-    <button type="button" data-v="non" data-r="On ne compte rien. « Très bon » ne vaut pas trois fois « décevant »."><span>maintenant quantitative discrète</span></button>
+    <button type="button" data-v="ok" data-r="Oui. On a seulement remplacé les mots par des chiffres. Les chiffres 1, 2, 3 donnent un ordre, pas une quantité."><span>toujours qualitative ordinale</span></button>
+    <button type="button" data-v="non" data-r="Ici, on ne compte rien. « Très bon » ne veut pas dire « trois fois décevant »."><span>maintenant quantitative discrète</span></button>
     <button type="button" data-v="non" data-r="L'ordre existe toujours : 3 est un meilleur avis que 1."><span>maintenant qualitative nominale</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Population</strong> : l'ensemble étudié. <strong>Individu</strong> : un élément de cet ensemble (une personne, mais aussi un séjour ou une facture). <strong>Variable</strong> : ce que l'on relève sur chaque individu. <strong>Échantillon</strong> : la partie observée, quand on n'observe pas toute la population.</p>
+<p><strong>Population</strong> : l'ensemble étudié. <strong>Individu</strong> : un élément de cet ensemble (une personne, mais aussi un séjour ou une facture). <strong>Variable</strong> : une information que l'on note pour chaque individu. <strong>Échantillon</strong> : la partie de la population que l'on observe, quand on ne peut pas tout observer.</p>
 <p><strong>Variable qualitative</strong> : la réponse est une catégorie. Elle est <strong>nominale</strong> (sans ordre) ou <strong>ordinale</strong> (avec un ordre).</p>
 <p><strong>Variable quantitative</strong> : la réponse est une quantité. Elle est <strong>discrète</strong> (on compte) ou <strong>continue</strong> (on mesure).</p>
 </div>
@@ -474,67 +474,67 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="methode" data-exercices="1">
 <div class="num">3 · La méthode</div>
-<h2>Identifier, puis choisir le graphique</h2>
+<h2>Trouver le type, puis choisir le graphique</h2>
 <div class="encadre">
 <ol>
-<li>Population : « l'ensemble des… ». Individu : <strong>un</strong> élément. L'effectif total $N$ est le nombre d'individus observés.</li>
-<li>Pour chaque variable, se demander si une moyenne aurait un sens. Oui : quantitative. Non : qualitative.</li>
-<li>Préciser. Qualitative : avec ou sans ordre ? Quantitative : on compte ou on mesure ?</li>
+<li>Dire quelle est la population (« l'ensemble des… ») et ce qu'est un individu (<strong>un</strong> élément de cet ensemble). L'effectif total $N$ est le nombre d'individus observés.</li>
+<li>Pour chaque variable, se demander : la moyenne des réponses veut-elle dire quelque chose ? Si oui, la variable est quantitative. Si non, elle est qualitative.</li>
+<li>Si la variable est qualitative : les catégories ont-elles un ordre (ordinale) ou non (nominale) ? Si elle est quantitative : est-ce qu'on compte (discrète) ou est-ce qu'on mesure (continue) ?</li>
 <li>Choisir le graphique :
 <br>qualitative : diagramme en barres ou circulaire ;
 <br>quantitative discrète : diagramme en bâtons ;
-<br>quantitative continue : histogramme, après regroupement en classes.</li>
+<br>quantitative continue : histogramme, après avoir regroupé les valeurs en classes.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les livraisons d'un transporteur (guidé)</h3>
-<p>Un transporteur étudie ses 240 livraisons de mars. Pour chacune, il note la zone (ville, montagne, littoral), le nombre de colis, le poids total et l'état à l'arrivée (détruit, abîmé, intact).</p>
+<p>En mars, un transporteur a fait 240 livraisons. Pour chaque livraison, il note la zone (ville, montagne, littoral), le nombre de colis, le poids total et l'état à l'arrivée (détruit, abîmé, intact).</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
   <p class="question">Qui est un individu ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les quatre informations sont relevées sur chaque livraison. La population est l'ensemble des 240 livraisons de mars."><span>une livraison</span></button>
-    <button type="button" data-v="bof" data-r="Une livraison peut contenir plusieurs colis. Le poids total est relevé par livraison."><span>un colis</span></button>
-    <button type="button" data-v="non" data-r="La zone est une variable, relevée sur chaque livraison."><span>une zone</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Le transporteur note les quatre informations pour chaque livraison. La population est l'ensemble des 240 livraisons de mars."><span>une livraison</span></button>
+    <button type="button" data-v="bof" data-r="Une livraison peut contenir plusieurs colis. Les informations sont notées pour chaque livraison, pas pour chaque colis."><span>un colis</span></button>
+    <button type="button" data-v="non" data-r="La zone est une variable : c'est une information notée pour chaque livraison."><span>une zone</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Zone : ville, montagne, littoral. Une moyenne n'a pas de sens et il n'y a pas d'ordre. La variable est qualitative <strong>nominale</strong>.</p>
+<p>La zone : ville, montagne ou littoral. On ne peut pas calculer de moyenne et il n'y a pas d'ordre. La variable est qualitative <strong>nominale</strong>.</p>
 <div class="qcm">
   <p class="question">Et l'état à l'arrivée ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : on peut ranger les réponses, de détruit à intact."><span>qualitative ordinale</span></button>
     <button type="button" data-v="non" data-r="Il y a un ordre naturel : intact vaut mieux qu'abîmé, qui vaut mieux que détruit."><span>qualitative nominale</span></button>
-    <button type="button" data-v="non" data-r="La réponse est un mot, pas un nombre d'objets."><span>quantitative discrète</span></button>
+    <button type="button" data-v="non" data-r="La réponse est un mot, pas un nombre."><span>quantitative discrète</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Nombre de colis : on compte 1, 2, 3… La variable est quantitative <strong>discrète</strong>. Poids total : on mesure, par exemple 12,4 kg. La variable est quantitative <strong>continue</strong>.</p>
+<p>Le nombre de colis : on compte 1, 2, 3… La variable est quantitative <strong>discrète</strong>. Le poids total : on le mesure, par exemple 12,4 kg. La variable est quantitative <strong>continue</strong>.</p>
 <div class="qcm">
-  <p class="question">Quel graphique pour le poids total ?</p>
+  <p class="question">Quel graphique faut-il faire pour le poids total ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui. Presque tous les poids sont différents : on les regroupe d'abord en classes."><span>un histogramme</span></button>
-    <button type="button" data-v="non" data-r="Il y aurait presque un bâton par livraison, tous de hauteur 1."><span>un diagramme en bâtons</span></button>
-    <button type="button" data-v="non" data-r="Il faudrait un secteur par poids différent : illisible."><span>un diagramme circulaire</span></button>
+    <button type="button" data-v="non" data-r="Presque tous les poids sont différents. Il y aurait donc presque un bâton par livraison, et ces bâtons auraient tous la hauteur 1."><span>un diagramme en bâtons</span></button>
+    <button type="button" data-v="non" data-r="Il faudrait un secteur pour chaque poids. Il y aurait trop de secteurs, donc on ne pourrait pas lire le graphique."><span>un diagramme circulaire</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Pour finir : la zone et l'état se représentent par un diagramme en barres. Pour l'état, on garde l'ordre détruit, abîmé, intact. Le nombre de colis se représente par un diagramme en bâtons.</p>
+<p>Pour finir, on choisit les autres graphiques. Pour la zone et pour l'état, on fait un diagramme en barres. Pour l'état, on garde l'ordre détruit, abîmé, intact. Pour le nombre de colis, on fait un diagramme en bâtons.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Une enquête d'association (à vous)</h3>
-<p>Une association sportive compte 640 adhérents. Elle en interroge 75. Elle relève leur numéro d'adhérent, le nombre d'activités pratiquées, le temps de trajet et une note de satisfaction, de 1 (pas du tout) à 4 (tout à fait).</p>
+<p>Une association sportive a 640 adhérents. Elle veut mieux les connaître, et elle interroge 75 adhérents. À chacun, elle demande son numéro d'adhérent, le nombre d'activités qu'il pratique et son temps de trajet. Elle demande aussi s'il est satisfait, avec une note de 1 (pas du tout) à 4 (tout à fait).</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="saisie" data-reponse="640" data-ok="Exact : la population est l'ensemble des 640 adhérents. Les 75 personnes interrogées forment un échantillon." data-non="La population est l'ensemble étudié, pas seulement les personnes interrogées." data-aide="L'association veut connaître tous ses adhérents. Combien sont-ils ?">
-  <p class="question">Combien d'individus la population compte-t-elle ?</p>
+  <p class="question">Combien d'individus y a-t-il dans la population ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -542,8 +542,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="etape">
 <p>Voici les réponses de cinq adhérents.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>Numéro</th><td>118</td><td>204</td><td>251</td><td>307</td><td>420</td></tr><tr><th>Activités</th><td>1</td><td>3</td><td>2</td><td>1</td><td>3</td></tr><tr><th>Note</th><td>4</td><td>3</td><td>3</td><td>2</td><td>4</td></tr></tbody></table></div>
-<div class="saisie" data-reponse="2" data-ok="Exact : $\frac{1+3+2+1+3}5=\frac{10}5=2$ activités par adhérent." data-non="Le numéro est un code et la note est un rang. Quelle ligne contient une vraie quantité ?" data-aide="Prenez les activités : la somme vaut 10, pour 5 adhérents.">
-  <p class="question">Une seule de ces lignes est une variable quantitative. Quelle est sa moyenne ?</p>
+<div class="saisie" data-reponse="2" data-ok="Exact : $\frac{1+3+2+1+3}5=\frac{10}5=2$ activités par adhérent." data-non="Le numéro est un code. La note donne seulement un ordre. Sur quelle ligne compte-t-on vraiment quelque chose ?" data-aide="Prenez la ligne des activités. La somme est 10, et il y a 5 adhérents.">
+  <p class="question">Une seule de ces trois variables est quantitative. Quelle est sa moyenne ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -552,8 +552,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Quel est le type de la note de satisfaction ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les chiffres 1 à 4 rangent les réponses. Passer de 1 à 2 n'est pas forcément le même progrès que passer de 3 à 4."><span>qualitative ordinale</span></button>
-    <button type="button" data-v="non" data-r="La note ne compte rien : elle remplace les mots « pas du tout » à « tout à fait »."><span>quantitative discrète</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Les chiffres 1 à 4 servent à ranger les réponses de la moins bonne à la meilleure. Ils ne comptent rien."><span>qualitative ordinale</span></button>
+    <button type="button" data-v="non" data-r="Avec la note, on ne compte rien. Le 1 remplace « pas du tout » et le 4 remplace « tout à fait »."><span>quantitative discrète</span></button>
     <button type="button" data-v="non" data-r="Il y a un ordre : 4 est une meilleure réponse que 1."><span>qualitative nominale</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -561,10 +561,10 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quel graphique pour le nombre d'activités pratiquées ?</p>
+  <p class="question">Quel graphique faut-il faire pour le nombre d'activités ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : la variable est discrète. On trace un bâton en 1, un en 2, un en 3."><span>un diagramme en bâtons</span></button>
-    <button type="button" data-v="non" data-r="L'histogramme sert aux mesures regroupées en classes. Ici, les valeurs sont isolées : 1, 2, 3."><span>un histogramme</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la variable est discrète. On trace un bâton au-dessus de 1, un autre au-dessus de 2 et un autre au-dessus de 3."><span>un diagramme en bâtons</span></button>
+    <button type="button" data-v="non" data-r="On fait un histogramme quand on a mesuré, puis regroupé les valeurs en classes. Ici, on compte : 1, 2, 3."><span>un histogramme</span></button>
     <button type="button" data-v="non" data-r="Une courbe n'a pas de sens : personne ne pratique 1,5 activité."><span>une courbe continue</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -580,24 +580,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Une enseigne relève la ville, le nombre de vendeurs et la surface de ses 12 magasins</div>
-  <button type="button" class="ligne" data-r="Juste : les informations sont relevées sur chaque magasin.">Un individu est un magasin</button>
-  <button type="button" class="ligne" data-faux="La ville, le nombre de vendeurs et la surface sont les <strong>variables</strong>. La population est l'ensemble des 12 magasins.">La population est formée de la ville, du nombre de vendeurs et de la surface</button>
-  <button type="button" class="ligne" data-r="Juste : on mesure la surface, en mètres carrés.">La surface est quantitative continue</button>
+  <div class="titre">Copie A · Une marque a 12 magasins. Pour chaque magasin, elle note la ville, le nombre de vendeurs et la surface</div>
+  <button type="button" class="ligne" data-r="Juste : on note les informations pour chaque magasin.">Un individu est un magasin</button>
+  <button type="button" class="ligne" data-faux="La ville, le nombre de vendeurs et la surface sont les <strong>variables</strong>. La population est l'ensemble des 12 magasins.">La population, c'est la ville, le nombre de vendeurs et la surface</button>
+  <button type="button" class="ligne" data-r="Juste : on mesure la surface, en mètres carrés.">La surface est une variable quantitative continue</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Fichier de 30 fournisseurs : numéro de compte, nombre de commandes, montant dû</div>
-  <button type="button" class="ligne" data-faux="Un numéro de compte désigne un fournisseur. L'additionner à un autre n'a aucun sens : la variable est qualitative nominale.">Le numéro de compte est quantitatif, car il s'écrit avec des chiffres</button>
-  <button type="button" class="ligne" data-r="Juste : on compte des commandes.">Le nombre de commandes est quantitatif discret</button>
-  <button type="button" class="ligne" data-r="Juste : un montant se mesure, et il prend un grand nombre de valeurs différentes.">Le montant dû est quantitatif continu</button>
+  <div class="titre">Copie B · Une entreprise a 30 fournisseurs. Pour chacun, elle note le numéro de compte, le nombre de commandes et le montant à payer</div>
+  <button type="button" class="ligne" data-faux="Un numéro de compte sert seulement à reconnaître un fournisseur. Additionner deux numéros n'a aucun sens. La variable est qualitative nominale.">Le numéro de compte est une variable quantitative, car il s'écrit avec des chiffres</button>
+  <button type="button" class="ligne" data-r="Juste : on compte des commandes.">Le nombre de commandes est une variable quantitative discrète</button>
+  <button type="button" class="ligne" data-r="Juste : un montant est une mesure en euros, et il y a beaucoup de montants différents.">Le montant à payer est une variable quantitative continue</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Une banque interroge 200 de ses 9500 clients. Chacun note l'accueil de 1 (très mauvais) à 5 (très bon)</div>
-  <button type="button" class="ligne" data-r="Juste.">La population est l'ensemble des 9500 clients</button>
-  <button type="button" class="ligne" data-r="Juste : c'est la partie observée.">Les 200 clients interrogés forment un échantillon</button>
-  <button type="button" class="ligne" data-faux="La note ne compte rien : elle range les réponses. Un 4 ne veut pas dire « deux fois mieux » qu'un 2. La variable est qualitative ordinale.">La note va de 1 à 5 : elle est quantitative discrète</button>
+  <div class="titre">Copie C · Une banque a 9500 clients. Elle interroge 200 clients. Chacun donne une note à l'accueil, de 1 (très mauvais) à 5 (très bon)</div>
+  <button type="button" class="ligne" data-r="Juste : la banque veut l'avis de tous ses clients.">La population est l'ensemble des 9500 clients</button>
+  <button type="button" class="ligne" data-r="Juste : c'est la partie de la population que l'on observe.">Les 200 clients interrogés forment un échantillon</button>
+  <button type="button" class="ligne" data-faux="Avec la note, on ne compte rien : on range les réponses. La note 4 ne veut pas dire « deux fois mieux » que la note 2. La variable est qualitative ordinale.">La note va de 1 à 5, donc c'est une variable quantitative discrète</button>
   <button type="button" class="ligne" data-r="Juste : on garde l'ordre des réponses.">On peut tracer un diagramme en barres, dans l'ordre 1, 2, 3, 4, 5</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -607,7 +607,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="1">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Dites d'abord sur qui, ou sur quoi, l'information est relevée. Cherchez ensuite le type.</p>
+<p>Dites d'abord qui (ou quoi) est un individu. Cherchez ensuite le type de la variable.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -616,18 +616,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>La population est l'ensemble étudié. Un individu en est un élément. Une variable est relevée sur chaque individu.</li>
+<li>La population est l'ensemble étudié. Un individu est un élément de cet ensemble. Une variable est une information que l'on note pour chaque individu.</li>
 <li>Un échantillon est la partie de la population que l'on observe.</li>
-<li>Qualitative : nominale (sans ordre) ou ordinale (avec un ordre). Diagramme en barres ou circulaire.</li>
-<li>Quantitative discrète : on compte. Diagramme en bâtons.</li>
-<li>Quantitative continue : on mesure. Histogramme.</li>
-<li>Un code reste qualitatif, même écrit avec des chiffres.</li>
+<li>Une variable qualitative est nominale (sans ordre) ou ordinale (avec un ordre). On fait un diagramme en barres ou circulaire.</li>
+<li>Une variable est quantitative discrète quand on compte. On fait un diagramme en bâtons.</li>
+<li>Une variable est quantitative continue quand on mesure. On fait un histogramme.</li>
+<li>Un code est une variable qualitative, même s'il est écrit avec des chiffres.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 1</b>Exercice 1.</div>
   <div class="carte"><b>Dans le cours</b>Partie I.1.</div>
-  <div class="carte"><b>Notion suivante</b>Compter les réponses et les représenter, sans laisser le graphique tromper le lecteur.</div>
+  <div class="carte"><b>Notion suivante</b>Compter les réponses, faire un graphique et repérer les graphiques trompeurs.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -762,7 +762,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -831,7 +831,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -916,7 +916,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1069,7 +1069,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1114,12 +1114,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1488,9 +1488,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1621,10 +1621,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2061,8 +2061,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2346,7 +2346,7 @@ function demarrerD({N = 2500, controle = () => [], autres = () => [], nombres = 
 const PAGE = "sb1n1";
 const TYPES = {N: "qualitative nominale", O: "qualitative ordinale", D: "quantitative discrète", C: "quantitative continue"};
 const GRAPHES = {N: "diagramme en barres", O: "diagramme en barres, dans l'ordre", D: "diagramme en bâtons", C: "histogramme"};
-const POURQUOI = {N: "ce sont des catégories sans ordre", O: "ce sont des catégories que l'on peut ranger dans un ordre", D: "on compte, les valeurs sont isolées", C: "on mesure, et presque toutes les valeurs sont différentes"};
+const POURQUOI = {N: "ce sont des catégories sans ordre", O: "ce sont des catégories que l'on peut ranger dans un ordre", D: "on compte un par un (0, 1, 2, 3…)", C: "on mesure, et presque toutes les valeurs sont différentes"};
 const maju = s => s[0].toUpperCase() + s.slice(1), quantT = c => c === "D" || c === "C";
 
 /* ================= Animation : les 20 séjours de l'hôtel ================= */
@@ -2355,12 +2355,12 @@ const MONT = [131, 84.5, 155, 212, 142, 241, 96, 163.5, 149.9, 194.5, 168, 118, 
 (() => {
   const V = [
     {c: "N", L: ["direct", "site", "site", "agence", "site", "direct", "site", "site", "direct", "site", "agence", "site", "direct", "site", "direct", "site", "agence", "site", "direct", "site"], M: ["direct", "site", "agence"], dit: "« direct », « site », « agence »",
-      q: "Combien font « direct » plus « agence » ? Ces réponses ne s'additionnent pas.", s: "Réserver par une agence n'est ni plus ni moins que réserver sur un site.", fin: "Une barre par canal. Les barres sont séparées et leur ordre est libre."},
-    {c: "D", L: PERS, M: [1, 2, 3, 4], q: "La moyenne vaut 2,3 personnes par séjour. Elle aide à prévoir les petits déjeuners : elle a un sens.", s: "Un séjour de 2,4 personnes est impossible. On compte des personnes, on ne les mesure pas.", fin: "Un bâton par valeur, et rien entre deux valeurs. Moyenne : 2,3 personnes par séjour."},
+      q: "Les réponses sont des mots, par exemple « direct » ou « agence ». On ne peut pas les additionner.", s: "Il n'y a pas d'ordre : réserver par une agence n'est pas « mieux » que réserver sur un site.", fin: "On trace une barre par moyen de réservation. Les barres sont séparées. On peut les mettre dans l'ordre que l'on veut."},
+    {c: "D", L: PERS, M: [1, 2, 3, 4], q: "La moyenne est 2,3 personnes par séjour. Elle veut dire quelque chose : par exemple, elle aide à prévoir les petits déjeuners.", s: "Un séjour avec 2,4 personnes est impossible. On compte des personnes, on ne les mesure pas.", fin: "On trace un bâton par valeur. Il n'y a rien entre deux bâtons. La moyenne est 2,3 personnes par séjour."},
     {c: "O", L: ["correct", "très bon", "correct", "décevant", "très bon", "très bon", "correct", "correct", "très bon", "décevant", "très bon", "correct", "très bon", "correct", "très bon", "très bon", "décevant", "correct", "très bon", "correct"], M: ["décevant", "correct", "très bon"],
-      q: "On ne peut pas additionner « correct » et « très bon ».", s: "On peut ranger les avis du moins bon au meilleur : décevant, correct, très bon.", fin: "Une barre par avis, en gardant l'ordre : décevant, correct, très bon."},
-    {c: "C", L: MONT, q: "La moyenne vaut 166,82 € par séjour. Elle aide à prévoir les recettes : elle a un sens.", s: "Les montants sont presque tous différents : 131 €, 84,50 €, 155 €… Le cours les traite comme une mesure.", fin: "Aucun montant ne revient deux fois. On regroupe donc en classes de 50 €, puis on trace un histogramme. Moyenne : 166,82 € par séjour."},
-    {c: "N", L: IND, M: [33, 34, 44, 49], q: "La moyenne vaudrait 37,8. Aucun pays n'a cet indicatif, et ce nombre ne sert à rien.", s: "L'indicatif 49 (Allemagne) n'est pas « plus » que le 33 (France). L'ordre des nombres n'apporte rien ici.", fin: "Une barre par pays. Les chiffres servent seulement d'étiquettes, comme des mots."}];
+      q: "On ne peut pas additionner « correct » et « très bon ».", s: "On peut ranger les avis du moins bon au meilleur : décevant, correct, très bon.", fin: "On trace une barre par avis, en gardant l'ordre : décevant, correct, très bon."},
+    {c: "C", L: MONT, q: "La moyenne est 166,82 € par séjour. Elle veut dire quelque chose : par exemple, elle aide à prévoir les recettes.", s: "Les montants sont presque tous différents : 131 €, 84,50 €, 155 €… Dans ce cours, on dit qu'un montant est une mesure.", fin: "Aucun montant ne revient deux fois. On regroupe donc en classes de 50 €, puis on trace un histogramme. La moyenne est 166,82 € par séjour."},
+    {c: "N", L: IND, M: [33, 34, 44, 49], q: "L'indicatif est le début du numéro de téléphone, par exemple 33 pour la France. La moyenne serait 37,8. Ce nombre ne veut rien dire.", s: "L'indicatif 49 (Allemagne) n'est pas « mieux » que l'indicatif 33 (France). L'ordre de ces nombres ne veut rien dire.", fin: "On trace une barre par pays. Ici, les chiffres servent seulement de noms."}];
   let k = 0, r1, r2; // r1, r2 : « oui » ou « non » choisis, dernière réponse à chaque question
   const v = () => V[k], bon1 = () => quantT(v().c), bon2 = () => v().c === "O" || v().c === "D";
   function dessin() {
@@ -2374,11 +2374,11 @@ const MONT = [131, 84.5, 155, 212, 142, 241, 96, 163.5, 149.9, 194.5, 168, 118, 
     const o = v(), q = bon1(), ok1 = r1 === q, ok2 = ok1 && r2 === bon2(), eur6 = x => typeof x === "string" ? `« ${x} »` : o.c === "C" ? eur(x) : x;
     const bout = (n, L, r) => `<div class="boutons">${L.map((t, i) => `<button type="button" data-q="${n}" data-i="${i}" ${r === !i ? 'class="principal"' : ""}>${t}</button>`).join("")}</div>`;
     const dire = (r, ok, faux, juste) => r === undefined ? "" : ok ? `<p style="margin:10px 0 0"><strong style="color:var(--ok)">Exact.</strong> ${juste}</p>` : `<p style="margin:10px 0 0"><strong style="color:var(--pg)">Non.</strong> ${faux}</p>`;
-    $("#d-var").innerHTML = avecTypo(`<div class="nd"><strong>Six réponses sur 20.</strong> ${o.L.slice(0, 6).map(eur6).join(" ; ")}…</div>
-      <div class="nd"><strong>1. Une moyenne des réponses aurait-elle un sens ?</strong>${bout(1, ["oui", "non"], r1)}${dire(r1, ok1, o.q, q ? "La variable est quantitative." : "La variable est qualitative.")}</div>` +
-      (ok1 ? `<div class="nd"><strong>2. ${q ? "Compte-t-on, ou mesure-t-on ?" : "Les réponses ont-elles un ordre utile ?"}</strong>${bout(2, q ? ["on compte", "on mesure"] : ["oui", "non"], r2)}${dire(r2, ok2, o.s, o.c === "D" ? "On compte des personnes." : o.c === "C" ? "Un montant peut prendre un très grand nombre de valeurs." : o.c === "O" ? "On peut les ranger du moins bon au meilleur." : "Changer l'ordre ne change rien au sens.")}</div>` : "") +
+    $("#d-var").innerHTML = avecTypo(`<div class="nd"><strong>Voici les six premières réponses sur 20.</strong> ${o.L.slice(0, 6).map(eur6).join(" ; ")}…</div>
+      <div class="nd"><strong>1. La moyenne des réponses veut-elle dire quelque chose ?</strong>${bout(1, ["oui", "non"], r1)}${dire(r1, ok1, o.q, q ? "La variable est quantitative." : "La variable est qualitative.")}</div>` +
+      (ok1 ? `<div class="nd"><strong>2. ${q ? "Est-ce qu'on compte ou est-ce qu'on mesure ?" : "Les réponses ont-elles un ordre ?"}</strong>${bout(2, q ? ["on compte", "on mesure"] : ["oui", "non"], r2)}${dire(r2, ok2, o.s, o.c === "D" ? "On compte des personnes." : o.c === "C" ? "On mesure un montant en euros, et beaucoup de montants sont possibles." : o.c === "O" ? "On peut les ranger du moins bon au meilleur." : "On peut mettre les réponses dans l'ordre que l'on veut.")}</div>` : "") +
       (ok2 ? `<div class="nd fini"><strong>Variable ${TYPES[o.c]} : ${o.c === "C" ? "histogramme" : GRAPHES[o.c]}</strong></div>` : ""));
-    $("#m-var").innerHTML = avecTypo(ok2 ? o.fin : "Répondez aux deux questions pour voir le graphique adapté.");
+    $("#m-var").innerHTML = avecTypo(ok2 ? o.fin : "Répondez aux deux questions pour voir le bon graphique.");
     $$("#d-var button").forEach(b => b.addEventListener("click", () => { const oui = b.dataset.i === "0"; if (b.dataset.q === "1") { r1 = oui; r2 = undefined; } else r2 = oui; ecrire(); dessin(); const f = $(`#d-var button[data-q="${b.dataset.q}"][data-i="${b.dataset.i}"]`); if (f) f.focus({preventScroll: true}); }));
   }
   pucesS("#p-var", i => { k = i; r1 = r2 = undefined; ecrire(); dessin(); }); ecrire(); redessiner(dessin);
@@ -2387,48 +2387,48 @@ const MONT = [131, 84.5, 155, 212, 142, 241, 96, 163.5, 149.9, 194.5, 168, 118, 
 /* ================= Études : contextes de l'exercice et du QCM ================= */
 // n : effectif observé ; N : population (sondage) ; ind : l'individu ; faux : confusions ; v : [variable, type, réponses, code écrit en chiffres]
 const ETUDES = [
-  {q: "Une société de crédit étudie les 90 dossiers déposés en mai.", pop: "les 90 dossiers déposés en mai", ind: "un dossier", faux: [["un emprunteur", "Un emprunteur peut déposer deux dossiers. On relève l'information sur chaque dossier."], ["un mois", "Le mois de mai délimite la population, ce n'est pas un individu."]],
+  {q: "Une société de crédit étudie les 90 demandes de crédit reçues en mai.", pop: "les 90 demandes de crédit reçues en mai", ind: "une demande de crédit", faux: [["un client", "Un client peut faire deux demandes. On note l'information pour chaque demande."], ["un mois", "On étudie les demandes, pas les mois. Le mois de mai sert seulement à dire quelles demandes on étudie."]],
     v: [["le projet financé", "N", "auto, travaux, études"], ["l'avis du conseiller", "O", "défavorable, réservé, favorable"], ["le nombre de pièces manquantes", "D", "0 ; 1 ; 2 ; 4"], ["le montant demandé", "C", "8540,50 € ; 12320 €"], ["le code du produit", "N", "401 ; 512 ; 607", 1]]},
-  {q: "Un loueur étudie ses 45 camions.", pop: "les 45 camions", ind: "un camion", faux: [["un chauffeur", "On relève l'information sur chaque camion, pas sur la personne qui le conduit."], ["un trajet", "Un camion fait beaucoup de trajets. On étudie les camions."]],
+  {q: "Une entreprise de location étudie ses 45 camions.", pop: "les 45 camions", ind: "un camion", faux: [["un chauffeur", "On note l'information pour chaque camion, pas pour la personne qui conduit."], ["un trajet", "Un camion fait beaucoup de trajets. On étudie les camions."]],
     v: [["l'énergie utilisée", "N", "gazole, gaz, électricité"], ["l'état général", "O", "usé, correct, neuf"], ["le nombre de pannes de l'année", "D", "0 ; 1 ; 3"], ["la consommation aux 100 km", "C", "24,8 L ; 31,25 L"], ["le numéro du dépôt", "N", "3 ; 7 ; 12", 1]]},
-  {q: "Un comptable étudie les 120 notes de frais de juin.", pop: "les 120 notes de frais de juin", ind: "une note de frais", faux: [["un salarié", "Un salarié peut rendre plusieurs notes de frais dans le mois."], ["un euro", "L'euro est l'unité du montant, pas un individu."]],
+  {q: "Un comptable étudie les 120 notes de frais de juin.", pop: "les 120 notes de frais de juin", ind: "une note de frais", faux: [["un salarié", "Un salarié peut rendre plusieurs notes de frais dans le mois."], ["un euro", "L'euro est une unité. On étudie les notes de frais."]],
     v: [["le motif", "N", "repas, train, hôtel"], ["le niveau d'urgence", "O", "faible, normal, élevé"], ["le nombre de justificatifs", "D", "1 ; 2 ; 5"], ["le montant remboursé", "C", "37,40 € ; 212,85 €"], ["le numéro de compte comptable", "N", "606 ; 625 ; 626", 1]]},
-  {q: "Une association étudie ses 36 bénévoles.", pop: "les 36 bénévoles", ind: "un bénévole", faux: [["une mission", "Un bénévole fait plusieurs missions. On étudie les bénévoles."], ["l'association", "Il n'y a qu'une association : c'est elle qui mène l'étude."]],
+  {q: "Une association étudie ses 36 bénévoles.", pop: "les 36 bénévoles", ind: "un bénévole", faux: [["une mission", "Un bénévole fait plusieurs missions. On étudie les bénévoles."], ["l'association", "C'est l'association qui fait l'étude. Elle étudie ses bénévoles."]],
     v: [["le rôle", "N", "accueil, caisse, transport"], ["l'expérience", "O", "débutant, confirmé, expert"], ["le nombre de missions", "D", "1 ; 4 ; 9"], ["le temps de trajet", "C", "12,5 min ; 38 min"], ["le code du badge", "N", "118 ; 204 ; 305", 1]]},
-  {q: "Une mutuelle compte 8000 adhérents. Elle en interroge 250.", N: 8000, n: 250, qui: "adhérents interrogés", pop: "les 8000 adhérents", ind: "un adhérent", v: [["la situation familiale", "N", "célibataire, en couple, veuf"], ["la confiance envers la mutuelle", "O", "faible, moyenne, forte"], ["le nombre de consultations", "D", "0 ; 2 ; 5"], ["la dépense de santé annuelle", "C", "312,40 € ; 1045 €"], ["le numéro du département", "N", "75 ; 93 ; 95", 1]]},
-  {q: "Un aéroport accueille 5200 passagers un lundi. Il en interroge 300.", N: 5200, n: 300, qui: "passagers interrogés", pop: "les 5200 passagers du lundi", ind: "un passager", v: [["le motif du voyage", "N", "travail, famille, loisirs"], ["l'avis sur l'accueil", "O", "mauvais, moyen, bon"], ["le nombre de bagages", "D", "0 ; 1 ; 2"], ["la durée d'attente", "C", "8,5 min ; 21,75 min"], ["le numéro de la porte", "N", "12 ; 27 ; 31", 1]]},
-  {q: "Une usine produit 3000 bouteilles par jour. Elle en contrôle 100.", N: 3000, n: 100, qui: "bouteilles contrôlées", fem: 1, pop: "les 3000 bouteilles du jour", ind: "une bouteille", v: [["le parfum", "N", "citron, pêche, menthe"], ["la qualité du bouchon", "O", "mauvaise, passable, bonne"], ["le nombre de rayures", "D", "0 ; 1 ; 4"], ["le volume contenu", "C", "49,8 cL ; 50,15 cL"], ["le numéro de la machine", "N", "1 ; 2 ; 3", 1]]}];
+  {q: "Une mutuelle a 8000 adhérents. Elle interroge 250 adhérents.", N: 8000, n: 250, qui: "adhérents interrogés", pop: "les 8000 adhérents", ind: "un adhérent", v: [["la situation familiale", "N", "célibataire, en couple, veuf"], ["la confiance envers la mutuelle", "O", "faible, moyenne, forte"], ["le nombre de consultations", "D", "0 ; 2 ; 5"], ["la dépense de santé annuelle", "C", "312,40 € ; 1045 €"], ["le numéro du département", "N", "75 ; 93 ; 95", 1]]},
+  {q: "Un lundi, 5200 passagers passent dans un aéroport. L'aéroport interroge 300 passagers.", N: 5200, n: 300, qui: "passagers interrogés", pop: "les 5200 passagers du lundi", ind: "un passager", v: [["le motif du voyage", "N", "travail, famille, loisirs"], ["l'avis sur l'accueil", "O", "mauvais, moyen, bon"], ["le nombre de bagages", "D", "0 ; 1 ; 2"], ["la durée d'attente", "C", "8,5 min ; 21,75 min"], ["le numéro de la porte", "N", "12 ; 27 ; 31", 1]]},
+  {q: "Une usine fabrique 3000 bouteilles par jour. Aujourd'hui, elle contrôle 100 bouteilles.", N: 3000, n: 100, qui: "bouteilles contrôlées", fem: 1, pop: "les 3000 bouteilles du jour", ind: "une bouteille", v: [["le parfum", "N", "citron, pêche, menthe"], ["la qualité du bouchon", "O", "mauvaise, passable, bonne"], ["le nombre de rayures", "D", "0 ; 1 ; 4"], ["le volume contenu", "C", "49,8 cL ; 50,15 cL"], ["le numéro de la machine", "N", "1 ; 2 ; 3", 1]]}];
 const RECENS = ETUDES.filter(e => !e.N), SONDAGES = ETUDES.filter(e => e.N), VARS = ETUDES.flatMap(e => e.v);
 
 /* ================= Générateur ================= */
 function tirerV() {
   const E = choisir(ETUDES), c = choisir(["N", "O", "D", "C"]), [nom, , ex, code] = choisir(E.v.filter(v => v[1] === c)), q = quantT(c);
-  const qui = E.N ? pas(`que forment les ${E.n} ${E.qui} ?`, ["un échantillon", `Oui. La population est l'ensemble : ${E.pop}.`], `L'ensemble étudié compte ${E.N} individus. Les a-t-on tous observés ?`, [["la population", `La population est l'ensemble : ${E.pop}.`], ["une variable", "Une variable est ce que l'on relève sur chaque individu."], ["un individu", `Un individu est un seul élément : ${E.ind}.`]], `\\text{Échantillon : }${E.n}\\text{ sur }${E.N}`, "\\text{Population}")
-    : pas("qui est un individu ?", [E.ind, `Oui. La population est l'ensemble : ${E.pop}.`], "Sur qui, ou sur quoi, l'information est-elle relevée ?", [...E.faux, [nom, "C'est la variable, relevée sur chaque individu."]], `\\text{Individu : ${E.ind}}`, "\\text{Population}");
-  return {consigne: `${E.q} On relève ${nom} (exemples : ${ex}). Quel est le type de la variable, et quel graphique tracer ?`, empile: true, depart: `\\text{${maju(nom)}}`, brut: {val: 1, calc: 1, texte: true},
+  const qui = E.N ? pas(`comment appelle-t-on les ${E.n} ${E.qui} ?`, ["un échantillon", `Oui. La population est l'ensemble : ${E.pop}.`], `Il y a ${E.N} individus en tout. Les a-t-on tous observés ?`, [["la population", `La population est l'ensemble : ${E.pop}.`], ["une variable", "Une variable est une information que l'on note pour chaque individu."], ["un individu", `Un individu est un seul élément : ${E.ind}.`]], `\\text{Échantillon : }${E.n}\\text{ sur }${E.N}`, "\\text{Population}")
+    : pas("qui est un individu ?", [E.ind, `Oui. La population est l'ensemble : ${E.pop}.`], "Pour qui (ou pour quoi) note-t-on l'information ?", [...E.faux, [nom, "C'est la variable : l'information que l'on note pour chaque individu."]], `\\text{Individu : ${E.ind}}`, "\\text{Population}");
+  return {consigne: `${E.q} On note ${nom} (exemples : ${ex}). Quel est le type de la variable, et quel graphique faut-il tracer ?`, empile: true, depart: `\\text{${maju(nom)}}`, brut: {val: 1, calc: 1, texte: true},
     etapes: [qui,
-      pas("une moyenne des réponses aurait-elle un sens ?", q ? ["oui, ce sont des quantités", "Oui : la variable est quantitative."] : ["non, ce sont des catégories", code ? "Exact : ces chiffres servent d'étiquettes. La variable est qualitative." : "Exact : la variable est qualitative."], "Imaginez le calcul. Le résultat voudrait-il dire quelque chose ?",
-        q ? [["non, ce sont des catégories", "La réponse compte ou mesure quelque chose."]] : [["oui, ce sont des quantités", code ? "Ces nombres sont des codes. Leur moyenne ne désigne rien." : "On ne peut pas additionner ces réponses."]], `\\text{${q ? "quantitative" : "qualitative"}}`, "\\text{Nature}"),
-      q ? pas("compte-t-on ou mesure-t-on ?", c === "D" ? ["on compte : 0, 1, 2, 3…", "Oui : la variable est discrète."] : ["on mesure, avec des décimales", "Oui : la variable est continue."], "Une réponse comme 2,37 serait-elle possible ?", c === "D" ? [["on mesure, avec des décimales", "Une réponse comme 2,37 est impossible ici."]] : [["on compte : 0, 1, 2, 3…", "Regardez les exemples : les réponses ont des décimales."]], `\\text{${c === "D" ? "comptage" : "mesure"}}`, "\\text{Précision}")
-        : pas("ces catégories ont-elles un ordre naturel ?", c === "O" ? ["oui, on peut les ranger", "Oui : la variable est ordinale."] : ["non, aucun ordre utile", "Exact : la variable est nominale."], "Une réponse est-elle « plus » ou « mieux » qu'une autre ?", c === "O" ? [["non, aucun ordre utile", "On peut aller de la réponse la plus basse à la plus haute."]] : [["oui, on peut les ranger", code ? "Ranger des codes n'apporte aucune information." : "L'ordre alphabétique ne compte pas : il ne vient pas du sens des mots."]], `\\text{${c === "O" ? "avec ordre" : "sans ordre"}}`, "\\text{Précision}")],
-    final: {question: "Quel type et quel graphique ?", options: Object.keys(TYPES).map(k => ({choix: `${TYPES[k]} : ${GRAPHES[k]}`, v: k === c ? "ok" : "non", r: k === c ? "Oui." : `Non : ${POURQUOI[c]}.`}))}, verif: maju(POURQUOI[c]) + "."};
+      pas("la moyenne des réponses veut-elle dire quelque chose ?", q ? ["oui, ce sont des quantités", "Oui : la variable est quantitative."] : ["non, ce sont des catégories", code ? "Exact : ces chiffres servent seulement de noms. La variable est qualitative." : "Exact : la variable est qualitative."], "Imaginez que vous calculez la moyenne. Le résultat est-il utile ?",
+        q ? [["non, ce sont des catégories", "Avec cette variable, on compte ou on mesure quelque chose."]] : [["oui, ce sont des quantités", code ? "Ces nombres sont des codes. Leur moyenne ne veut rien dire." : "On ne peut pas additionner ces réponses."]], `\\text{${q ? "quantitative" : "qualitative"}}`, "\\text{Nature}"),
+      q ? pas("est-ce qu'on compte ou est-ce qu'on mesure ?", c === "D" ? ["on compte : 0, 1, 2, 3…", "Oui : la variable est discrète."] : ["on mesure, avec des décimales", "Oui : la variable est continue."], "Peut-on avoir une réponse comme 2,37 ?", c === "D" ? [["on mesure, avec des décimales", "Une réponse comme 2,37 est impossible ici."]] : [["on compte : 0, 1, 2, 3…", "Regardez les exemples : les réponses ont des décimales."]], `\\text{${c === "D" ? "comptage" : "mesure"}}`, "\\text{Précision}")
+        : pas("ces catégories ont-elles un ordre ?", c === "O" ? ["oui, on peut les ranger", "Oui : la variable est ordinale."] : ["non, il n'y a pas d'ordre", "Exact : la variable est nominale."], "Une réponse est-elle « plus » ou « mieux » qu'une autre ?", c === "O" ? [["non, il n'y a pas d'ordre", "On peut ranger les réponses de la plus basse à la plus haute."]] : [["oui, on peut les ranger", code ? "On peut ranger ces codes, mais cet ordre ne veut rien dire." : "Aucune réponse n'est au-dessus d'une autre. L'ordre alphabétique ne compte pas."]], `\\text{${c === "O" ? "avec ordre" : "sans ordre"}}`, "\\text{Précision}")],
+    final: {question: "Quel est le type de la variable et quel graphique faut-il tracer ?", options: Object.keys(TYPES).map(k => ({choix: `${TYPES[k]} : ${GRAPHES[k]}`, v: k === c ? "ok" : "non", r: k === c ? "Oui." : `Non : ${POURQUOI[c]}.`}))}, verif: maju(POURQUOI[c]) + "."};
 }
 guide(tirerV, "l'exercice 1 de la feuille 1");
 
 /* ================= QCM final ================= */
-const qType = ([nom, c, ex]) => qTexte(`On relève ${nom} (${ex}). Cette variable est…`, TYPES[c], Object.keys(TYPES).filter(k => k !== c).map(k => [TYPES[k], `Non : ${POURQUOI[c]}.`]), `<p>${maju(POURQUOI[c])} : variable ${TYPES[c]}.</p>`);
+const qType = ([nom, c, ex]) => qTexte(`On note ${nom} (${ex}). Quel est le type de cette variable ?`, TYPES[c], Object.keys(TYPES).filter(k => k !== c).map(k => [TYPES[k], `Non : ${POURQUOI[c]}.`]), `<p>${maju(POURQUOI[c])}. La variable est donc ${TYPES[c]}.</p>`);
 const LIGNES = [["le numéro de compte", [401, 411, 512, 606, 607, 625], "le nombre de factures", [2, 3, 4, 5, 6, 7, 8]], ["le code du rayon", [12, 14, 21, 27, 31, 45], "le nombre d'articles en promotion", [1, 2, 3, 4, 5, 6]], ["le numéro de la ligne de bus", [4, 11, 17, 26, 38, 60], "le nombre de retards", [0, 1, 2, 3, 5, 6]]];
 qcmP([
   () => qType(choisir(VARS.filter(v => !v[3]))),
   () => qType(choisir(VARS.filter(v => v[3]))),
-  () => { const E = choisir(RECENS), v = choisir(E.v); return qTexte(`${E.q} On relève ${v[0]}. Qu'est-ce qu'un individu ?`, E.ind, [...E.faux, [v[0], "C'est la variable, relevée sur chaque individu."]], `<p>La population est l'ensemble : ${E.pop}. Un individu en est un élément : ${E.ind}.</p>`); },
-  () => { const E = choisir(SONDAGES); return qTexte(`${E.q} Quelle phrase est juste ?`, `les ${E.n} ${E.qui} forment un échantillon`, [[`les ${E.n} ${E.qui} forment la population`, `La population compte ${E.N} individus.`], [`l'effectif observé est ${E.N}`, `On observe seulement ${E.n} individus.`], [`l'échantillon compte ${E.N} individus`, "C'est l'effectif de la population."]], `<p>La population est l'ensemble : ${E.pop}. La partie observée est un échantillon.</p>`, () => E.n < E.N ? [] : ["échantillon plus grand que la population"]); },
+  () => { const E = choisir(RECENS), v = choisir(E.v); return qTexte(`${E.q} On note ${v[0]}. Qui (ou quoi) est un individu ici ?`, E.ind, [...E.faux, [v[0], "C'est la variable : l'information que l'on note pour chaque individu."]], `<p>La population est l'ensemble : ${E.pop}. Un individu est un élément de cet ensemble : ${E.ind}.</p>`); },
+  () => { const E = choisir(SONDAGES); return qTexte(`${E.q} Quelle phrase est juste ?`, `les ${E.n} ${E.qui} forment un échantillon`, [[`les ${E.n} ${E.qui} forment la population`, `Il y a ${E.N} individus dans la population.`], [`l'effectif observé est ${E.N}`, `On observe seulement ${E.n} individus.`], [`il y a ${E.N} individus dans l'échantillon`, "C'est l'effectif de la population, pas de l'échantillon."]], `<p>La population est l'ensemble : ${E.pop}. La partie observée est un échantillon.</p>`, () => E.n < E.N ? [] : ["échantillon plus grand que la population"]); },
   () => { const c = choisir(["O", "D", "C"]), bon = choisir(VARS.filter(v => v[1] === c)), autres = melanger(VARS.filter(v => v[1] !== c)); return qTexte(`Laquelle de ces variables est ${TYPES[c]} ?`, `${bon[0]} (${bon[2]})`, autres.slice(0, 3).map(v => [`${v[0]} (${v[2]})`, `Cette variable est ${TYPES[v[1]]}.`]), `<p>${maju(bon[0])} : ${POURQUOI[c]}.</p>`); },
-  () => { const v = choisir(VARS.filter(v => v[1] !== "O")), c = v[1], G = {N: "un diagramme en barres séparées", D: "un diagramme en bâtons", C: "un histogramme, après regroupement en classes"}, R = {N: "Les barres séparées servent aux catégories.", D: "Les bâtons servent aux valeurs que l'on compte.", C: "L'histogramme sert aux mesures."};
-    return qTexte(`On relève ${v[0]} (${v[2]}). Quel graphique convient ?`, G[c], [...Object.keys(G).filter(k => k !== c).map(k => [G[k], R[k]]), ["une courbe qui relie les individus", "Les individus n'ont pas d'ordre : relier leurs réponses ne montre rien."]], `<p>Variable ${TYPES[c]} : ${G[c]}.</p>`); },
+  () => { const v = choisir(VARS.filter(v => v[1] !== "O")), c = v[1], G = {N: "un diagramme en barres séparées", D: "un diagramme en bâtons", C: "un histogramme, après regroupement en classes"}, R = {N: "On utilise des barres séparées pour des catégories.", D: "On utilise des bâtons quand on compte.", C: "On utilise un histogramme quand on mesure."};
+    return qTexte(`On note ${v[0]} (${v[2]}). Quel graphique faut-il choisir ?`, G[c], [...Object.keys(G).filter(k => k !== c).map(k => [G[k], R[k]]), ["une courbe qui relie les individus", "Les individus n'ont pas d'ordre : relier leurs réponses ne montre rien."]], `<p>La variable est ${TYPES[c]}. On choisit donc ${G[c]}.</p>`); },
   () => { const [a, A, b, B] = choisir(LIGNES), x = melanger(A.slice()).slice(0, 4), y = Array.from({length: 4}, () => choisir(B)), mx = moy(x), my = moy(y); if (!exactA(mx, 2) || !Number.isInteger(2 * my) || new Set(y).size < 2) return {choix: []};
-    return qTexte(`${tabL([[maju(a), ...x], [maju(b), ...y]])}Une seule de ces lignes se résume par une moyenne. Laquelle, et combien ?`, `${b} : ${fr(my)}`, [[`${a} : ${fr(mx)}`, "Le calcul est juste, mais la moyenne d'un numéro ne veut rien dire."], [`${b} : ${somme(y)}`, "C'est la somme. Il reste à diviser par 4."], [`${a} : ${fr(somme(x))}`, "Additionner des numéros n'a aucun sens."]], `<p>$\\frac{${y.join("+")}}4=${n2(my)}$. L'autre ligne contient des codes : c'est une variable qualitative.</p>`, () => proches(4 * my, y.reduce((s, v) => s + v, 0)) ? [] : ["moyenne fausse"]); },
-  () => { const [q, a, b] = choisir([["la propreté d'un train", "très sale", "très propre"], ["l'aide d'un conseiller", "inutile", "très utile"], ["la facilité d'un site", "très difficile", "très facile"]]), m = choisir([4, 5]); return qTexte(`Des clients notent ${q} de 1 (${a}) à ${m} (${b}). Quel est le type de cette variable ?`, "qualitative ordinale, car les notes rangent les réponses", [["quantitative discrète, car les notes sont des nombres entiers", "La note ne compte rien : elle remplace un mot."], ["quantitative continue, car on mesure la satisfaction", "Il n'y a aucun instrument de mesure, seulement des réponses à choisir."], ["qualitative nominale, car les notes sont des étiquettes", "Ces étiquettes ont un ordre."]], `<p>Les chiffres remplacent des mots, de « ${a} » à « ${b} ». Ils ont un ordre, mais ne comptent rien.</p>`); },
+    return qTexte(`${tabL([[maju(a), ...x], [maju(b), ...y]])}La moyenne a un sens pour une seule de ces deux lignes. Quelle ligne, et quelle est sa moyenne ?`, `${b} : ${fr(my)}`, [[`${a} : ${fr(mx)}`, "Le calcul est juste, mais la moyenne d'un numéro ne veut rien dire."], [`${b} : ${somme(y)}`, "C'est la somme. Il faut encore diviser par 4."], [`${a} : ${fr(somme(x))}`, "Additionner des numéros n'a aucun sens."]], `<p>$\\frac{${y.join("+")}}4=${n2(my)}$. L'autre ligne contient des codes : c'est une variable qualitative.</p>`, () => proches(4 * my, y.reduce((s, v) => s + v, 0)) ? [] : ["moyenne fausse"]); },
+  () => { const [q, a, b] = choisir([["la propreté d'un train", "très sale", "très propre"], ["l'aide d'un conseiller", "inutile", "très utile"], ["la facilité d'un site", "très difficile", "très facile"]]), m = choisir([4, 5]); return qTexte(`Des clients notent ${q} de 1 (${a}) à ${m} (${b}). Quel est le type de cette variable ?`, "qualitative ordinale, car les notes rangent les réponses", [["quantitative discrète, car les notes sont des nombres entiers", "Avec la note, on ne compte rien : la note remplace un mot."], ["quantitative continue, car on mesure la satisfaction", "On ne mesure pas la satisfaction : le client choisit une réponse dans une liste."], ["qualitative nominale, car les notes remplacent des mots", "Les notes ont un ordre, de la moins bonne à la meilleure."]], `<p>Les chiffres remplacent des mots, de « ${a} » à « ${b} ». Ils ont un ordre, mais ne comptent rien.</p>`); },
 ]);
 
 demarrerD({N: 2000, controle: e => { const o = e.final.options.find(x => x.v === "ok").choix, l = e.etapes.map(x => x.ligne).join(" "), t = l.includes("quantitative") ? (l.includes("comptage") ? "D" : "C") : (l.includes("avec ordre") ? "O" : "N"); return o.startsWith(TYPES[t]) ? [] : ["type incohérent avec les étapes"]; },

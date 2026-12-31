@@ -381,20 +381,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 8 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Choisir le modèle&nbsp;: simple, composé ou escompte</h1>
-  <p class="chapeau">Un énoncé ne dit pas toujours «&nbsp;intérêts composés&nbsp;». Il décrit une règle&nbsp;: les intérêts restent placés, ils portent sur le dépôt initial, ou la banque les retient d'avance sur le montant futur. C'est <strong>cette règle</strong> qui choisit la formule, pas la place de l'inconnue.</p>
+  <p class="chapeau">Un énoncé ne dit pas toujours «&nbsp;intérêts composés&nbsp;». Parfois, il explique seulement comment on calcule les intérêts. Les intérêts sont-ils calculés sur la somme de départ&nbsp;? Restent-ils sur le compte&nbsp;? La banque les retire-t-elle tout de suite&nbsp;? Ces <strong>trois cas</strong> donnent trois modèles, donc trois formules différentes. Sur cette page, vous apprenez à reconnaître le bon modèle.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="14">
   <div class="num">1 · La situation</div>
-  <h2>Quel modèle pour ce compte&nbsp;?</h2>
-  <p>«&nbsp;Un compte reçoit 3&nbsp;000&nbsp;€. Chaque fin d'année, les intérêts de 2,5&nbsp;% sont ajoutés au solde et restent placés.&nbsp;»</p>
+  <h2>Quels intérêts pour ce compte&nbsp;?</h2>
+  <p>«&nbsp;Un compte reçoit 3&nbsp;000&nbsp;€. À la fin de chaque année, les intérêts de 2,5&nbsp;% sont ajoutés au solde (la somme sur le compte) et restent placés.&nbsp;»</p>
   <div class="qcm">
-    <p class="question">Quel modèle&nbsp;?</p>
+    <p class="question">Quel modèle faut-il utiliser&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="En intérêts simples, les intérêts portent toujours sur le dépôt initial. Ici, ils sont ajoutés au solde et rapportent à leur tour."><span>Intérêts simples</span></button>
-      <button type="button" data-v="ok" data-r="Oui : «&nbsp;ajoutés au solde et restent placés&nbsp;» veut dire que les intérêts produisent des intérêts. $C_n=3\,000\times1{,}025^n$."><span>Intérêts composés</span></button>
-      <button type="button" data-v="non" data-r="L'escompte concerne une créance cédée avant son échéance, avec des intérêts retenus d'avance."><span>Escompte commercial</span></button>
+      <button type="button" data-v="non" data-r="En intérêts simples, on calcule toujours les intérêts sur le dépôt initial (la somme de départ). Ici, on ajoute les intérêts au solde, et ils rapportent aussi des intérêts."><span>Intérêts simples</span></button>
+      <button type="button" data-v="ok" data-r="Oui : «&nbsp;ajoutés au solde et restent placés&nbsp;» veut dire que les intérêts rapportent aussi des intérêts. $C_n=3\,000\times1{,}025^n$."><span>Intérêts composés</span></button>
+      <button type="button" data-v="non" data-r="On parle d'escompte quand une entreprise donne une facture à sa banque pour être payée plus tôt. Ici, il n'y a pas de facture."><span>Escompte commercial</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -403,20 +403,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="14">
   <div class="num">2 · L'idée</div>
-  <h2>Deux questions suffisent</h2>
+  <h2>Deux questions pour trouver la formule</h2>
   <p>Répondez aux deux questions&nbsp;: la formule à utiliser s'affiche.</p>
   <div class="scene arbre">
     <p class="q">1. Comment les intérêts sont-ils calculés&nbsp;?</p>
     <div class="puces" id="q1">
-      <button type="button" data-r="s">sur le dépôt initial, toujours le même montant</button>
-      <button type="button" data-r="c">sur le solde, les intérêts restent placés</button>
-      <button type="button" data-r="e">retenus d'avance sur le montant futur (créance cédée)</button>
+      <button type="button" data-r="s">toujours sur le dépôt initial (la somme de départ)</button>
+      <button type="button" data-r="c">sur le solde, car les intérêts restent sur le compte</button>
+      <button type="button" data-r="e">sur le montant d'une facture, et la banque les retire tout de suite</button>
     </div>
     <div id="bloc-q2" hidden>
       <p class="q">2. Que cherche-t-on&nbsp;?</p>
       <div class="puces" id="q2">
-        <button type="button" data-r="f">la valeur future (on part d'aujourd'hui)</button>
-        <button type="button" data-r="a">la valeur aujourd'hui (on part du futur)</button>
+        <button type="button" data-r="f">une somme future (on connaît la somme d'aujourd'hui)</button>
+        <button type="button" data-r="a">la somme d'aujourd'hui (on connaît la somme future)</button>
       </div>
     </div>
     <div class="res" id="res" aria-live="polite"></div>
@@ -426,38 +426,38 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 3. MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="14">
   <div class="num">3 · La méthode</div>
-  <h2>Règle, dates, formule</h2>
+  <h2>Choisir la bonne formule</h2>
   <div class="table-defile">
     <table class="donnees">
-      <thead><tr><th>Règle des intérêts</th><th>Vers le futur</th><th>Vers aujourd'hui</th></tr></thead>
+      <thead><tr><th>Calcul des intérêts</th><th>On cherche la somme future</th><th>On cherche la somme d'aujourd'hui</th></tr></thead>
       <tbody>
-        <tr><td>Simples&nbsp;: sur le capital initial</td><td><span class="m">C=C_0(1+\tau d)</span></td><td><span class="m">C_0=\dfrac{C}{1+\tau d}</span></td></tr>
-        <tr><td>Composés&nbsp;: les intérêts restent placés</td><td><span class="m">C=C_0(1+\tau)^n</span></td><td><span class="m">C_0=\dfrac{C}{(1+\tau)^n}</span></td></tr>
-        <tr><td>Escompte&nbsp;: retenus sur le nominal futur</td><td>—</td><td><span class="m">V=N(1-\tau d)</span></td></tr>
+        <tr><td>Intérêts simples&nbsp;: calculés sur le capital initial</td><td><span class="m">C=C_0(1+\tau d)</span></td><td><span class="m">C_0=\dfrac{C}{1+\tau d}</span></td></tr>
+        <tr><td>Intérêts composés&nbsp;: les intérêts restent placés</td><td><span class="m">C=C_0(1+\tau)^n</span></td><td><span class="m">C_0=\dfrac{C}{(1+\tau)^n}</span></td></tr>
+        <tr><td>Escompte&nbsp;: intérêts calculés sur le montant de la facture (le nominal) et retirés tout de suite</td><td>—</td><td><span class="m">V=N(1-\tau d)</span></td></tr>
       </tbody>
     </table>
   </div>
   <div class="encadre">
     <ol>
-      <li>Lire la <strong>règle de calcul des intérêts</strong> pour choisir la ligne du tableau.</li>
-      <li>Repérer ce qui est connu et ce qu'on cherche (futur ou aujourd'hui) pour choisir la colonne.</li>
-      <li>Exprimer la durée dans l'unité du taux, calculer, contrôler.</li>
+      <li>Chercher dans l'énoncé <strong>comment on calcule les intérêts</strong>, pour choisir la ligne du tableau.</li>
+      <li>Regarder si on cherche la somme future ou la somme d'aujourd'hui, pour choisir la colonne.</li>
+      <li>Mettre la durée dans l'unité du taux, calculer, puis vérifier.</li>
     </ol>
   </div>
 
   <h3>Exemple 1 · Un compte (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>1&nbsp;500&nbsp;€ sont déposés. Chaque année, les intérêts de 2&nbsp;% sont ajoutés au solde. Solde après 3 ans&nbsp;?</p>
-      <div class="md">\begin{gathered} \text{composés, vers le futur :} \\ C=1\,500\times1{,}02^3\approx1\,591{,}81 \end{gathered}</div>
+      <p>On dépose 1&nbsp;500&nbsp;€ sur un compte. Chaque année, les intérêts de 2&nbsp;% sont ajoutés au solde. Quel est le solde après 3 ans&nbsp;?</p>
+      <div class="md">\begin{gathered} \text{intérêts composés :} \\ C=1\,500\times1{,}02^3\approx1\,591{,}81 \end{gathered}</div>
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Et si l'on voulait 2&nbsp;000&nbsp;€ dans 3 ans&nbsp;? Quel dépôt faudrait-il aujourd'hui&nbsp;?</p>
+        <p class="question">On veut maintenant avoir 2&nbsp;000&nbsp;€ dans 3 ans. Quelle somme faut-il déposer aujourd'hui&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : même règle (composés), mais l'inconnue est la somme d'aujourd'hui : $C_0=\dfrac{2\,000}{1{,}02^3}\approx1\,884{,}64$ €."><span class="m">C_0=\dfrac{2\,000}{1{,}02^3}</span></button>
-          <button type="button" data-v="non" data-r="La règle des intérêts n'a pas changé : ils restent placés, on reste en composés."><span class="m">C_0=\dfrac{2\,000}{1+3\times0{,}02}</span></button>
-          <button type="button" data-v="non" data-r="Il n'y a pas de créance cédée : ce n'est pas un escompte."><span class="m">C_0=2\,000\,(1-3\times0{,}02)</span></button>
+          <button type="button" data-v="ok" data-r="Oui : ce sont toujours des intérêts composés, mais on cherche la somme d'aujourd'hui, donc on divise : $C_0=\dfrac{2\,000}{1{,}02^3}\approx1\,884{,}64$ €."><span class="m">C_0=\dfrac{2\,000}{1{,}02^3}</span></button>
+          <button type="button" data-v="non" data-r="C'est la formule des intérêts simples. Ici, les intérêts restent placés : ce sont toujours des intérêts composés."><span class="m">C_0=\dfrac{2\,000}{1+3\times0{,}02}</span></button>
+          <button type="button" data-v="non" data-r="C'est la formule de l'escompte. Ici, il n'y a pas de facture donnée à une banque."><span class="m">C_0=2\,000\,(1-3\times0{,}02)</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -465,12 +465,12 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
 
-  <h3>Exemple 2 · Un dépôt qui rapporte toujours pareil (à vous)</h3>
+  <h3>Exemple 2 · Les mêmes intérêts chaque année (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>900&nbsp;€ rapportent chaque année 4&nbsp;% du dépôt initial, sans intérêts sur les intérêts. Combien obtient-on après 30 mois&nbsp;?</p>
-      <div class="saisie" data-reponse="990" data-ok="Exact : intérêts simples, $d=\frac{30}{12}=2{,}5$, $C=900\,(1+0{,}04\times2{,}5)=900\times1{,}1=990$ €." data-non="Intérêts simples, et une durée en années : $d=\frac{30}{12}$." data-aide="$900\times(1+0{,}04\times2{,}5)$.">
-        <p class="question">Capital obtenu, en euros&nbsp;?</p>
+      <p>On dépose 900&nbsp;€. Chaque année, on gagne 4&nbsp;% du dépôt initial. Les intérêts ne rapportent pas d'intérêts. Combien a-t-on après 30 mois&nbsp;?</p>
+      <div class="saisie" data-reponse="990" data-ok="Exact : ce sont des intérêts simples, avec $d=\frac{30}{12}=2{,}5$ années. $C=900\,(1+0{,}04\times2{,}5)=900\times1{,}1=990$ €." data-non="Ce sont des intérêts simples. Il faut une durée en années : $d=\frac{30}{12}$." data-aide="$900\times(1+0{,}04\times2{,}5)$.">
+        <p class="question">Quel est le capital après 30 mois, en euros&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Capital</label><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -478,12 +478,12 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
 
-  <h3>Exemple 3 · Une facture cédée (à vous)</h3>
+  <h3>Exemple 3 · Une facture donnée à la banque (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Une facture de 6&nbsp;000&nbsp;€, payable dans 4 mois, est cédée aujourd'hui à une banque qui retient des intérêts calculés sur le montant de la facture, au taux annuel de 6&nbsp;%.</p>
-      <div class="saisie" data-reponse="5880" data-ok="Exact : escompte, $d=\frac{4}{12}$, $V=6\,000\,(1-0{,}06\times\frac{4}{12})=6\,000\times0{,}98=5\,880$ €." data-non="Intérêts calculés sur le montant futur et retenus d'avance : c'est l'escompte." data-aide="$6\,000\times0{,}98$.">
-        <p class="question">Montant versé aujourd'hui, en euros&nbsp;?</p>
+      <p>Un client paiera une facture de 6&nbsp;000&nbsp;€ dans 4 mois. L'entreprise donne cette facture à sa banque aujourd'hui, pour avoir l'argent tout de suite. La banque garde des intérêts calculés sur le montant de la facture, au taux annuel de 6&nbsp;%.</p>
+      <div class="saisie" data-reponse="5880" data-ok="Exact : c'est un escompte, avec $d=\frac{4}{12}$. $V=6\,000\,(1-0{,}06\times\frac{4}{12})=6\,000\times0{,}98=5\,880$ €." data-non="La banque calcule les intérêts sur le montant de la facture et les retire tout de suite : c'est l'escompte." data-aide="$6\,000\times0{,}98$.">
+        <p class="question">Quelle somme la banque verse-t-elle aujourd'hui, en euros&nbsp;?</p>
         <div class="champ"><label for="ex3" class="sr">Montant versé</label><input id="ex3" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -499,24 +499,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · 2&nbsp;000&nbsp;€, intérêts de 3&nbsp;% ajoutés au solde chaque année, pendant 5 ans</div>
-      <button type="button" class="ligne" data-faux="Les intérêts sont ajoutés au solde et rapportent à leur tour : intérêts composés. $C=2\,000\times1{,}03^5\approx2\,318{,}55$ €.">modèle&nbsp;: intérêts simples</button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">C=2\,000\,(1+5\times0{,}03)</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">=2\,300</span></button>
+      <div class="titre">Copie A · On dépose 2&nbsp;000&nbsp;€ pendant 5 ans. Chaque année, les intérêts de 3&nbsp;% sont ajoutés au solde.</div>
+      <button type="button" class="ligne" data-faux="On ajoute les intérêts au solde, et ils rapportent aussi des intérêts. Ce sont donc des intérêts composés. $C=2\,000\times1{,}03^5\approx2\,318{,}55$ €.">modèle&nbsp;: intérêts simples</button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">C=2\,000\,(1+5\times0{,}03)</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">=2\,300</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · Facture de 9&nbsp;000&nbsp;€ à 2 mois, cédée à une banque qui retient 6&nbsp;% par an sur le montant de la facture</div>
-      <button type="button" class="ligne" data-r="Juste : intérêts retenus d'avance sur le montant futur.">modèle&nbsp;: escompte commercial</button>
+      <div class="titre">Copie B · Une facture de 9&nbsp;000&nbsp;€ est payable dans 2 mois. L'entreprise la donne à sa banque, qui garde 6&nbsp;% par an sur le montant de la facture.</div>
+      <button type="button" class="ligne" data-r="Juste : la banque calcule les intérêts sur le montant de la facture et les retire tout de suite.">modèle&nbsp;: escompte commercial</button>
       <button type="button" class="ligne" data-r="Juste."><span class="m">d=\tfrac{2}{12}</span>, <span class="m">\tau d=0{,}01</span></button>
-      <button type="button" class="ligne" data-faux="Ce calcul est une actualisation simple. L'escompte retient les intérêts sur le montant de la facture : $V=9\,000\times(1-0{,}01)=8\,910$ €."><span class="m">V=\dfrac{9\,000}{1{,}01}\approx8\,910{,}89</span></button>
+      <button type="button" class="ligne" data-faux="Ici, on a fait une actualisation à intérêts simples. Avec l'escompte, on calcule les intérêts sur le montant de la facture : $V=9\,000\times(1-0{,}01)=8\,910$ €."><span class="m">V=\dfrac{9\,000}{1{,}01}\approx8\,910{,}89</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · 500&nbsp;€ rapportent chaque année 5&nbsp;% du dépôt initial&nbsp;: capital après 18 mois</div>
-      <button type="button" class="ligne" data-r="Juste : les intérêts portent sur le dépôt initial.">modèle&nbsp;: intérêts simples</button>
-      <button type="button" class="ligne" data-faux="C'est la formule des intérêts composés. En simples : $C=500\,(1+0{,}05\times1{,}5)=537{,}50$ €."><span class="m">C=500\times1{,}05^{1{,}5}</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">\approx537{,}96</span></button>
+      <div class="titre">Copie C · On dépose 500&nbsp;€. Chaque année, on gagne 5&nbsp;% du dépôt initial. On cherche le capital après 18 mois.</div>
+      <button type="button" class="ligne" data-r="Juste : on calcule toujours les intérêts sur le dépôt initial.">modèle&nbsp;: intérêts simples</button>
+      <button type="button" class="ligne" data-faux="C'est la formule des intérêts composés. En intérêts simples : $C=500\,(1+0{,}05\times1{,}5)=537{,}50$ €."><span class="m">C=500\times1{,}05^{1{,}5}</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\approx537{,}96</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -526,7 +526,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="14">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Une situation tirée au hasard&nbsp;: reconnaissez le modèle, la direction (vers le futur ou vers aujourd'hui), puis calculez.</p>
+  <p>Lisez la situation. Trouvez d'abord le modèle&nbsp;: intérêts simples, intérêts composés ou escompte. Dites ensuite si on cherche une somme future ou une somme d'aujourd'hui. Puis calculez.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -536,10 +536,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Intérêts sur le dépôt initial&nbsp;: <strong>simples</strong>. Intérêts qui restent placés&nbsp;: <strong>composés</strong>. Intérêts retenus d'avance sur un montant futur&nbsp;: <strong>escompte</strong>.</li>
-      <li>Vers le futur&nbsp;: on multiplie par le coefficient. Vers aujourd'hui&nbsp;: on divise (sauf l'escompte, <span class="m">V=N(1-\tau d)</span>).</li>
-      <li>La place de l'inconnue ne choisit pas la formule&nbsp;: c'est la règle des intérêts.</li>
-      <li>Toujours&nbsp;: durée dans l'unité du taux, résultat contrôlé.</li>
+      <li>Les intérêts sont toujours calculés sur le dépôt initial&nbsp;: ce sont des intérêts <strong>simples</strong>. Les intérêts restent placés&nbsp;: ce sont des intérêts <strong>composés</strong>. La banque calcule les intérêts sur le montant d'une facture et les retire tout de suite&nbsp;: c'est l'<strong>escompte</strong>.</li>
+      <li>Si on cherche la somme future, on multiplie par le coefficient. Si on cherche la somme d'aujourd'hui, on divise. Mais pour l'escompte, on utilise <span class="m">V=N(1-\tau d)</span>.</li>
+      <li>Pour choisir entre intérêts simples, intérêts composés et escompte, on regarde comment les intérêts sont calculés. On ne regarde pas quelle est l'inconnue.</li>
+      <li>On met toujours la durée dans l'unité du taux, et on vérifie le résultat.</li>
     </ol>
   </div>
   <div class="suite">
@@ -681,7 +681,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -750,7 +750,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -835,7 +835,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -988,7 +988,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1033,12 +1033,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1407,9 +1407,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1540,10 +1540,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1621,22 +1621,22 @@ function verifierQCM(N = 1500) {
 const PAGE = "mf2n8";
 const e8 = v => milliers(nt(v));
 const eur8 = v => `$${centimes(nbTeX(v))}$&nbsp;€`;
-const PAS_SIMPLES = {c: "Les intérêts ne portent pas seulement sur le dépôt initial.", e: "Les intérêts sont retenus d'avance sur le montant de la facture, pas ajoutés à un dépôt."};
+const PAS_SIMPLES = {c: "Ici, les intérêts ne sont pas calculés seulement sur le dépôt initial.", e: "Ici, la banque retire tout de suite les intérêts du montant de la facture. On ne les ajoute pas à un dépôt."};
 const c8 = v => Math.round(v * 100);
 
 /* ================= Animation : l'arbre de décision ================= */
 (() => {
   let r1 = null, r2 = null;
   const FORM = {
-    sf: ["Intérêts simples, vers le futur", "C=C_0\\,(1+\\tau d)"], sa: ["Intérêts simples, vers aujourd'hui", "C_0=\\dfrac{C}{1+\\tau d}"],
-    cf: ["Intérêts composés, vers le futur", "C=C_0\\,(1+\\tau)^n"], ca: ["Intérêts composés, vers aujourd'hui", "C_0=\\dfrac{C}{(1+\\tau)^n}"],
-    e: ["Escompte commercial : la banque verse aujourd'hui", "V=N\\,(1-\\tau d)"]};
+    sf: ["Intérêts simples, on cherche la somme future", "C=C_0\\,(1+\\tau d)"], sa: ["Intérêts simples, on cherche la somme d'aujourd'hui", "C_0=\\dfrac{C}{1+\\tau d}"],
+    cf: ["Intérêts composés, on cherche la somme future", "C=C_0\\,(1+\\tau)^n"], ca: ["Intérêts composés, on cherche la somme d'aujourd'hui", "C_0=\\dfrac{C}{(1+\\tau)^n}"],
+    e: ["Escompte commercial : on cherche la somme versée aujourd'hui", "V=N\\,(1-\\tau d)"]};
   function maj() {
     $$("#q1 button").forEach(b => b.classList.toggle("choisi", b.dataset.r === r1));
     $$("#q2 button").forEach(b => b.classList.toggle("choisi", b.dataset.r === r2));
     $("#bloc-q2").hidden = !r1 || r1 === "e";
     const cle = r1 === "e" ? "e" : r1 && r2 ? r1 + r2 : null;
-    $("#res").innerHTML = cle ? `<p><strong>${FORM[cle][0]}</strong></p>${tex(FORM[cle][1], true)}<p class="doux" style="font-size:15px;margin:0">${cle === "e" ? "Les intérêts sont calculés sur le nominal futur $N$ et retirés tout de suite." : "Durée dans l'unité du taux."}</p>`.replace(/\$([^$]+)\$/g, (_, t) => tex(t)) : "";
+    $("#res").innerHTML = cle ? `<p><strong>${FORM[cle][0]}</strong></p>${tex(FORM[cle][1], true)}<p class="doux" style="font-size:15px;margin:0">${cle === "e" ? "La banque calcule les intérêts sur le montant de la facture $N$ (le nominal) et les retire tout de suite." : "La durée doit être dans l'unité du taux."}</p>`.replace(/\$([^$]+)\$/g, (_, t) => tex(t)) : "";
   }
   $("#q1").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { r1 = b.dataset.r; maj(); } });
   $("#q2").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { r2 = b.dataset.r; maj(); } });
@@ -1645,23 +1645,23 @@ const c8 = v => Math.round(v * 100);
 
 /* ================= Générateur ================= */
 const PHR = {
-  s: ["rapportent chaque année {t} % du dépôt initial, sans intérêts sur les intérêts", "sont placés à intérêts simples au taux annuel de {t} %", "produisent chaque année des intérêts de {t} % calculés sur la somme de départ"],
-  c: ["sont placés à {t} % par an, les intérêts étant ajoutés au solde chaque année", "sont placés à intérêts composés au taux annuel de {t} %", "rapportent {t} % par an, et les intérêts restent sur le compte"],
+  s: ["rapportent chaque année {t} % du dépôt initial, et les intérêts ne rapportent pas d'intérêts", "sont placés à intérêts simples au taux annuel de {t} %", "rapportent chaque année des intérêts de {t} %, toujours calculés sur la somme de départ"],
+  c: ["sont placés à {t} % par an, et les intérêts sont ajoutés au solde chaque année", "sont placés à intérêts composés au taux annuel de {t} %", "rapportent {t} % par an, et les intérêts restent sur le compte"],
 };
 function tirerModele8() {
   const cas = choisir(["sf", "sa", "cf", "ca", "e", "e"]);
   const NOM = {s: "intérêts simples", c: "intérêts composés", e: "escompte commercial"};
   const modele = cas[0], vers = cas[1];
-  const etape1 = (bonne) => ({ question: "quel modèle&nbsp;?", choix: NOM[bonne], ok: bonne === "s" ? "Oui : les intérêts portent toujours sur le dépôt initial." : bonne === "c" ? "Oui : les intérêts restent placés et rapportent." : "Oui : intérêts retenus d'avance sur un montant futur.", indice: "Sur quelle somme les intérêts sont-ils calculés ?",
-    faux: ["s", "c", "e"].filter(x => x !== bonne).map(x => ({choix: NOM[x], v: "non", r: x === "s" ? PAS_SIMPLES[bonne] : x === "c" ? "Les intérêts ne restent pas placés pour rapporter." : "Il n'y a pas de créance cédée avec des intérêts retenus d'avance."})), ligne: `\\text{${NOM[bonne]}}`, note: "\\text{Modèle}" });
+  const etape1 = (bonne) => ({ question: "quel modèle faut-il utiliser&nbsp;?", choix: NOM[bonne], ok: bonne === "s" ? "Oui : on calcule toujours les intérêts sur le dépôt initial." : bonne === "c" ? "Oui : les intérêts restent placés et rapportent aussi des intérêts." : "Oui : la banque calcule les intérêts sur le montant de la facture et les retire tout de suite.", indice: "Sur quelle somme les intérêts sont-ils calculés ?",
+    faux: ["s", "c", "e"].filter(x => x !== bonne).map(x => ({choix: NOM[x], v: "non", r: x === "s" ? PAS_SIMPLES[bonne] : x === "c" ? "Ici, les intérêts ne rapportent pas d'intérêts." : "Ici, il n'y a pas de facture donnée à une banque."})), ligne: `\\text{${NOM[bonne]}}`, note: "\\text{Modèle}" });
   if (modele === "e") {
     let N, t, m; do { N = choisir([3000, 4000, 6000, 9000, 12000]); t = choisir([.03, .045, .06, .09, .12]); m = choisir([1, 2, 3, 4, 6]); } while (String(arrondi(N * t * m / 12)).split(".")[1]?.length > 2);
     const V = N * (1 - t * m / 12);
-    return { consigne: `Une facture de ${fr(N)}&nbsp;€, payable dans ${m} mois, est cédée aujourd'hui à une banque qui retient des intérêts calculés sur le montant de la facture, au taux annuel de ${fr(t * 100)}&nbsp;%. Montant versé&nbsp;?`, depart: `N=${e8(N)}`, empile: true, brut: {cas, val: V, calc: N - N * t * m / 12},
-      etapes: [etape1("e"), { question: "quelle formule&nbsp;?", choix: `$V=${e8(N)}\\,(1-${nt(t)}\\times\\tfrac{${m}}{12})$`, ok: "Oui.", indice: "$V=N(1-\\tau d)$.",
-        faux: [{choix: `$V=\\dfrac{${e8(N)}}{1+${nt(t)}\\times\\tfrac{${m}}{12}}$`, v: "non", r: "C'est l'actualisation simple : les intérêts porteraient sur la somme versée."}, {choix: `$V=${e8(N)}\\,(1-${nt(t)}\\times${m})$`, v: "non", r: "Durée en années : $\\frac{" + m + "}{12}$."}],
+    return { consigne: `Un client paiera une facture de ${fr(N)}&nbsp;€ dans ${m} mois. L'entreprise donne cette facture à sa banque aujourd'hui, pour avoir l'argent tout de suite. La banque garde des intérêts calculés sur le montant de la facture, au taux annuel de ${fr(t * 100)}&nbsp;%. Quelle somme verse-t-elle à l'entreprise&nbsp;?`, depart: `N=${e8(N)}`, empile: true, brut: {cas, val: V, calc: N - N * t * m / 12},
+      etapes: [etape1("e"), { question: "quelle formule faut-il utiliser&nbsp;?", choix: `$V=${e8(N)}\\,(1-${nt(t)}\\times\\tfrac{${m}}{12})$`, ok: "Oui.", indice: "$V=N(1-\\tau d)$.",
+        faux: [{choix: `$V=\\dfrac{${e8(N)}}{1+${nt(t)}\\times\\tfrac{${m}}{12}}$`, v: "non", r: "C'est l'actualisation à intérêts simples. Avec l'escompte, on calcule les intérêts sur le montant de la facture."}, {choix: `$V=${e8(N)}\\,(1-${nt(t)}\\times${m})$`, v: "non", r: "Il faut la durée en années : $\\frac{" + m + "}{12}$."}],
         ligne: `V=${e8(N)}\\,(1-${nt(t)}\\times\\tfrac{${m}}{12})`, note: "\\text{Formule}" }],
-      final: {question: "Dernière étape&nbsp;: le montant versé&nbsp;?", options: [{choix: eur8(V), v: "ok", r: "Oui."}, {choix: eur8(N / (1 + t * m / 12)), v: "non", r: "C'est l'actualisation simple."}, {choix: eur8(N * t * m / 12), v: "non", r: "C'est l'escompte, pas le montant versé."}]},
+      final: {question: "Dernière étape&nbsp;: quelle somme la banque verse-t-elle&nbsp;?", options: [{choix: eur8(V), v: "ok", r: "Oui."}, {choix: eur8(N / (1 + t * m / 12)), v: "non", r: "C'est l'actualisation à intérêts simples."}, {choix: eur8(N * t * m / 12), v: "non", r: "C'est l'escompte (la part de la banque), pas la somme versée."}]},
       verif: `$V${centimes(egTeX(V))}$ €.` };
   }
   const C0 = choisir([800, 1500, 2000, 3000, 5000]), t = choisir([.02, .025, .03, .04, .05]), simple = modele === "s";
@@ -1672,45 +1672,45 @@ function tirerModele8() {
   if (vers === "f") {
     const v = C0 * k;
     return { consigne: `${fr(C0)}&nbsp;€ ${phrase}. Combien obtient-on après ${duree}&nbsp;?`, depart: `C_0=${e8(C0)}`, empile: true, brut: {cas, val: v, calc: simple ? C0 + C0 * t * d : C0 * Math.exp(n * Math.log(1 + t))},
-      etapes: [etape1(modele), { question: "vers le futur ou vers aujourd'hui&nbsp;?", choix: `vers le futur : $C=${e8(C0)}\\times${kT}$`, ok: "Oui : on capitalise, on multiplie.", indice: "On connaît la somme d'aujourd'hui, on cherche la somme future.",
-        faux: [{choix: `vers aujourd'hui : $C=\\dfrac{${e8(C0)}}{${kT}}$`, v: "non", r: "On connaît la somme d'aujourd'hui : on va vers le futur."}, {choix: `vers le futur : $C=${e8(C0)}\\times${kAutreT}$`, v: "non", r: "C'est la formule de l'autre modèle."}], ligne: `C=${e8(C0)}\\times${kT}`, note: "\\text{Formule}" }],
-      final: {question: "Dernière étape&nbsp;: le capital obtenu&nbsp;?", options: [{choix: eur8(v), v: "ok", r: "Oui."}, {choix: eur8(C0 * autreK), v: "non", r: "C'est le résultat de l'autre modèle."}, {choix: eur8(C0 / k), v: "non", r: "C'est une actualisation."}]},
+      etapes: [etape1(modele), { question: "que cherche-t-on, et avec quelle formule&nbsp;?", choix: `la somme future : $C=${e8(C0)}\\times${kT}$`, ok: "Oui : on capitalise, on multiplie.", indice: "Quelle somme connaît-on déjà : la somme d'aujourd'hui ou la somme future ?",
+        faux: [{choix: `la somme d'aujourd'hui : $C=\\dfrac{${e8(C0)}}{${kT}}$`, v: "non", r: "On connaît déjà la somme d'aujourd'hui. On cherche la somme future."}, {choix: `la somme future : $C=${e8(C0)}\\times${kAutreT}$`, v: "non", r: simple ? "C'est la formule des intérêts composés." : "C'est la formule des intérêts simples."}], ligne: `C=${e8(C0)}\\times${kT}`, note: "\\text{Formule}" }],
+      final: {question: "Dernière étape&nbsp;: quel est le capital obtenu&nbsp;?", options: [{choix: eur8(v), v: "ok", r: "Oui."}, {choix: eur8(C0 * autreK), v: "non", r: simple ? "C'est le résultat en intérêts composés." : "C'est le résultat en intérêts simples."}, {choix: eur8(C0 / k), v: "non", r: "Vous avez divisé. Pour trouver la somme future, on multiplie."}]},
       verif: `$C${centimes(egTeX(v))}$ €.` };
   }
   const C = choisir([2000, 3000, 5000, 8000, 10000]), v = C / k;
-  return { consigne: `Quelle somme faut-il placer aujourd'hui pour obtenir ${fr(C)}&nbsp;€ dans ${duree}, si les fonds ${phrase}&nbsp;?`, depart: `C=${e8(C)}`, empile: true, brut: {cas, val: v, calc: simple ? C / (1 + t * d) : C * Math.exp(-n * Math.log(1 + t))},
-    etapes: [etape1(modele), { question: "vers le futur ou vers aujourd'hui&nbsp;?", choix: `vers aujourd'hui : $C_0=\\dfrac{${e8(C)}}{${kT}}$`, ok: "Oui : on actualise, on divise.", indice: "On connaît la somme future, on cherche celle d'aujourd'hui.",
-      faux: [{choix: `vers le futur : $C_0=${e8(C)}\\times${kT}$`, v: "non", r: "On cherche la somme d'aujourd'hui : on divise."}, {choix: `vers aujourd'hui : $C_0=\\dfrac{${e8(C)}}{${kAutreT}}$`, v: "non", r: "C'est la formule de l'autre modèle."}], ligne: `C_0=\\dfrac{${e8(C)}}{${kT}}`, note: "\\text{Formule}" }],
-    final: {question: "Dernière étape&nbsp;: la somme à placer&nbsp;?", options: [{choix: eur8(v), v: "ok", r: "Oui."}, {choix: eur8(C / autreK), v: "non", r: "C'est le résultat de l'autre modèle."}, {choix: eur8(C * k), v: "non", r: "C'est une capitalisation."}]},
-    verif: `$C_0${centimes(egTeX(v))}$ €. Contrôle : recapitalisé, il redonne ${fr(C)} €.` };
+  return { consigne: `On dépose de l'argent aujourd'hui. Les euros déposés ${phrase}. Quelle somme faut-il déposer pour avoir ${fr(C)}&nbsp;€ dans ${duree}&nbsp;?`, depart: `C=${e8(C)}`, empile: true, brut: {cas, val: v, calc: simple ? C / (1 + t * d) : C * Math.exp(-n * Math.log(1 + t))},
+    etapes: [etape1(modele), { question: "que cherche-t-on, et avec quelle formule&nbsp;?", choix: `la somme d'aujourd'hui : $C_0=\\dfrac{${e8(C)}}{${kT}}$`, ok: "Oui : on actualise, on divise.", indice: "Quelle somme connaît-on déjà : la somme d'aujourd'hui ou la somme future ?",
+      faux: [{choix: `la somme future : $C_0=${e8(C)}\\times${kT}$`, v: "non", r: "On cherche la somme d'aujourd'hui : on divise."}, {choix: `la somme d'aujourd'hui : $C_0=\\dfrac{${e8(C)}}{${kAutreT}}$`, v: "non", r: simple ? "C'est la formule des intérêts composés." : "C'est la formule des intérêts simples."}], ligne: `C_0=\\dfrac{${e8(C)}}{${kT}}`, note: "\\text{Formule}" }],
+    final: {question: "Dernière étape&nbsp;: quelle somme faut-il déposer&nbsp;?", options: [{choix: eur8(v), v: "ok", r: "Oui."}, {choix: eur8(C / autreK), v: "non", r: simple ? "C'est le résultat en intérêts composés." : "C'est le résultat en intérêts simples."}, {choix: eur8(C * k), v: "non", r: "Vous avez multiplié. Pour trouver la somme d'aujourd'hui, on divise."}]},
+    verif: `$C_0${centimes(egTeX(v))}$ €. Vérification : si on place cette somme, on retrouve ${fr(C)} € dans ${duree}.` };
 }
 exerciceGuide($("#exo"), {tirer: tirerModele8, cle: PAGE, suite: "l'exercice 14 de la feuille 2"});
 
 /* ================= QCM final noté ================= */
 const NOMQ = ["intérêts simples", "intérêts composés", "escompte commercial"];
-const modQ = (enonce, i, corr) => ({enonce, corr, choix: NOMQ.map((t, j) => j === i ? {t, ok: true} : {t, r: [PAS_SIMPLES["sce"[i]], "Les intérêts ne restent pas placés.", "Il n'y a pas de créance cédée avec intérêts retenus d'avance."][j]})});
+const modQ = (enonce, i, corr) => ({enonce, corr, choix: NOMQ.map((t, j) => j === i ? {t, ok: true} : {t, r: [PAS_SIMPLES["sce"[i]], "Ici, les intérêts ne rapportent pas d'intérêts.", "Ici, il n'y a pas de facture donnée à une banque."][j]})});
 const QCM = [
-  () => modQ(`«&nbsp;${choisir(["Les intérêts sont ajoutés chaque mois au solde du livret et rapportent à leur tour.", "Le capital et les intérêts acquis restent placés jusqu'à l'échéance."])}&nbsp;» Quel modèle&nbsp;?`, 1, "<p>Les intérêts produisent des intérêts : composés.</p>"),
-  () => modQ(`«&nbsp;${choisir(["Le prêt rapporte chaque année 4 % de la somme prêtée, versés au prêteur.", "Chaque année, le dépôt produit 3 % du montant déposé au départ."])}&nbsp;» Quel modèle&nbsp;?`, 0, "<p>Intérêts toujours calculés sur la somme de départ : simples.</p>"),
-  () => modQ(`«&nbsp;${choisir(["La banque rachète la facture avant son échéance et retient des intérêts calculés sur son montant.", "Un effet de commerce est remis à la banque, qui verse aujourd'hui son montant diminué des intérêts jusqu'à l'échéance."])}&nbsp;» Quel modèle&nbsp;?`, 2, "<p>Intérêts retenus d'avance sur le nominal futur : escompte.</p>"),
+  () => modQ(`«&nbsp;${choisir(["Chaque mois, les intérêts sont ajoutés au solde du livret et rapportent aussi des intérêts.", "Le capital et les intérêts déjà gagnés restent placés jusqu'à la fin."])}&nbsp;» Quel modèle faut-il utiliser&nbsp;?`, 1, "<p>Les intérêts rapportent aussi des intérêts : ce sont des intérêts composés.</p>"),
+  () => modQ(`«&nbsp;${choisir(["Chaque année, on doit payer des intérêts de 4 % de la somme prêtée au départ.", "Chaque année, on gagne 3 % de la somme déposée au départ."])}&nbsp;» Quel modèle faut-il utiliser&nbsp;?`, 0, "<p>On calcule toujours les intérêts sur la somme de départ : ce sont des intérêts simples.</p>"),
+  () => modQ(`«&nbsp;${choisir(["Le client paiera la facture dans deux mois. La banque la paie dès aujourd'hui, mais elle garde des intérêts calculés sur le montant de la facture.", "Une entreprise donne une créance à sa banque. La banque lui verse aujourd'hui le montant de la créance, moins des intérêts calculés sur ce montant."])}&nbsp;» Quel modèle faut-il utiliser&nbsp;?`, 2, "<p>La banque calcule les intérêts sur le nominal et les retire tout de suite : c'est l'escompte.</p>"),
   () => { const C0 = choisir([2000, 3000]), t = choisir([.03, .045]), n = 5, v = C0 * (1 + t) ** n;
-    return qValeur({enonce: `${fr(C0)}&nbsp;€ sur un compte dont les intérêts de ${fr(t * 100)}&nbsp;% par an sont ajoutés au solde. Solde après ${n} ans&nbsp;?`, juste: v, calcul: C0 * Math.pow(1 + t, n), unite: "&nbsp;€",
-      faux: [{v: C0 * (1 + n * t), r: "Les intérêts restent placés : composés."}, {v: C0 / (1 + t) ** n, r: "C'est une actualisation."}],
+    return qValeur({enonce: `On dépose ${fr(C0)}&nbsp;€ sur un compte. Chaque année, les intérêts de ${fr(t * 100)}&nbsp;% sont ajoutés au solde. Quel est le solde après ${n} ans&nbsp;?`, juste: v, calcul: C0 * Math.pow(1 + t, n), unite: "&nbsp;€",
+      faux: [{v: C0 * (1 + n * t), r: "Les intérêts restent placés : ce sont des intérêts composés."}, {v: C0 / (1 + t) ** n, r: "Vous avez divisé. Pour trouver la somme future, on multiplie."}],
       corr: `<p>$${e8(C0)}\\times${nt(1 + t)}^{${n}}${centimes(egTeX(v))}$ €.</p>`}); },
   () => { const C = 3000, t = .045, n = 5, v = C / (1 + t) ** n;
-    return qValeur({enonce: `Sur un compte, les intérêts de 4,5&nbsp;% par an sont ajoutés au solde. Quel dépôt initial permettrait d'avoir 3&nbsp;000&nbsp;€ dans 5 ans&nbsp;?`, juste: v, calcul: C * Math.pow(1.045, -5), unite: "&nbsp;€",
-      faux: [{v: C / (1 + n * t), r: "Le modèle reste composé."}, {v: C * (1 - t) ** n, r: "On divise par $1{,}045^5$."}, {v: C * 1.045 ** n, r: "On va vers aujourd'hui : on divise."}],
+    return qValeur({enonce: `Sur un compte, les intérêts de 4,5&nbsp;% sont ajoutés au solde chaque année. Quelle somme faut-il déposer aujourd'hui pour avoir 3&nbsp;000&nbsp;€ dans 5 ans&nbsp;?`, juste: v, calcul: C * Math.pow(1.045, -5), unite: "&nbsp;€",
+      faux: [{v: C / (1 + n * t), r: "C'est la formule des intérêts simples. Ici, ce sont des intérêts composés."}, {v: C * (1 - t) ** n, r: "Pour actualiser, il faut diviser par $1{,}045^5$."}, {v: C * 1.045 ** n, r: "On cherche la somme d'aujourd'hui : on divise."}],
       corr: `<p>$\\frac{3\\,000}{1{,}045^5}${centimes(egTeX(v))}$ €.</p>`}); },
   () => { const C0 = choisir([600, 800, 1200]), t = .03, m = 18, v = C0 * (1 + t * 1.5);
-    return qValeur({enonce: `${fr(C0)}&nbsp;€ produisent chaque année 3&nbsp;% du dépôt initial, sans intérêts sur les intérêts. Capital après 18 mois&nbsp;?`, juste: v, calcul: C0 + C0 * t * m / 12, unite: "&nbsp;€",
-      faux: [{v: C0 * 1.03 ** 1.5, r: "Pas d'intérêts sur les intérêts : simples."}, {v: C0 * (1 + t * 18), r: "Durée en années : 1,5."}],
+    return qValeur({enonce: `On dépose ${fr(C0)}&nbsp;€. Chaque année, on gagne 3&nbsp;% du dépôt initial. Les intérêts ne rapportent pas d'intérêts. Quel est le capital après 18 mois&nbsp;?`, juste: v, calcul: C0 + C0 * t * m / 12, unite: "&nbsp;€",
+      faux: [{v: C0 * 1.03 ** 1.5, r: "Les intérêts ne rapportent pas d'intérêts : ce sont des intérêts simples."}, {v: C0 * (1 + t * 18), r: "Il faut la durée en années : 18 mois font 1,5 année."}],
       corr: `<p>$${e8(C0)}\\,(1+0{,}03\\times1{,}5)${centimes(egTeX(v))}$ €.</p>`}); },
   () => { const N = choisir([4000, 6000]), v = N * (1 - .06 * 2 / 12);
-    return qValeur({enonce: `Facture de ${fr(N)}&nbsp;€ payable dans 2 mois, cédée aujourd'hui à une banque qui retient 6&nbsp;% par an sur le montant de la facture. Montant versé&nbsp;?`, juste: v, calcul: N - N * .06 * 2 / 12, unite: "&nbsp;€",
-      faux: [{v: N / 1.01, r: "C'est l'actualisation simple."}, {v: N * .94, r: "Durée : $\\frac{2}{12}$."}],
+    return qValeur({enonce: `Un client paiera une facture de ${fr(N)}&nbsp;€ dans 2 mois. L'entreprise donne cette facture à sa banque aujourd'hui. La banque garde 6&nbsp;% par an sur le montant de la facture. Quelle somme verse-t-elle à l'entreprise&nbsp;?`, juste: v, calcul: N - N * .06 * 2 / 12, unite: "&nbsp;€",
+      faux: [{v: N / 1.01, r: "C'est l'actualisation à intérêts simples, pas l'escompte."}, {v: N * .94, r: "La durée est de $\\frac{2}{12}$ d'année, pas d'une année entière."}],
       corr: `<p>$${e8(N)}\\,(1-0{,}06\\times\\frac{2}{12})=${e8(v)}$ €.</p>`}); },
-  () => ({ enonce: "Pour choisir entre intérêts simples et composés, on regarde&nbsp;:", choix: [{t: "si les intérêts produisent eux-mêmes des intérêts", ok: true}, {t: "si l'inconnue est la somme d'aujourd'hui ou la somme future", r: "Cela choisit capitaliser ou actualiser, pas le modèle."}, {t: "si la durée est courte", r: "Une durée courte ne suffit pas : c'est la règle annoncée qui compte."}],
-    corr: "<p>La règle de calcul des intérêts choisit le modèle ; la place de l'inconnue choisit le sens (multiplier ou diviser).</p>" }),
+  () => ({ enonce: "Pour choisir entre intérêts simples et intérêts composés, on regarde&nbsp;:", choix: [{t: "si les intérêts rapportent aussi des intérêts", ok: true}, {t: "si on cherche la somme d'aujourd'hui ou la somme future", r: "Cela sert à savoir s'il faut diviser ou multiplier. Mais les intérêts peuvent être simples ou composés dans les deux cas."}, {t: "si la durée est courte", r: "La durée ne suffit pas pour choisir. Il faut savoir comment les intérêts sont calculés."}],
+    corr: "<p>On regarde comment les intérêts sont calculés pour choisir entre simples et composés. On regarde ensuite ce qu'on cherche pour savoir s'il faut multiplier ou diviser.</p>" }),
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

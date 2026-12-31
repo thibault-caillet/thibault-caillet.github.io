@@ -384,19 +384,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 4 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Taux équivalents, taux nominal ou effectif</h1>
-  <p class="chapeau">En intérêts composés, 1&nbsp;% par mois ne fait pas 12&nbsp;% par an&nbsp;: les intérêts de chaque mois rapportent les mois suivants. Deux taux sont <strong>équivalents</strong> s'ils donnent le même capital sur la même durée&nbsp;: on compare des <strong>coefficients</strong>, pas des taux.</p>
+  <p class="chapeau">En intérêts composés, 1&nbsp;% par mois ne fait pas 12&nbsp;% par an. En effet, les intérêts d'un mois rapportent aussi des intérêts les mois suivants. Deux taux sont <strong>équivalents</strong> s'ils donnent le même capital après la même durée. Pour le savoir, on compare les <strong>coefficients</strong>, pas les taux.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="7">
   <div class="num">1 · La situation</div>
   <h2>12&nbsp;% par an ou 1&nbsp;% par mois&nbsp;?</h2>
-  <p>La banque A propose 12&nbsp;% par an, la banque B 1&nbsp;% par mois, intérêts composés dans les deux cas.</p>
+  <p>On place de l'argent à intérêts composés. La banque A propose 12&nbsp;% par an. La banque B propose 1&nbsp;% par mois.</p>
   <div class="qcm">
-    <p class="question">Sur un an, laquelle rapporte le plus&nbsp;?</p>
+    <p class="question">Sur un an, avec quelle banque gagne-t-on le plus&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="12 × 1 % = 12 % ne tient pas compte de la composition : en B, les intérêts de janvier rapportent dès février."><span>C'est pareil</span></button>
-      <button type="button" data-v="ok" data-r="Oui : sur un an, B multiplie par $1{,}01^{12}\approx1{,}1268$, soit $+12{,}68\,\%$ contre $+12\,\%$ pour A."><span>B</span></button>
+      <button type="button" data-v="non" data-r="Avec 12 × 1 % = 12 %, on oublie les intérêts sur intérêts. Avec la banque B, les intérêts de janvier rapportent aussi des intérêts dès février."><span>C'est pareil</span></button>
+      <button type="button" data-v="ok" data-r="Oui : en un an, le capital est multiplié par $1{,}01^{12}\approx1{,}1268$ dans la banque B. On gagne $12{,}68\,\%$ avec B et $12\,\%$ avec A."><span>B</span></button>
       <button type="button" data-v="non" data-r="$1{,}01^{12}\approx1{,}1268>1{,}12$ : c'est B."><span>A</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
@@ -407,7 +407,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee" data-exercices="7 et 8">
   <div class="num">2 · L'idée</div>
   <h2>Diviser le taux ne suffit pas</h2>
-  <p>On veut un taux par période (semestre, trimestre, mois) qui donne, en un an, le même capital qu'un taux annuel donné. Comparez le taux <strong>proportionnel</strong> (on divise) et le taux <strong>équivalent</strong> (on prend une racine), sur 1&nbsp;000&nbsp;€ placés un an.</p>
+  <p>On connaît le taux annuel. On cherche un taux par semestre (6 mois), par trimestre (3 mois) ou par mois qui donne le même capital après un an. Il y a deux calculs possibles. Pour le taux <strong>proportionnel</strong>, on divise. Pour le taux <strong>équivalent</strong>, on prend une racine. Comparez les deux avec 1&nbsp;000&nbsp;€ placés pendant un an.</p>
   <div class="scene">
     <div class="curseur"><label for="r-t">Taux annuel</label><input id="r-t" type="range" min="1" max="20" step="0.5" value="6"><b id="v-t"></b></div>
     <div class="puces" id="p-p"><button type="button" data-p="2">semestre</button><button type="button" data-p="4">trimestre</button><button type="button" data-p="12">mois</button></div>
@@ -416,40 +416,40 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-eq" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Taux composés équivalents</strong> (<span class="m">p</span> périodes dans l'année)&nbsp;: les coefficients sur un an sont égaux.</p>
+    <p><strong>Taux composés équivalents</strong> &nbsp;: les coefficients sur un an sont égaux. On note <span class="m">p</span> le nombre de périodes dans une année, <span class="m">\tau_p</span> le taux par période et <span class="m">\tau_a</span> le taux annuel.</p>
     <div class="md">\begin{gathered} (1+\tau_p)^p=1+\tau_a \\ \tau_p=(1+\tau_a)^{1/p}-1 \\ \tau_a=(1+\tau_p)^p-1 \end{gathered}</div>
-    <p><strong>Taux nominal</strong>&nbsp;: <span class="m">\tau_{\text{nom}}=p\times\tau_p</span> (proportionnel). Le <strong>taux effectif</strong> est le taux annuel équivalent&nbsp;:</p>
+    <p>Le <strong>taux nominal</strong> est le taux annuel proportionnel&nbsp;: <span class="m">\tau_{\text{nom}}=p\times\tau_p</span>. Le <strong>taux effectif</strong> est le taux annuel équivalent. Il indique ce qu'on gagne vraiment en un an&nbsp;:</p>
     <div class="md">\tau_{\text{eff}}=\Big(1+\dfrac{\tau_{\text{nom}}}{p}\Big)^p-1</div>
-    <p>Sauf mention contraire, un taux annoncé est effectif.</p>
+    <p>Si l'énoncé ne précise rien, le taux annuel est un taux effectif.</p>
   </div>
 </section>
 
 <!-- =============== 3. MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="7 et 8">
   <div class="num">3 · La méthode</div>
-  <h2>Lire l'annonce, puis égaliser les coefficients</h2>
+  <h2>Quel taux connaît-on&nbsp;? Lequel cherche-t-on&nbsp;?</h2>
   <div class="encadre">
     <ol>
       <li>Compter les périodes dans l'année&nbsp;: <span class="m">p=2</span> (semestre), <span class="m">4</span> (trimestre), <span class="m">12</span> (mois).</li>
-      <li>Taux <strong>effectif</strong> annuel → taux périodique&nbsp;: racine, <span class="m">\tau_p=(1+\tau_a)^{1/p}-1</span>.</li>
-      <li>Taux périodique → taux effectif annuel&nbsp;: puissance, <span class="m">\tau_a=(1+\tau_p)^p-1</span>.</li>
-      <li>Taux <strong>nominal</strong> annoncé&nbsp;: on divise, <span class="m">\tau_p=\tau_{\text{nom}}/p</span>, puis on calcule l'effectif si besoin.</li>
+      <li>On connaît le taux annuel <strong>effectif</strong> et on cherche le taux par période&nbsp;: on prend une racine, <span class="m">\tau_p=(1+\tau_a)^{1/p}-1</span>.</li>
+      <li>On connaît le taux par période et on cherche le taux annuel effectif&nbsp;: on calcule une puissance, <span class="m">\tau_a=(1+\tau_p)^p-1</span>.</li>
+      <li>On connaît le taux annuel <strong>nominal</strong>&nbsp;: on divise, <span class="m">\tau_p=\tau_{\text{nom}}/p</span>. Ensuite, on calcule le taux effectif si on le demande.</li>
     </ol>
   </div>
 
   <h3>Exemple 1 · Taux trimestriel équivalent (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Un placement rapporte 5&nbsp;% par an (taux effectif). Quel taux trimestriel composé lui est équivalent&nbsp;?</p>
+      <p>Un placement rapporte 5&nbsp;% par an (taux effectif). Quel est le taux trimestriel composé équivalent&nbsp;?</p>
       <div class="md">\begin{aligned} & (1+\tau_t)^4=1{,}05 \\ \underset{\fct{z^{1/4}}}{\iff}{}& 1+\tau_t=1{,}05^{1/4} \\ \underset{\fct{z-1}}{\iff}{}& \tau_t\approx0{,}012272 \end{aligned}</div>
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Comparé au taux proportionnel <span class="m">5\,\%/4=1{,}25\,\%</span>, le taux équivalent <span class="m">\approx1{,}2272\,\%</span> est&nbsp;:</p>
+        <p class="question">Le taux équivalent est <span class="m">\approx1{,}2272\,\%</span>. Le taux proportionnel est <span class="m">5\,\%/4=1{,}25\,\%</span>. Par rapport au taux proportionnel, le taux équivalent est&nbsp;:</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : avec 1,25 % par trimestre, on obtiendrait $1{,}0125^4-1\approx5{,}09\,\%$ sur l'année, plus que 5 %. Les intérêts trimestriels se composent : il faut un taux un peu plus petit."><span>plus petit, à cause de la composition</span></button>
-          <button type="button" data-v="non" data-r="$1{,}2272<1{,}25$."><span>plus grand</span></button>
-          <button type="button" data-v="non" data-r="La différence est petite, mais elle existe : 1,2272 % et 1,25 %."><span>égal, aux arrondis près</span></button>
+          <button type="button" data-v="ok" data-r="Oui : avec 1,25 % par trimestre, on gagnerait $1{,}0125^4-1\approx5{,}09\,\%$ sur l'année, donc plus que 5 %. Les intérêts d'un trimestre rapportent aussi des intérêts : un taux un peu plus petit suffit."><span>plus petit, à cause des intérêts sur intérêts</span></button>
+          <button type="button" data-v="non" data-r="C'est le contraire : $1{,}2272<1{,}25$."><span>plus grand</span></button>
+          <button type="button" data-v="non" data-r="La différence est petite, mais elle existe : 1,2272 % et 1,25 %."><span>égal (la différence vient des arrondis)</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -460,13 +460,13 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Du trimestre à l'année (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Un taux trimestriel composé vaut 2&nbsp;%.</p>
+      <p>Un placement a un taux trimestriel composé de 2&nbsp;%.</p>
       <div class="qcm">
-        <p class="question">Taux annuel effectif&nbsp;?</p>
+        <p class="question">Quel est le taux annuel effectif&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="$4\times2\,\%=8\,\%$ est le taux nominal : il oublie la composition."><span>8&nbsp;%</span></button>
+          <button type="button" data-v="non" data-r="$4\times2\,\%=8\,\%$ est le taux nominal. Il ne compte pas les intérêts sur intérêts."><span>8&nbsp;%</span></button>
           <button type="button" data-v="ok" data-r="Oui : $1{,}02^4-1=1{,}08243216-1\approx8{,}2432\,\%$."><span>≈&nbsp;8,2432&nbsp;%</span></button>
-          <button type="button" data-v="non" data-r="C'est $1{,}02^{1/4}-1$ : on cherche un taux annuel, donc une puissance 4, pas une racine."><span>≈&nbsp;0,4963&nbsp;%</span></button>
+          <button type="button" data-v="non" data-r="Vous avez calculé $1{,}02^{1/4}-1$. On cherche un taux annuel, donc il faut une puissance 4, pas une racine."><span>≈&nbsp;0,4963&nbsp;%</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -477,16 +477,16 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 3 · Un taux nominal (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Un livret annonce un taux annuel <strong>nominal</strong> de 9&nbsp;%, avec capitalisation mensuelle.</p>
-      <div class="saisie" data-reponse="0.75" data-ok="Exact : nominal = 12 × taux mensuel, donc $\tau_m=\dfrac{9\,\%}{12}=0{,}75\,\%$." data-non="Un taux nominal est proportionnel : on divise par le nombre de périodes." data-aide="$9\div12$.">
-        <p class="question">Taux mensuel, en %&nbsp;?</p>
+      <p>Un livret d'épargne a un taux annuel <strong>nominal</strong> de 9&nbsp;%, avec capitalisation mensuelle. Cela veut dire que les intérêts sont ajoutés au capital chaque mois.</p>
+      <div class="saisie" data-reponse="0.75" data-ok="Exact : taux nominal = 12 × taux mensuel, donc $\tau_m=\dfrac{9\,\%}{12}=0{,}75\,\%$." data-non="Avec un taux nominal, on divise par le nombre de périodes dans l'année." data-aide="$9\div12$.">
+        <p class="question">Quel est le taux mensuel, en %&nbsp;?</p>
         <div class="champ"><label for="ex3" class="sr">Taux mensuel en pourcentage</label><input id="ex3" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;%</span><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">\tau_{\text{eff}}=1{,}0075^{12}-1\approx9{,}3807\,\%</div>
-      <p>Le taux effectif dépasse le nominal&nbsp;: c'est lui qui mesure ce que rapporte vraiment le livret en un an.</p>
+      <p>Le taux effectif est plus grand que le taux nominal. C'est le taux effectif qui indique combien on gagne vraiment en un an.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -499,24 +499,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · Taux mensuel composé équivalent à 7,2&nbsp;% par an (effectif)</div>
-      <button type="button" class="ligne" data-r="Juste : 12 mois dans l'année.">12 périodes dans l'année</button>
-      <button type="button" class="ligne" data-faux="Diviser par 12 donne le taux <strong>proportionnel</strong>. Le taux équivalent vérifie $(1+\tau_m)^{12}=1{,}072$ : $\tau_m=1{,}072^{1/12}-1\approx0{,}5811\,\%$."><span class="m">\tau_m=\dfrac{7{,}2\,\%}{12}=0{,}6\,\%</span></button>
-      <button type="button" class="ligne" data-r="Ce contrôle est juste… et il ne redonne pas 7,2 % : l&#x27;erreur est avant.">contrôle&nbsp;: <span class="m">1{,}006^{12}-1\approx7{,}44\,\%</span></button>
+      <div class="titre">Copie A · Le taux annuel effectif est de 7,2&nbsp;%. On cherche le taux mensuel composé équivalent.</div>
+      <button type="button" class="ligne" data-r="Juste : il y a 12 mois dans une année.">12 périodes dans l'année</button>
+      <button type="button" class="ligne" data-faux="Quand on divise par 12, on obtient le taux <strong>proportionnel</strong>. Pour le taux équivalent, il faut $(1+\tau_m)^{12}=1{,}072$ : $\tau_m=1{,}072^{1/12}-1\approx0{,}5811\,\%$."><span class="m">\tau_m=\dfrac{7{,}2\,\%}{12}=0{,}6\,\%</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette vérification est juste. On devrait retrouver 7,2 %, mais on ne les retrouve pas. L&#x27;erreur est plus haut.">vérification&nbsp;: <span class="m">1{,}006^{12}-1\approx7{,}44\,\%</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · Taux annuel effectif d'un taux trimestriel composé de 1,8&nbsp;%</div>
+      <div class="titre">Copie B · Le taux trimestriel composé est de 1,8&nbsp;%. On cherche le taux annuel effectif.</div>
       <button type="button" class="ligne" data-r="Juste.">coefficient trimestriel&nbsp;: <span class="m">1{,}018</span></button>
       <button type="button" class="ligne" data-r="Juste.">4 trimestres dans l'année</button>
-      <button type="button" class="ligne" data-faux="$4\times1{,}8\,\%$ est le taux nominal. L'effectif compose : $1{,}018^4-1\approx7{,}3967\,\%$."><span class="m">\tau_a=4\times1{,}8\,\%=7{,}2\,\%</span></button>
+      <button type="button" class="ligne" data-faux="$4\times1{,}8\,\%$ est le taux nominal. Pour le taux effectif, on calcule une puissance : $1{,}018^4-1\approx7{,}3967\,\%$."><span class="m">\tau_a=4\times1{,}8\,\%=7{,}2\,\%</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · Taux nominal de 3,6&nbsp;% par an, capitalisation mensuelle&nbsp;: taux mensuel</div>
-      <button type="button" class="ligne" data-faux="Un taux <strong>nominal</strong> est proportionnel : $\tau_m=\dfrac{3{,}6\,\%}{12}=0{,}3\,\%$. La racine sert quand le taux annoncé est effectif. Puis $\tau_{\text{eff}}=1{,}003^{12}-1\approx3{,}66\,\%$."><span class="m">\tau_m=1{,}036^{1/12}-1</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">\approx0{,}2952\,\%</span></button>
-      <button type="button" class="ligne" data-r="Cohérent avec la ligne précédente… mais un taux effectif égal au nominal, avec une capitalisation mensuelle, doit alerter.">taux effectif&nbsp;: <span class="m">3{,}6\,\%</span></button>
+      <div class="titre">Copie C · Le taux annuel nominal est de 3,6&nbsp;%, avec capitalisation mensuelle. On cherche le taux mensuel.</div>
+      <button type="button" class="ligne" data-faux="Avec un taux <strong>nominal</strong>, on divise : $\tau_m=\dfrac{3{,}6\,\%}{12}=0{,}3\,\%$. On prend une racine seulement si le taux donné est effectif. Ensuite, $\tau_{\text{eff}}=1{,}003^{12}-1\approx3{,}66\,\%$."><span class="m">\tau_m=1{,}036^{1/12}-1</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\approx0{,}2952\,\%</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut. Avec une capitalisation mensuelle, le taux effectif doit être plus grand que le taux nominal.">taux effectif&nbsp;: <span class="m">3{,}6\,\%</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -526,7 +526,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="7 et 8">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Passer d'un taux annuel à un taux périodique, et inversement. Calculatrice nécessaire.</p>
+  <p>On connaît le taux annuel et on cherche le taux par période, ou le contraire. Prenez une calculatrice.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -536,11 +536,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Taux composés équivalents&nbsp;: mêmes coefficients sur la même durée, <span class="m">(1+\tau_p)^p=1+\tau_a</span>.</li>
-      <li>Annuel effectif → périodique&nbsp;: racine <span class="m">p</span>-ième, pas division par <span class="m">p</span>.</li>
-      <li>Périodique → annuel effectif&nbsp;: puissance <span class="m">p</span>, pas multiplication par <span class="m">p</span>.</li>
-      <li>Nominal = <span class="m">p\times</span> taux périodique (proportionnel)&nbsp;; effectif = <span class="m">(1+\tau_p)^p-1</span>, plus grand que le nominal.</li>
-      <li>En intérêts <strong>simples</strong>, proportionnel et équivalent coïncident (notion 1).</li>
+      <li>Deux taux composés sont équivalents s'ils donnent le même coefficient sur la même durée&nbsp;: <span class="m">(1+\tau_p)^p=1+\tau_a</span>.</li>
+      <li>Du taux annuel effectif au taux par période&nbsp;: on prend la racine <span class="m">p</span>-ième, on ne divise pas par <span class="m">p</span>.</li>
+      <li>Du taux par période au taux annuel effectif&nbsp;: on calcule une puissance <span class="m">p</span>, on ne multiplie pas par <span class="m">p</span>.</li>
+      <li>Taux nominal = <span class="m">p\times</span> taux par période. Taux effectif = <span class="m">(1+\tau_p)^p-1</span>. Le taux effectif est plus grand que le taux nominal.</li>
+      <li>En intérêts <strong>simples</strong>, le taux proportionnel et le taux équivalent sont égaux (notion 1).</li>
     </ol>
   </div>
   <div class="suite">
@@ -682,7 +682,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -751,7 +751,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -836,7 +836,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -989,7 +989,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1034,12 +1034,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1408,9 +1408,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1541,10 +1541,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1636,7 +1636,7 @@ const eg4 = v => pct4(v).slice(1, -1).replace(/^(?!\\approx)/, "=");            
     const l = (lab, v, cls) => `<div class="l"><span>${lab}</span><div class="b ${cls}" style="width:${(100 * (v - 900) / (max - 900)).toFixed(1)}%">${montant(v)}&nbsp;€</div></div>`;
     zone.innerHTML = l(`${fr(t * 100)}&nbsp;% par an`, A, "") + l(`${tx(prop)}&nbsp;% par ${NOMS4[p][1]} (÷${p})`, P, "pg") + l(`${tx(eq)}&nbsp;% par ${NOMS4[p][1]} (racine)`, 1000 * (1 + eq) ** p, "ok");
     $("#f-eq").innerHTML = tex(`\\tau_p=(1+${nt(t)})^{1/${p}}-1\\approx${pc4(eq)}\\,\\%`, true);
-    $("#m-eq").innerHTML = `Le taux proportionnel (÷${p}) donne ${montant(P)}&nbsp;€, soit un taux effectif ${tx(P / 1000 - 1).replace(/^≈\s/, "d'environ ").replace(/^(?!d)/, "de ")}&nbsp;% au lieu de ${fr(t * 100)}&nbsp;%. Le taux équivalent redonne exactement ${montant(A)}&nbsp;€.`;
+    $("#m-eq").innerHTML = `Le taux proportionnel (÷${p}) donne ${montant(P)}&nbsp;€. Le taux effectif est donc ${tx(P / 1000 - 1).replace(/^≈\s/, "d'environ ").replace(/^(?!d)/, "de ")}&nbsp;% au lieu de ${fr(t * 100)}&nbsp;%. Avec le taux équivalent, on retrouve exactement ${montant(A)}&nbsp;€.`;
   }
   rt.addEventListener("input", dessiner);
   $("#p-p").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { p = +b.dataset.p; dessiner(); } });
@@ -1646,40 +1646,40 @@ const eg4 = v => pct4(v).slice(1, -1).replace(/^(?!\\approx)/, "=");            
 /* ================= Générateur ================= */
 function tirerTaux4() {
   const type = choisir(["vers-periode", "vers-annee", "nominal"]), p = choisir([2, 4, 12]), [adj, , pers] = NOMS4[p];
-  const etapeP = { question: "combien de périodes dans l'année&nbsp;?", choix: `$p=${p}$`, ok: "Oui.", indice: `Combien de ${pers} dans une année ?`,
+  const etapeP = { question: "combien y a-t-il de périodes dans une année&nbsp;?", choix: `$p=${p}$`, ok: "Oui.", indice: `Combien y a-t-il de ${pers} dans une année ?`,
     faux: [2, 4, 12, 52].filter(x => x !== p).slice(0, 2).map(x => ({choix: `$p=${x}$`, v: "non", r: `Il y a ${p} ${pers} dans une année.`})), ligne: `p=${p}`, note: "\\text{Périodes}" };
   if (type === "vers-periode") {
     const ta = choisir([.03, .04, .045, .05, .06, .072, .08, .1]), tp = (1 + ta) ** (1 / p) - 1;
-    return { consigne: `Taux annuel effectif de ${fr(ta * 100)}&nbsp;%. Quel taux ${adj} composé lui est équivalent&nbsp;?`, depart: `\\tau_a=${nt(ta)}`, empile: true, brut: {type, p, ta, juste: tp},
+    return { consigne: `Un placement a un taux annuel effectif de ${fr(ta * 100)}&nbsp;%. Quel est le taux ${adj} composé équivalent&nbsp;?`, depart: `\\tau_a=${nt(ta)}`, empile: true, brut: {type, p, ta, juste: tp},
       etapes: [etapeP,
-        { question: "quelle équation&nbsp;?", choix: `$(1+\\tau_p)^{${p}}=${nt(1 + ta)}$`, ok: "Oui : mêmes coefficients sur un an.", indice: "Sur un an, $p$ périodes composées doivent donner le coefficient annuel.",
-          faux: [{choix: `$${p}\\,\\tau_p=${nt(ta)}$`, v: "non", r: "Ce serait le taux proportionnel, valable en intérêts simples ou pour un taux nominal."}, {choix: `$1+\\tau_p=${nt(1 + ta)}^{${p}}$`, v: "non", r: "C'est l'inverse : la période est plus courte, son coefficient est plus petit."}],
+        { question: "quelle équation faut-il écrire&nbsp;?", choix: `$(1+\\tau_p)^{${p}}=${nt(1 + ta)}$`, ok: "Oui : les coefficients sur un an sont égaux.", indice: "On multiplie $p$ fois par le coefficient d'une période. On doit obtenir le coefficient annuel.",
+          faux: [{choix: `$${p}\\,\\tau_p=${nt(ta)}$`, v: "non", r: "C'est le taux proportionnel. Il sert en intérêts simples ou avec un taux nominal."}, {choix: `$1+\\tau_p=${nt(1 + ta)}^{${p}}$`, v: "non", r: "C'est l'inverse. La période est plus courte qu'une année, donc son coefficient est plus petit."}],
           ligne: `(1+\\tau_p)^{${p}}=${nt(1 + ta)}`, note: "\\text{Équation}" },
-        { question: "pour isoler $\\tau_p$&nbsp;?", choix: `$\\fct{z^{1/${p}}}$, puis $\\fct{z-1}$`, ok: "Oui.", indice: `Défaites la puissance ${p}.`,
-          faux: [{choix: `$\\fct{z/${p}}$, puis $\\fct{z-1}$`, v: "non", r: "Une puissance se défait par une racine."}], ligne: `\\tau_p=${nt(1 + ta)}^{1/${p}}-1`, note: "\\text{Résolution}" }],
-      final: {question: "Dernière étape&nbsp;: le taux " + adj + "&nbsp;?", options: [{choix: pct4(tp), v: "ok", r: "Oui."}, {choix: pct4(ta / p), v: "non", r: "C'est le taux proportionnel : il donnerait plus que " + fr(ta * 100) + " % sur l'année."}, {choix: pct4((1 + ta) ** p - 1), v: "non", r: "On a élevé à la puissance au lieu de prendre la racine."}]},
-      verif: `$\\tau_p\\approx${pc4(tp)}\\,\\%$. Contrôle : $(1+\\tau_p)^{${p}}=${nt(1 + ta)}$ ✓.` };
+        { question: "que faire pour isoler $\\tau_p$&nbsp;?", choix: `$\\fct{z^{1/${p}}}$, puis $\\fct{z-1}$`, ok: "Oui.", indice: `Quelle opération enlève la puissance ${p} ?`,
+          faux: [{choix: `$\\fct{z/${p}}$, puis $\\fct{z-1}$`, v: "non", r: "Pour enlever une puissance, on prend une racine."}], ligne: `\\tau_p=${nt(1 + ta)}^{1/${p}}-1`, note: "\\text{Résolution}" }],
+      final: {question: "Dernière étape&nbsp;: quel est le taux " + adj + "&nbsp;?", options: [{choix: pct4(tp), v: "ok", r: "Oui."}, {choix: pct4(ta / p), v: "non", r: "C'est le taux proportionnel. Avec ce taux, on gagnerait plus que " + fr(ta * 100) + " % sur l'année."}, {choix: pct4((1 + ta) ** p - 1), v: "non", r: "Vous avez calculé une puissance. Il faut prendre une racine."}]},
+      verif: `$\\tau_p\\approx${pc4(tp)}\\,\\%$. Vérification : $(1+\\tau_p)^{${p}}=${nt(1 + ta)}$ ✓.` };
   }
   if (type === "vers-annee") {
     const tp = p === 12 ? choisir([.003, .004, .005, .006, .008, .01]) : p === 4 ? choisir([.01, .012, .015, .018, .02, .025]) : choisir([.02, .025, .03, .035, .04]), ta = (1 + tp) ** p - 1;
-    return { consigne: `Taux ${adj} composé de ${fr(tp * 100)}&nbsp;%. Quel est le taux annuel effectif&nbsp;?`, depart: `\\tau_p=${nt(tp)}`, empile: true, brut: {type, p, tp, juste: ta},
+    return { consigne: `Un placement a un taux ${adj} composé de ${fr(tp * 100)}&nbsp;%. Quel est le taux annuel effectif&nbsp;?`, depart: `\\tau_p=${nt(tp)}`, empile: true, brut: {type, p, tp, juste: ta},
       etapes: [etapeP,
-        { question: "quelle équation&nbsp;?", choix: `$1+\\tau_a=${nt(1 + tp)}^{${p}}$`, ok: "Oui : un an = " + p + " " + pers + " composés.", indice: "Composez les " + p + " coefficients de l'année.",
-          faux: [{choix: `$\\tau_a=${p}\\times${nt(tp)}$`, v: "non", r: "Ce serait le taux nominal : il oublie la composition."}, {choix: `$1+\\tau_a=${nt(1 + tp)}^{1/${p}}$`, v: "non", r: "L'année est plus longue : on élève à la puissance."}],
+        { question: "quelle équation faut-il écrire&nbsp;?", choix: `$1+\\tau_a=${nt(1 + tp)}^{${p}}$`, ok: "Oui : il y a " + p + " " + pers + " dans une année.", indice: "On multiplie " + p + " fois par le coefficient d'une période.",
+          faux: [{choix: `$\\tau_a=${p}\\times${nt(tp)}$`, v: "non", r: "C'est le taux nominal. Il ne compte pas les intérêts sur intérêts."}, {choix: `$1+\\tau_a=${nt(1 + tp)}^{1/${p}}$`, v: "non", r: "L'année est plus longue que la période : il faut une puissance, pas une racine."}],
           ligne: `1+\\tau_a=${nt(1 + tp)}^{${p}}`, note: "\\text{Équation}" },
-        { question: "puis&nbsp;?", choix: "$\\fct{z-1}$", ok: "Oui.", indice: "Isolez $\\tau_a$.", faux: [{choix: `$\\fct{z^{1/${p}}}$`, v: "non", r: "La puissance porte sur le nombre connu : il suffit de calculer, puis de retirer 1."}], ligne: `\\tau_a=${nt(1 + tp)}^{${p}}-1`, note: "\\fct{z-1}" }],
-      final: {question: "Dernière étape&nbsp;: le taux annuel effectif&nbsp;?", options: [{choix: pct4(ta), v: "ok", r: "Oui."}, {choix: pct4(p * tp), v: "non", r: "C'est le taux nominal : il oublie la composition."}, {choix: pct4((1 + tp) ** (1 / p) - 1), v: "non", r: "Racine au lieu de puissance."}]},
+        { question: "que fait-on ensuite&nbsp;?", choix: "$\\fct{z-1}$", ok: "Oui.", indice: "Isolez $\\tau_a$.", faux: [{choix: `$\\fct{z^{1/${p}}}$`, v: "non", r: "On connaît le nombre qui est à la puissance. On calcule cette puissance, puis on retire 1."}], ligne: `\\tau_a=${nt(1 + tp)}^{${p}}-1`, note: "\\fct{z-1}" }],
+      final: {question: "Dernière étape&nbsp;: quel est le taux annuel effectif&nbsp;?", options: [{choix: pct4(ta), v: "ok", r: "Oui."}, {choix: pct4(p * tp), v: "non", r: "C'est le taux nominal. Il ne compte pas les intérêts sur intérêts."}, {choix: pct4((1 + tp) ** (1 / p) - 1), v: "non", r: "Vous avez pris une racine. Il faut une puissance."}]},
       verif: `$\\tau_a=${nt(1 + tp)}^{${p}}-1${eg4(ta)}$, un peu plus que $${p}\\times${nt(tp * 100)}\\,\\%=${pc4(p * tp)}\\,\\%$.` };
   }
   const tn = p === 12 ? choisir([.024, .036, .048, .06, .072, .09, .12]) : p === 4 ? choisir([.04, .05, .06, .08, .1]) : choisir([.04, .05, .06, .07]), tp = tn / p, ta = (1 + tp) ** p - 1;
-  return { consigne: `Un taux annuel <strong>nominal</strong> de ${fr(tn * 100)}&nbsp;%, capitalisation ${adj === "mensuel" ? "mensuelle" : adj === "trimestriel" ? "trimestrielle" : "semestrielle"}. Quel est le taux annuel effectif&nbsp;?`, depart: `\\tau_{\\text{nom}}=${nt(tn)}`, empile: true, brut: {type, p, tn, juste: ta},
+  return { consigne: `Un placement a un taux annuel <strong>nominal</strong> de ${fr(tn * 100)}&nbsp;%, avec capitalisation ${adj === "mensuel" ? "mensuelle" : adj === "trimestriel" ? "trimestrielle" : "semestrielle"}. Quel est le taux annuel effectif&nbsp;?`, depart: `\\tau_{\\text{nom}}=${nt(tn)}`, empile: true, brut: {type, p, tn, juste: ta},
     etapes: [etapeP,
-      { question: "quel taux par période&nbsp;?", choix: `$\\tau_p=\\dfrac{${nt(tn)}}{${p}}=${nt(arrondi(tp))}$`, ok: "Oui : un taux nominal est proportionnel.", indice: "Nominal = $p$ × taux périodique.",
-        faux: [{choix: `$\\tau_p=${nt(1 + tn)}^{1/${p}}-1$`, v: "non", r: "La racine sert quand le taux annoncé est effectif. Ici il est nominal : on divise."}, {choix: `$\\tau_p=${nt(arrondi(tn * p))}$`, v: "non", r: "La période est plus courte : on divise."}],
+      { question: "quel est le taux par période&nbsp;?", choix: `$\\tau_p=\\dfrac{${nt(tn)}}{${p}}=${nt(arrondi(tp))}$`, ok: "Oui : avec un taux nominal, on divise.", indice: "Taux nominal = $p$ × taux par période.",
+        faux: [{choix: `$\\tau_p=${nt(1 + tn)}^{1/${p}}-1$`, v: "non", r: "On prend une racine quand le taux donné est effectif. Ici, le taux est nominal : on divise."}, {choix: `$\\tau_p=${nt(arrondi(tn * p))}$`, v: "non", r: "La période est plus courte qu'une année : on divise."}],
         ligne: `\\tau_p=\\dfrac{${nt(tn)}}{${p}}=${nt(arrondi(tp))}`, note: "\\text{Taux périodique}" },
-      { question: "taux effectif&nbsp;?", choix: `$\\tau_{\\text{eff}}=${nt(arrondi(1 + tp))}^{${p}}-1$`, ok: "Oui.", indice: "Composez les $p$ périodes.",
-        faux: [{choix: `$\\tau_{\\text{eff}}=${nt(tn)}$`, v: "non", r: "Le nominal oublie la composition."}], ligne: `\\tau_{\\text{eff}}=${nt(arrondi(1 + tp))}^{${p}}-1`, note: "\\text{Effectif}" }],
-    final: {question: "Dernière étape&nbsp;: le taux effectif&nbsp;?", options: [{choix: pct4(ta), v: "ok", r: "Oui."}, {choix: pct4(tn), v: "non", r: "C'est le nominal."}, {choix: pct4((1 + tn) ** (1 / p) - 1), v: "non", r: "Ce n'est pas un taux annuel."}]},
+      { question: "quel calcul donne le taux effectif&nbsp;?", choix: `$\\tau_{\\text{eff}}=${nt(arrondi(1 + tp))}^{${p}}-1$`, ok: "Oui.", indice: "On multiplie $p$ fois par le coefficient d'une période, puis on retire 1.",
+        faux: [{choix: `$\\tau_{\\text{eff}}=${nt(tn)}$`, v: "non", r: "C'est le taux nominal. Il ne compte pas les intérêts sur intérêts."}], ligne: `\\tau_{\\text{eff}}=${nt(arrondi(1 + tp))}^{${p}}-1`, note: "\\text{Effectif}" }],
+    final: {question: "Dernière étape&nbsp;: quel est le taux effectif&nbsp;?", options: [{choix: pct4(ta), v: "ok", r: "Oui."}, {choix: pct4(tn), v: "non", r: "C'est le taux nominal."}, {choix: pct4((1 + tn) ** (1 / p) - 1), v: "non", r: "Ce n'est pas un taux annuel, c'est un taux par période."}]},
     verif: `$\\tau_{\\text{eff}}${eg4(ta)}>${nt(tn * 100)}\\,\\%$.` };
 }
 exerciceGuide($("#exo"), {tirer: tirerTaux4, cle: PAGE, suite: "les exercices 7 et 8 de la feuille 2"});
@@ -1689,28 +1689,28 @@ const qPc4 = (enonce, juste, faux, corr) => ({enonce, corr, choix: [{t: pct4(jus
   controle: () => faux.some(([v]) => Math.abs(v - juste) < 5e-7) ? ["distracteur égal à la bonne réponse"] : []});
 const QCM = [
   () => { const ta = choisir([.04, .05, .06, .08]), p = choisir([4, 12]), tp = (1 + ta) ** (1 / p) - 1;
-    return qPc4(`Taux ${NOMS4[p][0]} composé équivalent à ${fr(ta * 100)}&nbsp;% par an (effectif)&nbsp;?`, tp, [[ta / p, "C'est le taux proportionnel."], [(1 + ta) ** p - 1, "Racine, pas puissance."], [ta ** (1 / p), "On prend la racine du <strong>coefficient</strong> $1+\\tau_a$, puis on retire 1."]],
+    return qPc4(`Un placement rapporte ${fr(ta * 100)}&nbsp;% par an (taux effectif). Quel est le taux ${NOMS4[p][0]} composé équivalent&nbsp;?`, tp, [[ta / p, "C'est le taux proportionnel."], [(1 + ta) ** p - 1, "Vous avez calculé une puissance. Il faut prendre une racine."], [ta ** (1 / p), "On prend la racine du <strong>coefficient</strong> $1+\\tau_a$, puis on retire 1."]],
       `<p>$(1+\\tau)^{${p}}=${nt(1 + ta)}$, donc $\\tau=${nt(1 + ta)}^{1/${p}}-1\\approx${pc4(tp)}\\,\\%$.</p>`); },
   () => { const tp = choisir([.015, .02, .025]), ta = (1 + tp) ** 4 - 1;
-    return qPc4(`Taux trimestriel composé de ${fr(tp * 100)}&nbsp;%. Taux annuel effectif&nbsp;?`, ta, [[4 * tp, "C'est le taux nominal."], [(1 + tp) ** (1 / 4) - 1, "Puissance, pas racine."]],
+    return qPc4(`Un placement a un taux trimestriel composé de ${fr(tp * 100)}&nbsp;%. Quel est le taux annuel effectif&nbsp;?`, ta, [[4 * tp, "C'est le taux nominal."], [(1 + tp) ** (1 / 4) - 1, "Vous avez pris une racine. Il faut une puissance."]],
       `<p>$${nt(1 + tp)}^4-1\\approx${pc4(ta)}\\,\\%$.</p>`); },
   () => { const tn = choisir([.06, .072, .09, .12]), ta = (1 + tn / 12) ** 12 - 1;
-    return qPc4(`Taux nominal annuel ${fr(tn * 100)}&nbsp;%, capitalisation mensuelle. Taux effectif annuel&nbsp;?`, ta, [[tn, "C'est le nominal."], [(1 + tn) ** (1 / 12) - 1, "Ce n'est pas un taux annuel."], [(1 + tn) ** 12 - 1, "Le taux mensuel est $" + nt(tn * 100) + "\\,\\%/12$."]],
+    return qPc4(`Un placement a un taux annuel nominal de ${fr(tn * 100)}&nbsp;%, avec capitalisation mensuelle. Quel est le taux annuel effectif&nbsp;?`, ta, [[tn, "C'est le taux nominal."], [(1 + tn) ** (1 / 12) - 1, "Ce n'est pas un taux annuel, c'est un taux par période."], [(1 + tn) ** 12 - 1, "Le taux mensuel est $" + nt(tn * 100) + "\\,\\%/12$."]],
       `<p>$\\tau_m=\\frac{${nt(tn)}}{12}=${nt(arrondi(tn / 12))}$, puis $\\tau_{\\text{eff}}=${nt(arrondi(1 + tn / 12))}^{12}-1\\approx${pc4(ta)}\\,\\%$.</p>`); },
   () => { const tn = choisir([.048, .06, .084]);
-    return { enonce: `Un taux nominal de ${fr(tn * 100)}&nbsp;% avec capitalisation mensuelle correspond à un taux mensuel de&nbsp;:`, choix: [{t: `$${pc4(tn / 12, 2)}\\,\\%$`, ok: true}, {t: pct4((1 + tn) ** (1 / 12) - 1), r: "Un taux nominal est proportionnel : on divise par 12."}, {t: `$${pc4(tn * 12, 2)}\\,\\%$`, r: "On divise par 12."}],
-      corr: `<p>Nominal = 12 × mensuel, donc $\\tau_m=${nt(tn * 100)}\\,\\%/12=${pc4(tn / 12, 2)}\\,\\%$.</p>` }; },
-  () => ({ enonce: "Deux taux composés sont équivalents lorsque&nbsp;:", choix: [{t: "ils donnent le même capital sur une même durée", ok: true}, {t: "ils sont proportionnels à la durée de leur période", r: "C'est la définition en intérêts simples."}, {t: "ils ont la même valeur", r: "Un taux mensuel et un taux annuel n'ont pas la même valeur."}],
-    corr: "<p>On égalise les coefficients : $(1+\\tau_p)^p=1+\\tau_a$.</p>" }),
+    return { enonce: `Un placement a un taux annuel nominal de ${fr(tn * 100)}&nbsp;%, avec capitalisation mensuelle. Quel est le taux mensuel&nbsp;?`, choix: [{t: `$${pc4(tn / 12, 2)}\\,\\%$`, ok: true}, {t: pct4((1 + tn) ** (1 / 12) - 1), r: "Avec un taux nominal, on divise par 12."}, {t: `$${pc4(tn * 12, 2)}\\,\\%$`, r: "Un mois est plus court qu'une année : on divise par 12."}],
+      corr: `<p>Taux nominal = 12 × taux mensuel, donc $\\tau_m=${nt(tn * 100)}\\,\\%/12=${pc4(tn / 12, 2)}\\,\\%$.</p>` }; },
+  () => ({ enonce: "Deux taux composés sont équivalents quand&nbsp;:", choix: [{t: "ils donnent le même capital après la même durée", ok: true}, {t: "ils sont proportionnels à la durée de leur période", r: "C'est vrai seulement en intérêts simples."}, {t: "ils ont la même valeur", r: "Un taux mensuel et un taux annuel n'ont pas la même valeur."}],
+    corr: "<p>Les coefficients sur un an sont égaux : $(1+\\tau_p)^p=1+\\tau_a$.</p>" }),
   () => { const t = choisir([.06, .09, .12]);
-    return { enonce: `Placement A&nbsp;: ${fr(t * 100)}&nbsp;% par an (effectif). Placement B&nbsp;: ${fr(t * 100)}&nbsp;% nominal, capitalisation mensuelle. Sur un an&nbsp;:`, choix: [{t: "B rapporte plus", ok: true}, {t: "A rapporte plus", r: `B : $(1+${nt(t)}/12)^{12}-1\\approx${pc4((1 + t / 12) ** 12 - 1)}\\,\\%$.`}, {t: "Ils rapportent autant", r: "Le nominal n'est pas un taux effectif."}],
-      corr: `<p>Effectif de B : $\\approx${pc4((1 + t / 12) ** 12 - 1)}\\,\\%>${nt(t * 100)}\\,\\%$.</p>` }; },
+    return { enonce: `Le placement A a un taux annuel effectif de ${fr(t * 100)}&nbsp;%. Le placement B a un taux annuel nominal de ${fr(t * 100)}&nbsp;%, avec capitalisation mensuelle. Lequel rapporte le plus en un an&nbsp;?`, choix: [{t: "B rapporte plus", ok: true}, {t: "A rapporte plus", r: `Le taux effectif de B est plus grand : $(1+${nt(t)}/12)^{12}-1\\approx${pc4((1 + t / 12) ** 12 - 1)}\\,\\%$.`}, {t: "Ils rapportent autant", r: "Un taux nominal n'est pas un taux effectif."}],
+      corr: `<p>Le taux effectif de B est $\\approx${pc4((1 + t / 12) ** 12 - 1)}\\,\\%>${nt(t * 100)}\\,\\%$.</p>` }; },
   () => { const ta = choisir([.045, .05, .07]), ts = Math.sqrt(1 + ta) - 1;
-    return qPc4(`Taux semestriel composé équivalent à ${fr(ta * 100)}&nbsp;% par an&nbsp;?`, ts, [[ta / 2, "C'est le taux proportionnel."], [(1 + ta) ** 2 - 1, "Racine carrée, pas carré."]],
+    return qPc4(`Un placement rapporte ${fr(ta * 100)}&nbsp;% par an (taux effectif). Quel est le taux semestriel composé équivalent&nbsp;?`, ts, [[ta / 2, "C'est le taux proportionnel."], [(1 + ta) ** 2 - 1, "Vous avez calculé un carré. Il faut prendre une racine carrée."]],
       `<p>$(1+\\tau_s)^2=${nt(1 + ta)}$, donc $\\tau_s=\\sqrt{${nt(1 + ta)}}-1\\approx${pc4(ts)}\\,\\%$.</p>`); },
   () => { const tm = choisir([.004, .005, .008]);
-    return { enonce: `Pour vérifier qu'un taux mensuel $\\tau_m=${nt(tm)}$ équivaut au taux annuel effectif annoncé, on compare $1+\\tau_a$ à&nbsp;:`, choix: [{t: `$${nt(1 + tm)}^{12}$`, ok: true}, {t: `$12\\times${nt(1 + tm)}$`, r: "Les coefficients se multiplient : puissance 12."}, {t: `$1+12\\times${nt(tm)}$`, r: "Ce serait le calcul en intérêts simples."}],
-      corr: `<p>Douze mois composés : coefficient $${nt(1 + tm)}^{12}$.</p>` }; },
+    return { enonce: `On veut vérifier que le taux mensuel $\\tau_m=${nt(tm)}$ est équivalent au taux annuel effectif $\\tau_a$. On compare $1+\\tau_a$ avec&nbsp;:`, choix: [{t: `$${nt(1 + tm)}^{12}$`, ok: true}, {t: `$12\\times${nt(1 + tm)}$`, r: "On multiplie les 12 coefficients entre eux : il faut une puissance 12."}, {t: `$1+12\\times${nt(tm)}$`, r: "C'est le calcul en intérêts simples."}],
+      corr: `<p>En douze mois, on multiplie douze fois par le coefficient mensuel : $${nt(1 + tm)}^{12}$.</p>` }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

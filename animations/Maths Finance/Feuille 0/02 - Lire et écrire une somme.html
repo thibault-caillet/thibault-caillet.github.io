@@ -402,19 +402,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 0 · Notion 2 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Lire et écrire une somme avec le symbole Σ</h1>
-  <p class="chapeau">Le symbole Σ (sigma) n'est pas une nouvelle opération&nbsp;: c'est une <strong>abréviation</strong> pour une longue addition. Savoir le lire évite bien des erreurs sur les suites, les annuités et les emprunts.</p>
+  <p class="chapeau">Le symbole Σ (sigma) n'est pas une nouvelle opération&nbsp;: c'est une façon <strong>plus courte</strong> d'écrire une longue addition. On l'utilise souvent avec les suites, les annuités et les emprunts. Il faut donc savoir le lire.</p>
 </div>
 
 <!-- =============== 1. LA SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="19">
 <div class="num">1 · La situation</div>
 <h2>Douze dépôts</h2>
-<p>On dépose 10&nbsp;€ en janvier, 20&nbsp;€ en février, 30&nbsp;€ en mars, et ainsi de suite jusqu'à 120&nbsp;€ en décembre. Le total est <span class="m">10+20+30+\cdots+120</span>.</p><div class="qcm">
-  <p class="question">Quelle écriture abrège cette somme&nbsp;?</p>
+<p>Une personne met de l'argent sur un compte chaque mois&nbsp;: 10&nbsp;€ en janvier, 20&nbsp;€ en février, 30&nbsp;€ en mars, et ainsi de suite jusqu'à 120&nbsp;€ en décembre. En tout, elle a déposé <span class="m">10+20+30+\cdots+120</span>.</p><div class="qcm">
+  <p class="question">Comment écrire cette somme plus rapidement&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="non" data-r="L'indice avance de 1 en 1 : ce serait $10+11+12+\cdots+120$."><span><span class="m">\displaystyle\sum_{k=10}^{120}k</span></span></button>
     <button type="button" data-v="non" data-r="Ce serait $11+12+13+\cdots+22$."><span><span class="m">\displaystyle\sum_{k=1}^{12}(k+10)</span></span></button>
-    <button type="button" data-v="ok" data-r="Oui : $k$ est le numéro du mois, $10k$ le dépôt de ce mois. Total : 780 €."><span><span class="m">\displaystyle\sum_{k=1}^{12}10k</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui : $k$ est le numéro du mois et $10k$ est la somme déposée ce mois-là, en euros. Total : 780 €."><span><span class="m">\displaystyle\sum_{k=1}^{12}10k</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -423,8 +423,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="19">
 <div class="num">2 · L'idée</div>
-<h2>Un compteur et une recette</h2>
-<p>L'indice <span class="m">k</span> est un <strong>compteur</strong>&nbsp;: il prend toutes les valeurs entières, de la borne du bas à celle du haut. À chaque valeur, on calcule le terme&nbsp;; à la fin, on additionne tout.</p>
+<h2>Un compteur et une formule</h2>
+<p>L'indice <span class="m">k</span> est un <strong>compteur</strong>&nbsp;: il prend toutes les valeurs entières, du nombre écrit en bas au nombre écrit en haut. Ces deux nombres s'appellent les <strong>bornes</strong>. Pour chaque valeur de <span class="m">k</span>, on calcule un terme. À la fin, on additionne tous les termes.</p>
 <div class="scene">
   <div class="boutons" id="b-terme" role="group" aria-label="Terme à additionner"></div>
   <div class="curseur"><label for="r-m">Première valeur</label><input id="r-m" type="range" min="0" max="5" step="1" value="1"><b id="v-m"></b></div>
@@ -437,20 +437,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Pour des entiers <span class="m">m\leq n</span>&nbsp;:</p>
 <div class="md">\sum_{k=m}^{n}u_k=u_m+u_{m+1}+\cdots+u_n</div>
 <p>Nombre de termes&nbsp;: <strong>dernier indice − premier indice + 1</strong>, soit <span class="m">n-m+1</span>.</p>
-</div><p>Le nom de l'indice n'a pas d'importance&nbsp;: <span class="m">\displaystyle\sum_{k=1}^{4}k^2</span> et <span class="m">\displaystyle\sum_{j=1}^{4}j^2</span> désignent le même nombre.</p><h3>Ce que l'on peut sortir de la somme</h3><div class="scene etapes">
+</div><p>Le nom de l'indice n'a pas d'importance&nbsp;: <span class="m">\displaystyle\sum_{k=1}^{4}k^2</span> et <span class="m">\displaystyle\sum_{j=1}^{4}j^2</span> donnent le même résultat.</p><h3>Ce que l'on peut sortir de la somme</h3><div class="scene etapes">
 <div class="etape">
-<p>Prenons trois termes ayant un facteur commun&nbsp;:</p><div class="md">\sum_{k=1}^{3}5u_k=5u_1+5u_2+5u_3</div><div class="qcm">
-  <p class="question">À quoi est-ce égal&nbsp;?</p>
+<p>Voici une somme de trois termes. Tous les termes sont multipliés par 5&nbsp;:</p><div class="md">\sum_{k=1}^{3}5u_k=5u_1+5u_2+5u_3</div><div class="qcm">
+  <p class="question">À quoi cette somme est-elle égale&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on factorise par 5. Un facteur qui ne dépend pas de $k$ peut sortir de la somme."><span><span class="m">5\displaystyle\sum_{k=1}^{3}u_k</span></span></button>
-    <button type="button" data-v="non" data-r="Le facteur 5 est commun aux trois termes : on le met en facteur une seule fois."><span><span class="m">15\displaystyle\sum_{k=1}^{3}u_k</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui : on factorise par 5. Si un facteur ne dépend pas de $k$, on peut le mettre devant la somme."><span><span class="m">5\displaystyle\sum_{k=1}^{3}u_k</span></span></button>
+    <button type="button" data-v="non" data-r="Les trois termes sont multipliés par 5 : quand on factorise, on écrit le 5 une seule fois."><span><span class="m">15\displaystyle\sum_{k=1}^{3}u_k</span></span></button>
     <button type="button" data-v="non" data-r="5 multiplie chaque terme, il ne s'ajoute pas."><span><span class="m">5+\displaystyle\sum_{k=1}^{3}u_k</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Et si le terme ne dépend pas de <span class="m">k</span> du tout&nbsp;? On additionne plusieurs fois le même nombre&nbsp;:</p><div class="md">\sum_{k=1}^{4}7=7+7+7+7=4\times7</div>
+<p>Parfois, le terme ne dépend pas de <span class="m">k</span>. Dans ce cas, on additionne plusieurs fois le même nombre&nbsp;:</p><div class="md">\sum_{k=1}^{4}7=7+7+7+7=4\times7</div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div><div class="encadre cle">
@@ -462,19 +462,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 3. LA MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="17 (question 1) et 19">
 <div class="num">3 · La méthode</div>
-<h2>Développer, ou reconnaître</h2>
+<h2>Lire une somme, ou l'écrire avec Σ</h2>
 <div class="encadre">
   <ol>
-    <li><strong>Lire</strong>&nbsp;: première valeur, dernière valeur, terme. Compter les termes&nbsp;: dernier − premier + 1.</li>
-    <li><strong>Développer</strong>&nbsp;: remplacer l'indice par chaque valeur, l'une après l'autre, sans rien calculer d'abord.</li>
-    <li><strong>Écrire avec Σ</strong>&nbsp;: trouver une formule du terme en fonction d'un compteur, puis les deux bornes.</li>
-    <li><strong>Contrôler</strong> le premier et le dernier terme.</li>
+    <li><strong>Lire</strong>&nbsp;: regarder la première valeur, la dernière valeur et la formule du terme. Compter les termes&nbsp;: dernier − premier + 1.</li>
+    <li><strong>Développer</strong>&nbsp;: remplacer l'indice par chaque valeur, l'une après l'autre. Écrire tous les termes avant de calculer.</li>
+    <li><strong>Écrire avec Σ</strong>&nbsp;: trouver la formule du terme numéro <span class="m">k</span>, puis les deux bornes.</li>
+    <li><strong>Vérifier</strong> le premier et le dernier terme.</li>
   </ol>
 
 </div><h3>Exemple 1 · Développer et calculer (guidé)</h3><div class="scene etapes">
 <div class="etape">
 <p>Calculer <span class="m">\displaystyle\sum_{k=2}^{5}(3k-1)</span>.</p><div class="qcm">
-  <p class="question">Combien de termes&nbsp;?</p>
+  <p class="question">Combien y a-t-il de termes&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="non" data-r="$5-2=3$ compte les écarts. Listez : $k=2$, 3, 4, 5."><span>3</span></button>
     <button type="button" data-v="ok" data-r="Oui : $5-2+1=4$."><span>4</span></button>
@@ -489,10 +489,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div><h3>Exemple 2 · Écrire avec Σ (à vous)</h3><div class="scene etapes">
 <div class="etape">
-<p>Écrire <span class="m">7+10+13+\cdots+34</span> avec le symbole Σ, le compteur partant de <span class="m">k=1</span>.</p><div class="qcm">
+<p>Écrire <span class="m">7+10+13+\cdots+34</span> avec le symbole Σ. Le compteur commence à <span class="m">k=1</span>.</p><div class="qcm">
   <p class="question">Quel est le terme numéro <span class="m">k</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Pour $k=1$, cela donne 4. Les termes augmentent de 3 à chaque pas : il faut $3k$."><span><span class="m">k+3</span></span></button>
+    <button type="button" data-v="non" data-r="Pour $k=1$, cela donne 4. Les termes augmentent de 3 à chaque fois : il faut $3k$ dans la formule."><span><span class="m">k+3</span></span></button>
     <button type="button" data-v="ok" data-r="Oui : $k=1$ donne 7, $k=2$ donne 10, $k=3$ donne 13."><span><span class="m">3k+4</span></span></button>
     <button type="button" data-v="non" data-r="$k=2$ donnerait 14, pas 10."><span><span class="m">7k</span></span></button>
   </div>
@@ -500,17 +500,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="10" data-ok="Exact : $3k+4=34\iff k=10$. La somme est $\displaystyle\sum_{k=1}^{10}(3k+4)$, avec 10 termes." data-non="Le dernier terme vaut 34." data-aide="Résolvez $3k+4=34$.">
-  <p class="question">Dernière valeur de <span class="m">k</span>&nbsp;?</p>
+<div class="saisie" data-reponse="10" data-ok="Exact : $3k+4=34\iff k=10$. La somme est $\displaystyle\sum_{k=1}^{10}(3k+4)$, avec 10 termes." data-non="Le dernier terme de la somme est 34. Cherchez pour quelle valeur de $k$ on obtient 34." data-aide="Résolvez $3k+4=34$.">
+  <p class="question">Quelle est la dernière valeur de <span class="m">k</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">k=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
-</div><h3>Exemple 3 · Des puissances qui descendent (à vous)</h3><div class="scene etapes">
+</div><h3>Exemple 3 · Des puissances qui diminuent (à vous)</h3><div class="scene etapes">
 <div class="etape">
-<p>Cette forme revient sans cesse avec les annuités&nbsp;: <span class="m">\displaystyle\sum_{k=1}^{4}500\times1{,}02^{4-k}</span>.</p><div class="qcm">
-  <p class="question">Exposants, du premier au dernier terme&nbsp;?</p>
+<p>On utilise souvent ce type de somme avec les annuités&nbsp;: <span class="m">\displaystyle\sum_{k=1}^{4}500\times1{,}02^{4-k}</span>.</p><div class="qcm">
+  <p class="question">Quels sont les exposants, du premier au dernier terme&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="non" data-r="Ce sont les valeurs de $k$. L'exposant est $4-k$."><span>1, 2, 3, 4</span></button>
     <button type="button" data-v="non" data-r="Pour $k=1$, l'exposant est $4-1=3$."><span>4, 3, 2, 1</span></button>
@@ -541,7 +541,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Posons <span class="m">T=\displaystyle\sum_{k=1}^{3}q^k=q+q^2+q^3</span>, avec <span class="m">q\neq1</span>.</p><div class="qcm">
   <p class="question">Que vaut <span class="m">qT</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on multiplie chaque terme par $q$, chaque exposant augmente de 1."><span><span class="m">q^2+q^3+q^4</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui : on multiplie chaque terme par $q$, donc chaque exposant augmente de 1."><span><span class="m">q^2+q^3+q^4</span></span></button>
     <button type="button" data-v="non" data-r="Il faut multiplier &lt;strong&gt;tous&lt;/strong&gt; les termes par $q$."><span><span class="m">q^2+q^2+q^3</span></span></button>
     <button type="button" data-v="non" data-r="$q\times q^k=q^{k+1}$, pas $q^{2k}$."><span><span class="m">q^2+q^4+q^6</span></span></button>
   </div>
@@ -549,7 +549,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 </div>
 <div class="etape">
-<p>En soustrayant, presque tout s'annule&nbsp;:</p><div class="md">\begin{aligned} qT-T&=q^4-q \\ T(q-1)&=q(q^3-1) \\ T&=q\,\dfrac{q^3-1}{q-1} \end{aligned}</div><p>C'est l'idée qui donne la formule de la somme géométrique, à la feuille 1.</p>
+<p>On soustrait <span class="m">T</span>. Presque tous les termes disparaissent&nbsp;:</p><div class="md">\begin{aligned} qT-T&=q^4-q \\ T(q-1)&=q(q^3-1) \\ T&=q\,\dfrac{q^3-1}{q-1} \end{aligned}</div><p>Avec cette méthode, on trouve la formule de la somme géométrique (feuille 1).</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -572,13 +572,13 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="titre">Copie B · Combien de termes dans <span class="m">\sum_{k=4}^{12}u_k</span>&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste.">premier terme <span class="m">u_4</span>, dernier terme <span class="m">u_{12}</span></button>
   <button type="button" class="ligne" data-faux="Il faut ajouter 1 : $12-4+1=9$ termes."><span class="m">12-4=8</span> termes</button>
-  <button type="button" class="ligne" data-r="Juste, et cela montre que $5-4=1$ ne suffit pas.">contrôle sur un cas simple&nbsp;: de <span class="m">k=4</span> à <span class="m">k=5</span>, il y a 2 termes</button>
+  <button type="button" class="ligne" data-r="Juste. On voit que $5-4=1$ ne donne pas le bon nombre de termes : il faut ajouter 1.">vérification avec un exemple simple&nbsp;: de <span class="m">k=4</span> à <span class="m">k=5</span>, il y a 2 termes</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie C · Calculer <span class="m">\sum_{k=1}^{3}k^2</span></div>
   <button type="button" class="ligne" data-faux="On élève chaque terme au carré, puis on additionne : $1^2+2^2+3^2=14$."><span class="m">(1+2+3)^2</span></button>
-  <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L'erreur est avant."><span class="m">=36</span></button>
+  <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d'une ligne fausse. L'erreur est plus haut."><span class="m">=36</span></button>
   <button type="button" class="ligne" data-r="Juste : $3-1+1=3$.">la somme a 3 termes</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -589,7 +589,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="19">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Développer une somme, l'écrire avec Σ, ou lire des exposants.</p>
+<p>Développez une somme, écrivez une somme avec Σ ou trouvez des exposants.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -599,11 +599,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
   <ol>
-    <li>Σ est une abréviation&nbsp;: l'indice avance de 1 en 1, d'une borne à l'autre.</li>
+    <li>Σ est une façon courte d'écrire une addition. L'indice augmente de 1 en 1, de la borne du bas à la borne du haut.</li>
     <li>Nombre de termes&nbsp;: dernier − premier + 1.</li>
-    <li>Un facteur sans l'indice sort de la somme&nbsp;; un terme constant se compte&nbsp;: <span class="m">(n-m+1)\,a</span>.</li>
+    <li>Si un facteur ne dépend pas de l'indice, on peut le mettre devant la somme. Si le terme est un nombre constant <span class="m">a</span>, la somme vaut <span class="m">(n-m+1)\,a</span>.</li>
     <li><span class="m">\sum k^2\neq\left(\sum k\right)^2</span>&nbsp;: on calcule chaque terme avant d'additionner.</li>
-    <li>Toujours contrôler le premier et le dernier terme.</li>
+    <li>Toujours vérifier le premier et le dernier terme.</li>
   </ol>
 </div>
 <div class="suite">
@@ -745,7 +745,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -814,7 +814,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -899,7 +899,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1052,7 +1052,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1097,12 +1097,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1471,9 +1471,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1604,10 +1604,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1942,7 +1942,7 @@ const TERMES = [
     K.forEach((k, i) => { const v = T.f(k), y = H - 26 - hb * v / max, x = g + pas * i + pas * .14;
       svg.append(svgEl("rect", {x, y, width: pas * .72, height: hb * v / max, fill: "var(--op-fond)", stroke: "var(--op)", "stroke-width": 1.5}), svgEl("text", {x: x + pas * .36, y: y - 6, "text-anchor": "middle", class: "graduation", style: "fill:var(--texte);font-weight:600"}, String(v)), svgEl("text", {x: x + pas * .36, y: H - 8, "text-anchor": "middle", class: "graduation"}, (pas > 42 ? "k = " : "") + k)); });
     svg.append(svgEl("line", {x1: 0, y1: H - 26, x2: W, y2: H - 26, stroke: "var(--doux)", "stroke-width": 1.5}));
-    $("#m-som").innerHTML = avecMaths(`Nombre de termes&nbsp;: $${h}-${m}+1=${K.length}$. ` + (T.n === "6" ? "Le terme ne dépend pas de $k$, mais on l'additionne à chaque passage du compteur." : "Une barre par valeur de $k$&nbsp;; la somme est le total des hauteurs."));
+    $("#m-som").innerHTML = avecMaths(`Nombre de termes&nbsp;: $${h}-${m}+1=${K.length}$. ` + (T.n === "6" ? "Le terme ne dépend pas de $k$, mais on l'additionne une fois pour chaque valeur de $k$." : "Il y a une barre pour chaque valeur de $k$. La somme est le total des hauteurs des barres."));
   }
   rm.addEventListener("input", () => { if (+rh.value < +rm.value) rh.value = rm.value; dessiner(); });
   rh.addEventListener("input", () => { if (+rm.value > +rh.value) rm.value = rh.value; dessiner(); });
@@ -1960,41 +1960,41 @@ function tirerSomme() {
     const m = alea(0, 4), nb = alea(3, 5), n = m + nb - 1, a = alea(1, 5), b = alea(0, 6), f = k => a * k + b, L = Array.from({length: nb}, (_, i) => f(m + i)), S = somme(m, n, f);
     const mauvais = Array.from({length: nb}, (_, i) => f(m + i + 1)), court = L.slice(0, -1);
     return { consigne: "Développez puis calculez cette somme.", depart: sig(m, n, par(a, b)), empile: true, brut: {val: S, calc: nb * (L[0] + L[nb - 1]) / 2},
-      etapes: [{ question: "combien de termes&nbsp;?", choix: `$${n}-${m}+1=${nb}$`, ok: "Oui : dernier − premier + 1.", indice: `Listez les valeurs de $k$, de ${m} à ${n}.`, faux: [{choix: `$${n}-${m}=${nb - 1}$`, v: "non", r: "Cela compte les écarts, pas les valeurs : il faut ajouter 1."}, {choix: `$${n}+${m}=${n + m}$`, v: "non", r: "On soustrait les bornes, puis on ajoute 1."}], ligne: `\\text{${nb} termes}`, note: `k=${m}\\text{ à }${n}` },
-        { question: "quel développement&nbsp;?", choix: `$${L.join("+")}$`, ok: "Oui : on a remplacé $k$ par chaque valeur.", indice: `Premier terme : $k=${m}$ dans $${affine(a, b)}$.`, faux: [{choix: `$${mauvais.join("+")}$`, v: "non", r: `Le premier terme s'obtient pour $k=${m}$ : il vaut ${L[0]}.`}, {choix: `$${court.join("+")}$`, v: "non", r: `Il manque le terme pour $k=${n}$.`}], ligne: L.join("+"), note: "\\text{Développer}" }],
+      etapes: [{ question: "combien y a-t-il de termes&nbsp;?", choix: `$${n}-${m}+1=${nb}$`, ok: "Oui : dernier − premier + 1.", indice: `Listez les valeurs de $k$, de ${m} à ${n}.`, faux: [{choix: `$${n}-${m}=${nb - 1}$`, v: "non", r: "Il manque un terme : après la soustraction, il faut ajouter 1."}, {choix: `$${n}+${m}=${n + m}$`, v: "non", r: "On soustrait les bornes, puis on ajoute 1."}], ligne: `\\text{${nb} termes}`, note: `k=${m}\\text{ à }${n}` },
+        { question: "qu'obtient-on quand on développe&nbsp;?", choix: `$${L.join("+")}$`, ok: "Oui : on a remplacé $k$ par chaque valeur.", indice: `Premier terme : $k=${m}$ dans $${affine(a, b)}$.`, faux: [{choix: `$${mauvais.join("+")}$`, v: "non", r: `Pour trouver le premier terme, on prend $k=${m}$. On obtient ${L[0]}.`}, {choix: `$${court.join("+")}$`, v: "non", r: `Il manque le terme pour $k=${n}$.`}], ligne: L.join("+"), note: "\\text{Développer}" }],
       question: "Calculez la somme.", inconnue: "S", reponse: S, aideFinale: `$${L.join("+")}$.`, retourFaux: v => egaux(v, S - L[nb - 1]) ? "Vous avez oublié le dernier terme." : "Additionnez tous les termes.", verif: `$S=${S}$, avec ${nb} termes.` };
   }
   if (type === 1) {
     const a = alea(2, 9), b = alea(1, 9), n = alea(8, 30), f = k => a * k + b;
-    return { consigne: "Écrivez cette somme avec le symbole Σ (le compteur part de $k=1$), puis donnez le nombre de termes.", depart: `${f(1)}+${f(2)}+${f(3)}+\\cdots+${f(n)}`, empile: true, brut: {val: n, calc: (f(n) - f(1)) / a + 1},
-      etapes: [{ question: "quel est le terme numéro $k$&nbsp;?", choix: `$${affine(a, b)}$`, ok: `Oui : on avance de ${a} à chaque pas, et $k=1$ donne ${f(1)}.`, indice: `L'écart entre deux termes est ${a}. Testez $k=1$ et $k=2$.`, faux: [{choix: `$${affine(a, a + b)}$`, v: "non", r: `Pour $k=1$, cela donne ${2 * a + b}, pas ${f(1)}.`}, {choix: `$k+${f(1) - 1}$`, v: "non", r: `Pour $k=2$, cela donne ${f(1) + 1}, pas ${f(2)}.`}], ligne: `u_k=${affine(a, b)}`, note: "\\text{Terme général}" },
-        { question: "comment trouver la dernière valeur de $k$&nbsp;?", choix: `résoudre $${affine(a, b)}=${f(n)}$`, ok: "Oui : la borne du haut est la valeur de $k$ qui donne le dernier terme.", indice: "Le dernier terme est connu, on cherche son numéro.", faux: [{choix: `prendre ${f(n)} : c'est le dernier terme`, v: "non", r: "La borne est un numéro, pas la valeur du terme."}, {choix: `calculer $${f(n)}-${f(1)}$`, v: "non", r: `Les termes avancent de ${a} en ${a}, pas de 1 en 1.`}], ligne: `${affine(a, b)}=${f(n)}`, note: "\\text{Dernier terme}" }],
-      question: "Combien de termes la somme contient-elle ?", inconnue: "n", reponse: n, aideFinale: `$${a}k=${f(n) - b}$.`, retourFaux: v => egaux(v, n - 1) ? "Vous avez compté les écarts : il y a un terme de plus." : "Résolvez l'équation de l'étape précédente.", verif: `La somme s'écrit $\\sum_{k=1}^{${n}}(${affine(a, b)})$.` };
+    return { consigne: "Écrivez cette somme avec le symbole Σ (le compteur commence à $k=1$), puis donnez le nombre de termes.", depart: `${f(1)}+${f(2)}+${f(3)}+\\cdots+${f(n)}`, empile: true, brut: {val: n, calc: (f(n) - f(1)) / a + 1},
+      etapes: [{ question: "quel est le terme numéro $k$&nbsp;?", choix: `$${affine(a, b)}$`, ok: `Oui : les termes augmentent de ${a} à chaque fois, et $k=1$ donne ${f(1)}.`, indice: `L'écart entre deux termes est ${a}. Testez $k=1$ et $k=2$.`, faux: [{choix: `$${affine(a, a + b)}$`, v: "non", r: `Pour $k=1$, cela donne ${2 * a + b}, pas ${f(1)}.`}, {choix: `$k+${f(1) - 1}$`, v: "non", r: `Pour $k=2$, cela donne ${f(1) + 1}, pas ${f(2)}.`}], ligne: `u_k=${affine(a, b)}`, note: "\\text{Terme général}" },
+        { question: "comment trouver la dernière valeur de $k$&nbsp;?", choix: `résoudre $${affine(a, b)}=${f(n)}$`, ok: "Oui : la borne du haut est la valeur de $k$ qui donne le dernier terme.", indice: "On connaît le dernier terme. On cherche son numéro.", faux: [{choix: `prendre ${f(n)} : c'est le dernier terme`, v: "non", r: "La borne est un numéro, pas la valeur du terme."}, {choix: `calculer $${f(n)}-${f(1)}$`, v: "non", r: `Les termes augmentent de ${a} en ${a}, pas de 1 en 1.`}], ligne: `${affine(a, b)}=${f(n)}`, note: "\\text{Dernier terme}" }],
+      question: "Combien y a-t-il de termes dans la somme ?", inconnue: "n", reponse: n, aideFinale: `$${a}k=${f(n) - b}$.`, retourFaux: v => egaux(v, n - 1) ? "Il manque un terme : n'oubliez pas de compter le premier et le dernier." : "Résolvez l'équation de l'étape précédente.", verif: `La somme s'écrit $\\sum_{k=1}^{${n}}(${affine(a, b)})$.` };
   }
   const n = alea(4, 9), a = 100 * alea(1, 9), q = choisir([1.02, 1.03, 1.04, 1.05]), m = alea(0, 1), e1 = n - m, val = e1;
-  return { consigne: "Lisez cette somme de puissances.", depart: sig(m, n, `${a}\\times${nt(q)}^{${n}-k}`), empile: true, brut: {val: a, calc: a * q ** 0},
-    etapes: [{ question: "exposant du premier terme&nbsp;?", choix: `$${n}-${m}=${e1}$`, ok: `Oui : on remplace $k$ par ${m}.`, indice: `Le premier terme correspond à $k=${m}$.`, faux: [{choix: `$${m}$`, v: "non", r: `${m} est la valeur de $k$ ; l'exposant est $${n}-k$.`}, {choix: `$${n}+1=${n + 1}$`, v: "non", r: `L'exposant est $${n}-k$, avec $k=${m}$.`}], ligne: `\\text{premier : }${a}\\times${nt(q)}^{${val}}`, note: `k=${m}` },
-      { question: "exposant du dernier terme&nbsp;?", choix: `$${n}-${n}=0$`, ok: `Oui : on remplace $k$ par ${n}.`, indice: `Le dernier terme correspond à $k=${n}$.`, faux: [{choix: `$${n}$`, v: "non", r: `${n} est la valeur de $k$ ; l'exposant est $${n}-k$.`}, {choix: "$1$", v: "non", r: `Pour $k=${n}$, $${n}-k$ vaut 0.`}], ligne: `\\text{dernier : }${a}\\times${nt(q)}^{0}`, note: `k=${n}` }],
-    question: "Que vaut le dernier terme ?", inconnue: `u_{${n}}`, reponse: a, aideFinale: "Un nombre non nul à la puissance 0 vaut 1.", retourFaux: v => egaux(v, 0) ? "Une puissance 0 vaut 1, pas 0." : "Un nombre non nul à la puissance 0 vaut 1.", verif: `Il y a ${n - m + 1} termes ; les exposants descendent de ${e1} à 0.` };
+  return { consigne: "Trouvez les exposants et le dernier terme de cette somme.", depart: sig(m, n, `${a}\\times${nt(q)}^{${n}-k}`), empile: true, brut: {val: a, calc: a * q ** 0},
+    etapes: [{ question: "quel est l'exposant du premier terme&nbsp;?", choix: `$${n}-${m}=${e1}$`, ok: `Oui : on remplace $k$ par ${m}.`, indice: `Le premier terme correspond à $k=${m}$.`, faux: [{choix: `$${m}$`, v: "non", r: `${m} est la valeur de $k$ ; l'exposant est $${n}-k$.`}, {choix: `$${n}+1=${n + 1}$`, v: "non", r: `L'exposant est $${n}-k$, avec $k=${m}$.`}], ligne: `\\text{premier : }${a}\\times${nt(q)}^{${val}}`, note: `k=${m}` },
+      { question: "quel est l'exposant du dernier terme&nbsp;?", choix: `$${n}-${n}=0$`, ok: `Oui : on remplace $k$ par ${n}.`, indice: `Le dernier terme correspond à $k=${n}$.`, faux: [{choix: `$${n}$`, v: "non", r: `${n} est la valeur de $k$ ; l'exposant est $${n}-k$.`}, {choix: "$1$", v: "non", r: `Pour $k=${n}$, $${n}-k$ vaut 0.`}], ligne: `\\text{dernier : }${a}\\times${nt(q)}^{0}`, note: `k=${n}` }],
+    question: "Que vaut le dernier terme ?", inconnue: `u_{${n}}`, reponse: a, aideFinale: "Un nombre non nul à la puissance 0 vaut 1.", retourFaux: v => egaux(v, 0) ? "Un nombre à la puissance 0 vaut 1, pas 0." : "Un nombre non nul à la puissance 0 vaut 1.", verif: `Il y a ${n - m + 1} termes. Les exposants vont de ${e1} à 0.` };
 }
 exerciceGuide($("#exo"), {tirer: tirerSomme, cle: PAGE, suite: "l'exercice 19 de la feuille 0"});
 
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const m = alea(2, 6), n = m + alea(5, 14);
-    return qValeur({enonce: `Combien de termes contient $\\displaystyle\\sum_{k=${m}}^{${n}}u_k$&nbsp;?`, juste: n - m + 1, calcul: somme(m, n, () => 1), faux: [{v: n - m, r: "Il faut ajouter 1."}, {v: n, r: `L'indice commence à ${m}, pas à 1.`}, {v: n + m, r: "On soustrait les bornes, puis on ajoute 1."}], corr: `<p>$${n}-${m}+1=${n - m + 1}$.</p>`}); },
+    return qValeur({enonce: `Combien y a-t-il de termes dans $\\displaystyle\\sum_{k=${m}}^{${n}}u_k$&nbsp;?`, juste: n - m + 1, calcul: somme(m, n, () => 1), faux: [{v: n - m, r: "Après la soustraction, il faut ajouter 1."}, {v: n, r: `L'indice commence à ${m}, pas à 1.`}, {v: n + m, r: "On soustrait les bornes, puis on ajoute 1."}], corr: `<p>$${n}-${m}+1=${n - m + 1}$.</p>`}); },
   () => { const a = alea(2, 4), b = alea(1, 5), m = alea(1, 3), f = k => a * k + b, S = somme(m, m + 2, f);
-    return qValeur({enonce: `Calculez $\\displaystyle\\sum_{k=${m}}^{${m + 2}}(${affine(a, b)})$.`, juste: S, calcul: 3 * f(m + 1), faux: [{v: f(m + 2), r: "C'est seulement le dernier terme."}, {v: S - f(m), r: "Il manque le premier terme."}, {v: S - 2 * b, r: `$${b}$ figure dans chacun des trois termes.`}], corr: `<p>$${f(m)}+${f(m + 1)}+${f(m + 2)}=${S}$.</p>`}); },
+    return qValeur({enonce: `Calculez $\\displaystyle\\sum_{k=${m}}^{${m + 2}}(${affine(a, b)})$.`, juste: S, calcul: 3 * f(m + 1), faux: [{v: f(m + 2), r: "C'est seulement le dernier terme."}, {v: S - f(m), r: "Il manque le premier terme."}, {v: S - 2 * b, r: `Il y a $${b}$ dans chacun des trois termes. Il faut donc compter trois fois le nombre $${b}$.`}], corr: `<p>$${f(m)}+${f(m + 1)}+${f(m + 2)}=${S}$.</p>`}); },
   () => { const c = 10 * alea(2, 9), m = alea(2, 5), n = m + alea(4, 9), N = n - m + 1;
-    return qValeur({enonce: `Que vaut $\\displaystyle\\sum_{k=${m}}^{${n}}${c}$&nbsp;?`, juste: N * c, calcul: somme(m, n, () => c), faux: [{v: c, r: `On additionne ${N} fois le nombre ${c}.`}, {v: (N - 1) * c, r: `Il y a $${n}-${m}+1=${N}$ termes.`}, {v: n * c, r: `L'indice commence à ${m}.`}], corr: `<p>${N} termes égaux à ${c} : $${N}\\times${c}=${N * c}$.</p>`}); },
+    return qValeur({enonce: `Que vaut $\\displaystyle\\sum_{k=${m}}^{${n}}${c}$&nbsp;?`, juste: N * c, calcul: somme(m, n, () => c), faux: [{v: c, r: `On additionne ${N} fois le nombre ${c}.`}, {v: (N - 1) * c, r: `Il y a $${n}-${m}+1=${N}$ termes.`}, {v: n * c, r: `L'indice commence à ${m}.`}], corr: `<p>${N} termes, tous égaux à ${c} : $${N}\\times${c}=${N * c}$.</p>`}); },
   () => { const a = alea(3, 9), n = alea(8, 15);
-    return { enonce: `Comment écrire $${a}+${2 * a}+${3 * a}+\\cdots+${n * a}$&nbsp;?`, choix: [{t: `$\\displaystyle\\sum_{k=1}^{${n}}${a}k$`, ok: true}, {t: `$\\displaystyle\\sum_{k=${a}}^{${n * a}}k$`, r: "L'indice avance de 1 en 1 : il y aurait des termes en trop."}, {t: `$\\displaystyle\\sum_{k=1}^{${n}}(k+${a})$`, r: `Pour $k=1$, cela donne ${a + 1}.`}, {t: `$\\displaystyle\\sum_{k=0}^{${n - 1}}${a}k$`, r: `Le dernier terme serait ${(n - 1) * a}.`}], corr: `<p>Le terme numéro $k$ vaut $${a}k$, de $k=1$ à $k=${n}$.</p>`,
+    return { enonce: `Comment écrire $${a}+${2 * a}+${3 * a}+\\cdots+${n * a}$&nbsp;?`, choix: [{t: `$\\displaystyle\\sum_{k=1}^{${n}}${a}k$`, ok: true}, {t: `$\\displaystyle\\sum_{k=${a}}^{${n * a}}k$`, r: "L'indice augmente de 1 en 1 : il y aurait des termes en trop."}, {t: `$\\displaystyle\\sum_{k=1}^{${n}}(k+${a})$`, r: `Pour $k=1$, cela donne ${a + 1}.`}, {t: `$\\displaystyle\\sum_{k=0}^{${n - 1}}${a}k$`, r: `Le dernier terme serait ${(n - 1) * a}.`}], corr: `<p>Le terme numéro $k$ vaut $${a}k$, de $k=1$ à $k=${n}$.</p>`,
       controle: () => { const S = a * n * (n + 1) / 2; return [somme(a, n * a, k => k), somme(1, n, k => k + a), somme(0, n - 1, k => a * k)].some(x => x === S) || somme(1, n, k => a * k) !== S ? ["écriture ambiguë"] : []; } }; },
   () => { const n = alea(4, 9), q = choisir([1.02, 1.03, 1.05]);
-    return { enonce: `Dans $\\displaystyle\\sum_{k=1}^{${n}}${nt(q)}^{${n}-k}$, les exposants vont, du premier au dernier terme&nbsp;:`, choix: [{t: `de ${n - 1} à 0`, ok: true}, {t: `de 1 à ${n}`, r: "Ce sont les valeurs de $k$."}, {t: `de ${n} à 1`, r: `Pour $k=1$, l'exposant est $${n}-1$.`}, {t: `de 0 à ${n - 1}`, r: "Ils descendent quand $k$ augmente."}], corr: `<p>$k=1$ donne $${n - 1}$ ; $k=${n}$ donne 0.</p>` }; },
+    return { enonce: `Dans $\\displaystyle\\sum_{k=1}^{${n}}${nt(q)}^{${n}-k}$, quels sont les exposants, du premier au dernier terme&nbsp;?`, choix: [{t: `de ${n - 1} à 0`, ok: true}, {t: `de 1 à ${n}`, r: "Ce sont les valeurs de $k$."}, {t: `de ${n} à 1`, r: `Pour $k=1$, l'exposant est $${n}-1$.`}, {t: `de 0 à ${n - 1}`, r: "Quand $k$ augmente, l'exposant diminue."}], corr: `<p>$k=1$ donne $${n - 1}$ ; $k=${n}$ donne 0.</p>` }; },
   () => { const c = alea(2, 9);
-    return { enonce: `$\\displaystyle\\sum_{k=1}^{n}${c}u_k$ est égal à&nbsp;:`, choix: [{t: `$${c}\\displaystyle\\sum_{k=1}^{n}u_k$`, ok: true}, {t: `$${c}n\\displaystyle\\sum_{k=1}^{n}u_k$`, r: "On met le facteur commun en facteur une seule fois."}, {t: `$${c}+\\displaystyle\\sum_{k=1}^{n}u_k$`, r: `${c} multiplie chaque terme.`}], corr: `<p>On factorise par ${c}, qui ne dépend pas de $k$.</p>` }; },
-  () => ({ enonce: "Que vaut $\\displaystyle\\sum_{k=1}^{4}k^2$&nbsp;?", choix: [{t: "$30$", ok: true}, {t: "$100$", r: "C'est $(1+2+3+4)^2$ : on élève chaque terme au carré, puis on additionne."}, {t: "$16$", r: "C'est seulement le dernier terme."}, {t: "$20$", r: "C'est $2+4+6+8$ : le carré n'est pas le double."}], corr: "<p>$1+4+9+16=30$.</p>", controle: () => somme(1, 4, k => k * k) === 30 && somme(1, 4, k => k) ** 2 === 100 && somme(1, 4, k => 2 * k) === 20 ? [] : ["valeurs"] }),
+    return { enonce: `À quoi est égal $\\displaystyle\\sum_{k=1}^{n}${c}u_k$&nbsp;?`, choix: [{t: `$${c}\\displaystyle\\sum_{k=1}^{n}u_k$`, ok: true}, {t: `$${c}n\\displaystyle\\sum_{k=1}^{n}u_k$`, r: "Quand on factorise, on écrit le facteur commun une seule fois."}, {t: `$${c}+\\displaystyle\\sum_{k=1}^{n}u_k$`, r: `${c} multiplie chaque terme.`}], corr: `<p>On factorise par ${c}, qui ne dépend pas de $k$.</p>` }; },
+  () => ({ enonce: "Que vaut $\\displaystyle\\sum_{k=1}^{4}k^2$&nbsp;?", choix: [{t: "$30$", ok: true}, {t: "$100$", r: "C'est $(1+2+3+4)^2$ : on élève chaque terme au carré, puis on additionne."}, {t: "$16$", r: "C'est seulement le dernier terme."}, {t: "$20$", r: "C'est $2+4+6+8$ : vous avez multiplié par 2 au lieu de mettre au carré."}], corr: "<p>$1+4+9+16=30$.</p>", controle: () => somme(1, 4, k => k * k) === 30 && somme(1, 4, k => k) ** 2 === 100 && somme(1, 4, k => 2 * k) === 20 ? [] : ["valeurs"] }),
   () => { const m = alea(2, 5), n = m + alea(6, 12);
     return { enonce: `Comment écrire $u_{${m}}+u_{${m + 1}}+\\cdots+u_{${n}}$&nbsp;?`, choix: [{t: `$\\displaystyle\\sum_{k=${m}}^{${n}}u_k$`, ok: true}, {t: `$\\displaystyle\\sum_{k=1}^{${n}}u_k$`, r: `Le premier terme est $u_{${m}}$.`}, {t: `$\\displaystyle\\sum_{k=${m}}^{${n - m + 1}}u_k$`, r: "La borne du haut est le dernier indice, pas le nombre de termes."}, {t: `$\\displaystyle\\sum_{k=${m}}^{${n}}k$`, r: "Le terme est $u_k$, pas $k$."}], corr: `<p>Premier indice ${m}, dernier indice ${n}.</p>` }; },
 ];

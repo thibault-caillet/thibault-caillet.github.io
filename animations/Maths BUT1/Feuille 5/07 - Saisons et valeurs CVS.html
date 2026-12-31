@@ -429,19 +429,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 7 · environ 11 minutes, plus les exercices et le QCM</div>
   <h1>Coefficients saisonniers et CVS</h1>
-  <p class="chapeau">«&nbsp;Nos ventes ont chuté de 42&nbsp;%&nbsp;!&nbsp;» Peut-être. Mais si elles chutent autant chaque automne, l'entreprise va peut-être très bien. Il faut retirer la saison avant de juger.</p>
+  <p class="chapeau">Un directeur dit&nbsp;: «&nbsp;Nos ventes ont baissé de 42&nbsp;%&nbsp;!&nbsp;» Mais si les ventes baissent autant chaque automne, l'entreprise va peut-être très bien. Avant de juger, il faut enlever l'effet de la saison.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Que veut dire 1,40&nbsp;?</h2>
-<p>Pour le loueur de vélos, le coefficient saisonnier du troisième trimestre vaut 1,40.</p>
+<p>Une entreprise loue des vélos. On utilise un modèle multiplicatif. Le coefficient saisonnier du troisième trimestre vaut 1,40.</p>
 <div class="qcm">
-  <p class="question">Comment le comprendre&nbsp;?</p>
+  <p class="question">Que veut dire ce coefficient&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Multiplier par 1,40, c'est augmenter de 40&nbsp;%."><span>un troisième trimestre est environ 40&nbsp;% au-dessus de la tendance</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Multiplier par 1,40, c'est augmenter de 40&nbsp;%."><span>au troisième trimestre, les ventes sont environ 40&nbsp;% au-dessus de la tendance</span></button>
     <button type="button" data-v="non" data-r="Le coefficient compare le trimestre à la tendance, pas deux années."><span>les ventes augmentent de 40&nbsp;% chaque année</span></button>
-    <button type="button" data-v="non" data-r="Ce n'est pas une part du total."><span>40&nbsp;% des ventes ont lieu en été</span></button>
+    <button type="button" data-v="non" data-r="Le coefficient compare le trimestre à la tendance. Il ne donne pas une part des ventes de l'année."><span>l'entreprise fait 40&nbsp;% de ses ventes de l'année en été</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -449,70 +449,70 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Retirer la saison</h2>
-<p>Déplacez le curseur&nbsp;: chaque valeur est ramenée à ce qu'elle serait sans effet de saison.</p>
+<h2>Enlever l'effet de la saison</h2>
+<p>La courbe grise montre les vraies ventes. Déplacez le curseur vers 100&nbsp;% pour enlever l'effet de la saison. À la fin, la courbe bleue montre ce que seraient les ventes s'il n'y avait pas de saisons.</p>
 <div class="scene">
 <svg class="graphe" id="g-c" role="img" aria-label="Ventes observées et ventes corrigées"></svg>
 <div class="mesure" id="m-c" aria-live="polite"></div>
-<div class="curseur"><label for="r-c">Saison retirée</label><input id="r-c" type="range" min="0" max="100" step="5" value="0"><b id="v-r-c"></b></div>
+<div class="curseur"><label for="r-c">Effet de la saison enlevé</label><input id="r-c" type="range" min="0" max="100" step="5" value="0"><b id="v-r-c"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Entre <span class="m">t=11</span> et <span class="m">t=12\text{,}</span> les ventes passent de 211 à 123. Et une fois corrigées&nbsp;?</p>
+  <p class="question">Entre <span class="m">t=11</span> et <span class="m">t=12\text{,}</span> les ventes passent de 211 à 123. Que se passe-t-il quand on enlève l'effet de la saison&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: de 150,7 à 153,8. La chute venait de la saison."><span>elles augmentent un peu</span></button>
-    <button type="button" data-v="non" data-r="Mettez le curseur à 100&nbsp;%."><span>elles chutent autant</span></button>
-    <button type="button" data-v="non" data-r="Corriger ne supprime pas les ventes."><span>elles sont nulles</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: de 150,7 à 153,8. La baisse venait seulement de la saison."><span>les ventes augmentent un peu</span></button>
+    <button type="button" data-v="non" data-r="Mettez le curseur à 100&nbsp;% et regardez les deux derniers points."><span>les ventes baissent autant</span></button>
+    <button type="button" data-v="non" data-r="On enlève seulement l'effet de la saison, pas les ventes."><span>il n'y a plus de ventes</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>CVS</strong>&nbsp;: valeur corrigée des variations saisonnières.</p>
-<p>Modèle multiplicatif&nbsp;: <span class="m">y_t^{\text{CVS}}=\frac{y_t}{S_t}\text{.}</span> Les coefficients d'une année ont pour somme 4.</p>
-<p>Modèle additif&nbsp;: <span class="m">y_t^{\text{CVS}}=y_t-S_t\text{.}</span> Les coefficients d'une année ont pour somme 0.</p>
+<p><strong>CVS</strong> veut dire «&nbsp;corrigé des variations saisonnières&nbsp;». Une valeur CVS est une valeur sans l'effet de la saison. On note <span class="m">y_t</span> la vraie valeur du trimestre et <span class="m">S_t</span> le coefficient de sa saison.</p>
+<p>Modèle multiplicatif&nbsp;: <span class="m">y_t^{\text{CVS}}=\frac{y_t}{S_t}\text{.}</span> La somme des quatre coefficients d'une année est 4.</p>
+<p>Modèle additif&nbsp;: <span class="m">y_t^{\text{CVS}}=y_t-S_t\text{.}</span> La somme des quatre coefficients d'une année est 0.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="8, 9 (questions 1 à 3) et 10 (questions 3 et 4)">
 <div class="num">3 · La méthode</div>
-<h2>Des données aux valeurs CVS</h2>
+<h2>Calculer les valeurs CVS</h2>
 <div class="encadre">
 <ol>
-<li>Comparer chaque valeur à la tendance&nbsp;: rapport <span class="m">\frac{y_t}{T_t}\text{,}</span> ou différence <span class="m">y_t-T_t\text{.}</span></li>
-<li>Pour chaque saison, faire la moyenne de ses rapports (ou de ses différences).</li>
-<li>Vérifier la somme&nbsp;: 4 en multiplicatif, 0 en additif. Sinon, corriger.</li>
-<li>Calculer les valeurs CVS&nbsp;: diviser par <span class="m">S_t\text{,}</span> ou retrancher <span class="m">S_t\text{.}</span></li>
-<li>Comparer les valeurs CVS, pas les valeurs brutes.</li>
+<li>Comparer chaque valeur à la tendance <span class="m">T_t\text{.}</span> Si le modèle est multiplicatif, on calcule le rapport <span class="m">\frac{y_t}{T_t}\text{.}</span> S'il est additif, on calcule la différence <span class="m">y_t-T_t\text{.}</span></li>
+<li>Pour chaque saison, faire la moyenne de ses rapports (ou de ses différences). On obtient le coefficient saisonnier <span class="m">S_t\text{.}</span></li>
+<li>Vérifier la somme des quatre coefficients. Elle doit être égale à 4 (modèle multiplicatif) ou à 0 (modèle additif). Sinon, il faut corriger les coefficients.</li>
+<li>Calculer les valeurs CVS&nbsp;: on divise par <span class="m">S_t</span> (modèle multiplicatif) ou on soustrait <span class="m">S_t</span> (modèle additif).</li>
+<li>Comparer les valeurs CVS, pas les valeurs brutes (les vraies valeurs, avec l'effet de la saison).</li>
 </ol>
 </div>
-<h3>Exemple 1 · Le loueur de vélos (guidé)</h3>
+<h3>Exemple 1 · La location de vélos (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Au troisième trimestre, les rapports à la tendance sont 1,39 et 1,41.</p>
+<p>Au troisième trimestre, le rapport à la tendance est 1,39 une année et 1,41 l'autre année. On fait la moyenne&nbsp;:</p>
 <div class="md">S_3=\frac{1{,}39+1{,}41}2=1{,}40</div>
 </div>
 <div class="etape">
 <p>Les quatre coefficients sont 0,70&nbsp;; 1,10&nbsp;; 1,40 et 0,80.</p>
 <div class="qcm">
-  <p class="question">Faut-il les corriger&nbsp;?</p>
+  <p class="question">Faut-il corriger ces coefficients&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Leur moyenne vaut donc 1."><span>non&nbsp;: leur somme vaut 4</span></button>
-    <button type="button" data-v="non" data-r="S'ils valaient tous 1, il n'y aurait pas de saisons."><span>oui&nbsp;: ils ne sont pas tous égaux à 1</span></button>
-    <button type="button" data-v="non" data-r="Leur &lt;strong&gt;moyenne&lt;/strong&gt; doit valoir 1."><span>oui&nbsp;: leur somme devrait valoir 1</span></button>
+    <button type="button" data-v="ok" data-r="Oui. La somme est la bonne, il n'y a rien à corriger."><span>non&nbsp;: leur somme vaut 4</span></button>
+    <button type="button" data-v="non" data-r="C'est normal. Si tous les coefficients étaient égaux à 1, il n'y aurait pas d'effet des saisons."><span>oui&nbsp;: ils ne sont pas tous égaux à 1</span></button>
+    <button type="button" data-v="non" data-r="C'est la &lt;strong&gt;moyenne&lt;/strong&gt; des coefficients qui doit être égale à 1, pas la somme."><span>oui&nbsp;: leur somme devrait valoir 1</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Valeurs CVS des deux derniers trimestres&nbsp;:</p>
+<p>Aux deux derniers trimestres, les ventes sont de 211, puis de 123 milliers d'euros. Les valeurs CVS sont&nbsp;:</p>
 <div class="md">\frac{211}{1{,}40}\approx150{,}7\qquad\frac{123}{0{,}80}=153{,}75</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que dire au directeur, qui voit ses ventes chuter de 42&nbsp;%&nbsp;?</p>
+  <p class="question">Le directeur voit que ses ventes ont baissé de 42&nbsp;%. Que faut-il lui dire&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $\frac{153{,}75}{150{,}7}\approx1{,}02\text{.}$"><span>hors effet de saison, l'activité progresse d'environ 2&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="C'est la variation brute."><span>l'activité chute de 42&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="Les valeurs CVS augmentent légèrement."><span>l'activité est stable, au centime près</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $\frac{153{,}75}{150{,}7}\approx1{,}02\text{.}$"><span>sans l'effet de la saison, les ventes augmentent d'environ 2&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="Cette baisse contient l'effet de la saison. Il faut comparer les valeurs CVS."><span>l'entreprise va mal, car les ventes baissent de 42&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="Les valeurs CVS augmentent légèrement."><span>sans l'effet de la saison, les ventes ne changent pas du tout</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -520,29 +520,29 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Le gaz d'un entrepôt (à vous)</h3>
-<p>Le modèle est additif. Les coefficients, en MWh, sont <span class="m">S_1=30\text{,}</span> <span class="m">S_2=-10\text{,}</span> <span class="m">S_3=-40</span> et <span class="m">S_4=20\text{.}</span></p>
+<p>Un entrepôt note sa consommation de gaz chaque trimestre, en MWh. Le modèle est additif. Les coefficients sont <span class="m">S_1=30\text{,}</span> <span class="m">S_2=-10\text{,}</span> <span class="m">S_3=-40</span> et <span class="m">S_4=20\text{.}</span></p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="0" data-ok="Exact&nbsp;: pas de correction." data-non="Additionnez les quatre coefficients." data-aide="$30-10-40+20\text{.}$">
-  <p class="question">Quelle est leur somme&nbsp;?</p>
+<div class="saisie" data-reponse="0" data-ok="Exact. La somme est la bonne&nbsp;: il n'y a rien à corriger." data-non="Additionnez les quatre coefficients." data-aide="$30-10-40+20\text{.}$">
+  <p class="question">Quelle est la somme des quatre coefficients&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="88" data-ok="Exact&nbsp;: $48-(-40)=88\text{.}$" data-non="On retranche le coefficient. Attention, il est négatif." data-aide="$48+40\text{.}$">
-  <p class="question">Le troisième trimestre a consommé 48 MWh. Quelle est sa valeur CVS&nbsp;?</p>
+<div class="saisie" data-reponse="88" data-ok="Exact&nbsp;: $48-(-40)=88\text{.}$" data-non="Il faut soustraire le coefficient. Attention, ce coefficient est négatif." data-aide="$48+40\text{.}$">
+  <p class="question">Au troisième trimestre, l'entrepôt a consommé 48 MWh. Quelle est la valeur CVS de ce trimestre&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Le deuxième trimestre valait 85 en CVS. Que conclure&nbsp;?</p>
+  <p class="question">Au deuxième trimestre, la valeur CVS était de 85 MWh. Que peut-on conclure pour le troisième trimestre&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $88-85=3\text{.}$"><span>hors saison, la consommation a augmenté de 3 MWh</span></button>
-    <button type="button" data-v="non" data-r="La baisse brute vient de l'été."><span>la consommation a baissé</span></button>
-    <button type="button" data-v="non" data-r="40 est l'effet de la saison."><span>la consommation a augmenté de 40 MWh</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $88-85=3\text{.}$"><span>sans l'effet de la saison, la consommation a augmenté de 3 MWh</span></button>
+    <button type="button" data-v="non" data-r="On consomme moins de gaz en été&nbsp;: c'est l'effet de la saison. Comparez les valeurs CVS."><span>sans l'effet de la saison, la consommation a baissé</span></button>
+    <button type="button" data-v="non" data-r="40 vient de l'effet de la saison ($S_3=-40$). Il faut comparer les deux valeurs CVS."><span>sans l'effet de la saison, la consommation a augmenté de 40 MWh</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -550,7 +550,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Et si la somme n'est pas bonne&nbsp;?</h3>
-<p>Quatre coefficients multiplicatifs valent 0,82&nbsp;; 1,10&nbsp;; 1,30 et 0,86. Leur somme est 4,08, donc leur moyenne est 1,02. On divise chaque coefficient par 1,02. Dans le modèle additif, on retranche la moyenne.</p>
+<p>Quatre coefficients multiplicatifs valent 0,82&nbsp;; 1,10&nbsp;; 1,30 et 0,86. Leur somme est 4,08, donc leur moyenne est 1,02. On divise donc chaque coefficient par 1,02. Avec le modèle additif, on soustrait la moyenne à chaque coefficient.</p>
 </section>
 
 <section class="bloc" id="pieges">
@@ -559,24 +559,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · <span class="m">y=240\text{,}</span> <span class="m">S=1{,}20\text{,}</span> modèle multiplicatif</div>
+  <div class="titre">Copie A · Le modèle est multiplicatif, avec <span class="m">y=240</span> et <span class="m">S=1{,}20</span></div>
   <button type="button" class="ligne" data-r="Juste.">Le trimestre est 20&nbsp;% au-dessus de la tendance</button>
-  <button type="button" class="ligne" data-faux="On &lt;strong&gt;retire&lt;/strong&gt; la saison&nbsp;: $\frac{240}{1{,}20}=200\text{.}$">CVS&nbsp;: <span class="m">240\times1{,}20=288</span></button>
+  <button type="button" class="ligne" data-faux="Il faut &lt;strong&gt;enlever&lt;/strong&gt; l'effet de la saison, donc diviser&nbsp;: $\frac{240}{1{,}20}=200\text{.}$">La valeur CVS est <span class="m">240\times1{,}20=288</span></button>
   <button type="button" class="ligne" data-r="Juste.">La valeur CVS est plus petite que la valeur brute</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · <span class="m">y=30\text{,}</span> <span class="m">S=-15\text{,}</span> modèle additif</div>
-  <button type="button" class="ligne" data-r="Juste.">Le trimestre est 15 unités sous la tendance</button>
-  <button type="button" class="ligne" data-faux="On retranche $S$&nbsp;: $30-(-15)=45\text{.}$">CVS&nbsp;: <span class="m">30-15=15</span></button>
+  <div class="titre">Copie B · Le modèle est additif, avec <span class="m">y=30</span> et <span class="m">S=-15</span></div>
+  <button type="button" class="ligne" data-r="Juste.">Le trimestre est 15 unités en dessous de la tendance</button>
+  <button type="button" class="ligne" data-faux="Il faut soustraire $S\text{,}$ avec son signe&nbsp;: $30-(-15)=45\text{.}$">La valeur CVS est <span class="m">30-15=15</span></button>
   <button type="button" class="ligne" data-r="Juste.">La valeur CVS est plus grande que la valeur brute</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Coefficients 0,9&nbsp;; 1,2&nbsp;; 1,3&nbsp;; 0,8, modèle multiplicatif</div>
+  <div class="titre">Copie C · Le modèle est multiplicatif et les coefficients sont 0,9&nbsp;; 1,2&nbsp;; 1,3 et 0,8</div>
   <button type="button" class="ligne" data-r="Juste.">Leur somme vaut 4,2</button>
   <button type="button" class="ligne" data-r="Juste.">Leur moyenne vaut 1,05</button>
-  <button type="button" class="ligne" data-faux="En multiplicatif, on &lt;strong&gt;divise&lt;/strong&gt; chacun par 1,05.">On retranche 0,05 à chacun</button>
+  <button type="button" class="ligne" data-faux="Avec le modèle multiplicatif, il faut &lt;strong&gt;diviser&lt;/strong&gt; chaque coefficient par 1,05.">On soustrait 0,05 à chaque coefficient</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -585,7 +585,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="8 et 9 (questions 1 à 3)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un modèle additif ou multiplicatif, deux trimestres à comparer.</p>
+<p>Regardez d'abord si le modèle est additif ou multiplicatif. Ensuite, comparez les deux trimestres sans l'effet de la saison.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -594,17 +594,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Coefficient d'une saison&nbsp;: moyenne de ses rapports, ou de ses différences.</li>
-<li>Somme des coefficients&nbsp;: 4 en multiplicatif, 0 en additif (trimestres).</li>
-<li>CVS&nbsp;: on divise par <span class="m">S_t\text{,}</span> ou on retranche <span class="m">S_t\text{.}</span></li>
-<li>Pour comparer deux trimestres différents, comparer les valeurs CVS.</li>
-<li>Attention aux coefficients négatifs dans le modèle additif.</li>
+<li>Le coefficient d'une saison est la moyenne de ses rapports (modèle multiplicatif) ou de ses différences (modèle additif).</li>
+<li>Pour des trimestres, la somme des coefficients est 4 avec le modèle multiplicatif et 0 avec le modèle additif.</li>
+<li>Pour calculer une valeur CVS, on divise par <span class="m">S_t</span> (modèle multiplicatif) ou on soustrait <span class="m">S_t</span> (modèle additif).</li>
+<li>Pour comparer deux trimestres différents, il faut comparer leurs valeurs CVS.</li>
+<li>Avec le modèle additif, attention aux coefficients négatifs&nbsp;: soustraire un nombre négatif, c'est ajouter.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 5</b>Exercice 8, exercice 9, questions 1 à 3, puis exercice 10, questions 3 et 4.</div>
   <div class="carte"><b>Dans le cours</b>Partie VI.3.</div>
-  <div class="carte"><b>Notion suivante</b>Prolonger la tendance et remettre la saison&nbsp;: prévoir.</div>
+  <div class="carte"><b>Notion suivante</b>Faire une prévision avec la tendance et l'effet de la saison.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques pour la gestion · Thibault Caillet</p>
 </section>
@@ -739,7 +739,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -808,7 +808,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -893,7 +893,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1046,7 +1046,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1091,12 +1091,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1465,9 +1465,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1598,10 +1598,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2038,8 +2038,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2140,7 +2140,7 @@ const mu = b => b < 0 ? `(${nt(b)})` : nt(b);
 curseursS(["r-c"], p => {
   const k = p / 100, Z = VELO.map((y, i) => y + k * (y / SV[i % 4] - y)), R = serie($("#g-c"), VELO, {ymax: 240, pasY: 60});
   R.relie(VELO.map((y, i) => [i + 1, y]), "var(--trait)", 2); R.relie(Z.map((y, i) => [i + 1, y]), "var(--op)", 3); Z.forEach((y, i) => R.point(i + 1, y, {couleur: i > 9 ? "var(--inc)" : "var(--op)", r: i > 9 ? 7 : 5}));
-  $("#m-c").innerHTML = avecTypo(`Deux derniers trimestres (en jaune) : ${fr(rond(Z[10], 1), 1)} puis ${fr(rond(Z[11], 1), 1)}. ${p === 0 ? "Valeurs observées : une forte chute." : p === 100 ? "<strong>Valeurs CVS</strong> : une petite hausse." : "La saison s'efface peu à peu."}`);
+  $("#m-c").innerHTML = avecTypo(`Les deux derniers trimestres sont en jaune : ${fr(rond(Z[10], 1), 1)}, puis ${fr(rond(Z[11], 1), 1)}. ${p === 0 ? "Ce sont les vraies ventes : elles baissent beaucoup." : p === 100 ? "Ce sont les <strong>valeurs CVS</strong> : elles augmentent un peu." : "L'effet de la saison disparaît peu à peu."}`);
 }, {"r-c": x => x + " %"});
 
 /* ================= Générateur ================= */
@@ -2150,25 +2150,25 @@ function tirSA() {
 }
 function tirerSa() {
   const S = tirSA(), {add, P, i, j, a, b, y1, y2, s1, s2} = S, u = add ? "MWh" : "milliers d'euros", mot = add ? "différences" : "rapports", ev = add ? b - a : 100 * (b - a) / a, brute = add ? y2 - y1 : 100 * (y2 - y1) / y1, op = (y, s) => add ? `${p4(y)}-${mu(s)}` : `\\frac{${p4(y)}}{${p4(s)}}`;
-  return {consigne: `Modèle ${add ? "additif" : "multiplicatif"}. Voici les ${mot} à la tendance.${tabA([["Année 1", ...s1], ["Année 2", ...s2]])}L'année 3, ${add ? "la consommation est" : "les ventes sont"} de ${fr(y1)} ${u} au ${nTR[i]} trimestre, puis de ${fr(y2)} au ${nTR[j]}.`, empile: true, depart: add ? "y^{\\text{CVS}}=y-S" : "y^{\\text{CVS}}=\\frac yS", brut: {val: ev, calc: add ? (y2 - y1) - (P[j] - P[i]) : 100 * (y2 / P[j] / (y1 / P[i]) - 1), rel: true, S},
-    etapes: [pas(`quels sont les coefficients des ${nTR[i]} et ${nTR[j]} trimestres ?`, [`$${p4(P[i])}$ et $${p4(P[j])}$`, "Oui."], `Pour chaque trimestre, faites la moyenne des deux ${mot}.`, [[`$${p4(s1[i] + s2[i])}$ et $${p4(s1[j] + s2[j])}$`, "Ce sont les sommes : divisez par 2."], [`$${p4(P[j])}$ et $${p4(P[i])}$`, "Les deux trimestres sont inversés."]], `S_{${i + 1}}=${p4(P[i])}\\qquad S_{${j + 1}}=${p4(P[j])}`, "\\text{Coefficients}"),
-      pas(`la somme des quatre coefficients vaut ${add ? 0 : 4}. Que faut-il faire ?`, ["rien : c'est la bonne somme", "Oui."], add ? "En additif, la somme doit valoir 0." : "En multiplicatif, la moyenne doit valoir 1.", [[add ? "ajouter 1 à chacun" : "diviser chacun par 4", add ? "En additif, la somme doit valoir 0." : "La moyenne vaut déjà 1."], ["recommencer : elle devrait valoir 1", add ? "En additif, la somme doit valoir 0." : "C'est la moyenne qui doit valoir 1."]], `\\text{Somme : }${add ? 0 : 4}`, "\\text{Contrôle}"),
-      pas("quelles sont les deux valeurs CVS ?", [`$${op(y1, P[i])}=${a}$ et $${op(y2, P[j])}=${b}$`, "Oui."], add ? "On retranche le coefficient, avec son signe." : "On divise par le coefficient.", [[add ? `$${p4(y1 + P[i])}$ et $${p4(y2 + P[j])}$` : `$${p4(y1 * P[i], 2)}$ et $${p4(y2 * P[j], 2)}$`, add ? "Vous avez ajouté la saison au lieu de la retirer." : "Vous avez ajouté la saison au lieu de la retirer : divisez."], [`$${p4(y1)}$ et $${p4(y2)}$`, "Ce sont les valeurs brutes."]], `\\text{CVS : }${a}\\ \\text{puis}\\ ${b}`, "\\text{Correction}")],
-    final: {question: `Hors effet de saison, quelle est l'évolution, en ${add ? "MWh" : "%, au dixième près"} ?`, options: choixP(ev, [[brute, "C'est l'évolution des valeurs brutes."], [-ev, "On calcule la seconde valeur moins la première."], add ? [b, "C'est la seconde valeur CVS."] : [b - a, "C'est l'écart en milliers d'euros : divisez par la première valeur."], [ev / 2, "Reprenez le calcul."]], 1, add ? " MWh" : " %")}, verif: `L'évolution brute est ${rond(brute, 1) ? `de $${sg(rond(brute, 1))}$ ${add ? "MWh" : "%"}` : "nulle"} : elle ${brute * ev < 0 ? "va dans l'autre sens" : "mélange l'activité et la saison"}.`};
+  return {consigne: `On étudie ${add ? "la consommation d'une usine" : "les ventes d'une entreprise"} chaque trimestre. Le modèle est ${add ? "additif" : "multiplicatif"}. Voici les ${mot} ${add ? "avec" : "à"} la tendance pour deux années.${tabA([["Année 1", ...s1], ["Année 2", ...s2]])}L'année 3, ${add ? "la consommation est" : "les ventes sont"} de ${fr(y1)} ${u} au ${nTR[i]} trimestre, puis de ${fr(y2)} ${u} au ${nTR[j]} trimestre.`, empile: true, depart: add ? "y^{\\text{CVS}}=y-S" : "y^{\\text{CVS}}=\\frac yS", brut: {val: ev, calc: add ? (y2 - y1) - (P[j] - P[i]) : 100 * (y2 / P[j] / (y1 / P[i]) - 1), rel: true, S},
+    etapes: [pas(`quel est le coefficient du ${nTR[i]} trimestre, puis celui du ${nTR[j]} trimestre ?`, [`$${p4(P[i])}$ et $${p4(P[j])}$`, "Oui."], `Pour chaque trimestre, faites la moyenne des deux ${mot}.`, [[`$${p4(s1[i] + s2[i])}$ et $${p4(s1[j] + s2[j])}$`, "Ce sont les sommes : divisez par 2."], [`$${p4(P[j])}$ et $${p4(P[i])}$`, "Vous avez inversé les deux trimestres."]], `S_{${i + 1}}=${p4(P[i])}\\qquad S_{${j + 1}}=${p4(P[j])}`, "\\text{Coefficients}"),
+      pas(`la somme des quatre coefficients vaut ${add ? 0 : 4}. Que faut-il faire ?`, ["rien : c'est la bonne somme", "Oui."], add ? "Avec le modèle additif, la somme doit être égale à 0." : "Avec le modèle multiplicatif, la moyenne doit être égale à 1, donc la somme à 4.", [[add ? "ajouter 1 à chaque coefficient" : "diviser chaque coefficient par 4", add ? "Avec le modèle additif, la somme doit être égale à 0. C'est déjà le cas." : "Il n'y a rien à corriger : la moyenne est déjà égale à 1."], ["recommencer, car la somme doit être égale à 1", add ? "Avec le modèle additif, la somme doit être égale à 0, pas à 1." : "C'est la moyenne qui doit être égale à 1, pas la somme."]], `\\text{Somme : }${add ? 0 : 4}`, "\\text{Contrôle}"),
+      pas("quelles sont les deux valeurs CVS ?", [`$${op(y1, P[i])}=${a}$ et $${op(y2, P[j])}=${b}$`, "Oui."], add ? "Il faut soustraire le coefficient, avec son signe." : "Il faut diviser par le coefficient.", [[add ? `$${p4(y1 + P[i])}$ et $${p4(y2 + P[j])}$` : `$${p4(y1 * P[i], 2)}$ et $${p4(y2 * P[j], 2)}$`, add ? "Vous avez ajouté le coefficient. Il faut soustraire le coefficient." : "Vous avez multiplié par le coefficient. Il faut diviser par le coefficient."], [`$${p4(y1)}$ et $${p4(y2)}$`, "Ce sont les valeurs brutes, avec l'effet de la saison."]], `\\text{CVS : }${a}\\ \\text{puis}\\ ${b}`, "\\text{Correction}")],
+    final: {question: `Sans l'effet de la saison, de combien ${add ? "la consommation change-t-elle" : "les ventes changent-elles"}, en ${add ? "MWh" : "%, au dixième près"} ?`, options: choixP(ev, [[brute, "C'est le changement avec les valeurs brutes. Utilisez les valeurs CVS."], [-ev, "C'est dans l'autre sens : la deuxième valeur moins la première."], add ? [b, "C'est la deuxième valeur CVS. Il faut encore soustraire la première."] : [b - a, "C'est la différence en milliers d'euros. Pour avoir un pourcentage, il faut diviser par la première valeur CVS."], [ev / 2, "Il y a une erreur de calcul. Recommencez."]], 1, add ? " MWh" : " %")}, verif: `Avec les valeurs brutes, le changement est ${rond(brute, 1) ? `de $${sg(rond(brute, 1))}$ ${add ? "MWh" : "%"}` : "nul"}. Il ${brute * ev < 0 ? "va dans l'autre sens, à cause de la saison" : "contient aussi l'effet de la saison"}.`};
 }
 guide(tirerSa, "les exercices 8 et 9 de la feuille 5");
 
 /* ================= QCM final ================= */
 const tirSx = add => { let S; do S = tirSA(); while (S.add !== add); return S; };
 qcmP([
-  () => { const {P, i, a, y1} = tirSx(false); return qNum({enonce: `Modèle multiplicatif : $y=${p4(y1)}$ et $S=${p4(P[i])}$. Quelle est la valeur CVS ?`, juste: a, calcul: y1 / P[i], d: 2, faux: [[y1 * P[i], "On divise pour retirer la saison."], [y1 - P[i], "C'est la formule du modèle additif."], [y1 * (2 - P[i]), "Le même pourcentage en sens inverse ne compense pas : on divise."]], corr: `<p>$\\frac{${p4(y1)}}{${p4(P[i])}}=${a}$.</p>`}); },
-  () => { const {P, i, a, y1} = tirSx(true); return qNum({enonce: `Modèle additif : $y=${p4(y1)}$ et $S=${p4(P[i])}$. Quelle est la valeur CVS ?`, juste: a, calcul: y1 - P[i], d: 2, faux: [[y1 + P[i], "On retranche le coefficient, avec son signe."], [y1 / P[i], "C'est la formule du modèle multiplicatif."], [P[i] - y1, "L'ordre est inversé."]], corr: `<p>$${p4(y1)}-${mu(P[i])}=${a}$.</p>`}); },
-  () => { const s = choisir([.7, .85, 1.15, 1.3]), p = Math.round(Math.abs(s - 1) * 100); return qTexte(`Un coefficient saisonnier multiplicatif vaut ${fr(s)}. Que signifie-t-il ?`, `ce trimestre est ${p} % ${s > 1 ? "au-dessus" : "en dessous"} de la tendance`, [[`ce trimestre est ${p} % ${s > 1 ? "en dessous" : "au-dessus"} de la tendance`, "Comparez à 1."], [`ce trimestre représente ${Math.round(s * 100)} % des ventes de l'année`, "Il se compare à la tendance, pas au total."], [`les ventes ont varié de ${p} % en un an`, "Il ne compare pas deux années."]], `<p>$${p4(s)}-1=${p4(s - 1)}$.</p>`); },
-  () => { const P = choisir(PMU), k = alea(0, 3); return qNum({enonce: `Les coefficients multiplicatifs de trois trimestres sont ${P.filter((_, i) => i !== k).map(v => fr(v)).join(" ; ")}. Que doit valoir le quatrième ?`, juste: P[k], calcul: 4 - somme(P) + P[k], d: 2, faux: [[Math.abs(1 - somme(P) + P[k]), "La somme doit valoir 4."], [1, "Rien ne dit que ce trimestre est dans la moyenne."], [rond(2 - P[k] + .1, 2), "La somme doit valoir 4."]], corr: `<p>La somme vaut 4.</p>`}); },
-  () => { const b = choisir([[.78, .82], [1.18, 1.24], [.95, .99], [1.31, 1.35]]), m = (b[0] + b[1]) / 2; return qNum({enonce: `Les rapports à la tendance d'un même trimestre sont ${fr(b[0])} et ${fr(b[1])}. Quel est son coefficient saisonnier, avant correction ?`, juste: m, calcul: b[0] + (b[1] - b[0]) / 2, d: 3, faux: [[b[0] + b[1], "On fait la moyenne."], [b[1] - b[0], "On fait la moyenne."], [b[0] * b[1], "On fait la moyenne."]], corr: `<p>$\\frac{${p4(b[0])}+${p4(b[1])}}2=${p4(m)}$.</p>`}); },
-  () => { const m = choisir([1.02, 1.05, .98]), s = rond(4 * m, 2); return qTexte(`La somme de quatre coefficients multiplicatifs vaut ${fr(s)}. Que faut-il faire ?`, `diviser chacun par ${fr(m)}`, [[`${s > 4 ? "retrancher" : "ajouter"} ${fr(rond(Math.abs(s - 4), 2))} à chacun`, "En multiplicatif, on divise."], ["ne rien faire", "La somme doit valoir 4."], [`diviser chacun par ${fr(s)}`, "La somme vaudrait 1. Il faut diviser par la moyenne."]], `<p>La moyenne vaut $\\frac{${p4(s)}}4=${p4(m)}$.</p>`); },
-  () => { let S; do S = tirSx(false); while ((S.y2 - S.y1) * (S.b - S.a) >= 0); const up = S.b > S.a; return qTexte(`Les ventes passent de ${fr(S.y1)} à ${fr(S.y2)}. Les valeurs CVS passent de ${S.a} à ${S.b}. Que conclure ?`, `hors effet de saison, l'activité ${up ? "progresse" : "recule"}`, [[`hors effet de saison, l'activité ${up ? "recule" : "progresse"}`, "Comparez les deux valeurs CVS."], ["l'activité est stable", "Les valeurs CVS changent."], ["l'une des deux séries est fausse", "La différence vient de la saison."]], "<p>On juge l'activité sur les valeurs CVS.</p>"); },
-  () => { const c = choisir([200, 250]), s = choisir([1.2, 1.4, .8]); return qNum({enonce: `La valeur CVS d'un trimestre est ${c}. Le trimestre suivant a pour coefficient ${fr(s)}. Quelles ventes faut-il pour que l'activité soit stable, hors saison ?`, juste: c * s, calcul: c + c * (s - 1), d: 2, faux: [[c, "C'est la valeur CVS : il faut remettre la saison."], [c / s, "On remet la saison : on multiplie."], [c + s, "Le modèle est multiplicatif."]], corr: `<p>$${c}\\times${p4(s)}=${p4(c * s)}$.</p>`}); },
+  () => { const {P, i, a, y1} = tirSx(false); return qNum({enonce: `Le modèle est multiplicatif. Pour un trimestre, on a $y=${p4(y1)}$ et $S=${p4(P[i])}$. Quelle est la valeur CVS ?`, juste: a, calcul: y1 / P[i], d: 2, faux: [[y1 * P[i], "Pour enlever l'effet de la saison, il faut diviser."], [y1 - P[i], "C'est la formule du modèle additif."], [y1 * (2 - P[i]), "On ne peut pas annuler un pourcentage avec le même pourcentage dans l'autre sens. Il faut diviser."]], corr: `<p>$\\frac{${p4(y1)}}{${p4(P[i])}}=${a}$.</p>`}); },
+  () => { const {P, i, a, y1} = tirSx(true); return qNum({enonce: `Le modèle est additif. Pour un trimestre, on a $y=${p4(y1)}$ et $S=${p4(P[i])}$. Quelle est la valeur CVS ?`, juste: a, calcul: y1 - P[i], d: 2, faux: [[y1 + P[i], "Il faut soustraire le coefficient, avec son signe."], [y1 / P[i], "C'est la formule du modèle multiplicatif."], [P[i] - y1, "La soustraction est à l'envers : c'est la valeur moins le coefficient."]], corr: `<p>$${p4(y1)}-${mu(P[i])}=${a}$.</p>`}); },
+  () => { const s = choisir([.7, .85, 1.15, 1.3]), p = Math.round(Math.abs(s - 1) * 100); return qTexte(`Dans un modèle multiplicatif, le coefficient saisonnier d'un trimestre est ${fr(s)}. Qu'est-ce que cela veut dire ?`, `ce trimestre est ${p} % ${s > 1 ? "au-dessus" : "en dessous"} de la tendance`, [[`ce trimestre est ${p} % ${s > 1 ? "en dessous" : "au-dessus"} de la tendance`, "Regardez si le coefficient est plus grand ou plus petit que 1."], [`ce trimestre représente ${Math.round(s * 100)} % des ventes de l'année`, "Le coefficient compare le trimestre à la tendance, pas au total de l'année."], [`les ventes ont varié de ${p} % en un an`, "Le coefficient compare le trimestre à la tendance, pas deux années."]], `<p>$${p4(s)}-1=${p4(s - 1)}$.</p>`); },
+  () => { const P = choisir(PMU), k = alea(0, 3); return qNum({enonce: `Dans un modèle multiplicatif, les coefficients de trois trimestres sont ${P.filter((_, i) => i !== k).map(v => fr(v)).join(" ; ")}. Quel est le coefficient du quatrième ?`, juste: P[k], calcul: 4 - somme(P) + P[k], d: 2, faux: [[Math.abs(1 - somme(P) + P[k]), "La somme des quatre coefficients doit être égale à 4, pas à 1."], [1, "Avec 1, la somme des quatre coefficients n'est pas égale à 4."], [rond(2 - P[k] + .1, 2), "La somme des quatre coefficients doit être égale à 4."]], corr: `<p>La somme des quatre coefficients doit être égale à 4.</p>`}); },
+  () => { const b = choisir([[.78, .82], [1.18, 1.24], [.95, .99], [1.31, 1.35]]), m = (b[0] + b[1]) / 2; return qNum({enonce: `Pour le même trimestre, le rapport à la tendance est ${fr(b[0])} une année et ${fr(b[1])} l'année suivante. Quel est le coefficient saisonnier de ce trimestre, avant correction ?`, juste: m, calcul: b[0] + (b[1] - b[0]) / 2, d: 3, faux: [[b[0] + b[1], "Il faut calculer la moyenne des deux rapports."], [b[1] - b[0], "Il faut calculer la moyenne des deux rapports."], [b[0] * b[1], "Il faut calculer la moyenne des deux rapports."]], corr: `<p>$\\frac{${p4(b[0])}+${p4(b[1])}}2=${p4(m)}$.</p>`}); },
+  () => { const m = choisir([1.02, 1.05, .98]), s = rond(4 * m, 2); return qTexte(`Dans un modèle multiplicatif, la somme des quatre coefficients est ${fr(s)}. Que faut-il faire ?`, `diviser chaque coefficient par ${fr(m)}`, [[`${s > 4 ? "soustraire" : "ajouter"} ${fr(rond(Math.abs(s - 4), 2))} à chaque coefficient`, "Avec le modèle multiplicatif, il faut diviser."], ["ne rien faire", "Il faut corriger, car la somme doit être égale à 4."], [`diviser chaque coefficient par ${fr(s)}`, "La nouvelle somme serait 1. Il faut diviser par la moyenne."]], `<p>La moyenne vaut $\\frac{${p4(s)}}4=${p4(m)}$.</p>`); },
+  () => { let S; do S = tirSx(false); while ((S.y2 - S.y1) * (S.b - S.a) >= 0); const up = S.b > S.a; return qTexte(`Les ventes passent de ${fr(S.y1)} à ${fr(S.y2)}. Les valeurs CVS passent de ${S.a} à ${S.b}. Que peut-on conclure ?`, `sans l'effet de la saison, les ventes ${up ? "augmentent" : "baissent"}`, [[`sans l'effet de la saison, les ventes ${up ? "baissent" : "augmentent"}`, "Comparez les deux valeurs CVS."], ["sans l'effet de la saison, les ventes ne changent pas", "Les valeurs CVS changent."], ["il y a une erreur dans les nombres", "Il n'y a pas d'erreur. La différence vient de l'effet de la saison."]], "<p>Pour savoir si l'entreprise va mieux, on compare les valeurs CVS.</p>"); },
+  () => { const c = choisir([200, 250]), s = choisir([1.2, 1.4, .8]); return qNum({enonce: `Le modèle est multiplicatif. La valeur CVS d'un trimestre est ${c}. Le coefficient du trimestre suivant est ${fr(s)}. Combien faut-il vendre au trimestre suivant pour avoir la même valeur CVS ?`, juste: c * s, calcul: c + c * (s - 1), d: 2, faux: [[c, "C'est la valeur CVS. Pour trouver les ventes, il faut ajouter l'effet de la saison : on multiplie par le coefficient."], [c / s, "On part de la valeur CVS pour trouver les ventes : il faut multiplier, pas diviser."], [c + s, "Le modèle est multiplicatif : il faut multiplier, pas ajouter."]], corr: `<p>$${c}\\times${p4(s)}=${p4(c * s)}$.</p>`}); },
 ]);
 demarrerS({N: 1200, controle: (e, b) => proches(somme(b.S.P) || 1, b.S.add ? 1 : 4) ? [] : ["somme des coefficients"]});
 </script>

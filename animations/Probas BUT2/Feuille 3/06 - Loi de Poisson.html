@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 6 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>La loi de Poisson&nbsp;: compter des arrivées</h1>
-  <p class="chapeau">Combien d'appels en une heure, de pannes en une semaine, de clients en dix minutes&nbsp;? On connaît seulement une moyenne. La loi de Poisson donne alors toutes les probabilités.</p>
+  <p class="chapeau">Combien d'appels va-t-on recevoir en une heure&nbsp;? Combien de pannes y aura-t-il en une semaine&nbsp;? Souvent, on connaît seulement la moyenne. Avec la loi de Poisson, la moyenne suffit pour calculer les probabilités.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Une heure sans commande</h2>
-<p>Une boutique en ligne reçoit en moyenne 4 commandes par heure, à des instants quelconques.</p>
+<p>Une boutique en ligne reçoit en moyenne 4 commandes par heure. Les commandes arrivent au hasard.</p>
 <div class="qcm">
-  <p class="question">Quelle est la probabilité de n'en recevoir <strong>aucune</strong> pendant une heure&nbsp;?</p>
+  <p class="question">Quelle est la probabilité de ne recevoir <strong>aucune</strong> commande pendant une heure&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="$\frac14$ ne correspond à aucun raisonnement valable ici."><span>25&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="Une moyenne n&#x27;est pas une garantie&nbsp;: une heure peut rester vide."><span>0&nbsp;%, puisqu'il y en a 4 en moyenne</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $e^{-4}\approx0{,}0183\text{.}$ Rare, mais cela arrive environ une heure sur 55."><span>Environ 2&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="4 est un nombre moyen de commandes. Il ne faut pas calculer $\frac14\text{.}$"><span>25&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="4 est seulement une moyenne. Pendant certaines heures, il peut n&#x27;y avoir aucune commande."><span>0&nbsp;%, car il y a 4 commandes en moyenne</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $e^{-4}\approx0{,}0183\text{.}$ C&#x27;est rare, mais cela arrive environ une heure sur 55."><span>Environ 2&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="15">
 <div class="num">2 · L'idée</div>
-<h2>Des arrivées au hasard</h2>
-<p>Chaque point est une commande. Réglez la moyenne par heure et la durée observée, puis relancez l'observation.</p>
+<h2>Des commandes au hasard</h2>
+<p>Chaque point est une commande. Avec les curseurs, choisissez la moyenne par heure et la durée. Puis touchez le bouton plusieurs fois&nbsp;: le nombre de commandes change à chaque fois.</p>
 <div class="scene">
 <svg class="graphe" id="g-ligne" role="img" aria-label="Instants d&#x27;arrivée sur la durée observée"></svg>
 <div class="boutons"><button type="button" class="principal" id="b-obs">Nouvelle observation</button></div>
@@ -458,38 +458,38 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-d">Durée (heures)</label><input id="r-d" type="range" min="0.5" max="2" step="0.5" value="1"><b id="v-r-d"></b></div>
 </div>
 <div class="encadre cle">
-<p><span class="m">X\sim\mathcal{P}(\lambda)</span>&nbsp;: nombre d'événements sur une période, quand ils arrivent au hasard et indépendamment, avec <span class="m">\lambda</span> événements <strong>en moyenne</strong> sur cette période.</p>
+<p><span class="m">X\sim\mathcal{P}(\lambda)</span>&nbsp;: <span class="m">X</span> est le nombre d'événements pendant une période (des commandes, des pannes…). Les événements arrivent au hasard et sont indépendants. <span class="m">\lambda</span> est le nombre <strong>moyen</strong> d'événements pendant cette période.</p>
 <div class="md">\P(X=k)=e^{-\lambda}\,\frac{\lambda^k}{k!}</div>
 <div class="md">\E(X)=\Var(X)=\lambda</div>
 </div>
 <div class="encadre attention">
-<p><span class="m">\lambda</span> doit correspondre à la période étudiée&nbsp;: 4 par heure, c'est 8 pour deux heures et 2 pour une demi-heure.</p>
+<p>Il faut calculer <span class="m">\lambda</span> pour la bonne durée. Par exemple, s'il y a 4 commandes par heure en moyenne, il y en a 8 en deux heures et 2 en une demi-heure.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="15 et 16">
 <div class="num">3 · La méthode</div>
-<h2>Adapter λ, puis calculer</h2>
+<h2>Trouver λ, puis calculer</h2>
 <div class="encadre">
 <ol>
-<li>Repérer la moyenne et sa période.</li>
-<li>Adapter <span class="m">\lambda</span> à la durée de la question (proportionnalité).</li>
-<li><span class="m">\P(X=0)=e^{-\lambda}</span>&nbsp;; <span class="m">\P(X=1)=\lambda e^{-\lambda}</span>&nbsp;; <span class="m">\P(X=2)=\frac{\lambda^2}{2}e^{-\lambda}\text{.}</span></li>
-<li>«&nbsp;Au moins&nbsp;»&nbsp;: passer par le contraire, car <span class="m">X</span> n'a pas de valeur maximale.</li>
+<li>Chercher la moyenne dans l'énoncé. Est-elle donnée par heure, par jour ou par semaine&nbsp;?</li>
+<li>Calculer <span class="m">\lambda</span> pour la durée de la question. Si la durée est deux fois plus longue, <span class="m">\lambda</span> est deux fois plus grand.</li>
+<li>Utiliser la formule&nbsp;: <span class="m">\P(X=0)=e^{-\lambda}</span>&nbsp;; <span class="m">\P(X=1)=\lambda e^{-\lambda}</span>&nbsp;; <span class="m">\P(X=2)=\frac{\lambda^2}{2}e^{-\lambda}\text{.}</span></li>
+<li>Pour «&nbsp;au moins&nbsp;», calculer d'abord la probabilité du contraire. En effet, <span class="m">X</span> peut être aussi grand qu'on veut&nbsp;: on ne peut pas additionner toutes les valeurs.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les pannes d'une machine (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une machine tombe en panne 1,5 fois par semaine en moyenne, au hasard. <span class="m">X</span> est le nombre de pannes d'une semaine&nbsp;: <span class="m">X\sim\mathcal{P}(1{,}5)\text{.}</span></p>
+<p>Une machine a en moyenne 1,5 panne par semaine. Les pannes arrivent au hasard. <span class="m">X</span> est le nombre de pannes en une semaine&nbsp;: <span class="m">X\sim\mathcal{P}(1{,}5)\text{.}</span></p>
 <div class="md">\P(X=0)=e^{-1{,}5}\approx0{,}2231</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Comment calculer la probabilité d'au moins 2 pannes&nbsp;?</p>
+  <p class="question">Comment calculer la probabilité d'avoir au moins 2 pannes en une semaine&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span><span class="m">1-\P(X=0)-\P(X=1)</span></span></button>
-    <button type="button" data-v="non" data-r="Il peut y avoir 4 pannes, ou plus."><span><span class="m">\P(X=2)+\P(X=3)</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: le contraire de «&nbsp;au moins 2&nbsp;» est «&nbsp;0 ou 1&nbsp;»."><span><span class="m">1-\P(X=0)-\P(X=1)</span></span></button>
+    <button type="button" data-v="non" data-r="Il peut aussi y avoir 4 pannes, ou plus. On ne peut pas tout additionner."><span><span class="m">\P(X=2)+\P(X=3)</span></span></button>
     <button type="button" data-v="non" data-r="Le contraire de «&nbsp;au moins 2&nbsp;» est «&nbsp;0 ou 1&nbsp;»."><span><span class="m">1-\P(X=2)</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -500,11 +500,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Et la probabilité de n'avoir aucune panne pendant <strong>deux</strong> semaines&nbsp;?</p>
+  <p class="question">Quelle est la probabilité de n'avoir aucune panne pendant <strong>deux</strong> semaines&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 3 pannes en moyenne sur deux semaines."><span><span class="m">e^{-3}\approx0{,}0498</span></span></button>
-    <button type="button" data-v="non" data-r="On double la moyenne, pas la probabilité. Deux semaines sans panne, c&#x27;est plus rare qu&#x27;une seule."><span><span class="m">2\,e^{-1{,}5}\approx0{,}4463</span></span></button>
-    <button type="button" data-v="non" data-r="Il faut adapter $\lambda$ à la durée."><span><span class="m">e^{-1{,}5}\approx0{,}2231</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: en deux semaines, il y a 3 pannes en moyenne."><span><span class="m">e^{-3}\approx0{,}0498</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut multiplier la moyenne par 2, pas la probabilité. Et deux semaines sans panne, c&#x27;est plus rare qu&#x27;une semaine sans panne."><span><span class="m">2\,e^{-1{,}5}\approx0{,}4463</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la probabilité pour une semaine. Pour deux semaines, il faut changer $\lambda\text{.}$"><span><span class="m">e^{-1{,}5}\approx0{,}2231</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -514,23 +514,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h3>Exemple 2 · Un guichet (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un guichet reçoit en moyenne 6 clients par heure. On observe 20 minutes.</p>
-<div class="saisie" data-reponse="2" data-ok="Exact&nbsp;: 20 minutes, c&#x27;est un tiers d&#x27;heure, donc $\frac{6}{3}=2\text{.}$" data-non="Proportionnalité&nbsp;: 6 clients en 60 minutes." data-aide="$6\times\frac{20}{60}\text{.}$">
-  <p class="question">Quel est le paramètre <span class="m">\lambda</span>&nbsp;?</p>
+<p>À la poste, un guichet reçoit en moyenne 6 clients par heure. Ils arrivent au hasard. <span class="m">X</span> est le nombre de clients qui arrivent en 20 minutes.</p>
+<div class="saisie" data-reponse="2" data-ok="Exact&nbsp;: 20 minutes, c&#x27;est un tiers d&#x27;heure, donc $\frac{6}{3}=2\text{.}$" data-non="Il y a 6 clients en moyenne en 60 minutes. Combien en 20 minutes&nbsp;?" data-aide="$6\times\frac{20}{60}\text{.}$">
+  <p class="question">Combien vaut <span class="m">\lambda</span> pour 20 minutes&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\lambda=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.1353" data-ok="Exact&nbsp;: $e^{-2}\approx0{,}1353\text{.}$" data-non="$\P(X=0)=e^{-\lambda}\text{.}$" data-aide="$e^{-2}\text{.}$">
-  <p class="question">Probabilité de ne voir aucun client&nbsp;? (arrondie à <span class="m">10^{-4}\text{)}</span></p>
+<div class="saisie" data-reponse="0.1353" data-ok="Exact&nbsp;: $e^{-2}\approx0{,}1353\text{.}$" data-non="Utilisez $\P(X=0)=e^{-\lambda}$ avec $\lambda=2\text{.}$" data-aide="$e^{-2}\text{.}$">
+  <p class="question">Quelle est la probabilité qu'il n'y ait aucun client en 20 minutes&nbsp;? (arrondie à <span class="m">10^{-4}\text{)}</span></p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">\P(X=0)=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.1804" data-ok="Exact&nbsp;: $e^{-2}\times\frac{2^3}{3!}=e^{-2}\times\frac{8}{6}\approx0{,}1804\text{.}$" data-non="$3!=6\text{.}$" data-aide="$e^{-2}\times\frac{8}{6}\text{.}$">
-  <p class="question">Probabilité de voir exactement 3 clients&nbsp;? (arrondie à <span class="m">10^{-4}\text{)}</span></p>
+<div class="saisie" data-reponse="0.1804" data-ok="Exact&nbsp;: $e^{-2}\times\frac{2^3}{3!}=e^{-2}\times\frac{8}{6}\approx0{,}1804\text{.}$" data-non="Utilisez la formule avec $\lambda=2$ et $k=3\text{.}$ N&#x27;oubliez pas de diviser par $3!=6\text{.}$" data-aide="$e^{-2}\times\frac{8}{6}\text{.}$">
+  <p class="question">Quelle est la probabilité qu'il y ait exactement 3 clients en 20 minutes&nbsp;? (arrondie à <span class="m">10^{-4}\text{)}</span></p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><span class="m">\P(X=3)=</span><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -538,18 +538,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Quand la moyenne dépend du jour</h3>
-<p>60&nbsp;% des jours sont calmes&nbsp;: le nombre de réclamations suit <span class="m">\mathcal{P}(2)\text{.}</span> Les autres sont chargés&nbsp;: <span class="m">\mathcal{P}(5)\text{.}</span> On reprend l'arbre de la feuille 2.</p>
+<p>Un service reçoit des réclamations de clients. <span class="m">X</span> est le nombre de réclamations en un jour. 60&nbsp;% des jours sont calmes&nbsp;: <span class="m">X</span> suit la loi <span class="m">\mathcal{P}(2)\text{.}</span> Les autres jours sont chargés&nbsp;: <span class="m">X</span> suit la loi <span class="m">\mathcal{P}(5)\text{.}</span> On fait un arbre, comme dans la feuille 2.</p>
 <div class="scene etapes">
 <div class="etape">
-<p>Probabilité d'un jour sans réclamation (probabilités totales)&nbsp;:</p>
+<p>On calcule la probabilité de n'avoir aucune réclamation en un jour (formule des probabilités totales)&nbsp;:</p>
 <div class="md">\begin{aligned}\P(X=0)&amp;=0{,}6\,e^{-2}+0{,}4\,e^{-5}\\&amp;\approx0{,}0839\end{aligned}</div>
 </div>
 <div class="etape">
-<p>Il n'y a eu aucune réclamation. Probabilité que ce soit un jour calme (Bayes)&nbsp;:</p>
+<p>Un jour, il n'y a eu aucune réclamation. Quelle est la probabilité que ce soit un jour calme&nbsp;? On utilise la formule de Bayes&nbsp;:</p>
 <div class="md">\frac{0{,}6\,e^{-2}}{0{,}6\,e^{-2}+0{,}4\,e^{-5}}\approx0{,}9679</div>
 </div>
 <div class="etape">
-<p>En moyenne&nbsp;: <span class="m">0{,}6\times2+0{,}4\times5=3{,}2</span> réclamations par jour. Attention&nbsp;: <span class="m">X</span> ne suit <strong>pas</strong> la loi <span class="m">\mathcal{P}(3{,}2)\text{,}</span> qui donnerait <span class="m">e^{-3{,}2}\approx0{,}0408</span> pour un jour sans réclamation.</p>
+<p>En moyenne, il y a <span class="m">0{,}6\times2+0{,}4\times5=3{,}2</span> réclamations par jour. Attention&nbsp;: <span class="m">X</span> ne suit <strong>pas</strong> la loi <span class="m">\mathcal{P}(3{,}2)\text{.}</span> Avec cette loi, la probabilité de n'avoir aucune réclamation serait <span class="m">e^{-3{,}2}\approx0{,}0408\text{.}</span> Ce n'est pas le bon résultat.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -561,24 +561,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · 3 livraisons par jour en moyenne&nbsp;; aucune livraison en deux jours</div>
-  <button type="button" class="ligne" data-r="Juste.">Sur deux jours, <span class="m">\lambda=6</span></button>
-  <button type="button" class="ligne" data-faux="On remplace $\lambda$&nbsp;: $e^{-6}\approx0{,}0025\text{,}$ qui est aussi $e^{-3}\times e^{-3}\text{.}$"><span class="m">\P(X=0)=2\times e^{-3}\approx0{,}0996</span></button>
-  <button type="button" class="ligne" data-r="Juste.">C'est plus rare que sur un seul jour</button>
+  <div class="titre">Copie A · Un magasin reçoit en moyenne 3 livraisons par jour (loi de Poisson). Quelle est la probabilité de ne recevoir aucune livraison en deux jours&nbsp;?</div>
+  <button type="button" class="ligne" data-r="Juste.">Pour deux jours, <span class="m">\lambda=6</span></button>
+  <button type="button" class="ligne" data-faux="Il ne faut pas multiplier la probabilité par 2. On utilise $\lambda=6$&nbsp;: $\P(X=0)=e^{-6}\approx0{,}0025\text{.}$"><span class="m">\P(X=0)=2\times e^{-3}\approx0{,}0996</span></button>
+  <button type="button" class="ligne" data-r="Juste.">N'avoir aucune livraison en deux jours est plus rare qu'en un seul jour</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · <span class="m">X\sim\mathcal{P}(4)</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X=2)=e^{-4}\times\frac{16}{2}\approx0{,}1465</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X=0)=e^{-4}\approx0{,}0183</span></button>
-  <button type="button" class="ligne" data-faux="C&#x27;est la variance qui vaut $\lambda=4\text{.}$ L&#x27;écart-type vaut $\sqrt4=2\text{.}$"><span class="m">\sigma(X)=4</span></button>
+  <button type="button" class="ligne" data-faux="4 est la variance ($\Var(X)=\lambda=4$). L&#x27;écart-type est sa racine carrée&nbsp;: $\sqrt4=2\text{.}$"><span class="m">\sigma(X)=4</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · <span class="m">X\sim\mathcal{P}(2)\text{,}</span> «&nbsp;au plus 1&nbsp;»</div>
+  <div class="titre">Copie C · <span class="m">X\sim\mathcal{P}(2)\text{.}</span> On cherche la probabilité que <span class="m">X</span> soit égal à 0 ou 1</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X=0)=e^{-2}</span></button>
   <button type="button" class="ligne" data-faux="$\P(X=1)=e^{-2}\times\frac{2^1}{1!}=2e^{-2}\text{.}$"><span class="m">\P(X=1)=e^{-2}\times\frac{1}{2}</span></button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: $3e^{-2}\approx0{,}4060\text{.}$">Il faut additionner <span class="m">\P(X=0)</span> et <span class="m">\P(X=1)</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: on trouve $e^{-2}+2e^{-2}=3e^{-2}\approx0{,}4060\text{.}$">Il faut additionner <span class="m">\P(X=0)</span> et <span class="m">\P(X=1)</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -587,7 +587,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="15 et 16">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une moyenne, une durée, une question. Commencez toujours par λ.</p>
+<p>Calculez une probabilité avec la loi de Poisson. Commencez toujours par chercher λ.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -596,11 +596,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">\mathcal{P}(\lambda)</span>&nbsp;: nombre d'événements sur une période, <span class="m">\lambda</span> en moyenne.</li>
-<li>Adapter <span class="m">\lambda</span> à la durée de la question.</li>
-<li><span class="m">\P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!}</span>&nbsp;; en particulier <span class="m">\P(X=0)=e^{-\lambda}\text{.}</span></li>
+<li><span class="m">\mathcal{P}(\lambda)</span>&nbsp;: on compte des événements pendant une période. <span class="m">\lambda</span> est le nombre moyen d'événements.</li>
+<li>Il faut calculer <span class="m">\lambda</span> pour la durée de la question.</li>
+<li><span class="m">\P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!}</span>. Pour <span class="m">k=0\text{,}</span> on trouve <span class="m">\P(X=0)=e^{-\lambda}\text{.}</span></li>
 <li><span class="m">\E(X)=\Var(X)=\lambda\text{,}</span> donc <span class="m">\sigma(X)=\sqrt\lambda\text{.}</span></li>
-<li>Pas de valeur maximale&nbsp;: «&nbsp;au moins&nbsp;» se calcule par le contraire.</li>
+<li>Pour «&nbsp;au moins&nbsp;», on calcule 1 moins la probabilité du contraire.</li>
 </ol>
 </div>
 <div class="suite">
@@ -741,7 +741,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -810,7 +810,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -895,7 +895,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1048,7 +1048,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1093,12 +1093,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1467,9 +1467,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1600,10 +1600,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1988,44 +1988,44 @@ const PAGE = "pr3n6";
     const {W, add} = cadreP($("#g-ligne"), 74), X = t => 14 + t / d * (W - 28); add("line", {x1: 14, y1: 34, x2: W - 14, y2: 34, stroke: "var(--doux)", "stroke-width": 2});
     [0, d / 2, d].forEach((t, i) => { add("line", {x1: X(t), y1: 26, x2: X(t), y2: 42, stroke: "var(--doux)", "stroke-width": 2}); add("text", {x: X(t), y: 62, "text-anchor": ["start", "middle", "end"][i], class: "graduation"}, fr(t * 60) + " min"); });
     T.forEach(t => add("circle", {cx: X(t), cy: 34, r: 7, fill: "var(--inc)", opacity: .85}));
-    const m = Math.max(8, Math.ceil(L + 3.2 * Math.sqrt(L))), x = suiteN(0, m); barresP($("#g-poi"), {x, p: x.map(k => pPoi(L, k)), coul: k => k === n ? "inc" : "op", nomX: "arrivées"});
+    const m = Math.max(8, Math.ceil(L + 3.2 * Math.sqrt(L))), x = suiteN(0, m); barresP($("#g-poi"), {x, p: x.map(k => pPoi(L, k)), coul: k => k === n ? "inc" : "op", nomX: "commandes"});
     const moy = vus.reduce((a, b) => a + b, 0) / vus.length;
-    $("#m-poi").innerHTML = avecMaths(`$\\lambda=${nt(l)}\\times${nt(d)}=${p4(L)}$. ${n} ${plur(n, "arrivée")} cette fois : $\\P(X=${n})${eg(pPoi(L, n))}$. ` + (vus.length > 1 ? `Moyenne de vos ${vus.length} observations : ${exactA(moy, 2) ? "" : "environ "}${fr(rond(moy, 2), 2)}.` : ""));
+    $("#m-poi").innerHTML = avecMaths(`$\\lambda=${nt(l)}\\times${nt(d)}=${p4(L)}$. Cette fois, il y a ${n} ${plur(n, "commande")}. La probabilité de ce nombre est $\\P(X=${n})${eg(pPoi(L, n))}$. ` + (vus.length > 1 ? `Vous avez fait ${vus.length} essais. En moyenne, il y a eu ${exactA(moy, 2) ? "" : "environ "}${fr(rond(moy, 2), 2)} ${moy < 2 ? "commande" : "commandes"}.` : ""));
   }
   $("#b-obs").addEventListener("click", () => { tirer(); dessiner(); }); [rl, rd].forEach(r => r.addEventListener("input", () => { vus = []; tirer(); dessiner(); })); tirer(); redessiner(dessiner);
 })();
 
 /* ================= Générateur ================= */
-const ARR = [["Un service après-vente reçoit en moyenne", "appels par heure", "appel", "m"], ["Une station de recharge accueille en moyenne", "voitures par heure", "voiture", "f"], ["Un site enregistre en moyenne", "inscriptions par heure", "inscription", "f"], ["Un atelier signale en moyenne", "incidents par heure", "incident", "m"]];
+const ARR = [["Un service après-vente reçoit en moyenne", "appels par heure", "appel", "m"], ["Une station de recharge reçoit en moyenne", "voitures par heure", "voiture", "f"], ["Un site reçoit en moyenne", "inscriptions par heure", "inscription", "f"], ["Une petite boutique reçoit en moyenne", "clients par heure", "client", "m"]];
 const DUR = [["en 30 minutes", .5], ["en 2 heures", 2], ["en une heure", 1], ["en 15 minutes", .25], ["en 3 heures", 3], ["en 20 minutes", 1 / 3]];
 function periode() { for (;;) { const m = choisir([1, 2, 3, 4, 6, 8]), D = choisir(DUR), L = rond(m * D[1], 6); if (L >= .5 && L <= 6 && exactA(L, 2)) return {m, D, L, S: choisir(ARR)}; } }
 const poiRec = (L, f) => { let p = Math.exp(-L), s = 0; for (let k = 0; k < 80; k++) { if (f(k)) s += p; p *= L / (k + 1); } return s; }; // par récurrence, sans factorielle
 function tirerPoi() {
   const type = alea(0, 2); let P, k; do { P = periode(); k = alea(1, 4); } while (type ? P.L === 1 : P.L ** k === k ** P.L); // λ = 1 ou λ^k = k^λ : une mauvaise réponse serait juste
-  const {m, D, L, S} = P, une = S[3] === "f" ? "une" : "un", C = `${S[0]} ${m} ${m > 1 ? S[1] : S[1].replace("s par", " par")}, au hasard. `, fact3 = ["1", "1", "2", "6", "24"];
-  const e1 = pas(`quel est le paramètre pour le nombre d'arrivées ${D[0]} ?`, [`$\\lambda=${p4(L)}$`, D[1] === 1 ? "Oui : la période est la même." : "Oui : la moyenne est proportionnelle à la durée."], `${m} par heure : combien ${D[0]} ?`, [[`$\\lambda=${p4(D[1] === 1 ? m * 60 : m)}$`, D[1] === 1 ? "La moyenne est donnée pour une heure, pas par minute." : "C'est la moyenne sur une heure."], D[1] === 1 ? [`$\\lambda=${p4(L + 1)}$`, "La période est la même : on garde la moyenne de l'énoncé."] : [`$\\lambda=${p4(rond(m / D[1], 4))}$`, "Une durée plus longue donne une moyenne plus grande."]], `X\\sim\\mathcal{P}(${p4(L)})`, "\\text{Adapter }\\lambda");
+  const {m, D, L, S} = P, une = S[3] === "f" ? "une" : "un", C = `${S[0]} ${m} ${m > 1 ? S[1] : S[1].replace("s par", " par")}. On utilise la loi de Poisson. `, fact3 = ["1", "1", "2", "6", "24"];
+  const e1 = pas(`quel est le nombre moyen $\\lambda$ ${D[0]} ?`, [`$\\lambda=${p4(L)}$`, D[1] === 1 ? "Oui : la moyenne est déjà donnée pour une heure." : "Oui : on a calculé la moyenne pour la durée de la question."], `Il y a ${m} ${m > 1 ? S[1] : S[1].replace("s par", " par")} en moyenne. Combien ${D[0]} ?`, [[`$\\lambda=${p4(D[1] === 1 ? m * 60 : m)}$`, D[1] === 1 ? "La moyenne est donnée pour une heure, pas pour une minute." : `C'est la moyenne en une heure. Il faut la moyenne ${D[0]}.`], D[1] === 1 ? [`$\\lambda=${p4(L + 1)}$`, "La durée est la même que dans l'énoncé. Il faut garder la même moyenne."] : [`$\\lambda=${p4(rond(m / D[1], 4))}$`, "L'opération est à l'envers. Si la durée est plus longue, la moyenne doit être plus grande."]], `X\\sim\\mathcal{P}(${p4(L)})`, "\\text{Adapter }\\lambda");
   const aide = v => [[1 - v, "C'est la probabilité du contraire."]];
-  if (type === 0) { const val = pPoi(L, k); return { consigne: C + `Probabilité d'observer <strong>exactement ${k}</strong> ${S[2]}${k > 1 ? "s" : ""} ${D[0]} ?`, empile: true, depart: `\\P(X=${k})=\\ ?`, brut: {val, calc: poiRec(L, j => j === k)},
-    etapes: [e1, pas("quelle formule ?", [`$e^{-${p4(L)}}\\times\\dfrac{${p4(L)}^{${k}}}{${k}!}$`, "Oui."], "$e^{-\\lambda}\\,\\frac{\\lambda^k}{k!}$.", [[`$e^{-${p4(L)}}\\times\\dfrac{${k}^{${p4(L)}}}{${k}!}$`, "C'est $\\lambda^k$, pas $k^\\lambda$."], [`$e^{-${p4(L)}}\\times${p4(L)}^{${k}}$`, k > 1 ? `Il faut diviser par $${k}!$.` : "Écrivez la formule complète, avec la factorielle.", k > 1 ? "non" : "bof"], [`$e^{-${k}}\\times\\dfrac{${p4(L)}^{${k}}}{${k}!}$`, "L'exposant est $-\\lambda$."]], `\\P(X=${k})=e^{-${p4(L)}}\\times\\dfrac{${p4(L)}^{${k}}}{${fact3[k]}}`, "\\text{Formule}")],
-    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[Math.exp(-L), "C'est $\\P(X=0)$."], ...(k > 1 ? [[val * fact(k), `Il manque la division par $${k}!=${fact(k)}$.`]] : []), ...aide(val), [D[1] === 1 ? pPoi(L + 1, k) : pPoi(m, k), D[1] === 1 ? "Reprenez le calcul avec le bon paramètre." : "Le paramètre doit être adapté à la durée."]])}, verif: `$\\P(X=${k})${eg(val)}$.` }; }
+  if (type === 0) { const val = pPoi(L, k); return { consigne: C + `Quelle est la probabilité d'avoir <strong>exactement ${k}</strong> ${S[2]}${k > 1 ? "s" : ""} ${D[0]} ?`, empile: true, depart: `\\P(X=${k})=\\ ?`, brut: {val, calc: poiRec(L, j => j === k)},
+    etapes: [e1, pas("quelle formule faut-il écrire ?", [`$e^{-${p4(L)}}\\times\\dfrac{${p4(L)}^{${k}}}{${k}!}$`, "Oui."], `La formule est $e^{-\\lambda}\\,\\frac{\\lambda^k}{k!}$ avec $\\lambda=${p4(L)}$ et $k=${k}$.`, [[`$e^{-${p4(L)}}\\times\\dfrac{${k}^{${p4(L)}}}{${k}!}$`, "Il faut écrire $\\lambda^k$, pas $k^\\lambda$."], [`$e^{-${p4(L)}}\\times${p4(L)}^{${k}}$`, k > 1 ? `Il faut diviser par $${k}!$.` : "Écrivez la formule complète, avec la factorielle.", k > 1 ? "non" : "bof"], [`$e^{-${k}}\\times\\dfrac{${p4(L)}^{${k}}}{${k}!}$`, "L'exposant de $e$ doit être $-\\lambda$, pas $-k$."]], `\\P(X=${k})=e^{-${p4(L)}}\\times\\dfrac{${p4(L)}^{${k}}}{${fact3[k]}}`, "\\text{Formule}")],
+    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[Math.exp(-L), "C'est $\\P(X=0)$."], ...(k > 1 ? [[val * fact(k), `On a oublié de diviser par $${k}!=${fact(k)}$.`]] : []), ...aide(val), [D[1] === 1 ? pPoi(L + 1, k) : pPoi(m, k), D[1] === 1 ? `Ce n'est pas la bonne valeur de $\\lambda$. Il faut prendre $\\lambda=${p4(L)}$.` : `C'est le calcul avec la moyenne d'une heure. Il faut la moyenne ${D[0]}.`]])}, verif: `$\\P(X=${k})${eg(val)}$.` }; }
   const deux = type === 2, val = 1 - Math.exp(-L) * (deux ? 1 + L : 1);
-  return { consigne: C + `Probabilité d'observer <strong>au moins ${deux ? "2" : une}</strong> ${S[2]}${deux ? "s" : ""} ${D[0]} ?`, empile: true, depart: `\\P(X\\ge${deux ? 2 : 1})=\\ ?`, brut: {val, calc: poiRec(L, j => j >= (deux ? 2 : 1))},
-    etapes: [e1, pas("comment calculer ?", deux ? ["$1-\\P(X=0)-\\P(X=1)$", "Oui."] : ["$1-\\P(X=0)$", "Oui."], "$X$ n'a pas de valeur maximale : passez par le contraire.", deux ? [["$1-\\P(X=1)$", "Il faut aussi retirer 0."], ["$1-\\P(X=2)$", "Le contraire de « au moins 2 » est « 0 ou 1 »."]] : [["$\\P(X=1)$", "« Au moins » contient aussi 2, 3…"], ["$1-\\P(X=1)$", `Le contraire est « auc${une} ».`]], deux ? "1-\\P(X=0)-\\P(X=1)" : "1-\\P(X=0)", "\\text{Contraire}"),
-      pas(deux ? "que valent ces deux probabilités ?" : "que vaut $\\P(X=0)$ ?", deux ? [`$e^{-${p4(L)}}$ et $${p4(L)}\\,e^{-${p4(L)}}$`, "Oui."] : [`$e^{-${p4(L)}}$`, "Oui : $\\lambda^0=1$ et $0!=1$."], "$\\P(X=0)=e^{-\\lambda}$ et $\\P(X=1)=\\lambda e^{-\\lambda}$.", deux ? [[`$e^{-${p4(L)}}$ et $e^{-${p4(L)}}$`, "$\\P(X=1)=\\lambda e^{-\\lambda}$."], [`$0$ et $${p4(L)}\\,e^{-${p4(L)}}$`, "$\\P(X=0)$ n'est pas nulle."]] : [["$0$", "Une période sans arrivée est possible."], [`$${p4(L)}\\,e^{-${p4(L)}}$`, "C'est $\\P(X=1)$."]], deux ? `1-e^{-${p4(L)}}\\,(1+${p4(L)})` : `1-e^{-${p4(L)}}`, "\\text{Formule}")],
-    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [...aide(val), [deux ? 1 - L * Math.exp(-L) : L * Math.exp(-L), deux ? "Il manque $\\P(X=0)$." : "C'est $\\P(X=1)$."], deux ? [1 - Math.exp(-L), `C'est « au moins ${une} ».`] : D[1] === 1 ? [pPoi(L, 2), "C'est $\\P(X=2)$."] : [1 - Math.exp(-m), "Le paramètre doit être adapté à la durée."]])}, verif: `$\\P(X\\ge${deux ? 2 : 1})${eg(val)}$.` };
+  return { consigne: C + `Quelle est la probabilité d'avoir <strong>au moins ${deux ? "2" : une}</strong> ${S[2]}${deux ? "s" : ""} ${D[0]} ?`, empile: true, depart: `\\P(X\\ge${deux ? 2 : 1})=\\ ?`, brut: {val, calc: poiRec(L, j => j >= (deux ? 2 : 1))},
+    etapes: [e1, pas("comment calculer cette probabilité ?", deux ? ["$1-\\P(X=0)-\\P(X=1)$", "Oui : on enlève les cas 0 et 1."] : ["$1-\\P(X=0)$", "Oui : on utilise le contraire."], "Il y a trop de valeurs possibles pour tout additionner. Quel est le contraire ?", deux ? [["$1-\\P(X=1)$", "Il faut aussi enlever le cas 0."], ["$1-\\P(X=2)$", "Le contraire de « au moins 2 » est « 0 ou 1 »."]] : [["$\\P(X=1)$", `« Au moins ${une} », c'est aussi 2, 3, etc.`], ["$1-\\P(X=1)$", `Le contraire de « au moins ${une} » est « auc${une} ».`]], deux ? "1-\\P(X=0)-\\P(X=1)" : "1-\\P(X=0)", "\\text{Contraire}"),
+      pas(deux ? "que valent ces deux probabilités ?" : "que vaut $\\P(X=0)$ ?", deux ? [`$e^{-${p4(L)}}$ et $${p4(L)}\\,e^{-${p4(L)}}$`, "Oui."] : [`$e^{-${p4(L)}}$`, "Oui : $\\lambda^0=1$ et $0!=1$."], "$\\P(X=0)=e^{-\\lambda}$ et $\\P(X=1)=\\lambda e^{-\\lambda}$.", deux ? [[`$e^{-${p4(L)}}$ et $e^{-${p4(L)}}$`, "La seconde probabilité est fausse. Il faut $\\P(X=1)=\\lambda e^{-\\lambda}$."], [`$0$ et $${p4(L)}\\,e^{-${p4(L)}}$`, "$\\P(X=0)$ n'est pas égale à 0. Il est possible de n'avoir aucune arrivée."]] : [["$0$", "$\\P(X=0)$ n'est pas égale à 0. Il est possible de n'avoir aucune arrivée."], [`$${p4(L)}\\,e^{-${p4(L)}}$`, "C'est $\\P(X=1)$."]], deux ? `1-e^{-${p4(L)}}\\,(1+${p4(L)})` : `1-e^{-${p4(L)}}`, "\\text{Formule}")],
+    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [...aide(val), [deux ? 1 - L * Math.exp(-L) : L * Math.exp(-L), deux ? "Il faut aussi enlever $\\P(X=0)$." : "C'est $\\P(X=1)$."], deux ? [1 - Math.exp(-L), `C'est « au moins ${une} ».`] : D[1] === 1 ? [pPoi(L, 2), "C'est $\\P(X=2)$."] : [1 - Math.exp(-m), `C'est le calcul avec la moyenne d'une heure. Il faut la moyenne ${D[0]}.`]])}, verif: `$\\P(X\\ge${deux ? 2 : 1})${eg(val)}$.` };
 }
 guide(tirerPoi, "les exercices 15 et 16 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const m = choisir([2, 4, 6, 10]), [t, d] = choisir([["en 3 heures", 3], ["en 30 minutes", .5], ["en 2 heures", 2], ["en 90 minutes", 1.5]]); return qNum({enonce: `Un accueil reçoit en moyenne ${m} visiteurs par heure (loi de Poisson). Quel paramètre pour le nombre de visiteurs ${t} ?`, juste: m * d, calcul: m * 60 * d / 60, faux: [[m, "C'est la moyenne sur une heure."], [m / d, "La moyenne est proportionnelle à la durée."], [m + d, "On multiplie par la durée."]], corr: `<p>$\\lambda=${m}\\times${nt(d)}=${p4(m * d)}$.</p>`}); },
-  () => { const L = choisir([.5, 1, 1.5, 2.5, 3]); return qNum({enonce: `$X\\sim\\mathcal{P}(${nt(L)})$. Que vaut $\\P(X=0)$ ?`, juste: Math.exp(-L), calcul: poiRec(L, k => k === 0), faux: [[0, "Une période sans arrivée est possible."], [1 - Math.exp(-L), "C'est $\\P(X\\ge1)$."], [L * Math.exp(-L), "C'est $\\P(X=1)$."]], corr: `<p>$e^{-${nt(L)}}${eg(Math.exp(-L))}$.</p>`}); },
-  () => { const L = choisir([1.5, 2, 2.5, 3, 4]), k = alea(2, 4), v = pPoi(L, k); return qNum({enonce: `$X\\sim\\mathcal{P}(${nt(L)})$. Que vaut $\\P(X=${k})$ ?`, juste: v, calcul: poiRec(L, j => j === k), faux: [[v * fact(k), `Il faut diviser par $${k}!=${fact(k)}$.`], [Math.exp(-L) * L * k / fact(k), "C'est $\\lambda^k$, pas $\\lambda\\times k$."], [Math.exp(-L), "C'est $\\P(X=0)$."]], corr: `<p>$e^{-${nt(L)}}\\times\\dfrac{${nt(L)}^{${k}}}{${fact(k)}}${eg(v)}$.</p>`}); },
-  () => { const L = choisir([1, 1.5, 2, 3]), v = 1 - Math.exp(-L) * (1 + L); return qNum({enonce: `$X\\sim\\mathcal{P}(${nt(L)})$. Que vaut $\\P(X\\ge2)$ ?`, juste: v, calcul: poiRec(L, j => j > 1), faux: [[1 - Math.exp(-L), "Il faut aussi retirer $\\P(X=1)$."], [1 - v, "C'est $\\P(X\\le1)$."], [pPoi(L, 2), "C'est $\\P(X=2)$."]], corr: `<p>$1-e^{-${nt(L)}}(1+${nt(L)})${eg(v)}$.</p>`}); },
-  () => { const L = choisir([4, 9, 16, 25]); return qNum({enonce: `Le nombre d'appels par jour suit $\\mathcal{P}(${L})$. Quel est son écart-type ?`, juste: Math.sqrt(L), calcul: Math.sqrt(sommeDe(0, 79, k => { let p = Math.exp(-L); for (let i = 1; i <= k; i++) p *= L / i; return p * (k - L) ** 2; })), faux: [[L, "C'est la variance (et l'espérance)."], [L / 2, "On prend la racine carrée, pas la moitié."], [L * L, "On prend la racine carrée, pas le carré."]], corr: `<p>$\\Var(X)=${L}$, donc $\\sigma(X)=${Math.sqrt(L)}$.</p>`}); },
-  () => { const L = choisir([.5, 1, 1.5]), v = Math.exp(-2 * L); return qNum({enonce: `Une imprimante connaît en moyenne ${fr(L)} bourrage par jour (loi de Poisson). Probabilité de n'en avoir aucun pendant <strong>deux</strong> jours ?`, juste: v, calcul: Math.exp(-L) ** 2, faux: [[2 * Math.exp(-L), "On double la moyenne, pas la probabilité."], [Math.exp(-L), "C'est la probabilité pour un seul jour."], [1 - v, "C'est la probabilité d'en avoir au moins un."]], corr: `<p>$\\lambda=${nt(2 * L)}$ : $e^{-${nt(2 * L)}}${eg(v)}$.</p>`}); },
-  () => qTexte("Dans quelle situation la loi de Poisson est-elle adaptée ?", "compter les clients qui entrent dans une boutique entre 14 h et 15 h", [["compter les acheteurs parmi 30 clients interrogés", "Nombre d'épreuves fixé : loi binomiale."], ["mesurer le temps d'attente avant le prochain client", "C'est une durée, pas un nombre d'arrivées."], ["compter les essais jusqu'à la première vente réussie", "C'est le rang du premier succès."]], "<p>On compte des événements qui arrivent au hasard pendant une période.</p>"),
-  () => { const w = choisir([.6, .7, .8]), a = 1, b = choisir([3, 4]), v = w * Math.exp(-a) + (1 - w) * Math.exp(-b); return qNum({enonce: `Avec la probabilité $${p4(w)}$, la journée est calme et $X\\sim\\mathcal{P}(${a})$ ; sinon, $X\\sim\\mathcal{P}(${b})$. Que vaut $\\P(X=0)$ ?`, juste: v, calcul: w * poiRec(a, k => !k) + (1 - w) * poiRec(b, k => !k), faux: [[Math.exp(-(w * a + (1 - w) * b)), "On ne peut pas remplacer les deux régimes par leur moyenne."], [Math.exp(-a) + Math.exp(-b), "Il faut pondérer par la probabilité de chaque régime."], [w * Math.exp(-a), "Il manque les journées chargées."]], corr: `<p>$${p4(w)}\\,e^{-${a}}+${p4(1 - w)}\\,e^{-${b}}${eg(v)}$.</p>`}); },
+  () => { const m = choisir([2, 4, 6, 10]), [t, d] = choisir([["en 3 heures", 3], ["en 30 minutes", .5], ["en 2 heures", 2], ["en 90 minutes", 1.5]]); return qNum({enonce: `Un musée reçoit en moyenne ${m} visiteurs par heure (loi de Poisson). Quel est le nombre moyen $\\lambda$ de visiteurs ${t} ?`, juste: m * d, calcul: m * 60 * d / 60, faux: [[m, `C'est la moyenne en une heure. Il faut la moyenne ${t}.`], [m / d, "Il faut multiplier par la durée (en heures), pas diviser."], [m + d, "Il faut multiplier par la durée (en heures), pas l'ajouter."]], corr: `<p>$\\lambda=${m}\\times${nt(d)}=${p4(m * d)}$.</p>`}); },
+  () => { const L = choisir([.5, 1, 1.5, 2.5, 3]); return qNum({enonce: `$X\\sim\\mathcal{P}(${nt(L)})$. Que vaut $\\P(X=0)$ ?`, juste: Math.exp(-L), calcul: poiRec(L, k => k === 0), faux: [[0, "$X=0$ est possible : la probabilité n'est donc pas égale à 0."], [1 - Math.exp(-L), "C'est $\\P(X\\ge1)$."], [L * Math.exp(-L), "C'est $\\P(X=1)$."]], corr: `<p>$e^{-${nt(L)}}${eg(Math.exp(-L))}$.</p>`}); },
+  () => { const L = choisir([1.5, 2, 2.5, 3, 4]), k = alea(2, 4), v = pPoi(L, k); return qNum({enonce: `$X\\sim\\mathcal{P}(${nt(L)})$. Que vaut $\\P(X=${k})$ ?`, juste: v, calcul: poiRec(L, j => j === k), faux: [[v * fact(k), `Il faut diviser par $${k}!=${fact(k)}$.`], [Math.exp(-L) * L * k / fact(k), "Il faut écrire $\\lambda^k$, pas $\\lambda\\times k$."], [Math.exp(-L), "C'est $\\P(X=0)$."]], corr: `<p>$e^{-${nt(L)}}\\times\\dfrac{${nt(L)}^{${k}}}{${fact(k)}}${eg(v)}$.</p>`}); },
+  () => { const L = choisir([1, 1.5, 2, 3]), v = 1 - Math.exp(-L) * (1 + L); return qNum({enonce: `$X\\sim\\mathcal{P}(${nt(L)})$. Que vaut $\\P(X\\ge2)$ ?`, juste: v, calcul: poiRec(L, j => j > 1), faux: [[1 - Math.exp(-L), "Il faut aussi enlever $\\P(X=1)$."], [1 - v, "C'est $\\P(X\\le1)$."], [pPoi(L, 2), "C'est $\\P(X=2)$."]], corr: `<p>$1-e^{-${nt(L)}}(1+${nt(L)})${eg(v)}$.</p>`}); },
+  () => { const L = choisir([4, 9, 16, 25]); return qNum({enonce: `Le nombre d'appels par jour suit la loi $\\mathcal{P}(${L})$. Quel est l'écart-type du nombre d'appels ?`, juste: Math.sqrt(L), calcul: Math.sqrt(sommeDe(0, 79, k => { let p = Math.exp(-L); for (let i = 1; i <= k; i++) p *= L / i; return p * (k - L) ** 2; })), faux: [[L, "C'est la variance (et l'espérance)."], [L / 2, "Il faut prendre la racine carrée de la variance, pas la moitié."], [L * L, "Il faut prendre la racine carrée de la variance, pas le carré."]], corr: `<p>$\\Var(X)=${L}$, donc $\\sigma(X)=${Math.sqrt(L)}$.</p>`}); },
+  () => { const L = choisir([.5, 1, 1.5]), v = Math.exp(-2 * L); return qNum({enonce: `Une imprimante a en moyenne ${fr(L)} panne par jour (loi de Poisson). Quelle est la probabilité de n'avoir aucune panne pendant <strong>deux</strong> jours ?`, juste: v, calcul: Math.exp(-L) ** 2, faux: [[2 * Math.exp(-L), "Il faut multiplier la moyenne par 2, pas la probabilité."], [Math.exp(-L), "C'est la probabilité pour un seul jour."], [1 - v, "C'est la probabilité d'avoir au moins une panne."]], corr: `<p>$\\lambda=${nt(2 * L)}$ : $e^{-${nt(2 * L)}}${eg(v)}$.</p>`}); },
+  () => qTexte("Dans quelle situation peut-on utiliser la loi de Poisson ?", "compter les clients qui entrent dans une boutique entre 14 h et 15 h", [["compter les clients qui achètent, parmi 30 clients dans une boutique", "On connaît le nombre d'épreuves (30 clients) : c'est une loi binomiale."], ["mesurer le temps d'attente avant l'arrivée du prochain client", "On mesure une durée. Avec la loi de Poisson, on compte des événements."], ["compter les appels d'un vendeur jusqu'à sa première vente", "Ici, on attend le premier succès : c'est une loi géométrique (notion 7)."]], "<p>On compte des événements qui arrivent au hasard pendant une période.</p>"),
+  () => { const w = choisir([.6, .7, .8]), a = 1, b = choisir([3, 4]), v = w * Math.exp(-a) + (1 - w) * Math.exp(-b); return qNum({enonce: `$X$ est le nombre de réclamations en un jour. La probabilité que le jour soit calme est $${p4(w)}$. Si le jour est calme, $X\\sim\\mathcal{P}(${a})$. Sinon, le jour est chargé et $X\\sim\\mathcal{P}(${b})$. Que vaut $\\P(X=0)$ ?`, juste: v, calcul: w * poiRec(a, k => !k) + (1 - w) * poiRec(b, k => !k), faux: [[Math.exp(-(w * a + (1 - w) * b)), "Il ne faut pas calculer la moyenne des deux $\\lambda$. Il faut calculer une probabilité pour chaque type de jour."], [Math.exp(-a) + Math.exp(-b), "Il faut multiplier chaque terme par la probabilité du type de jour (calme ou chargé)."], [w * Math.exp(-a), "On a oublié les jours chargés."]], corr: `<p>$${p4(w)}\\,e^{-${a}}+${p4(1 - w)}\\,e^{-${b}}${eg(v)}$.</p>`}); },
 ]);
 demarrerP();
 </script>

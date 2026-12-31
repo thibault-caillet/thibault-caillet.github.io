@@ -426,19 +426,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 7 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Classes et histogramme</h1>
-  <p class="chapeau">Quand presque toutes les valeurs sont différentes, on les regroupe par intervalles. On gagne en lisibilité, on perd en précision. Et le graphique cache un piège&nbsp;: la largeur des barres.</p>
+  <p class="chapeau">Quand presque toutes les valeurs sont différentes, on les regroupe dans des intervalles, appelés classes. Le tableau est plus facile à lire, mais il est moins précis. Attention aussi au graphique&nbsp;: la largeur des barres peut tromper.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Un graphique trompeur</h2>
-<p>Un site étudie la durée de 40 visites&nbsp;: 20 visites durent entre 0 et 10 minutes, 20 visites durent entre 10 et 30 minutes. Un stagiaire trace deux barres de même hauteur, l'une deux fois plus large que l'autre.</p>
+<p>Un site étudie la durée de 40 visites&nbsp;: 20 visites durent entre 0 et 10 minutes, 20 visites durent entre 10 et 30 minutes. Un stagiaire trace deux barres de même hauteur. La deuxième barre est deux fois plus large que la première.</p>
 <div class="qcm">
   <p class="question">Quelle impression donne ce graphique&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: l'œil compare des surfaces, pas des hauteurs."><span>la deuxième classe semble deux fois plus importante</span></button>
-    <button type="button" data-v="non" data-r="Les hauteurs sont égales, mais l'œil voit deux surfaces très différentes."><span>les deux classes semblent égales</span></button>
-    <button type="button" data-v="non" data-r="Sa surface est la plus petite."><span>la première classe semble plus importante</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: l'œil compare des surfaces, pas des hauteurs."><span>la deuxième classe semble contenir deux fois plus de visites</span></button>
+    <button type="button" data-v="non" data-r="Les hauteurs sont égales, mais l'œil voit deux surfaces très différentes."><span>les deux classes semblent contenir autant de visites</span></button>
+    <button type="button" data-v="non" data-r="Sa surface est la plus petite."><span>la première classe semble contenir plus de visites</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,7 +447,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
 <h2>C'est l'aire qui compte</h2>
-<p>Durées de 40 visites, en minutes. Même tableau, deux façons de dessiner. Choisissez la hauteur, puis réunissez les deux dernières classes.</p>
+<p>On a noté la durée de 40 visites, en minutes. Avec le même tableau, il y a deux façons de dessiner les barres. Choisissez la hauteur des barres, puis regroupez les deux dernières classes.</p>
 <div class="scene">
 <div class="puces" id="p-his"><button type="button">Hauteur&nbsp;: effectif</button><button type="button">Hauteur&nbsp;: effectif ÷ largeur</button></div>
 <div class="puces" id="p-reg"><button type="button">5 classes de largeur 2</button><button type="button">Regrouper [6, 8[ et [8, 10[</button></div>
@@ -455,11 +455,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="mesure" id="m-his" aria-live="polite"></div>
 </div>
 <div class="qcm">
-  <p class="question">Avec la bonne hauteur, que se passe-t-il quand on réunit deux classes&nbsp;?</p>
+  <p class="question">Avec la bonne hauteur (effectif ÷ largeur), que se passe-t-il quand on regroupe deux classes&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: l'aire représente toujours les mêmes individus."><span>l'aire totale ne change pas</span></button>
-    <button type="button" data-v="non" data-r="Avec la mauvaise méthode, la barre monte à 12. Avec la bonne, sa hauteur est 3, entre celles des deux classes réunies (4 et 2)."><span>la barre réunie est deux fois plus haute</span></button>
-    <button type="button" data-v="non" data-r="Ils sont simplement regroupés."><span>des individus disparaissent</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: l'aire est égale à l'effectif, et l'effectif total ne change pas."><span>l'aire totale ne change pas</span></button>
+    <button type="button" data-v="non" data-r="Avec la mauvaise méthode, la hauteur est 12. Avec la bonne méthode, la hauteur est 3. Elle est entre les hauteurs des deux classes de départ (4 et 2)."><span>la nouvelle barre est deux fois plus haute</span></button>
+    <button type="button" data-v="non" data-r="Toutes les visites sont encore là. Elles sont seulement regroupées."><span>des visites disparaissent</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -478,7 +478,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <li>Histogramme&nbsp;: hauteur égale à l'effectif divisé par la largeur.</li>
 <li>Moyenne approchée&nbsp;: remplacer chaque valeur par le <strong>centre</strong> de sa classe.</li>
 <li>Classe médiane&nbsp;: la première dont l'effectif cumulé atteint <span class="m">\frac N2\text{.}</span></li>
-<li>Médiane estimée&nbsp;: avancer dans cette classe en proportion.</li>
+<li>Médiane estimée&nbsp;: partir du début de cette classe et avancer en proportion. Par exemple, s'il faut compter la moitié des individus de la classe, on avance de la moitié de sa largeur.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Durée de 40 appels (guidé)</h3>
@@ -488,7 +488,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Où classer un appel de 4 minutes exactement&nbsp;?</p>
+  <p class="question">Un appel dure exactement 4 minutes. Dans quelle classe faut-il le compter&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: 4 est inclus à gauche."><span>dans <span class="m">[4,8[</span></span></button>
     <button type="button" data-v="non" data-r="Le crochet ouvert exclut 4."><span>dans <span class="m">[0,4[</span></span></button>
@@ -499,21 +499,21 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="md">\bar X\approx\frac{10\times2+20\times6+10\times10}{40}=6</div>
-<p>C'est une valeur approchée&nbsp;: on ne connaît pas les durées exactes.</p>
+<p>Cette moyenne est une valeur approchée&nbsp;: on ne connaît pas la durée exacte de chaque appel.</p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Quelle est la classe médiane&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span><span class="m">[4,8[</span>&nbsp;: le cumulé passe de 10 à 30, et le seuil est 20</span></button>
-    <button type="button" data-v="non" data-r="Le seuil $\frac{40}2=20$ est atteint avant."><span><span class="m">[8,12[</span>&nbsp;: c'est la classe du cumulé 40</span></button>
-    <button type="button" data-v="non" data-r="10 n'atteint pas le seuil de 20."><span><span class="m">[0,4[</span>&nbsp;: le cumulé 10 est le plus petit</span></button>
+    <button type="button" data-v="ok" data-r="Oui : dans cette classe, l'effectif cumulé passe de 10 à 30. Il dépasse donc 20, la moitié de l'effectif total."><span><span class="m">[4,8[</span>&nbsp;: son effectif cumulé, 30, dépasse la moitié</span></button>
+    <button type="button" data-v="non" data-r="Le seuil $\frac{40}2=20$ est atteint avant."><span><span class="m">[8,12[</span>&nbsp;: son effectif cumulé, 40, est le plus grand</span></button>
+    <button type="button" data-v="non" data-r="10 n'atteint pas le seuil de 20."><span><span class="m">[0,4[</span>&nbsp;: son effectif cumulé, 10, est le plus petit</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Dans cette classe, il faut avancer de <span class="m">20-10=10</span> appels sur 20, donc de la moitié de la largeur 4.</p>
+<p>Il y a 10 appels avant cette classe. Pour arriver à 20, il en manque <span class="m">20-10=10\text{.}</span> La classe contient 20 appels&nbsp;: on avance donc de la moitié de sa largeur, qui est 4.</p>
 <div class="md">M\approx4+4\times\frac{10}{20}=6\text{ minutes}</div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
@@ -521,6 +521,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h3>Exemple 2 · Montant de 50 achats (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
+<p>Un magasin note le montant de 50 achats, en euros.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th>Euros</th><th>[0, 20[</th><th>[20, 40[</th><th>[40, 80[</th></tr></thead><tbody><tr><th>Effectif</th><td>15</td><td>25</td><td>10</td></tr></tbody></table></div>
 <div class="saisie" data-reponse="60" data-ok="Exact&nbsp;: $\frac{40+80}2=60\text{.}$" data-non="C'est le milieu de l'intervalle." data-aide="$\frac{40+80}2\text{.}$">
   <p class="question">Quel est le centre de la classe <span class="m">[40,80[</span>&nbsp;?</p>
@@ -537,7 +538,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="saisie" data-reponse="0.25" data-ok="Exact&nbsp;: $\frac{10}{40}=0{,}25\text{.}$ Les deux autres hauteurs sont $0{,}75$ et $1{,}25\text{.}$" data-non="Divisez l'effectif par la largeur de la classe." data-aide="La largeur vaut 40.">
-  <p class="question">Quelle hauteur donner au rectangle de <span class="m">[40,80[</span>&nbsp;?</p>
+  <p class="question">Dans l'histogramme, quelle est la hauteur du rectangle de la classe <span class="m">[40,80[</span>&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -562,13 +563,13 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="titre">Copie A · Classes [0, 5[ (effectif 10) et [5, 15[ (effectif 30)</div>
   <button type="button" class="ligne" data-r="Juste.">La largeur de la seconde classe est 10</button>
   <button type="button" class="ligne" data-r="Juste.">Hauteurs&nbsp;: <span class="m">\frac{10}5=2</span> et <span class="m">\frac{30}{10}=3</span></button>
-  <button type="button" class="ligne" data-faux="C'est l'aire qui est triple&nbsp;: $10\times3=30$ contre $5\times2=10\text{.}$">La seconde classe contient 3 fois plus d'individus, donc sa hauteur doit être triple</button>
+  <button type="button" class="ligne" data-faux="C'est l'aire qui doit être trois fois plus grande, pas la hauteur&nbsp;: $10\times3=30$ contre $5\times2=10\text{.}$">La seconde classe contient 3 fois plus d'individus, donc son rectangle doit être trois fois plus haut</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Classes [0, 10[, [10, 20[, [20, 30[&nbsp;; effectifs 8, 12, 5</div>
+  <div class="titre">Copie B · Classes [0, 10[, [10, 20[, [20, 30[. Effectifs dans le même ordre&nbsp;: 8, 12, 5</div>
   <button type="button" class="ligne" data-r="Juste.">Centres&nbsp;: 5, 15, 25</button>
-  <button type="button" class="ligne" data-faux="Ce sont les bornes de droite. Avec les centres&nbsp;: $\frac{40+180+125}{25}=13{,}8\text{.}$"><span class="m">\bar X=\frac{8\times10+12\times20+5\times30}{25}=18{,}8</span></button>
+  <button type="button" class="ligne" data-faux="Ce calcul utilise les bornes de droite. Avec les centres&nbsp;: $\frac{40+180+125}{25}=13{,}8\text{.}$"><span class="m">\bar X=\frac{8\times10+12\times20+5\times30}{25}=18{,}8</span></button>
   <button type="button" class="ligne" data-r="Juste.">La moyenne obtenue est une approximation</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -576,7 +577,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="titre">Copie C · Effectifs cumulés&nbsp;: 6, 18, 30 pour [0, 2[, [2, 4[, [4, 6[</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\frac N2=15</span>&nbsp;: la classe médiane est <span class="m">[2,4[</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">M\approx2+2\times\frac{15-6}{12}=3{,}5</span></button>
-  <button type="button" class="ligne" data-faux="C'est une estimation&nbsp;: on suppose les valeurs réparties régulièrement dans la classe.">La médiane exacte des données est donc 3,5</button>
+  <button type="button" class="ligne" data-faux="C'est une estimation. On a fait comme si les valeurs étaient réparties régulièrement dans la classe.">La médiane exacte des données est donc 3,5</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -585,7 +586,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="9 et 10">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>L'exercice demande soit la moyenne approchée, soit la médiane estimée.</p>
+<p>Lisez bien la question&nbsp;: on demande soit la moyenne approchée, soit la médiane estimée.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -597,8 +598,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <li>Classe <span class="m">[a,b[</span>&nbsp;: <span class="m">a</span> inclus, <span class="m">b</span> exclu.</li>
 <li>Histogramme&nbsp;: hauteur <span class="m">\frac{n_i}{h_i}\text{.}</span> L'aire représente l'effectif.</li>
 <li>Moyenne approchée&nbsp;: on utilise les centres des classes.</li>
-<li>Médiane&nbsp;: classe où le cumulé atteint <span class="m">\frac N2\text{,}</span> puis proportion.</li>
-<li>Regrouper fait perdre de l'information&nbsp;: les résultats sont approchés.</li>
+<li>Médiane estimée&nbsp;: on cherche la classe où l'effectif cumulé atteint <span class="m">\frac N2\text{,}</span> puis on avance en proportion dans cette classe.</li>
+<li>Quand on regroupe en classes, on ne connaît plus les valeurs exactes&nbsp;: les résultats sont approchés.</li>
 </ol>
 </div>
 <div class="suite">
@@ -739,7 +740,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -808,7 +809,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -893,7 +894,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1046,7 +1047,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1091,12 +1092,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1465,9 +1466,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1598,10 +1599,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2038,8 +2039,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2131,7 +2132,7 @@ const p2 = v => p4(v, 2), eg2 = v => eg(v, 2), cl = (a, b) => `[${a},${b}[`;
     const C = reg ? [[0, 2, 4], [2, 4, 10], [4, 6, 14], [6, 10, 12]] : [[0, 2, 4], [2, 4, 10], [4, 6, 14], [6, 8, 8], [8, 10, 4]], H = C.map(([a, b, n]) => dens ? n / (b - a) : n);
     const R = repere($("#g-his"), {xmin: 0, xmax: 10.4, ymin: 0, ymax: dens ? 8.4 : 16.8, pasX: 2, pasY: dens ? 2 : 4, hauteur: 260}); R.axes();
     C.forEach(([a, b, n], i) => { const g = reg && i === 3; R.ajouter("rect", {x: R.X(a), y: R.Y(H[i]), width: R.X(b) - R.X(a), height: R.Y(0) - R.Y(H[i]), fill: g ? "var(--inc)" : "var(--op)", opacity: .55, stroke: "var(--texte)", "stroke-width": 1.2}); R.texte((a + b) / 2, H[i], `${n}`, {ancre: "middle", dy: -5}); });
-    $("#m-his").innerHTML = avecTypo(`Le nombre au-dessus de chaque barre est l'effectif. ` + (dens ? (reg ? "Classe réunie : hauteur $\\frac{12}4=3$, aire $4\\times3=12$. La forme générale est conservée." : "Chaque hauteur est l'effectif divisé par 2. L'aire vaut l'effectif.") : (reg ? "<strong>Trompeur.</strong> La classe réunie paraît énorme : son aire vaut $4\\times12=48$ pour 12 visites." : "Avec des largeurs égales, les hauteurs donnent la bonne impression. Regroupez maintenant deux classes."))); };
+    $("#m-his").innerHTML = avecTypo(`Le nombre au-dessus de chaque barre est l'effectif. ` + (dens ? (reg ? "Nouvelle classe : hauteur $\\frac{12}4=3$, aire $4\\times3=12$. Le graphique garde la même forme générale." : "Chaque hauteur est l'effectif divisé par 2. L'aire vaut l'effectif.") : (reg ? "<strong>Trompeur.</strong> La nouvelle classe paraît énorme : son aire vaut $4\\times12=48$ pour 12 visites." : "Avec des largeurs égales, les hauteurs donnent la bonne impression. Regroupez maintenant deux classes."))); };
   pucesS("#p-his", k => { dens = k; f(); }); pucesS("#p-reg", k => { reg = k; f(); }); redessiner(f);
 })();
 
@@ -2142,16 +2143,16 @@ function tirClasses() {
 }
 const enTeX = B => B.map(([a, b]) => cl(a, b)).join("\\ ");
 function tirerClasse() {
-  const {w, n, N, C, k, B, c, S} = tirClasses(), [q, u] = choisir([["durées regroupées", "minutes"], ["montants regroupés", "€"], ["distances regroupées", "km"]]), cons = `${maj(q)} en classes, en ${u}. Effectifs : ${n.join(", ")}.`, dep = `${enTeX(B)}`;
+  const {w, n, N, C, k, B, c, S} = tirClasses(), [q, u] = choisir([["durées", "minutes"], ["montants", "€"], ["distances", "km"]]), cons = `On a regroupé des ${q} (en ${u}) dans quatre classes. Les effectifs de ces classes sont, dans l'ordre, ${n.join(", ")}.`, dep = `${enTeX(B)}`;
   if (Math.random() < .45) return {consigne: cons + " Estimez la moyenne.", empile: true, depart: dep, brut: {val: S / N, calc: c[0] + w * somme(n.map((v, i) => i * v)) / N},
-    etapes: [pas("par quoi remplacer les valeurs d'une classe ?", [`par son centre : $${c.join("\\,;\\ ")}$`, "Oui : le milieu de chaque intervalle."], "On ne connaît pas les valeurs exactes. On prend une valeur au milieu.", [[`par sa borne de droite : $${B.map(b => b[1]).join("\\,;\\ ")}$`, "Le résultat serait trop grand."], [`par sa largeur : $${B.map(() => w).join("\\,;\\ ")}$`, "La largeur n'est pas une valeur représentative."]], `c_i:\\ ${c.join("\\,;\\ ")}`, "\\text{Centres}"),
-      pas("quel est le total ?", [`$${n.map((v, i) => `${v}\\times${p2(c[i])}`).join("+")}=${p2(S)}$`, "Oui."], "Effectif fois centre, pour chaque classe.", [[`$${c.map(v => p2(v)).join("+")}=${p2(somme(c))}$`, "Il faut multiplier par les effectifs."], [`$${n.map((v, i) => `${v}\\times${w}`).join("+")}=${N * w}$`, "On utilise les centres, pas les largeurs."]], `\\sum n_ic_i=${p2(S)}`, "\\text{Total}")],
+    etapes: [pas("par quoi remplacer les valeurs d'une classe ?", [`par son centre : $${c.join("\\,;\\ ")}$`, "Oui : le milieu de chaque intervalle."], "On ne connaît pas les valeurs exactes. On prend une valeur au milieu.", [[`par sa borne de droite : $${B.map(b => b[1]).join("\\,;\\ ")}$`, "Le résultat serait trop grand."], [`par sa largeur : $${B.map(() => w).join("\\,;\\ ")}$`, "La largeur ne dit pas où se trouvent les valeurs."]], `c_i:\\ ${c.join("\\,;\\ ")}`, "\\text{Centres}"),
+      pas("quel est le total ?", [`$${n.map((v, i) => `${v}\\times${p2(c[i])}`).join("+")}=${p2(S)}$`, "Oui."], "Pour chaque classe, multipliez l'effectif par le centre.", [[`$${c.map(v => p2(v)).join("+")}=${p2(somme(c))}$`, "Il faut multiplier par les effectifs."], [`$${n.map((v, i) => `${v}\\times${w}`).join("+")}=${N * w}$`, "On utilise les centres, pas les largeurs."]], `\\sum n_ic_i=${p2(S)}`, "\\text{Total}")],
     final: {question: "Quelle est la moyenne approchée ?", options: choixP(S / N, [[moy(c), "Ce calcul oublie les effectifs."], [S / 4, `On divise par l'effectif total ${N}.`], [S / N + w / 2, "Ce sont les bornes de droite."], [S / N - w / 2, "Ce sont les bornes de gauche."]], 2, " " + u)}, verif: `$\\frac{${p2(S)}}{${N}}${eg2(S / N)}$ ${u}.`};
   const av = C[k - 1], a = B[k][0], M = a + w * (N / 2 - av) / n[k];
   return {consigne: cons + " Estimez la médiane.", empile: true, depart: dep, brut: {val: M, calc: B[k][1] - w * (C[k] - N / 2) / n[k]},
     etapes: [pas("quels sont les effectifs cumulés ?", [`$${C.join("\\,;\\ ")}$`, "Oui."], "On additionne les effectifs de gauche à droite.", [[`$${n.map((v, i) => i ? v + n[i - 1] : v).join("\\,;\\ ")}$`, "On ajoute tous les effectifs précédents, pas seulement un."], [`$${n.map((_, i) => somme(n.slice(i))).join("\\,;\\ ")}$`, "On cumule de gauche à droite."]], `N_i:\\ ${C.join("\\,;\\ ")}`, "\\text{Cumuls}"),
-      pas("quelle est la classe médiane ?", [`$${cl(...B[k])}$`, `Oui : le cumulé ${C[k]} est le premier à atteindre $\\frac{${N}}2=${p2(N / 2)}$.`], `Première classe dont le cumulé atteint $\\frac N2=${p2(N / 2)}$.`, B.map((b, i) => [b, i]).filter(([, i]) => i !== k).slice(0, 2).map(([b, i]) => [`$${cl(...b)}$`, C[i] < N / 2 ? `Le cumulé ${C[i]} n'atteint pas ${fr(N / 2)}.` : "Le seuil est déjà atteint avant."]), `\\text{classe }${cl(...B[k])}`, "\\text{Seuil}"),
-      pas("de quelle fraction avancer dans la classe ?", [`$\\frac{${p2(N / 2)}-${av}}{${n[k]}}$`, "Oui : le nombre d'individus manquants sur l'effectif de la classe."], "Combien d'individus manque-t-il pour atteindre le seuil ?", [[`$\\frac{${p2(N / 2)}}{${n[k]}}$`, `Les ${av} premiers sont déjà comptés.`], [`$\\frac{${p2(N / 2)}-${av}}{${N}}$`, "On divise par l'effectif de la classe."]], `\\frac{${p2(N / 2)}-${av}}{${n[k]}}${eg(( N / 2 - av) / n[k], 3)}`, "\\text{Fraction}")],
+      pas("quelle est la classe médiane ?", [`$${cl(...B[k])}$`, `Oui : l'effectif cumulé ${C[k]} est le premier à atteindre $\\frac{${N}}2=${p2(N / 2)}$.`], `Cherchez la première classe dont l'effectif cumulé atteint $\\frac N2=${p2(N / 2)}$.`, B.map((b, i) => [b, i]).filter(([, i]) => i !== k).slice(0, 2).map(([b, i]) => [`$${cl(...b)}$`, C[i] < N / 2 ? `L'effectif cumulé ${C[i]} n'atteint pas ${fr(N / 2)}.` : "Le seuil est déjà atteint avant."]), `\\text{classe }${cl(...B[k])}`, "\\text{Seuil}"),
+      pas("de quelle fraction de la classe faut-il avancer ?", [`$\\frac{${p2(N / 2)}-${av}}{${n[k]}}$`, "Oui : le nombre d'individus qui manquent, divisé par l'effectif de la classe."], "Combien d'individus manque-t-il pour atteindre le seuil ?", [[`$\\frac{${p2(N / 2)}}{${n[k]}}$`, `Les ${av} premiers sont déjà comptés.`], [`$\\frac{${p2(N / 2)}-${av}}{${N}}$`, "On divise par l'effectif de la classe."]], `\\frac{${p2(N / 2)}-${av}}{${n[k]}}${eg(( N / 2 - av) / n[k], 3)}`, "\\text{Fraction}")],
     final: {question: "Quelle est la médiane estimée ?", options: choixP(M, [[a + (N / 2 - av) / n[k], `Il faut multiplier par la largeur ${w}.`], [w * (N / 2 - av) / n[k], `Il faut partir de la borne ${a}.`], [a + w / 2, "C'est le centre de la classe."], [N / 2, "C'est le seuil, pas une valeur."]], 2, " " + u)}, verif: `$${a}+${w}\\times\\frac{${p2(N / 2)}-${av}}{${n[k]}}${eg2(M)}$ ${u}.`};
 }
 const maj = s => s[0].toUpperCase() + s.slice(1);
@@ -2159,14 +2160,14 @@ guide(tirerClasse, "les exercices 9 et 10 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const w = choisir([5, 10, 20]), v = w * alea(1, 3); return qTexte(`Classes de largeur ${w} : ${[0, 1, 2, 3].map(i => `$${cl(w * i, w * (i + 1))}$`).join(", ")}. Où classer la valeur ${v} ?`, `dans $${cl(v, v + w)}$`, [[`dans $${cl(v - w, v)}$`, "La borne de droite est exclue."], ["dans les deux classes voisines", "Une valeur appartient à une seule classe."], ["dans aucune, c'est une borne", "La borne de gauche est incluse."]], `<p>Le crochet $[$ inclut ${v}, le crochet ouvert à droite l'exclut.</p>`); },
+  () => { const w = choisir([5, 10, 20]), v = w * alea(1, 3); return qTexte(`On utilise des classes de largeur ${w} : ${[0, 1, 2, 3].map(i => `$${cl(w * i, w * (i + 1))}$`).join(", ")}. Dans quelle classe faut-il compter la valeur ${v} ?`, `dans $${cl(v, v + w)}$`, [[`dans $${cl(v - w, v)}$`, "La borne de droite est exclue."], ["dans les deux classes voisines", "Une valeur appartient à une seule classe."], ["dans aucune, c'est une borne", "La borne de gauche est incluse."]], `<p>La borne de gauche est dans la classe, la borne de droite n'y est pas : ${v} est donc dans la classe qui commence par ${v}.</p>`); },
   () => { let w, h; do { w = choisir([5, 10, 20, 25, 40]); h = choisir([.5, 1.5, 2, 3, 4]); } while (!Number.isInteger(w * h)); const n = w * h, a = w * alea(1, 3); return qNum({enonce: `La classe $${cl(a, a + w)}$ a un effectif de ${fr(n)}. Quelle est la hauteur de son rectangle dans l'histogramme ?`, juste: h, calcul: n / (a + w - a), d: 3, faux: [[n, "Il faut diviser par la largeur."], [n * w, "On divise, on ne multiplie pas."], [n / (a + w), "On divise par la largeur, pas par la borne."], [w / n, "Le quotient est inversé."]], corr: `<p>$\\frac{${p2(n)}}{${w}}=${p2(h)}$.</p>`}); },
-  () => { const w = choisir([4, 5, 10]), h = choisir([w === 5 ? 1.6 : 1.5, 2, 3, 6]); return qNum({enonce: `Dans un histogramme d'effectifs, un rectangle a une largeur de ${w} et une hauteur de ${fr(h)}. Combien d'individus contient la classe ?`, juste: w * h, calcul: w / (1 / h), d: 2, faux: [[h, "C'est l'aire qui donne l'effectif."], [w / h, "L'aire est un produit."], [w + h, "L'aire est un produit."]], corr: `<p>Aire : $${w}\\times${p2(h)}=${p2(w * h)}$.</p>`}); },
-  () => { const {n, N, B, c, S} = tirClasses(); return qNum({enonce: `Classes ${B.map(b => `$${cl(...b)}$`).join(", ")} ; effectifs ${n.join(", ")}. Quelle est la moyenne approchée ?`, juste: S / N, calcul: somme(n.map((v, i) => v * (B[i][0] + B[i][1]))) / 2 / N, d: 2, faux: [[somme(n.map((v, i) => v * B[i][1])) / N, "Ce sont les bornes de droite."], [moy(c), "Ce calcul oublie les effectifs."], [S / 4, "On divise par l'effectif total."]], corr: `<p>Centres ${c.join(", ")} : $\\frac{${p2(S)}}{${N}}${eg2(S / N)}$.</p>`}); },
-  () => { const {n, N, C, k, B} = tirClasses(); return qTexte(`Classes ${B.map(b => `$${cl(...b)}$`).join(", ")} ; effectifs ${n.join(", ")}. Quelle est la classe médiane ?`, `$${cl(...B[k])}$`, B.filter((_, i) => i !== k).map(b => [`$${cl(...b)}$`, `On cherche la première classe dont le cumulé atteint ${fr(N / 2)}.`]), `<p>Cumulés : ${C.join(", ")}. Le seuil ${fr(N / 2)} est atteint par ${C[k]}.</p>`, () => { const L = n.flatMap((v, i) => Array(v).fill(i)); return L[Math.ceil(N / 2) - 1] === k ? [] : ["classe médiane fausse"]; }); },
-  () => { let av, nk, q, N; do { av = alea(5, 12); nk = choisir([10, 20]); q = choisir([.2, .4, .5, .8]); N = 2 * (av + q * nk); } while (N < av + nk); const w = choisir([4, 10]), a = w * alea(1, 3), M = a + w * q; return qNum({enonce: `$N=${N}$. La classe médiane est $${cl(a, a + w)}$, d'effectif ${nk}. ${av} individus sont avant cette classe. Estimez la médiane.`, juste: M, calcul: a + w * (N / 2 - av) / nk, d: 2, faux: [[a + w / 2, "C'est le centre de la classe."], [a + q, `Il faut multiplier la fraction par la largeur ${w}.`], [a + w * N / 2 / nk, `Les ${av} premiers individus sont déjà comptés.`]], corr: `<p>$${a}+${w}\\times\\frac{${p2(N / 2)}-${av}}{${nk}}=${p2(M)}$.</p>`}); },
-  () => qTexte("Un tableau donne seulement les classes et les effectifs. Peut-on retrouver la moyenne exacte des données ?", "non, on obtient une valeur approchée", [["oui, avec les centres des classes", "Les centres remplacent des valeurs que l'on ne connaît pas."], ["oui, si les classes ont la même largeur", "Même alors, les valeurs à l'intérieur restent inconnues."], ["non, et on ne peut rien calculer du tout", "On peut calculer une bonne approximation."]], "<p>Le regroupement fait perdre les valeurs individuelles.</p>"),
-  () => { const n = 10 * alea(1, 4), a = choisir([5, 10]), b = 2 * a; return qTexte(`Les classes $${cl(0, a)}$ et $${cl(a, a + b)}$ ont chacune un effectif de ${n}. Comment dessiner l'histogramme ?`, "la seconde barre est deux fois moins haute que la première", [["les deux barres ont la même hauteur", "La seconde aurait une aire double."], ["la seconde barre est deux fois plus haute", "Elle est déjà deux fois plus large : son aire serait quadruple."], ["les deux barres ont la même largeur", "La largeur d'une barre est celle de sa classe."]], `<p>Hauteurs : $\\frac{${n}}{${a}}=${n / a}$ et $\\frac{${n}}{${b}}=${p2(n / b)}$. Les aires sont égales.</p>`); },
+  () => { const w = choisir([4, 5, 10]), h = choisir([w === 5 ? 1.6 : 1.5, 2, 3, 6]); return qNum({enonce: `Dans un histogramme d'effectifs, un rectangle a une largeur de ${w} et une hauteur de ${fr(h)}. Combien d'individus contient la classe ?`, juste: w * h, calcul: w / (1 / h), d: 2, faux: [[h, "C'est l'aire qui donne l'effectif."], [w / h, "L'aire est la largeur multipliée par la hauteur."], [w + h, "L'aire est la largeur multipliée par la hauteur."]], corr: `<p>Aire : $${w}\\times${p2(h)}=${p2(w * h)}$.</p>`}); },
+  () => { const {n, N, B, c, S} = tirClasses(); return qNum({enonce: `Les classes sont ${B.map(b => `$${cl(...b)}$`).join(", ")}. Leurs effectifs sont, dans le même ordre, ${n.join(", ")}. Quelle est la moyenne approchée ?`, juste: S / N, calcul: somme(n.map((v, i) => v * (B[i][0] + B[i][1]))) / 2 / N, d: 2, faux: [[somme(n.map((v, i) => v * B[i][1])) / N, "Ce sont les bornes de droite."], [moy(c), "Ce calcul oublie les effectifs."], [S / 4, "On divise par l'effectif total."]], corr: `<p>Centres ${c.join(", ")} : $\\frac{${p2(S)}}{${N}}${eg2(S / N)}$.</p>`}); },
+  () => { const {n, N, C, k, B} = tirClasses(); return qTexte(`Les classes sont ${B.map(b => `$${cl(...b)}$`).join(", ")}. Leurs effectifs sont, dans le même ordre, ${n.join(", ")}. Quelle est la classe médiane ?`, `$${cl(...B[k])}$`, B.filter((_, i) => i !== k).map(b => [`$${cl(...b)}$`, `On cherche la première classe dont l'effectif cumulé atteint ${fr(N / 2)}.`]), `<p>Les effectifs cumulés sont ${C.join(", ")}. Le premier qui atteint ${fr(N / 2)} est ${C[k]}.</p>`, () => { const L = n.flatMap((v, i) => Array(v).fill(i)); return L[Math.ceil(N / 2) - 1] === k ? [] : ["classe médiane fausse"]; }); },
+  () => { let av, nk, q, N; do { av = alea(5, 12); nk = choisir([10, 20]); q = choisir([.2, .4, .5, .8]); N = 2 * (av + q * nk); } while (N < av + nk); const w = choisir([4, 10]), a = w * alea(1, 3), M = a + w * q; return qNum({enonce: `Une série a $N=${N}$ individus. La classe médiane est $${cl(a, a + w)}$ et son effectif est ${nk}. Il y a ${av} individus avant cette classe. Estimez la médiane.`, juste: M, calcul: a + w * (N / 2 - av) / nk, d: 2, faux: [[a + w / 2, "C'est le centre de la classe."], [a + q, `Il faut multiplier la fraction par la largeur ${w}.`], [a + w * N / 2 / nk, `Les ${av} premiers individus sont déjà comptés.`]], corr: `<p>$${a}+${w}\\times\\frac{${p2(N / 2)}-${av}}{${nk}}=${p2(M)}$.</p>`}); },
+  () => qTexte("Un tableau donne seulement les classes et les effectifs. Peut-on retrouver la moyenne exacte des données ?", "non, on obtient une valeur approchée", [["oui, avec les centres des classes", "Les centres remplacent des valeurs que l'on ne connaît pas."], ["oui, si les classes ont la même largeur", "Même dans ce cas, on ne connaît pas les valeurs à l'intérieur des classes."], ["non, et on ne peut rien calculer du tout", "On peut calculer une bonne approximation."]], "<p>Quand on regroupe en classes, on perd les valeurs exactes.</p>"),
+  () => { const n = 10 * alea(1, 4), a = choisir([5, 10]), b = 2 * a; return qTexte(`Les classes $${cl(0, a)}$ et $${cl(a, a + b)}$ ont chacune un effectif de ${n}. Comment dessiner l'histogramme ?`, "la seconde barre est deux fois moins haute que la première", [["les deux barres ont la même hauteur", "La seconde barre aurait une aire deux fois plus grande que la première."], ["la seconde barre est deux fois plus haute", "Elle est déjà deux fois plus large : son aire serait quatre fois plus grande."], ["les deux barres ont la même largeur", "La largeur d'une barre est celle de sa classe."]], `<p>Hauteurs : $\\frac{${n}}{${a}}=${n / a}$ et $\\frac{${n}}{${b}}=${p2(n / b)}$. Les aires sont égales.</p>`); },
 ]);
 demarrerP();
 </script>

@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 6 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>La formule de Bayes&nbsp;: remonter à la cause</h1>
-  <p class="chapeau">L'arbre va de la cause vers la conséquence. En pratique, on observe la conséquence et on s'interroge sur la cause&nbsp;: le client n'a pas payé, est-ce un nouveau client&nbsp;? L'alerte sonne, est-ce une fraude&nbsp;?</p>
+  <p class="chapeau">Dans un arbre, on part de la cause pour arriver à la conséquence. Mais souvent, on voit la conséquence et on cherche la cause. Par exemple, un client n'a pas payé&nbsp;: est-ce un nouveau client&nbsp;? Ou bien une alerte sonne&nbsp;: est-ce une fraude&nbsp;?</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>L'alerte sonne</h2>
-<p>Une banque analyse ses paiements. 2&nbsp;% sont frauduleux. Son logiciel signale 90&nbsp;% des fraudes, mais aussi, à tort, 5&nbsp;% des paiements normaux.</p>
+<p>Une banque contrôle les paiements avec un logiciel. 2&nbsp;% des paiements sont des fraudes. Quand il y a une fraude, le logiciel la signale dans 90&nbsp;% des cas. Mais il se trompe aussi&nbsp;: il signale 5&nbsp;% des paiements normaux.</p>
 <div class="qcm">
-  <p class="question">Un paiement est signalé. Quelle est la probabilité que ce soit une fraude&nbsp;?</p>
+  <p class="question">Le logiciel signale un paiement. Quelle est la probabilité que ce paiement soit une fraude&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="C&#x27;est la probabilité d&#x27;être signalé &lt;strong&gt;sachant&lt;/strong&gt; qu&#x27;il y a fraude. La question est inversée."><span>Environ 90&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="Vous vous méfiez, avec raison. Mais c&#x27;est encore plus bas."><span>Environ 50&nbsp;%</span></button>
-    <button type="button" data-v="ok" data-r="Oui, surprenant&nbsp;! Les paiements normaux sont si nombreux que même 5&nbsp;% d&#x27;entre eux donnent beaucoup d&#x27;alertes."><span>Environ 27&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la probabilité que le paiement soit signalé, &lt;strong&gt;sachant&lt;/strong&gt; que c&#x27;est une fraude. On demande l&#x27;inverse."><span>Environ 90&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="Non, la probabilité est encore plus petite."><span>Environ 50&nbsp;%</span></button>
+    <button type="button" data-v="ok" data-r="Oui, c&#x27;est surprenant&nbsp;! Il y a beaucoup de paiements normaux. Donc 5&nbsp;% des paiements normaux, cela fait déjà beaucoup d&#x27;alertes."><span>Environ 27&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,9 +448,9 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="idee" data-exercices="14">
 <div class="num">2 · L'idée</div>
 <h2>Mille paiements</h2>
-<p>Chaque point est un paiement. En jaune&nbsp;: les fraudes signalées. En bleu&nbsp;: les paiements normaux signalés à tort. En corail&nbsp;: les fraudes manquées. Gardez seulement les alertes pour voir qui les déclenche.</p>
+<p>Chaque point est un paiement. En jaune&nbsp;: les fraudes signalées. En bleu&nbsp;: les paiements normaux signalés par erreur (fausses alertes). En corail&nbsp;: les fraudes que le logiciel n'a pas vues. Touchez le bouton pour voir seulement les paiements signalés.</p>
 <div class="scene">
-<div class="boutons"><button type="button" class="principal" id="b-alerte">Ne garder que les alertes</button></div>
+<div class="boutons"><button type="button" class="principal" id="b-alerte">Voir seulement les alertes</button></div>
 <svg class="graphe" id="g-mille" role="img" aria-label="Mille paiements triés selon la fraude et l&#x27;alerte"></svg>
 <div class="mesure" id="m-mille" aria-live="polite"></div>
 <div class="curseur"><label for="r-f">Fraudes (sur 100)</label><input id="r-f" type="range" min="1" max="30" step="1" value="2"><b id="v-r-f"></b></div>
@@ -459,48 +459,48 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="encadre cle">
 <p><strong>Formule de Bayes</strong>&nbsp;: <div class="md">\P(F\mid S)=\frac{\P(F)\times\P(S\mid F)}{\P(S)}</div></p>
-<p>En haut&nbsp;: le chemin qui passe par la cause <span class="m">F\text{.}</span> En bas&nbsp;: <strong>tous</strong> les chemins qui mènent à <span class="m">S</span> (probabilités totales).</p>
+<p><span class="m">F</span>&nbsp;: «&nbsp;le paiement est une fraude&nbsp;». <span class="m">S</span>&nbsp;: «&nbsp;le paiement est signalé&nbsp;». En haut de la fraction, on écrit le chemin qui passe par la cause <span class="m">F\text{.}</span> En bas, on additionne <strong>tous</strong> les chemins qui mènent à <span class="m">S</span> (formule des probabilités totales).</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="11, 12, 13 et 15">
 <div class="num">3 · La méthode</div>
-<h2>Le bon chemin sur tous les chemins</h2>
+<h2>Diviser le bon chemin par tous les chemins</h2>
 <div class="encadre">
 <ol>
 <li>Dessiner l'arbre, des causes vers la conséquence.</li>
-<li>Calculer la probabilité totale de ce que l'on a observé.</li>
-<li>Diviser le chemin de la cause cherchée par ce total.</li>
-<li>Contrôler&nbsp;: les probabilités de toutes les causes, sachant l'observation, ont pour somme 1.</li>
+<li>Calculer la probabilité totale de la conséquence (ce qu'on a observé).</li>
+<li>Prendre le chemin qui passe par la cause cherchée. Diviser sa probabilité par ce total.</li>
+<li>Vérifier&nbsp;: si on fait ce calcul pour chaque cause et qu'on additionne les résultats, on doit trouver 1.</li>
 </ol>
 </div>
-<h3>Exemple 1 · D'où vient le retour&nbsp;? (guidé)</h3>
+<h3>Exemple 1 · Où l'article retourné a-t-il été vendu&nbsp;? (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une marque vend 70&nbsp;% de ses articles en ligne <span class="m">\text{(}L\text{)}</span> et 30&nbsp;% en magasin. 12&nbsp;% des articles vendus en ligne sont retournés <span class="m">\text{(}R\text{),}</span> et 4&nbsp;% de ceux vendus en magasin.</p>
+<p>Une marque vend 70&nbsp;% de ses articles en ligne <span class="m">\text{(}L\text{)}</span> et 30&nbsp;% en magasin. Certains articles sont retournés par les clients <span class="m">\text{(}R\text{)}</span>&nbsp;: 12&nbsp;% des articles vendus en ligne et 4&nbsp;% des articles vendus en magasin.</p>
 <svg class="graphe" id="g-ex" role="img" aria-label="Arbre de l&#x27;exemple 1"></svg>
 </div>
 <div class="etape">
-<p>On observe un retour. Probabilité totale&nbsp;:</p>
+<p>Un client retourne un article. On calcule d'abord la probabilité totale d'un retour&nbsp;:</p>
 <div class="md">\begin{aligned}\P(R)&amp;=0{,}7\times0{,}12+0{,}3\times0{,}04\\&amp;=0{,}084+0{,}012=0{,}096\end{aligned}</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quelle est la probabilité que l'article retourné ait été vendu en ligne&nbsp;?</p>
+  <p class="question">On sait que l'article est retourné. Quelle est la probabilité qu'il ait été vendu en ligne&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: le chemin «&nbsp;en ligne&nbsp;», divisé par tous les chemins qui mènent au retour."><span><span class="m">\frac{0{,}084}{0{,}096}</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on divise le chemin «&nbsp;en ligne&nbsp;» par la somme de tous les chemins qui mènent à un retour."><span><span class="m">\frac{0{,}084}{0{,}096}</span></span></button>
     <button type="button" data-v="non" data-r="C&#x27;est $\P(L\cap R)\text{.}$ Il faut encore diviser par $\P(R)\text{,}$ car on sait que l&#x27;article est retourné."><span><span class="m">0{,}084</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est $\P(R\mid L)$&nbsp;: la condition est inversée."><span><span class="m">0{,}12</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est $\P(R\mid L)\text{,}$ la probabilité d&#x27;un retour sachant que la vente est en ligne. On cherche l&#x27;inverse."><span><span class="m">0{,}12</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">\P(L\mid R)=\frac{0{,}084}{0{,}096}=0{,}875</div>
-<p>87,5&nbsp;% des retours viennent de la vente en ligne, alors qu'elle représente 70&nbsp;% des ventes&nbsp;: l'observation du retour augmente la probabilité.</p>
+<p>87,5&nbsp;% des articles retournés ont été vendus en ligne. Pourtant, la vente en ligne représente seulement 70&nbsp;% des ventes. Quand on sait que l'article est retourné, la probabilité «&nbsp;vendu en ligne&nbsp;» augmente donc.</p>
 </div>
 <div class="etape">
-<p>Contrôle avec 10&nbsp;000 articles&nbsp;: 7&nbsp;000 en ligne, dont 840 retournés&nbsp;; 3&nbsp;000 en magasin, dont 120 retournés. Sur 960 retours, 840 viennent du site.</p>
+<p>On peut vérifier avec 10&nbsp;000 articles. 7&nbsp;000 articles sont vendus en ligne, et 840 sont retournés. 3&nbsp;000 articles sont vendus en magasin, et 120 sont retournés. En tout, il y a 960 retours, et 840 viennent de la vente en ligne.</p>
 <div class="md">\frac{840}{960}=0{,}875</div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
@@ -508,36 +508,36 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h3>Exemple 2 · Trois causes (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Trois équipes traitent 50&nbsp;%, 30&nbsp;% et 20&nbsp;% des réclamations. Leurs taux d'erreur sont de 1&nbsp;%, 2&nbsp;% et 7&nbsp;%.</p>
-<div class="saisie" data-reponse="0.025" data-ok="Exact&nbsp;: $0{,}005+0{,}006+0{,}014=0{,}025\text{.}$" data-non="Trois chemins à additionner." data-aide="$0{,}5\times0{,}01+0{,}3\times0{,}02+0{,}2\times0{,}07\text{.}$">
-  <p class="question">Probabilité totale d'une erreur&nbsp;?</p>
+<p>Dans une entreprise, trois équipes répondent aux réclamations des clients. La première équipe traite 50&nbsp;% des réclamations, la deuxième 30&nbsp;% et la troisième 20&nbsp;%. La première équipe fait une erreur dans 1&nbsp;% des cas, la deuxième dans 2&nbsp;% des cas et la troisième dans 7&nbsp;% des cas.</p>
+<div class="saisie" data-reponse="0.025" data-ok="Exact&nbsp;: $0{,}005+0{,}006+0{,}014=0{,}025\text{.}$" data-non="Il y a un chemin pour chaque équipe. Additionnez les probabilités des trois chemins." data-aide="$0{,}5\times0{,}01+0{,}3\times0{,}02+0{,}2\times0{,}07\text{.}$">
+  <p class="question">On choisit une réclamation au hasard. Quelle est la probabilité qu'il y ait une erreur&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\P(E)=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.56" data-ok="Exact&nbsp;: $\frac{0{,}014}{0{,}025}=0{,}56\text{.}$" data-non="Le chemin de la troisième équipe, divisé par le total." data-aide="$\frac{0{,}014}{0{,}025}\text{.}$">
-  <p class="question">Une erreur est constatée. Probabilité qu'elle vienne de la troisième équipe&nbsp;?</p>
+<div class="saisie" data-reponse="0.56" data-ok="Exact&nbsp;: $\frac{0{,}014}{0{,}025}=0{,}56\text{.}$" data-non="Divisez la probabilité du chemin de la troisième équipe par la probabilité totale d&#x27;une erreur." data-aide="$\frac{0{,}014}{0{,}025}\text{.}$">
+  <p class="question">On trouve une erreur. Quelle est la probabilité que cette erreur vienne de la troisième équipe&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quelle équipe est la plus probable comme origine de l'erreur&nbsp;?</p>
+  <p class="question">De quelle équipe vient l'erreur, le plus probablement&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui, avec 56&nbsp;%, bien qu&#x27;elle ne traite que 20&nbsp;% des réclamations."><span>La troisième</span></button>
-    <button type="button" data-v="non" data-r="$\frac{0{,}005}{0{,}025}=0{,}2$&nbsp;: son taux d&#x27;erreur est très faible."><span>La première, car elle traite la moitié des réclamations</span></button>
+    <button type="button" data-v="ok" data-r="Oui, avec une probabilité de 56&nbsp;%. Pourtant, cette équipe traite seulement 20&nbsp;% des réclamations."><span>La troisième</span></button>
+    <button type="button" data-v="non" data-r="Pour cette équipe, la probabilité est $\frac{0{,}005}{0{,}025}=0{,}2\text{.}$ Elle traite beaucoup de réclamations, mais elle fait très peu d&#x27;erreurs."><span>La première, car elle traite la moitié des réclamations</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Et si l'on contrôle deux fois&nbsp;?</h3>
-<p>Reprenons les paiements signalés de l'introduction. On fait une seconde vérification, indépendante de la première, avec la même fiabilité. Avant ce second contrôle, la probabilité de fraude n'est plus 0,02, mais 0,2687&nbsp;: c'est la nouvelle première branche.</p>
+<h3>Que se passe-t-il si on contrôle deux fois&nbsp;?</h3>
+<p>On reprend les paiements du début de la page. Le logiciel a signalé un paiement. On le contrôle une deuxième fois, avec les mêmes taux (90&nbsp;% et 5&nbsp;%). Les deux contrôles sont indépendants. Avant le deuxième contrôle, la probabilité de fraude n'est plus 0,02. Elle est maintenant de 0,2687. On écrit donc 0,2687 sur la première branche du nouvel arbre. Le deuxième contrôle signale aussi le paiement&nbsp;:</p>
 <div class="md">\frac{0{,}2687\times0{,}9}{0{,}2687\times0{,}9+0{,}7313\times0{,}05}\approx0{,}869</div>
-<p>Après deux alertes, la fraude devient très probable&nbsp;: environ 87&nbsp;%.</p>
+<p>Après deux alertes, la probabilité de fraude est donc d'environ 87&nbsp;%.</p>
 </section>
 
 <section class="bloc" id="pieges" data-exercices="14">
@@ -546,24 +546,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · 10&nbsp;% de clients nouveaux <span class="m">\text{(}N\text{),}</span> dont 20&nbsp;% d'impayés <span class="m">\text{(}I\text{)}</span>&nbsp;; 5&nbsp;% d'impayés chez les anciens</div>
+  <div class="titre">Copie A · Une entreprise a 10&nbsp;% de nouveaux clients <span class="m">\text{(}N\text{).}</span> Parmi eux, 20&nbsp;% ne paient pas leur facture <span class="m">\text{(}I\text{,}</span> comme impayé). Parmi les anciens clients, 5&nbsp;% ne paient pas. Un client n'a pas payé. Quelle est la probabilité que ce soit un nouveau client&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(I)=0{,}1\times0{,}2+0{,}9\times0{,}05=0{,}065</span></button>
-  <button type="button" class="ligne" data-faux="On ne peut pas inverser ainsi. $\P(N\mid I)=\frac{0{,}02}{0{,}065}\approx0{,}3077\text{.}$"><span class="m">\P(N\mid I)=\P(I\mid N)=0{,}2</span></button>
+  <button type="button" class="ligne" data-faux="$\P(N\mid I)$ et $\P(I\mid N)$ ne sont pas égales. Avec la formule de Bayes&nbsp;: $\P(N\mid I)=\frac{0{,}02}{0{,}065}\approx0{,}3077\text{.}$"><span class="m">\P(N\mid I)=\P(I\mid N)=0{,}2</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(N\cap I)=0{,}02</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Mêmes données&nbsp;: probabilité que l'impayé vienne d'un ancien client</div>
-  <button type="button" class="ligne" data-r="Juste.">Chemin&nbsp;: <span class="m">0{,}9\times0{,}05=0{,}045</span></button>
-  <button type="button" class="ligne" data-faux="On sait que le client n&#x27;a pas payé&nbsp;: il faut diviser par $\P(I)\text{.}$ $\frac{0{,}045}{0{,}065}\approx0{,}6923\text{.}$"><span class="m">\P(\overline{N}\mid I)=0{,}045</span></button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: $0{,}3077+0{,}6923=1\text{.}$">Les deux causes, sachant <span class="m">I\text{,}</span> ont pour somme 1</button>
+  <div class="titre">Copie B · Avec les mêmes données, un client n'a pas payé. Quelle est la probabilité que ce soit un ancien client&nbsp;?</div>
+  <button type="button" class="ligne" data-r="Juste.">Chemin «&nbsp;ancien client, puis impayé&nbsp;»&nbsp;: <span class="m">0{,}9\times0{,}05=0{,}045</span></button>
+  <button type="button" class="ligne" data-faux="On sait que le client n&#x27;a pas payé&nbsp;: il faut diviser par $\P(I)\text{.}$ On trouve $\frac{0{,}045}{0{,}065}\approx0{,}6923\text{.}$"><span class="m">\P(\overline{N}\mid I)=0{,}045</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $0{,}3077+0{,}6923=1\text{.}$">Si on additionne <span class="m">\P(N\mid I)</span> et <span class="m">\P(\overline{N}\mid I)\text{,}</span> on doit trouver 1</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Test positif à 95&nbsp;% chez les malades, 1&nbsp;% de malades, 3&nbsp;% de faux positifs</div>
+  <div class="titre">Copie C · 1&nbsp;% des personnes ont une maladie. Si la personne est malade, le test est positif dans 95&nbsp;% des cas. Si elle n'est pas malade, le test est quand même positif dans 3&nbsp;% des cas (faux positif). Un test est positif. La personne est-elle malade&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste.">Malade et positif&nbsp;: <span class="m">0{,}01\times0{,}95=0{,}0095</span></button>
   <button type="button" class="ligne" data-r="Juste.">Non malade et positif&nbsp;: <span class="m">0{,}99\times0{,}03=0{,}0297</span></button>
-  <button type="button" class="ligne" data-faux="$\frac{0{,}0095}{0{,}0095+0{,}0297}\approx0{,}2423$&nbsp;: les faux positifs sont trois fois plus nombreux.">Un positif est donc malade à 95&nbsp;%</button>
+  <button type="button" class="ligne" data-faux="$\frac{0{,}0095}{0{,}0095+0{,}0297}\approx0{,}2423$&nbsp;: environ 24&nbsp;% seulement. Les faux positifs sont trois fois plus nombreux que les vrais.">Si le test est positif, la personne est donc malade avec une probabilité de 95&nbsp;%</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -572,7 +572,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="12, 14, 15 et 16">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>On observe la conséquence, on cherche la cause. Calculez d'abord la probabilité totale.</p>
+<p>On connaît la conséquence et on cherche la cause. Dessinez l'arbre et calculez d'abord la probabilité totale.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -582,10 +582,10 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="memo">
 <ol>
 <li><span class="m">\P(A\mid B)</span> et <span class="m">\P(B\mid A)</span> répondent à deux questions différentes.</li>
-<li>Bayes&nbsp;: le chemin de la cause cherchée, divisé par <strong>tous</strong> les chemins qui mènent à l'observation.</li>
-<li>Le dénominateur vient des probabilités totales.</li>
-<li>Cause rare et fausses alertes&nbsp;: la plupart des alertes peuvent être fausses.</li>
-<li>Pour vérifier ou expliquer&nbsp;: raisonner sur 1&nbsp;000 ou 10&nbsp;000 individus.</li>
+<li>Formule de Bayes&nbsp;: on divise le chemin de la cause cherchée par la somme de <strong>tous</strong> les chemins qui mènent à la conséquence observée.</li>
+<li>On calcule le dénominateur avec la formule des probabilités totales.</li>
+<li>Si ce qu'on cherche est rare (une fraude, par exemple), il peut y avoir plus de fausses alertes que de vraies.</li>
+<li>Pour vérifier, on peut imaginer 1&nbsp;000 ou 10&nbsp;000 cas et compter.</li>
 </ol>
 </div>
 <div class="suite">
@@ -726,7 +726,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -795,7 +795,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -880,7 +880,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1033,7 +1033,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1078,12 +1078,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1452,9 +1452,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1585,10 +1585,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1972,8 +1972,8 @@ const PAGE = "pr2n6";
     const F = 10 * f, FS = Math.round(F * s / 100), N = 1000 - F, NS = Math.round(N * x / 100);
     pointsP($("#g-mille"), {n: 1000, cols: 40, style: i => { const fr = i < F, al = fr ? i < FS : i - F < NS; return {fill: fr ? (al ? "var(--inc)" : "var(--pg)") : al ? "var(--op)" : "var(--trait)", opacity: seul && !al ? .08 : 1}; }});
     const T = FS + NS, env = (centieme, v) => (centieme % 100 ? "environ " : "") + v, juste = F * s % 100 === 0 && N * x % 100 === 0;
-    $("#b-alerte").textContent = seul ? "Revoir tous les paiements" : "Ne garder que les alertes";
-    $("#m-mille").innerHTML = avecMaths(`${F} ${plur(F, "fraude")}, dont ${env(F * s, FS)} ${plur(FS, "signalée")}. ${N} paiements normaux, dont ${env(N * x, NS)} ${plur(NS, "signalé")} à tort. ` + (T ? `Sur ${T} ${plur(T, "alerte")}, ${FS} ${FS > 1 ? "sont de vraies fraudes" : "est une vraie fraude"} : $\\P(F\\mid S)${juste ? "=" : "\\approx"}\\frac{${FS}}{${T}}${eg(FS / T)}$.` : "Aucune alerte."));
+    $("#b-alerte").textContent = seul ? "Revoir tous les paiements" : "Voir seulement les alertes";
+    $("#m-mille").innerHTML = avecMaths(`Il y a ${F} ${plur(F, "fraude")}, dont ${env(F * s, FS)} ${plur(FS, "signalée")}. Il y a ${N} paiements normaux, dont ${env(N * x, NS)} ${plur(NS, "signalé")} par erreur. ` + (T ? `Sur ${T} ${plur(T, "alerte")}, ${FS} ${FS > 1 ? "sont de vraies fraudes" : "est une vraie fraude"} : $\\P(F\\mid S)${juste ? "=" : "\\approx"}\\frac{${FS}}{${T}}${eg(FS / T)}$.` : "Il n'y a aucune alerte."));
   }
   $("#b-alerte").addEventListener("click", () => { seul = !seul; dessiner(); }); rs.forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
 })();
@@ -1981,32 +1981,32 @@ const exB = () => arbreP($("#g-ex"), {causes: [{nom: "L", p: .7, q: .12}, {nom: 
 $("#g-ex").closest(".etapes").addEventListener("click", () => setTimeout(exB, 0)); redessiner(exB);
 
 /* ================= Générateur ================= */
-const CTB = [["agences", "de l'activité", "Un dossier contient une erreur", "E", "d'erreurs"], ["fournisseurs", "des pièces", "Une pièce est défectueuse", "D", "de pièces défectueuses"], ["entrepôts", "des colis", "Un colis est arrivé en retard", "R", "de retards"]], NOMB = ["A", "B", "C"];
+const CTB = [["agences", "de l'agence", "On choisit un dossier : il contient une erreur", "E", "dossiers", "contiennent une erreur", "le dossier vienne de l'agence"], ["fournisseurs", "du fournisseur", "On choisit une pièce : elle est défectueuse", "D", "pièces", "sont défectueuses", "la pièce vienne du fournisseur"], ["entrepôts", "de l'entrepôt", "On choisit un colis : il est arrivé en retard", "R", "colis", "sont arrivés en retard", "le colis vienne de l'entrepôt"]], NOMB = ["A", "B", "C"];
 function causesB(n) { const P = n === 2 ? choisir([[.6, .4], [.7, .3], [.8, .2], [.55, .45], [.25, .75]]) : choisir([[.5, .3, .2], [.4, .35, .25], [.6, .3, .1]]); let q; do q = P.map(() => alea(1, 15) / 100); while (new Set(q).size < n); return P.map((p, i) => ({nom: NOMB[i], p, q: q[i]})); }
 const suiteB = L => L.length === 2 ? L.join(" et ") : L.slice(0, -1).join(", ") + " et " + L[L.length - 1], pc = v => fr(v * 100) + " %";
-const enB = (K, S) => `${K.length === 2 ? "Deux" : "Trois"} ${S[0]} ${suiteB(K.map(c => c.nom))} assurent ${suiteB(K.map(c => pc(c.p)))} ${S[1]}, avec ${suiteB(K.map(c => pc(c.q)))} ${S[4]}.`;
+const enB = (K, S) => `Une entreprise a ${K.length === 2 ? "deux" : "trois"} ${S[0]} : ${suiteB(K.map(c => c.nom))}. ${suiteB(K.map((c, i) => pc(c.p) + " " + (i ? "" : "des " + S[4] + " viennent ") + S[1] + " " + c.nom))}. ${K.map(c => "Parmi les " + S[4] + " " + S[1] + " " + c.nom + ", " + pc(c.q) + " " + S[5] + ".").join(" ")}`;
 const effB = (K, k) => { const e = K.map(c => Math.round(c.p * 100) * Math.round(c.q * 100)); return e[k] / e.reduce((a, b) => a + b, 0); }; // effectifs sur 10 000
 function tirerBayes() {
   const n = alea(2, 3), K = causesB(n), S = choisir(CTB), k = alea(0, n - 1), c = K[k], T = K.reduce((s, x) => s + x.p * x.q, 0), val = c.p * c.q / T, E = S[3];
-  return { consigne: enB(K, S) + `<br>${S[2]} ($${E}$). Probabilité que cela vienne de $${c.nom}$ ?`, empile: true, depart: `\\P(${c.nom}\\mid ${E})=\\ ?`, brut: {val, calc: effB(K, k)},
-    etapes: [pas("quel chemin mettre en haut de la fraction ?", [`$${p4(c.p)}\\times${p4(c.q)}=${p4(c.p * c.q, 6)}$`, `Oui : $\\P(${c.nom}\\cap ${E})$.`], `Le chemin qui passe par $${c.nom}$ et mène à $${E}$.`, [[`$${p4(c.q)}$`, `C'est $\\P(${E}\\mid ${c.nom})$ : la condition est inversée.`], [`$${p4(c.p)}$`, `C'est la part de $${c.nom}$, avant toute observation.`]], `\\P(${c.nom}\\cap ${E})=${p4(c.p * c.q, 6)}`, "\\text{Le chemin cherché}"),
-      pas("et en bas ?", [`tous les chemins vers $${E}$ : $${K.map(x => p4(x.p * x.q, 6)).join("+")}=${p4(T, 6)}$`, "Oui : probabilités totales."], `On sait que $${E}$ est réalisé : le dénominateur est $\\P(${E})$.`, [[`la somme des taux : $${p4(K.reduce((s, x) => s + x.q, 0))}$`, "Chaque taux doit être pondéré."], [`la part de $${c.nom}$ : $${p4(c.p)}$`, `Cela redonnerait $\\P(${E}\\mid ${c.nom})$.`]], `\\P(${c.nom}\\mid ${E})=\\dfrac{${p4(c.p * c.q, 6)}}{${p4(T, 6)}}`, "\\text{Tous les chemins}")],
-    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[1 - val, `C'est la probabilité que cela ne vienne pas de $${c.nom}$.`], [c.p * c.q, "Il faut diviser par la probabilité totale."], [c.q, "La condition est inversée."], [c.p, "C'est la probabilité avant l'observation."]])}, verif: `Avant l'observation : ${pc(c.p)}. Après : ${exactA(val, 3) ? "" : "environ "}${fr(Math.round(val * 1000) / 10)} %.` };
+  return { consigne: enB(K, S) + `<br>${S[2]} ($${E}$). Quelle est la probabilité que ${S[6]} $${c.nom}$ ?`, empile: true, depart: `\\P(${c.nom}\\mid ${E})=\\ ?`, brut: {val, calc: effB(K, k)},
+    etapes: [pas("quel chemin faut-il écrire en haut de la fraction ?", [`$${p4(c.p)}\\times${p4(c.q)}=${p4(c.p * c.q, 6)}$`, `Oui : $\\P(${c.nom}\\cap ${E})$.`], `Cherchez le chemin qui passe par $${c.nom}$ et qui mène à $${E}$.`, [[`$${p4(c.q)}$`, `C'est $\\P(${E}\\mid ${c.nom})$. On cherche l'inverse : $\\P(${c.nom}\\mid ${E})$.`], [`$${p4(c.p)}$`, `C'est seulement la part de $${c.nom}$. Il faut suivre le chemin jusqu'à $${E}$.`]], `\\P(${c.nom}\\cap ${E})=${p4(c.p * c.q, 6)}`, "\\text{Le chemin cherché}"),
+      pas("que faut-il écrire en bas de la fraction ?", [`tous les chemins vers $${E}$ : $${K.map(x => p4(x.p * x.q, 6)).join("+")}=${p4(T, 6)}$`, "Oui : c'est la formule des probabilités totales."], `On sait que $${E}$ est arrivé. Il faut donc diviser par $\\P(${E})$.`, [[`la somme des taux : $${p4(K.reduce((s, x) => s + x.q, 0))}$`, "Il faut multiplier chaque taux par la part du groupe avant d'additionner."], [`la part de $${c.nom}$ : $${p4(c.p)}$`, `Avec ce calcul, on retrouve $\\P(${E}\\mid ${c.nom})$. Ce n'est pas la probabilité cherchée.`]], `\\P(${c.nom}\\mid ${E})=\\dfrac{${p4(c.p * c.q, 6)}}{${p4(T, 6)}}`, "\\text{Tous les chemins}")],
+    final: {question: "Quelle est la probabilité, arrondie à $10^{-4}$ ?", options: choixP(val, [[1 - val, `C'est la probabilité du contraire : l'origine n'est pas $${c.nom}$.`], [c.p * c.q, "Il faut diviser par la probabilité totale."], [c.q, `C'est l'inverse : la probabilité de $${E}$ sachant $${c.nom}$.`], [c.p, `C'est la part de $${c.nom}$, quand on ne sait pas encore que $${E}$ est arrivé.`]])}, verif: `Avant de savoir que $${E}$ est arrivé, la probabilité de $${c.nom}$ était de ${pc(c.p)}. Maintenant, elle est ${exactA(val, 3) ? "de " : "d'environ "}${fr(Math.round(val * 1000) / 10)} %.` };
 }
 guide(tirerBayes, "les exercices 12, 14, 15 et 16 de la feuille 2");
 
 /* ================= QCM final ================= */
 const depist = () => ({m: choisir([.01, .02, .03, .05]), s: choisir([.9, .92, .95, .98]), f: choisir([.03, .04, .05, .08])});
 qcmP([
-  () => { const K = causesB(2), S = choisir(CTB), T = K[0].p * K[0].q + K[1].p * K[1].q, v = K[0].p * K[0].q / T; return qNum({enonce: enB(K, S) + ` ${S[2]}. Probabilité que cela vienne de $A$ ?`, juste: v, calcul: effB(K, 0), faux: [[K[0].q, "La condition est inversée."], [K[0].p * K[0].q, "Il faut diviser par la probabilité totale."], [1 - v, "C'est la probabilité que cela vienne de $B$."], [K[0].p, "C'est la part de $A$ avant l'observation."]], corr: `<p>$\\dfrac{${p4(K[0].p * K[0].q, 6)}}{${p4(T, 6)}}${eg(v)}$.</p>`}); },
+  () => { const K = causesB(2), S = choisir(CTB), T = K[0].p * K[0].q + K[1].p * K[1].q, v = K[0].p * K[0].q / T; return qNum({enonce: enB(K, S) + ` ${S[2]}. Quelle est la probabilité que ${S[6]} $A$ ?`, juste: v, calcul: effB(K, 0), faux: [[K[0].q, `C'est l'inverse : la part des ${S[4]} ${S[1]} $A$ qui ${S[5]}.`], [K[0].p * K[0].q, "Il faut diviser par la probabilité totale."], [1 - v, `C'est la probabilité que ${S[6]} $B$.`], [K[0].p, `C'est la part de $A$ parmi l'ensemble des ${S[4]}.`]], corr: `<p>$\\dfrac{${p4(K[0].p * K[0].q, 6)}}{${p4(T, 6)}}${eg(v)}$.</p>`}); },
   () => { const S = choisir(CTB); let K, T, v; do { K = causesB(3); T = K.reduce((s, c) => s + c.p * c.q, 0); v = K[2].p * K[2].q / T; } while ([K[2].p, K[2].q, K[2].q / K.reduce((s, c) => s + c.q, 0)].some(x => Math.abs(x - v) < .01)); // propositions bien séparées
-    return qNum({enonce: enB(K, S) + ` ${S[2]}. Probabilité que cela vienne de $C$ ?`, juste: v, calcul: effB(K, 2), faux: [[K[2].p, "C'est la part de $C$ avant l'observation."], [K[2].q, "La condition est inversée."], [K[2].q / K.reduce((s, c) => s + c.q, 0), "Les taux doivent être pondérés par la taille des groupes."]], corr: `<p>$\\dfrac{${p4(K[2].p * K[2].q, 6)}}{${p4(T, 6)}}${eg(v)}$.</p>`}); },
-  () => { const {m, s, f} = depist(), T = m * s + (1 - m) * f; return qNum({d: 6, enonce: `${pc(m)} des paiements sont frauduleux. Un logiciel signale ${pc(s)} des fraudes et, à tort, ${pc(f)} des paiements normaux. Probabilité qu'un paiement soit signalé ?`, juste: T, calcul: (Math.round(m * 100) * Math.round(s * 100) + Math.round((1 - m) * 100) * Math.round(f * 100)) / 1e4, faux: [[s + f, "Les deux taux portent sur des groupes différents."], [m * s, "Il manque les fausses alertes."], [(s + f) / 2, "Il faut pondérer par la taille des groupes."]], corr: `<p>$${p4(m)}\\times${p4(s)}+${p4(1 - m)}\\times${p4(f)}=${p4(T, 6)}$.</p>`}); },
-  () => { const {m, s, f} = depist(), T = m * s + (1 - m) * f, v = m * s / T; return qNum({enonce: `${pc(m)} des paiements sont frauduleux. Un logiciel signale ${pc(s)} des fraudes et, à tort, ${pc(f)} des paiements normaux. Un paiement est signalé : probabilité que ce soit une fraude ?`, juste: v, calcul: Math.round(m * 100) * Math.round(s * 100) / (Math.round(m * 100) * Math.round(s * 100) + Math.round((1 - m) * 100) * Math.round(f * 100)), faux: [[s, "C'est la probabilité d'être signalé sachant qu'il y a fraude."], [1 - f, "Le taux de fausses alertes porte sur les paiements normaux."], [m, "C'est la probabilité avant l'alerte."]], corr: `<p>$\\dfrac{${p4(m * s, 6)}}{${p4(T, 6)}}${eg(v)}$.</p>`}); },
-  () => qTexte("Un contrôle très fiable recherche un défaut très rare. Pourquoi beaucoup d'alertes sont-elles fausses ?", "les articles sans défaut sont si nombreux qu'ils déclenchent plus d'alertes que les articles défectueux", [["le contrôle se trompe plus d'une fois sur deux", "Il est très fiable, dans chacun des deux groupes."], ["les articles défectueux ne déclenchent presque jamais d'alerte", "Au contraire, ils sont presque tous signalés."], ["il faudrait refaire le calcul avec plus d'articles pour le voir", "La taille de l'échantillon ne change pas la proportion."]], "<p>Un petit pourcentage d'un très grand groupe peut dépasser un grand pourcentage d'un très petit groupe.</p>"),
-  () => { const a = choisir([120, 180, 240]), b = choisir([60, 80, 100]); return qNum({enonce: `Sur 10000 commandes, ${a} viennent du site et sont en litige, ${b} viennent du magasin et sont en litige. Une commande est en litige : probabilité qu'elle vienne du site ?`, juste: a / (a + b), calcul: 1 - b / (a + b), faux: [[a / 10000, "On sait que la commande est en litige : on divise par le nombre de litiges."], [b / (a + b), "C'est la probabilité qu'elle vienne du magasin."], [(a + b) / 10000, "C'est la probabilité d'un litige."]], corr: `<p>$\\dfrac{${a}}{${a}+${b}}${eg(a / (a + b))}$.</p>`}); },
-  () => { const v = choisir([.3, .45, .62]); return qNum({enonce: `Un défaut ne peut venir que de $A$, $B$ ou $C$. Sachant qu'il y a un défaut, $\\P(A\\mid D)=${p4(v)}$ et $\\P(B\\mid D)=0{,}25$. Que vaut $\\P(C\\mid D)$ ?`, juste: .75 - v, calcul: 1 - v - .25, faux: [[v * .25, "Les trois causes, sachant $D$, ont pour somme 1."], [1 - v, "Il faut aussi retirer $\\P(B\\mid D)$."], [v + .25, "C'est $\\P(\\overline{C}\\mid D)$."]], corr: `<p>$1-${p4(v)}-0{,}25=${p4(.75 - v)}$.</p>`}); },
-  () => qTexte("Dans $\\P(A\\mid D)=\\dfrac{\\P(A)\\times\\P(D\\mid A)}{\\P(D)}$, que représente le numérateur ?", "la probabilité que $A$ et $D$ se réalisent tous les deux", [["la probabilité que $A$ ou $D$ se réalise", "Un produit le long d'un chemin donne une intersection."], ["la probabilité de $D$ sachant que $A$ est réalisé", "C'est seulement le second facteur."], ["la probabilité totale de l'événement observé", "C'est le dénominateur."]], "<p>$\\P(A)\\times\\P(D\\mid A)=\\P(A\\cap D)$.</p>"),
+    return qNum({enonce: enB(K, S) + ` ${S[2]}. Quelle est la probabilité que ${S[6]} $C$ ?`, juste: v, calcul: effB(K, 2), faux: [[K[2].p, `C'est la part de $C$ parmi l'ensemble des ${S[4]}.`], [K[2].q, `C'est l'inverse : la part des ${S[4]} ${S[1]} $C$ qui ${S[5]}.`], [K[2].q / K.reduce((s, c) => s + c.q, 0), "Il faut d'abord multiplier chaque taux par la part du groupe."]], corr: `<p>$\\dfrac{${p4(K[2].p * K[2].q, 6)}}{${p4(T, 6)}}${eg(v)}$.</p>`}); },
+  () => { const {m, s, f} = depist(), T = m * s + (1 - m) * f; return qNum({d: 6, enonce: `Dans une banque, ${pc(m)} des paiements sont des fraudes. Un logiciel signale ${pc(s)} des fraudes. Par erreur, il signale aussi ${pc(f)} des paiements normaux. On choisit un paiement au hasard. Quelle est la probabilité qu'il soit signalé ?`, juste: T, calcul: (Math.round(m * 100) * Math.round(s * 100) + Math.round((1 - m) * 100) * Math.round(f * 100)) / 1e4, faux: [[s + f, "On ne peut pas additionner les taux de deux groupes différents."], [m * s, "Il faut ajouter les fausses alertes (paiements normaux signalés)."], [(s + f) / 2, "C'est la moyenne simple. Mais les deux groupes n'ont pas la même taille."]], corr: `<p>$${p4(m)}\\times${p4(s)}+${p4(1 - m)}\\times${p4(f)}=${p4(T, 6)}$.</p>`}); },
+  () => { const {m, s, f} = depist(), T = m * s + (1 - m) * f, v = m * s / T; return qNum({enonce: `Dans une banque, ${pc(m)} des paiements sont des fraudes. Un logiciel signale ${pc(s)} des fraudes. Par erreur, il signale aussi ${pc(f)} des paiements normaux. Le logiciel signale un paiement. Quelle est la probabilité que ce soit une fraude ?`, juste: v, calcul: Math.round(m * 100) * Math.round(s * 100) / (Math.round(m * 100) * Math.round(s * 100) + Math.round((1 - m) * 100) * Math.round(f * 100)), faux: [[s, "C'est l'inverse : la probabilité que le paiement soit signalé, sachant que c'est une fraude."], [1 - f, "C'est la part des paiements normaux qui ne sont pas signalés."], [m, "C'est la part des fraudes parmi tous les paiements. Ici, on sait que le paiement est signalé."]], corr: `<p>$\\dfrac{${p4(m * s, 6)}}{${p4(T, 6)}}${eg(v)}$.</p>`}); },
+  () => qTexte("Une machine cherche les articles défectueux. Elle se trompe rarement, et les articles défectueux sont très rares. Pourquoi y a-t-il quand même beaucoup de fausses alertes ?", "il y a tellement d'articles sans défaut que quelques erreurs font déjà beaucoup d'alertes", [["la machine se trompe plus d'une fois sur deux", "Non, l'énoncé dit que la machine se trompe rarement."], ["la machine ne signale presque jamais les articles défectueux", "Au contraire, elle signale presque tous les articles défectueux."], ["on n'a pas contrôlé assez d'articles", "Avec plus d'articles, la proportion de fausses alertes serait la même."]], "<p>Un petit pourcentage d'un très grand groupe peut faire plus d'articles qu'un grand pourcentage d'un très petit groupe.</p>"),
+  () => { const a = choisir([120, 180, 240]), b = choisir([60, 80, 100]); return qNum({enonce: `Une entreprise a reçu 10000 commandes, sur son site et en magasin. Il y a eu un problème avec ${a} commandes du site et ${b} commandes du magasin. On choisit une commande avec un problème. Quelle est la probabilité que cette commande vienne du site ?`, juste: a / (a + b), calcul: 1 - b / (a + b), faux: [[a / 10000, "On sait que la commande a un problème : il faut diviser par le nombre de commandes avec un problème."], [b / (a + b), "C'est la probabilité que la commande vienne du magasin."], [(a + b) / 10000, "C'est la probabilité qu'une commande ait un problème."]], corr: `<p>$\\dfrac{${a}}{${a}+${b}}${eg(a / (a + b))}$.</p>`}); },
+  () => { const v = choisir([.3, .45, .62]); return qNum({enonce: `Une usine a trois machines : $A$, $B$ et $C$. Un produit a un défaut ($D$). Ce défaut vient forcément d'une des trois machines. On sait que $\\P(A\\mid D)=${p4(v)}$ et $\\P(B\\mid D)=0{,}25$. Que vaut $\\P(C\\mid D)$ ?`, juste: .75 - v, calcul: 1 - v - .25, faux: [[v * .25, "Il ne faut pas multiplier. La somme des trois probabilités est égale à 1 : il faut calculer 1 moins les deux autres."], [1 - v, "Il faut aussi retirer $\\P(B\\mid D)$."], [v + .25, "C'est $\\P(\\overline{C}\\mid D)$, la probabilité que le défaut ne vienne pas de $C$."]], corr: `<p>$1-${p4(v)}-0{,}25=${p4(.75 - v)}$.</p>`}); },
+  () => qTexte("Dans $\\P(A\\mid D)=\\dfrac{\\P(A)\\times\\P(D\\mid A)}{\\P(D)}$, que représente le numérateur (le haut de la fraction) ?", "la probabilité que $A$ et $D$ arrivent tous les deux", [["la probabilité que $A$ ou $D$ arrive", "Quand on multiplie le long d'un chemin, on trouve une intersection (« et »), pas une union."], ["la probabilité de $D$ sachant que $A$ est arrivé", "C'est seulement $\\P(D\\mid A)$. Il faut aussi multiplier par $\\P(A)$."], ["la probabilité totale de l'événement observé", "C'est $\\P(D)$, le dénominateur (le bas de la fraction)."]], "<p>$\\P(A)\\times\\P(D\\mid A)=\\P(A\\cap D)$.</p>"),
 ]);
 demarrerP();
 </script>

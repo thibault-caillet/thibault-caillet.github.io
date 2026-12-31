@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 1 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Hypothèses et sens du test</h1>
-  <p class="chapeau">Un échantillon ne donne jamais exactement la valeur annoncée. Un test répond à une question simple&nbsp;: cet écart peut-il venir du hasard&nbsp;? Avant tout calcul, il faut poser la question correctement.</p>
+  <p class="chapeau">Une entreprise annonce un pourcentage. On interroge des clients, et on trouve un pourcentage un peu différent. Est-ce que cet écart peut être dû au hasard&nbsp;? Un test sert à répondre à cette question. Avant de calculer, il faut écrire deux hypothèses.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>47 au lieu de 40</h2>
-<p>Un café affirme que 40&nbsp;% de ses clients ont la carte de fidélité. Sur 100 clients tirés au hasard, 47 l'ont.</p>
+<p>Un café dit que 40&nbsp;% de ses clients ont la carte de fidélité. On interroge 100 clients tirés au hasard. Parmi eux, 47 ont la carte.</p>
 <div class="qcm">
-  <p class="question">L'affirmation du café est-elle fausse&nbsp;?</p>
+  <p class="question">Est-ce que le café se trompe&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Il faut savoir quels écarts sont courants quand le café dit vrai."><span>on ne peut pas encore le dire&nbsp;: le hasard du tirage peut expliquer cet écart</span></button>
-    <button type="button" data-v="non" data-r="Même si le café dit vrai, un échantillon donne rarement 40 tout rond."><span>oui&nbsp;: 47 est différent de 40</span></button>
-    <button type="button" data-v="bof" data-r="«&nbsp;Proche&nbsp;» n'est pas une règle. Il faut comparer à ce que donne le hasard."><span>non&nbsp;: 47 est proche de 40</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Il faut d'abord savoir quels écarts sont habituels quand le café a raison."><span>on ne sait pas encore&nbsp;: cet écart peut être dû au hasard</span></button>
+    <button type="button" data-v="non" data-r="Même si le café a raison, on trouve rarement 40 clients exactement dans un échantillon."><span>oui&nbsp;: 47 est différent de 40</span></button>
+    <button type="button" data-v="bof" data-r="Dire «&nbsp;c'est proche&nbsp;» ne suffit pas. Il faut calculer si le hasard donne souvent un tel écart."><span>non&nbsp;: 47 est proche de 40</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,53 +447,53 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Si le café dit vrai…</h2>
-<p>Supposons que 40&nbsp;% soit exact. Voici toutes les valeurs possibles sur 100 clients, avec leur probabilité. Déplacez la valeur observée.</p>
+<h2>On suppose que le café a raison</h2>
+<p>On suppose que la vraie proportion est 40&nbsp;%. On interroge 100 clients. Chaque barre donne la probabilité de trouver ce nombre de clients avec la carte. Avec le curseur, changez le nombre de clients observé.</p>
 <div class="scene">
 <svg class="graphe" id="g-h" role="img" aria-label="Loi du nombre de clients avec carte si la proportion vaut 40&nbsp;%"></svg>
 <div class="mesure" id="m-h" aria-live="polite"></div>
 <div class="curseur"><label for="r-h">Clients avec carte</label><input id="r-h" type="range" min="40" max="60" step="1" value="47"><b id="v-r-h"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Avec 55 clients sur 100, que penser de l'affirmation&nbsp;?</p>
+  <p class="question">On trouve 55 clients avec la carte sur 100. Peut-on encore croire le café&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. C'est tout le principe d'un test."><span>elle devient peu crédible&nbsp;: ce résultat est très rare si elle est vraie</span></button>
-    <button type="button" data-v="non" data-r="Ce résultat est rare, mais pas impossible."><span>elle est fausse, c'est certain</span></button>
-    <button type="button" data-v="non" data-r="Possible, mais dans moins de 1&nbsp;% des échantillons."><span>elle reste crédible&nbsp;: 55 est possible</span></button>
+    <button type="button" data-v="ok" data-r="Oui. C'est l'idée d'un test&nbsp;: si le résultat est très rare quand l'hypothèse est vraie, on ne croit plus l'hypothèse."><span>c'est difficile&nbsp;: ce résultat est très rare si le café a raison</span></button>
+    <button type="button" data-v="non" data-r="Ce résultat est rare, mais pas impossible."><span>non, on est sûr que le café se trompe</span></button>
+    <button type="button" data-v="non" data-r="C'est possible, mais très rare&nbsp;: si le café a raison, moins de 1&nbsp;% des échantillons donnent 55 clients ou plus."><span>oui, sans problème&nbsp;: 55 est possible</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong><span class="m">H_0\text{,}</span> hypothèse nulle</strong>&nbsp;: la référence, celle qui permet de calculer.</p>
-<p><strong><span class="m">H_1\text{,}</span> hypothèse alternative</strong>&nbsp;: l'écart que l'on cherche à mettre en évidence.</p>
+<p><strong><span class="m">H_0</span> est l'hypothèse nulle.</strong> C'est l'hypothèse qu'on suppose vraie pour faire le calcul. Ici&nbsp;: la proportion est 40&nbsp;%.</p>
+<p><strong><span class="m">H_1</span> est l'hypothèse alternative.</strong> C'est ce qu'on veut montrer. Par exemple&nbsp;: la proportion est plus grande que 40&nbsp;%.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="1 (questions 1 à 3)">
 <div class="num">3 · La méthode</div>
-<h2>De la question aux hypothèses</h2>
+<h2>Écrire les hypothèses</h2>
 <div class="encadre">
 <ol>
-<li>Quel est le paramètre&nbsp;? Une proportion <span class="m">p</span> ou une moyenne <span class="m">\mu\text{,}</span> dans la <strong>population</strong>.</li>
-<li>Que veut-on mettre en évidence&nbsp;? C'est <span class="m">H_1\text{.}</span></li>
+<li>Quel est le paramètre&nbsp;? C'est une proportion <span class="m">p</span> ou une moyenne <span class="m">\mu</span> de la <strong>population</strong>.</li>
+<li>Que veut-on montrer&nbsp;? C'est <span class="m">H_1\text{.}</span></li>
 <li><span class="m">H_0</span> est le contraire. Elle contient toujours le signe «&nbsp;égal&nbsp;».</li>
-<li>Lire le sens dans <span class="m">H_1</span>&nbsp;: <span class="m">&gt;</span> à droite, <span class="m">&lt;</span> à gauche, <span class="m">\neq</span> bilatéral.</li>
+<li>Regarder le signe dans <span class="m">H_1\text{.}</span> Avec <span class="m">&gt;\text{,}</span> le test est à droite. Avec <span class="m">&lt;\text{,}</span> il est à gauche. Avec <span class="m">\neq\text{,}</span> il est bilatéral.</li>
 </ol>
 </div>
-<div class="table-defile"><table class="loi"><thead><tr><th>La question</th><th><span class="m">H_0</span></th><th><span class="m">H_1</span></th><th>Test</th></tr></thead><tbody><tr><th>A-t-elle changé&nbsp;?</th><td><span class="m">\theta=\theta_0</span></td><td><span class="m">\theta\neq\theta_0</span></td><td>bilatéral</td></tr><tr><th>Est-elle plus grande&nbsp;?</th><td><span class="m">\theta\leq\theta_0</span></td><td><span class="m">\theta&gt;\theta_0</span></td><td>à droite</td></tr><tr><th>Est-elle plus petite&nbsp;?</th><td><span class="m">\theta\geq\theta_0</span></td><td><span class="m">\theta&lt;\theta_0</span></td><td>à gauche</td></tr></tbody></table></div>
-<p><span class="m">\theta</span> désigne le paramètre et <span class="m">\theta_0</span> la valeur de référence. Le calcul se fait toujours avec <span class="m">\theta=\theta_0\text{.}</span></p>
-<h3>Exemple 1 · Un taux de retour (guidé)</h3>
+<div class="table-defile"><table class="loi"><thead><tr><th>La question</th><th><span class="m">H_0</span></th><th><span class="m">H_1</span></th><th>Test</th></tr></thead><tbody><tr><th>La valeur a-t-elle changé&nbsp;?</th><td><span class="m">\theta=\theta_0</span></td><td><span class="m">\theta\neq\theta_0</span></td><td>bilatéral</td></tr><tr><th>La valeur est-elle plus grande&nbsp;?</th><td><span class="m">\theta\leq\theta_0</span></td><td><span class="m">\theta&gt;\theta_0</span></td><td>à droite</td></tr><tr><th>La valeur est-elle plus petite&nbsp;?</th><td><span class="m">\theta\geq\theta_0</span></td><td><span class="m">\theta&lt;\theta_0</span></td><td>à gauche</td></tr></tbody></table></div>
+<p>Dans ce tableau, <span class="m">\theta</span> est le paramètre (<span class="m">p</span> ou <span class="m">\mu</span>) et <span class="m">\theta_0</span> est la valeur de référence. On fait toujours le calcul avec <span class="m">\theta=\theta_0\text{.}</span></p>
+<h3>Exemple 1 · Les colis retournés (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une boutique en ligne avait 12&nbsp;% de colis retournés. Elle a changé ses fiches produits. Elle veut savoir si le taux a <strong>baissé</strong>.</p>
+<p>Dans une boutique en ligne, les clients retournaient 12&nbsp;% des colis. La boutique a changé la description de ses produits. Elle veut savoir si ce pourcentage a <strong>baissé</strong>.</p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Quel est le paramètre&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui."><span>la proportion <span class="m">p</span> de colis retournés, parmi tous les colis</span></button>
-    <button type="button" data-v="non" data-r="Elle sera connue. L'hypothèse porte sur la population."><span>la proportion de retours dans l'échantillon</span></button>
-    <button type="button" data-v="non" data-r="On étudie une part, pas une moyenne."><span>le nombre moyen de colis</span></button>
+    <button type="button" data-v="non" data-r="On peut calculer cette proportion. Le paramètre est la proportion inconnue, dans toute la population."><span>la proportion de colis retournés dans l'échantillon</span></button>
+    <button type="button" data-v="non" data-r="On étudie un pourcentage, donc une proportion, pas une moyenne."><span>le nombre moyen de colis</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -502,45 +502,45 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="qcm">
   <p class="question">Quelle est l'hypothèse alternative&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: c'est la baisse que l'on veut montrer."><span><span class="m">H_1:p&lt;0{,}12</span></span></button>
-    <button type="button" data-v="non" data-r="C'est $H_0\text{.}$"><span><span class="m">H_1:p\geq0{,}12</span></span></button>
-    <button type="button" data-v="non" data-r="La question porte sur une baisse, pas sur un changement quelconque."><span><span class="m">H_1:p\neq0{,}12</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on veut montrer que la proportion a baissé."><span><span class="m">H_1:p&lt;0{,}12</span></span></button>
+    <button type="button" data-v="non" data-r="C'est $H_0\text{,}$ le contraire de ce qu'on veut montrer."><span><span class="m">H_1:p\geq0{,}12</span></span></button>
+    <button type="button" data-v="non" data-r="On demande si la proportion a baissé, pas seulement si elle a changé."><span><span class="m">H_1:p\neq0{,}12</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><span class="m">H_0:p\geq0{,}12</span> contre <span class="m">H_1:p&lt;0{,}12\text{.}</span> Le test est unilatéral à gauche.</p>
+<p>On teste <span class="m">H_0:p\geq0{,}12</span> contre <span class="m">H_1:p&lt;0{,}12\text{.}</span> Le test est unilatéral à gauche.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Une dose de café (à vous)</h3>
+<h3>Exemple 2 · Une machine à café (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une machine doit verser 80 mL en moyenne. Un technicien vérifie son réglage.</p>
+<p>Une machine doit verser 80 mL de café par tasse, en moyenne. Un technicien vérifie si la machine est bien réglée.</p>
 <div class="qcm">
-  <p class="question">Quelles hypothèses pose-t-il&nbsp;?</p>
+  <p class="question">Quelles hypothèses doit-il écrire&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: trop ou pas assez, les deux sont un mauvais réglage."><span><span class="m">H_0:\mu=80</span> contre <span class="m">H_1:\mu\neq80</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: si la machine verse trop de café ou pas assez, elle est mal réglée. Il faut donc regarder les deux côtés."><span><span class="m">H_0:\mu=80</span> contre <span class="m">H_1:\mu\neq80</span></span></button>
     <button type="button" data-v="non" data-r="$H_0$ contient toujours l'égalité."><span><span class="m">H_0:\mu\neq80</span> contre <span class="m">H_1:\mu=80</span></span></button>
-    <button type="button" data-v="non" data-r="Une hypothèse porte sur $\mu\text{,}$ pas sur la moyenne de l'échantillon."><span><span class="m">H_0:\bar x=80</span> contre <span class="m">H_1:\bar x\neq80</span></span></button>
+    <button type="button" data-v="non" data-r="Dans une hypothèse, on écrit $\mu\text{,}$ la moyenne de la population. On n'écrit pas la moyenne de l'échantillon."><span><span class="m">H_0:\bar x=80</span> contre <span class="m">H_1:\bar x\neq80</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Un client se plaint&nbsp;: les tasses ne sont pas assez remplies. Quelle alternative choisir&nbsp;?</p>
+  <p class="question">Un client dit que les tasses ne sont pas assez remplies. On veut vérifier s'il a raison. Quelle hypothèse <span class="m">H_1</span> faut-il choisir&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: la plainte porte sur un seul côté."><span><span class="m">H_1:\mu&lt;80</span></span></button>
-    <button type="button" data-v="non" data-r="Le client pense qu'il y en a moins."><span><span class="m">H_1:\mu&gt;80</span></span></button>
-    <button type="button" data-v="non" data-r="La question ne porte que sur le manque."><span><span class="m">H_1:\mu\neq80</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: le client dit qu'il y a moins de 80 mL."><span><span class="m">H_1:\mu&lt;80</span></span></button>
+    <button type="button" data-v="non" data-r="Le client dit qu'il y a moins de café, pas plus."><span><span class="m">H_1:\mu&gt;80</span></span></button>
+    <button type="button" data-v="non" data-r="Le client dit seulement qu'il manque du café. On regarde donc un seul côté."><span><span class="m">H_1:\mu\neq80</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Ce choix se fait <strong>avant</strong> de regarder les mesures.</p>
+<p>On choisit <span class="m">H_1</span> <strong>avant</strong> de regarder les mesures.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -555,20 +555,20 @@ window.ANIM_SITE = "../../../index.html#but-3";
   <div class="titre">Copie A · «&nbsp;Plus de la moitié des clients reviennent-ils&nbsp;?&nbsp;»</div>
   <button type="button" class="ligne" data-r="Juste.">Le paramètre est la proportion <span class="m">p</span> de clients qui reviennent</button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">H_1:p&gt;0{,}5</span></button>
-  <button type="button" class="ligne" data-faux="Une hypothèse porte sur $p\text{,}$ inconnu, pas sur $\hat p\text{,}$ observé."><span class="m">H_0:\hat p\leq0{,}5</span></button>
+  <button type="button" class="ligne" data-faux="Dans une hypothèse, on écrit $p\text{,}$ la proportion inconnue. On n'écrit pas $\hat p\text{,}$ la proportion observée."><span class="m">H_0:\hat p\leq0{,}5</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · «&nbsp;Le délai moyen est-il inférieur à 6 jours&nbsp;?&nbsp;»</div>
-  <button type="button" class="ligne" data-faux="C'est ce que l'on veut montrer&nbsp;: c'est $H_1\text{.}$ $H_0:\mu\geq6\text{.}$"><span class="m">H_0:\mu&lt;6</span></button>
+  <button type="button" class="ligne" data-faux="On veut montrer que le délai moyen est inférieur à 6 jours&nbsp;: c'est donc $H_1\text{.}$ Il faut écrire $H_0:\mu\geq6\text{.}$"><span class="m">H_0:\mu&lt;6</span></button>
   <button type="button" class="ligne" data-r="Juste.">Le test est unilatéral à gauche</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: à la frontière de $H_0\text{.}$">Le calcul se fait avec <span class="m">\mu=6</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: on fait le calcul avec la valeur de référence.">On fait le calcul avec <span class="m">\mu=6</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie C · «&nbsp;La part de marché a-t-elle changé depuis 2025&nbsp;?&nbsp;»</div>
   <button type="button" class="ligne" data-r="Juste.">Le test est bilatéral</button>
-  <button type="button" class="ligne" data-faux="Le sens se choisit avant de voir les données, à partir de la question.">On observe une hausse, donc on pose <span class="m">H_1:p&gt;p_0</span></button>
+  <button type="button" class="ligne" data-faux="Il faut choisir le signe avant de voir les données, en lisant la question. La question dit «&nbsp;changé&nbsp;»&nbsp;: il faut $\neq\text{.}$">Dans l'échantillon, la part est plus grande, donc on écrit <span class="m">H_1:p&gt;p_0</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">H_0</span>&nbsp;: la part n'a pas changé</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -587,17 +587,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Un test se demande si l'écart observé peut venir du hasard.</li>
-<li>Les hypothèses portent sur <span class="m">p</span> ou <span class="m">\mu\text{,}</span> jamais sur <span class="m">\hat p</span> ou <span class="m">\bar x\text{.}</span></li>
-<li><span class="m">H_1</span>&nbsp;: ce que l'on veut mettre en évidence. <span class="m">H_0</span>&nbsp;: le contraire, avec l'égalité.</li>
-<li><span class="m">&gt;</span>&nbsp;: à droite. <span class="m">&lt;</span>&nbsp;: à gauche. <span class="m">\neq</span>&nbsp;: bilatéral.</li>
-<li>Le sens du test se choisit avant de voir les données.</li>
+<li>Un test sert à savoir si l'écart observé peut être dû au hasard.</li>
+<li>Dans les hypothèses, on écrit <span class="m">p</span> ou <span class="m">\mu\text{,}</span> jamais <span class="m">\hat p</span> ou <span class="m">\bar x\text{.}</span></li>
+<li><span class="m">H_1</span> est ce qu'on veut montrer. <span class="m">H_0</span> est le contraire, avec le signe «&nbsp;égal&nbsp;».</li>
+<li>Si <span class="m">H_1</span> contient <span class="m">&gt;\text{,}</span> le test est à droite. Si elle contient <span class="m">&lt;\text{,}</span> il est à gauche. Si elle contient <span class="m">\neq\text{,}</span> il est bilatéral.</li>
+<li>On choisit le sens du test (à droite, à gauche ou bilatéral) avant de voir les données.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 3</b>Exercice 1, questions 1 à 3.</div>
   <div class="carte"><b>Dans le cours</b>Parties 5.1 et 5.2.</div>
-  <div class="carte"><b>Notion suivante</b>Le seuil et les deux risques d'erreur.</div>
+  <div class="carte"><b>Notion suivante</b>Le seuil et les deux erreurs possibles.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 3 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -732,7 +732,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -801,7 +801,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -886,7 +886,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1039,7 +1039,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1084,12 +1084,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1458,9 +1458,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1591,10 +1591,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2031,8 +2031,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2120,33 +2120,33 @@ const PAGE = "st3n1";
 /* ================= Animation : la loi si H0 est vraie ================= */
 curseursS(["r-h"], k => {
   const P = sommeDe(k, 100, i => pBin(100, .4, i)); barresS($("#g-h"), {pts: suiteN(22, 62).map(i => [i, pBin(100, .4, i)]), xmin: 22, xmax: 62, ymax: .1, pasX: 5, larg: 1, hauteur: 240, coul: i => i >= k ? "var(--pg)" : "var(--op)", nomX: "clients avec carte", marques: [[k, `observé : ${k}`, "var(--inc)"]]});
-  $("#m-h").innerHTML = avecTypo(`Si 40 % est exact, ${P > .995 ? "presque tous les" : fr(rond(P * 100, 1), 1) + " % des"} échantillons donnent au moins ${k} clients avec carte. ${P > .1 ? "Un tel résultat est courant." : P > .05 ? "Un tel résultat est assez rare." : "Un tel résultat est rare : l'affirmation devient douteuse."}`);
+  $("#m-h").innerHTML = avecTypo(`Si la vraie proportion est 40 %, ${P > .995 ? "presque tous les" : fr(rond(P * 100, 1), 1) + " % des"} échantillons donnent au moins ${k} clients avec carte. ${P > .1 ? "Ce résultat n'est pas rare." : P > .05 ? "Ce résultat est assez rare." : "Ce résultat est rare : il devient difficile de croire le café."}`);
 });
 
 /* ================= Générateur ================= */
-const SUJ = [["la proportion de clients fidèles", "p", [35, 45, 60], " %"], ["la part des commandes annulées", "p", [4, 6, 15], " %"], ["la proportion de salariés formés", "p", [55, 65, 90], " %"], ["la durée moyenne d'un appel", "\\mu", [4, 6, 9], " minutes"], ["la masse moyenne d'un paquet", "\\mu", [125, 250, 750], " grammes"], ["la dépense moyenne par client", "\\mu", [32, 45, 60], " €"]];
-const VERBE = {d: ["dépasse-t-elle", "a-t-elle augmenté par rapport à"], g: ["est-elle inférieure à", "a-t-elle baissé par rapport à"], b: ["diffère-t-elle de", "a-t-elle changé par rapport à"]};
+const SUJ = [["la proportion de clients fidèles", "p", [35, 45, 60], " %"], ["la part des commandes annulées", "p", [4, 6, 15], " %"], ["la proportion de salariés formés", "p", [55, 65, 90], " %"], ["la durée moyenne d'un appel", "\\mu", [4, 6, 9], " minutes"], ["la quantité moyenne de café dans un paquet", "\\mu", [125, 250, 750], " grammes"], ["la dépense moyenne par client", "\\mu", [32, 45, 60], " €"]];
+const VERBE = {d: ["est-elle supérieure à", "a-t-elle augmenté par rapport à"], g: ["est-elle inférieure à", "a-t-elle baissé par rapport à"], b: ["est-elle différente de", "a-t-elle changé par rapport à"]};
 const Maj = t => t[0].toUpperCase() + t.slice(1), ligneH = (par, v, s) => `${H0T(par, v, s)}\\qquad ${H1T(par, v, s)}`;
 function tirerHyp() {
   const [nom, par, V, u] = choisir(SUJ), v = choisir(V), s = choisir(["d", "g", "b"]), pr = par === "p", x = pr ? v / 100 : v, es = pr ? "\\hat p" : "\\bar x", A = {d: "g", g: "d", b: "d"}[s];
   return {consigne: `${Maj(nom)} ${choisir(VERBE[s])} ${fr(v)}${u} ? Écrivez les hypothèses.`, empile: true, depart: `\\text{Référence : }${pr ? `p_0=${p4(x)}` : `\\mu_0=${nt(v)}`}`, brut: {val: x, calc: pr ? v * .01 : v, texte: true, s},
-    etapes: [pas("quel est le paramètre ?", [pr ? "une proportion $p$ dans la population" : "une moyenne $\\mu$ dans la population", "Oui."], "Une part en pourcentage, ou une moyenne avec une unité ?", [[pr ? "une moyenne $\\mu$ dans la population" : "une proportion $p$ dans la population", pr ? "On étudie une part, en pourcentage." : "On étudie une grandeur avec une unité."], [`la valeur $${es}$ de l'échantillon`, "Elle sera connue. L'hypothèse porte sur la population."]], `\\text{Paramètre : }${par}`, "\\text{Paramètre}"),
-      pas("que veut-on mettre en évidence ? C'est $H_1$.", [`$${H1T(par, x, s)}$`, "Oui."], "Traduisez le verbe de la question.", [[`$${H1T(par, x, A)}$`, "Relisez le verbe de la question."], [`$${H1T(par, x, s === "b" ? "g" : "b")}$`, s === "b" ? "La question n'indique pas de sens." : "La question indique un sens."]], H1T(par, x, s), "\\text{Alternative}"),
-      pas("quelle est l'hypothèse nulle ?", [`$${H0T(par, x, s)}$`, "Oui : elle contient l'égalité."], "Le contraire de $H_1$.", [[`$${H1T(par, x, s).replace("H_1", "H_0")}$`, "C'est l'alternative."], [`$${H0T(es, x, s)}$`, "Une hypothèse porte sur la population."]], H0T(par, x, s), "\\text{Nulle}")],
-    final: {question: "Quel est le type de ce test ?", options: Object.entries(NOMSENS).map(([k, t]) => ({choix: t, v: k === s ? "ok" : "non", r: k === s ? "Oui." : "Regardez le signe dans $H_1$."}))}, verif: `Le calcul se fera avec $${par}=${p4(x)}$.`};
+    etapes: [pas("quel est le paramètre ?", [pr ? "une proportion $p$ dans la population" : "une moyenne $\\mu$ dans la population", "Oui."], "Parle-t-on d'un pourcentage, ou d'une moyenne avec une unité ?", [[pr ? "une moyenne $\\mu$ dans la population" : "une proportion $p$ dans la population", pr ? "On parle d'un pourcentage : c'est une proportion." : "On parle d'une moyenne, avec une unité."], [`la valeur $${es}$ de l'échantillon`, "On peut calculer cette valeur. Le paramètre est la valeur inconnue, dans toute la population."]], `\\text{Paramètre : }${par}`, "\\text{Paramètre}"),
+      pas("que veut-on montrer ? C'est $H_1$.", [`$${H1T(par, x, s)}$`, "Oui."], "Relisez la question : plus grande, plus petite ou seulement différente ?", [[`$${H1T(par, x, A)}$`, "Ce n'est pas le bon signe : relisez la question."], [`$${H1T(par, x, s === "b" ? "g" : "b")}$`, s === "b" ? "La question ne dit pas si la valeur est plus grande ou plus petite : il faut $\\neq$." : "La question donne un seul côté : il faut $<$ ou $>$."]], H1T(par, x, s), "\\text{Alternative}"),
+      pas("quelle est l'hypothèse nulle ?", [`$${H0T(par, x, s)}$`, "Oui : elle contient le signe « égal »."], "C'est le contraire de $H_1$.", [[`$${H1T(par, x, s).replace("H_1", "H_0")}$`, "C'est ce qu'on veut montrer : c'est $H_1$, pas $H_0$."], [`$${H0T(es, x, s)}$`, "Dans une hypothèse, on écrit le paramètre de la population, pas la valeur de l'échantillon."]], H0T(par, x, s), "\\text{Nulle}")],
+    final: {question: "Quel est le type de ce test ?", options: Object.entries(NOMSENS).map(([k, t]) => ({choix: t, v: k === s ? "ok" : "non", r: k === s ? "Oui." : "Regardez le signe dans $H_1$."}))}, verif: `On fera le calcul avec $${par}=${p4(x)}$.`};
 }
 guide(tirerHyp, "l'exercice 1 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const [nom, par, V, u] = choisir(SUJ), v = choisir(V), s = choisir(["d", "g", "b"]), x = par === "p" ? v / 100 : v; return qTexte(`${Maj(nom)} ${VERBE[s][0]} ${fr(v)}${u} ? Quelles hypothèses poser ?`, hyp(par, x, s), ["d", "g", "b"].filter(k => k !== s).map(k => [hyp(par, x, k), "Le signe de $H_1$ ne correspond pas à la question."]).concat([[`$H_0:${par}${{d: ">", g: "<", b: "\\neq"}[s]}${p4(x)}$ contre $H_1:${par}${{d: "\\leq", g: "\\geq", b: "="}[s]}${p4(x)}$`, "Les deux hypothèses sont échangées."]]), `<p>On veut mettre en évidence $${H1T(par, x, s)}$. $H_0$ est le contraire.</p>`); },
-  () => { const s = choisir(["d", "g", "b"]), v = 10 * alea(2, 8) / 100; return qTexte(`$${H1T("p", v, s)}$. Quel est le type de test ?`, NOMSENS[s], Object.entries(NOMSENS).filter(([k]) => k !== s).map(([, t]) => [t, "Regardez le signe dans $H_1$."]), "<p>$>$ : à droite. $<$ : à gauche. $\\neq$ : bilatéral.</p>"); },
-  () => { const n = 20 * alea(3, 15), v = 5 * alea(5, 15); return qTexte(`Sur ${n} clients interrogés, ${v} % sont satisfaits. On teste si plus de ${v - 5} % de tous les clients le sont. Que désigne $p$ ?`, "la proportion de satisfaits parmi tous les clients", [[`${v} %`, "C'est $\\hat p$, la proportion observée."], [`${v - 5} %`, "C'est $p_0$, la valeur de référence."], [`la proportion de satisfaits parmi les ${n} clients`, "Cette proportion est connue : c'est $\\hat p$."]], "<p>$p$ est la proportion inconnue dans la population.</p>"); },
-  () => { const v = alea(5, 40); return qTexte(`On pose $H_0:\\mu\\geq${v}$ contre $H_1:\\mu<${v}$. Avec quelle valeur fait-on le calcul ?`, `$\\mu=${v}$`, [["$\\mu=\\bar x$", "$\\bar x$ est comparée à la référence."], [`$\\mu=${v - 1}$`, "Le calcul se fait à la frontière de $H_0$."], ["$\\mu=0$", "La référence est donnée par $H_0$."]], "<p>Le calcul se fait à la frontière entre les deux hypothèses.</p>"); },
-  () => { const [f, s, a] = choisir([["Un fabricant veut prouver que ses piles durent plus de 40 heures en moyenne.", "d", 40], ["Une association soupçonne que les paquets contiennent moins de 500 g en moyenne.", "g", 500], ["Un contrôleur vérifie qu'une machine est réglée sur 25 mm en moyenne.", "b", 25]]); return qTexte(`${f} Quelle est l'alternative ?`, `$${H1T("\\mu", a, s)}$`, ["d", "g", "b"].filter(k => k !== s).map(k => [`$${H1T("\\mu", a, k)}$`, "Relisez ce que l'on cherche à montrer."]).concat([[`$H_1:\\mu=${a}$`, "L'égalité est toujours dans $H_0$."]]), "<p>$H_1$ traduit ce que l'on cherche à mettre en évidence.</p>"); },
-  () => qTexte("Un analyste voit que son échantillon est au-dessus de la référence. Il choisit alors un test à droite. Quel est le problème ?", "le sens du test doit être choisi avant de voir les données", [["aucun : il suit les données", "Le risque d'erreur annoncé n'est plus respecté."], ["il fallait choisir un test à gauche", "Le sens vient de la question, pas des données."], ["il fallait d'abord calculer la moyenne", "Le problème vient de l'ordre : la question d'abord, les données ensuite."]], "<p>Choisir le côté après coup rend le rejet trop facile.</p>"),
-  () => { const P = 5 * alea(6, 12), n = choisir([100, 200]), d = choisir([2, 3]); return qTexte(`Une enseigne annonce ${P} % de clients satisfaits. Sur ${n} clients, on en trouve ${P - d} %. Que peut-on conclure sans calcul ?`, "rien : un petit écart peut venir du hasard du tirage", [["l'annonce est fausse", "Un échantillon donne rarement la valeur exacte."], ["l'annonce est vraie", "Un petit écart ne prouve rien non plus."], ["l'échantillon est mal choisi", "Un écart de quelques points est normal, même avec un bon tirage."]], "<p>Il faut comparer l'écart aux fluctuations habituelles : c'est le rôle du test.</p>"); },
-  () => { const v = alea(2, 9) / 10; return qTexte("Laquelle de ces hypothèses nulles est mal écrite ?", `$H_0:\\hat p=${p4(v)}$`, [[`$H_0:p=${p4(v)}$`, "Elle convient pour un test bilatéral."], [`$H_0:p\\leq${p4(v)}$`, "Elle convient pour un test à droite."], [`$H_0:p\\geq${p4(v)}$`, "Elle convient pour un test à gauche."]], "<p>$\\hat p$ est calculé sur l'échantillon : il n'y a rien à supposer à son sujet.</p>"); },
+  () => { const [nom, par, V, u] = choisir(SUJ), v = choisir(V), s = choisir(["d", "g", "b"]), x = par === "p" ? v / 100 : v; return qTexte(`${Maj(nom)} ${VERBE[s][0]} ${fr(v)}${u} ? Quelles hypothèses faut-il écrire ?`, hyp(par, x, s), ["d", "g", "b"].filter(k => k !== s).map(k => [hyp(par, x, k), "Le signe dans $H_1$ n'est pas le bon : relisez la question."]).concat([[`$H_0:${par}${{d: ">", g: "<", b: "\\neq"}[s]}${p4(x)}$ contre $H_1:${par}${{d: "\\leq", g: "\\geq", b: "="}[s]}${p4(x)}$`, "Il faut échanger les deux hypothèses : ce qu'on veut montrer est $H_1$."]]), `<p>On veut montrer $${H1T(par, x, s)}$. $H_0$ est le contraire.</p>`); },
+  () => { const s = choisir(["d", "g", "b"]), v = 10 * alea(2, 8) / 100; return qTexte(`L'hypothèse alternative est $${H1T("p", v, s)}$. Quel est le type de test ?`, NOMSENS[s], Object.entries(NOMSENS).filter(([k]) => k !== s).map(([, t]) => [t, "Regardez le signe dans $H_1$."]), "<p>Avec $>$, le test est à droite. Avec $<$, il est à gauche. Avec $\\neq$, il est bilatéral.</p>"); },
+  () => { const n = 20 * alea(3, 15), v = 5 * alea(5, 15); return qTexte(`On interroge ${n} clients : ${v} % sont satisfaits. On teste si plus de ${v - 5} % de tous les clients sont satisfaits. Dans ce test, qu'est-ce que $p$ ?`, "la proportion de satisfaits parmi tous les clients", [[`${v} %`, "C'est $\\hat p$, la proportion observée."], [`${v - 5} %`, "C'est $p_0$, la valeur de référence."], [`la proportion de satisfaits parmi les ${n} clients`, "On connaît cette proportion : c'est $\\hat p$."]], "<p>$p$ est la proportion inconnue dans toute la population.</p>"); },
+  () => { const v = alea(5, 40); return qTexte(`On teste $H_0:\\mu\\geq${v}$ contre $H_1:\\mu<${v}$. Avec quelle valeur fait-on le calcul ?`, `$\\mu=${v}$`, [["$\\mu=\\bar x$", "$\\bar x$ est la moyenne observée. On fait le calcul avec la valeur de référence."], [`$\\mu=${v - 1}$`, "Il faut prendre la valeur de référence, écrite dans $H_0$."], ["$\\mu=0$", "La valeur de référence est écrite dans $H_0$. Ce n'est pas 0."]], "<p>On fait toujours le calcul avec la valeur de référence, écrite dans les deux hypothèses.</p>"); },
+  () => { const [f, s, a] = choisir([["Un fabricant veut prouver que ses piles durent plus de 40 heures en moyenne.", "d", 40], ["Une association pense que les paquets contiennent moins de 500 g en moyenne. Elle veut le prouver.", "g", 500], ["Une machine coupe des pièces de 25 mm en moyenne. Un contrôleur vérifie si elle est bien réglée.", "b", 25]]); return qTexte(`${f} Quelle est l'hypothèse alternative ?`, `$${H1T("\\mu", a, s)}$`, ["d", "g", "b"].filter(k => k !== s).map(k => [`$${H1T("\\mu", a, k)}$`, "Ce n'est pas le bon signe : relisez ce qu'on veut montrer."]).concat([[`$H_1:\\mu=${a}$`, "Le signe « égal » est toujours dans $H_0$, jamais dans $H_1$."]]), "<p>$H_1$ est ce qu'on veut montrer.</p>"); },
+  () => qTexte("Un étudiant regarde d'abord ses données. La moyenne de l'échantillon est plus grande que la valeur de référence. Il choisit donc un test à droite. Quel est le problème ?", "il faut choisir le sens du test avant de voir les données", [["il n'y a pas de problème : il utilise ses données", "Si : en choisissant après, il se trompe plus souvent que prévu."], ["il fallait choisir un test à gauche", "Il faut choisir le sens avec la question, pas avec les données."], ["il fallait d'abord calculer l'écart-type", "Le problème est l'ordre : d'abord la question et les hypothèses, ensuite les données."]], "<p>Si on choisit le côté après avoir vu les données, on rejette $H_0$ trop facilement.</p>"),
+  () => { const P = 5 * alea(6, 12), n = choisir([100, 200]), d = choisir([2, 3]); return qTexte(`Un magasin dit que ${P} % de ses clients sont satisfaits. On interroge ${n} clients tirés au hasard : ${P - d} % sont satisfaits. On n'a pas encore fait de test. Que peut-on conclure ?`, "rien : un petit écart peut être dû au hasard", [["le magasin se trompe", "On ne peut pas le dire : un échantillon donne rarement la valeur exacte."], ["le magasin a raison", "On ne peut pas le dire non plus : un petit écart ne prouve pas que le magasin a raison."], ["l'échantillon est mal choisi", "Un écart de quelques points est normal, même si l'échantillon est bien choisi."]], "<p>Il faut faire un test pour savoir si cet écart est habituel ou trop grand.</p>"); },
+  () => { const v = alea(2, 9) / 10; return qTexte("Laquelle de ces hypothèses nulles est mal écrite ?", `$H_0:\\hat p=${p4(v)}$`, [[`$H_0:p=${p4(v)}$`, "Cette hypothèse est bien écrite, pour un test bilatéral."], [`$H_0:p\\leq${p4(v)}$`, "Cette hypothèse est bien écrite, pour un test à droite."], [`$H_0:p\\geq${p4(v)}$`, "Cette hypothèse est bien écrite, pour un test à gauche."]], "<p>On calcule $\\hat p$ avec l'échantillon, donc on connaît sa valeur. Dans une hypothèse, on écrit $p$, la proportion inconnue.</p>"); },
 ]);
 demarrerS();
 </script>

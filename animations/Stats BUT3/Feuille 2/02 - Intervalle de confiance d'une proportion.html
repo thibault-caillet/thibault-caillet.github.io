@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 2 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Intervalle de confiance d'une proportion</h1>
-  <p class="chapeau">On sait qu'une proportion observée varie d'un échantillon à l'autre. Il reste à transformer cette variation en intervalle&nbsp;: quatre lignes de calcul suffisent.</p>
+  <p class="chapeau">Quand on change d'échantillon, on trouve une autre proportion. Une seule proportion ne suffit donc pas&nbsp;: il faut donner un intervalle. Pour le calculer, il y a quatre étapes.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>150 clients</h2>
-<p>Sur 150 clients tirés au hasard, 96 ont déjà utilisé l'application d'un magasin. On observe donc <span class="m">\hat p=\frac{96}{150}=0{,}64\text{.}</span></p>
+<h2>Combien de clients utilisent l'application&nbsp;?</h2>
+<p>Un magasin interroge 150 clients tirés au hasard. Parmi eux, 96 ont déjà utilisé son application. On observe donc <span class="m">\hat p=\frac{96}{150}=0{,}64\text{.}</span></p>
 <div class="qcm">
-  <p class="question">De quoi dépend la largeur de l'intervalle de confiance&nbsp;?</p>
+  <p class="question">L'intervalle de confiance peut être étroit ou large. De quoi dépend sa largeur&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: le niveau fixe le quantile&nbsp;; $n$ et $\hat p$ fixent l&#x27;erreur-type."><span>Du niveau de confiance choisi, de la taille de l'échantillon et de <span class="m">\hat p</span></span></button>
-    <button type="button" data-v="bof" data-r="Elle compte, mais ce n&#x27;est pas tout&nbsp;: un niveau de 99&nbsp;% demande un intervalle plus large que 95&nbsp;%."><span>Seulement de la taille de l'échantillon</span></button>
-    <button type="button" data-v="non" data-r="Tant que l&#x27;on n&#x27;en interroge qu&#x27;une petite partie, la taille de la population n&#x27;intervient pas."><span>Du nombre total de clients du magasin</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: le niveau de confiance donne le quantile. Avec $n$ et $\hat p\text{,}$ on calcule l&#x27;erreur-type."><span>Du niveau de confiance choisi, de la taille de l'échantillon et de <span class="m">\hat p</span></span></button>
+    <button type="button" data-v="bof" data-r="La taille de l&#x27;échantillon est importante, mais elle ne suffit pas. Par exemple, l&#x27;intervalle est plus large à 99&nbsp;% de confiance qu&#x27;à 95&nbsp;%."><span>Seulement de la taille de l'échantillon</span></button>
+    <button type="button" data-v="non" data-r="On interroge seulement une petite partie des clients. Dans ce cas, on n&#x27;utilise pas le nombre total de clients dans le calcul."><span>Du nombre total de clients du magasin</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee" data-exercices="6 (question 1)">
 <div class="num">2 · L'idée</div>
-<h2>Un quantile fois une erreur-type</h2>
-<p>Réglez les données de l'enquête. L'intervalle et la formule se mettent à jour.</p>
+<h2>La marge d'erreur&nbsp;: un quantile fois une erreur-type</h2>
+<p>Choisissez le niveau de confiance, la taille <span class="m">n</span> et la proportion observée <span class="m">\hat p\text{.}</span> Regardez comment l'intervalle change.</p>
 <div class="scene">
 <div class="puces" id="p-nv" role="group"><button type="button" data-k="0">90&nbsp;%</button><button type="button" data-k="1">95&nbsp;%</button><button type="button" data-k="2">99&nbsp;%</button></div>
 <svg class="graphe" id="g-p" role="img" aria-label="Intervalle de confiance de la proportion"></svg>
@@ -459,39 +459,39 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="encadre cle">
 <p><strong>Intervalle de confiance de <span class="m">p</span></strong>&nbsp;:</p>
 <div class="md">\hat p\pm z\,\sqrt{\frac{\hat p(1-\hat p)}{n}}</div>
-<p>Quantile <span class="m">z</span>&nbsp;: 1,645 à 90&nbsp;%&nbsp;; 1,96 à 95&nbsp;%&nbsp;; 2,576 à 99&nbsp;%.</p>
-<p>Conditions&nbsp;: <span class="m">n\hat p\geq10</span> et <span class="m">n(1-\hat p)\geq10\text{,}</span> c'est-à-dire au moins 10 succès et 10 échecs observés.</p>
+<p>Le quantile <span class="m">z</span> dépend du niveau de confiance&nbsp;: 1,645 pour 90&nbsp;%, 1,96 pour 95&nbsp;%, 2,576 pour 99&nbsp;%.</p>
+<p>Pour utiliser cette formule, il faut <span class="m">n\hat p\geq10</span> et <span class="m">n(1-\hat p)\geq10\text{,}</span> c'est-à-dire au moins 10 succès et au moins 10 échecs dans l'échantillon.</p>
 </div>
-<h3>Quand la formule ne marche plus</h3>
-<p>Douze clients sur douze sont satisfaits&nbsp;: <span class="m">\hat p=1\text{.}</span></p>
+<h3>Quand on ne peut pas utiliser la formule</h3>
+<p>On interroge douze clients. Ils sont tous satisfaits&nbsp;: <span class="m">\hat p=1\text{.}</span></p>
 <div class="qcm">
-  <p class="question">Que donnerait la formule&nbsp;?</p>
+  <p class="question">Que trouve-t-on avec la formule&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Douze réponses ne prouvent pas que tous les clients sont satisfaits. La condition $n(1-\hat p)\geq10$ n&#x27;est pas remplie&nbsp;: on n&#x27;utilise pas la formule."><span>Une marge nulle, donc <span class="m">[1\,;\,1]</span>&nbsp;: un résultat absurde</span></button>
-    <button type="button" data-v="non" data-r="Essayez&nbsp;: $\hat p(1-\hat p)=1\times0=0\text{.}$ L&#x27;erreur-type est nulle."><span>Un intervalle très large, car <span class="m">n</span> est petit</span></button>
-    <button type="button" data-v="non" data-r="Le niveau de confiance n&#x27;est pas une borne."><span><span class="m">[0{,}95\,;\,1]\text{,}</span> car le niveau est de 95&nbsp;%</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Douze réponses ne prouvent pas que tous les clients sont satisfaits. Ici, il y a 0 échec&nbsp;: la condition $n(1-\hat p)\geq10$ est fausse, donc il ne faut pas utiliser la formule."><span>La marge est 0 et l'intervalle est <span class="m">[1\,;\,1]</span>&nbsp;: c'est absurde</span></button>
+    <button type="button" data-v="non" data-r="Faites le calcul&nbsp;: $\hat p(1-\hat p)=1\times0=0\text{.}$ L&#x27;erreur-type est égale à 0, donc l&#x27;intervalle n&#x27;est pas large."><span>Un intervalle très large, car <span class="m">n</span> est petit</span></button>
+    <button type="button" data-v="non" data-r="Le niveau de confiance n&#x27;est pas une borne de l&#x27;intervalle."><span><span class="m">[0{,}95\,;\,1]\text{,}</span> car le niveau est de 95&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
-<p>Dans ce cas, un logiciel peut fournir un intervalle adapté (de Wilson, ou binomial exact). Son calcul n'est pas demandé dans ce cours.</p>
+<p>Dans ce cas, un logiciel peut calculer un autre type d'intervalle (intervalle de Wilson ou intervalle binomial exact). Vous n'avez pas à le calculer dans ce cours.</p>
 </section>
 
 <section class="bloc" id="methode" data-exercices="1 (questions 1 à 4)">
 <div class="num">3 · La méthode</div>
-<h2>Quatre lignes de calcul</h2>
+<h2>Les quatre étapes</h2>
 <div class="encadre">
 <ol>
-<li>Estimer&nbsp;: <span class="m">\hat p=\frac{k}{n}\text{.}</span></li>
-<li>Vérifier&nbsp;: au moins 10 succès et 10 échecs.</li>
-<li>Erreur-type&nbsp;: <span class="m">\sqrt{\frac{\hat p(1-\hat p)}{n}}\text{,}</span> à garder en mémoire dans la calculatrice.</li>
-<li>Marge <span class="m">=z\times</span> erreur-type, puis bornes <span class="m">\hat p-</span> marge et <span class="m">\hat p+</span> marge. Conclure par une phrase.</li>
+<li>Calculer l'estimation&nbsp;: <span class="m">\hat p=\frac{k}{n}\text{.}</span></li>
+<li>Vérifier qu'il y a au moins 10 succès et au moins 10 échecs.</li>
+<li>Calculer l'erreur-type&nbsp;: <span class="m">\sqrt{\frac{\hat p(1-\hat p)}{n}}\text{.}</span> Garder toutes les décimales dans la calculatrice.</li>
+<li>Calculer la marge <span class="m">=z\times</span> erreur-type. Calculer les bornes <span class="m">\hat p-</span> marge et <span class="m">\hat p+</span> marge. Conclure par une phrase.</li>
 </ol>
 </div>
 <h3>Exemple 1 · L'application du magasin (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
 <div class="md">\hat p=\frac{96}{150}=0{,}64</div>
-<p>Conditions&nbsp;: 96 succès et 54 échecs, tous deux au moins égaux à 10.</p>
+<p>Il y a 96 succès et 54 échecs. Les deux nombres sont supérieurs à 10, donc on peut utiliser la formule.</p>
 </div>
 <div class="etape">
 <div class="md">\begin{aligned}\SE&amp;=\sqrt{\frac{0{,}64\times0{,}36}{150}}\\&amp;=\sqrt{0{,}001536}\approx0{,}0392\end{aligned}</div>
@@ -500,9 +500,9 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="qcm">
   <p class="question">Quelle est la marge d'erreur à 95&nbsp;%&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: le quantile fois l&#x27;erreur-type."><span><span class="m">1{,}96\times0{,}0392\approx0{,}077</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est l&#x27;erreur-type&nbsp;: il reste à la multiplier par 1,96."><span><span class="m">0{,}0392</span></span></button>
-    <button type="button" data-v="non" data-r="On multiplie par le quantile, pas par le niveau de confiance."><span><span class="m">0{,}95\times0{,}0392\approx0{,}037</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on multiplie le quantile par l&#x27;erreur-type."><span><span class="m">1{,}96\times0{,}0392\approx0{,}077</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est l&#x27;erreur-type. Il faut encore la multiplier par 1,96."><span><span class="m">0{,}0392</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut multiplier par le quantile, pas par le niveau de confiance."><span><span class="m">0{,}95\times0{,}0392\approx0{,}037</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -514,11 +514,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Les factures réglées en retard (à vous)</h3>
+<h3>Exemple 2 · Les factures payées en retard (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Sur 100 factures tirées au hasard, 20 ont été réglées en retard.</p>
-<div class="saisie" data-reponse="0.04" data-ok="Exact&nbsp;: $\sqrt{\frac{0{,}2\times0{,}8}{100}}=\sqrt{0{,}0016}=0{,}04\text{.}$" data-non="$\hat p=0{,}2\text{,}$ puis $\sqrt{\frac{\hat p(1-\hat p)}{n}}\text{.}$" data-aide="$\sqrt{\frac{0{,}16}{100}}\text{.}$">
+<p>Une entreprise tire 100 factures au hasard. Parmi elles, 20 ont été payées en retard.</p>
+<div class="saisie" data-reponse="0.04" data-ok="Exact&nbsp;: $\sqrt{\frac{0{,}2\times0{,}8}{100}}=\sqrt{0{,}0016}=0{,}04\text{.}$" data-non="Prenez $\hat p=0{,}2\text{,}$ puis calculez $\sqrt{\frac{\hat p(1-\hat p)}{n}}\text{.}$" data-aide="$\sqrt{\frac{0{,}16}{100}}\text{.}$">
   <p class="question">Que vaut l'erreur-type estimée&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\SE=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -532,7 +532,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.1216" data-ok="Exact&nbsp;: $0{,}2-0{,}0784=0{,}1216\text{.}$ L&#x27;intervalle est $[0{,}1216\,;\,0{,}2784]\text{.}$" data-non="Retirez la marge à $\hat p\text{.}$" data-aide="$0{,}2-0{,}0784\text{.}$">
+<div class="saisie" data-reponse="0.1216" data-ok="Exact&nbsp;: $0{,}2-0{,}0784=0{,}1216\text{.}$ L&#x27;intervalle est $[0{,}1216\,;\,0{,}2784]\text{.}$" data-non="Calculez $\hat p$ moins la marge d&#x27;erreur." data-aide="$0{,}2-0{,}0784\text{.}$">
   <p class="question">Que vaut la borne inférieure&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -548,24 +548,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · <span class="m">n=200\text{,}</span> <span class="m">\hat p=0{,}3\text{,}</span> IC à 95&nbsp;%</div>
-  <button type="button" class="ligne" data-r="Juste.">60 succès et 140 échecs&nbsp;: conditions vérifiées</button>
-  <button type="button" class="ligne" data-faux="Il manque la racine carrée&nbsp;: $\sqrt{0{,}00105}\approx0{,}0324\text{.}$"><span class="m">\SE=\frac{0{,}3\times0{,}7}{200}=0{,}00105</span></button>
+  <div class="titre">Copie A · On veut un intervalle de confiance à 95&nbsp;% avec <span class="m">n=200</span> et <span class="m">\hat p=0{,}3</span></div>
+  <button type="button" class="ligne" data-r="Juste.">Il y a 60 succès et 140 échecs&nbsp;: on peut utiliser la formule</button>
+  <button type="button" class="ligne" data-faux="On a oublié la racine carrée&nbsp;: $\sqrt{0{,}00105}\approx0{,}0324\text{.}$"><span class="m">\SE=\frac{0{,}3\times0{,}7}{200}=0{,}00105</span></button>
   <button type="button" class="ligne" data-r="Juste.">Marge&nbsp;: <span class="m">1{,}96\times\SE</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · <span class="m">n=50\text{,}</span> 4 commandes abîmées</div>
+  <div class="titre">Copie B · On vérifie <span class="m">n=50</span> commandes. Parmi elles, 4 sont abîmées.</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\hat p=\frac{4}{50}=0{,}08</span></button>
-  <button type="button" class="ligne" data-faux="La condition porte sur les succès et les échecs. Ici, 4 succès seulement&nbsp;: moins de 10."><span class="m">n=50</span> est supérieur à 30&nbsp;: la formule s'applique</button>
-  <button type="button" class="ligne" data-r="Juste.">Il faudrait un intervalle adapté, fourni par un logiciel</button>
+  <button type="button" class="ligne" data-faux="Il faut compter les succès et les échecs. Ici, il y a seulement 4 succès. Il en faut au moins 10."><span class="m">n=50</span> est supérieur à 30, donc on peut utiliser la formule</button>
+  <button type="button" class="ligne" data-r="Juste.">Il faut un autre type d'intervalle, calculé par un logiciel</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · IC à 95&nbsp;% obtenu&nbsp;: [0,31&nbsp;; 0,39]</div>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: le centre.">L'estimation est <span class="m">\hat p=0{,}35</span></button>
+  <div class="titre">Copie C · On a trouvé l'intervalle de confiance à 95&nbsp;%&nbsp;: [0,31&nbsp;; 0,39]</div>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: c&#x27;est le centre de l&#x27;intervalle.">L'estimation est <span class="m">\hat p=0{,}35</span></button>
   <button type="button" class="ligne" data-r="Juste.">La marge est de 4 points de pourcentage</button>
-  <button type="button" class="ligne" data-faux="Il serait plus &lt;strong&gt;large&lt;/strong&gt;&nbsp;: pour manquer $p$ moins souvent, il faut ratisser plus large.">L'IC à 99&nbsp;% serait plus étroit, car plus sûr</button>
+  <button type="button" class="ligne" data-faux="L&#x27;intervalle à 99&nbsp;% est plus &lt;strong&gt;large&lt;/strong&gt;. Pour contenir $p$ plus souvent, un intervalle doit être plus large.">L'intervalle à 99&nbsp;% est plus étroit, car il est plus sûr</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -574,7 +574,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="1">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Des enquêtes à dépouiller. Gardez toutes les décimales de l'erreur-type jusqu'à la fin.</p>
+<p>Calculez l'intervalle de confiance, étape par étape. Gardez toutes les décimales de l'erreur-type jusqu'à la fin.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -583,17 +583,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">\hat p\pm z\sqrt{\frac{\hat p(1-\hat p)}{n}}\text{.}</span></li>
-<li>Quantiles&nbsp;: 1,645 (90&nbsp;%), 1,96 (95&nbsp;%), 2,576 (99&nbsp;%).</li>
-<li>Conditions&nbsp;: au moins 10 succès <strong>et</strong> 10 échecs observés.</li>
-<li>Avec <span class="m">\hat p=0</span> ou <span class="m">\hat p=1\text{,}</span> la formule donne une marge nulle&nbsp;: elle ne s'applique pas.</li>
-<li>N'arrondissez qu'à la fin, et donnez la marge en <strong>points</strong> de pourcentage.</li>
+<li>L'intervalle de confiance d'une proportion est <span class="m">\hat p\pm z\sqrt{\frac{\hat p(1-\hat p)}{n}}\text{.}</span></li>
+<li>Le quantile <span class="m">z</span> est 1,645 pour 90&nbsp;%, 1,96 pour 95&nbsp;% et 2,576 pour 99&nbsp;%.</li>
+<li>Pour utiliser la formule, il faut au moins 10 succès <strong>et</strong> au moins 10 échecs.</li>
+<li>Avec <span class="m">\hat p=0</span> ou <span class="m">\hat p=1\text{,}</span> la formule donne une marge égale à 0&nbsp;: il ne faut pas l'utiliser.</li>
+<li>Arrondissez seulement à la fin. Donnez la marge en <strong>points</strong> de pourcentage.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 2</b>Exercice 1 et exercice 6 (question 1).</div>
   <div class="carte"><b>Dans le cours</b>Partie 4.3.</div>
-  <div class="carte"><b>Notion suivante</b>Choisir la taille d'un échantillon.</div>
+  <div class="carte"><b>Notion suivante</b>Combien de personnes faut-il interroger&nbsp;?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 3 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -728,7 +728,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -797,7 +797,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -882,7 +882,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1035,7 +1035,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1080,12 +1080,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1454,9 +1454,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1587,10 +1587,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2027,8 +2027,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2113,8 +2113,8 @@ function demarrerS({N = 2500, controle = () => [], autres = () => []} = {}) {
 <script>
 "use strict";
 const PAGE = "st2n2";
-const PROP = [["clients interrogés", "se déclarent satisfaits", "clients satisfaits"], ["commandes contrôlées", "sont livrées en retard", "commandes livrées en retard"], ["factures examinées", "contiennent une erreur", "factures avec une erreur"],
-  ["salariés interrogés", "télétravaillent chaque semaine", "salariés en télétravail"], ["tickets de caisse étudiés", "sont réglés par carte", "achats réglés par carte"], ["abonnés suivis", "renouvellent leur contrat", "abonnés qui renouvellent"]];
+const PROP = [["clients interrogés", "disent être satisfaits", "clients satisfaits"], ["commandes contrôlées", "sont livrées en retard", "commandes livrées en retard"], ["factures vérifiées", "contiennent une erreur", "factures avec une erreur"],
+  ["salariés interrogés", "télétravaillent chaque semaine", "salariés en télétravail"], ["tickets de caisse étudiés", "sont payés par carte", "achats payés par carte"], ["abonnés suivis", "renouvellent leur contrat", "abonnés qui renouvellent"]];
 const NIV = [[.95, 1.96, "0{,}975", 95], [.99, 2.576, "0{,}995", 99], [.9, 1.645, "0{,}95", 90]];
 
 /* ================= Animation ================= */
@@ -2123,7 +2123,7 @@ const NIV = [[.95, 1.96, "0{,}975", 95], [.99, 2.576, "0{,}995", 99], [.9, 1.645
   function dessiner() {
     const [n, P] = V, h = P / 100, k = n * h, se = Math.sqrt(h * (1 - h) / n), m = Z[q] * se, ok = Math.round(k * 1e6) / 1e6 >= 10 && Math.round((n - k) * 1e6) / 1e6 >= 10;
     icS($("#g-p"), {min: 0, max: 1, pas: .1, fmt: v => fr(v, 1), haut: 56, L: [{a: h - m, b: h + m, m: h, nom: `${fr(rond(h - m, 3), 3)} à ${fr(rond(h + m, 3), 3)}`, coul: ok ? "var(--op)" : "var(--pg)"}]});
-    $("#m-p").innerHTML = avecTypo(`Erreur-type : $${eg(se).startsWith("=") ? "" : "\\approx"}${p4(se)}$. Marge à ${N[q]} % : $${p4(Z[q])}\\times\\SE\\approx${n3(m)}$. ` + (ok ? `Conditions vérifiées : $n\\hat p=${p4(k)}$ et $n(1-\\hat p)=${p4(n - k)}$, au moins égaux à 10.` : `<span class="pg">Conditions non vérifiées : $n\\hat p=${p4(k)}$ et $n(1-\\hat p)=${p4(n - k)}$, il faut au moins 10 pour les deux. Ne pas utiliser cette formule.</span>`));
+    $("#m-p").innerHTML = avecTypo(`L'erreur-type est $${eg(se).startsWith("=") ? "" : "\\approx"}${p4(se)}$. La marge à ${N[q]} % est $${p4(Z[q])}\\times\\SE\\approx${n3(m)}$. ` + (ok ? `On peut utiliser la formule : $n\\hat p=${p4(k)}$ et $n(1-\\hat p)=${p4(n - k)}$ sont supérieurs ou égaux à 10.` : `<span class="pg">Il ne faut pas utiliser cette formule : $n\\hat p=${p4(k)}$ et $n(1-\\hat p)=${p4(n - k)}$. Les deux nombres doivent être supérieurs ou égaux à 10.</span>`));
   }
   pucesS("#p-nv", k => { q = k; dessiner(); }, 1); curseursS(["r-n", "r-h"], (...v) => { V = v; dessiner(); });
 })();
@@ -2133,25 +2133,25 @@ const deN = m => (/^[aeéè]/.test(m) ? "d'" : "de ") + m; // d'achats, de clien
 function enquete() { for (;;) { const c = choisir(PROP), n = choisir([100, 120, 150, 160, 180, 250, 300, 400, 500]), k = alea(10, /retard|erreur/.test(c[1]) ? .3 * n : n - 10), h = k / n; if (exactA(h, 3) && Math.abs(h - .5) > .02 && !(h === .75)) return {c, n, k, h, v: h * (1 - h)}; } }
 function tirerICP() {
   const {c, n, k, h, v} = enquete(), [nv, z, , pct] = choisir(NIV), se = Math.sqrt(v / n), m = z * se, a = h - m, b = h + m, z2 = z === 1.96 ? 1.645 : 1.96;
-  return {consigne: `Sur ${n} ${c[0]}, ${k} ${c[1]}. Construisez l'intervalle de confiance à ${pct} % de la proportion $p$. On donne $z_{0{,}95}=1{,}645$ ; $z_{0{,}975}=1{,}96$ ; $z_{0{,}995}=2{,}576$.`, empile: true, depart: `n=${n}\\qquad k=${k}`, brut: {val: a, calc: h - Math.sqrt(z * z * (h - h * h) / n), texte: true},
-    etapes: [pas("quelle est l'estimation ?", [`$\\hat p=\\frac{${k}}{${n}}=${p4(h)}$`, "Oui."], "La proportion observée.", [[`$\\hat p=\\frac{${n - k}}{${n}}=${p4(1 - h)}$`, "C'est la proportion contraire."], [`$\\hat p=\\frac{${n}}{${k}}${eg3(n / k)}$`, "Une proportion est inférieure à 1."]], `\\hat p=${p4(h)}`, "\\text{Estimation}"),
-      pas("la formule est-elle applicable ?", [`oui : ${k} succès et ${n - k} échecs`, "Oui : au moins 10 de chaque."], "Comptez les succès et les échecs.", [[`oui : $n=${n}$ dépasse 30`, "Ce n'est pas le bon critère pour une proportion."], [`oui : $\\hat p$ est différent de 0,5`, "Ce n'est pas une condition."]], `${k}\\geq10\\qquad ${n - k}\\geq10`, "\\text{Conditions}"),
-      pas("quelle est l'erreur-type ?", [`$\\sqrt{\\frac{${p4(h)}\\times${p4(1 - h)}}{${n}}}${eg(se)}$`, "Oui."], "$\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}$.", [[`$\\frac{${p4(h)}\\times${p4(1 - h)}}{${n}}${eg(v / n, 6)}$`, "Il manque la racine carrée."], [`$\\frac{${p4(h)}}{\\sqrt{${n}}}${eg(h / Math.sqrt(n))}$`, "L'écart-type d'une réponse est $\\sqrt{\\hat p(1-\\hat p)}$."]], `\\SE${eg(se)}`, "\\text{Erreur-type}"),
-      pas(`quel quantile pour ${pct} % de confiance ?`, [`$${p4(z)}$`, "Oui."], `Il reste ${100 - pct} % à partager entre les deux côtés.`, [...ZT.filter(x => x !== z && x !== 1.282 && x !== 2.326).map(x => [`$${p4(x)}$`, `Ce quantile correspond à ${x === 1.96 ? 95 : x === 1.645 ? 90 : 99} % de confiance.`])], `m=${p4(z)}\\times\\SE\\approx${p4(m)}`, "\\text{Marge}")],
-    final: {question: "Quel est l'intervalle (bornes arrondies au millième) ?", options: choixIC([a, b], [[h - se, h + se, "Il manque le quantile."], [h - z2 * se, h + z2 * se, "Ce n'est pas le bon quantile."], [h - m / 2, h + m / 2, "La marge s'ajoute entièrement de chaque côté."]])}, verif: `Avec un niveau de confiance de ${pct} %, la proportion ${deN(c[2])} est estimée entre ${pc(a)} et ${pc(b)}.`};
+  return {consigne: `Sur ${n} ${c[0]}, ${k} ${c[1]}. Calculez l'intervalle de confiance à ${pct} % de la proportion $p$. On donne $z_{0{,}95}=1{,}645$ ; $z_{0{,}975}=1{,}96$ ; $z_{0{,}995}=2{,}576$.`, empile: true, depart: `n=${n}\\qquad k=${k}`, brut: {val: a, calc: h - Math.sqrt(z * z * (h - h * h) / n), texte: true},
+    etapes: [pas("quelle est l'estimation ?", [`$\\hat p=\\frac{${k}}{${n}}=${p4(h)}$`, "Oui."], "L'estimation est la proportion observée : le nombre de succès divisé par $n$.", [[`$\\hat p=\\frac{${n - k}}{${n}}=${p4(1 - h)}$`, "C'est la proportion d'échecs. Il faut la proportion de succès."], [`$\\hat p=\\frac{${n}}{${k}}${eg3(n / k)}$`, "La division est à l'envers : une proportion ne dépasse jamais 1."]], `\\hat p=${p4(h)}`, "\\text{Estimation}"),
+      pas("peut-on utiliser la formule ?", [`oui : ${k} succès et ${n - k} échecs`, "Oui : il y a au moins 10 succès et au moins 10 échecs."], "Comptez les succès et les échecs.", [[`oui : $n=${n}$ est supérieur à 30`, "Pour une proportion, il faut compter les succès et les échecs."], [`oui : $\\hat p$ est différent de 0,5`, "Cela ne permet pas de savoir. Il faut compter les succès et les échecs."]], `${k}\\geq10\\qquad ${n - k}\\geq10`, "\\text{Conditions}"),
+      pas("quelle est l'erreur-type ?", [`$\\sqrt{\\frac{${p4(h)}\\times${p4(1 - h)}}{${n}}}${eg(se)}$`, "Oui."], "Utilisez la formule $\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}$.", [[`$\\frac{${p4(h)}\\times${p4(1 - h)}}{${n}}${eg(v / n, 6)}$`, "Vous avez oublié la racine carrée."], [`$\\frac{${p4(h)}}{\\sqrt{${n}}}${eg(h / Math.sqrt(n))}$`, "Il faut mettre $\\sqrt{\\hat p(1-\\hat p)}$ en haut, pas $\\hat p$."]], `\\SE${eg(se)}`, "\\text{Erreur-type}"),
+      pas(`quel quantile faut-il pour ${pct} % de confiance ?`, [`$${p4(z)}$`, "Oui."], `Il reste ${100 - pct} % en dehors de l'intervalle : la moitié à gauche et la moitié à droite.`, [...ZT.filter(x => x !== z && x !== 1.282 && x !== 2.326).map(x => [`$${p4(x)}$`, `Ce quantile est pour ${x === 1.96 ? 95 : x === 1.645 ? 90 : 99} % de confiance.`])], `m=${p4(z)}\\times\\SE\\approx${p4(m)}`, "\\text{Marge}")],
+    final: {question: "Quel est l'intervalle de confiance (bornes arrondies au millième) ?", options: choixIC([a, b], [[h - se, h + se, "Vous avez oublié de multiplier l'erreur-type par le quantile."], [h - z2 * se, h + z2 * se, "Vous n'avez pas utilisé le bon quantile."], [h - m / 2, h + m / 2, "Vous avez utilisé la moitié de la marge. Il faut enlever et ajouter toute la marge."]])}, verif: `Avec un niveau de confiance de ${pct} %, on estime que la proportion ${deN(c[2])} est entre ${pc(a)} et ${pc(b)}.`};
 }
 guide(tirerICP, "l'exercice 1 de la feuille 2");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {n, k, h, v} = enquete(), se = Math.sqrt(v / n); return qNum({enonce: `Sur ${n} personnes, ${k} répondent « oui ». Que vaut l'erreur-type estimée de $\\hat p$ ?`, juste: se, calcul: Math.sqrt(k * (n - k) / n) / n, faux: [[v / n, "Il manque la racine carrée."], [Math.sqrt(v), "Il faut diviser par $\\sqrt n$."], [1.96 * se, "C'est la marge à 95 %."]], corr: `<p>$\\hat p=${p4(h)}$ et $\\sqrt{\\frac{${p4(h)}\\times${p4(1 - h)}}{${n}}}${eg(se)}$.</p>`}); },
-  () => { const se = alea(8, 40) / 1000, [nv, z, , pct] = choisir(NIV); return qNum({enonce: `L'erreur-type estimée vaut ${fr(se)}. Quelle est la marge d'erreur à ${pct} % ? On donne $z_{0{,}95}=1{,}645$, $z_{0{,}975}=1{,}96$ et $z_{0{,}995}=2{,}576$.`, juste: z * se, calcul: se * zq(+(.5 + nv / 2).toFixed(3)), faux: [[se, "Il faut multiplier par le quantile."], [nv * se, "On multiplie par le quantile, pas par le niveau."], [(z === 1.96 ? 2.576 : 1.96) * se, "Ce n'est pas le quantile de ce niveau."]], corr: `<p>$${p4(z)}\\times${p4(se)}${eg(z * se)}$.</p>`}); },
-  () => { const {c, n, k, h, v} = enquete(), se = Math.sqrt(v / n), m = 1.96 * se; return qIC({enonce: `Sur ${n} ${c[0]}, ${k} ${c[1]}. Quel est l'intervalle de confiance à 95 % (bornes arrondies au millième) ? On donne $z_{0{,}95}=1{,}645$, $z_{0{,}975}=1{,}96$ et $z_{0{,}995}=2{,}576$.`, juste: [h - m, h + m], calcul: [h - 1.96 * Math.sqrt(k * (n - k) / n) / n, h + 1.96 * Math.sqrt(k * (n - k) / n) / n], faux: [[h - se, h + se, "Il manque le quantile 1,96."], [h - 1.645 * se, h + 1.645 * se, "1,645 donne un intervalle à 90 %."], [h - 2.576 * se, h + 2.576 * se, "2,576 donne un intervalle à 99 %."]], corr: `<p>$\\hat p=${p4(h)}$, $\\SE${eg(se)}$, marge $\\approx${p4(m)}$.</p>`}); },
-  () => { const n = choisir([40, 60, 80, 120]), k = alea(2, 8), e = Math.random() < .5; return qTexte(`Sur ${n} personnes, ${e ? n - k : k} répondent « oui ». Peut-on utiliser l'intervalle $\\hat p\\pm z\\,\\SE$ ?`, `non, car il y a seulement ${k} réponses « ${e ? "non" : "oui"} »`, [[`oui, car l'échantillon compte ${n} personnes`, "Le critère porte sur les succès et les échecs."], ["oui, car on peut toujours calculer l'erreur-type", "Le calcul est possible, mais l'approximation est mauvaise."], ["non, car il faut au moins 1000 personnes", "Il n'existe pas de telle règle."]], "<p>Il faut au moins 10 succès et 10 échecs.</p>"); },
-  () => { const n = alea(8, 25); return qTexte(`${n} clients sur ${n} sont satisfaits. La formule donne l'intervalle $[1\\,;\\,1]$. Que faut-il en penser ?`, "la formule ne s'applique pas : aucun échec n'est observé", [["tous les clients de la population sont donc satisfaits", `${n} réponses ne suffisent pas à le prouver.`], ["l'intervalle est exact, puisque la marge d'erreur est nulle", "Une marge nulle avec si peu de réponses est absurde."], ["il faut remplacer 1,96 par 2,576 pour élargir l'intervalle", "L'erreur-type est nulle : la marge le resterait."]], "<p>La condition $n(1-\\hat p)\\geq10$ n'est pas remplie.</p>"); },
-  () => { const [nv, z, , pct] = choisir(NIV); return qNum({d: 3, enonce: `Quel quantile utilise-t-on pour un intervalle de confiance bilatéral à ${pct} % ?`, juste: z, calcul: rond(zDe(.5 + nv / 2), 3), faux: [[1.645, "Ce quantile correspond à 90 %."], [1.96, "Ce quantile correspond à 95 %."], [2.576, "Ce quantile correspond à 99 %."], [nv, "Le niveau n'est pas le quantile."]].filter(f => f[0] !== z), corr: `<p>${fr((100 - pct) / 2)} % de chaque côté : $z=${p4(z)}$.</p>`}); },
-  () => { const {c} = enquete(); return qTexte("Avec les mêmes données, on passe de 95 % à 99 % de confiance. Que devient l'intervalle ?", "il s'élargit, et garde le même centre", [["il se resserre, et garde le même centre", "Un niveau plus élevé demande un quantile plus grand."], ["il garde la même largeur, mais se décale", "Le centre $\\hat p$ ne change pas, la marge si."], ["il ne change pas, car les données sont les mêmes", "Le quantile change : 2,576 au lieu de 1,96."]], "<p>Pour manquer $p$ moins souvent, l'intervalle doit être plus large.</p>"); },
-  () => { let h, m; do { h = enquete().h; m = alea(20, 60) / 1000; } while (h - m < 0 || h + m > 1); return qTexte(`On obtient $${p4(h)}\\pm${p4(m)}$ à 95 %. Comment présenter la marge d'erreur ?`, `${fr(rond(m * 100, 3))} points de pourcentage`, [[`${fr(rond(m * 100, 3))} % de la valeur estimée`, "La marge s'ajoute à la proportion : ce sont des points."], [`${fr(rond(m * 50, 3))} ${uniteV("points", m * 50)} de pourcentage`, "Le nombre écrit après $\\pm$ est la marge entière."], ["5 points de pourcentage", "5 % est le complément du niveau de confiance."]], `<p>L'intervalle va de ${pc(h - m, 2)} à ${pc(h + m, 2)}.</p>`); },
+  () => { const {n, k, h, v} = enquete(), se = Math.sqrt(v / n); return qNum({enonce: `Sur ${n} personnes, ${k} répondent « oui ». Que vaut l'erreur-type estimée de $\\hat p$ ?`, juste: se, calcul: Math.sqrt(k * (n - k) / n) / n, faux: [[v / n, "Vous avez oublié la racine carrée."], [Math.sqrt(v), "Vous avez oublié de diviser par $\\sqrt n$."], [1.96 * se, "C'est la marge d'erreur à 95 %, pas l'erreur-type."]], corr: `<p>$\\hat p=${p4(h)}$ et $\\sqrt{\\frac{${p4(h)}\\times${p4(1 - h)}}{${n}}}${eg(se)}$.</p>`}); },
+  () => { const se = alea(8, 40) / 1000, [nv, z, , pct] = choisir(NIV); return qNum({enonce: `Dans une enquête, l'erreur-type estimée est ${fr(se)}. Quelle est la marge d'erreur à ${pct} % ? On donne $z_{0{,}95}=1{,}645$, $z_{0{,}975}=1{,}96$ et $z_{0{,}995}=2{,}576$.`, juste: z * se, calcul: se * zq(+(.5 + nv / 2).toFixed(3)), faux: [[se, "C'est l'erreur-type : il faut encore la multiplier par le quantile."], [nv * se, "Il faut multiplier par le quantile, pas par le niveau de confiance."], [(z === 1.96 ? 2.576 : 1.96) * se, "Ce n'est pas le bon quantile pour ce niveau de confiance."]], corr: `<p>$${p4(z)}\\times${p4(se)}${eg(z * se)}$.</p>`}); },
+  () => { const {c, n, k, h, v} = enquete(), se = Math.sqrt(v / n), m = 1.96 * se; return qIC({enonce: `Sur ${n} ${c[0]}, ${k} ${c[1]}. Quel est l'intervalle de confiance à 95 % (bornes arrondies au millième) ? On donne $z_{0{,}95}=1{,}645$, $z_{0{,}975}=1{,}96$ et $z_{0{,}995}=2{,}576$.`, juste: [h - m, h + m], calcul: [h - 1.96 * Math.sqrt(k * (n - k) / n) / n, h + 1.96 * Math.sqrt(k * (n - k) / n) / n], faux: [[h - se, h + se, "Vous avez oublié de multiplier l'erreur-type par 1,96."], [h - 1.645 * se, h + 1.645 * se, "1,645 donne un intervalle à 90 %."], [h - 2.576 * se, h + 2.576 * se, "2,576 donne un intervalle à 99 %."]], corr: `<p>L'estimation est $\\hat p=${p4(h)}$, l'erreur-type est $\\SE${eg(se)}$ et la marge est $\\approx${p4(m)}$.</p>`}); },
+  () => { const n = choisir([40, 60, 80, 120]), k = alea(2, 8), e = Math.random() < .5; return qTexte(`Sur ${n} personnes, ${e ? n - k : k} répondent « oui ». Peut-on utiliser la formule $\\hat p\\pm z\\,\\SE$ ?`, `non, car il y a seulement ${k} réponses « ${e ? "non" : "oui"} »`, [[`oui, car il y a ${n} personnes dans l'échantillon`, "Cela ne suffit pas : il faut compter les succès et les échecs."], ["oui, car on peut toujours calculer l'erreur-type", "On peut faire le calcul, mais le résultat n'est pas fiable."], ["non, car il faut au moins 1000 personnes", "Cette règle n'existe pas."]], "<p>Il faut au moins 10 succès et au moins 10 échecs.</p>"); },
+  () => { const n = alea(8, 25); return qTexte(`On interroge ${n} clients, et les ${n} clients sont satisfaits. La formule donne l'intervalle $[1\\,;\\,1]$. Que peut-on dire ?`, "il ne faut pas utiliser la formule, car il y a 0 échec", [["tous les clients de la population sont satisfaits", `Avec seulement ${n} réponses, on ne peut pas le prouver.`], ["l'intervalle est exact, car la marge d'erreur est égale à 0", "Une marge égale à 0 avec si peu de réponses, c'est absurde."], ["il faut remplacer 1,96 par 2,576 pour élargir l'intervalle", "L'erreur-type est égale à 0. Même avec 2,576, la marge est encore égale à 0."]], "<p>La condition $n(1-\\hat p)\\geq10$ est fausse : il faut au moins 10 échecs.</p>"); },
+  () => { const [nv, z, , pct] = choisir(NIV); return qNum({d: 3, enonce: `Quel quantile utilise-t-on pour un intervalle de confiance bilatéral à ${pct} % ?`, juste: z, calcul: rond(zDe(.5 + nv / 2), 3), faux: [[1.645, "Ce quantile est pour 90 % de confiance."], [1.96, "Ce quantile est pour 95 % de confiance."], [2.576, "Ce quantile est pour 99 % de confiance."], [nv, "C'est le niveau de confiance, pas le quantile."]].filter(f => f[0] !== z), corr: `<p>Il reste ${fr((100 - pct) / 2)} % de chaque côté, donc $z=${p4(z)}$.</p>`}); },
+  () => { const {c} = enquete(); return qTexte("Avec les mêmes données, on passe de 95 % à 99 % de confiance. Que devient l'intervalle ?", "il est plus large, avec le même centre", [["il est plus étroit, avec le même centre", "C'est le contraire : à 99 %, le quantile est plus grand, donc la marge aussi."], ["il a la même largeur, mais un autre centre", "Le centre $\\hat p$ ne change pas. C'est la marge qui change."], ["il ne change pas, car les données sont les mêmes", "Le quantile change : 2,576 au lieu de 1,96."]], "<p>Pour contenir $p$ plus souvent, l'intervalle doit être plus large.</p>"); },
+  () => { let h, m; do { h = enquete().h; m = alea(20, 60) / 1000; } while (h - m < 0 || h + m > 1); return qTexte(`On trouve l'intervalle de confiance $${p4(h)}\\pm${p4(m)}$ à 95 %. Combien vaut la marge d'erreur ?`, `${fr(rond(m * 100, 3))} points de pourcentage`, [[`${fr(rond(m * 100, 3))} % de la valeur estimée`, "On ajoute la marge à la proportion, donc on parle de points, pas de % de la proportion."], [`${fr(rond(m * 50, 3))} ${uniteV("points", m * 50)} de pourcentage`, "Il ne faut pas diviser par 2 : le nombre après $\\pm$ est toute la marge."], ["5 points de pourcentage", "5 %, c'est 100 % moins le niveau de confiance. Ce n'est pas la marge."]], `<p>L'intervalle va de ${pc(h - m, 2)} à ${pc(h + m, 2)}.</p>`); },
 ]);
 demarrerS();
 </script>

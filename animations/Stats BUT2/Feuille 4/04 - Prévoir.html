@@ -428,19 +428,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 4 · Notion 4 · environ 14 minutes, plus les exercices et le QCM</div>
   <h1>Prévoir</h1>
-  <p class="chapeau">Vous savez retirer la saison et lire la tendance. Pour prévoir, on fait le chemin inverse : on prolonge la tendance, puis on remet la saison.</p>
+  <p class="chapeau">Vous savez enlever l'effet de la saison pour voir la tendance. Pour faire une prévision, on fait l'inverse : on prolonge la tendance, puis on remet l'effet de la saison.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>L'entrepôt sera-t-il assez grand ?</h2>
-<p>Une société de livraison peut traiter 240 milliers de colis par trimestre. Pour le prochain quatrième trimestre, la tendance prolongée donne 200 milliers de colis. Le modèle est multiplicatif, et le coefficient saisonnier du T4 vaut 1,45.</p>
+<p>Une entreprise de livraison a un entrepôt. Elle peut y préparer 240 milliers de colis par trimestre, pas plus. Pour le prochain quatrième trimestre (T4), elle a prolongé la tendance et elle a trouvé 200 milliers de colis. Le modèle est multiplicatif, et le coefficient saisonnier du T4 est 1,45.</p>
 <div class="qcm">
-  <p class="question">Faut-il louer un second entrepôt pour le quatrième trimestre ?</p>
+  <p class="question">Faut-il louer un deuxième entrepôt pour le quatrième trimestre ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. La tendance ne contient pas l'effet des fêtes : il faut le remettre."><span>oui : on attend $200\times1{,}45=290$ milliers de colis</span></button>
-    <button type="button" data-v="non" data-r="200 est la tendance, sans l'effet de la saison. Un T4 la dépasse de 45 %."><span>non : on attend 200 milliers de colis, moins que 240</span></button>
-    <button type="button" data-v="non" data-r="Diviser sert à <strong>retirer</strong> la saison. Ici, la tendance est déjà sans saison."><span>non : on attend $\frac{200}{1{,}45}\approx138$ milliers de colis</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Dans la tendance, il n'y a pas l'effet des fêtes. Il faut donc remettre cet effet."><span>oui : on prévoit $200\times1{,}45=290$ milliers de colis</span></button>
+    <button type="button" data-v="non" data-r="200 est la tendance, sans l'effet de la saison. Les colis du T4 sont 45 % au-dessus de la tendance."><span>non : on prévoit 200 milliers de colis, moins que 240</span></button>
+    <button type="button" data-v="non" data-r="On divise pour <strong>enlever</strong> l'effet de la saison. Mais dans la tendance, il n'y a déjà plus cet effet."><span>non : on prévoit $\frac{200}{1{,}45}\approx138$ milliers de colis</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,29 +448,29 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Prolonger, puis remettre la saison</h2>
-<p>Voici les entrées d'une patinoire pendant trois ans, en milliers. Le modèle est multiplicatif. La droite en pointillés est la tendance, $T_t=3t+64$, calculée sur les valeurs CVS et arrondie à l'unité. Les coefficients des trimestres T1 à T4 sont 1,25 ; 0,85 ; 0,60 et 1,30. Choisissez combien de trimestres prévoir, avec ou sans la saison.</p>
+<h2>Prolonger la tendance, puis remettre l'effet de la saison</h2>
+<p>Voici le nombre d'entrées d'une patinoire à chaque trimestre, en milliers, pendant trois ans. Le modèle est multiplicatif. Les coefficients des trimestres T1 à T4 sont 1,25 ; 0,85 ; 0,60 et 1,30. La droite en pointillés est la tendance $T_t=3t+64$. On l'a calculée avec les valeurs CVS, puis on a arrondi à l'unité. Le curseur choisit combien de trimestres on veut prévoir. Les boutons enlèvent ou remettent l'effet de la saison.</p>
 <div class="scene">
 <div class="puces" id="p-s"><button type="button">sans la saison</button><button type="button">avec la saison</button></div>
 <svg class="graphe" id="g-v" role="img" aria-label="Entrées observées en bleu, tendance en pointillés, prévisions en jaune"></svg>
 <div class="mesure" id="m-v" aria-live="polite"></div>
-<div class="curseur"><label for="r-n">Horizon</label><input id="r-n" type="range" min="0" max="8" step="1" value="1"><b id="v-r-n"></b></div>
+<div class="curseur"><label for="r-n">Prévoir</label><input id="r-n" type="range" min="0" max="8" step="1" value="1"><b id="v-r-n"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Prévoyez toute l'année 4 (horizon 4), sans la saison, puis avec. Qu'est-ce qui change ?</p>
+  <p class="question">Mettez le curseur sur 4 trimestres pour prévoir toute l'année 4. Regardez la prévision sans la saison, puis avec la saison. Qu'est-ce qui change ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : 430 et 429,9 milliers d'entrées au total. Mais on passe de 109 à 65,4 au T3, et de 112 à 145,6 au T4."><span>la répartition entre les trimestres : le total reste presque le même</span></button>
-    <button type="button" data-v="non" data-r="Comparez les deux totaux de l'année 4 : 430 et 429,9. Les saisons fortes et les saisons faibles se compensent."><span>le total de l'année : il augmente nettement avec la saison</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Le total est de 430, puis de 429,9 milliers d'entrées. Mais la prévision passe de 109 à 65,4 au T3, et de 112 à 145,6 au T4."><span>chaque trimestre change, mais le total reste presque le même</span></button>
+    <button type="button" data-v="non" data-r="Comparez les deux totaux de l'année 4 : 430 et 429,9. Certains trimestres sont au-dessus de la tendance et d'autres au-dessous. Le total ne change presque pas."><span>le total de l'année : il augmente beaucoup avec la saison</span></button>
     <button type="button" data-v="non" data-r="Au T3, la prévision passe de 109 à 65,4 milliers d'entrées."><span>presque rien : chaque trimestre garde la même prévision</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Tendance.</strong> C'est la droite de régression $T_t=at+b$ de la série <strong>CVS</strong>, avec $x=t$.</p>
-<p><strong>Prévision</strong> à la date $t$ : on prolonge la droite, puis on remet la saison.</p>
+<p><strong>Tendance.</strong> C'est la droite de régression $T_t=at+b$ calculée avec les valeurs <strong>CVS</strong>. La variable $x$ est la date $t$.</p>
+<p><strong>Prévision</strong> à la date $t$ : on prolonge la droite, puis on remet l'effet de la saison.</p>
 <div class="md">T_t\times S_t\quad\text{(modèle multiplicatif)}</div>
 <div class="md">T_t+S_t\quad\text{(modèle additif)}</div>
-<p><strong>Limites.</strong> On suppose que la tendance et les saisons ne changent pas. C'est raisonnable à un an, fragile au-delà. On refait les calculs dès que de nouvelles données arrivent.</p>
+<p><strong>Limites.</strong> On suppose que la tendance et les saisons ne vont pas changer. C'est raisonnable pour une prévision à un an. Après un an, la prévision est beaucoup moins sûre. Quand on a de nouvelles données, il faut refaire les calculs.</p>
 </div>
 </section>
 
@@ -480,28 +480,28 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="encadre">
 <ol>
 <li>Calculer la série CVS.</li>
-<li>À la calculatrice, déterminer la droite de régression de la série CVS en fonction de $t$ : $T_t=at+b$.</li>
-<li>Trouver le numéro $t$ du trimestre à prévoir : 4 fois le nombre d'années <strong>passées</strong>, plus le rang du trimestre.</li>
+<li>Avec la calculatrice, trouver la droite de régression des valeurs CVS en fonction de $t$ : $T_t=at+b$.</li>
+<li>Trouver le numéro $t$ du trimestre à prévoir : on calcule 4 fois le nombre d'années <strong>déjà passées</strong>, puis on ajoute le numéro du trimestre dans l'année (1, 2, 3 ou 4).</li>
 <li>Calculer la tendance $T_t$ à cette date.</li>
-<li><strong>Remettre la saison</strong> : multiplier par $S_t$ (multiplicatif) ou ajouter $S_t$ (additif).</li>
+<li><strong>Remettre l'effet de la saison</strong> : on multiplie par $S_t$ (modèle multiplicatif) ou on ajoute $S_t$ (modèle additif).</li>
 </ol>
 </div>
 <h3>Exemple 1 · Une agence événementielle (guidé)</h3>
-<p>Le modèle est multiplicatif. Les coefficients des trimestres T1 à T4 sont 0,80 ; 1,15 ; 0,75 et 1,30. Voici les valeurs CVS des ventes pour les deux premières années, en milliers d'euros.</p>
+<p>Une agence organise des fêtes et des salons pour des entreprises. Elle veut prévoir ses ventes. Le modèle est multiplicatif. Les coefficients des trimestres T1 à T4 sont 0,80 ; 1,15 ; 0,75 et 1,30. Voici les valeurs CVS des ventes pour les deux premières années, en milliers d'euros.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>$t$</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><th>CVS</th><td>101</td><td>103</td><td>104</td><td>108</td><td>110</td><td>110</td><td>113</td><td>115</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
-<p>À la calculatrice, on entre les dates $t$ dans la première liste et les valeurs CVS dans la seconde. On obtient :</p>
+<p>Dans la calculatrice, on met les dates $t$ dans la première liste et les valeurs CVS dans la deuxième liste. On obtient la tendance :</p>
 <div class="md">T_t=2t+99</div>
-<p>Hors effet de saison, les ventes augmentent d'environ 2 milliers d'euros par trimestre.</p>
+<p>Sans l'effet de la saison, les ventes augmentent d'environ 2 milliers d'euros par trimestre.</p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">On veut prévoir le T3 de l'année 3. Quel est son numéro $t$ ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : 8 trimestres passés, plus 3."><span>$t=4\times2+3=11$</span></button>
-    <button type="button" data-v="non" data-r="Avant l'année 3, deux années seulement sont passées."><span>$t=4\times3+3=15$</span></button>
-    <button type="button" data-v="non" data-r="C'est le T3 de l'année 1. On compte depuis le début de la série."><span>$t=3$, comme T3</span></button>
+    <button type="button" data-v="ok" data-r="Oui : il y a déjà 8 trimestres passés, et on ajoute 3."><span>$t=4\times2+3=11$</span></button>
+    <button type="button" data-v="non" data-r="Avant l'année 3, il y a seulement deux années."><span>$t=4\times3+3=15$</span></button>
+    <button type="button" data-v="non" data-r="$t=3$ est le T3 de l'année 1. Il faut compter depuis le début de la série."><span>$t=3$, comme T3</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -509,67 +509,67 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="etape">
 <div class="md">T_{11}=2\times11+99=121</div>
 <div class="qcm">
-  <p class="question">Quelles ventes prévoir pour ce trimestre ?</p>
+  <p class="question">Quelles ventes peut-on prévoir pour ce trimestre ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : le T3 se situe 25 % au-dessous de la tendance."><span>$121\times0{,}75=90{,}75$ milliers d'euros</span></button>
-    <button type="button" data-v="non" data-r="C'est la tendance. Il reste à remettre la saison."><span>$121$ milliers d'euros</span></button>
-    <button type="button" data-v="non" data-r="Diviser retire la saison. Un T3 doit se situer au-dessous de la tendance."><span>$\frac{121}{0{,}75}\approx161{,}3$ milliers d'euros</span></button>
+    <button type="button" data-v="ok" data-r="Oui : les ventes du T3 sont 25 % au-dessous de la tendance."><span>$121\times0{,}75=90{,}75$ milliers d'euros</span></button>
+    <button type="button" data-v="non" data-r="C'est la tendance. Il faut encore remettre l'effet de la saison."><span>$121$ milliers d'euros</span></button>
+    <button type="button" data-v="non" data-r="On divise pour enlever l'effet de la saison. Ici, il faut le remettre. Au T3, la prévision doit être au-dessous de la tendance."><span>$\frac{121}{0{,}75}\approx161{,}3$ milliers d'euros</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>On fait de même pour toute l'année 3.</p>
+<p>On fait le même calcul pour les quatre trimestres de l'année 3.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th>Trimestre</th><th>$T_t$</th><th>$S_t$</th><th>Prévision</th></tr></thead><tbody><tr><th>$t=9$ (T1)</th><td>117</td><td>0,80</td><td>93,60</td></tr><tr><th>$t=10$ (T2)</th><td>119</td><td>1,15</td><td>136,85</td></tr><tr><th>$t=11$ (T3)</th><td>121</td><td>0,75</td><td>90,75</td></tr><tr><th>$t=12$ (T4)</th><td>123</td><td>1,30</td><td>159,90</td></tr><tr><th>Total</th><td></td><td></td><td class="marge">481,10</td></tr></tbody></table></div>
 </div>
 <div class="etape">
-<p>À quoi sert cette prévision ? Les coûts variables représentent 30 % des ventes. Les charges fixes sont de 80 milliers d'euros par trimestre.</p>
+<p>Avec cette prévision, l'agence peut calculer si elle va gagner ou perdre de l'argent. Les coûts variables sont égaux à 30 % des ventes. Les charges fixes sont de 80 milliers d'euros par trimestre.</p>
 <div class="qcm">
-  <p class="question">Quel résultat prévoir pour le T3, en milliers d'euros ?</p>
+  <p class="question">Quel résultat l'agence peut-elle prévoir pour le T3, en milliers d'euros ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : l'agence garde 70 % de ses ventes, puis paie ses charges fixes. Il faut garder assez de trésorerie pour passer ce trimestre."><span>$0{,}70\times90{,}75-80\approx-16{,}5$ : une perte</span></button>
-    <button type="button" data-v="non" data-r="Vous répartissez les ventes de l'année à parts égales. Le T3 est un trimestre faible."><span>$0{,}70\times\frac{481{,}1}4-80\approx4{,}2$ : un bénéfice</span></button>
-    <button type="button" data-v="non" data-r="30 %, c'est la part des coûts variables. L'agence garde les 70 % restants."><span>$0{,}30\times90{,}75-80\approx-52{,}8$ : une perte</span></button>
+    <button type="button" data-v="ok" data-r="Oui : l'agence garde 70 % de ses ventes, puis paie ses charges fixes. Elle doit garder assez d'argent pour payer ses factures pendant ce trimestre."><span>$0{,}70\times90{,}75-80\approx-16{,}5$ : une perte</span></button>
+    <button type="button" data-v="non" data-r="Dans ce calcul, les quatre trimestres ont les mêmes ventes. Mais le T3 est un trimestre faible."><span>$0{,}70\times\frac{481{,}1}4-80\approx4{,}2$ : un bénéfice</span></button>
+    <button type="button" data-v="non" data-r="Les coûts variables sont égaux à 30 % des ventes. L'agence garde donc 70 % des ventes."><span>$0{,}30\times90{,}75-80\approx-52{,}8$ : une perte</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Sur l'année entière, le résultat prévu est positif : $0{,}70\times481{,}1-4\times80\approx16{,}8$ milliers d'euros. Une année bénéficiaire peut donc contenir des trimestres en perte. Seule la prévision <strong>par trimestre</strong> le montre.</p>
+<p>Pour toute l'année, le résultat prévu est positif : $0{,}70\times481{,}1-4\times80\approx16{,}8$ milliers d'euros. L'agence gagne donc de l'argent sur l'année, mais elle peut en perdre pendant un trimestre. Pour le voir, il faut une prévision <strong>par trimestre</strong>.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Un cinéma (à vous)</h3>
-<p>Le modèle est additif, avec trois années de données. La tendance est $T_t=1{,}5t+60$, en milliers d'entrées. Les coefficients des trimestres T1 à T4 sont $10$ ; $-8$ ; $-14$ et $12$ milliers d'entrées.</p>
+<p>Un cinéma note son nombre d'entrées à chaque trimestre pendant trois ans. Le modèle est additif. La tendance est $T_t=1{,}5t+60$, en milliers d'entrées. Les coefficients des trimestres T1 à T4 sont $10$ ; $-8$ ; $-14$ et $12$ milliers d'entrées.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="14" data-ok="Exact : $4\times3+2=14$." data-non="Trois années sont passées, soit 12 trimestres." data-aide="12 trimestres passés, puis le deuxième de l'année 4.">
+<div class="saisie" data-reponse="14" data-ok="Exact : $4\times3+2=14$." data-non="Il y a déjà trois années passées, donc 12 trimestres." data-aide="Il y a 12 trimestres passés. On ajoute 2 pour le deuxième trimestre de l'année 4.">
   <p class="question">Quel est le numéro $t$ du T2 de l'année 4 ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="73" data-ok="Exact : $T_{14}=1{,}5\times14+60=81$, puis $81+(-8)=73$ milliers d'entrées." data-non="Calculez la tendance pour $t=14$, puis ajoutez le coefficient du T2, avec son signe." data-aide="La tendance vaut $1{,}5\times14+60=81$. Le coefficient du T2 est $-8$.">
-  <p class="question">Combien d'entrées prévoir pour ce trimestre, en milliers ?</p>
+<div class="saisie" data-reponse="73" data-ok="Exact : $T_{14}=1{,}5\times14+60=81$, puis $81+(-8)=73$ milliers d'entrées." data-non="Calculez la tendance pour $t=14$, puis ajoutez le coefficient du T2, avec son signe." data-aide="La tendance est $1{,}5\times14+60=81$. Le coefficient du T2 est $-8$.">
+  <p class="question">Combien d'entrées peut-on prévoir pour ce trimestre, en milliers ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="84" data-ok="Exact : $76-(-8)=84$ milliers d'entrées." data-non="Modèle additif : valeur observée moins coefficient, avec son signe." data-aide="$76-(-8)=76+8$.">
-  <p class="question">Le trimestre arrive : le cinéma fait en réalité 76 milliers d'entrées. Quelle est la valeur CVS, en milliers ?</p>
+<div class="saisie" data-reponse="84" data-ok="Exact : $76-(-8)=84$ milliers d'entrées." data-non="Le modèle est additif : calculez la valeur observée moins le coefficient, avec son signe." data-aide="Calculez $76-(-8)=76+8$.">
+  <p class="question">Le trimestre est maintenant fini. En réalité, le cinéma a fait 76 milliers d'entrées. Quelle est la valeur CVS, en milliers ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Est-ce un bon trimestre ?</p>
+  <p class="question">Est-ce un bon trimestre pour le cinéma ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. On trouve le même écart en comparant à la prévision : $76-73=3$."><span>oui : la valeur CVS, 84, dépasse la tendance, 81</span></button>
-    <button type="button" data-v="non" data-r="Vous comparez une valeur avec saison (76) et une valeur sans saison (81)."><span>non : 76 milliers d'entrées, c'est moins que la tendance, 81</span></button>
-    <button type="button" data-v="non" data-r="Un T2 est toujours faible : cela ne dit rien de l'activité."><span>non : un T2 se situe toujours au-dessous de la tendance</span></button>
+    <button type="button" data-v="ok" data-r="Oui. On trouve la même différence si on compare la vraie valeur à la prévision : $76-73=3$."><span>oui : la valeur CVS (84) est plus grande que la tendance (81)</span></button>
+    <button type="button" data-v="non" data-r="Dans 76, il y a l'effet de la saison. Dans 81, il n'y a pas cet effet. On ne peut pas comparer ces deux nombres."><span>non : 76 milliers d'entrées, c'est moins que la tendance (81)</span></button>
+    <button type="button" data-v="non" data-r="Le T2 est toujours faible. Il faut enlever cet effet pour juger l'activité."><span>non : le T2 est toujours au-dessous de la tendance</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -584,25 +584,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Modèle multiplicatif, deux années de données, $T_t=4t+150$. Le coefficient du T3 est 0,80. On prévoit le T3 de l'année 3.</div>
-  <button type="button" class="ligne" data-r="Juste : deux années sont passées.">Numéro du trimestre : $t=4\times2+3=11$</button>
-  <button type="button" class="ligne" data-r="Juste.">Tendance : $T_{11}=4\times11+150=194$</button>
-  <button type="button" class="ligne" data-faux="La saison n'est pas remise. La prévision est $194\times0{,}80=155{,}2$.">La prévision est donc 194</button>
-  <button type="button" class="ligne" data-r="Juste : son coefficient est inférieur à 1.">Un T3 se situe 20 % au-dessous de la tendance</button>
+  <div class="titre">Copie A · On a deux années de données. Le modèle est multiplicatif, la tendance est $T_t=4t+150$ et le coefficient du T3 est 0,80. On prévoit le T3 de l'année 3.</div>
+  <button type="button" class="ligne" data-r="Juste : il y a déjà deux années passées.">Le numéro du trimestre est $t=4\times2+3=11$</button>
+  <button type="button" class="ligne" data-r="Juste.">La tendance est $T_{11}=4\times11+150=194$</button>
+  <button type="button" class="ligne" data-faux="Il faut encore remettre l'effet de la saison. La prévision est $194\times0{,}80=155{,}2$.">La prévision est donc 194</button>
+  <button type="button" class="ligne" data-r="Juste : le coefficient du T3 est 0,80.">Les ventes du T3 sont 20 % au-dessous de la tendance</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Modèle additif, trois années de données. Le coefficient du T2 est $-6$. On prévoit le T2 de l'année 4.</div>
-  <button type="button" class="ligne" data-faux="Avant l'année 4, trois années seulement sont passées : $t=4\times3+2=14$.">Le T2 de l'année 4 a pour numéro $t=4\times4+2=18$</button>
+  <div class="titre">Copie B · On a trois années de données et le modèle est additif. Le coefficient du T2 est $-6$. On prévoit le T2 de l'année 4.</div>
+  <button type="button" class="ligne" data-faux="Avant l'année 4, il y a seulement trois années : $t=4\times3+2=14$.">Le numéro du T2 de l'année 4 est $t=4\times4+2=18$</button>
   <button type="button" class="ligne" data-r="Juste : $3\times4=12$.">Les données vont de $t=1$ à $t=12$</button>
-  <button type="button" class="ligne" data-r="Juste : le coefficient est négatif.">Pour prévoir un T2, on retire 6 à la tendance</button>
+  <button type="button" class="ligne" data-r="Juste : le coefficient est négatif.">Pour prévoir un T2, on soustrait 6 à la tendance</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Modèle multiplicatif. Ventes d'une année : 60, 90, 110, 140. Coefficients : 0,60 ; 0,90 ; 1,10 ; 1,40.</div>
+  <div class="titre">Copie C · Le modèle est multiplicatif. Les ventes des quatre trimestres d'une année sont 60, 90, 110 et 140. Les coefficients sont 0,60 ; 0,90 ; 1,10 et 1,40.</div>
   <button type="button" class="ligne" data-r="Juste : $\frac{60}{0{,}60}=\frac{90}{0{,}90}=\frac{110}{1{,}10}=\frac{140}{1{,}40}=100$.">Les quatre valeurs CVS sont égales à 100</button>
-  <button type="button" class="ligne" data-faux="Cette droite mélange la tendance et la saison. Les ventes montent parce que les coefficients montent. On calcule la droite sur les valeurs CVS : elle est horizontale.">La droite de régression des ventes observées monte de 26 par trimestre : l'activité progresse</button>
-  <button type="button" class="ligne" data-r="Juste : la tendance est stable, à 100. On remet la saison.">Pour le T1 suivant, on prévoit $100\times0{,}60=60$</button>
+  <button type="button" class="ligne" data-faux="Dans les ventes observées, il y a encore l'effet de la saison. Ici, les ventes augmentent seulement à cause de cet effet. Il faut calculer la droite avec les valeurs CVS. Elles sont toutes égales : la droite est horizontale.">La droite de régression des ventes observées monte de 26 par trimestre, donc l'activité augmente</button>
+  <button type="button" class="ligne" data-r="Juste : la tendance reste à 100. Puis on remet l'effet de la saison.">Pour le T1 suivant, on prévoit $100\times0{,}60=60$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -611,16 +611,16 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="5 (questions 4 et 5), 6 (questions 5 et 6) et 7">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Deux types d'exercices : faire une prévision, ou juger un trimestre une fois sa valeur connue.</p>
+<p>Il y a deux types d'exercices. Dans le premier, il faut faire une prévision. Dans le deuxième, le trimestre est fini, on connaît sa valeur, et il faut dire si c'est un bon trimestre.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
 <section class="bloc" id="plusloin" data-exercices="8">
 <div class="num">Pour aller plus loin · facultatif</div>
-<h2>Quel modèle prévoit le mieux ?</h2>
-<p>Un magasin de bricolage a prévu ses ventes avec les deux modèles, en milliers d'euros. L'année est finie : on connaît les ventes réelles. Pour comparer, on calcule l'<strong>erreur relative</strong> de chaque prévision, sans tenir compte du sens de l'erreur.</p>
+<h2>Quel modèle donne les meilleures prévisions ?</h2>
+<p>Un magasin de bricolage a prévu ses ventes avec les deux modèles, en milliers d'euros. L'année est maintenant finie, et on connaît les vraies ventes. Pour comparer les deux modèles, on calcule l'<strong>erreur relative</strong> de chaque prévision. Cette erreur est toujours positive, même si la prévision était trop basse.</p>
 <div class="md">\frac{|\text{prévision}-\text{valeur réelle}|}{\text{valeur réelle}}</div>
-<p>Choisissez un trimestre.</p>
+<p>Choisissez un trimestre pour voir les deux erreurs.</p>
 <div class="scene">
 <div class="puces" id="p-t"><button type="button">T1</button><button type="button">T2</button><button type="button">T3</button><button type="button">T4</button></div>
 <svg class="graphe" id="g-e" role="img" aria-label="Ventes réelles et prévisions des deux modèles, par trimestre"></svg>
@@ -628,13 +628,13 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <p>On fait ensuite la moyenne des quatre erreurs.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th>Erreur</th><th>Additif</th><th>Multiplicatif</th></tr></thead><tbody><tr><th>T1</th><td>10 %</td><td>2 %</td></tr><tr><th>T2</th><td>2,5 %</td><td>5 %</td></tr><tr><th>T3</th><td>5 %</td><td>5 %</td></tr><tr><th>T4</th><td>20 %</td><td>4 %</td></tr><tr><th>Moyenne</th><td class="marge">≈&nbsp;9,4 %</td><td class="marge">4 %</td></tr></tbody></table></div>
-<p>On garde le modèle multiplicatif : ses prévisions s'écartent des ventes réelles de 4 % en moyenne.</p>
+<p>On choisit le modèle multiplicatif : en moyenne, son erreur est seulement de 4 %.</p>
 <div class="qcm">
-  <p class="question">Les ventes réelles de l'année sont de 510 milliers d'euros. Chaque modèle en prévoyait 516. Pourquoi ce total ne permet-il pas de choisir ?</p>
+  <p class="question">Les vraies ventes de l'année sont de 510 milliers d'euros. Chaque modèle avait prévu un total de 516 milliers d'euros. Pourquoi ne faut-il pas regarder seulement le total pour choisir un modèle ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Dans le modèle additif, le T3 est trop bas de 10, et le T4 trop haut de 10 : dans le total, ces deux erreurs s'annulent."><span>dans un total, les erreurs trop hautes et trop basses se compensent</span></button>
-    <button type="button" data-v="non" data-r="Au T4, l'erreur est de 20 % avec le modèle additif, et de 4 % avec le modèle multiplicatif."><span>les deux modèles se trompent autant l'un que l'autre à chaque trimestre</span></button>
-    <button type="button" data-v="non" data-r="516 au lieu de 510, c'est seulement 1,2 % d'erreur. Le total est bien prévu, mais il cache les trimestres."><span>les deux totaux prévus sont trop éloignés des ventes réelles de l'année</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec le modèle additif, la prévision du T3 est trop basse de 10 et celle du T4 est trop haute de 10. Dans le total, on ne voit plus ces deux erreurs."><span>dans un total, une prévision trop haute peut annuler une prévision trop basse</span></button>
+    <button type="button" data-v="non" data-r="Au T4, l'erreur est de 20 % avec le modèle additif, et de 4 % avec le modèle multiplicatif."><span>à chaque trimestre, les deux modèles font une erreur de la même taille</span></button>
+    <button type="button" data-v="non" data-r="516 au lieu de 510, c'est seulement 1,2 % d'erreur. Le total est bien prévu, mais il ne montre pas les erreurs de chaque trimestre."><span>les deux totaux prévus sont trop loin des vraies ventes de l'année</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -645,18 +645,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>La tendance est la droite de régression des valeurs CVS, jamais celle des valeurs observées.</li>
-<li>Numéro du trimestre : 4 fois le nombre d'années passées, plus le rang du trimestre.</li>
-<li>Prévision : $T_t\times S_t$ (multiplicatif) ou $T_t+S_t$ (additif). On n'oublie pas de remettre la saison.</li>
-<li>La saison change peu le total de l'année, mais beaucoup chaque trimestre : stock, trésorerie, résultat.</li>
-<li>Pour juger un trimestre, on compare sa valeur CVS à la tendance.</li>
-<li>Une prévision suppose que rien ne change : elle est raisonnable à un an, fragile au-delà.</li>
+<li>La tendance est la droite de régression des valeurs CVS. Il ne faut pas utiliser les valeurs observées.</li>
+<li>Le numéro $t$ d'un trimestre est 4 fois le nombre d'années déjà passées, plus le numéro du trimestre dans l'année.</li>
+<li>La prévision est $T_t\times S_t$ (modèle multiplicatif) ou $T_t+S_t$ (modèle additif). N'oubliez pas de remettre l'effet de la saison.</li>
+<li>L'effet de la saison change peu le total de l'année, mais il change beaucoup chaque trimestre. C'est important pour prévoir les stocks, l'argent disponible et le résultat.</li>
+<li>Pour savoir si un trimestre est bon, on compare sa valeur CVS à la tendance.</li>
+<li>Quand on fait une prévision, on suppose que rien ne va changer. C'est raisonnable pour un an. Après un an, la prévision est beaucoup moins sûre.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 4</b>Exercice 5 (questions 4 et 5), exercice 6 (questions 5 et 6) et exercice 7. Pour aller plus loin : exercice 8.</div>
   <div class="carte"><b>Dans le cours</b>Partie IV.4.</div>
-  <div class="carte"><b>Notion suivante</b>La feuille 4 est terminée. La feuille 5 change de question : que dire de toute une population quand on n'a interrogé qu'un échantillon ?</div>
+  <div class="carte"><b>Notion suivante</b>La feuille 4 est terminée. Dans la feuille 5, on étudie une autre question : on interroge seulement un échantillon, que peut-on dire de toute la population ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -791,7 +791,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -860,7 +860,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -945,7 +945,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1098,7 +1098,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1143,12 +1143,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1517,9 +1517,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1650,10 +1650,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2090,8 +2090,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2386,7 +2386,7 @@ const PATIN = [84, 60, 44, 98, 98, 70, 51, 115, 114, 79, 58, 130], SP = [1.25, .
     PATIN.slice(1).forEach((y, i) => R.segment(i + 1, PATIN[i], i + 2, y, {couleur: "var(--op)", epaisseur: 2, tirets: "none"})); PATIN.forEach((y, i) => R.point(i + 1, y, {couleur: "var(--op)", r: 4.5}));
     P.forEach(([t, v], i) => { const [a, b] = i ? P[i - 1] : [12, PATIN[11]]; if (k) R.segment(a, b, t, v, {couleur: "var(--inc)", epaisseur: 2}); }); P.forEach(([t, v]) => R.point(t, v, {creux: true, r: 5}));
     const t = 12 + n, q = (t - 1) % 4, an = Math.floor((t - 1) / 4) + 1, total = somme(P.slice(0, 4).map(p => p[1]));
-    $("#m-v").innerHTML = avecTypo(n ? `Dernière date prévue : $t=${t}$, le T${q + 1} de l'année ${an}. Tendance : $T_{${t}}=3\\times${t}+64=${TP(t)}$. ${k ? `Prévision : $${TP(t)}\\times${p4(SP[q])}${eg1(TP(t) * SP[q])}$ milliers d'entrées.` : "Sans la saison, on s'arrête à cette valeur."}${n >= 4 ? ` Total prévu pour l'année 4 : <strong>${fr(rond(total, 1), 1)}</strong> milliers d'entrées.` : ""}${n > 4 ? " <strong>Prudence</strong> : au-delà d'un an, la tendance peut changer." : ""}` : "Avancez le curseur pour prévoir le premier trimestre de l'année 4.");
+    $("#m-v").innerHTML = avecTypo(n ? `La dernière date prévue est $t=${t}$ : c'est le T${q + 1} de l'année ${an}. La tendance est $T_{${t}}=3\\times${t}+64=${TP(t)}$. ${k ? `La prévision est $${TP(t)}\\times${p4(SP[q])}${eg1(TP(t) * SP[q])}$ milliers d'entrées.` : "Sans l'effet de la saison, la prévision est égale à la tendance."}${n >= 4 ? ` Pour toute l'année 4, on prévoit <strong>${fr(rond(total, 1), 1)}</strong> milliers d'entrées.` : ""}${n > 4 ? " <strong>Attention</strong> : après un an, la tendance peut changer." : ""}` : "Déplacez le curseur vers la droite pour prévoir le premier trimestre de l'année 4.");
   }, {"r-n": n => n + " trim."});
 })();
 
@@ -2400,49 +2400,49 @@ const BRICO = {reel: [100, 160, 200, 50], add: [110, 156, 190, 60], mul: [102, 1
     TR.forEach((t, i) => { L.forEach(([, V, c, o], j) => { const h = haut * V[i] / 210, X = pasX * (i + .5) + (j - 1) * l * 1.08; add("rect", {x: X - l / 2, y: base - h, width: l, height: h, fill: c, opacity: o}); add("text", {x: X, y: base - h - 4, "text-anchor": "middle", class: "graduation", style: `fill:var(--texte);font-size:${W < 420 ? 10.5 : 12}px`}, V[i]); }); add("text", {x: pasX * (i + .5), y: base + 18, "text-anchor": "middle", class: "etiquette", fill: "var(--texte)"}, t); });
     add("line", {x1: 0, y1: base, x2: W, y2: base, stroke: "var(--doux)", "stroke-width": 1.5});
     const v = BRICO.reel[k], a = BRICO.add[k], m = BRICO.mul[k], f = p => `$\\frac{|${p}-${v}|}{${v}}=\\frac{${Math.abs(p - v)}}{${v}}=${pcT(errR(p, v))}$`, ea = errR(a, v), em = errR(m, v);
-    $("#m-e").innerHTML = avecTypo(`Erreur du modèle additif : ${f(a)}. Erreur du modèle multiplicatif : ${f(m)}. ${Math.abs(ea - em) < 1e-9 ? "Au T3, les deux modèles se trompent autant, mais dans des sens opposés." : `Au ${TR[k]}, le modèle ${ea < em ? "additif" : "multiplicatif"} est le plus proche.`}`);
+    $("#m-e").innerHTML = avecTypo(`L'erreur du modèle additif est ${f(a)}. L'erreur du modèle multiplicatif est ${f(m)}. ${Math.abs(ea - em) < 1e-9 ? "Au T3, les deux erreurs sont égales, mais une prévision est trop basse et l'autre est trop haute." : `Au ${TR[k]}, le modèle ${ea < em ? "additif" : "multiplicatif"} est le plus proche de la vraie valeur.`}`);
   };
   pucesS("#p-t", i => { k = i; dessine(); }); redessiner(dessine);
 })();
 
 /* ================= Générateur ================= */
-const MUL = [["Un transporteur compte ses livraisons, en milliers.", [.95, .85, .9, 1.3], " milliers de livraisons"], ["Un fabricant de cartables relève ses ventes, en milliers d'euros.", [.6, 1.2, 1.65, .55], " milliers d'euros"], ["Un producteur de miel relève ses ventes, en milliers d'euros.", [.85, .75, 1.15, 1.25], " milliers d'euros"], ["Une blanchisserie d'hôtels pèse le linge lavé, en tonnes.", [.75, 1.1, 1.35, .8], " tonnes"]].map(([nom, P, u]) => ({add: false, nom, P, u}));
-const ADD = [["Une médiathèque compte ses prêts, en centaines.", [14, -6, -20, 12], " centaines de prêts"], ["Une ville relève sa consommation d'eau, en milliers de m³.", [-12, 6, 22, -16], " milliers de m³"], ["Un centre de formation compte ses stagiaires.", [8, 10, -26, 8], " stagiaires"], ["Un journal local compte ses nouveaux abonnés.", [9, -4, -14, 9], " abonnés"]].map(([nom, P, u]) => ({add: true, nom, P, u}));
+const MUL = [["Une entreprise de transport compte ses livraisons, en milliers.", [.95, .85, .9, 1.3], " milliers de livraisons"], ["Une entreprise fabrique des cartables et note ses ventes, en milliers d'euros.", [.6, 1.2, 1.65, .55], " milliers d'euros"], ["Une entreprise vend du miel et note ses ventes, en milliers d'euros.", [.85, .75, 1.15, 1.25], " milliers d'euros"], ["Une entreprise lave le linge de plusieurs hôtels et note le poids de linge lavé, en tonnes.", [.75, 1.1, 1.35, .8], " tonnes"]].map(([nom, P, u]) => ({add: false, nom, P, u}));
+const ADD = [["Une médiathèque compte les livres prêtés, en centaines.", [14, -6, -20, 12], " centaines de livres"], ["Une ville note sa consommation d'eau, en milliers de m³.", [-12, 6, 22, -16], " milliers de m³"], ["Un centre de formation compte ses stagiaires.", [8, 10, -26, 8], " stagiaires"], ["Un journal local compte ses nouveaux abonnés.", [9, -4, -14, 9], " abonnés"]].map(([nom, P, u]) => ({add: true, nom, P, u}));
 function tirPrev(add = Math.random() < .45) { // k années de données, on prévoit le T(q) de l'année k + 1
   const c = choisir(add ? ADD : MUL), k = choisir([2, 3]), q = alea(1, 4), a = alea(2, add ? 4 : 6), b = 10 * alea(add ? 6 : 8, add ? 12 : 18), t = 4 * k + q, T = a * t + b, S = c.P[q - 1];
   return {...c, k, q, a, b, t, T, S, prev: rond(add ? T + S : T * S, 6), tend: `T_t=${a}t+${b}`, ligneT: `${a}\\times${t}+${b}=${T}`};
 }
-const intro = Z => `Modèle ${Z.add ? "additif" : "multiplicatif"}. ${Z.nom} On a ${Z.k} années de données. La tendance est $${Z.tend}$.${tabT([["$S_t$", ...Z.P]])}`, sTeX = Z => Z.add ? `${Z.T}+${par(Z.S)}` : `${Z.T}\\times${p4(Z.S)}`;
+const intro = Z => `${Z.nom} Le modèle est ${Z.add ? "additif" : "multiplicatif"}. On a ${Z.k} années de données. La tendance est $${Z.tend}$.${tabT([["$S_t$", ...Z.P]])}`, sTeX = Z => Z.add ? `${Z.T}+${par(Z.S)}` : `${Z.T}\\times${p4(Z.S)}`;
 function tirerPrev() {
   const Z = tirPrev(), {add, P, u, k, q, a, b, t, T, S, prev} = Z, S2 = P[q % 4], ok = add ? `on ajoute le coefficient du T${q}` : `on multiplie par le coefficient du T${q}`;
-  return {consigne: `${intro(Z)}Prévoyez la valeur du T${q} de l'année ${k + 1}.`, empile: true, depart: add ? "\\text{Prévision}=T_t+S_t" : "\\text{Prévision}=T_t\\times S_t", brut: {val: prev, calc: add ? (a * (4 * (k + 1) - 4 + q) + S) + b : a * t * S + b * S},
-    etapes: [pas("quel est le numéro $t$ de ce trimestre ?", [`$t=4\\times${k}+${q}=${t}$`, "Oui."], `Avant l'année ${k + 1}, ${k} années sont passées.`, [[`$t=4\\times${k + 1}+${q}=${t + 4}$`, `Avant l'année ${k + 1}, seulement ${k} années sont passées.`], [`$t=${q}$, le rang du trimestre`, "On compte depuis le début de la série, pas depuis le début de l'année."]], `t=4\\times${k}+${q}=${t}`, "\\text{Date}"),
-      pas("que vaut la tendance à cette date ?", [`$${Z.ligneT}$`, "Oui."], `Remplacez $t$ par ${t} dans $${Z.tend}$.`, [[`$${a}\\times${t}=${a * t}$`, `Il manque l'ordonnée à l'origine, ${b}.`], [`$${a}\\times${q}+${b}=${a * q + b}$`, `Le numéro du trimestre est ${t}, pas ${q}.`]], `T_{${t}}=${Z.ligneT}`, "\\text{Tendance}"),
-      pas("comment passer de la tendance à la prévision ?", [ok, "Oui : on remet la saison."], "La tendance ne contient pas l'effet de la saison.", [[add ? `on soustrait le coefficient du T${q}` : `on divise par le coefficient du T${q}`, "C'est l'opération qui <strong>retire</strong> la saison."], ["on ne change rien : la tendance est la prévision", `Un T${q} ne se situe pas sur la tendance.`]], add ? `\\text{Prévision}=T_{${t}}+S_{${q}}` : `\\text{Prévision}=T_{${t}}\\times S_{${q}}`, "\\text{Saison}")],
-    final: {question: "Quelle est la prévision, au dixième ?", options: choixP(prev, [[add ? T - S : T / S, "Vous avez retiré la saison au lieu de la remettre."], [T, "C'est la tendance : la saison manque."], [add ? T + S2 : T * S2, `Vous avez utilisé le coefficient du T${q % 4 + 1}, pas celui du T${q}.`]], 1, u)}, verif: `$${sTeX(Z)}${eg1(prev)}$. La prévision est ${prev > T ? "au-dessus" : "au-dessous"} de la tendance : c'est normal pour un T${q}.`};
+  return {consigne: `${intro(Z)}Quelle valeur peut-on prévoir pour le T${q} de l'année ${k + 1} ?`, empile: true, depart: add ? "\\text{Prévision}=T_t+S_t" : "\\text{Prévision}=T_t\\times S_t", brut: {val: prev, calc: add ? (a * (4 * (k + 1) - 4 + q) + S) + b : a * t * S + b * S},
+    etapes: [pas("quel est le numéro $t$ de ce trimestre ?", [`$t=4\\times${k}+${q}=${t}$`, "Oui."], `Avant l'année ${k + 1}, il y a ${k} années.`, [[`$t=4\\times${k + 1}+${q}=${t + 4}$`, `Avant l'année ${k + 1}, il y a seulement ${k} années.`], [`$t=${q}$, le numéro du trimestre dans l'année`, "Il faut compter depuis le début de la série, pas depuis le début de l'année."]], `t=4\\times${k}+${q}=${t}`, "\\text{Date}"),
+      pas("quelle est la tendance à cette date ?", [`$${Z.ligneT}$`, "Oui."], `Remplacez $t$ par ${t} dans $${Z.tend}$.`, [[`$${a}\\times${t}=${a * t}$`, `Il faut encore ajouter ${b}, l'ordonnée à l'origine.`], [`$${a}\\times${q}+${b}=${a * q + b}$`, `Le numéro du trimestre est ${t}, pas ${q}.`]], `T_{${t}}=${Z.ligneT}`, "\\text{Tendance}"),
+      pas("comment passer de la tendance à la prévision ?", [ok, "Oui : on remet l'effet de la saison."], "Dans la tendance, il n'y a pas l'effet de la saison. Il faut remettre cet effet.", [[add ? `on soustrait le coefficient du T${q}` : `on divise par le coefficient du T${q}`, "On fait cette opération pour <strong>enlever</strong> l'effet de la saison."], ["on ne change rien : la tendance est la prévision", `Au T${q}, il y a un effet de la saison : la valeur n'est pas égale à la tendance.`]], add ? `\\text{Prévision}=T_{${t}}+S_{${q}}` : `\\text{Prévision}=T_{${t}}\\times S_{${q}}`, "\\text{Saison}")],
+    final: {question: "Quelle est la prévision, au dixième ?", options: choixP(prev, [[add ? T - S : T / S, "Avec ce calcul, on enlève l'effet de la saison au lieu de le remettre."], [T, "C'est la tendance. Il faut encore remettre l'effet de la saison."], [add ? T + S2 : T * S2, `C'est le calcul avec le coefficient du T${q % 4 + 1}. Il faut utiliser celui du T${q}.`]], 1, u)}, verif: `$${sTeX(Z)}${eg1(prev)}$. La prévision est ${prev > T ? "au-dessus" : "au-dessous"} de la tendance : c'est normal pour un T${q}.`};
 }
 function tirJuge() { let Z, c, y; do { Z = tirPrev(); c = Z.T + choisir([-1, 1]) * alea(3, Z.add ? 9 : 14); y = rond(Z.add ? c + Z.S : c * Z.S, 6); } while (!Number.isInteger(rond(10 * y, 6)) || Math.abs(y - Z.T) < 2); return {...Z, c, y, ev: Z.add ? c - Z.T : 100 * (c / Z.T - 1)}; }
 const cvsT = Z => Z.add ? `${nt(Z.y)}-${par(Z.S)}` : `\\frac{${nt(Z.y)}}{${p4(Z.S)}}`;
 function tirerJuge() {
   const Z = tirJuge(), {add, u, k, q, a, b, t, T, S, prev, c, y, ev} = Z, faux = add ? y + S : y * S;
-  return {consigne: `${intro(Z)}Au T${q} de l'année ${k + 1}, on observe finalement ${fr(y)}${u}. Hors effet de saison, l'activité est-elle au-dessus de la tendance ?`, empile: true, depart: `${Z.tend}`, brut: {val: ev, calc: add ? y - prev : 100 * (y / prev - 1)},
-    etapes: [pas("que vaut la tendance à cette date ?", [`$t=${t}$, donc $${Z.ligneT}$`, "Oui."], `Numéro du trimestre : ${k} années passées, plus ${q}.`, [[`$t=${t + 4}$, donc $${a}\\times${t + 4}+${b}=${a * (t + 4) + b}$`, `Avant l'année ${k + 1}, seulement ${k} années sont passées.`], [`$t=${q}$, donc $${a}\\times${q}+${b}=${a * q + b}$`, "On compte depuis le début de la série, pas depuis le début de l'année."]], `T_{${t}}=${Z.ligneT}`, "\\text{Tendance}"),
-      pas("quelle valeur comparer à cette tendance ?", [`la valeur CVS : $${cvsT(Z)}=${c}$`, "Oui : on compare deux valeurs sans effet de saison."], "La tendance ne contient pas l'effet de la saison. La valeur comparée ne doit pas le contenir non plus.", [[`la valeur observée : $${nt(y)}$`, "Elle contient l'effet de la saison, et la tendance non."], [`la valeur $${add ? `${nt(y)}+${par(S)}` : `${nt(y)}\\times${p4(S)}`}${eg1(faux)}$`, "Vous remettez la saison une seconde fois au lieu de la retirer."]], `\\text{CVS : }${cvsT(Z)}=${c}`, "\\text{Valeur corrigée}")],
-    final: {question: add ? "Quel est l'écart entre l'activité, hors effet de saison, et la tendance ?" : "De quel pourcentage l'activité, hors effet de saison, s'écarte-t-elle de la tendance ? (au dixième)", options: choixP(ev, [[add ? y - T : 100 * (y / T - 1), "Vous comparez la valeur observée à la tendance : l'effet de la saison n'est pas retiré."], [-ev, `La valeur CVS est ${c}, la tendance est ${T} : vérifiez le signe.`], add ? [c, "C'est la valeur CVS : il reste à la comparer à la tendance."] : [100 * c / T, "C'est la valeur CVS en pourcentage de la tendance : il faut retirer 100 %."]], 1, add ? u : " %")},
-    verif: `Hors effet de saison, l'activité est ${ev > 0 ? "au-dessus" : "au-dessous"} de la tendance. On trouve le même écart en comparant la valeur observée, ${fr(y)}, à la prévision, $${sTeX(Z)}${eg1(prev)}$.`};
+  return {consigne: `${intro(Z)}Au T${q} de l'année ${k + 1}, la vraie valeur est finalement ${fr(y)}${u}. Sans l'effet de la saison, l'activité est-elle au-dessus ou au-dessous de la tendance ?`, empile: true, depart: `${Z.tend}`, brut: {val: ev, calc: add ? y - prev : 100 * (y / prev - 1)},
+    etapes: [pas("quelle est la tendance à cette date ?", [`$t=${t}$, donc $${Z.ligneT}$`, "Oui."], `Pour trouver $t$, comptez les 4 trimestres de chacune des ${k} années passées, puis ajoutez ${q}.`, [[`$t=${t + 4}$, donc $${a}\\times${t + 4}+${b}=${a * (t + 4) + b}$`, `Avant l'année ${k + 1}, il y a seulement ${k} années.`], [`$t=${q}$, donc $${a}\\times${q}+${b}=${a * q + b}$`, "Il faut compter depuis le début de la série, pas depuis le début de l'année."]], `T_{${t}}=${Z.ligneT}`, "\\text{Tendance}"),
+      pas("quelle valeur faut-il comparer à cette tendance ?", [`la valeur CVS : $${cvsT(Z)}=${c}$`, "Oui : on compare deux valeurs sans l'effet de la saison."], "Dans la tendance, il n'y a pas l'effet de la saison. Il faut donc une valeur sans cet effet.", [[`la valeur observée : $${nt(y)}$`, "Dans cette valeur, il y a l'effet de la saison. Dans la tendance, il n'y a pas cet effet."], [`la valeur $${add ? `${nt(y)}+${par(S)}` : `${nt(y)}\\times${p4(S)}`}${eg1(faux)}$`, "Avec ce calcul, on ajoute l'effet de la saison une deuxième fois au lieu de l'enlever."]], `\\text{CVS : }${cvsT(Z)}=${c}`, "\\text{Valeur corrigée}")],
+    final: {question: add ? "Quel est l'écart entre la valeur CVS et la tendance ?" : "Quel est l'écart entre la valeur CVS et la tendance, en pourcentage de la tendance ? (au dixième)", options: choixP(ev, [[add ? y - T : 100 * (y / T - 1), "C'est l'écart entre la valeur observée et la tendance. Il faut d'abord enlever l'effet de la saison."], [-ev, `Le signe est faux. La valeur CVS est ${c} et la tendance est ${T}.`], add ? [c, "C'est la valeur CVS. Il faut encore soustraire la tendance."] : [100 * c / T, "C'est la valeur CVS en pourcentage de la tendance. Pour l'écart, il faut encore enlever 100 %."]], 1, add ? u : " %")},
+    verif: `Sans l'effet de la saison, l'activité est ${ev > 0 ? "au-dessus" : "au-dessous"} de la tendance. On trouve le même écart si on compare la valeur observée (${fr(y)}) à la prévision ($${sTeX(Z)}${eg1(prev)}$).`};
 }
 guide(() => Math.random() < .55 ? tirerPrev() : tirerJuge(), "les exercices 5, 6 et 7 de la feuille 4");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {k, q, t} = tirPrev(), o = ["premier", "deuxième", "troisième", "quatrième"][q - 1]; return qNum({enonce: `Une série trimestrielle commence au premier trimestre de l'année 1, avec $t=1$. Quel est le numéro du ${o} trimestre de l'année ${k + 1} ?`, juste: t, calcul: 4 * (k + 1) - (4 - q), d: 0, faux: [[t + 4, `Avant l'année ${k + 1}, seulement ${k} années sont passées.`], [k + 1 + q, "Chaque année passée compte 4 trimestres."], [t - 1, "Comptez les trimestres passés, puis ajoutez le rang du trimestre."]], corr: `<p>$4\\times${k}+${q}=${t}$.</p>`}); },
-  () => { const {a, b, t, q, T, S, prev, tend, nom, u} = tirPrev(false); return qNum({enonce: `Modèle multiplicatif. ${nom} La tendance est $${tend}$. La date $t=${t}$ est un T${q}, dont le coefficient est ${fr(S)}. Quelle est la prévision, au dixième ?`, juste: prev, calcul: a * t * S + b * S, d: 1, unite: u, faux: [[T / S, "Diviser retire la saison : pour prévoir, on la remet."], [T, "C'est la tendance : la saison manque."], [(a * q + b) * S, `On remplace $t$ par ${t}, pas par ${q}.`]], corr: `<p>$T_{${t}}=${a}\\times${t}+${b}=${T}$, puis $${T}\\times${p4(S)}${eg1(prev)}$.</p>`}); },
-  () => { const {a, b, t, q, T, S, prev, tend, nom, u} = tirPrev(true); return qNum({enonce: `Modèle additif. ${nom} La tendance est $${tend}$. La date $t=${t}$ est un T${q}, dont le coefficient est ${fr(S)}. Quelle est la prévision ?`, juste: prev, calcul: a * t + (b + S), d: 1, unite: u, faux: [[T - S, "On ajoute le coefficient, avec son signe. Le soustraire retire la saison."], [T, "C'est la tendance : la saison manque."], [a * q + b + S, `On remplace $t$ par ${t}, pas par ${q}.`]], corr: `<p>$T_{${t}}=${a}\\times${t}+${b}=${T}$, puis $${T}+${par(S)}=${prev}$.</p>`}); },
-  () => { let v, w, F, R; do { v = 10 * alea(12, 30); w = choisir([.2, .3, .4]); F = 10 * alea(7, 13); R = rond(v * (1 - w) - F, 6); } while (Math.abs(R) < 5 || Math.abs(R) > 80 || Math.abs(v - F) < 5 || Math.abs(w * v - F) < 5); return qNum({enonce: `Les ventes prévues d'un trimestre sont de ${v} milliers d'euros. Les coûts variables représentent ${100 * w} % des ventes et les charges fixes sont de ${F} milliers d'euros par trimestre. Quel résultat prévoir ?`, juste: R, calcul: v - w * v - F, d: 1, unite: " milliers d'euros", faux: [[v - F, "Il manque les coûts variables."], [w * v - F, `${100 * w} %, c'est la part des coûts variables : l'entreprise garde le reste.`], [-R, "Le résultat est égal aux ventes moins les coûts, dans cet ordre."]], corr: `<p>$${p4(1 - w)}\\times${v}-${F}=${p4(R)}$ : ${R < 0 ? "une perte" : "un bénéfice"}.</p>`}); },
-  () => { let Z; do Z = tirJuge(); while (Z.add); const {T, S, c, y, ev, q} = Z; return qNum({enonce: `Modèle multiplicatif. Au T${q}, dont le coefficient est ${fr(S)}, une entreprise réalise ${fr(y)} milliers d'euros de ventes. La tendance était de ${T}. De combien l'activité, hors effet de saison, s'écarte-t-elle de la tendance ? (au dixième de pourcentage)`, juste: ev / 100, calcul: y / (T * S) - 1, ecrire: v => sgP(v), faux: [[y / T - 1, "Il faut d'abord retirer la saison de la valeur observée."], [-ev / 100, "Comparez la valeur CVS à la tendance : laquelle est la plus grande ?"], [y * S / T - 1, "Vous avez multiplié par le coefficient : pour retirer la saison, on divise."]], corr: `<p>Valeur CVS : $\\frac{${nt(y)}}{${p4(S)}}=${c}$. Écart : $\\frac{${c}}{${T}}-1${egP(c / T - 1)}$.</p>`}); },
-  () => { const add = Math.random() < .5, r = add ? "soustraire" : "diviser par", m = add ? "ajouter" : "multiplier par", A = [`${r} $S_t$, trouver la droite, la prolonger, ${m} $S_t$`, `${m} $S_t$, trouver la droite, la prolonger, ${r} $S_t$`, `trouver la droite, la prolonger, ${r} $S_t$, ${m} $S_t$`]; return qTexte(`Modèle ${add ? "additif" : "multiplicatif"}. On connaît les ventes observées et les coefficients. Dans quel ordre travailler pour prévoir ?`, A[0], [[A[1], "On <strong>retire</strong> d'abord la saison, et on la remet à la fin."], [A[2], "La droite se calcule sur les valeurs CVS : il faut retirer la saison avant."], [`${r} $S_t$, trouver la droite, la prolonger, puis s'arrêter`, "Il manque la dernière étape : remettre la saison."]], "<p>Valeurs CVS, droite de régression, prolongement, saison.</p>"); },
-  () => qTexte("Pourquoi calcule-t-on la droite de tendance sur les valeurs CVS, et non sur les valeurs observées ?", "l'effet des saisons fausserait la pente de la droite", [["les valeurs CVS sont plus nombreuses que les valeurs observées", "Il y a une valeur CVS pour chaque valeur observée."], ["la calculatrice refuse une série qui monte et qui descend", "Elle calcule une droite pour n'importe quelle série."], ["la prévision contiendrait deux fois l'effet de la tendance", "C'est l'effet de la saison qui pose problème, pas la tendance."]], "<p>Si la série se termine par une saison forte, la droite des valeurs observées monte trop. On retire donc la saison d'abord.</p>"),
-  () => { const [t, r] = choisir([["Un concurrent ouvre un magasin dans la même rue", "la tendance peut changer"], ["Une entreprise veut prévoir ses ventes dans cinq ans, avec trois ans de données", "la tendance a le temps de changer"], ["Un hôtel de plage ouvre une piscine couverte, qui attire des clients en hiver", "les coefficients saisonniers peuvent changer"]]); return qTexte(`${t}. Que penser des prévisions calculées avec les données passées ?`, `elles sont fragiles : ${r}`, [["elles restent sûres : la droite de régression a été bien calculée", "Un calcul juste ne garantit pas que l'avenir ressemble au passé."], ["elles restent sûres : la somme des coefficients vaut toujours 4", "Ce contrôle porte sur le calcul, pas sur l'avenir."], ["elles sont impossibles à calculer : il manque des données", "Le calcul est possible. C'est la confiance dans le résultat qui diminue."]], "<p>Une prévision suppose que la tendance et les saisons restent les mêmes. On la révise dès que la situation change.</p>"); },
+  () => { const {k, q, t} = tirPrev(), o = ["premier", "deuxième", "troisième", "quatrième"][q - 1]; return qNum({enonce: `On note les ventes d'une entreprise à chaque trimestre. Le premier trimestre de l'année 1 a le numéro $t=1$. Quel est le numéro $t$ du ${o} trimestre de l'année ${k + 1} ?`, juste: t, calcul: 4 * (k + 1) - (4 - q), d: 0, faux: [[t + 4, `Avant l'année ${k + 1}, il y a seulement ${k} années.`], [k + 1 + q, "Il y a 4 trimestres dans chaque année passée."], [t - 1, "Comptez les trimestres des années passées, puis ajoutez le numéro du trimestre dans l'année."]], corr: `<p>$4\\times${k}+${q}=${t}$.</p>`}); },
+  () => { const {a, b, t, q, T, S, prev, tend, nom, u} = tirPrev(false); return qNum({enonce: `${nom} Le modèle est multiplicatif. La tendance est $${tend}$. La date $t=${t}$ est un T${q}, et le coefficient du T${q} est ${fr(S)}. Quelle est la prévision, au dixième ?`, juste: prev, calcul: a * t * S + b * S, d: 1, unite: u, faux: [[T / S, "On divise pour enlever l'effet de la saison. Pour prévoir, il faut remettre cet effet, donc multiplier."], [T, "C'est la tendance. Il faut encore remettre l'effet de la saison."], [(a * q + b) * S, `Il faut remplacer $t$ par ${t}, pas par ${q}.`]], corr: `<p>$T_{${t}}=${a}\\times${t}+${b}=${T}$, puis $${T}\\times${p4(S)}${eg1(prev)}$.</p>`}); },
+  () => { const {a, b, t, q, T, S, prev, tend, nom, u} = tirPrev(true); return qNum({enonce: `${nom} Le modèle est additif. La tendance est $${tend}$. La date $t=${t}$ est un T${q}, et le coefficient du T${q} est ${fr(S)}. Quelle est la prévision ?`, juste: prev, calcul: a * t + (b + S), d: 1, unite: u, faux: [[T - S, "Pour prévoir, il faut ajouter le coefficient, avec son signe. On soustrait seulement pour enlever l'effet de la saison."], [T, "C'est la tendance. Il faut encore remettre l'effet de la saison."], [a * q + b + S, `Il faut remplacer $t$ par ${t}, pas par ${q}.`]], corr: `<p>$T_{${t}}=${a}\\times${t}+${b}=${T}$, puis $${T}+${par(S)}=${prev}$.</p>`}); },
+  () => { let v, w, F, R; do { v = 10 * alea(12, 30); w = choisir([.2, .3, .4]); F = 10 * alea(7, 13); R = rond(v * (1 - w) - F, 6); } while (Math.abs(R) < 5 || Math.abs(R) > 80 || Math.abs(v - F) < 5 || Math.abs(w * v - F) < 5); return qNum({enonce: `Les ventes prévues d'un trimestre sont de ${v} milliers d'euros. Les coûts variables sont égaux à ${100 * w} % des ventes et les charges fixes sont de ${F} milliers d'euros par trimestre. Quel résultat peut-on prévoir pour ce trimestre ?`, juste: R, calcul: v - w * v - F, d: 1, unite: " milliers d'euros", faux: [[v - F, "Il faut aussi enlever les coûts variables."], [w * v - F, `Les coûts variables sont égaux à ${100 * w} % des ventes. L'entreprise garde le reste, pas cette partie.`], [-R, "Le signe est faux : le résultat est égal aux ventes moins les coûts."]], corr: `<p>$${p4(1 - w)}\\times${v}-${F}=${p4(R)}$ : ${R < 0 ? "une perte" : "un bénéfice"}.</p>`}); },
+  () => { let Z; do Z = tirJuge(); while (Z.add); const {T, S, c, y, ev, q} = Z; return qNum({enonce: `Le modèle est multiplicatif et le coefficient du T${q} est ${fr(S)}. Au T${q}, une entreprise fait ${fr(y)} milliers d'euros de ventes. La tendance est de ${T} milliers d'euros. Quel est l'écart entre la valeur CVS et la tendance, en pourcentage de la tendance ? (au dixième de pourcentage)`, juste: ev / 100, calcul: y / (T * S) - 1, ecrire: v => sgP(v), faux: [[y / T - 1, "Il faut d'abord enlever l'effet de la saison, puis comparer à la tendance."], [-ev / 100, "Le signe est faux. Entre la valeur CVS et la tendance, laquelle est la plus grande ?"], [y * S / T - 1, "Pour enlever l'effet de la saison, il faut diviser par le coefficient, pas multiplier."]], corr: `<p>La valeur CVS est $\\frac{${nt(y)}}{${p4(S)}}=${c}$. L'écart est $\\frac{${c}}{${T}}-1${egP(c / T - 1)}$.</p>`}); },
+  () => { const add = Math.random() < .5, r = add ? "soustraire" : "diviser par", m = add ? "ajouter" : "multiplier par", A = [`${r} $S_t$, trouver la droite, la prolonger, ${m} $S_t$`, `${m} $S_t$, trouver la droite, la prolonger, ${r} $S_t$`, `trouver la droite, la prolonger, ${r} $S_t$, ${m} $S_t$`]; return qTexte(`Le modèle est ${add ? "additif" : "multiplicatif"}. On connaît les ventes observées et les coefficients. Dans quel ordre faut-il faire les calculs pour obtenir une prévision ?`, A[0], [[A[1], "Il faut d'abord <strong>enlever</strong> l'effet de la saison, puis le remettre à la fin."], [A[2], "On calcule la droite avec les valeurs CVS. Il faut donc enlever l'effet de la saison avant."], [`${r} $S_t$, trouver la droite, la prolonger, puis s'arrêter`, "Il manque la dernière étape : remettre l'effet de la saison."]], "<p>On calcule les valeurs CVS, puis la droite de régression. On prolonge la droite. À la fin, on remet l'effet de la saison.</p>"); },
+  () => qTexte("Pourquoi calcule-t-on la droite de tendance avec les valeurs CVS, et pas avec les valeurs observées ?", "sinon, la pente de la droite est fausse à cause des saisons", [["les valeurs CVS sont plus nombreuses que les valeurs observées", "Il y a une valeur CVS pour chaque valeur observée."], ["la calculatrice ne marche pas avec une série qui monte et qui descend", "La calculatrice peut calculer une droite pour toutes les séries."], ["sinon, la prévision compte deux fois l'effet de la tendance", "Le problème vient de l'effet de la saison, pas de la tendance."]], "<p>Par exemple, si le dernier trimestre est une saison forte, la droite des valeurs observées monte trop. Il faut donc d'abord enlever l'effet de la saison.</p>"),
+  () => { const [t, r] = choisir([["Un concurrent ouvre un magasin dans la même rue", "la tendance peut changer"], ["Une entreprise veut prévoir ses ventes dans cinq ans, avec trois ans de données", "la tendance peut changer en cinq ans"], ["Un hôtel au bord de la mer ouvre une piscine couverte et a maintenant plus de clients en hiver", "les coefficients saisonniers peuvent changer"]]); return qTexte(`${t}. On a fait des prévisions avec les données des années passées. Que faut-il en penser ?`, `elles ne sont pas sûres : ${r}`, [["elles restent sûres : la droite de régression a été bien calculée", "Le calcul est juste, mais la situation peut changer dans le futur."], ["elles restent sûres : la somme des coefficients est toujours 4", "Cette somme sert à vérifier le calcul. Elle ne dit rien sur le futur."], ["elles sont impossibles à calculer : il manque des données", "On peut faire le calcul, mais on est moins sûr du résultat."]], "<p>Pour faire une prévision, on suppose que la tendance et les saisons restent les mêmes. Si la situation change, il faut refaire la prévision.</p>"); },
 ]);
 
 demarrerD({N: 1500, nombres: () => { const Rp = regr(suiteN(1, 12), PATIN.map((y, i) => y / SP[i % 4])), Ra = regr(suiteN(1, 8), [101, 103, 104, 108, 110, 110, 113, 115]), S = [.8, 1.15, .75, 1.3], P = [9, 10, 11, 12].map((t, i) => (Ra.a * t + Ra.b) * S[i]), Rc = regr([1, 2, 3, 4], [60, 90, 110, 140]), Tp = suiteN(13, 16).map(TP), Ps = Tp.map((v, i) => v * SP[i]), E = m => BRICO[m].map((p, i) => 100 * errR(p, BRICO.reel[i]));

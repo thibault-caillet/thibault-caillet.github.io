@@ -428,19 +428,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 6 · Notion 2 · environ 15 minutes, plus les exercices et le QCM</div>
   <h1>Tester une proportion</h1>
-  <p class="chapeau">Un écart de 5 points peut être un simple hasard, ou une vraie hausse. Tout dépend de la taille de l'échantillon. Un seul calcul permet de décider.</p>
+  <p class="chapeau">On trouve 5 points de plus que d'habitude. Est-ce une vraie hausse, ou est-ce le hasard ? Cela dépend de la taille de l'échantillon. Pour décider, on fait un test.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Deux boutiques, le même pourcentage</h2>
-<p>Dans une enseigne, 20 % des clients prennent la carte de fidélité. Deux boutiques essaient un nouvel argumentaire, puis tirent des clients au hasard. Boutique A : 30 cartes pour 120 clients. Boutique B : 125 cartes pour 500 clients. Les deux obtiennent 25 %.</p>
+<h2>Deux boutiques trouvent le même pourcentage</h2>
+<p>D'habitude, dans les boutiques d'une marque, 20 % des clients prennent la carte de fidélité. Deux boutiques essaient une nouvelle façon de présenter la carte. Puis elles tirent des clients au hasard. Dans la boutique A, 30 clients sur 120 ont pris la carte. Dans la boutique B, 125 clients sur 500 ont pris la carte. Les deux boutiques trouvent donc 25 %.</p>
 <div class="qcm">
   <p class="question">Dans quelle boutique les données montrent-elles une hausse, au seuil de 5 % ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Avec 500 clients, le hasard donne rarement 5 points d'écart. Avec 120 clients, c'est plus courant : on ne peut pas conclure."><span>dans la boutique B seulement</span></button>
-    <button type="button" data-v="non" data-r="L'écart est le même, mais pas la précision. Avec 120 clients, un écart de 5 points arrive assez souvent par hasard."><span>dans les deux, car 25 % dépasse 20 %</span></button>
-    <button type="button" data-v="non" data-r="On ne juge pas l'écart seul : on le compare à l'erreur-type. Avec 500 clients, elle est inférieure à 2 points."><span>dans aucune, car 5 points, c'est peu</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec 500 clients, un écart de 5 points arrive rarement par hasard. Avec 120 clients, cela arrive plus souvent : on ne peut pas conclure."><span>dans la boutique B seulement</span></button>
+    <button type="button" data-v="non" data-r="L'écart est le même, mais les échantillons n'ont pas la même taille. Avec 120 clients, un écart de 5 points arrive assez souvent par hasard."><span>dans les deux, car 25 % est plus grand que 20 %</span></button>
+    <button type="button" data-v="non" data-r="Il faut comparer l'écart avec l'erreur-type. Avec 500 clients, l'erreur-type est inférieure à 2 points, donc un écart de 5 points est grand."><span>dans aucune, car 5 points, c'est peu</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -449,7 +449,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
 <h2>Où commence la zone de rejet ?</h2>
-<p>On suppose que la part est restée à 20 %. La courbe montre les parts que l'on obtient alors par hasard, d'un échantillon à l'autre. En rouge : les 5 % de résultats les plus hauts. Déplacez la part observée, puis changez la taille de l'échantillon.</p>
+<p>On suppose que la vraie proportion est encore de 20 %. Même dans ce cas, la proportion observée change d'un échantillon à l'autre, à cause du hasard. La courbe montre ces proportions. En rouge, ce sont les 5 % de résultats les plus grands. Avec le curseur, changez la proportion observée. Changez aussi la taille de l'échantillon.</p>
 <div class="scene">
 <div class="puces" id="p-n"><button type="button">n = 100</button><button type="button">n = 400</button><button type="button">n = 1600</button></div>
 <svg class="graphe" id="g-pr" role="img" aria-label="Parts obtenues par hasard si la vraie part est 20 %, zone de rejet et part observée"></svg>
@@ -457,100 +457,100 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-ph">Observé</label><input id="r-ph" type="range" min="14" max="30" step="1" value="24"><b id="v-r-ph"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">On interroge 4 fois plus de clients. Que devient la distance entre 20 % et le bord de la zone de rejet ?</p>
+  <p class="question">On interroge 4 fois plus de clients. Comment change la distance entre 20 % et le bord de la zone de rejet ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : l'erreur-type est divisée par $\sqrt4=2$. Un écart deux fois plus petit suffit alors pour conclure."><span>elle est divisée par 2</span></button>
-    <button type="button" data-v="non" data-r="Passez de $n=100$ à $n=400$ : le bord passe de 26,6 % à 23,3 %. L'erreur-type contient une racine carrée."><span>elle est divisée par 4</span></button>
-    <button type="button" data-v="non" data-r="Changez $n$ dans l'animation : la courbe se resserre autour de 20 %."><span>elle ne change pas</span></button>
+    <button type="button" data-v="ok" data-r="Oui : l'erreur-type est divisée par $\sqrt4=2$. Donc un écart deux fois plus petit suffit pour rejeter $H_0$."><span>elle est divisée par 2</span></button>
+    <button type="button" data-v="non" data-r="Passez de $n=100$ à $n=400$ : le bord passe de 26,6 % à 23,3 %. La distance est divisée par 2, car il y a une racine carrée dans l'erreur-type."><span>elle est divisée par 4</span></button>
+    <button type="button" data-v="non" data-r="Changez $n$ dans l'animation. Quand $n$ est plus grand, la courbe est plus étroite autour de 20 %."><span>elle ne change pas</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
 <p><strong>Test d'une proportion.</strong> Pour tester $H_0:p=p_0$, on calcule la statistique :</p>
 <div class="md">\zobs=\frac{\hat p-p_0}{\sqrt{\dfrac{p_0(1-p_0)}{n}}}</div>
-<p>En haut, l'écart observé. En bas, l'erreur-type : elle utilise $p_0$, car on raisonne en supposant $H_0$ vraie.</p>
-<p><strong>Conditions.</strong> $np_0\geq10$ et $n(1-p_0)\geq10$.</p>
-<p><strong>Rejet de $H_0$ au seuil de 5 %.</strong> À droite : $\zobs\geq1{,}645$. À gauche : $\zobs\leq-1{,}645$. Bilatéral : $|\zobs|\geq1{,}960$.</p>
+<p>En haut, c'est l'écart observé. En bas, c'est l'erreur-type. On la calcule avec $p_0$, car on suppose que $H_0$ est vraie.</p>
+<p><strong>Conditions.</strong> Il faut $np_0\geq10$ et $n(1-p_0)\geq10$.</p>
+<p><strong>Quand rejette-t-on $H_0$ au seuil de 5 % ?</strong><br>test à droite : si $\zobs\geq1{,}645$<br>test à gauche : si $\zobs\leq-1{,}645$<br>test bilatéral : si $|\zobs|\geq1{,}960$</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="3 et 4">
 <div class="num">3 · La méthode</div>
-<h2>Cinq étapes, toujours les mêmes</h2>
+<h2>Les cinq étapes du test</h2>
 <div class="encadre">
 <ol>
-<li>Définir $p$, puis écrire $H_0$ et $H_1$ à partir de la question.</li>
+<li>Dire ce que représente $p$. Puis écrire $H_0$ et $H_1$ à partir de la question.</li>
 <li>Vérifier les conditions avec $p_0$.</li>
-<li>Calculer $\hat p$, l'erreur-type, puis $\zobs$, arrondie au centième.</li>
-<li>Comparer $\zobs$ à la valeur critique : on rejette $H_0$, ou on ne la rejette pas.</li>
+<li>Calculer $\hat p$, puis l'erreur-type, puis $\zobs$. Arrondir $\zobs$ au centième.</li>
+<li>Comparer $\zobs$ avec la valeur critique. Décider : on rejette $H_0$, ou on ne rejette pas $H_0$.</li>
 <li>Conclure par une phrase, avec le seuil et les mots de l'énoncé.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les déclarations en ligne (guidé)</h3>
-<p>Une assurance recevait 36 % des déclarations de sinistre en ligne. L'application a été refaite. Sur 900 déclarations tirées au hasard, 360 sont faites en ligne. La part a-t-elle augmenté ? Le seuil est de 5 %.</p>
+<p>Les clients d'une assurance peuvent déclarer un accident ou un vol en ligne. Avant, 36 % des déclarations étaient faites en ligne. L'assurance a refait son application. Maintenant, sur 900 déclarations tirées au hasard, 360 sont faites en ligne. La proportion a-t-elle augmenté ? Le seuil est de 5 %.</p>
 <div class="scene etapes">
 <div class="etape">
-<p>$p$ est la part des déclarations faites en ligne depuis le changement. On teste $H_0:p=0{,}36$ contre $H_1:p>0{,}36$.</p>
+<p>On note $p$ la proportion de déclarations faites en ligne avec la nouvelle application. On teste $H_0:p=0{,}36$ contre $H_1:p>0{,}36$.</p>
 <div class="qcm">
   <p class="question">Quelles conditions faut-il vérifier ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on utilise la proportion de $H_0$."><span>$900\times0{,}36=324\geq10$ et $900\times0{,}64=576\geq10$</span></button>
-    <button type="button" data-v="non" data-r="Cette condition concerne une moyenne. Pour une proportion, on regarde $np_0$ et $n(1-p_0)$."><span>l'effectif est suffisant, car $900\geq30$</span></button>
-    <button type="button" data-v="non" data-r="Il faut vérifier aussi $n(1-p_0)$ : les deux nombres doivent atteindre 10."><span>une seule suffit : $900\times0{,}36=324\geq10$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : pour les conditions, on utilise $p_0=0{,}36$, la proportion de $H_0$."><span>$900\times0{,}36=324\geq10$ et $900\times0{,}64=576\geq10$</span></button>
+    <button type="button" data-v="non" data-r="C'est la condition pour une moyenne. Pour une proportion, il faut vérifier $np_0$ et $n(1-p_0)$."><span>l'échantillon est assez grand, car $900\geq30$</span></button>
+    <button type="button" data-v="non" data-r="Il faut aussi vérifier $n(1-p_0)$ : les deux nombres doivent être supérieurs ou égaux à 10."><span>une seule suffit : $900\times0{,}36=324\geq10$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Proportion observée : $\hat p=\frac{360}{900}=0{,}40$.</p>
+<p>La proportion observée est $\hat p=\frac{360}{900}=0{,}40$.</p>
 <div class="qcm">
-  <p class="question">Quelle est l'erreur-type à utiliser ?</p>
+  <p class="question">Quelle erreur-type faut-il utiliser ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : le test suppose $H_0$ vraie, donc on calcule avec $p_0=0{,}36$."><span>$\sqrt{\frac{0{,}36\times0{,}64}{900}}=0{,}016$</span></button>
-    <button type="button" data-v="non" data-r="Cette formule avec $\hat p$ sert pour un intervalle de confiance. Le test utilise $p_0$."><span>$\sqrt{\frac{0{,}40\times0{,}60}{900}}\approx0{,}0163$</span></button>
-    <button type="button" data-v="non" data-r="Il manque la racine carrée."><span>$\frac{0{,}36\times0{,}64}{900}\approx0{,}0003$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on suppose que $H_0$ est vraie, donc on calcule avec $p_0=0{,}36$."><span>$\sqrt{\frac{0{,}36\times0{,}64}{900}}=0{,}016$</span></button>
+    <button type="button" data-v="non" data-r="On utilise $\hat p$ pour un intervalle de confiance. Pour un test, il faut utiliser $p_0$."><span>$\sqrt{\frac{0{,}40\times0{,}60}{900}}\approx0{,}0163$</span></button>
+    <button type="button" data-v="non" data-r="On a oublié la racine carrée."><span>$\frac{0{,}36\times0{,}64}{900}\approx0{,}0003$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">\zobs=\frac{0{,}40-0{,}36}{0{,}016}=2{,}5</div>
-<p>La part observée est à 2,5 erreurs-types au-dessus de la référence.</p>
+<p>La proportion observée est 2,5 erreurs-types au-dessus de la référence.</p>
 <div class="qcm">
-  <p class="question">Que faut-il conclure ?</p>
+  <p class="question">Quelle est la conclusion ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : la décision, puis une phrase dans les termes de l'énoncé."><span>$2{,}5\geq1{,}645$ : au seuil de 5 %, les données montrent que la part a augmenté</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on rejette $H_0$. Puis on écrit une phrase avec les mots de l'énoncé."><span>$2{,}5\geq1{,}645$ : au seuil de 5 %, les données montrent que la proportion a augmenté</span></button>
     <button type="button" data-v="non" data-r="La statistique est dans la zone de rejet, à droite : on rejette $H_0$."><span>$2{,}5\geq1{,}645$ : au seuil de 5 %, les données ne montrent pas de hausse</span></button>
-    <button type="button" data-v="non" data-r="40 % est une estimation. Le test dit seulement que la part dépasse 36 %."><span>$2{,}5\geq1{,}645$ : la part des déclarations en ligne vaut maintenant 40 %</span></button>
+    <button type="button" data-v="non" data-r="40 % est seulement une estimation. Avec le test, on conclut seulement que la proportion est plus grande que 36 %."><span>$2{,}5\geq1{,}645$ : la proportion de déclarations en ligne est maintenant exactement de 40 %</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Et au seuil de 1 % ? La valeur critique est plus grande : 2,326. Comme $2{,}5\geq2{,}326$, on rejette aussi $H_0$. Avec $\zobs=2$, on aurait rejeté $H_0$ à 5 %, mais pas à 1 % : le seuil se choisit donc avant de faire le test.</p>
+<p>Et au seuil de 1 % ? La valeur critique est plus grande : 2,326. Comme $2{,}5\geq2{,}326$, on rejette aussi $H_0$. Mais ce n'est pas toujours le cas. Par exemple, avec $\zobs=2$, on rejette $H_0$ à 5 %, mais pas à 1 %. C'est pourquoi il faut choisir le seuil avant de faire le test.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Les repas jetés (à vous)</h3>
-<p>Un restaurant d'entreprise jetait 10 % des repas préparés. Il faut maintenant réserver. Sur 225 repas tirés au hasard, 18 sont jetés. La part a-t-elle diminué, au seuil de 5 % ?</p>
+<p>Avant, un restaurant d'entreprise jetait 10 % des repas préparés. Pour jeter moins de repas, il demande maintenant aux salariés de réserver. Sur 225 repas tirés au hasard, 18 repas sont jetés. La proportion de repas jetés a-t-elle diminué ? Le seuil est de 5 %.</p>
 <div class="scene etapes">
 <div class="etape">
-<p>On teste $H_0:p=0{,}10$ contre $H_1:p&lt;0{,}10$.</p>
-<div class="saisie" data-reponse="22.5" data-ok="Exact : $225\times0{,}10=22{,}5\geq10$. Et $225\times0{,}90=202{,}5\geq10$ : les conditions sont vérifiées." data-non="On utilise la proportion de $H_0$ : $p_0=0{,}10$." data-aide="$225\times0{,}10$.">
+<p>On note $p$ la proportion de repas jetés avec les réservations. On teste $H_0:p=0{,}10$ contre $H_1:p&lt;0{,}10$.</p>
+<div class="saisie" data-reponse="22.5" data-ok="Exact : $225\times0{,}10=22{,}5\geq10$. Et $225\times0{,}90=202{,}5\geq10$ : les conditions sont vérifiées." data-non="Il faut multiplier $n$ par la proportion de $H_0$ : $p_0=0{,}10$." data-aide="$225\times0{,}10$.">
   <p class="question">Que vaut $np_0$ ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.02" data-ok="Exact : $\sqrt{\frac{0{,}10\times0{,}90}{225}}=0{,}02$." data-non="Racine carrée de $\frac{p_0(1-p_0)}n$, avec $p_0=0{,}10$." data-aide="$\frac{0{,}10\times0{,}90}{225}=0{,}0004$ : prenez la racine carrée.">
-  <p class="question">Que vaut l'erreur-type ? (le calcul tombe juste, avec 2 décimales)</p>
+<div class="saisie" data-reponse="0.02" data-ok="Exact : $\sqrt{\frac{0{,}10\times0{,}90}{225}}=0{,}02$." data-non="Calculez la racine carrée de $\frac{p_0(1-p_0)}n$, avec $p_0=0{,}10$." data-aide="$\frac{0{,}10\times0{,}90}{225}=0{,}0004$. Il faut encore prendre la racine carrée.">
+  <p class="question">Combien vaut l'erreur-type ? (valeur exacte, avec 2 décimales)</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="-1" data-ok="Exact : $\hat p=\frac{18}{225}=0{,}08$, donc $\zobs=\frac{0{,}08-0{,}10}{0{,}02}=-1$." data-non="Proportion observée moins référence, divisé par l'erreur-type. Attention au signe." data-aide="$\hat p=\frac{18}{225}=0{,}08$. Calculez $\frac{0{,}08-0{,}10}{0{,}02}$.">
+<div class="saisie" data-reponse="-1" data-ok="Exact : $\hat p=\frac{18}{225}=0{,}08$, donc $\zobs=\frac{0{,}08-0{,}10}{0{,}02}=-1$." data-non="Calculez la proportion observée moins la référence, puis divisez par l'erreur-type. Attention au signe." data-aide="$\hat p=\frac{18}{225}=0{,}08$. Calculez $\frac{0{,}08-0{,}10}{0{,}02}$.">
   <p class="question">Que vaut $\zobs$ ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -558,22 +558,22 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Comment conclure ?</p>
+  <p class="question">Quelle est la conclusion au seuil de 5 % ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $-1>-1{,}645$. La baisse est peut-être réelle, mais l'échantillon est trop petit pour le montrer."><span>on ne rejette pas $H_0$ : les données ne montrent pas que la part a diminué</span></button>
-    <button type="button" data-v="non" data-r="8 % est plus petit que 10 %, mais $-1>-1{,}645$ : un tel écart arrive souvent par hasard."><span>on rejette $H_0$ : la part est passée de 10 % à 8 %, elle a donc diminué</span></button>
-    <button type="button" data-v="non" data-r="Ne pas rejeter $H_0$ ne prouve pas qu'elle est vraie."><span>on ne rejette pas $H_0$ : les données prouvent que réserver ne change rien</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $-1>-1{,}645$. Il y a peut-être une vraie baisse, mais cet échantillon ne suffit pas pour la montrer."><span>on ne rejette pas $H_0$ : les données ne montrent pas que la proportion a diminué</span></button>
+    <button type="button" data-v="non" data-r="8 % est plus petit que 10 %, mais $-1>-1{,}645$ : cet écart peut arriver souvent par hasard."><span>on rejette $H_0$ : la proportion est passée de 10 % à 8 %, donc elle a diminué</span></button>
+    <button type="button" data-v="non" data-r="On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."><span>on ne rejette pas $H_0$ : les données prouvent que les réservations ne changent rien</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>Combien de repas aurait-il fallu ?</strong> Supposons que la part observée reste égale à 8 %. L'écart est de 0,02. On veut que la statistique atteigne la valeur critique :</p>
+<p><strong>Combien de repas faut-il pour montrer la baisse ?</strong> On suppose que la proportion observée est toujours de 8 %. L'écart est donc de 0,02. Pour rejeter $H_0$, la statistique (sans le signe moins) doit être supérieure ou égale à 1,645 :</p>
 <div class="md">\frac{0{,}02}{\sqrt{\frac{0{,}10\times0{,}90}n}}\geq1{,}645</div>
-<p>On isole $n$ en élevant au carré :</p>
+<p>On met les deux membres au carré, puis on isole $n$ :</p>
 <div class="md">n\geq\frac{1{,}645^2\times0{,}10\times0{,}90}{0{,}02^2}</div>
-<div class="saisie" data-reponse="609" data-ok="Exact : le calcul donne environ $608{,}9$, donc au moins 609 repas. On arrondit au-dessus." data-non="Calculez la fraction, puis arrondissez à l'entier supérieur." data-aide="$1{,}645^2\times0{,}09\approx0{,}24354$. Divisez par $0{,}0004$, puis arrondissez au-dessus.">
-  <p class="question">Combien de repas au moins faut-il ?</p>
+<div class="saisie" data-reponse="609" data-ok="Exact : le calcul donne environ $608{,}9$, donc il faut au moins 609 repas. On arrondit à l'entier supérieur." data-non="Calculez la fraction, puis arrondissez à l'entier supérieur." data-aide="$1{,}645^2\times0{,}09\approx0{,}24354$. Divisez par $0{,}0004$, puis arrondissez à l'entier supérieur.">
+  <p class="question">Combien de repas faut-il au minimum ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -588,23 +588,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · « Plus de la moitié des adhérents d'une association votent-ils ? » Sur 100 adhérents tirés au hasard, 60 votent. Seuil de 5 %</div>
+  <div class="titre">Copie A · « Dans une association, est-ce que plus de la moitié des adhérents votent ? » Sur 100 adhérents tirés au hasard, 60 votent. Le seuil est de 5 %</div>
   <button type="button" class="ligne" data-r="Juste.">$H_0:p=0{,}50$ contre $H_1:p>0{,}50$</button>
-  <button type="button" class="ligne" data-r="Juste : $100\times0{,}50=50$, et de même pour $1-p_0$.">Conditions : $50\geq10$ et $50\geq10$</button>
-  <button type="button" class="ligne" data-faux="Le test suppose $H_0$ vraie : on calcule avec $p_0=0{,}50$. L'erreur-type est $\sqrt{\frac{0{,}5\times0{,}5}{100}}=0{,}05$.">Erreur-type : $\sqrt{\frac{0{,}6\times0{,}4}{100}}\approx0{,}049$</button>
-  <button type="button" class="ligne" data-r="Juste : le test est unilatéral à droite.">On rejettera $H_0$ si $\zobs\geq1{,}645$</button>
+  <button type="button" class="ligne" data-r="Juste : $100\times0{,}50=50$. Et $1-p_0=0{,}50$, donc on trouve aussi 50.">Les conditions sont vérifiées : $50\geq10$ et $50\geq10$</button>
+  <button type="button" class="ligne" data-faux="Dans un test, on suppose que $H_0$ est vraie : il faut calculer avec $p_0=0{,}50$. L'erreur-type est $\sqrt{\frac{0{,}5\times0{,}5}{100}}=0{,}05$.">Erreur-type : $\sqrt{\frac{0{,}6\times0{,}4}{100}}\approx0{,}049$</button>
+  <button type="button" class="ligne" data-r="Juste : le test est unilatéral à droite.">On rejette $H_0$ si $\zobs\geq1{,}645$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · « La part de terminaux en panne, 2 % d'habitude, a-t-elle augmenté ? » Sur 200 terminaux tirés au hasard, 9 sont en panne</div>
+  <div class="titre">Copie B · « D'habitude, 2 % des terminaux de paiement sont en panne. Cette proportion a-t-elle augmenté ? » Sur 200 terminaux tirés au hasard, 9 sont en panne</div>
   <button type="button" class="ligne" data-r="Juste.">$\hat p=\frac{9}{200}=0{,}045$</button>
-  <button type="button" class="ligne" data-faux="Pour une proportion, on vérifie $np_0$ et $n(1-p_0)$. Ici, $200\times0{,}02=4&lt;10$ : ce test ne convient pas.">$200\geq30$, donc on peut utiliser le test</button>
+  <button type="button" class="ligne" data-faux="Pour une proportion, il faut vérifier $np_0$ et $n(1-p_0)$. Ici, $200\times0{,}02=4&lt;10$ : on ne peut pas utiliser ce test.">$200\geq30$, donc on peut utiliser le test</button>
   <button type="button" class="ligne" data-r="Juste.">$H_0:p=0{,}02$ contre $H_1:p>0{,}02$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · « La part des paiements sans contact, 45 %, a-t-elle changé ? » Sur 500 paiements tirés au hasard, 205 sont sans contact. Seuil de 5 %</div>
-  <button type="button" class="ligne" data-faux="La question est « a-t-elle changé ? » : le test est bilatéral, $H_1:p\neq0{,}45$. Choisir le sens après avoir vu les données fait rejeter $H_0$ à tort deux fois plus souvent.">$\hat p=0{,}41$ est plus petit que $0{,}45$, donc $H_1:p&lt;0{,}45$</button>
+  <div class="titre">Copie C · « D'habitude, 45 % des paiements sont sans contact. Cette proportion a-t-elle changé ? » Sur 500 paiements tirés au hasard, 205 sont sans contact. Le seuil est de 5 %</div>
+  <button type="button" class="ligne" data-faux="La question est « a-t-elle changé ? », donc le test est bilatéral : $H_1:p\neq0{,}45$. Si on choisit le sens après avoir vu les données, on rejette $H_0$ à tort deux fois plus souvent.">$\hat p=0{,}41$ est plus petit que $0{,}45$, donc $H_1:p&lt;0{,}45$</button>
   <button type="button" class="ligne" data-r="Juste : $500\times0{,}45=225$ et $500\times0{,}55=275$.">Les conditions sont vérifiées</button>
   <button type="button" class="ligne" data-r="Juste.">$\zobs=\frac{0{,}41-0{,}45}{\sqrt{0{,}45\times0{,}55/500}}\approx-1{,}80$</button>
   <button type="button" class="ligne" data-r="Juste : c'est la valeur critique d'un test bilatéral.">La valeur critique est $1{,}960$, donc on ne rejette pas $H_0$</button>
@@ -616,7 +616,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="3 et 4">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un test complet, ou la taille d'échantillon nécessaire pour conclure. Repérez d'abord la proportion de référence et la proportion observée.</p>
+<p>Il y a deux types d'exercices : faire un test complet, ou calculer la taille d'échantillon qu'il faut pour rejeter $H_0$. Cherchez d'abord la proportion de référence et la proportion observée.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -625,17 +625,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>La statistique $\zobs$ est l'écart $\hat p-p_0$, divisé par l'erreur-type.</li>
-<li>L'erreur-type du test utilise $p_0$, pas $\hat p$. Les conditions aussi : $np_0\geq10$ et $n(1-p_0)\geq10$.</li>
+<li>Pour calculer la statistique $\zobs$, on divise l'écart $\hat p-p_0$ par l'erreur-type.</li>
+<li>On calcule l'erreur-type du test avec $p_0$, pas avec $\hat p$. On utilise aussi $p_0$ pour les conditions : $np_0\geq10$ et $n(1-p_0)\geq10$.</li>
 <li>Le sens du test vient de la question. On le choisit avant de voir les données.</li>
-<li>Rejet : « les données montrent que… ». Non-rejet : « les données ne montrent pas que… ».</li>
-<li>Un écart non significatif peut être réel. Un échantillon plus grand permettrait peut-être de le montrer.</li>
+<li>Si on rejette $H_0$, on écrit : « les données montrent que… ». Si on ne rejette pas $H_0$, on écrit : « les données ne montrent pas que… ».</li>
+<li>Si l'écart n'est pas significatif, il y a peut-être quand même un vrai changement. Avec un échantillon plus grand, on peut parfois le montrer.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 6</b>Exercices 3 et 4.</div>
   <div class="carte"><b>Dans le cours</b>Partie VII.2.</div>
-  <div class="carte"><b>Notion suivante</b>Même démarche pour une moyenne. Et une question : un écart significatif est-il toujours important ?</div>
+  <div class="carte"><b>Notion suivante</b>Comment tester une moyenne ? Et un écart significatif est-il toujours important ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -770,7 +770,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -839,7 +839,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -924,7 +924,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1077,7 +1077,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1122,12 +1122,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1496,9 +1496,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1629,10 +1629,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2069,8 +2069,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2365,19 +2365,19 @@ const errT = (p, n) => Math.sqrt(p * (1 - p) / n), racT = (p, n) => `\\sqrt{\\fr
     const g = r && R.X(P) - R.X(c) < 80; // écrit à gauche du bord s'il n'y a pas la place entre le bord et la part observée
     R.texte(c, .34, `dès ${ps(rond(c, 1))}`, {couleur: "var(--pg)", ancre: g ? "end" : "start", dx: g ? -5 : 5, dy: 5}).setAttribute("style", HALO);
     R.segment(P, 0, P, .44, {couleur: "var(--inc)", epaisseur: 3, tirets: "none"}); R.point(P, 0, {r: 6}); R.texte(P, .44, `observé${NBSP}: ${ps(P)}`, {couleur: "var(--inc)", ancre: P > 25 ? "end" : P < 15 ? "start" : "middle", dy: -7});
-    $("#m-pr").innerHTML = avecTypo(`${n * P / 100} clients sur ${n} : $\\hat p=${p4(P / 100)}$. $\\zobs=\\frac{${p4(P / 100)}-0{,}2}{${p4(se / 100)}}=${p4(z)}$, et $${cmpZ(z, 1.645, "d")}$ : ${r ? "<strong>on rejette $H_0$</strong>, les données montrent une hausse." : `<strong>on ne rejette pas $H_0$</strong>${P > 20 ? ", l'écart peut venir du hasard." : "."}`}`);
+    $("#m-pr").innerHTML = avecTypo(`${n * P / 100} clients sur ${n} ont pris la carte, donc $\\hat p=${p4(P / 100)}$. On calcule $\\zobs=\\frac{${p4(P / 100)}-0{,}2}{${p4(se / 100)}}=${p4(z)}$, et $${cmpZ(z, 1.645, "d")}$ : ${r ? "<strong>on rejette $H_0$</strong>, les données montrent une hausse." : `<strong>on ne rejette pas $H_0$</strong>${P > 20 ? " : l'écart peut être dû au hasard." : "."}`}`);
   }, {"r-ph": v => fr(v) + NBSP + "%"});
 })();
 
 /* ================= Générateur ================= */
 // Q : question de gestion ; o : l'échantillon ; c : ce que l'on cherche à montrer.
 const PT = [
-  {s: "d", p: [15, 20, 25, 30], q: P => `D'habitude, ${P} % des visiteurs d'un salon demandent un devis. Le stand a été refait. La part a-t-elle augmenté ?`, o: (n, k) => `Sur ${n} visiteurs tirés au hasard, ${k} demandent un devis.`, c: () => "la part de visiteurs qui demandent un devis a augmenté"},
-  {s: "g", p: [10, 12, 15, 20], q: P => `L'an dernier, ${P} % des rendez-vous d'une banque étaient annulés. La banque envoie maintenant un rappel. La part a-t-elle diminué ?`, o: (n, k) => `Sur ${n} rendez-vous tirés au hasard, ${k} sont annulés.`, c: () => "la part de rendez-vous annulés a diminué"},
-  {s: "b", p: [35, 40, 45, 60], q: P => `L'an dernier, ${P} % des clients d'un hôtel réservaient sur son site. La part a-t-elle changé ?`, o: (n, k) => `Sur ${n} clients tirés au hasard, ${k} ont réservé sur le site.`, c: () => "la part de réservations sur le site a changé"},
-  {s: "d", p: [5, 8, 10], q: P => `D'habitude, ${P} % des bulletins de paie contiennent une erreur. Le logiciel a changé. La part a-t-elle augmenté ?`, o: (n, k) => `Sur ${n} bulletins tirés au hasard, ${k} contiennent une erreur.`, c: () => "la part de bulletins avec une erreur a augmenté"},
-  {s: "g", p: [30, 40, 50], q: P => `Un fabricant annonce que ${P} % de ses emballages sont recyclés. Une association pense que c'est moins.`, o: (n, k) => `Sur ${n} emballages tirés au hasard, ${k} sont recyclés.`, c: P => `la part d'emballages recyclés est inférieure à ${P} %`},
-  {s: "b", p: [25, 30, 50], q: P => `Un magasin prévoyait que ${P} % de ses ventes se feraient en promotion. La part réelle est-elle différente ?`, o: (n, k) => `Sur ${n} ventes tirées au hasard, ${k} sont en promotion.`, c: P => `la part de ventes en promotion est différente de ${P} %`}];
+  {s: "d", p: [15, 20, 25, 30], q: P => `D'habitude, ${P} % des visiteurs d'un stand demandent un devis. L'entreprise a refait son stand. La proportion a-t-elle augmenté ?`, o: (n, k) => `Sur ${n} visiteurs tirés au hasard, ${k} demandent un devis.`, c: () => "la proportion de visiteurs qui demandent un devis a augmenté"},
+  {s: "g", p: [10, 12, 15, 20], q: P => `L'an dernier, ${P} % des rendez-vous d'une banque étaient annulés. Maintenant, la banque envoie un SMS de rappel. La proportion a-t-elle diminué ?`, o: (n, k) => `Sur ${n} rendez-vous tirés au hasard, ${k} sont annulés.`, c: () => "la proportion de rendez-vous annulés a diminué"},
+  {s: "b", p: [35, 40, 45, 60], q: P => `L'an dernier, ${P} % des clients d'un hôtel réservaient sur son site internet. La proportion a-t-elle changé ?`, o: (n, k) => `Sur ${n} clients tirés au hasard, ${k} ont réservé sur le site.`, c: () => "la proportion de réservations sur le site a changé"},
+  {s: "d", p: [5, 8, 10], q: P => `D'habitude, il y a une erreur dans ${P} % des bulletins de paie. L'entreprise a changé de logiciel. La proportion a-t-elle augmenté ?`, o: (n, k) => `Sur ${n} bulletins tirés au hasard, ${k} contiennent une erreur.`, c: () => "la proportion de bulletins avec une erreur a augmenté"},
+  {s: "g", p: [30, 40, 50], q: P => `Un fabricant annonce que ${P} % de ses emballages sont recyclés. Une association pense que c'est moins.`, o: (n, k) => `Sur ${n} emballages tirés au hasard, ${k} sont recyclés.`, c: P => `la proportion d'emballages recyclés est inférieure à ${P} %`},
+  {s: "b", p: [25, 30, 50], q: P => `Un magasin pense que ${P} % de ses ventes sont des ventes en promotion. En réalité, la proportion est-elle différente ?`, o: (n, k) => `Sur ${n} ventes tirées au hasard, ${k} sont en promotion.`, c: P => `la proportion de ventes en promotion est différente de ${P} %`}];
 function tirP(T = choisir(PT)) { // la statistique est la même, au centième, avec l'erreur-type affichée (4 décimales)
   for (;;) {
     const P = choisir(T.p), p0 = P / 100, n = choisir([100, 200, 250, 400, 500, 1000]), al = choisir([.05, .05, .05, .01]), c = critN(al, T.s), se = errT(p0, n), v = (.4 + 2.9 * Math.random()) * (T.s === "g" ? -1 : T.s === "d" ? 1 : choisir([-1, 1])), k = Math.round(n * (p0 + v * se)), ph = k / n, z = (ph - p0) / se, z2 = rond(z, 2);
@@ -2388,39 +2388,39 @@ function tirP(T = choisir(PT)) { // la statistique est la même, au centième, a
 const OUI = (A, c) => `au seuil de ${A} %, les données montrent que ${c}`, NON = (A, c) => `au seuil de ${A} %, les données ne montrent pas que ${c}`;
 // Taille à partir de laquelle un écart e devient significatif (test d'un seul côté, 5 %).
 const nMin = (p, e, z = 1.645) => Math.ceil(z * z * p * (1 - p) / (e * e) - 1e-9);
-const TL = [["des clients d'une salle de sport se réinscrivent", "Une offre est testée", "clients", "hausse", 1, [30, 40, 50]], ["des appels d'un standard sont perdus", "Un nouvel accueil est testé", "appels", "baisse", -1, [10, 15, 20]], ["des lecteurs d'un journal renouvellent leur abonnement", "Une remise est testée", "lecteurs", "hausse", 1, [55, 60, 70]], ["des articles d'un site sont retournés", "Un guide des tailles est testé", "articles", "baisse", -1, [12, 20, 25]]];
+const TL = [["des clients d'une salle de sport se réinscrivent", "On essaie une offre moins chère", "clients", "hausse", 1, [30, 40, 50]], ["des appels d'un service client restent sans réponse", "On essaie une nouvelle organisation", "appels", "baisse", -1, [10, 15, 20]], ["des lecteurs d'un journal renouvellent leur abonnement", "On essaie une remise", "lecteurs", "hausse", 1, [55, 60, 70]], ["des articles vendus par un site sont renvoyés", "On essaie un guide des tailles", "articles", "baisse", -1, [12, 20, 25]]];
 const deN = m => (/^[aeéiou]/.test(m) ? "d'" : "de ") + m; // « combien d'appels », « combien de clients »
 function tirN() { for (;;) { const C = choisir(TL), P = choisir(C[5]), p0 = P / 100, e = choisir([1, 1.5, 2, 2.5, 3]), ph = rond(p0 + C[4] * e / 100, 4), N = nMin(p0, e / 100), n0 = choisir([100, 200, 400]), val = 1.645 ** 2 * p0 * (1 - p0) / (e / 100) ** 2; if (n0 * p0 >= 10 && N > 1.3 * n0 && Number.isInteger(rond(n0 * ph, 6)) && val % 1 > .05 && val % 1 < .95) return {C, P, p0, e, ph, N, n0, val, sg: C[4]}; } }
 function tirerTP() {
   if (Math.random() < .28) {
     const {C, P, p0, e, ph, N, n0, val, sg} = tirN(), s = sg > 0 ? "d" : "g", E = p4(e / 100), pq = `${p4(p0)}\\times${p4(1 - p0)}`;
-    return {consigne: `D'habitude, ${P} % ${C[0]}. ${C[1]} sur ${n0} ${C[2]} tirés au hasard : la part observée est de ${fr(100 * ph)} %. Le test ne montre pas de ${C[3]} au seuil de 5 %. Si la part observée reste la même, combien ${deN(C[2])} faut-il au moins pour montrer une ${C[3]} ?`, empile: true, depart: `p_0=${p4(p0)}\\qquad\\hat p=${p4(ph)}`, brut: {val: N, calc: (() => { let n = 1; while (e / 100 / errT(p0, n) < 1.645) n++; return n; })()},
-      etapes: [pas("que se passe-t-il quand $n$ augmente ?", ["l'erreur-type diminue, donc $\\zobs$ s'éloigne de 0", "Oui : le même écart est divisé par un nombre plus petit."], "Dans l'erreur-type, on divise par $n$, sous la racine.", [["la valeur critique diminue, donc on rejette plus facilement", "La valeur critique dépend du seuil, pas de $n$."], ["l'écart observé augmente, donc $\\zobs$ s'éloigne de 0", "L'énoncé suppose que la part observée reste la même."]], "n\\text{ augmente : l'erreur-type diminue}", "\\text{Idée}"),
-        pas("quelle inégalité faut-il écrire ?", [`$\\frac{${E}}{\\sqrt{${pq}/n}}\\geq1{,}645$`, "Oui : l'écart, divisé par l'erreur-type, doit atteindre la valeur critique."], "L'écart divisé par l'erreur-type doit atteindre la valeur critique d'un test d'un seul côté.", [[`$\\frac{${E}}{\\sqrt{${pq}/n}}\\geq0{,}05$`, "0,05 est le seuil. La statistique se compare à la valeur critique."], [`$\\frac{${E}}{\\sqrt{${pq}/n}}\\geq1{,}96$`, `On veut montrer une ${C[3]} : le test est d'un seul côté.`]], `\\dfrac{${E}}{\\sqrt{${pq}/n}}\\geq1{,}645`, "\\text{Inégalité}"),
-        pas("comment isoler $n$ ?", [`$n\\geq\\frac{1{,}645^2\\times${pq}}{${E}^2}$`, "Oui : on élève au carré, puis on isole $n$."], "Élevez les deux membres au carré.", [[`$n\\geq\\frac{1{,}645\\times${pq}}{${E}}$`, "Il faut élever au carré la valeur critique et l'écart."], [`$n\\geq\\frac{${E}^2}{1{,}645^2\\times${pq}}$`, "La fraction est à l'envers : un petit écart demande un grand échantillon."]], `n\\geq\\dfrac{1{,}645^2\\times${pq}}{${E}^2}\\approx${p4(val, 1)}`, "\\text{Calcul}")],
-      final: {question: `Combien ${deN(C[2])} faut-il au moins ?`, options: choixP(N, [[N - 1, "Avec un échantillon de cette taille, la statistique est encore juste au-dessous de la valeur critique : on arrondit au-dessus."], [nMin(p0, e / 100, 1.96), "C'est le résultat avec $1{,}96$, pour un test bilatéral."], [4 * n0, "Quadrupler l'échantillon divise l'erreur-type par 2, mais ce n'est pas le calcul demandé."]], 0)}, verif: `Un écart de ${fr(e)} point${e >= 2 ? "s" : ""} devient significatif si l'échantillon est assez grand.`};
+    return {consigne: `D'habitude, ${P} % ${C[0]}. ${C[1]}. Sur ${n0} ${C[2]} tirés au hasard, la proportion observée est maintenant de ${fr(100 * ph)} %. On fait un test au seuil de 5 % : il ne montre pas de ${C[3]}. On suppose que la proportion observée ne change pas. Combien ${deN(C[2])} faut-il au minimum pour montrer une ${C[3]} ?`, empile: true, depart: `p_0=${p4(p0)}\\qquad\\hat p=${p4(ph)}`, brut: {val: N, calc: (() => { let n = 1; while (e / 100 / errT(p0, n) < 1.645) n++; return n; })()},
+      etapes: [pas("que se passe-t-il quand $n$ augmente ?", ["l'erreur-type diminue, donc $\\zobs$ s'éloigne de 0", "Oui : le même écart est divisé par un nombre plus petit."], "Dans l'erreur-type, on divise par $n$, sous la racine.", [["la valeur critique diminue, donc on rejette plus facilement", "La valeur critique dépend du seuil, pas de $n$."], ["l'écart observé augmente, donc $\\zobs$ s'éloigne de 0", "Dans l'énoncé, la proportion observée ne change pas, donc l'écart ne change pas."]], "n\\text{ augmente : l'erreur-type diminue}", "\\text{Idée}"),
+        pas("quelle inégalité faut-il écrire ?", [`$\\frac{${E}}{\\sqrt{${pq}/n}}\\geq1{,}645$`, "Oui : pour rejeter $H_0$, la statistique doit être supérieure ou égale à la valeur critique."], "La statistique est l'écart divisé par l'erreur-type. Elle doit être supérieure ou égale à la valeur critique d'un test d'un seul côté.", [[`$\\frac{${E}}{\\sqrt{${pq}/n}}\\geq0{,}05$`, "0,05 est le seuil. Il faut comparer la statistique avec la valeur critique."], [`$\\frac{${E}}{\\sqrt{${pq}/n}}\\geq1{,}96$`, `On veut montrer une ${C[3]} : le test est d'un seul côté.`]], `\\dfrac{${E}}{\\sqrt{${pq}/n}}\\geq1{,}645`, "\\text{Inégalité}"),
+        pas("comment isoler $n$ ?", [`$n\\geq\\frac{1{,}645^2\\times${pq}}{${E}^2}$`, "Oui : on met les deux membres au carré, puis on isole $n$."], "Mettez les deux membres au carré.", [[`$n\\geq\\frac{1{,}645\\times${pq}}{${E}}$`, "Il faut mettre au carré la valeur critique et l'écart."], [`$n\\geq\\frac{${E}^2}{1{,}645^2\\times${pq}}$`, "La fraction est à l'envers : quand l'écart est petit, il faut un grand échantillon."]], `n\\geq\\dfrac{1{,}645^2\\times${pq}}{${E}^2}\\approx${p4(val, 1)}`, "\\text{Calcul}")],
+      final: {question: `Combien ${deN(C[2])} faut-il au minimum ?`, options: choixP(N, [[N - 1, "Avec ce nombre, la statistique est encore un tout petit peu trop petite. Il faut arrondir à l'entier supérieur."], [nMin(p0, e / 100, 1.96), "C'est le résultat avec $1{,}96$, pour un test bilatéral."], [4 * n0, "Vous avez multiplié la taille de l'échantillon par 4. Il faut faire le calcul avec la formule."]], 0)}, verif: `Un écart de ${fr(e)} point${e >= 2 ? "s" : ""} devient significatif si l'échantillon est assez grand.`};
   }
   const {T, s, P, p0, n, k, al, A, c, se, ph, z, z2, rej, pv} = tirP(), D = `${p4(ph)}-${p4(p0)}`;
   return {consigne: `${T.q(P)} ${T.o(n, k)} Le seuil est de ${A} %.`, empile: true, depart: `n=${n}\\qquad\\hat p=\\frac{${k}}{${n}}=${p4(ph)}`, brut: {val: rond(z, 9), calc: rond((k - n * p0) / Math.sqrt(n * p0 * (1 - p0)), 9), texte: true, rej, pv, alpha: al},
-    etapes: [pas("quelles sont les hypothèses ?", [hyp2("p", p0, s), "Oui."], "$H_0$ : la valeur de référence. $H_1$ : ce que l'on cherche à montrer.", [[hyp2("p", p0, CONTR[s]), s === "b" ? "La question n'indique pas de sens." : "Relisez la question : c'est l'autre sens."], [hyp2("p", p0, s === "b" ? "g" : "b"), s === "b" ? "La question n'indique pas de sens." : "La question indique un sens."], [hyp2("\\hat p", p0, s), "Les hypothèses portent sur $p$, dans la population."]], `${H0E("p", p0)}\\quad ${H1T("p", p0, s)}`, "\\text{Hypothèses}"),
-      pas("quelles conditions faut-il vérifier ?", [`$${n}\\times${p4(p0)}=${p4(n * p0)}\\geq10$ et $${n}\\times${p4(1 - p0)}=${p4(n * (1 - p0))}\\geq10$`, "Oui : $np_0$ et $n(1-p_0)$."], "Ce sont les conditions $np_0\\geq10$ et $n(1-p_0)\\geq10$.", [[`$n=${n}\\geq30$, donc l'échantillon est assez grand`, "Cette condition concerne une moyenne."], [`$${n}\\times${p4(p0)}=${p4(n * p0)}\\geq10$ : une seule condition suffit`, "Il faut aussi vérifier $n(1-p_0)$."]], `np_0=${p4(n * p0)}\\quad n(1-p_0)=${p4(n * (1 - p0))}`, "\\text{Conditions}"),
-      pas("quelle est l'erreur-type ?", [`$${racT(p0, n)}${eg(se)}$`, "Oui : on calcule avec $p_0$."], "Le test suppose $H_0$ vraie : quelle proportion utiliser ?", [[`$${racT(ph, n)}${eg(errT(ph, n))}$`, "Avec $\\hat p$, c'est l'erreur-type d'un intervalle de confiance. Le test utilise $p_0$."], [`$\\frac{${p4(p0)}\\times${p4(1 - p0)}}{${n}}${eg(p0 * (1 - p0) / n, 5)}$`, "Il manque la racine carrée."]], `${racT(p0, n).replace("\\frac", "\\dfrac")}${eg(se)}`, "\\text{Erreur-type}"),
-      pas("que vaut la statistique de test ?", [`$\\frac{${D}}{${p4(se)}}${eg2(rond((ph - p0) / rond(se, 4), 9))}$`, "Oui : l'écart, en nombre d'erreurs-types."], "Proportion observée moins référence, divisé par l'erreur-type.", [[`$\\frac{${p4(p0)}-${p4(ph)}}{${p4(se)}}${eg2(rond((p0 - ph) / rond(se, 4), 9))}$`, "C'est l'observé <strong>moins</strong> la référence : le signe compte."], [`$\\frac{${p4(ph)}}{${p4(se)}}${eg2(rond(ph / rond(se, 4), 9))}$`, "On mesure un écart : il faut d'abord soustraire $p_0$."]], `\\zobs${exactA(z, 2) ? "=" : "\\approx"}${p4(z2)}`, "\\text{Statistique}")],
-    final: {question: `On rejette $H_0$ si $${avecQ3(regleTeX("\\zobs", c, s), c)}$. Que faut-il conclure ?`, options: finalTest(rej, OUI(A, T.c(P)), NON(A, T.c(P)), cmpZ(z2, c, s))}, verif: `L'écart observé est de ${fr(rond(100 * Math.abs(ph - p0), 2))} point${100 * Math.abs(ph - p0) >= 2 - 1e-9 ? "s" : ""}.`};
+    etapes: [pas("quelles sont les hypothèses ?", [hyp2("p", p0, s), "Oui."], "Dans $H_0$, on met la valeur de référence. Dans $H_1$, on met ce que l'on cherche à montrer.", [[hyp2("p", p0, CONTR[s]), s === "b" ? "L'énoncé ne dit pas si c'est plus ou moins : le test est bilatéral." : "Relisez l'énoncé : c'est l'autre sens."], [hyp2("p", p0, s === "b" ? "g" : "b"), s === "b" ? "L'énoncé ne dit pas si c'est plus ou moins : le test est bilatéral." : "L'énoncé dit si on cherche plus ou moins : le test n'est pas bilatéral."], [hyp2("\\hat p", p0, s), "Les hypothèses parlent de $p$, dans la population."]], `${H0E("p", p0)}\\quad ${H1T("p", p0, s)}`, "\\text{Hypothèses}"),
+      pas("quelles conditions faut-il vérifier ?", [`$${n}\\times${p4(p0)}=${p4(n * p0)}\\geq10$ et $${n}\\times${p4(1 - p0)}=${p4(n * (1 - p0))}\\geq10$`, "Oui : $np_0$ et $n(1-p_0)$."], "Il faut vérifier $np_0\\geq10$ et $n(1-p_0)\\geq10$.", [[`$n=${n}\\geq30$, donc l'échantillon est assez grand`, "Cette condition concerne une moyenne."], [`$${n}\\times${p4(p0)}=${p4(n * p0)}\\geq10$ : une seule condition suffit`, "Il faut aussi vérifier $n(1-p_0)$."]], `np_0=${p4(n * p0)}\\quad n(1-p_0)=${p4(n * (1 - p0))}`, "\\text{Conditions}"),
+      pas("quelle est l'erreur-type ?", [`$${racT(p0, n)}${eg(se)}$`, "Oui : on calcule avec $p_0$."], "Dans un test, on suppose que $H_0$ est vraie. Quelle proportion faut-il donc utiliser ?", [[`$${racT(ph, n)}${eg(errT(ph, n))}$`, "Avec $\\hat p$, c'est l'erreur-type d'un intervalle de confiance. Le test utilise $p_0$."], [`$\\frac{${p4(p0)}\\times${p4(1 - p0)}}{${n}}${eg(p0 * (1 - p0) / n, 5)}$`, "Vous avez oublié la racine carrée."]], `${racT(p0, n).replace("\\frac", "\\dfrac")}${eg(se)}`, "\\text{Erreur-type}"),
+      pas("que vaut la statistique de test ?", [`$\\frac{${D}}{${p4(se)}}${eg2(rond((ph - p0) / rond(se, 4), 9))}$`, "Oui : c'est l'écart, compté en erreurs-types."], "Calculez la proportion observée moins la référence, puis divisez par l'erreur-type.", [[`$\\frac{${p4(p0)}-${p4(ph)}}{${p4(se)}}${eg2(rond((p0 - ph) / rond(se, 4), 9))}$`, "Il y a une erreur de signe : il faut calculer la proportion observée <strong>moins</strong> la référence."], [`$\\frac{${p4(ph)}}{${p4(se)}}${eg2(rond(ph / rond(se, 4), 9))}$`, "Il faut d'abord calculer l'écart : la proportion observée moins $p_0$."]], `\\zobs${exactA(z, 2) ? "=" : "\\approx"}${p4(z2)}`, "\\text{Statistique}")],
+    final: {question: `On rejette $H_0$ si $${avecQ3(regleTeX("\\zobs", c, s), c)}$. Quelle est la conclusion ?`, options: finalTest(rej, OUI(A, T.c(P)), NON(A, T.c(P)), cmpZ(z2, c, s))}, verif: `L'écart observé est de ${fr(rond(100 * Math.abs(ph - p0), 2))} point${100 * Math.abs(ph - p0) >= 2 - 1e-9 ? "s" : ""}.`};
 }
 guide(tirerTP, "les exercices 3 et 4 de la feuille 6");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {p0, n, ph, se} = tirP(); return qNum({enonce: `On teste $H_0:p=${p4(p0)}$. L'échantillon a pour taille $n=${n}$ et donne $\\hat p=${p4(ph)}$. Que vaut l'erreur-type du test ?`, juste: se, calcul: Math.sqrt(p0 / n - p0 * p0 / n), faux: [[errT(ph, n), "Le test utilise $p_0$, pas $\\hat p$."], [p0 * (1 - p0) / n, "Il manque la racine carrée."], [Math.sqrt(p0 * (1 - p0)) / n, "On divise par $n$ <strong>sous</strong> la racine."]], corr: `<p>$${racT(p0, n)}${eg(se)}$.</p>`}); },
-  () => { const {p0, n, ph, se, z} = tirP(); return qNum({enonce: `$\\hat p=${p4(ph)}$, $p_0=${p4(p0)}$, et l'erreur-type est ${exactA(se) ? "" : "d'environ "}$${p4(se)}$. Que vaut $\\zobs$, au centième ?`, juste: rond(z, 2), calcul: rond((n * ph - n * p0) / Math.sqrt(n * p0 * (1 - p0)), 2), d: 2, faux: [[rond(-z, 2), "C'est l'observé moins la référence : le signe compte."], [rond((ph - p0) * 100, 2), "C'est l'écart en points. Il faut le diviser par l'erreur-type."], [rond(ph / se, 2), "Il faut d'abord soustraire $p_0$."]], corr: `<p>$\\frac{${p4(ph)}-${p4(p0)}}{${p4(se)}}${eg2(rond((ph - p0) / rond(se, 4), 9))}$.</p>`}); },
-  () => { const [n, P] = choisir([[60, 10], [80, 5], [150, 4], [300, 2], [80, 25], [120, 40], [250, 8], [400, 5]]), p = P / 100, v = n * p, ok = v >= 10; return qTexte(`On veut tester $H_0:p=${p4(p)}$ avec un échantillon de ${n} personnes. Peut-on utiliser le test du cours ?`, ok ? `oui, car $np_0=${p4(v)}$ et $n(1-p_0)=${p4(n - v)}$ atteignent 10` : `non, car $np_0=${p4(v)}$ est inférieur à 10`, ok ? [["non, car il faut $n\\geq500$ pour tester une proportion", "Cette condition n'existe pas."], [`non, car $p_0=${p4(p)}$ est inférieur à 0,5, la moitié`, "La proportion de référence peut être petite, si $n$ est assez grand."], [`oui, car $n=${n}$ est supérieur à 30, et cela suffit toujours`, "Cette condition concerne une moyenne, pas une proportion."]] : [[`oui, car $n=${n}$ est supérieur à 30`, "Cette condition concerne une moyenne, pas une proportion."], [`oui, car $n(1-p_0)=${p4(n - v)}$ dépasse 10`, "Il faut les deux conditions."], ["non, car il faut connaître $\\hat p$ pour le savoir", "Les conditions du test utilisent $p_0$, pas $\\hat p$."]], `<p>$np_0=${p4(v)}$ et $n(1-p_0)=${p4(n - v)}$ : ${ok ? "les deux conditions sont vérifiées" : "la première condition n'est pas vérifiée"}.</p>`, () => (Math.min(n * P, n * (100 - P)) >= 1000) === ok ? [] : ["condition mal jugée"]); },
-  () => { const {T, s, P, z2, c, rej, A, pv, al} = tirP(); return qTexte(`${T.q(P)} Un échantillon donne $\\zobs=${p4(z2)}$. On rejette $H_0$ si $${avecQ3(regleTeX("\\zobs", c, s), c)}$. Que conclure au seuil de ${A} % ?`, rej ? `les données montrent que ${T.c(P)}` : `les données ne montrent pas que ${T.c(P)}`, [[rej ? `les données ne montrent pas que ${T.c(P)}` : `les données montrent que ${T.c(P)}`, `$${cmpZ(z2, c, s)}$.`], [`les données prouvent que la part vaut encore exactement ${P} %`, "Un test ne prouve jamais $H_0$."], ["il faut refaire le test dans l'autre sens avant de conclure", "Le sens vient de la question. On ne le change pas après le calcul."]], `<p>$${cmpZ(z2, c, s)}$ : on ${rej ? "rejette" : "ne rejette pas"} $H_0$.</p>`, () => rej === (pv <= al) && rejette(z2, c, s) === rej ? [] : ["décision fausse"]); },
-  () => { const {C, P, p0, e, N, val} = tirN(); return qNum({enonce: `D'habitude, ${P} % ${C[0]}. On veut montrer une ${C[3]} au seuil de 5 %, avec un écart observé de ${fr(e)} point${e >= 2 ? "s" : ""}. Il faut $n\\geq\\frac{1{,}645^2\\times p_0(1-p_0)}{(\\hat p-p_0)^2}$. Combien ${deN(C[2])} faut-il au moins ?`, juste: N, calcul: (() => { let n = 1; while (e / 100 / errT(p0, n) < 1.645) n++; return n; })(), d: 0, faux: [[Math.floor(1.645 * p0 * (1 - p0) / (e / 100) ** 2) + 1, "Il faut mettre $1{,}645$ au carré."], [N - 1, "On arrondit au-dessus : sinon la statistique n'atteint pas la valeur critique."], [Math.ceil(1.645 ** 2 * p0 / (e / 100) ** 2), "Il manque le facteur $1-p_0$."]], corr: `<p>$\\frac{1{,}645^2\\times${p4(p0)}\\times${p4(1 - p0)}}{${p4(e / 100)}^2}\\approx${p4(val, 1)}$, donc au moins ${N} ${C[2]}.</p>`}); },
-  () => { const e = choisir([2, 3, 4]), [a, m] = choisir([[200, 4], [300, 4], [100, 9], [200, 9]]), r = Math.sqrt(m); return qTexte(`Deux enquêtes comparent une part à la même référence. Toutes les deux trouvent ${e} points de plus. La première compte ${a} réponses, la seconde ${a * m}. Que dire de leurs statistiques $\\zobs$ ?`, `celle de la seconde est ${r} fois plus grande`, [[`celle de la seconde est ${m} fois plus grande`, `L'erreur-type contient une racine carrée : $\\sqrt{${m}}=${r}$.`], [`celle de la seconde est ${r} fois plus petite`, "L'erreur-type est plus petite, donc la statistique est plus grande."], ["elles sont égales, car l'écart est le même", "On divise l'écart par l'erreur-type, qui dépend de $n$."]], `<p>$n$ est multiplié par ${m}, donc l'erreur-type est divisée par ${r}.</p>`, () => Math.abs(errT(.3, a) / errT(.3, a * m) - r) < 1e-9 ? [] : ["rapport faux"]); },
-  () => { if (Math.random() < .5) return qTexte("Dans le test, pourquoi calcule-t-on l'erreur-type avec $p_0$ et non avec $\\hat p$ ?", "parce que l'on raisonne en supposant $H_0$ vraie", [["parce que $\\hat p$ est inconnue avant la fin du test", "$\\hat p$ est connue : c'est la proportion de l'échantillon."], ["parce que $p_0$ est toujours plus grande que $\\hat p$", "Elle peut être plus grande ou plus petite."], ["parce que $p_0$ est la vraie proportion de la population", "On n'en sait rien : c'est justement ce que l'on teste."]], "<p>Le test mesure ce que donne le hasard <strong>si</strong> $H_0$ est vraie.</p>");
-    const P = 5 * alea(4, 12), b = choisir(["au-dessus", "au-dessous"]); return qTexte(`On veut savoir si une part de ${P} % a changé. L'échantillon donne une part ${b} de ${P} %. Quel test faut-il faire ?`, "un test bilatéral, comme prévu par la question", [[`un test unilatéral à ${b === "au-dessus" ? "droite" : "gauche"}, comme l'indiquent les données`, "Le sens vient de la question, jamais des données."], [`un test unilatéral à ${b === "au-dessus" ? "gauche" : "droite"}, pour vérifier l'autre sens`, "La question n'indique aucun sens."], ["aucun test, car le changement est déjà visible", "L'écart peut venir du hasard du tirage."]], "<p>Choisir le sens après avoir vu les données double le risque de rejeter $H_0$ à tort.</p>"); },
-  () => { const [a, b] = choisir([["une nouvelle affiche", "La nouvelle affiche ne sert à rien."], ["un nouveau questionnaire", "Le nouveau questionnaire ne sert à rien."], ["une formation à la vente", "La formation à la vente ne sert à rien."]]), e = choisir([.8, 1.2, 1.5]); return qTexte(`On teste ${a}. La part de ventes conclues est plus haute de ${fr(e)} point que d'habitude, mais on ne rejette pas $H_0$. Le directeur dit : « ${b} » Que lui répondre ?`, "l'écart peut être réel : l'échantillon ne permet pas de trancher", [["il a raison : le test prouve que rien n'a changé", "Ne pas rejeter $H_0$ ne prouve pas qu'elle est vraie."], ["il a tort : la part observée est plus haute, donc l'effet est réel", "Cet écart peut aussi venir du hasard du tirage."], ["il faut relever le seuil jusqu'à ce que l'on rejette $H_0$", "Le seuil se choisit avant de voir les résultats."]], "<p>Avec un échantillon plus grand, le même écart pourrait devenir significatif.</p>"); },
+  () => { const {p0, n, ph, se} = tirP(); return qNum({enonce: `On teste $H_0:p=${p4(p0)}$. Sur un échantillon de taille $n=${n}$, on trouve $\\hat p=${p4(ph)}$. Quelle est l'erreur-type du test ?`, juste: se, calcul: Math.sqrt(p0 / n - p0 * p0 / n), faux: [[errT(ph, n), "Pour un test, il faut utiliser $p_0$, pas $\\hat p$."], [p0 * (1 - p0) / n, "Vous avez oublié la racine carrée."], [Math.sqrt(p0 * (1 - p0)) / n, "On divise par $n$ <strong>sous</strong> la racine."]], corr: `<p>$${racT(p0, n)}${eg(se)}$.</p>`}); },
+  () => { const {p0, n, ph, se, z} = tirP(); return qNum({enonce: `On teste une proportion. On a $\\hat p=${p4(ph)}$ et $p_0=${p4(p0)}$. L'erreur-type est ${exactA(se) ? "" : "d'environ "}$${p4(se)}$. Que vaut $\\zobs$, au centième ?`, juste: rond(z, 2), calcul: rond((n * ph - n * p0) / Math.sqrt(n * p0 * (1 - p0)), 2), d: 2, faux: [[rond(-z, 2), "Il y a une erreur de signe : il faut calculer la proportion observée moins la référence."], [rond((ph - p0) * 100, 2), "C'est l'écart en points. Il faut le diviser par l'erreur-type."], [rond(ph / se, 2), "Il faut d'abord soustraire $p_0$."]], corr: `<p>$\\frac{${p4(ph)}-${p4(p0)}}{${p4(se)}}${eg2(rond((ph - p0) / rond(se, 4), 9))}$.</p>`}); },
+  () => { const [n, P] = choisir([[60, 10], [80, 5], [150, 4], [300, 2], [80, 25], [120, 40], [250, 8], [400, 5]]), p = P / 100, v = n * p, ok = v >= 10; return qTexte(`On veut tester $H_0:p=${p4(p)}$ avec un échantillon de ${n} personnes. Peut-on utiliser le test du cours ?`, ok ? `oui, car $np_0=${p4(v)}$ et $n(1-p_0)=${p4(n - v)}$ sont au moins égaux à 10` : `non, car $np_0=${p4(v)}$ est inférieur à 10`, ok ? [["non, car il faut $n\\geq500$ pour tester une proportion", "Cette condition n'existe pas."], [`non, car $p_0=${p4(p)}$ est inférieur à 0,5, la moitié`, "La proportion de référence peut être petite, si $n$ est assez grand."], [`oui, car $n=${n}$ est supérieur à 30, et cela suffit toujours`, "C'est la condition pour une moyenne, pas pour une proportion."]] : [[`oui, car $n=${n}$ est supérieur à 30`, "C'est la condition pour une moyenne, pas pour une proportion."], [`oui, car $n(1-p_0)=${p4(n - v)}$ dépasse 10`, "Il faut les deux conditions."], ["non, car il faut connaître $\\hat p$ pour le savoir", "Les conditions du test utilisent $p_0$, pas $\\hat p$."]], `<p>$np_0=${p4(v)}$ et $n(1-p_0)=${p4(n - v)}$ : ${ok ? "les deux conditions sont vérifiées" : "la première condition n'est pas vérifiée"}.</p>`, () => (Math.min(n * P, n * (100 - P)) >= 1000) === ok ? [] : ["condition mal jugée"]); },
+  () => { const {T, s, P, z2, c, rej, A, pv, al} = tirP(); return qTexte(`${T.q(P)} Avec un échantillon, on trouve $\\zobs=${p4(z2)}$. On rejette $H_0$ si $${avecQ3(regleTeX("\\zobs", c, s), c)}$. Quelle est la conclusion au seuil de ${A} % ?`, rej ? `les données montrent que ${T.c(P)}` : `les données ne montrent pas que ${T.c(P)}`, [[rej ? `les données ne montrent pas que ${T.c(P)}` : `les données montrent que ${T.c(P)}`, `Comparez encore les deux nombres : $${cmpZ(z2, c, s)}$.`], [`les données prouvent que la proportion est exactement de ${P} %`, "Un test ne prouve jamais que $H_0$ est vraie."], ["il faut refaire le test dans l'autre sens avant de conclure", "On choisit le sens avec la question. On ne change pas le sens après le calcul."]], `<p>$${cmpZ(z2, c, s)}$ : on ${rej ? "rejette" : "ne rejette pas"} $H_0$.</p>`, () => rej === (pv <= al) && rejette(z2, c, s) === rej ? [] : ["décision fausse"]); },
+  () => { const {C, P, p0, e, N, val} = tirN(); return qNum({enonce: `D'habitude, ${P} % ${C[0]}. On observe une ${C[3]} de ${fr(e)} point${e >= 2 ? "s" : ""}. On veut un échantillon assez grand pour rejeter $H_0$ au seuil de 5 %. Il faut $n\\geq\\frac{1{,}645^2\\times p_0(1-p_0)}{(\\hat p-p_0)^2}$. Combien ${deN(C[2])} faut-il au minimum ?`, juste: N, calcul: (() => { let n = 1; while (e / 100 / errT(p0, n) < 1.645) n++; return n; })(), d: 0, faux: [[Math.floor(1.645 * p0 * (1 - p0) / (e / 100) ** 2) + 1, "Il faut mettre $1{,}645$ au carré."], [N - 1, "Il faut arrondir à l'entier supérieur. Sinon, la statistique est plus petite que la valeur critique."], [Math.ceil(1.645 ** 2 * p0 / (e / 100) ** 2), "Vous avez oublié de multiplier par $1-p_0$."]], corr: `<p>$\\frac{1{,}645^2\\times${p4(p0)}\\times${p4(1 - p0)}}{${p4(e / 100)}^2}\\approx${p4(val, 1)}$, donc au moins ${N} ${C[2]}.</p>`}); },
+  () => { const e = choisir([2, 3, 4]), [a, m] = choisir([[200, 4], [300, 4], [100, 9], [200, 9]]), r = Math.sqrt(m); return qTexte(`Deux enquêtes testent la même proportion de référence. Dans les deux enquêtes, on trouve ${e} points de plus que la référence. Il y a ${a} réponses dans la première enquête et ${a * m} réponses dans la seconde. Que peut-on dire de $\\zobs$ dans la seconde enquête ?`, `$\\zobs$ est ${r} fois plus grande que dans la première`, [[`$\\zobs$ est ${m} fois plus grande que dans la première`, `Il y a une racine carrée dans l'erreur-type : $\\sqrt{${m}}=${r}$.`], [`$\\zobs$ est ${r} fois plus petite que dans la première`, "L'erreur-type est plus petite, donc la statistique est plus grande."], ["$\\zobs$ est la même, car l'écart est le même", "On divise l'écart par l'erreur-type. Et l'erreur-type dépend de $n$."]], `<p>$n$ est multiplié par ${m}, donc l'erreur-type est divisée par ${r}.</p>`, () => Math.abs(errT(.3, a) / errT(.3, a * m) - r) < 1e-9 ? [] : ["rapport faux"]); },
+  () => { if (Math.random() < .5) return qTexte("Dans le test, pourquoi calcule-t-on l'erreur-type avec $p_0$ et pas avec $\\hat p$ ?", "parce que, pour faire le test, on suppose que $H_0$ est vraie", [["parce qu'on ne connaît pas $\\hat p$ avant la fin du test", "On connaît $\\hat p$ : c'est la proportion dans l'échantillon."], ["parce que $p_0$ est toujours plus grande que $\\hat p$", "Non : $p_0$ peut être plus grande ou plus petite que $\\hat p$."], ["parce que $p_0$ est la vraie proportion de la population", "On ne le sait pas. On fait un test pour répondre à cette question."]], "<p>Le test mesure ce que donne le hasard <strong>si</strong> $H_0$ est vraie.</p>");
+    const P = 5 * alea(4, 12), b = choisir(["au-dessus", "au-dessous"]); return qTexte(`D'habitude, une proportion est de ${P} %. On veut savoir si elle a changé. Dans l'échantillon, la proportion est ${b} de ${P} %. Quel test faut-il faire ?`, "un test bilatéral, comme prévu par la question", [[`un test unilatéral à ${b === "au-dessus" ? "droite" : "gauche"}, comme l'indiquent les données`, "On choisit le sens avec la question, jamais avec les données."], [`un test unilatéral à ${b === "au-dessus" ? "gauche" : "droite"}, pour vérifier l'autre sens`, "On demande seulement si la proportion a changé : le test est bilatéral."], ["aucun test, car le changement est déjà visible", "L'écart est peut-être dû au hasard du tirage."]], "<p>Si on choisit le sens après avoir vu les données, le risque de rejeter $H_0$ à tort est deux fois plus grand.</p>"); },
+  () => { const [a, b] = choisir([["une nouvelle affiche", "La nouvelle affiche ne sert à rien."], ["un nouveau site internet", "Le nouveau site internet ne sert à rien."], ["une formation à la vente", "La formation à la vente ne sert à rien."]]), e = choisir([.8, 1.2, 1.5]); return qTexte(`On teste ${a}. Pour la proportion de clients qui achètent, on trouve ${fr(e)} point de plus que d'habitude, mais on ne rejette pas $H_0$. Le directeur dit : « ${b} » A-t-il raison ?`, "on ne sait pas : cet échantillon ne permet pas de conclure", [["il a raison : le test prouve que rien n'a changé", "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."], ["il a tort : la proportion observée est plus grande, donc c'est prouvé", "Cet écart est peut-être dû au hasard du tirage."], ["il faut choisir un seuil plus grand, pour pouvoir rejeter $H_0$", "Il faut choisir le seuil avant de voir les résultats, et ne plus le changer."]], "<p>Avec un échantillon plus grand, le même écart peut être significatif.</p>"); },
 ]);
 
 demarrerD({nombres: () => [["boutiques A", 30 / 120, .25], ["boutique B", 125 / 500, .25], ["B significatif", +(.05 / errT(.2, 500) >= 1.645), 1], ["A non significatif", +(.05 / errT(.2, 120) >= 1.645), 0], ["erreur-type B < 2 points", +(errT(.2, 500) < .02), 1], ["bord n=100", 20 + 1.645 * 4, 26.6, 1], ["bord n=400", 20 + 1.645 * 2, 23.3, 1],

@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 7 · environ 15 minutes, plus les exercices et le QCM</div>
   <h1>Comparer deux séries</h1>
-  <p class="chapeau">Deux séries peuvent avoir la même moyenne et ne pas du tout se valoir. Il faut aussi comparer leur étalement, avec le bon indicateur.</p>
+  <p class="chapeau">Deux séries peuvent avoir la même moyenne et être très différentes. Il faut aussi regarder si les valeurs sont proches ou loin de la moyenne. Pour cela, il faut choisir le bon indicateur.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Deux routes pour un même client</h2>
-<p>Un laboratoire livre une clinique. Un chauffeur a testé deux routes, 12 fois chacune. La durée moyenne est de 40 minutes pour la route A et de 40 minutes pour la route B. Un trajet de plus de 50 minutes fait perdre les échantillons.</p>
+<p>Un chauffeur apporte des échantillons de sang d'une clinique à un laboratoire. Il peut prendre deux routes. Il a essayé chaque route 12 fois. La durée moyenne est de 40 minutes pour la route A et de 40 minutes pour la route B. Si le trajet dure plus de 50 minutes, on ne peut plus utiliser les échantillons.</p>
 <div class="qcm">
-  <p class="question">Quelle route choisir ?</p>
+  <p class="question">Quelle route faut-il choisir ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : la moyenne ne dit pas si certains trajets dépassent 50 minutes. Il faut regarder comment les durées se répartissent."><span>on ne peut pas encore le dire</span></button>
-    <button type="button" data-v="non" data-r="Même moyenne ne veut pas dire mêmes durées. Une route peut être toujours proche de 40 minutes, et l'autre varier entre 20 et 60."><span>n'importe laquelle, elles se valent</span></button>
-    <button type="button" data-v="non" data-r="Une moyenne de 40 minutes peut convenir, si les durées varient peu autour d'elle."><span>aucune, car 40 est trop proche de 50</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la moyenne ne dit pas si certains trajets dépassent 50 minutes. Il faut regarder toutes les durées, pas seulement la moyenne."><span>on ne peut pas encore le dire</span></button>
+    <button type="button" data-v="non" data-r="Les moyennes sont égales, mais les durées peuvent être différentes. Par exemple, une route peut toujours durer environ 40 minutes, et l'autre entre 20 et 60 minutes."><span>n'importe laquelle, c'est pareil</span></button>
+    <button type="button" data-v="non" data-r="Une moyenne de 40 minutes n'est pas un problème, si toutes les durées sont proches de 40 minutes."><span>aucune, car 40 est trop proche de 50</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Même centre, étalement différent</h2>
-<p>Chaque boîte résume 12 trajets. Le bord gauche est $Q_1$, le trait jaune est la médiane, le bord droit est $Q_3$. Les moustaches vont jusqu'au minimum et au maximum. Étalez la route B, puis changez la limite.</p>
+<h2>La même moyenne, mais des valeurs plus ou moins étalées</h2>
+<p>Chaque boîte résume les durées de 12 trajets. Le bord gauche est $Q_1$, le trait jaune est la médiane et le bord droit est $Q_3$. Les moustaches (les traits de chaque côté) vont jusqu'au minimum et jusqu'au maximum. Changez l'étalement de B : les durées sont plus ou moins loin de 40 minutes. Changez ensuite la limite.</p>
 <div class="scene">
 <svg class="graphe" id="g-boi" role="img" aria-label="Boîtes à moustaches des deux routes et limite de durée"></svg>
 <div class="mesure" id="m-boi" aria-live="polite"></div>
@@ -456,21 +456,21 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-l">Limite (minutes)</label><input id="r-l" type="range" min="42" max="60" step="1" value="50"><b id="v-r-l"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Avec l'étalement 4, la boîte de B est beaucoup plus large que celle de A. Qu'est-ce que cela signifie ?</p>
+  <p class="question">Avec l'étalement 4, la boîte de B est beaucoup plus large que la boîte de A. Qu'est-ce que cela veut dire pour la route B ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : la largeur de la boîte mesure l'étalement de la moitié centrale de la série."><span>ses durées centrales sont plus étalées</span></button>
-    <button type="button" data-v="non" data-r="Il y a 12 trajets dans chaque série, et chaque boîte contient environ la moitié d'entre eux."><span>elle contient beaucoup plus de trajets</span></button>
-    <button type="button" data-v="non" data-r="Les deux moyennes valent 40 minutes. B est parfois plus rapide, parfois plus lente."><span>elle est plus lente en moyenne que A</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la boîte contient environ la moitié des durées, celles du milieu. Si la boîte est large, ces durées sont étalées."><span>les durées du milieu sont plus étalées</span></button>
+    <button type="button" data-v="non" data-r="Il y a 12 trajets dans chaque série, et chaque boîte contient environ la moitié des trajets."><span>il y a beaucoup plus de trajets dans la boîte</span></button>
+    <button type="button" data-v="non" data-r="Les deux moyennes sont de 40 minutes. La route B est parfois plus rapide, parfois plus lente."><span>en moyenne, elle est plus lente que la route A</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Boîte à moustaches.</strong> Elle résume une série par cinq nombres : le minimum, $Q_1$, $M$, $Q_3$ et le maximum. Chaque partie contient environ un quart des observations. Une partie longue n'en contient pas plus : ses valeurs sont plus étalées.</p>
-<p><strong>Écart interquartile.</strong> $Q_3-Q_1$ est la largeur de la boîte : elle mesure l'étalement de la moitié centrale de la série.</p>
-<p><strong>À moyennes proches</strong>, la série la plus régulière est celle qui a le plus petit écart-type.</p>
+<p><strong>Boîte à moustaches.</strong> Elle résume une série par cinq nombres : le minimum, $Q_1$, $M$, $Q_3$ et le maximum. Chaque partie contient environ un quart des observations. Si une partie est plus longue, elle ne contient pas plus d'observations : les valeurs sont seulement plus étalées.</p>
+<p><strong>Écart interquartile.</strong> $Q_3-Q_1$ est la largeur de la boîte. Il indique si les valeurs du milieu (environ la moitié de la série) sont serrées ou étalées.</p>
+<p><strong>Quand les moyennes sont proches</strong>, la série la plus régulière est celle qui a le plus petit écart-type.</p>
 </div>
-<h3>Et quand les moyennes sont très différentes ?</h3>
-<p>Un kiosque encaisse 400 € par jour en moyenne, une supérette 4000 € par jour. L'écart-type de la supérette est de 400 €. Réglez l'écart-type σ du kiosque, puis changez l'unité de l'axe.</p>
+<h3>Que faire quand les moyennes sont très différentes ?</h3>
+<p>On compare les recettes de deux commerces. Un kiosque reçoit en moyenne 400 € par jour. Une supérette reçoit en moyenne 4000 € par jour, avec un écart-type de 400 €. Choisissez l'écart-type σ du kiosque. Cliquez ensuite sur « en % de la moyenne ».</p>
 <div class="scene">
 <div class="puces" id="p-cv"><button type="button">en euros</button><button type="button">en % de la moyenne</button></div>
 <svg class="graphe" id="g-cv" role="img" aria-label="Moyenne et écart-type des recettes du kiosque et de la supérette"></svg>
@@ -478,112 +478,112 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-s">σ du kiosque</label><input id="r-s" type="range" min="20" max="200" step="20" value="120"><b id="v-r-s"></b></div>
 </div>
 <div class="encadre cle">
-<p><strong>Coefficient de variation.</strong> Il rapporte l'écart-type à la moyenne :</p>
+<p><strong>Coefficient de variation.</strong> C'est l'écart-type divisé par la moyenne :</p>
 <div class="md">CV=\frac{\sigma_x}{\bar x}</div>
-<p>Il n'a pas d'unité et s'écrit souvent en pourcentage. Il compare des séries positives dont les moyennes ou les unités sont différentes. On ne l'utilise pas pour des températures en °C : leur zéro est arbitraire.</p>
+<p>Il n'a pas d'unité. On l'écrit souvent en pourcentage. Il sert à comparer deux séries de valeurs positives, quand les moyennes ou les unités sont différentes. On ne l'utilise pas pour des températures en °C, car zéro degré ne veut pas dire « pas de température ».</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="8 (question 4) et 9">
 <div class="num">3 · La méthode</div>
-<h2>Position, dispersion, décision</h2>
+<h2>Comparer les moyennes, puis la dispersion, puis décider</h2>
 <div class="encadre">
 <ol>
-<li>Comparer les positions : les moyennes et les médianes.</li>
-<li>Comparer les dispersions.
-<br>Moyennes proches et même unité : l'écart-type suffit.
-<br>Moyennes très différentes, ou unités différentes : le coefficient de variation.</li>
-<li>Tracer les deux boîtes sur un même axe. Pour $N$ valeurs rangées, $Q_1$ et $Q_3$ ont pour rangs $\frac N4$ et $\frac{3N}4$, arrondis à l'entier supérieur.</li>
-<li>Répondre à la question de gestion : une limite à respecter, une activité à prévoir, un coût. Dire aussi si les données sont peu nombreuses.</li>
+<li>Comparer les moyennes et les médianes (la position).</li>
+<li>Comparer les dispersions (les valeurs sont-elles proches ou loin de la moyenne ?).
+<br>Si les moyennes sont proches et si l'unité est la même : comparer les écarts-types.
+<br>Si les moyennes sont très différentes ou si les unités sont différentes : comparer les coefficients de variation.</li>
+<li>Tracer les deux boîtes sur un même axe. Pour $N$ valeurs rangées, le rang de $Q_1$ est $\frac N4$ et le rang de $Q_3$ est $\frac{3N}4$. On arrondit ces rangs à l'entier supérieur.</li>
+<li>Répondre à la question posée : y a-t-il une limite à respecter, une activité à prévoir, un coût ? Dire aussi s'il y a peu de données.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Deux producteurs de légumes (guidé)</h3>
-<p>Deux producteurs livrent une cantine. On relève les quantités de dix jours, en kilogrammes, rangées dans l'ordre croissant. La cantine a besoin d'<strong>au moins</strong> 40 kg par jour.</p>
+<p>Deux fermes livrent des légumes à une cantine. Pendant dix jours, on note la quantité livrée par chaque ferme, en kilogrammes. On range les quantités dans l'ordre croissant. La cantine a besoin d'<strong>au moins</strong> 40 kg par jour.</p>
 <div class="scene etapes">
 <div class="etape">
 <p><strong>Ferme Nord</strong> : 45, 47, 48, 49, 50, 50, 51, 52, 53, 55
 <br><strong>Ferme Sud</strong> : 34, 38, 42, 46, 49, 51, 55, 58, 61, 66</p>
-<p>Les deux totaux valent 500 kg : les deux moyennes sont de 50 kg par jour. Les deux médianes aussi : $\frac{50+50}2=50$ et $\frac{49+51}2=50$.</p>
+<p>Les deux totaux sont de 500 kg, donc les deux moyennes sont de 50 kg par jour. Les deux médianes sont aussi de 50 kg : $\frac{50+50}2=50$ et $\frac{49+51}2=50$.</p>
 <div class="qcm">
   <p class="question">Quels sont les rangs de $Q_1$ et de $Q_3$ ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : $\frac{10}4=2{,}5$ et $\frac{30}4=7{,}5$, arrondis à l'entier supérieur."><span>rangs 3 et 8</span></button>
     <button type="button" data-v="non" data-r="On arrondit à l'entier supérieur, pas à l'entier inférieur : 2,5 donne 3 et 7,5 donne 8."><span>rangs 2 et 7</span></button>
-    <button type="button" data-v="non" data-r="Ce sont les rangs de la médiane : on fait la moyenne des valeurs de rangs 5 et 6."><span>rangs 5 et 6</span></button>
+    <button type="button" data-v="non" data-r="Ce sont les rangs pour la médiane : on fait la moyenne des valeurs aux rangs 5 et 6."><span>rangs 5 et 6</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>On lit les valeurs de rangs 3 et 8 dans chaque liste, puis on trace les deux boîtes sur le même axe.</p>
+<p>On lit les valeurs aux rangs 3 et 8 dans chaque liste, puis on trace les deux boîtes sur le même axe.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th></th><th>Min</th><th>$Q_1$</th><th>$M$</th><th>$Q_3$</th><th>Max</th></tr><tr><th>Nord</th><td>45</td><td>48</td><td>50</td><td>52</td><td>55</td></tr><tr><th>Sud</th><td>34</td><td>42</td><td>50</td><td>58</td><td>66</td></tr></tbody></table></div>
 <svg class="graphe" id="g-ex1" role="img" aria-label="Boîtes à moustaches des deux fermes"></svg>
 <div class="qcm">
-  <p class="question">Quels sont les écarts interquartiles ?</p>
+  <p class="question">Quels sont les écarts interquartiles des deux fermes ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : $52-48=4$ et $58-42=16$. La boîte de la ferme Sud est quatre fois plus large."><span>4 kg pour Nord, 16 kg pour Sud</span></button>
-    <button type="button" data-v="non" data-r="Ce sont les étendues : maximum moins minimum."><span>10 kg pour Nord, 32 kg pour Sud</span></button>
+    <button type="button" data-v="non" data-r="Ce sont les étendues (le maximum moins le minimum)."><span>10 kg pour Nord, 32 kg pour Sud</span></button>
     <button type="button" data-v="non" data-r="Vous avez pris $Q_3-M$ : l'écart interquartile est $Q_3-Q_1$."><span>2 kg pour Nord, 8 kg pour Sud</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Les sommes des carrés sont 25078 pour Nord et 25948 pour Sud. Donc :</p>
+<p>On met les quantités au carré, puis on les additionne. On trouve 25078 pour Nord et 25948 pour Sud. Les écarts-types sont donc :</p>
 <div class="md">\sigma_{\text{Nord}}=\sqrt{\frac{25078}{10}-50^2}\approx2{,}79</div>
 <div class="md">\sigma_{\text{Sud}}=\sqrt{\frac{25948}{10}-50^2}\approx9{,}74</div>
 <div class="qcm">
   <p class="question">Faut-il aussi calculer les coefficients de variation ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : les deux CV auraient le même dénominateur, 50. Le classement serait le même."><span>non, les deux moyennes sont égales</span></button>
-    <button type="button" data-v="non" data-r="Le CV sert quand les moyennes ou les unités sont différentes. Ici, la moyenne et l'unité sont les mêmes."><span>oui, il est toujours obligatoire</span></button>
-    <button type="button" data-v="non" data-r="Les écarts-types suffisent justement parce que les moyennes sont égales."><span>oui, car les écarts-types sont différents</span></button>
+    <button type="button" data-v="ok" data-r="Oui : pour les deux fermes, on diviserait par 50. La ferme la plus régulière serait donc la même."><span>non, les deux moyennes sont égales</span></button>
+    <button type="button" data-v="non" data-r="Le CV sert quand les moyennes ou les unités sont différentes. Ici, la moyenne et l'unité sont les mêmes."><span>oui, c'est toujours obligatoire</span></button>
+    <button type="button" data-v="non" data-r="Les moyennes sont égales. On peut donc comparer directement les écarts-types."><span>oui, car les écarts-types sont différents</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quelle ferme conseiller à la cantine ?</p>
+  <p class="question">Quelle ferme conseillez-vous à la cantine ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : son minimum est 45 kg. Sud a livré moins de 40 kg deux jours sur dix (34 et 38)."><span>Nord, qui a toujours livré au moins 40 kg</span></button>
-    <button type="button" data-v="non" data-r="Sud livre parfois plus, mais aussi parfois trop peu : 34 kg et 38 kg. La cantine a besoin d'un minimum."><span>Sud, qui a livré jusqu'à 66 kg en un jour</span></button>
-    <button type="button" data-v="non" data-r="Les moyennes sont égales, mais pas le risque de manquer de légumes."><span>l'une ou l'autre, à moyennes égales</span></button>
+    <button type="button" data-v="ok" data-r="Oui : Nord a toujours livré au moins 45 kg. Sud a livré moins de 40 kg deux jours sur dix (34 kg et 38 kg)."><span>Nord, qui a toujours livré au moins 40 kg</span></button>
+    <button type="button" data-v="non" data-r="Sud livre parfois plus, mais parfois pas assez : 34 kg et 38 kg. La cantine a besoin d'au moins 40 kg par jour."><span>Sud, qui a livré jusqu'à 66 kg en un jour</span></button>
+    <button type="button" data-v="non" data-r="Les moyennes sont égales. Mais avec Sud, la cantine risque plus de manquer de légumes."><span>l'une ou l'autre, car les moyennes sont égales</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>Rédiger la conclusion.</strong> « Les deux fermes livrent en moyenne 50 kg par jour, mais la ferme Nord est plus régulière ($\sigma\approx2{,}79$ kg contre $9{,}74$ kg). La ferme Sud est passée deux fois sous 40 kg. Je conseille la ferme Nord. »</p>
-<p>La ferme Sud peut rester utile si elle est moins chère et si la cantine garde des réserves. Dix jours, c'est peu : il faut continuer les relevés.</p>
+<p><strong>Rédiger la conclusion.</strong> « Les deux fermes livrent en moyenne 50 kg par jour, mais la ferme Nord est plus régulière ($\sigma\approx2{,}79$ kg contre $9{,}74$ kg). La ferme Sud a livré moins de 40 kg deux fois. Je conseille la ferme Nord. »</p>
+<p>La ferme Sud peut rester utile si elle est moins chère et si la cantine garde des réserves. Dix jours, c'est peu : il faut continuer à noter les quantités.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Le panier moyen (à vous)</h3>
+<h3>Exemple 2 · Les achats dans deux magasins (à vous)</h3>
 <p>Une boulangerie et un supermarché étudient le montant des achats de leurs clients.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="table-defile"><table class="loi"><tbody><tr><th></th><th>Moyenne</th><th>Écart-type</th></tr><tr><th>Boulangerie</th><td>6,40 €</td><td>2,30 €</td></tr><tr><th>Supermarché</th><td>45 €</td><td>11,80 €</td></tr></tbody></table></div>
 <div class="qcm">
-  <p class="question">Dans quel magasin les montants varient-ils le plus, <strong>par rapport à la moyenne</strong> ? Que faut-il comparer ?</p>
+  <p class="question">On veut savoir dans quel magasin les montants varient le plus, <strong>par rapport à la moyenne</strong>. Que faut-il comparer ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : les deux moyennes sont très différentes."><span>les coefficients de variation</span></button>
-    <button type="button" data-v="non" data-r="Un écart de 2 € est important pour un achat de 6 €, négligeable pour un achat de 45 €."><span>les deux écarts-types en euros</span></button>
-    <button type="button" data-v="non" data-r="Les moyennes comparent les niveaux, pas la dispersion."><span>les deux moyennes en euros</span></button>
+    <button type="button" data-v="non" data-r="Un écart de 2 €, c'est beaucoup pour un achat de 6 €, mais c'est peu pour un achat de 45 €."><span>les deux écarts-types en euros</span></button>
+    <button type="button" data-v="non" data-r="Avec les moyennes, on sait où on dépense le plus. On ne sait pas si les montants varient beaucoup."><span>les deux moyennes en euros</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="35.9" data-ok="Exact : $\frac{2{,}30}{6{,}40}\approx0{,}359$, soit environ 35,9 %." data-non="Écart-type divisé par moyenne, puis multiplié par 100." data-aide="Tapez $2{,}3\div6{,}4\times100$ et gardez une décimale.">
+<div class="saisie" data-reponse="35.9" data-ok="Exact : $\frac{2{,}30}{6{,}40}\approx0{,}359$, soit environ 35,9 %." data-non="Divisez l'écart-type par la moyenne, puis multipliez par 100." data-aide="Tapez $2{,}3\div6{,}4\times100$ et gardez une décimale.">
   <p class="question">Quel est le coefficient de variation de la boulangerie, en %, arrondi au dixième ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="26.2" data-ok="Exact : $\frac{11{,}80}{45}\approx0{,}262$, soit environ 26,2 %." data-non="Écart-type du supermarché divisé par la moyenne du supermarché, puis multiplié par 100." data-aide="Tapez $11{,}8\div45\times100$ et gardez une décimale.">
-  <p class="question">Quel est celui du supermarché, en %, arrondi au dixième ?</p>
+<div class="saisie" data-reponse="26.2" data-ok="Exact : $\frac{11{,}80}{45}\approx0{,}262$, soit environ 26,2 %." data-non="Divisez l'écart-type du supermarché par la moyenne du supermarché, puis multipliez par 100." data-aide="Tapez $11{,}8\div45\times100$ et gardez une décimale.">
+  <p class="question">Quel est le coefficient de variation du supermarché, en %, arrondi au dixième ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -592,9 +592,9 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Quelle conclusion est juste ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : 35,9 % contre 26,2 %. En euros, c'est pourtant le supermarché qui a l'écart-type le plus grand."><span>en proportion, les achats varient plus à la boulangerie</span></button>
+    <button type="button" data-v="ok" data-r="Oui : le CV est de 35,9 % à la boulangerie et de 26,2 % au supermarché. Pourtant, en euros, l'écart-type est plus grand au supermarché."><span>en proportion, les achats varient plus à la boulangerie</span></button>
     <button type="button" data-v="non" data-r="C'est vrai en euros, pas en proportion : 26,2 % est plus petit que 35,9 %."><span>en proportion, les achats varient plus au supermarché</span></button>
-    <button type="button" data-v="non" data-r="Le CV ne compare pas les montants eux-mêmes, mais leur dispersion."><span>les achats sont plus élevés à la boulangerie</span></button>
+    <button type="button" data-v="non" data-r="Le CV ne dit pas où les achats sont les plus élevés. Il dit où les montants varient le plus."><span>les achats sont plus élevés à la boulangerie</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -609,25 +609,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Attente de 40 clients à chacun des deux guichets, en minutes. Guichet 1 : $Q_1=4$, $M=5$, $Q_3=6$. Guichet 2 : $Q_1=3$, $M=5$, $Q_3=11$</div>
+  <div class="titre">Copie A · Un bureau de poste a deux guichets. Pour chaque guichet, on note le temps d'attente de 40 clients, en minutes. Guichet 1 : $Q_1=4$, $M=5$, $Q_3=6$. Guichet 2 : $Q_1=3$, $M=5$, $Q_3=11$</div>
   <button type="button" class="ligne" data-r="Juste : $M=5$ dans les deux cas.">Les deux médianes sont égales</button>
   <button type="button" class="ligne" data-r="Juste : $6-4=2$ et $11-3=8$.">Les écarts interquartiles sont 2 et 8 minutes</button>
-  <button type="button" class="ligne" data-faux="Chaque boîte contient environ la moitié des 40 clients. Une boîte large signale des attentes plus étalées, pas plus de clients.">La boîte du guichet 2 est plus large, donc elle contient plus de clients</button>
-  <button type="button" class="ligne" data-r="Juste : sa boîte est la plus étroite.">La moitié centrale des attentes est plus resserrée au guichet 1</button>
+  <button type="button" class="ligne" data-faux="Chaque boîte contient environ la moitié des 40 clients. Une boîte plus large veut dire que les temps d'attente sont plus étalés, pas qu'il y a plus de clients.">La boîte du guichet 2 est plus large, donc elle contient plus de clients</button>
+  <button type="button" class="ligne" data-r="Juste : sa boîte est la plus étroite.">Les temps d'attente du milieu sont plus serrés au guichet 1</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Factures d'électricité. Studios : moyenne 40 €, écart-type 10 €. Maisons : moyenne 200 €, écart-type 20 €</div>
-  <button type="button" class="ligne" data-faux="Les moyennes sont très différentes : il faut comparer les CV. Avec 25 % contre 10 %, ce sont les factures des <strong>studios</strong> qui varient le plus en proportion.">Comme 20 &gt; 10, les factures des maisons varient le plus en proportion</button>
+  <div class="titre">Copie B · On compare des factures d'électricité. Pour les studios, la moyenne est 40 € et l'écart-type est 10 €. Pour les maisons, la moyenne est 200 € et l'écart-type est 20 €</div>
+  <button type="button" class="ligne" data-faux="Les moyennes sont très différentes : il faut comparer les CV. Le CV est de 25 % pour les studios et de 10 % pour les maisons. En proportion, les factures des <strong>studios</strong> varient donc le plus.">Comme 20 &gt; 10, les factures des maisons varient le plus en proportion</button>
   <button type="button" class="ligne" data-r="Juste : 0,25 s'écrit 25 %.">Pour les studios, $CV=\frac{10}{40}=25\,\%$</button>
   <button type="button" class="ligne" data-r="Juste : 0,1 s'écrit 10 %.">Pour les maisons, $CV=\frac{20}{200}=10\,\%$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Durée de 100 appels, en minutes : minimum 1, $Q_1=3$, $M=5$, $Q_3=9$, maximum 30</div>
+  <div class="titre">Copie C · On a noté la durée de 100 appels, en minutes : minimum 1, $Q_1=3$, $M=5$, $Q_3=9$, maximum 30</div>
   <button type="button" class="ligne" data-r="Juste : $9-3=6$.">L'écart interquartile est de 6 minutes</button>
-  <button type="button" class="ligne" data-faux="Le trait de la boîte est la <strong>médiane</strong>. La boîte ne donne pas la moyenne. Ici, les appels très longs la tirent sans doute au-dessus de 5 minutes.">Le trait dans la boîte est à 5, donc la durée moyenne est de 5 minutes</button>
-  <button type="button" class="ligne" data-r="Juste : la partie droite de la boîte à moustaches, au-delà de $Q_3$, contient environ un quart des appels.">Environ un quart des appels durent 9 minutes ou plus</button>
+  <button type="button" class="ligne" data-faux="Le trait de la boîte est la <strong>médiane</strong>. On ne peut pas lire la moyenne sur une boîte. Ici, la moyenne est sans doute plus grande que 5 minutes, à cause des appels très longs.">Le trait dans la boîte est à 5, donc la durée moyenne est de 5 minutes</button>
+  <button type="button" class="ligne" data-r="Juste : environ un quart des appels sont à droite de $Q_3$, dans la moustache.">Environ un quart des appels durent 9 minutes ou plus</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -636,14 +636,14 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="8 (question 4) et 9">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Regardez d'abord les moyennes : elles vous disent quel indicateur de dispersion comparer.</p>
+<p>Regardez d'abord les moyennes. Si elles sont proches, comparez les écarts-types. Si elles sont très différentes, comparez les coefficients de variation.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
 <section class="bloc" id="plusloin" data-exercices="11">
 <div class="num">Pour aller plus loin · facultatif</div>
-<h2>Ajouter ou multiplier</h2>
-<p>Un magasin vend cinq articles à 14, 17, 21, 23 et 25 €. Leur moyenne est de 20 €, leur médiane de 21 € et leur écart-type de 4 €. Chaque prix $x$ devient $y=ax+b$. Réglez $a$, puis $b$ : lequel étale les prix ?</p>
+<h2>Ajouter un nombre ou multiplier par un nombre</h2>
+<p>Un magasin vend cinq articles à 14, 17, 21, 23 et 25 €. La moyenne est de 20 €, la médiane est de 21 € et l'écart-type est de 4 €. Le magasin change ses prix : chaque prix $x$ devient $y=ax+b$. Changez $a$, puis changez $b$. Dans quel cas les prix sont-ils plus étalés ?</p>
 <div class="scene">
 <svg class="graphe" id="g-aff" role="img" aria-label="Cinq prix avant et après la transformation"></svg>
 <div class="mesure" id="m-aff" aria-live="polite"></div>
@@ -651,10 +651,10 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-b">Ajouter b (€)</label><input id="r-b" type="range" min="0" max="10" step="1" value="6"><b id="v-r-b"></b></div>
 </div>
 <div class="encadre cle">
-<p>Si $y=ax+b$ avec $a>0$ : $\bar y=a\bar x+b$, la médiane devient $aM+b$ et $\sigma_y=a\,\sigma_x$. Ajouter $b$ décale toutes les valeurs, sans changer les écarts.</p>
+<p>Si $y=ax+b$ avec $a>0$ : $\bar y=a\bar x+b$, la médiane devient $aM+b$ et $\sigma_y=a\,\sigma_x$. Si on ajoute $b$, toutes les valeurs augmentent du même nombre : les écarts ne changent pas.</p>
 </div>
-<div class="saisie" data-reponse="10" data-ok="Exact : $\sigma_y=2\times5=10$ €. Les 4 € de prise en charge ne changent pas les écarts entre les courses." data-non="Quel nombre multiplie la distance ? Lui seul agit sur l'écart-type." data-aide="Ici $a=2$ et $b=4$ : on calcule $a\times\sigma_x$.">
-  <p class="question">Une course de taxi de $x$ km coûte $y=2x+4$ euros. Les courses font 12 km en moyenne, avec un écart-type de 5 km. Quel est l'écart-type des prix, en euros ?</p>
+<div class="saisie" data-reponse="10" data-ok="Exact : $\sigma_y=2\times5=10$ €. On ajoute 4 € à toutes les courses, donc les écarts entre les prix ne changent pas." data-non="Par quel nombre multiplie-t-on la distance ? Il faut multiplier l'écart-type par ce nombre." data-aide="Ici $a=2$ et $b=4$ : on calcule $a\times\sigma_x$.">
+  <p class="question">Une course de taxi de $x$ km coûte $y=2x+4$ euros. La distance moyenne des courses est de 12 km et l'écart-type est de 5 km. Quel est l'écart-type des prix, en euros ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -665,17 +665,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Deux séries de même moyenne peuvent être très différentes : on compare toujours position <strong>et</strong> dispersion.</li>
-<li>Boîte à moustaches : minimum, $Q_1$, $M$, $Q_3$, maximum. Chaque partie contient environ un quart des observations.</li>
-<li>Une boîte large signale des valeurs étalées, pas des observations plus nombreuses.</li>
-<li>Moyennes proches : on compare les écarts-types. Moyennes très différentes, ou unités différentes : on compare $CV=\frac{\sigma_x}{\bar x}$.</li>
-<li>On conclut par une décision liée au problème : limite, régularité, coût.</li>
+<li>Deux séries peuvent avoir la même moyenne et être très différentes. Il faut toujours comparer la position (moyenne, médiane) <strong>et</strong> la dispersion.</li>
+<li>Sur une boîte à moustaches, on lit le minimum, $Q_1$, $M$, $Q_3$ et le maximum. Chaque partie contient environ un quart des observations.</li>
+<li>Une boîte large veut dire que les valeurs sont étalées, pas qu'il y a plus d'observations.</li>
+<li>Si les moyennes sont proches, on compare les écarts-types. Si les moyennes sont très différentes, ou si les unités sont différentes, on compare $CV=\frac{\sigma_x}{\bar x}$.</li>
+<li>Pour conclure, on répond à la question posée : quel est le meilleur choix, et pourquoi ?</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 1</b>Exercices 8 (question 4) et 9. Pour aller plus loin : exercice 11.</div>
   <div class="carte"><b>Dans le cours</b>Partie I.5.</div>
-  <div class="carte"><b>Notion suivante</b>Des centaines de montants tous différents : on les regroupe en classes. Que devient alors la médiane ?</div>
+  <div class="carte"><b>Notion suivante</b>Quand il y a beaucoup de valeurs différentes, on les regroupe en classes. Comment trouver alors la médiane ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -810,7 +810,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -879,7 +879,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -964,7 +964,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1117,7 +1117,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1162,12 +1162,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1536,9 +1536,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1669,10 +1669,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2109,8 +2109,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2401,7 +2401,7 @@ curseursS(["r-k", "r-l"], (k, l) => {
   const R = boitesD($("#g-boi"), {L: [{nom: "Route A", v: cinq(A)}, {nom: "Route B", v: cinq(B)}], min: 15, max: 65, pas: 5, nomX: "durée (minutes)"}), x = R.X(l), g = l > 52;
   R.add("line", {x1: x, y1: 10, x2: x, y2: R.H - 38, stroke: "var(--pg)", "stroke-width": 2.4, "stroke-dasharray": "6 4"}); R.add("text", {x: x + (g ? -6 : 6), y: 98, "text-anchor": g ? "end" : "start", class: "etiquette", fill: "var(--pg)", style: HALO}, `limite ${l}`);
   const dit = n => n ? `${n} trajet${n > 1 ? "s" : ""} sur 12 ${n > 1 ? "dépassent" : "dépasse"} ${l} minutes` : `aucun trajet ne dépasse ${l} minutes`;
-  $("#m-boi").innerHTML = avecTypo(`Les deux moyennes valent 40 minutes. Route A : $\\sigma\\approx${n2(sig(A))}$, ${dit(na)}. Route B : $\\sigma\\approx${n2(sig(B))}$, ${dit(nb)}.` + (k === 1 ? " Les deux routes se valent." : ""));
+  $("#m-boi").innerHTML = avecTypo(`Les deux moyennes sont de 40 minutes. Route A : $\\sigma\\approx${n2(sig(A))}$, ${dit(na)}. Route B : $\\sigma\\approx${n2(sig(B))}$, ${dit(nb)}.` + (k === 1 ? " Les durées sont les mêmes sur les deux routes." : ""));
 });
 
 /* ================= Animation 2 : écart-type ou coefficient de variation ================= */
@@ -2414,8 +2414,8 @@ curseursS(["r-k", "r-l"], (k, l) => {
     add("line", {x1: g, y1: base, x2: W - g, y2: base, stroke: "var(--doux)", "stroke-width": 1.5}); add("text", {x: W - 4, y: 186, "text-anchor": "end", class: "nom-axe", style: "font-size:13px"}, u ? "% de la moyenne" : "recette par jour (€)");
     L.forEach(([nom, m, e], i) => { const y = 34 + 70 * i, c = u ? 100 : m, d = u ? 100 * e / m : e; add("rect", {x: X(c - d), y, width: X(c + d) - X(c - d), height: 28, fill: "var(--op)", opacity: .35, stroke: "var(--op)"}); add("line", {x1: X(c), y1: y - 4, x2: X(c), y2: y + 32, stroke: "var(--inc)", "stroke-width": 3.5});
       add("text", {x: g + 2, y: y - 9, class: "etiquette", fill: "var(--texte)", style: HALO}, fine(`${nom} : moyenne ± ${fr(rond(d, 1), 1)} ${u ? "%" : "€"}`)); });
-    const c = s / 400, cmp = c > .1 ? "En proportion, le kiosque est le plus irrégulier." : c < .1 ? "En proportion, c'est la supérette la plus irrégulière." : "En proportion, les deux commerces sont aussi irréguliers.";
-    $("#m-cv").innerHTML = avecTypo(u ? `Kiosque : $CV=\\frac{${s}}{400}=${pcT(c)}$. Supérette : $CV=\\frac{400}{4000}=10\\,\\%$. ${cmp}` : `En euros, la bande de la supérette est la plus large : 400 € contre ${s} €. Mais elle encaisse dix fois plus : pour comparer, il faut rapporter chaque écart-type à sa moyenne.`);
+    const c = s / 400, cmp = c > .1 ? "En proportion, les recettes du kiosque varient plus." : c < .1 ? "En proportion, les recettes de la supérette varient plus." : "En proportion, les recettes des deux commerces varient autant.";
+    $("#m-cv").innerHTML = avecTypo(u ? `Kiosque : $CV=\\frac{${s}}{400}=${pcT(c)}$. Supérette : $CV=\\frac{400}{4000}=10\\,\\%$. ${cmp}` : `En euros, l'écart-type de la supérette est le plus grand : 400 € contre ${s} € pour le kiosque. Mais la recette de la supérette est dix fois plus grande. Pour comparer, il faut diviser chaque écart-type par sa moyenne.`);
   }, {"r-s": v => v + NBSP + "€"});
 })();
 
@@ -2440,43 +2440,43 @@ curseursS(["r-a", "r-b"], (a, b) => {
 });
 
 /* ================= Générateur ================= */
-const LIM = [["Deux techniciens dépannent des imprimantes. Durée des interventions", "minutes", ["Karim", "Louise"], "une intervention ne doit pas durer plus de", "interventions"], ["Deux caisses d'un cinéma. Attente des clients", "minutes", ["la caisse 1", "la caisse 2"], "l'attente ne doit pas dépasser", "clients"], ["Deux applications de paiement. Durée de la transaction", "secondes", ["l'application Alpha", "l'application Bêta"], "une transaction ne doit pas durer plus de", "transactions"], ["Deux ateliers de montage. Durée de montage d'un meuble", "minutes", ["l'atelier Est", "l'atelier Ouest"], "un montage ne doit pas durer plus de", "montages"]];
-const CTXV = [["la cafétéria", "le traiteur", "€", [5, 8, 12], [150, 240, 400], "Montant des commandes"], ["l'agence", "le siège", "appels", [20, 30, 45], [300, 420, 560], "Nombre d'appels par jour"], ["les vis", "les plaques", "g", [4, 6, 15], [250, 350, 640], "Masse des pièces"], ["la boutique", "le site internet", "commandes", [15, 24, 35], [180, 260, 450], "Nombre de commandes par jour"]];
+const LIM = [["Deux techniciens réparent des imprimantes. Pour chaque technicien, on note la durée", "minutes", ["Karim", "Louise"], "une réparation ne doit pas durer plus de", "réparations"], ["Un cinéma a deux caisses. Pour chaque caisse, on note le temps d'attente", "minutes", ["la caisse 1", "la caisse 2"], "un client ne doit pas attendre plus de", "clients"], ["On compare deux applications de paiement. Pour chaque application, on note la durée", "secondes", ["l'application Alpha", "l'application Bêta"], "un paiement ne doit pas durer plus de", "paiements"], ["Deux ateliers montent des meubles. Pour chaque atelier, on note la durée de montage", "minutes", ["l'atelier Est", "l'atelier Ouest"], "le montage d'un meuble ne doit pas durer plus de", "meubles"]];
+const CTXV = [["la cafétéria", "le traiteur", "€", [5, 8, 12], [150, 240, 400], "le montant des commandes"], ["l'agence", "le siège", "appels", [20, 30, 45], [300, 420, 560], "le nombre d'appels par jour"], ["les vis", "les plaques", "g", [4, 6, 15], [250, 350, 640], "la masse des pièces"], ["la boutique", "le site internet", "commandes", [15, 24, 35], [180, 260, 450], "le nombre de commandes par jour"]];
 const ecarts8 = r => { let L; do { L = trie(Array.from({length: 8}, () => alea(-r, r))); } while (somme(L) || L[0] > -r + 1 || L[7] < r - 1); return L; };
 const Maj = s => s[0].toUpperCase() + s.slice(1);
 function tirerCmp() {
   if (Math.random() < .5) { // même moyenne, une limite à respecter
     const [titre, u, noms, regle, quoi] = choisir(LIM), m = choisir([20, 25, 30]); let A, B, l, nb; do { A = ecarts8(3).map(e => m + e); B = ecarts8(alea(9, 12)).map(e => m + e); l = m + choisir([4, 5]); nb = B.filter(v => v > l).length; } while (nb < 2 || new Set(B).size < 7 || !B.includes(l) && Math.random() < .5 || B[1] === B[2] && B[5] === B[6]);
     const r = alea(0, 1), P = noms[r], Q = noms[1 - r], S = 8 * m, dess = r ? [[Q, B], [P, A]] : [[P, A], [Q, B]], sA = sig(A), sB = sig(B), large = B.filter(v => v >= l).length; // P : série régulière
-    return {consigne: `${titre}, en ${u}, pour 8 ${quoi}. Les valeurs sont rangées dans l'ordre croissant.<br>${dess.map(([n, L]) => `${Maj(n)} : ${L.join(", ")}.`).join("<br>")}<br>Règle : ${regle} ${l} ${u}. Quel choix conseiller ?`, empile: true, depart: `\\text{Totaux : }${S}\\text{ et }${S}`, brut: {val: nb, calc: 8 - B.filter(v => v <= l).length, texte: true},
-      etapes: [pas("les deux totaux sont égaux. Que faire ensuite ?", [`la moyenne est la même, $\\frac{${S}}8=${m}$ : comparer les dispersions`, "Oui : la position ne les départage pas."], "Le total et le nombre de valeurs sont les mêmes. Quel indicateur est donc égal ? Que reste-t-il à regarder ?", [[`la moyenne est la même, $\\frac{${S}}8=${m}$ : les deux choix se valent`, "Des séries de même moyenne peuvent être étalées très différemment."], [`diviser les totaux par 2 pour obtenir la médiane, $\\frac{${S}}2=${S / 2}$`, "La médiane se lit au milieu de la liste rangée. Elle ne vient pas du total."]], `\\bar x=\\frac{${S}}8=${m}\\text{ dans les deux cas}`, "\\text{Position}"),
-        pas(`pour ${Q}, que valent $Q_1$ et $Q_3$ ?`, [`$Q_1=${B[1]}$ et $Q_3=${B[5]}$`, "Oui : les valeurs de rangs 2 et 6."], "Les rangs sont $\\frac84=2$ et $\\frac{24}4=6$. On lit les valeurs placées à ces rangs.", [[`$Q_1=${B[2]}$ et $Q_3=${B[6]}$`, "Vous avez pris les rangs 3 et 7."], ["$Q_1=2$ et $Q_3=6$", "Ce sont les rangs. Un quartile est une valeur de la série."], [`$Q_1=${B[0]}$ et $Q_3=${B[7]}$`, "Ce sont le minimum et le maximum."]], `Q_3-Q_1=${B[5]}-${par(B[1])}=${B[5] - B[1]}`, "\\text{Quartiles}"),
-        pas(`l'écart-type vaut environ ${fr(rond(sA, 2), 2)} pour ${P} et ${fr(rond(sB, 2), 2)} pour ${Q}. Où les durées sont-elles les plus régulières ?`, [`pour ${P}, car son écart-type est le plus petit`, "Oui : les durées restent proches de la moyenne."], "Un petit écart-type signifie que les valeurs restent proches de la moyenne.", [[`pour ${Q}, car son écart-type est le plus grand`, "Un grand écart-type signale des durées irrégulières."], ["la régularité est la même, car les moyennes sont égales", "La moyenne ne mesure pas la régularité."]], `\\sigma\\approx${n2(sA)}\\text{ contre }${n2(sB)}`, "\\text{Dispersion}"),
-        pas(`combien de fois la limite de ${l} ${u} est-elle dépassée ?`, [`0 fois pour ${P}, ${nb} fois pour ${Q}`, `Oui : on compte les valeurs strictement supérieures à ${l}.`], `Comptez, dans chaque liste, les valeurs strictement supérieures à ${l}.`, [[`0 fois pour ${P}, ${nb - 1} fois pour ${Q}`, `Recomptez les valeurs supérieures à ${l} pour ${Q}.`], large > nb ? [`0 fois pour ${P}, ${large} fois pour ${Q}`, `Une durée égale à ${l} ne dépasse pas la limite.`] : [`0 fois pour ${P}, ${nb + 1} fois pour ${Q}`, "Vous en comptez une de trop."], [`${nb} fois pour ${P}, 0 fois pour ${Q}`, "Vous avez échangé les deux séries."]], `0\\text{ fois contre }${nb}\\text{ fois}`, "\\text{Limite}")],
-      final: {question: "Quel conseil donner ?", options: [{choix: `choisir ${P} : même moyenne, mais la limite est toujours respectée`, v: "ok", r: "Oui."}, {choix: `choisir ${Q} : sa plus petite durée est ${B[0]} ${u}, la meilleure des deux`, v: "non", r: `Cette durée est exceptionnelle. ${Maj(Q)} dépasse aussi la limite ${nb} fois sur 8.`}, {choix: `choisir au hasard : la moyenne est de ${m} ${u} dans les deux cas`, v: "non", r: "Le risque de dépasser la limite n'est pas le même."}]}, verif: `Limite dépassée ${nb} fois sur 8 pour ${Q}, jamais pour ${P}. Huit relevés, c'est peu : il faut continuer à mesurer.`};
+    return {consigne: `${titre} de 8 ${quoi}, en ${u}. Les valeurs sont rangées dans l'ordre croissant.<br>${dess.map(([n, L]) => `${Maj(n)} : ${L.join(", ")}.`).join("<br>")}<br>Règle : ${regle} ${l} ${u}. Quel choix conseillez-vous ?`, empile: true, depart: `\\text{Totaux : }${S}\\text{ et }${S}`, brut: {val: nb, calc: 8 - B.filter(v => v <= l).length, texte: true},
+      etapes: [pas("les deux totaux sont égaux. Que peut-on dire, et que faut-il faire ensuite ?", [`la moyenne est la même, $\\frac{${S}}8=${m}$ : comparer les dispersions`, "Oui : les moyennes sont égales, donc elles ne permettent pas de choisir."], "Le total et le nombre de valeurs sont les mêmes, donc les moyennes sont égales. Que faut-il encore comparer ?", [[`la moyenne est la même, $\\frac{${S}}8=${m}$ : les deux choix sont aussi bons`, "Deux séries peuvent avoir la même moyenne et des valeurs plus ou moins étalées."], [`diviser les totaux par 2 pour trouver la médiane, $\\frac{${S}}2=${S / 2}$`, "On lit la médiane au milieu de la liste rangée. On ne la calcule pas avec le total."]], `\\bar x=\\frac{${S}}8=${m}\\text{ dans les deux cas}`, "\\text{Position}"),
+        pas(`pour ${Q}, quelles sont les valeurs de $Q_1$ et de $Q_3$ ?`, [`$Q_1=${B[1]}$ et $Q_3=${B[5]}$`, "Oui : ce sont les valeurs aux rangs 2 et 6."], "Les rangs sont $\\frac84=2$ et $\\frac{24}4=6$. Lisez les valeurs à ces rangs.", [[`$Q_1=${B[2]}$ et $Q_3=${B[6]}$`, "Vous avez lu les valeurs aux rangs 3 et 7. Il faut les rangs 2 et 6."], ["$Q_1=2$ et $Q_3=6$", "Ce sont les rangs. Un quartile est une valeur de la série."], [`$Q_1=${B[0]}$ et $Q_3=${B[7]}$`, "Ce sont le minimum et le maximum."]], `Q_3-Q_1=${B[5]}-${par(B[1])}=${B[5] - B[1]}`, "\\text{Quartiles}"),
+        pas(`l'écart-type est d'environ ${fr(rond(sA, 2), 2)} pour ${P} et ${fr(rond(sB, 2), 2)} pour ${Q}. Où les durées sont-elles les plus régulières ?`, [`pour ${P}, car son écart-type est le plus petit`, "Oui : les durées restent proches de la moyenne."], "Un petit écart-type veut dire que les valeurs restent proches de la moyenne.", [[`pour ${Q}, car son écart-type est le plus grand`, "Un grand écart-type veut dire que les durées sont irrégulières."], ["la régularité est la même, car les moyennes sont égales", "La moyenne ne dit pas si les durées sont régulières. Regardez l'écart-type."]], `\\sigma\\approx${n2(sA)}\\text{ contre }${n2(sB)}`, "\\text{Dispersion}"),
+        pas(`combien de durées dépassent la limite de ${l} ${u} ?`, [`0 fois pour ${P}, ${nb} fois pour ${Q}`, `Oui : on compte les valeurs strictement supérieures à ${l}.`], `Comptez, dans chaque liste, les valeurs strictement supérieures à ${l}.`, [[`0 fois pour ${P}, ${nb - 1} fois pour ${Q}`, `Recomptez les valeurs supérieures à ${l} pour ${Q}.`], large > nb ? [`0 fois pour ${P}, ${large} fois pour ${Q}`, `Une durée égale à ${l} ne dépasse pas la limite.`] : [`0 fois pour ${P}, ${nb + 1} fois pour ${Q}`, "Vous avez compté une valeur de trop."], [`${nb} fois pour ${P}, 0 fois pour ${Q}`, "Vous avez échangé les deux séries."]], `0\\text{ fois contre }${nb}\\text{ fois}`, "\\text{Limite}")],
+      final: {question: "Quel choix conseillez-vous ?", options: [{choix: `choisir ${P} : la moyenne est la même, mais la limite est toujours respectée`, v: "ok", r: "Oui."}, {choix: `choisir ${Q} : la plus petite durée est ${B[0]} ${u}, c'est la meilleure`, v: "non", r: `C'est une seule durée sur 8. Avec ${Q}, la limite est dépassée ${nb} fois sur 8.`}, {choix: `choisir au hasard : la moyenne est de ${m} ${u} dans les deux cas`, v: "non", r: "Les moyennes sont égales, mais on ne risque pas autant de dépasser la limite."}]}, verif: `La limite est dépassée ${nb} fois sur 8 pour ${Q}, et jamais pour ${P}. Huit valeurs, c'est peu : il faut continuer à mesurer.`};
   }
   const [a, b, u, A, B, v] = choisir(CTXV), m1 = choisir(A), m2 = choisir(B); let s1, s2, c1, c2; do { s1 = rond(m1 * alea(10, 55) / 100, 1); s2 = rond(m2 * alea(10, 55) / 100, 0); c1 = 100 * s1 / m1; c2 = 100 * s2 / m2; } while (Math.abs(c1 - c2) < 5);
   const q = c1 > c2, G = q ? a : b, F = q ? b : a, t = v => `${p4(v, 1)}\\,\\%`, e = v => exactA(v, 1) ? "=" : "\\approx", de = s => s.replace(/^le /, "du ").replace(/^les /, "des ").replace(/^(la |l')/, "de $1");
-  return {consigne: `${v}${u.length < 3 ? `, en ${u}` : ""}.${tabL([["", "Moyenne", "Écart-type"], [Maj(a), m1, s1], [Maj(b), m2, s2]], {tete: true})}Où la dispersion est-elle la plus forte par rapport à la moyenne ?`, empile: true, depart: `\\bar x_1=${p4(m1)}\\qquad\\bar x_2=${p4(m2)}`, brut: {val: Math.max(c1, c2), calc: 100 / Math.min(m1 / s1, m2 / s2), texte: true},
-    etapes: [pas("quel indicateur faut-il comparer ?", ["le coefficient de variation $\\frac{\\sigma}{\\bar x}$", "Oui : les deux moyennes sont très différentes."], "Les deux moyennes n'ont pas le même ordre de grandeur. Il faut un indicateur sans unité.", [["l'écart-type $\\sigma$, sans autre calcul", `Un écart de ${fr(s1)} ${s1 < 2 ? u.replace(/s$/, "") : u} n'a pas la même importance pour une moyenne de ${m1} et pour une moyenne de ${m2}.`], ["l'étendue, maximum moins minimum", "On ne la connaît pas, et elle dépend aussi du niveau des valeurs."]], "CV=\\frac{\\sigma}{\\bar x}", "\\text{Indicateur}"),
-      pas(`quel est le coefficient ${de(a)} ?`, [`$\\frac{${p4(s1)}}{${m1}}${e(c1)}${t(c1)}$`, "Oui : écart-type divisé par moyenne."], "On divise l'écart-type par la moyenne de la même série.", [[`$\\frac{${p4(s1)}}{${m2}}${e(100 * s1 / m2)}${t(100 * s1 / m2)}$`, "Chaque écart-type va avec sa propre moyenne."], [`$\\frac{${m1}}{${p4(s1)}}${eg(m1 / s1, 2)}$`, "Le quotient est inversé."]], `CV_1${e(c1)}${t(c1)}`, "\\text{Série 1}"),
-      pas(`et le coefficient ${de(b)} ?`, [`$\\frac{${s2}}{${m2}}${e(c2)}${t(c2)}$`, "Oui."], "Même calcul, avec la seconde série.", [[`$\\frac{${m2}}{${s2}}${eg(m2 / s2, 2)}$`, "Le quotient est inversé."], [`$\\frac{${s2}}{${m1}}${eg(s2 / m1, 2)}$`, "Chaque écart-type va avec sa propre moyenne."]], `CV_2${e(c2)}${t(c2)}`, "\\text{Série 2}")],
-    final: {question: "Quelle conclusion est juste ?", options: [{choix: `en proportion, la dispersion est plus forte pour ${G}`, v: "ok", r: "Oui."}, {choix: `en proportion, la dispersion est plus forte pour ${F}`, v: "non", r: "Comparez de nouveau les deux pourcentages."}, {choix: "en proportion, les deux dispersions sont égales", v: "non", r: "Les deux coefficients sont nettement différents."}]}, verif: `${fr(rond(Math.max(c1, c2), 1), 1)} % contre ${fr(rond(Math.min(c1, c2), 1), 1)} %.`};
+  return {consigne: `On étudie ${v}${u.length < 3 ? `, en ${u}` : ""}.${tabL([["", "Moyenne", "Écart-type"], [Maj(a), m1, s1], [Maj(b), m2, s2]], {tete: true})}Par rapport à la moyenne, où la dispersion est-elle la plus forte ?`, empile: true, depart: `\\bar x_1=${p4(m1)}\\qquad\\bar x_2=${p4(m2)}`, brut: {val: Math.max(c1, c2), calc: 100 / Math.min(m1 / s1, m2 / s2), texte: true},
+    etapes: [pas("quel indicateur faut-il comparer ?", ["le coefficient de variation $\\frac{\\sigma}{\\bar x}$", "Oui : les deux moyennes sont très différentes."], "Les deux moyennes sont très différentes. Il faut diviser chaque écart-type par sa moyenne.", [["l'écart-type $\\sigma$, sans autre calcul", `Un écart de ${fr(s1)} ${s1 < 2 ? u.replace(/s$/, "") : u} n'a pas la même importance pour une moyenne de ${m1} et pour une moyenne de ${m2}.`], ["l'étendue (le maximum moins le minimum)", "On ne connaît pas l'étendue. Et elle est souvent plus grande quand les valeurs sont grandes."]], "CV=\\frac{\\sigma}{\\bar x}", "\\text{Indicateur}"),
+      pas(`quel est le coefficient ${de(a)} ?`, [`$\\frac{${p4(s1)}}{${m1}}${e(c1)}${t(c1)}$`, "Oui : on divise l'écart-type par la moyenne."], "Il faut diviser l'écart-type par la moyenne de la même série.", [[`$\\frac{${p4(s1)}}{${m2}}${e(100 * s1 / m2)}${t(100 * s1 / m2)}$`, "Vous avez pris la moyenne de l'autre série."], [`$\\frac{${m1}}{${p4(s1)}}${eg(m1 / s1, 2)}$`, "La division est à l'envers : il faut diviser l'écart-type par la moyenne."]], `CV_1${e(c1)}${t(c1)}`, "\\text{Série 1}"),
+      pas(`quel est le coefficient ${de(b)} ?`, [`$\\frac{${s2}}{${m2}}${e(c2)}${t(c2)}$`, "Oui."], "Faites le même calcul avec la deuxième série.", [[`$\\frac{${m2}}{${s2}}${eg(m2 / s2, 2)}$`, "La division est à l'envers : il faut diviser l'écart-type par la moyenne."], [`$\\frac{${s2}}{${m1}}${eg(s2 / m1, 2)}$`, "Vous avez pris la moyenne de l'autre série."]], `CV_2${e(c2)}${t(c2)}`, "\\text{Série 2}")],
+    final: {question: "Quelle conclusion est juste ?", options: [{choix: `en proportion, la dispersion est plus forte pour ${G}`, v: "ok", r: "Oui."}, {choix: `en proportion, la dispersion est plus forte pour ${F}`, v: "non", r: "Comparez de nouveau les deux pourcentages."}, {choix: "en proportion, les deux dispersions sont égales", v: "non", r: "Les deux coefficients sont très différents."}]}, verif: `${fr(rond(Math.max(c1, c2), 1), 1)} % contre ${fr(rond(Math.min(c1, c2), 1), 1)} %.`};
 }
 guide(tirerCmp, "les exercices 8 (question 4) et 9 de la feuille 1");
 
 /* ================= QCM final ================= */
 const pct = v => `$${p4(v, 1)}$ %`;
 qcmP([
-  () => { const m = choisir([24, 35, 48, 60, 75, 140]), s = rond(m * alea(8, 45) / 100 + .3, 1), [q, u] = choisir([["La durée d'un rendez-vous", "min"], ["Le montant d'une note de frais", "€"], ["La masse d'une palette", "kg"]]); return qNum({enonce: `${q} a pour moyenne ${m} ${u} et pour écart-type ${fr(s)} ${u}. Quel est le coefficient de variation, arrondi au dixième ?`, juste: 100 * s / m, calcul: 100 / (m / s), ecrire: pct, faux: [[100 * m / s, "Le quotient est inversé : c'est l'écart-type divisé par la moyenne."], [s, "C'est l'écart-type, pas un pourcentage."], [100 - 100 * s / m, "Il n'y a rien à retrancher à 100 %."]], corr: `<p>$\\frac{${p4(s)}}{${m}}${egP(s / m)}$.</p>`}); },
-  () => { const m = choisir([40, 60, 120, 250]), c = choisir([15, 20, 25, 35]); return qNum({enonce: `Les primes versées dans une entreprise ont une moyenne de ${m} € et un coefficient de variation de ${c} %. Quel est leur écart-type ?`, juste: m * c / 100, calcul: m / (100 / c), d: 2, unite: " €", faux: [[c, "C'est le coefficient de variation, pas un montant."], [m / (c / 100), "$\\sigma_x=CV\\times\\bar x$ : on multiplie."], [m + m * c / 100, "Il ne faut pas ajouter la moyenne."]], corr: `<p>$\\sigma_x=CV\\times\\bar x=${p4(c / 100)}\\times${m}=${n2(m * c / 100)}$ €.</p>`}); },
-  () => { let L; do { L = trie(Array.from({length: 12}, () => alea(5, 40))); } while (new Set(L).size < 12); const J = L[8] - L[2]; return qNum({enonce: `Nombre de colis préparés par 12 salariés : ${L.join(", ")}. Quel est l'écart interquartile ?`, juste: J, calcul: quartBis(L, 3) - quartBis(L, 1), d: 0, faux: [[L[11] - L[0], "C'est l'étendue."], [6, "Vous avez soustrait les rangs 9 et 3, pas les valeurs."], [L[9] - L[3], "Vous avez pris les rangs 4 et 10. Ici, les rangs sont 3 et 9."], [quart(L, 3) - med(L), "Il faut retrancher $Q_1$, pas la médiane."]], corr: `<p>Rangs : $\\frac{12}4=3$ et $\\frac{36}4=9$. Donc $Q_3-Q_1=${L[8]}-${L[2]}=${J}$.</p>`}); },
-  () => { let L, m; do { L = trie(Array.from({length: 4}, () => alea(4, 40))); m = moy(L); } while (!Number.isInteger(m) || new Set(L).size < 4 || sig(L) / m < .1); const s = sig(L), C = somme(L.map(v => v * v)); return qNum({enonce: `Quel est le coefficient de variation de la série ${L.join(", ")}, arrondi au dixième ?`, juste: 100 * s / m, calcul: 100 * Math.sqrt(C / 4 / m / m - 1), ecrire: pct, faux: [[100 * s * s / m, "Vous avez pris la variance au lieu de l'écart-type."], [100 * m / s, "Le quotient est inversé."], [100 * sdc(L) / m, "L'écart-type du cours a pour diviseur $N$, pas $N-1$."]], corr: `<p>$\\bar x=${m}$, $\\Var(x)=\\frac{${C}}4-${m}^2=${n2(s * s)}$ et $\\sigma_x${eg2(s)}$. Donc $CV\\approx${p4(100 * s / m, 1)}\\,\\%$.</p>`}); },
-  () => { const a = alea(5, 15), b = a + alea(4, 9), c = b + alea(3, 9), d = c + alea(4, 12), e = d + alea(20, 40), k = alea(0, 2), Q = [[`au plus ${b}`, "25 %", "C'est la partie à gauche de $Q_1$."], [`entre ${b} et ${d}`, "50 %", "C'est la boîte, entre $Q_1$ et $Q_3$."], [`au moins ${b}`, "75 %", "C'est tout ce qui est à droite de $Q_1$ : trois parties sur quatre."]][k]; return qTexte(`Une boîte à moustaches résume l'âge de 200 machines, en mois : minimum ${a}, $Q_1=${b}$, $M=${c}$, $Q_3=${d}$, maximum ${e}. Quelle part des machines a ${Q[0]} mois, environ ?`, Q[1], ["25 %", "50 %", "75 %"].filter(x => x !== Q[1]).map(x => [x, "Chacune des quatre parties contient environ un quart des machines."]).concat([["on ne peut pas le savoir", "Les quartiles partagent justement la série en quatre parties d'effectifs voisins."]]), `<p>${Q[2]}</p>`, () => []); },
-  () => { const [q, a, b] = choisir([["Temps d'attente dans deux centres d'appels", "Lille", "Metz"], ["Dépenses des clients de deux magasins", "Lyon", "Brest"], ["Durée des visites dans deux agences immobilières", "Nantes", "Reims"]]), N = choisir([50, 80, 120]); return qTexte(`${q}, ${N} relevés pour chacun. Les médianes sont égales, mais la boîte de ${b} est trois fois plus large que celle de ${a}. Que peut-on dire ?`, `les valeurs centrales sont plus étalées pour ${b}`, [[`il y a plus de relevés dans la boîte de ${b}`, `Chaque boîte contient environ la moitié des ${N} relevés.`], [`les valeurs sont plus grandes en général pour ${b}`, "Les médianes sont égales : le niveau central est le même."], [`les valeurs sont plus régulières pour ${b}`, "C'est l'inverse : une boîte large signale des valeurs irrégulières."]], "<p>La largeur de la boîte est l'écart interquartile : elle mesure un étalement, pas un effectif.</p>"); },
-  () => { const s1 = choisir([3, 4]), m1 = 10, m2 = choisir([200, 400]), s2 = m2 / choisir([10, 20]); return qTexte(`Service 1 : $\\bar x=${m1}$ et $\\sigma_x=${s1}$. Service 2 : $\\bar x=${m2}$ et $\\sigma_x=${s2}$, dans la même unité. Quelle phrase est juste ?`, "l'écart-type est plus grand au service 2, le CV est plus grand au service 1", [["l'écart-type et le CV sont tous les deux plus grands au service 2", `Les CV sont ${pc(s1 / m1)} et ${pc(s2 / m2)}.`], ["l'écart-type et le CV sont tous les deux plus grands au service 1", `Les écarts-types sont ${s1} et ${s2}.`], ["l'écart-type est plus grand au service 1, le CV est plus grand au service 2", "C'est l'inverse : recalculez les deux quotients."]], `<p>Écarts-types : ${s1} et ${s2}. CV : ${pc(s1 / m1)} et ${pc(s2 / m2)}.</p>`, () => s2 > s1 && s1 / m1 > s2 / m2 ? [] : ["comparaison fausse"]); },
-  () => { if (Math.random() < .5) { const m = alea(20, 50), a = alea(1, 2), b = alea(8, 14); return qTexte(`Deux imprimeurs livrent en ${m} heures en moyenne. L'écart-type est de ${a} h pour le premier et de ${b} h pour le second. Un client exige une livraison en ${m + 6} heures au plus. Quel conseil donner ?`, "prendre le premier, dont les délais sont plus réguliers", [["prendre le second, dont l'écart-type est plus grand", "Un grand écart-type augmente le risque de dépasser la limite."], ["prendre l'un ou l'autre, car les moyennes sont égales", "La moyenne ne dit rien du risque de retard."], ["prendre le second, car il est plus rapide en moyenne", "Les moyennes sont égales."]], "<p>À moyennes égales, le plus petit écart-type indique les délais les plus prévisibles.</p>"); }
-    return qTexte("On veut comparer la dispersion de deux séries. Dans quel cas l'écart-type seul ne suffit-il pas ?", "les moyennes sont de 12 € et de 900 €", [["les moyennes sont de 50 € et de 51 €", "Les niveaux sont presque les mêmes : l'écart-type suffit."], ["les deux séries ont 30 valeurs chacune", "Le nombre de valeurs n'est pas le problème."], ["les deux séries ont la même médiane", "Les niveaux sont proches : l'écart-type suffit."]], "<p>Quand les moyennes sont très différentes, on compare les coefficients de variation.</p>"); },
+  () => { const m = choisir([24, 35, 48, 60, 75, 140]), s = rond(m * alea(8, 45) / 100 + .3, 1), [q, u] = choisir([["la durée des rendez-vous", "min"], ["le montant des notes de frais", "€"], ["la masse des palettes", "kg"]]); return qNum({enonce: `On étudie ${q}. La moyenne est de ${m} ${u} et l'écart-type est de ${fr(s)} ${u}. Quel est le coefficient de variation, arrondi au dixième ?`, juste: 100 * s / m, calcul: 100 / (m / s), ecrire: pct, faux: [[100 * m / s, "La division est à l'envers : il faut diviser l'écart-type par la moyenne."], [s, "C'est l'écart-type, pas un pourcentage."], [100 - 100 * s / m, "Il ne faut pas faire 100 % moins le résultat."]], corr: `<p>$\\frac{${p4(s)}}{${m}}${egP(s / m)}$.</p>`}); },
+  () => { const m = choisir([40, 60, 120, 250]), c = choisir([15, 20, 25, 35]); return qNum({enonce: `Dans une entreprise, la prime moyenne est de ${m} €. Le coefficient de variation des primes est de ${c} %. Quel est l'écart-type des primes ?`, juste: m * c / 100, calcul: m / (100 / c), d: 2, unite: " €", faux: [[c, "C'est le coefficient de variation, pas un montant."], [m / (c / 100), "Il faut multiplier : $\\sigma_x=CV\\times\\bar x$."], [m + m * c / 100, "Il ne faut pas ajouter la moyenne."]], corr: `<p>$\\sigma_x=CV\\times\\bar x=${p4(c / 100)}\\times${m}=${n2(m * c / 100)}$ €.</p>`}); },
+  () => { let L; do { L = trie(Array.from({length: 12}, () => alea(5, 40))); } while (new Set(L).size < 12); const J = L[8] - L[2]; return qNum({enonce: `On a noté le nombre de colis préparés par 12 salariés : ${L.join(", ")}. Quel est l'écart interquartile ?`, juste: J, calcul: quartBis(L, 3) - quartBis(L, 1), d: 0, faux: [[L[11] - L[0], "C'est l'étendue, pas l'écart interquartile."], [6, "Vous avez soustrait les rangs 9 et 3, pas les valeurs."], [L[9] - L[3], "Vous avez pris les rangs 4 et 10. Ici, les rangs sont 3 et 9."], [quart(L, 3) - med(L), "Il faut soustraire $Q_1$, pas la médiane."]], corr: `<p>Les rangs sont $\\frac{12}4=3$ et $\\frac{36}4=9$. Donc $Q_3-Q_1=${L[8]}-${L[2]}=${J}$.</p>`}); },
+  () => { let L, m; do { L = trie(Array.from({length: 4}, () => alea(4, 40))); m = moy(L); } while (!Number.isInteger(m) || new Set(L).size < 4 || sig(L) / m < .1); const s = sig(L), C = somme(L.map(v => v * v)); return qNum({enonce: `Quel est le coefficient de variation de la série ${L.join(", ")}, arrondi au dixième ?`, juste: 100 * s / m, calcul: 100 * Math.sqrt(C / 4 / m / m - 1), ecrire: pct, faux: [[100 * s * s / m, "Vous avez pris la variance au lieu de l'écart-type."], [100 * m / s, "La division est à l'envers : il faut diviser l'écart-type par la moyenne."], [100 * sdc(L) / m, "Pour l'écart-type du cours, il faut diviser par $N$, pas par $N-1$."]], corr: `<p>$\\bar x=${m}$, $\\Var(x)=\\frac{${C}}4-${m}^2=${n2(s * s)}$ et $\\sigma_x${eg2(s)}$. Donc $CV\\approx${p4(100 * s / m, 1)}\\,\\%$.</p>`}); },
+  () => { const a = alea(5, 15), b = a + alea(4, 9), c = b + alea(3, 9), d = c + alea(4, 12), e = d + alea(20, 40), k = alea(0, 2), Q = [[`au plus ${b}`, "25 %", "C'est la partie à gauche de $Q_1$."], [`entre ${b} et ${d}`, "50 %", "C'est la boîte, entre $Q_1$ et $Q_3$."], [`au moins ${b}`, "75 %", "C'est tout ce qui est à droite de $Q_1$ : trois parties sur quatre."]][k]; return qTexte(`Voici la boîte à moustaches de l'âge de 200 machines, en mois : minimum ${a}, $Q_1=${b}$, $M=${c}$, $Q_3=${d}$, maximum ${e}. Environ quelle part des machines a ${Q[0]} mois ?`, Q[1], ["25 %", "50 %", "75 %"].filter(x => x !== Q[1]).map(x => [x, "Chacune des quatre parties contient environ un quart des machines."]).concat([["on ne peut pas le savoir", "On peut le savoir : avec les quartiles et la médiane, on coupe la série en quatre parties presque égales."]]), `<p>${Q[2]}</p>`, () => []); },
+  () => { const [q, a, b] = choisir([["le temps d'attente dans deux centres d'appels", "Lille", "Metz"], ["les dépenses des clients dans deux magasins", "Lyon", "Brest"], ["la durée des visites dans deux agences immobilières", "Nantes", "Reims"]]), N = choisir([50, 80, 120]); return qTexte(`On compare ${q}, à ${a} et à ${b}. On a noté ${N} valeurs dans chaque ville. Les médianes sont égales, mais la boîte à moustaches de ${b} est trois fois plus large que celle de ${a}. Quelle phrase est juste ?`, `les valeurs du milieu sont plus étalées à ${b}`, [[`il y a plus de valeurs dans la boîte de ${b}`, `Chaque boîte contient environ la moitié des ${N} valeurs.`], [`les valeurs sont plus grandes en général à ${b}`, "Les médianes sont égales : les valeurs du milieu ne sont pas plus grandes."], [`les valeurs sont plus régulières à ${b}`, "C'est l'inverse : quand la boîte est large, les valeurs sont moins régulières."]], "<p>La largeur de la boîte est l'écart interquartile. Il dit si les valeurs sont étalées, pas combien il y a de valeurs.</p>"); },
+  () => { const s1 = choisir([3, 4]), m1 = 10, m2 = choisir([200, 400]), s2 = m2 / choisir([10, 20]); return qTexte(`On compare deux services, avec la même unité. Service 1 : $\\bar x=${m1}$ et $\\sigma_x=${s1}$. Service 2 : $\\bar x=${m2}$ et $\\sigma_x=${s2}$. Quelle phrase est juste ?`, "l'écart-type est plus grand au service 2, le CV est plus grand au service 1", [["l'écart-type et le CV sont tous les deux plus grands au service 2", `Le CV est de ${pc(s1 / m1)} pour le service 1 et de ${pc(s2 / m2)} pour le service 2.`], ["l'écart-type et le CV sont tous les deux plus grands au service 1", `L'écart-type est de ${s1} pour le service 1 et de ${s2} pour le service 2.`], ["l'écart-type est plus grand au service 1, le CV est plus grand au service 2", "C'est l'inverse. Calculez de nouveau le CV des deux services."]], `<p>Service 1 : l'écart-type est ${s1} et le CV est ${pc(s1 / m1)}. Service 2 : l'écart-type est ${s2} et le CV est ${pc(s2 / m2)}.</p>`, () => s2 > s1 && s1 / m1 > s2 / m2 ? [] : ["comparaison fausse"]); },
+  () => { if (Math.random() < .5) { const m = alea(20, 50), a = alea(1, 2), b = alea(8, 14); return qTexte(`Deux imprimeurs livrent leurs clients en ${m} heures en moyenne. L'écart-type est de ${a} h pour le premier et de ${b} h pour le deuxième. Un client veut être livré en ${m + 6} heures au plus. Quel imprimeur lui conseillez-vous ?`, "le premier, car ses délais sont plus réguliers", [["le deuxième, car son écart-type est plus grand", "Avec un grand écart-type, on risque plus de dépasser la limite."], ["l'un ou l'autre, car les moyennes sont égales", "Avec la moyenne seule, on ne sait pas s'il y a un risque de retard."], ["le deuxième, car il est plus rapide en moyenne", "Les moyennes sont égales."]], "<p>Les moyennes sont égales. L'imprimeur qui a le plus petit écart-type a donc les délais les plus réguliers.</p>"); }
+    return qTexte("On veut comparer la dispersion de deux séries. Dans quel cas ne faut-il pas comparer seulement les écarts-types ?", "les moyennes sont de 12 € et de 900 €", [["les moyennes sont de 50 € et de 51 €", "Les moyennes sont presque égales : on peut comparer les écarts-types."], ["les deux séries ont 30 valeurs chacune", "Le nombre de valeurs ne change rien ici. Il faut regarder les moyennes."], ["les deux séries ont la même médiane", "Le milieu des deux séries est le même : on peut comparer les écarts-types."]], "<p>Quand les moyennes sont très différentes, on compare les coefficients de variation.</p>"); },
 ]);
 
 demarrerD({nombres: () => { const A = EC.map(e => 40 + e), T = [moy(NORD), moy(SUD)]; return [["route A moyenne", moy(A), 40], ["nord moyenne", T[0], 50], ["sud moyenne", T[1], 50], ...cinq(NORD).map((v, i) => ["nord " + i, v, [45, 48, 50, 52, 55][i]]), ...cinq(SUD).map((v, i) => ["sud " + i, v, [34, 42, 50, 58, 66][i]]),

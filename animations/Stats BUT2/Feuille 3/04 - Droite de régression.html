@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 4 · environ 15 minutes, plus les exercices et le QCM</div>
   <h1>Droite de régression</h1>
-  <p class="chapeau">Les points sont presque alignés. Une seule droite passe au plus près d'eux. Elle sert à prévoir, mais pas n'importe où.</p>
+  <p class="chapeau">Quand les points sont presque alignés, on cherche la droite qui passe au plus près des points. Avec cette droite, on peut faire des prévisions, mais pas pour toutes les valeurs.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Annoncer une durée avant le chantier</h2>
-<p>Une entreprise de déménagement doit annoncer une durée dans chaque devis. Elle reprend cinq chantiers terminés : le volume à transporter et la durée du travail.</p>
+<h2>Prévoir la durée d'un déménagement</h2>
+<p>Une entreprise de déménagement veut prévoir la durée du travail pour ses clients. Elle regarde cinq déménagements terminés. Le tableau indique le volume transporté et la durée de chaque déménagement.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>Volume (m³)</th><td>10</td><td>20</td><td>30</td><td>50</td><td>60</td></tr><tr><th>Durée (h)</th><td>3</td><td>4,5</td><td>4,5</td><td>6,5</td><td>8,5</td></tr></tbody></table></div>
 <div class="qcm">
-  <p class="question">Le chantier de 20 m³ a pris 4,5 heures. Quelle durée annoncer pour 40 m³ ?</p>
+  <p class="question">Le déménagement de 20 m³ a duré 4,5 heures. Quelle durée peut-on prévoir pour 40 m³ ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : c'est entre les 4,5 heures du chantier de 30 m³ et les 6,5 heures de celui de 50 m³. La durée ne double pas : garer le camion et protéger les meubles prend du temps, quel que soit le volume."><span>environ 6 heures</span></button>
-    <button type="button" data-v="non" data-r="Le chantier de 60 m³ n'a pris que 8,5 heures. La durée ne double pas quand le volume double."><span>9 heures : deux fois plus</span></button>
+    <button type="button" data-v="ok" data-r="Oui : il a fallu 4,5 heures pour 30 m³ et 6,5 heures pour 50 m³. Pour 40 m³, la durée est entre les deux. La durée ne double pas : même pour un petit volume, il faut du temps pour garer le camion et protéger les meubles."><span>environ 6 heures</span></button>
+    <button type="button" data-v="non" data-r="C'est trop : même le déménagement de 60 m³ a duré seulement 8,5 heures. Quand le volume double, la durée ne double pas."><span>9 heures : deux fois plus</span></button>
     <button type="button" data-v="non" data-r="On peut l'estimer : 40 m³ se trouve entre deux volumes déjà observés."><span>on ne peut rien prévoir</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -448,49 +448,49 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Rendre les carrés les plus petits possible</h2>
-<p>Chaque carré a pour côté l'écart vertical entre un point et la droite. Une bonne droite donne une petite somme des carrés.</p>
-<p>Deux réglages : la <strong>pente</strong> de la droite, et sa <strong>hauteur</strong>. La hauteur est la durée que la droite donne pour un volume de 34 m³, à l'endroit du petit cercle.</p>
-<p>Gardez d'abord la pente de départ et cherchez la hauteur qui donne la plus petite somme. Changez ensuite la pente, puis cherchez de nouveau la meilleure hauteur. Que remarquez-vous ?</p>
+<h2>Trouver la plus petite somme des carrés</h2>
+<p>Pour chaque point, on mesure l'écart vertical entre le point et la droite. Cet écart est le côté d'un carré. Si la droite est proche des points, la somme des carrés est petite.</p>
+<p>Avec les curseurs, vous pouvez changer la <strong>pente</strong> de la droite et sa <strong>hauteur</strong>. Ici, la hauteur est la durée prévue par la droite pour 34 m³. Un petit cercle montre cet endroit.</p>
+<p>Ne changez pas la pente au début. Cherchez la hauteur qui donne la plus petite somme des carrés. Changez ensuite la pente, puis cherchez encore la meilleure hauteur. Que remarquez-vous ?</p>
 <div class="scene">
-<svg class="graphe" id="g-d" role="img" aria-label="Cinq chantiers, droite réglable et carrés des écarts"></svg>
+<svg class="graphe" id="g-d" role="img" aria-label="Cinq déménagements, droite réglable et carrés des écarts"></svg>
 <div class="mesure" id="m-d" aria-live="polite"></div>
 <div class="curseur"><label for="r-a">Pente</label><input id="r-a" type="range" min="0" max="0.16" step="0.01" value="0.03"><b id="v-r-a"></b></div>
 <div class="curseur"><label for="r-h">Hauteur</label><input id="r-h" type="range" min="4" max="7" step="0.1" value="6.6"><b id="v-r-h"></b></div>
 <div class="boutons"><button type="button" id="b-d">Montrer la meilleure droite</button></div>
 </div>
 <div class="qcm">
-  <p class="question">Quelle que soit la pente, la meilleure hauteur est 5,4. À quoi correspond ce nombre ?</p>
+  <p class="question">Pour toutes les pentes, la meilleure hauteur est 5,4. À quoi correspond ce nombre ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $\bar y=\frac{27}{5}=5{,}4$ heures, atteint pour le volume moyen $\bar x=34$ m³. La droite passe par le point moyen."><span>à la durée moyenne des cinq chantiers</span></button>
-    <button type="button" data-v="non" data-r="Le chantier du milieu, celui de 30 m³, a duré 4,5 heures."><span>à la durée du chantier du milieu</span></button>
-    <button type="button" data-v="non" data-r="Ce serait $\frac{3+8{,}5}2=5{,}75$ heures."><span>au milieu entre la plus courte et la plus longue</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $\bar y=\frac{27}{5}=5{,}4$ heures, et le volume moyen est $\bar x=34$ m³. La meilleure droite passe donc par le point moyen."><span>à la durée moyenne des cinq déménagements</span></button>
+    <button type="button" data-v="non" data-r="Le déménagement du milieu, avec 30 m³, a duré 4,5 heures."><span>à la durée du déménagement du milieu</span></button>
+    <button type="button" data-v="non" data-r="Si on calcule ce milieu, on trouve $\frac{3+8{,}5}2=5{,}75$ heures."><span>au milieu entre la durée la plus courte et la plus longue</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Droite de régression de $y$ en $x$.</strong> C'est la droite $y=ax+b$ qui rend minimale la somme des carrés des écarts verticaux.</p>
+<p><strong>Droite de régression de $y$ en $x$.</strong> C'est la droite $y=ax+b$ qui donne la plus petite somme des carrés des écarts verticaux.</p>
 <div class="md">a=\frac{\Cov(x,y)}{\Var(x)}\qquad b=\bar y-a\,\bar x</div>
 <p>Elle passe par le point moyen $(\bar x\,;\bar y)$.</p>
-<p><strong>Valeur ajustée et résidu.</strong> La valeur ajustée $\hat y_i=ax_i+b$ est lue sur la droite. Le résidu est l'écart $e_i=y_i-\hat y_i$ : observé moins prévu.</p>
+<p><strong>Valeur ajustée et résidu.</strong> La valeur ajustée $\hat y_i=ax_i+b$ est la valeur prévue par la droite. Le résidu est l'écart $e_i=y_i-\hat y_i$ : la valeur observée moins la valeur prévue.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="3 (questions 3 à 6), 4 et 6">
 <div class="num">3 · La méthode</div>
-<h2>Trouver la droite, puis s'en servir</h2>
+<h2>Trouver la droite, puis l'utiliser</h2>
 <div class="encadre">
 <ol>
 <li>Calculer $a$ (covariance divisée par la variance de $x$), puis $b=\bar y-a\,\bar x$. On peut aussi lire $a$ et $b$ à la calculatrice.</li>
-<li>Interpréter $a$ avec les unités : de combien $y$ varie en moyenne pour une unité de $x$ en plus.</li>
-<li>Prévoir : remplacer $x$ dans l'équation. Vérifier que ce $x$ est proche des valeurs observées.</li>
+<li>Interpréter $a$ avec les unités : quand $x$ augmente de 1, $y$ change en moyenne de $a$.</li>
+<li>Pour faire une prévision, remplacer $x$ par sa valeur dans l'équation. Vérifier que cette valeur est proche des valeurs observées.</li>
 <li>Calculer un résidu : valeur observée <strong>moins</strong> valeur prévue.</li>
-<li>Atteindre un objectif sur $y$ : résoudre une équation ou une inéquation d'inconnue $x$.</li>
+<li>Si on connaît la valeur de $y$ que l'on veut, résoudre une équation ou une inéquation pour trouver $x$.</li>
 </ol>
 </div>
-<p class="doux">À la calculatrice : $x$ dans la première liste, $y$ dans la deuxième, puis régression linéaire. Certains modèles écrivent $y=a+bx$. La pente est toujours le nombre qui multiplie $x$.</p>
+<p class="doux">Sur la calculatrice, écrivez les valeurs de $x$ dans la première liste et les valeurs de $y$ dans la deuxième liste. Choisissez ensuite « régression linéaire ». Certaines calculatrices écrivent $y=a+bx$. La pente est toujours le nombre qui multiplie $x$.</p>
 <h3>Exemple 1 · Le linge d'un hôtel (guidé)</h3>
-<p>Un hôtel relève, pendant cinq nuits, le nombre $x$ de chambres occupées et la masse $y$ de linge à laver, en kilogrammes.</p>
+<p>Pendant cinq nuits, un hôtel a noté le nombre $x$ de chambres occupées et la masse $y$ de linge à laver, en kilogrammes.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>Chambres $x_i$</th><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td></tr><tr><th>Linge $y_i$ (kg)</th><td>67</td><td>77</td><td>112</td><td>147</td><td>157</td></tr></tbody></table></div>
 <p>On a déjà calculé $\bar x=40$, $\bar y=112$, $\Cov(x,y)=500$, $\Var(x)=200$ et $\Var(y)=1300$.</p>
 <div class="scene etapes">
@@ -498,38 +498,38 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Que vaut la pente ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on divise par la variance de $x$, la variable placée en bas."><span>$a=\frac{500}{200}=2{,}5$</span></button>
-    <button type="button" data-v="non" data-r="C'est la variance de $y$. Il faut celle de $x$."><span>$a=\frac{500}{1300}\approx0{,}38$</span></button>
-    <button type="button" data-v="non" data-r="Ce quotient des moyennes serait la pente de la droite qui joint l'origine au point moyen."><span>$a=\frac{112}{40}=2{,}8$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on divise par la variance de $x$, la variable de l'axe horizontal."><span>$a=\frac{500}{200}=2{,}5$</span></button>
+    <button type="button" data-v="non" data-r="1300 est la variance de $y$. Il faut diviser par la variance de $x$."><span>$a=\frac{500}{1300}\approx0{,}38$</span></button>
+    <button type="button" data-v="non" data-r="Vous avez divisé les deux moyennes. Il faut diviser la covariance par la variance de $x$."><span>$a=\frac{112}{40}=2{,}8$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>La droite passe par le point moyen, ce qui donne $b$ :</p>
+<p>La droite passe par le point moyen. On peut donc calculer $b$ :</p>
 <div class="md">b=112-2{,}5\times40=12</div>
-<p>La droite de régression est $y=2{,}5x+12$. La croix jaune est le point moyen, les traits corail sont les résidus.</p>
+<p>La droite de régression est $y=2{,}5x+12$. Sur le graphique, la croix jaune est le point moyen et les traits corail sont les résidus.</p>
 <svg class="graphe" id="g-ex1" role="img" aria-label="Linge selon le nombre de chambres, droite de régression, point moyen et résidus"></svg>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Que signifie le nombre 2,5 ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. On dit « en moyenne », car les points ne sont pas exactement sur la droite."><span>une chambre occupée de plus s'accompagne en moyenne de 2,5 kg de linge de plus</span></button>
-    <button type="button" data-v="non" data-r="Pour une seule chambre, la droite donnerait $2{,}5+12=14{,}5$ kg. Et ce cas est loin des données."><span>un hôtel avec une seule chambre occupée a en moyenne 2,5 kg de linge à laver</span></button>
-    <button type="button" data-v="non" data-r="La pente est en kilogrammes par chambre, pas en pourcentage."><span>la masse de linge augmente en moyenne de 2,5 % à chaque chambre occupée</span></button>
+    <button type="button" data-v="ok" data-r="Oui. On dit « en moyenne », car les points ne sont pas exactement sur la droite."><span>avec une chambre occupée de plus, il y a en moyenne 2,5 kg de linge de plus</span></button>
+    <button type="button" data-v="non" data-r="Pour une seule chambre, on trouve $2{,}5+12=14{,}5$ kg avec la droite. De plus, une seule chambre, c'est très loin des données."><span>un hôtel avec une seule chambre occupée a en moyenne 2,5 kg de linge à laver</span></button>
+    <button type="button" data-v="non" data-r="La pente n'est pas un pourcentage. Ici, c'est un nombre de kilogrammes par chambre."><span>la masse de linge augmente en moyenne de 2,5 % à chaque chambre occupée</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Pour 50 chambres, la droite prévoit $2{,}5\times50+12=137$ kg. L'hôtel a relevé 147 kg.</p>
+<p>Pour 50 chambres, la droite prévoit $2{,}5\times50+12=137$ kg. Mais l'hôtel a lavé 147 kg de linge.</p>
 <div class="qcm">
   <p class="question">Quel est le résidu de cette nuit ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : observé moins prévu. Le résidu est positif, il y a eu 10 kg de plus que prévu pour 50 chambres."><span>$147-137=10$ kg</span></button>
-    <button type="button" data-v="non" data-r="L'ordre est inversé : c'est observé <strong>moins</strong> prévu."><span>$137-147=-10$ kg</span></button>
-    <button type="button" data-v="non" data-r="Vous comparez à la moyenne. Il faut comparer à la valeur prévue pour 50 chambres."><span>$147-112=35$ kg</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on calcule la valeur observée moins la valeur prévue. Le résidu est positif : il y a 10 kg de linge de plus que prévu."><span>$147-137=10$ kg</span></button>
+    <button type="button" data-v="non" data-r="La soustraction est à l'envers : c'est la valeur observée <strong>moins</strong> la valeur prévue."><span>$137-147=-10$ kg</span></button>
+    <button type="button" data-v="non" data-r="112 est la moyenne. Il faut soustraire la valeur prévue pour 50 chambres."><span>$147-112=35$ kg</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -539,9 +539,9 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">L'hôtel ouvre une annexe. Peut-on utiliser la droite pour 150 chambres occupées ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Rien ne dit que le lien reste le même aussi loin des données."><span>non : on a observé seulement de 20 à 60 chambres</span></button>
-    <button type="button" data-v="non" data-r="Le calcul est possible, mais rien ne garantit que la droite continue jusque-là."><span>oui : on trouve $2{,}5\times150+12=387$ kg</span></button>
-    <button type="button" data-v="non" data-r="Un résidu existe toujours. Le problème est la distance entre 150 et les données."><span>non : les résidus ne sont pas tous nuls</span></button>
+    <button type="button" data-v="ok" data-r="Oui. 150 est très loin des données. On ne sait pas si le lien est encore le même."><span>non : on a observé seulement de 20 à 60 chambres</span></button>
+    <button type="button" data-v="non" data-r="On peut faire le calcul, mais 150 est très loin des données. On ne sait pas si la droite est encore valable."><span>oui : on trouve $2{,}5\times150+12=387$ kg</span></button>
+    <button type="button" data-v="non" data-r="Il y a presque toujours des résidus, et on peut quand même faire des prévisions. Ici, le problème est que 150 est trop loin des données."><span>non : les résidus ne sont pas tous égaux à 0</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -549,10 +549,10 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · La file d'attente d'une banque (à vous)</h3>
-<p>Une banque relève, pendant cinq jours, le nombre $x$ de guichets ouverts (de 2 à 6) et l'attente moyenne $y$, en minutes. On a $\bar x=4$, $\bar y=9$, $\Var(x)=2$ et $\Cov(x,y)=-3$.</p>
+<p>Pendant cinq jours, une banque a noté le nombre $x$ de guichets ouverts (de 2 à 6) et le temps d'attente moyen $y$ des clients, en minutes. On a $\bar x=4$, $\bar y=9$, $\Var(x)=2$ et $\Cov(x,y)=-3$.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="-1.5" data-ok="Exact : un guichet de plus s'accompagne en moyenne d'une attente plus courte de 1,5 minute." data-non="Divisez la covariance par la variance de $x$, en gardant le signe." data-aide="On calcule $\frac{-3}{2}$.">
+<div class="saisie" data-reponse="-1.5" data-ok="Exact : avec un guichet de plus, l'attente diminue en moyenne de 1,5 minute." data-non="Divisez la covariance par la variance de $x$. N'oubliez pas le signe." data-aide="On calcule $\frac{-3}{2}$.">
   <p class="question">Que vaut la pente $a$ ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -566,7 +566,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="-1" data-ok="Exact : prévu $-1{,}5\times3+15=10{,}5$ minutes, donc $9{,}5-10{,}5=-1$. On a attendu 1 minute de moins que prévu." data-non="Calculez d'abord l'attente prévue pour 3 guichets. Puis faites observé moins prévu." data-aide="L'attente prévue est $-1{,}5\times3+15=10{,}5$ minutes.">
+<div class="saisie" data-reponse="-1" data-ok="Exact : l'attente prévue est $-1{,}5\times3+15=10{,}5$ minutes, donc le résidu est $9{,}5-10{,}5=-1$. On a attendu 1 minute de moins que prévu." data-non="Calculez d'abord l'attente prévue pour 3 guichets. Puis calculez la valeur observée moins la valeur prévue." data-aide="L'attente prévue est $-1{,}5\times3+15=10{,}5$ minutes.">
   <p class="question">Le jour où 3 guichets étaient ouverts, l'attente moyenne a été de 9,5 minutes. Quel est le résidu de ce jour, en minutes ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -574,13 +574,13 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="saisie" data-reponse="5" data-ok="Exact : $-1{,}5x+15\leq7{,}5$ donne $-1{,}5x\leq-7{,}5$, puis $x\geq5$. On divise par un nombre négatif : le sens change." data-non="Résolvez $-1{,}5x+15\leq7{,}5$." data-aide="On obtient $-1{,}5x\leq-7{,}5$. Divisez par $-1{,}5$, et changez le sens de l'inégalité.">
-  <p class="question">La banque veut une attente prévue d'au plus 7,5 minutes. Combien de guichets doit-elle ouvrir au minimum ?</p>
+  <p class="question">La banque veut que l'attente prévue soit de 7,5 minutes au maximum. Combien de guichets doit-elle ouvrir au minimum ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Et pour 12 guichets ? La droite donne $-1{,}5\times12+15=-3$ minutes. Une attente négative est impossible : 12 est trop loin des valeurs observées, de 2 à 6.</p>
+<p>Et avec 12 guichets ? Avec la droite, on trouve $-1{,}5\times12+15=-3$ minutes. C'est impossible : un temps d'attente n'est jamais négatif. Il ne faut pas utiliser la droite ici, car 12 est trop loin des valeurs observées (de 2 à 6 guichets).</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -592,25 +592,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · $x$ : nombre de livreurs, $y$ : colis livrés dans l'heure ; $\bar x=10$, $\bar y=50$, $\Var(x)=4$, $\Var(y)=60$, $\Cov(x,y)=12$</div>
+  <div class="titre">Copie A · $x$ est le nombre de livreurs et $y$ est le nombre de colis livrés en une heure. On donne $\bar x=10$, $\bar y=50$, $\Var(x)=4$, $\Var(y)=60$ et $\Cov(x,y)=12$</div>
   <button type="button" class="ligne" data-r="Juste : la covariance est positive.">La droite de régression de $y$ en $x$ est croissante</button>
-  <button type="button" class="ligne" data-faux="On divise par la variance de $x$, pas par celle de $y$ : $a=\frac{12}{4}=3$ colis de plus par livreur.">La pente est $a=\frac{12}{60}=0{,}2$</button>
-  <button type="button" class="ligne" data-r="Juste : c'est vrai de toute droite de régression.">La droite passe par le point $(10\,;50)$</button>
+  <button type="button" class="ligne" data-faux="Il faut diviser par la variance de $x$, pas par la variance de $y$ : $a=\frac{12}{4}=3$. Avec un livreur de plus, il y a en moyenne 3 colis livrés de plus.">La pente est $a=\frac{12}{60}=0{,}2$</button>
+  <button type="button" class="ligne" data-r="Juste : une droite de régression passe toujours par le point moyen.">La droite passe par le point $(10\,;50)$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Charges de chauffage $y$ (€) selon la surface $x$ (m²), de 20 à 80 m² : $y=9x+150$</div>
-  <button type="button" class="ligne" data-r="Juste : c'est la pente, avec son unité.">1 m² de plus s'accompagne en moyenne de 9 € de charges de plus</button>
-  <button type="button" class="ligne" data-r="Juste : 50 m² est dans l'intervalle observé.">Pour 50 m², on prévoit $9\times50+150=600$ €</button>
-  <button type="button" class="ligne" data-faux="Le calcul est juste, mais 400 m² est très loin des surfaces observées. On ne peut pas annoncer cette prévision.">Pour un entrepôt de 400 m², on peut donc annoncer 3750 €</button>
+  <div class="titre">Copie B · On étudie des locaux de 20 à 80 m². $x$ est la surface (en m²) et $y$ est le prix du chauffage (en €). La droite est $y=9x+150$</div>
+  <button type="button" class="ligne" data-r="Juste : c'est la pente, avec son unité.">Pour 1 m² de plus, le chauffage coûte en moyenne 9 € de plus</button>
+  <button type="button" class="ligne" data-r="Juste : 50 m² est entre 20 et 80 m², les surfaces observées.">Pour 50 m², on prévoit $9\times50+150=600$ €</button>
+  <button type="button" class="ligne" data-faux="Le calcul est juste, mais 400 m² est très loin des surfaces observées. Cette prévision n'est pas fiable.">Pour un local de 400 m², on peut donc prévoir 3750 €</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Durée d'un contrôle de comptes (heures) selon le nombre $x$ de factures : $y=0{,}4x+3$. Le dossier de 20 factures a pris 10 heures</div>
-  <button type="button" class="ligne" data-r="Juste.">Durée prévue pour 20 factures : $0{,}4\times20+3=11$ heures</button>
-  <button type="button" class="ligne" data-faux="Le résidu est observé <strong>moins</strong> prévu : $10-11=-1$ heure.">Résidu de ce dossier : $11-10=1$ heure</button>
+  <div class="titre">Copie C · Un cabinet contrôle des dossiers. $x$ est le nombre de factures du dossier et $y$ est la durée du contrôle, en heures. La droite est $y=0{,}4x+3$. Le contrôle du dossier de 20 factures a duré 10 heures</div>
+  <button type="button" class="ligne" data-r="Juste.">Pour 20 factures, la durée prévue est $0{,}4\times20+3=11$ heures</button>
+  <button type="button" class="ligne" data-faux="Le résidu est la valeur observée <strong>moins</strong> la valeur prévue : $10-11=-1$ heure.">Le résidu de ce dossier est $11-10=1$ heure</button>
   <button type="button" class="ligne" data-r="Juste : 10 heures au lieu de 11.">Ce dossier a pris moins de temps que prévu</button>
-  <button type="button" class="ligne" data-r="Juste : le point est plus bas que la valeur lue sur la droite.">Sur le graphique, son point est au-dessous de la droite</button>
+  <button type="button" class="ligne" data-r="Juste : la valeur observée est plus petite que la valeur prévue par la droite.">Sur le graphique, son point est au-dessous de la droite</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -628,18 +628,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>La droite de régression rend minimale la somme des carrés des écarts verticaux.</li>
+<li>La droite de régression est la droite qui donne la plus petite somme des carrés des écarts verticaux.</li>
 <li>$a=\frac{\Cov(x,y)}{\Var(x)}$, puis $b=\bar y-a\,\bar x$. La droite passe par le point moyen.</li>
-<li>La pente $a$ dit de combien $y$ varie en moyenne pour une unité de $x$ en plus.</li>
+<li>La pente $a$ : quand $x$ augmente de 1, $y$ change en moyenne de $a$.</li>
 <li>Résidu : valeur observée moins valeur prévue. Il est positif si le point est au-dessus de la droite.</li>
-<li>On prévoit seulement pour des valeurs de $x$ proches de celles observées.</li>
+<li>On fait des prévisions seulement pour des valeurs de $x$ proches des valeurs observées.</li>
 <li>Pour prévoir $x$ à partir de $y$, il faut calculer une autre droite.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 3</b>Exercice 3, questions 3 à 6, puis exercices 4 et 6.</div>
   <div class="carte"><b>Dans le cours</b>Partie III.4. Les résidus sont définis au début de la partie III.5.</div>
-  <div class="carte"><b>Notion suivante</b>La droite est-elle un bon résumé des données ? Un seul nombre, $R^2$, répond.</div>
+  <div class="carte"><b>Notion suivante</b>La droite est-elle vraiment proche des points ? Pour répondre, on calcule un seul nombre, $R^2$.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -774,7 +774,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -843,7 +843,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -928,7 +928,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1081,7 +1081,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1126,12 +1126,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1500,9 +1500,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1633,10 +1633,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2073,8 +2073,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2371,7 +2371,7 @@ const auto = (id, f) => { const svg = $(id); let w = -1; const g = () => { if (s
     else R.ajouter("circle", {cx: R.X(S.mx), cy: R.Y(h), r: 6, fill: "var(--fond)", stroke: "var(--texte)", "stroke-width": 2.2}); // la hauteur se lit ici, au volume moyen
     if (!top) record = Math.min(record, Q);
     $("#m-d").innerHTML = avecTypo(`Droite : $y=${a ? affT(a, b) : p4(b)}$. Somme des carrés : <strong>${fr(rond(Q, 2), 2)}</strong>. ` + (top ? "C'est la plus petite somme possible : voici la droite de régression. Pour 40 m³, elle prévoit $0{,}1\\times40+2=6$ heures."
-      : `${moyen ? "La droite passe par la croix jaune : pour cette pente, aucune autre hauteur ne fait mieux." : "Avec la même pente, une autre hauteur ferait mieux."} Votre meilleur essai : ${fr(rond(record, 2), 2)}.`));
+      : `${moyen ? "La droite passe par la croix jaune : c'est la meilleure hauteur pour cette pente." : "Avec la même pente, il y a une meilleure hauteur."} Votre meilleur essai : ${fr(rond(record, 2), 2)}.`));
   });
   $("#b-d").addEventListener("click", () => { $("#r-a").value = S.a; $("#r-h").value = S.my; maj(); });
 })();
@@ -2380,16 +2380,16 @@ auto("#g-ex1", s => nuageD(s, {x: HOTEL.x, y: HOTEL.y, xmin: 10, xmax: 70, ymin:
 /* ================= Générateur ================= */
 // X : valeurs de x ; A, B : pentes et ordonnées à l'origine ; u : unité des résidus ; L1 : valeurs de x pour prévoir ; L2 : pour un seuil sur y ; op : sens de la condition sur y.
 const REG = [
-  {intro: "Un traiteur relève, pour cinq réceptions, le nombre $x$ d'invités et le coût $y$, en euros.", X: [20, 40, 60, 80, 100], A: [12, 15, 18], B: [200, 250, 300], u: 10, L1: [30, 50, 70, 90], L2: [30, 50, 70, 90], op: "\\leq", dom: "de 20 à 100 invités",
-    prev: x => `Quel coût prévoir pour ${x} invités ?`, en: "en euros", obs: x => `la réception de ${x} invités`, ecart: e => `Cette réception a coûté ${e} € `, un: "un invité de plus", uy: a => `${a} €`, zero: a => `une réception sans invité coûte en moyenne ${a} €`, inv: a => `il faut ${a} invités de plus pour dépenser 1 € de plus`, seuil: s => `Un client dispose de ${s} €. D'après la droite, combien d'invités peut-il recevoir au maximum ?`, nature: "un coût", rep: "Combien d'invités au maximum ?"},
-  {intro: "Un entrepôt relève, pour cinq journées, le nombre $x$ de commandes et le temps de préparation $y$, en heures.", X: [50, 60, 70, 80, 90], A: [.4, .5, .6], B: [8, 10, 12], u: 1, L1: [55, 65, 75, 85], L2: [55, 65, 75, 85], op: "\\leq", dom: "de 50 à 90 commandes",
-    prev: x => `Quel temps de préparation prévoir pour ${x} commandes ?`, en: "en heures", obs: x => `la journée de ${x} commandes`, ecart: e => `Cette journée a demandé ${e} heure${e >= 2 ? "s" : ""} `, un: "une commande de plus", uy: a => `${a} heure`, zero: a => `une journée sans commande demande en moyenne ${a} heure`, inv: a => `il faut ${a} commande de plus pour travailler 1 heure de plus`, seuil: s => `L'équipe peut fournir ${s} heures. D'après la droite, combien de commandes peut-elle préparer au maximum ?`, nature: "un temps", rep: "Combien de commandes au maximum ?"},
-  {intro: "Un assureur relève, pour cinq agences, le nombre $x$ de conseillers et le nombre $y$ de contrats signés dans le mois.", X: [2, 4, 6, 8, 10], A: [8, 9, 12], B: [6, 10, 15], u: 2, L1: [3, 5, 7, 9], L2: [3, 5, 7, 9], op: "\\geq", dom: "de 2 à 10 conseillers",
-    prev: x => `Combien de contrats prévoir pour ${x} conseillers ?`, en: "en nombre de contrats", obs: x => `l'agence de ${x} conseillers`, ecart: e => `Cette agence a signé ${e} contrats `, un: "un conseiller de plus", uy: a => `${a} contrats`, zero: a => `une agence sans conseiller signe en moyenne ${a} contrats`, inv: a => `il faut ${a} conseillers de plus pour signer 1 contrat de plus`, seuil: s => `La direction veut au moins ${s} contrats par mois. D'après la droite, combien de conseillers faut-il au minimum ?`, nature: "un nombre de contrats", rep: "Combien de conseillers au minimum ?"},
-  {intro: "Une société relève, pour cinq photocopieurs du même modèle, l'âge $x$, en années, et le prix de revente $y$, en euros.", X: [1, 2, 3, 4, 5], A: [-150, -200], B: [1300, 1400], u: 20, L1: [1.5, 2.5, 3.5, 4.5], L2: [2, 3, 4], op: "\\geq", dom: "de 1 à 5 ans",
-    prev: x => `Quel prix de revente prévoir pour un photocopieur de ${fr(x)} an${x >= 2 ? "s" : ""} ?`, en: "en euros", obs: x => `le photocopieur de ${x} an${x > 1 ? "s" : ""}`, ecart: e => `Ce photocopieur a été revendu ${e} € `, un: "une année de plus", uy: a => `${a} €`, zero: a => `un photocopieur neuf se revend en moyenne ${a} €`, inv: a => `il faut ${a} années pour perdre 1 €`, seuil: s => `La société veut revendre chaque photocopieur au moins ${s} €. D'après la droite, à quel âge doit-elle le revendre au plus tard, en années ?`, nature: "un prix", rep: "Quel est cet âge, en années ?"},
-  {intro: "Un centre d'appels relève, pour cinq journées, le nombre $x$ de conseillers présents et l'attente moyenne $y$ des clients, en secondes.", X: [10, 12, 14, 16, 18], A: [-5, -8], B: [200, 220], u: 2, L1: [11, 13, 15, 17], L2: [11, 13, 15, 17], op: "\\leq", dom: "de 10 à 18 conseillers",
-    prev: x => `Quelle attente prévoir avec ${x} conseillers ?`, en: "en secondes", obs: x => `la journée avec ${x} conseillers`, ecart: e => `Ce jour-là, les clients ont attendu ${e} secondes `, un: "un conseiller de plus", uy: a => `${a} secondes`, zero: a => `sans aucun conseiller, l'attente moyenne est de ${a} secondes`, inv: a => `il faut ${a} conseillers de plus pour gagner 1 seconde`, seuil: s => `Le centre veut une attente d'au plus ${s} secondes. D'après la droite, combien de conseillers faut-il au minimum ?`, nature: "une attente", rep: "Combien de conseillers au minimum ?"}];
+  {intro: "Pour cinq réceptions, un traiteur a noté le nombre $x$ d'invités et le coût $y$, en euros.", X: [20, 40, 60, 80, 100], A: [12, 15, 18], B: [200, 250, 300], u: 10, L1: [30, 50, 70, 90], L2: [30, 50, 70, 90], op: "\\leq", dom: "de 20 à 100 invités",
+    prev: x => `Quel coût peut-on prévoir pour ${x} invités ?`, en: "en euros", obs: x => `la réception de ${x} invités`, ecart: e => `Cette réception a coûté ${e} € `, un: "avec un invité de plus, le coût", uy: a => `${a} €`, zero: a => `une réception sans invité coûte en moyenne ${a} €`, inv: a => `il faut ${a} invités de plus pour dépenser 1 € de plus`, seuil: s => `Un client a un budget de ${s} €. D'après la droite, combien d'invités peut-il recevoir au maximum ?`, nature: "un coût", rep: "Combien d'invités au maximum ?"},
+  {intro: "Pendant cinq jours, un entrepôt a noté le nombre $x$ de commandes et le temps de préparation $y$ de toutes les commandes du jour, en heures.", X: [50, 60, 70, 80, 90], A: [.4, .5, .6], B: [8, 10, 12], u: 1, L1: [55, 65, 75, 85], L2: [55, 65, 75, 85], op: "\\leq", dom: "de 50 à 90 commandes",
+    prev: x => `Quel temps de préparation peut-on prévoir pour ${x} commandes ?`, en: "en heures", obs: x => `la journée de ${x} commandes`, ecart: e => `Ce jour-là, la préparation a duré ${e} heure${e >= 2 ? "s" : ""} `, un: "avec une commande de plus, le temps de préparation", uy: a => `${a} heure`, zero: a => `une journée sans commande demande en moyenne ${a} heure`, inv: a => `il faut ${a} commande de plus pour travailler 1 heure de plus`, seuil: s => `L'équipe peut travailler ${s} heures en tout dans la journée. D'après la droite, combien de commandes peut-elle préparer au maximum ?`, nature: "un temps", rep: "Combien de commandes au maximum ?"},
+  {intro: "Pour cinq agences, une assurance a noté le nombre $x$ de conseillers et le nombre $y$ de contrats signés dans le mois.", X: [2, 4, 6, 8, 10], A: [8, 9, 12], B: [6, 10, 15], u: 2, L1: [3, 5, 7, 9], L2: [3, 5, 7, 9], op: "\\geq", dom: "de 2 à 10 conseillers",
+    prev: x => `Combien de contrats peut-on prévoir avec ${x} conseillers ?`, en: "en nombre de contrats", obs: x => `l'agence de ${x} conseillers`, ecart: e => `Cette agence a signé ${e} contrats `, un: "avec un conseiller de plus, le nombre de contrats", uy: a => `${a} contrats`, zero: a => `une agence sans conseiller signe en moyenne ${a} contrats`, inv: a => `il faut ${a} conseillers de plus pour signer 1 contrat de plus`, seuil: s => `La direction veut au moins ${s} contrats par mois. D'après la droite, combien de conseillers faut-il au minimum ?`, nature: "un nombre de contrats", rep: "Combien de conseillers au minimum ?"},
+  {intro: "Une société a revendu cinq photocopieurs du même modèle. Pour chaque photocopieur, elle a noté l'âge $x$, en années, et le prix de revente $y$, en euros.", X: [1, 2, 3, 4, 5], A: [-150, -200], B: [1300, 1400], u: 20, L1: [1.5, 2.5, 3.5, 4.5], L2: [2, 3, 4], op: "\\geq", dom: "de 1 à 5 ans",
+    prev: x => `Quel prix de revente peut-on prévoir pour un photocopieur de ${fr(x)} an${x >= 2 ? "s" : ""} ?`, en: "en euros", obs: x => `le photocopieur de ${x} an${x > 1 ? "s" : ""}`, ecart: e => `Ce photocopieur a été revendu ${e} € `, un: "avec une année de plus, le prix de revente", uy: a => `${a} €`, zero: a => `un photocopieur neuf se revend en moyenne ${a} €`, inv: a => `il faut ${a} années pour perdre 1 €`, seuil: s => `La société veut revendre chaque photocopieur au moins ${s} €. D'après la droite, à quel âge doit-elle le revendre au plus tard, en années ?`, nature: "un prix", rep: "Quel est cet âge, en années ?"},
+  {intro: "Pendant cinq jours, un centre d'appels a noté le nombre $x$ de conseillers présents et le temps d'attente moyen $y$ des clients, en secondes.", X: [10, 12, 14, 16, 18], A: [-5, -8], B: [200, 220], u: 2, L1: [11, 13, 15, 17], L2: [11, 13, 15, 17], op: "\\leq", dom: "de 10 à 18 conseillers",
+    prev: x => `Quel temps d'attente peut-on prévoir avec ${x} conseillers ?`, en: "en secondes", obs: x => `la journée avec ${x} conseillers`, ecart: e => `Ce jour-là, les clients ont attendu ${e} secondes `, un: "avec un conseiller de plus, le temps d'attente", uy: a => `${a} secondes`, zero: a => `sans aucun conseiller, l'attente moyenne est de ${a} secondes`, inv: a => `il faut ${a} conseillers de plus pour gagner 1 seconde`, seuil: s => `Le centre veut que le temps d'attente soit de ${s} secondes au plus. D'après la droite, combien de conseillers faut-il au minimum ?`, nature: "un temps d'attente", rep: "Combien de conseillers au minimum ?"}];
 const MOTIFS = [[1, -2, 0, 2, -1], [1, -1, -1, 1, 0], [0, 1, -1, -1, 1], [2, -1, -2, -1, 2], [1, -2, 1, 0, 0]]; // résidus possibles : somme nulle, et sans lien avec x
 function tirReg(T = choisir(REG)) {
   const a = choisir(T.A), b = choisir(T.B), s = choisir([-1, 1]), y = T.X.map((x, i) => rond(a * x + b, 6)), P = choisir(MOTIFS).map(v => v * s * T.u), S = regr(T.X, y.map((v, i) => rond(v + P[i], 6)));
@@ -2399,23 +2399,23 @@ const moyens = S => `$\\bar x=${p4(S.mx)}$, $\\bar y=${p4(S.my)}$, $\\Cov(x,y)=$
 function tirCalcul(residu) { // premier type : a, b, puis une prévision ou un résidu
   const S = tirReg(), {T, a, b, mx, my} = S, L = [0, 1, 3, 4].filter(i => S.e[i]), i = choisir(L), x0 = residu ? T.X[i] : choisir(T.L1), h = rond(a * x0 + b, 6), y0 = S.y[i], e = S.e[i];
   const calc = my + somme(T.X.map((v, k) => (v - mx) * S.y[k])) / sceD(T.X) * (x0 - mx);
-  const debut = [pas("comment calculer la pente $a$ ?", [`$\\frac{${p4(S.cov)}}{${p4(S.vx)}}=${p4(a)}$`, "Oui : la covariance, divisée par la variance de $x$."], "On divise la covariance par la variance de la variable qui sert à prévoir.", [[`$\\frac{${p4(S.vx)}}{${p4(S.cov)}}${eg(S.vx / S.cov, 3)}$`, "La fraction est à l'envers."], [`$\\frac{${p4(my)}}{${p4(mx)}}${eg2(my / mx)}$`, "Le quotient des moyennes n'est pas la pente."]], `a=${p4(a)}`, "\\text{Pente}"),
-    pas("comment calculer $b$ ?", [`$${p4(my)}-${par(a)}\\times${p4(mx)}=${p4(b)}$`, "Oui : la droite passe par le point moyen."], "On utilise $b=\\bar y-a\\,\\bar x$.", [[`$${p4(my)}+${par(a)}\\times${p4(mx)}=${p4(my + a * mx)}$`, "Il faut <strong>retirer</strong> $a\\,\\bar x$."], [`$${p4(mx)}-${par(a)}\\times${p4(my)}=${p4(mx - a * my)}$`, "Les deux moyennes sont échangées."]], `y=${affT(a, b)}`, "\\text{Droite}")];
+  const debut = [pas("comment calculer la pente $a$ ?", [`$\\frac{${p4(S.cov)}}{${p4(S.vx)}}=${p4(a)}$`, "Oui : la covariance, divisée par la variance de $x$."], "On connaît $x$ et on veut prévoir $y$. Il faut donc diviser la covariance par la variance de $x$.", [[`$\\frac{${p4(S.vx)}}{${p4(S.cov)}}${eg(S.vx / S.cov, 3)}$`, "La fraction est à l'envers."], [`$\\frac{${p4(my)}}{${p4(mx)}}${eg2(my / mx)}$`, "Vous avez divisé les deux moyennes. Il faut diviser la covariance par la variance de $x$."]], `a=${p4(a)}`, "\\text{Pente}"),
+    pas("comment calculer $b$ ?", [`$${p4(my)}-${par(a)}\\times${p4(mx)}=${p4(b)}$`, "Oui : la droite passe par le point moyen."], "On utilise $b=\\bar y-a\\,\\bar x$.", [[`$${p4(my)}+${par(a)}\\times${p4(mx)}=${p4(my + a * mx)}$`, "Il faut <strong>retirer</strong> $a\\,\\bar x$."], [`$${p4(mx)}-${par(a)}\\times${p4(my)}=${p4(mx - a * my)}$`, "Vous avez inversé les deux moyennes."]], `y=${affT(a, b)}`, "\\text{Droite}")];
   const tete = `${T.intro}${tabL([["$x_i$", ...T.X], ["$y_i$", ...S.y]])}On donne ${moyens(S)}. `;
   if (!residu) return {consigne: tete + T.prev(x0), empile: true, depart: "y=ax+b", brut: {val: h, calc},
-    etapes: [...debut, pas("comment obtenir la prévision ?", [`on remplace $x$ par ${fr(x0)}`, `Oui : ${fr(x0)} est une valeur de $x$, et elle est dans l'intervalle observé.`], `Le nombre ${fr(x0)} est-il une valeur de $x$ ou de $y$ ?`, [[`on remplace $y$ par ${fr(x0)}`, `${fr(x0)} est une valeur de $x$ : relisez l'énoncé.`], [`on multiplie ${fr(x0)} par la pente, sans $b$`, "La droite ne passe pas par l'origine : il faut aussi $b$."]], `y=${p4(a)}\\times${p4(x0)}+${p4(b)}`, "\\text{Prévision}")],
-    final: {question: `Quelle est la prévision, ${T.en} ?`, options: choixP(h, [[a * x0, "Il manque $b$."], [a * x0 - b, "On ajoute $b$, on ne le retire pas."], [my, "C'est la moyenne de $y$ : elle correspond à $x=\\bar x$."], [a * x0 + my, "On ajoute $b$, pas la moyenne."]], 2)}, verif: `Sur la droite, ${T.un} s'accompagne en moyenne de ${T.uy(fr(Math.abs(a)))} de ${a > 0 ? "plus" : "moins"}.`};
+    etapes: [...debut, pas("comment obtenir la prévision ?", [`on remplace $x$ par ${fr(x0)}`, `Oui : ${fr(x0)} est une valeur de $x$, et elle est dans l'intervalle observé.`], `Le nombre ${fr(x0)} est-il une valeur de $x$ ou de $y$ ?`, [[`on remplace $y$ par ${fr(x0)}`, `${fr(x0)} est une valeur de $x$ : relisez l'énoncé.`], [`on multiplie ${fr(x0)} par la pente, sans $b$`, "Il faut aussi ajouter $b$ : l'équation de la droite est $y=ax+b$."]], `y=${p4(a)}\\times${p4(x0)}+${p4(b)}`, "\\text{Prévision}")],
+    final: {question: `Quelle est la prévision, ${T.en} ?`, options: choixP(h, [[a * x0, "Vous avez oublié $b$."], [a * x0 - b, "On ajoute $b$, on ne le retire pas."], [my, "C'est la moyenne de $y$. Il faut utiliser l'équation de la droite."], [a * x0 + my, "On ajoute $b$, pas la moyenne."]], 2)}, verif: `La pente veut dire : ${T.un} ${a > 0 ? "augmente" : "diminue"} en moyenne de ${T.uy(fr(Math.abs(a)))}.`};
   return {consigne: tete + `Calculez le résidu pour ${T.obs(x0)}.`, empile: true, depart: "y=ax+b", brut: {val: e, calc: y0 - calc},
-    etapes: [...debut, pas(`quelle valeur la droite prévoit-elle pour ${T.obs(x0)} ?`, [`$${p4(a)}\\times${p4(x0)}+${p4(b)}=${p4(h)}$`, "Oui : c'est la valeur ajustée."], `Remplacez $x$ par ${x0} dans l'équation.`, [[`$${p4(y0)}$`, "C'est la valeur observée, lue dans le tableau."], [`$${p4(a)}\\times${p4(x0)}=${p4(a * x0)}$`, "Il manque $b$."]], `\\hat y=${p4(h)}`, "\\text{Valeur ajustée}")],
-    final: {question: `Quel est le résidu, ${T.en} ?`, options: choixP(e, [[-e, "Le signe est faux : c'est observé moins prévu."], [y0 - my, "Vous comparez à la moyenne. Il faut comparer à la valeur prévue."], [y0 - a * x0, "Il manque $b$ dans la valeur prévue."]], 2)}, verif: `Observé moins prévu : $${p4(y0)}-${par(h)}=${p4(e)}$. ${T.ecart(fr(Math.abs(e)))}de ${e > 0 ? "plus" : "moins"} que prévu.`};
+    etapes: [...debut, pas(`quelle valeur la droite prévoit-elle pour ${T.obs(x0)} ?`, [`$${p4(a)}\\times${p4(x0)}+${p4(b)}=${p4(h)}$`, "Oui : c'est la valeur ajustée."], `Remplacez $x$ par ${x0} dans l'équation.`, [[`$${p4(y0)}$`, "C'est la valeur observée, écrite dans le tableau. On cherche la valeur prévue."], [`$${p4(a)}\\times${p4(x0)}=${p4(a * x0)}$`, "Vous avez oublié $b$."]], `\\hat y=${p4(h)}`, "\\text{Valeur ajustée}")],
+    final: {question: `Quel est le résidu, ${T.en} ?`, options: choixP(e, [[-e, "Le signe est faux : c'est la valeur observée moins la valeur prévue."], [y0 - my, "Vous avez soustrait la moyenne. Il faut soustraire la valeur prévue."], [y0 - a * x0, "Vous avez oublié $b$ dans la valeur prévue."]], 2)}, verif: `Valeur observée moins valeur prévue : $${p4(y0)}-${par(h)}=${p4(e)}$. ${T.ecart(fr(Math.abs(e)))}de ${e > 0 ? "plus" : "moins"} que prévu.`};
 }
 function tirSeuil() { // second type : la droite est donnée, on cherche x pour atteindre un seuil sur y
   const S = tirReg(), {T, a, b} = S, x1 = choisir(T.L2), s = rond(a * x1 + b, 6), A = fr(Math.abs(a)), op = T.op, inv = op === "\\leq" ? "\\geq" : "\\leq", opx = a > 0 ? op : inv, ok = v => op === "\\leq" ? v <= s + 1e-9 : v >= s - 1e-9;
   const bons = suiteN(T.X[0], T.X[4]).filter(x => ok(S.my + a * (x - S.mx))), calc = opx === "\\leq" ? Math.max(...bons) : Math.min(...bons), div = a < 0 ? `par $${p4(a)}$ en changeant le sens` : `par ${fr(a)}`;
-  return {consigne: `${T.intro} Pour des valeurs allant ${T.dom}, la calculatrice donne la droite $y=${affT(a, b)}$. ${T.seuil(fr(s))}`, empile: true, depart: `y=${affT(a, b)}`, brut: {val: x1, calc},
-    etapes: [pas(`que signifie le nombre $${p4(a)}$ ?`, [`${T.un} s'accompagne en moyenne de ${T.uy(A)} de ${a > 0 ? "plus" : "moins"}`, "Oui : c'est la pente, avec son unité."], "C'est la pente : elle dit de combien $y$ varie en moyenne pour une unité de $x$ en plus.", [[T.zero(A), `Ce serait le rôle de $b=${p4(b)}$.`], [T.inv(A), "C'est l'inverse : la pente se compte par unité de $x$."]], `a=${p4(a)}`, "\\text{Pente}"),
-      pas("que faut-il résoudre ?", [`$${affT(a, b)}${op}${p4(s)}$`, `Oui : ${fr(s)} est une valeur de $y$, et $x$ est l'inconnue.`], `Le nombre ${fr(s)} est ${T.nature}. Est-ce une valeur de $x$ ou de $y$ ?`, [[`$${affT(a, b)}${inv}${p4(s)}$`, `Relisez la condition : c'est « ${op === "\\leq" ? "au plus" : "au moins"} ${fr(s)} ».`], [`$y=${p4(a)}\\times${p4(s)}+${p4(b)}$`, `${fr(s)} est ${T.nature}, donc une valeur de $y$ et non de $x$.`], [`$${affT(a, 0)}${op}${p4(s)}$`, "Il manque $b$."]], `${affT(a, b)}${op}${p4(s)}`, "\\text{Condition}"),
-      pas("comment isoler $x$ ?", [`on retire ${fr(b)}, puis on divise ${div}`, "Oui : on défait l'addition, puis la multiplication."], `Pour défaire « multiplier par $${p4(a)}$, puis ajouter ${fr(b)} », on commence par la fin.${a < 0 ? " Attention au signe du diviseur." : ""}`, [a < 0 ? [`on retire ${fr(b)}, puis on divise par $${p4(a)}$ sans changer le sens`, "On divise par un nombre négatif : le sens de l'inégalité change."] : [`on ajoute ${fr(b)}, puis on divise par ${fr(a)}`, "Pour défaire une addition, on soustrait."], [`on divise d'abord ${fr(s)} par $${p4(a)}$, puis on retire ${fr(b)}`, "On défait d'abord l'addition."]], `x${opx}\\frac{${p4(s)}-${p4(b)}}{${p4(a)}}`, "\\text{Isoler }x")],
+  return {consigne: `${T.intro} Les données vont ${T.dom}. Avec la calculatrice, on trouve la droite $y=${affT(a, b)}$. ${T.seuil(fr(s))}`, empile: true, depart: `y=${affT(a, b)}`, brut: {val: x1, calc},
+    etapes: [pas(`que signifie le nombre $${p4(a)}$ ?`, [`${T.un} ${a > 0 ? "augmente" : "diminue"} en moyenne de ${T.uy(A)}`, "Oui : c'est la pente, avec son unité."], "C'est la pente : quand $x$ augmente de 1, $y$ change en moyenne de ce nombre.", [[T.zero(A), `Pour $x=0$, il faut regarder $b=${p4(b)}$, pas la pente.`], [T.inv(A), "C'est l'inverse : la pente dit de combien $y$ change quand $x$ augmente de 1."]], `a=${p4(a)}`, "\\text{Pente}"),
+      pas("que faut-il résoudre ?", [`$${affT(a, b)}${op}${p4(s)}$`, `Oui : ${fr(s)} est une valeur de $y$, et on cherche $x$.`], `Le nombre ${fr(s)} est ${T.nature}. Est-ce une valeur de $x$ ou de $y$ ?`, [[`$${affT(a, b)}${inv}${p4(s)}$`, `Relisez la condition : c'est « ${op === "\\leq" ? "au plus" : "au moins"} ${fr(s)} ».`], [`$y=${p4(a)}\\times${p4(s)}+${p4(b)}$`, `${fr(s)} est ${T.nature}, donc une valeur de $y$ et non de $x$.`], [`$${affT(a, 0)}${op}${p4(s)}$`, "Vous avez oublié $b$."]], `${affT(a, b)}${op}${p4(s)}`, "\\text{Condition}"),
+      pas("comment isoler $x$ ?", [`on retire ${fr(b)}, puis on divise ${div}`, "Oui : on enlève d'abord le nombre ajouté, puis on divise."], `On a multiplié $x$ par $${p4(a)}$, puis on a ajouté ${fr(b)}. Pour retrouver $x$, on fait les opérations inverses, en commençant par la fin.${a < 0 ? " Attention : on divise par un nombre négatif." : ""}`, [a < 0 ? [`on retire ${fr(b)}, puis on divise par $${p4(a)}$ sans changer le sens`, "On divise par un nombre négatif : le sens de l'inégalité change."] : [`on ajoute ${fr(b)}, puis on divise par ${fr(a)}`, "Le nombre a été ajouté : il faut donc le soustraire."], [`on divise d'abord ${fr(s)} par $${p4(a)}$, puis on retire ${fr(b)}`, "Il faut retirer ce nombre d'abord, et diviser ensuite."]], `x${opx}\\frac{${p4(s)}-${p4(b)}}{${p4(a)}}`, "\\text{Isoler }x")],
     final: {question: T.rep, options: choixP(x1, [[Math.round(s / Math.abs(a)), `Il fallait d'abord retirer ${fr(b)}.`], [Math.round((s + b) / Math.abs(a)), `On retire ${fr(b)}, on ne l'ajoute pas.`], [x1 + (T.X[1] - T.X[0]), `Pour cette valeur, la droite prévoit ${fr(rond(a * (x1 + T.X[1] - T.X[0]) + b, 2))} : ${opx === "\\leq" ? "la condition n'est plus respectée" : "la condition est respectée, mais une valeur plus petite suffit"}.`]], 0)}, verif: `Contrôle : $${p4(a)}\\times${p4(x1)}+${p4(b)}=${p4(s)}$. Cette valeur est bien dans l'intervalle observé.`};
 }
 guide(() => { const k = Math.random(); return k < .3 ? tirCalcul(false) : k < .6 ? tirCalcul(true) : tirSeuil(); }, "les exercices 3, 4 et 6 de la feuille 3");
@@ -2425,16 +2425,16 @@ qcmP([
   () => { // variances et covariance compatibles avec 0,8 ≤ |r| ≤ 0,97 : r ne s'affiche jamais « 1 »
     let a, vx, vy, r; do { a = choisir([1.5, 2.5, 3, 4, -1.5, -2.5, -3]); vx = choisir([2, 4, 5, 8, 10]); vy = alea(Math.ceil(a * a * vx), Math.ceil(a * a * vx / .64)); r = a * Math.sqrt(vx / vy); } while (Math.abs(r) < .8 || Math.abs(r) > .97); const c = rond(a * vx, 4);
     return qNum({enonce: `On donne $\\Cov(x,y)=${p4(c)}$, $\\Var(x)=${vx}$ et $\\Var(y)=${vy}$. Quelle est la pente de la droite de régression de $y$ en $x$ ?`, juste: a, calcul: r * Math.sqrt(vy) / Math.sqrt(vx), d: 2, faux: [[c / vy, "On divise par la variance de $x$, pas par celle de $y$."], [r, "C'est le coefficient de corrélation $r$."], [c / Math.sqrt(vx), "On divise par la variance, pas par l'écart-type."]], corr: `<p>$a=\\frac{${p4(c)}}{${vx}}=${p4(a)}$.</p>`}); },
-  () => { const S = tirReg(); return qNum({enonce: `Une droite de régression a pour pente $a=${p4(S.a)}$. On a $\\bar x=${p4(S.mx)}$ et $\\bar y=${p4(S.my)}$. Que vaut $b$ ?`, juste: S.b, calcul: S.y[0] - S.e[0] - S.a * S.x[0], d: 2, faux: [[S.my + S.a * S.mx, "Il faut retirer $a\\,\\bar x$, pas l'ajouter."], [S.mx - S.a * S.my, "Les deux moyennes sont échangées."], [S.my, "Il manque $a\\,\\bar x$."]], corr: `<p>$b=${p4(S.my)}-${par(S.a)}\\times${p4(S.mx)}=${p4(S.b)}$.</p>`}); },
-  () => { const a = alea(6, 15), b = alea(10, 40), k = alea(3, 9); return qNum({enonce: `$x$ est le nombre de visites d'un site, <strong>en milliers</strong>, et $y$ le nombre de commandes. La droite est $y=${a}x+${b}$. Combien de commandes prévoir pour ${1000 * k} visites ?`, juste: a * k + b, calcul: (a * k * 1000 + 1000 * b) / 1000, d: 0, faux: [[a * k * 1000 + b, `$x$ est en milliers : $x=${k}$.`], [a * k, "Il manque $b$."], [(a + b) * k, "$b$ n'est pas multiplié par $x$."]], corr: `<p>$x=${k}$, donc $${a}\\times${k}+${b}=${a * k + b}$.</p>`}); },
-  () => { const a = alea(2, 4), b = alea(5, 12), k = alea(6, 14), e = choisir([-4, -3, -2, 2, 3, 4]), h = a * k + b; return qNum({enonce: `Le temps de préparation $y$, en minutes, d'un colis de $x$ articles est décrit par la droite $y=${a}x+${b}$. Un colis de ${k} articles a pris ${h + e} minutes. Quel est son résidu, en minutes ?`, juste: e, calcul: h + e - b - somme(Array(k).fill(a)), d: 0, faux: [[-e, "C'est observé <strong>moins</strong> prévu."], [e + b, "Il manque $b$ dans la valeur prévue."], [h, "C'est la valeur prévue."]], corr: `<p>Prévu : $${a}\\times${k}+${b}=${h}$. Résidu : $${h + e}-${h}=${e}$.</p>`}); },
-  () => { const a = 10 * alea(2, 5), b = 50 * alea(2, 5), k = alea(6, 14), s = a * k + b; return qNum({enonce: `La prime mensuelle $y$ d'un vendeur, en euros, est décrite par la droite $y=${a}x+${b}$, où $x$ est le nombre de contrats signés. À partir de combien de contrats la prime prévue atteint-elle ${s} € ?`, juste: k, calcul: suiteN(1, 40).find(x => a * x + b >= s), d: 0, faux: [[Math.round(s / a), `Il faut d'abord retirer ${b}.`], [Math.round((s + b) / a), `On retire ${b}, on ne l'ajoute pas.`], [a * s + b, `${s} € est une valeur de $y$, pas de $x$.`]], corr: `<p>$${a}x+${b}=${s}$ donne $x=\\frac{${s}-${b}}{${a}}=${k}$.</p>`}); },
-  () => { const a = choisir([12, 15, 20]), b = choisir([300, 400]); return qTexte(`$x$ est l'ancienneté d'un salarié, en années, et $y$ sa prime annuelle, en euros. La droite est $y=${a}x+${b}$. Que signifie ${a} ?`, `une année de plus s'accompagne en moyenne de ${a} € de prime en plus`, [[`un salarié sans ancienneté touche en moyenne une prime de ${a} €`, `C'est le rôle de $b=${b}$.`], [`une année de plus fait monter la prime de ${a} % en moyenne`, "La pente est en euros par année, pas en pourcentage."], [`il faut en moyenne ${a} années de plus pour gagner 1 € de prime`, "C'est l'inverse : la pente se compte par année."]], "<p>La pente dit de combien $y$ varie en moyenne pour une unité de $x$ en plus.</p>"); },
-  () => { const a = alea(3, 6), b = alea(8, 15), M = choisir([10, 12]), x = M * choisir([4, 5]); return qTexte(`Une enseigne de bricolage relève, pour plusieurs magasins, le nombre $x$ de vendeurs, de 2 à ${M}, et les ventes $y$ de la semaine, en milliers d'euros. La droite est $y=${a}x+${b}$, avec $r=0{,}96$. Peut-on prévoir les ventes d'un magasin de ${x} vendeurs ?`, `non, ${x} est trop loin des nombres observés`, [[`oui, on trouve ${a * x + b} milliers d'euros`, "Le calcul est possible, mais rien ne garantit que la droite continue."], ["oui, car $r$ est très proche de 1", "$r$ décrit seulement les données observées."], ["non, car $r$ n'est pas égal à 1", "On peut prévoir avec $r=0{,}96$, mais seulement près des données."]], `<p>On prévoit seulement pour des valeurs de $x$ proches de celles observées, de 2 à ${M} vendeurs.</p>`); },
+  () => { const S = tirReg(); return qNum({enonce: `Une droite de régression a pour pente $a=${p4(S.a)}$. On a $\\bar x=${p4(S.mx)}$ et $\\bar y=${p4(S.my)}$. Que vaut $b$ ?`, juste: S.b, calcul: S.y[0] - S.e[0] - S.a * S.x[0], d: 2, faux: [[S.my + S.a * S.mx, "Il faut retirer $a\\,\\bar x$, pas l'ajouter."], [S.mx - S.a * S.my, "Vous avez inversé les deux moyennes."], [S.my, "Vous avez oublié de soustraire $a\\,\\bar x$."]], corr: `<p>$b=${p4(S.my)}-${par(S.a)}\\times${p4(S.mx)}=${p4(S.b)}$.</p>`}); },
+  () => { const a = alea(6, 15), b = alea(10, 40), k = alea(3, 9); return qNum({enonce: `$x$ est le nombre de visites d'un site, <strong>en milliers</strong>, et $y$ est le nombre de commandes. La droite est $y=${a}x+${b}$. Combien de commandes peut-on prévoir pour ${1000 * k} visites ?`, juste: a * k + b, calcul: (a * k * 1000 + 1000 * b) / 1000, d: 0, faux: [[a * k * 1000 + b, `$x$ est en milliers de visites. Il faut donc prendre $x=${k}$.`], [a * k, "Vous avez oublié $b$."], [(a + b) * k, "$b$ n'est pas multiplié par $x$."]], corr: `<p>$x=${k}$, donc $${a}\\times${k}+${b}=${a * k + b}$.</p>`}); },
+  () => { const a = alea(2, 4), b = alea(5, 12), k = alea(6, 14), e = choisir([-4, -3, -2, 2, 3, 4]), h = a * k + b; return qNum({enonce: `On prépare des colis. $x$ est le nombre d'articles dans le colis et $y$ est le temps de préparation, en minutes. La droite est $y=${a}x+${b}$. Pour un colis de ${k} articles, la préparation a duré ${h + e} minutes. Quel est le résidu de ce colis, en minutes ?`, juste: e, calcul: h + e - b - somme(Array(k).fill(a)), d: 0, faux: [[-e, "La soustraction est à l'envers : c'est la valeur observée <strong>moins</strong> la valeur prévue."], [e + b, "Vous avez oublié $b$ dans la valeur prévue."], [h, "C'est la valeur prévue."]], corr: `<p>Prévu : $${a}\\times${k}+${b}=${h}$. Résidu : $${h + e}-${h}=${e}$.</p>`}); },
+  () => { const a = 10 * alea(2, 5), b = 50 * alea(2, 5), k = alea(6, 14), s = a * k + b; return qNum({enonce: `Chaque mois, un vendeur reçoit une prime. $x$ est le nombre de contrats signés et $y$ est la prime, en euros. La droite est $y=${a}x+${b}$. Combien de contrats faut-il signer pour avoir une prime prévue de ${s} € ?`, juste: k, calcul: suiteN(1, 40).find(x => a * x + b >= s), d: 0, faux: [[Math.round(s / a), `Il faut d'abord retirer ${b}.`], [Math.round((s + b) / a), `On retire ${b}, on ne l'ajoute pas.`], [a * s + b, `${s} € est une valeur de $y$, pas de $x$.`]], corr: `<p>$${a}x+${b}=${s}$ donne $x=\\frac{${s}-${b}}{${a}}=${k}$.</p>`}); },
+  () => { const a = choisir([12, 15, 20]), b = choisir([300, 400]); return qTexte(`$x$ est l'ancienneté d'un salarié, en années, et $y$ est sa prime annuelle, en euros. La droite est $y=${a}x+${b}$. Que veut dire le nombre ${a} ?`, `avec une année de plus, la prime augmente en moyenne de ${a} €`, [[`un salarié sans ancienneté a en moyenne une prime de ${a} €`, `Pour un salarié sans ancienneté, il faut regarder $b=${b}$.`], [`avec une année de plus, la prime augmente en moyenne de ${a} %`, "La pente n'est pas un pourcentage. Ici, c'est un nombre d'euros par année."], [`il faut en moyenne ${a} années de plus pour gagner 1 € de prime`, "C'est l'inverse : la pente dit de combien la prime augmente pour une année de plus."]], "<p>La pente dit de combien $y$ change en moyenne quand $x$ augmente de 1.</p>"); },
+  () => { const a = alea(3, 6), b = alea(8, 15), M = choisir([10, 12]), x = M * choisir([4, 5]); return qTexte(`Une chaîne de magasins de bricolage étudie des magasins qui ont de 2 à ${M} vendeurs. $x$ est le nombre de vendeurs et $y$ est le montant des ventes de la semaine, en milliers d'euros. La droite est $y=${a}x+${b}$, avec $r=0{,}96$. Peut-on prévoir les ventes d'un magasin de ${x} vendeurs ?`, `non, ${x} est trop loin des nombres observés`, [[`oui, on trouve ${a * x + b} milliers d'euros`, "On peut faire le calcul, mais on est trop loin des données. On ne sait pas si la droite est encore valable."], ["oui, car $r$ est très proche de 1", "$r$ parle seulement des données observées. Il ne dit rien sur des valeurs beaucoup plus grandes."], ["non, car $r$ n'est pas égal à 1", "On peut prévoir avec $r=0{,}96$, mais seulement près des données."]], `<p>On fait des prévisions seulement pour des valeurs de $x$ proches des valeurs observées : ici, de 2 à ${M} vendeurs.</p>`); },
   () => choisir([
-    () => qTexte("Que rend minimale la droite de régression de $y$ en $x$ ?", "la somme des carrés des écarts verticaux", [["la somme des écarts verticaux, avec leur signe", "Cette somme vaut 0 pour toute droite passant par le point moyen."], ["le nombre de points situés hors de la droite", "Elle peut ne passer par aucun point du nuage."], ["le plus grand des écarts verticaux", "Tous les écarts comptent, pas seulement le plus grand."]], "<p>C'est la méthode des moindres carrés.</p>"),
-    () => qTexte("On connaît la droite de régression de $y$ (ventes) en $x$ (budget). On veut maintenant prévoir le budget à partir des ventes. Que faire ?", "recalculer une droite en échangeant $x$ et $y$", [["garder la même droite, car $r$ est le même", "$r$ ne change pas, mais la droite change."], ["garder la même pente et changer seulement $b$", "La pente change aussi : on divise par une autre variance."], ["remplacer $x$ par les ventes dans l'équation", "Dans cette équation, $x$ désigne le budget."]], "<p>La droite de $y$ en $x$ sert à prévoir $y$. Pour prévoir $x$, on divise la covariance par $\\Var(y)$.</p>"),
-    () => { const mx = alea(3, 8), my = alea(30, 50), a = choisir([2, 3, -2, 4]), b = my - a * mx; return qTexte(`On a $\\bar x=${mx}$ et $\\bar y=${my}$. Laquelle de ces droites peut être la droite de régression ?`, `$y=${affT(a, b)}$`, [[`$y=${affT(a, b + 5)}$`, `Pour $x=${mx}$, elle donne ${my + 5}.`], [`$y=${affT(a + 1, b)}$`, `Pour $x=${mx}$, elle donne ${my + mx}.`], [`$y=${affT(a, b - 4)}$`, `Pour $x=${mx}$, elle donne ${my - 4}.`]], `<p>Elle passe par le point moyen : pour $x=${mx}$, elle doit donner ${my}.</p>`, () => a * mx + b === my ? [] : ["droite fausse"]); },
+    () => qTexte("La droite de régression de $y$ en $x$ est la meilleure droite. Qu'est-ce qui est le plus petit possible avec cette droite ?", "la somme des carrés des écarts verticaux", [["la somme des écarts verticaux, avec leur signe", "Si une droite passe par le point moyen, cette somme vaut toujours 0. On ne peut donc pas choisir la meilleure droite."], ["le nombre de points qui ne sont pas sur la droite", "Souvent, la droite de régression ne passe par aucun point du nuage."], ["le plus grand des écarts verticaux", "Tous les écarts comptent, pas seulement le plus grand."]], "<p>C'est la méthode des moindres carrés.</p>"),
+    () => qTexte("On connaît la droite de régression de $y$ (ventes) en $x$ (budget). Maintenant, on connaît les ventes et on veut prévoir le budget. Que faut-il faire ?", "recalculer une droite en échangeant $x$ et $y$", [["garder la même droite, car $r$ est le même", "$r$ ne change pas, mais la droite change."], ["garder la même pente et changer seulement $b$", "La pente change aussi : on divise par une autre variance."], ["remplacer $x$ par les ventes dans l'équation", "Dans cette équation, $x$ désigne le budget."]], "<p>La droite de $y$ en $x$ sert à prévoir $y$. Pour prévoir $x$, on divise la covariance par $\\Var(y)$.</p>"),
+    () => { const mx = alea(3, 8), my = alea(30, 50), a = choisir([2, 3, -2, 4]), b = my - a * mx; return qTexte(`On a $\\bar x=${mx}$ et $\\bar y=${my}$. Une seule de ces droites peut être la droite de régression. Laquelle ?`, `$y=${affT(a, b)}$`, [[`$y=${affT(a, b + 5)}$`, `Pour $x=${mx}$, elle donne ${my + 5} au lieu de ${my}.`], [`$y=${affT(a + 1, b)}$`, `Pour $x=${mx}$, elle donne ${my + mx} au lieu de ${my}.`], [`$y=${affT(a, b - 4)}$`, `Pour $x=${mx}$, elle donne ${my - 4} au lieu de ${my}.`]], `<p>La droite de régression passe toujours par le point moyen : pour $x=${mx}$, elle doit donner ${my}.</p>`, () => a * mx + b === my ? [] : ["droite fausse"]); },
   ])(),
 ]);
 

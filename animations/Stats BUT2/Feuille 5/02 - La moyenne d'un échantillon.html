@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 2 · environ 15 minutes, plus les exercices et le QCM</div>
   <h1>La moyenne d'un échantillon</h1>
-  <p class="chapeau">Un appel est imprévisible. La moyenne de 100 appels ne l'est presque plus. Une seule formule mesure cette stabilité, et la loi normale fait le reste.</p>
+  <p class="chapeau">On ne peut pas prévoir la durée d'un seul appel. Mais la moyenne de 100 appels change très peu d'un échantillon à l'autre. Une formule permet de calculer de combien elle change. Ensuite, on calcule des probabilités avec la loi normale.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Un appel imprévisible, une moyenne stable ?</h2>
-<p>Dans un centre d'appels, un appel dure en moyenne 6 minutes, avec un écart-type de 4 minutes. Près d'un appel sur trois dure plus de 7 minutes. La responsable tire 100 appels au hasard et calcule leur durée moyenne.</p>
+<h2>Un seul appel ou la moyenne de 100 appels ?</h2>
+<p>Dans un centre d'appels, un appel dure en moyenne 6 minutes, avec un écart-type de 4 minutes. Environ un appel sur trois dure plus de 7 minutes. La responsable tire 100 appels au hasard et calcule leur durée moyenne.</p>
 <div class="qcm">
   <p class="question">Quelle est la probabilité que cette durée <strong>moyenne</strong> dépasse 7 minutes ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Dans un groupe de 100, les appels longs et les appels courts se compensent. La moyenne s'éloigne très peu de 6 minutes."><span>moins d'une chance sur cent</span></button>
-    <button type="button" data-v="non" data-r="C'est la probabilité pour <strong>un</strong> appel. Une moyenne de 100 appels varie beaucoup moins."><span>environ une chance sur trois</span></button>
-    <button type="button" data-v="non" data-r="Il faudrait beaucoup d'appels longs, sans appels courts pour les compenser. C'est très rare."><span>environ une chance sur deux</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Dans un groupe de 100 appels, il y a des appels longs et des appels courts. La moyenne reste donc très proche de 6 minutes."><span>moins d'une chance sur cent</span></button>
+    <button type="button" data-v="non" data-r="C'est la probabilité pour <strong>un</strong> appel. La moyenne de 100 appels change beaucoup moins que la durée d'un appel."><span>environ une chance sur trois</span></button>
+    <button type="button" data-v="non" data-r="Il faudrait beaucoup d'appels longs et très peu d'appels courts parmi les 100 appels. C'est très rare."><span>environ une chance sur deux</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>La courbe se resserre et devient une cloche</h2>
-<p>La courbe bleue montre comment varie la moyenne de $n$ appels, d'un échantillon à l'autre. Pour $n=1$, c'est la durée d'un seul appel : la courbe n'est pas symétrique. Augmentez $n$. Changez ensuite d'axe.</p>
+<h2>Avec plus d'appels, la courbe devient étroite et symétrique</h2>
+<p>On tire $n$ appels et on calcule leur moyenne. La courbe bleue montre quelles moyennes on peut obtenir, et lesquelles sont les plus probables. Pour $n=1$, c'est la durée d'un seul appel : la courbe n'est pas symétrique. Augmentez $n$ avec le curseur. Puis cliquez sur « Zoom sur la forme » pour comparer avec la loi normale.</p>
 <div class="scene">
 <div class="puces" id="p-axe"><button type="button">Axe en minutes</button><button type="button">Zoom sur la forme</button></div>
 <svg class="graphe" id="g-moy" role="img" aria-label="Loi de la durée moyenne de n appels"></svg>
@@ -456,26 +456,26 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-n">Taille n</label><input id="r-n" type="range" min="0" max="8" step="1" value="0"><b id="v-r-n"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">On observe maintenant 400 appels. Quelle forme a la répartition des durées de ces 400 <strong>appels</strong> ?</p>
+  <p class="question">On note maintenant la durée de 400 <strong>appels</strong> et on fait un graphique de ces 400 durées. Quelle est la forme du graphique ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Seule la <strong>moyenne</strong> suit presque une loi normale. Un appel, lui, reste un appel : beaucoup de courts, quelques très longs."><span>la forme de départ, non symétrique</span></button>
-    <button type="button" data-v="non" data-r="Ce sont les moyennes d'échantillons qui forment une cloche, pas les appels eux-mêmes."><span>une cloche, puisque $n$ est grand</span></button>
-    <button type="button" data-v="non" data-r="Observer plus d'appels ne les rend pas plus semblables."><span>une cloche très étroite autour de 6 minutes</span></button>
+    <button type="button" data-v="ok" data-r="Oui. C'est seulement la <strong>moyenne</strong> qui suit presque une loi normale. Pour les appels, il y a toujours beaucoup d'appels courts et quelques appels très longs."><span>la même forme que pour un appel : elle n'est pas symétrique</span></button>
+    <button type="button" data-v="non" data-r="On obtient une cloche avec les moyennes des échantillons, pas avec les durées des appels."><span>une cloche, car $n$ est grand</span></button>
+    <button type="button" data-v="non" data-r="Si on observe plus d'appels, leurs durées sont toujours aussi différentes les unes des autres."><span>une cloche très étroite autour de 6 minutes</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Moyenne de $n$ observations.</strong> On note $\bar X$ la moyenne de $n$ observations tirées au hasard. Elle a pour espérance $\mu$, comme une seule observation. Mais son écart-type est plus petit :</p>
+<p><strong>Moyenne de $n$ observations.</strong> On note $\bar X$ la moyenne de $n$ observations tirées au hasard. L'espérance de $\bar X$ est $\mu$, comme pour une seule observation. Mais l'écart-type de $\bar X$ est plus petit :</p>
 <div class="md">\sigma_{\bar X}=\frac{\sigma}{\sqrt n}</div>
-<p>Ce nombre s'appelle l'<strong>erreur-type</strong>. Pour le diviser par 2, il faut 4 fois plus d'observations.</p>
-<p><strong>Théorème central limite.</strong> Quand $n$ est grand (en pratique $n\geq30$, sauf si quelques valeurs sont extrêmes), $\bar X$ suit approximativement une loi normale, <strong>quelle que soit la loi de départ</strong> :</p>
+<p>Ce nombre s'appelle l'<strong>erreur-type</strong>. Pour diviser l'erreur-type par 2, il faut 4 fois plus d'observations.</p>
+<p><strong>Théorème central limite.</strong> Quand $n$ est grand, $\bar X$ suit approximativement une loi normale, <strong>même si les observations ne suivent pas une loi normale</strong>. En pratique, il faut $n\geq30$, et aucune valeur vraiment énorme. On écrit :</p>
 <div class="md">\bar X\approx\cN\left(\mu\,,\frac{\sigma^2}n\right)</div>
-<p>Si les observations suivent déjà une loi normale, c'est exact pour tout $n$.</p>
-<p><strong>Total de $n$ observations.</strong> On multiplie par $n$ : le total suit approximativement une loi normale de moyenne $n\mu$ et d'écart-type $\sigma\sqrt n$.</p>
+<p>Si les observations suivent déjà une loi normale, $\bar X$ suit exactement cette loi, même quand $n$ est petit.</p>
+<p><strong>Total de $n$ observations.</strong> Le total est égal à la moyenne multipliée par $n$. Il suit approximativement une loi normale de moyenne $n\mu$ et d'écart-type $\sigma\sqrt n$.</p>
 </div>
 <div class="encadre">
-<p><strong>Rappel : lire la loi normale.</strong> On calcule $z=\frac{\text{valeur}-\text{moyenne}}{\text{écart-type}}$, puis on lit $\Phi(z)$ dans la table. C'est la probabilité d'être au-dessous de la valeur.</p>
-<p>Au-dessus : $1-\Phi(z)$. Pour un nombre négatif : $\Phi(-z)=1-\Phi(z)$. Entre $-z$ et $z$ : $2\,\Phi(z)-1$.</p>
+<p><strong>Rappel : utiliser la loi normale.</strong> On calcule $z=\frac{\text{valeur}-\text{moyenne}}{\text{écart-type}}$, puis on lit $\Phi(z)$ dans la table. $\Phi(z)$ est la probabilité d'être au-dessous de la valeur.</p>
+<p>La probabilité d'être au-dessus est $1-\Phi(z)$. Pour un nombre négatif, on utilise $\Phi(-z)=1-\Phi(z)$. La probabilité d'être entre $-z$ et $z$ est $2\,\Phi(z)-1$.</p>
 <div data-phi></div>
 </div>
 </section>
@@ -485,23 +485,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>Centrer, réduire, lire la table</h2>
 <div class="encadre">
 <ol>
-<li><strong>De quoi parle-t-on ?</strong> D'une observation, de la <strong>moyenne</strong> de $n$ observations, ou de leur <strong>total</strong> ?</li>
-<li><strong>Condition.</strong> Tirage au hasard, et $n\geq30$ (ou loi normale au départ).</li>
-<li><strong>Paramètres.</strong> Pour la moyenne : $\mu$ et $\frac\sigma{\sqrt n}$. Pour le total : $n\mu$ et $\sigma\sqrt n$.</li>
+<li><strong>De quoi parle-t-on ?</strong> L'énoncé parle-t-il d'une seule observation, de la <strong>moyenne</strong> de $n$ observations ou de leur <strong>total</strong> ?</li>
+<li><strong>Condition.</strong> Il faut un tirage au hasard et $n\geq30$. Si les observations suivent déjà une loi normale, $n$ peut être plus petit.</li>
+<li><strong>Moyenne et écart-type.</strong> Pour la moyenne $\bar X$, on utilise $\mu$ et $\frac\sigma{\sqrt n}$. Pour le total, on utilise $n\mu$ et $\sigma\sqrt n$.</li>
 <li><strong>Calculer $z$</strong>, arrondi au centième.</li>
 <li><strong>Lire la table</strong>, puis conclure par une phrase.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Des missions d'intérim (guidé)</h3>
-<p>Une mission dure en moyenne 18 jours, avec un écart-type de 9 jours. Une agence tire 36 missions au hasard. On note $\bar X$ leur durée moyenne.</p>
+<p>Une agence d'intérim propose des missions dans des entreprises. Une mission dure en moyenne 18 jours, avec un écart-type de 9 jours. On tire 36 missions au hasard. On note $\bar X$ leur durée moyenne.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quelle loi utiliser pour $\bar X$ ?</p>
+  <p class="question">Quelle loi peut-on utiliser pour $\bar X$ ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : c'est le théorème central limite. L'approximation est bonne à partir de 30 observations environ."><span>Une loi normale, car $36\geq30$</span></button>
-    <button type="button" data-v="non" data-r="L'énoncé ne dit rien de la loi d'une mission. Ce n'est pas nécessaire ici : $n$ est assez grand."><span>Une loi normale, car la durée d'une mission en suit une</span></button>
-    <button type="button" data-v="non" data-r="On n'a pas besoin de la connaître. Avec 36 missions, la moyenne suit presque une loi normale."><span>Aucune, car on ignore la loi de la durée d'une mission</span></button>
+    <button type="button" data-v="non" data-r="L'énoncé ne donne pas la loi pour une seule mission. Ici, on n'en a pas besoin, car $n$ est assez grand."><span>Une loi normale, car la durée d'une mission suit une loi normale</span></button>
+    <button type="button" data-v="non" data-r="On n'a pas besoin de connaître cette loi. Avec 36 missions, la moyenne suit presque une loi normale."><span>Aucune, car on ne connaît pas la loi de la durée d'une mission</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -511,37 +511,37 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
   <p class="question">Quelle est l'erreur-type de $\bar X$ ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : on divise par la racine carrée de $n$."><span>$\frac9{\sqrt{36}}=1{,}5$ jour</span></button>
-    <button type="button" data-v="non" data-r="On divise par $\sqrt n$, pas par $n$."><span>$\frac9{36}=0{,}25$ jour</span></button>
-    <button type="button" data-v="non" data-r="C'est l'écart-type d'une seule mission. La moyenne varie moins."><span>9 jours</span></button>
+    <button type="button" data-v="non" data-r="Il faut diviser par $\sqrt n$, pas par $n$."><span>$\frac9{36}=0{,}25$ jour</span></button>
+    <button type="button" data-v="non" data-r="C'est l'écart-type d'une seule mission. L'écart-type de la moyenne est plus petit."><span>9 jours</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>On cherche la probabilité que $\bar X$ soit entre 16,2 et 19,8 jours, donc à 1,8 jour au plus de $\mu$. On calcule :</p>
+<p>On cherche la probabilité que $\bar X$ soit entre 16,2 et 19,8 jours. Pour 19,8 jours, on calcule :</p>
 <div class="md">z=\frac{19{,}8-18}{1{,}5}=1{,}2</div>
-<p>De l'autre côté, on trouve $-1{,}2$. La table donne $\Phi(1{,}2)\approx0{,}8849$.</p>
+<p>Pour 16,2 jours, on trouve $-1{,}2$. La table donne $\Phi(1{,}2)\approx0{,}8849$.</p>
 <div class="qcm">
-  <p class="question">Quelle est la probabilité cherchée ?</p>
+  <p class="question">Quelle est la probabilité que $\bar X$ soit entre 16,2 et 19,8 jours ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : c'est l'aire entre $-1{,}2$ et $1{,}2$. Dans 77 % des échantillons environ, la moyenne est entre 16,2 et 19,8 jours."><span>$2\times0{,}8849-1=0{,}7698$</span></button>
-    <button type="button" data-v="non" data-r="C'est la probabilité d'être au-dessous de 19,8 jours. Il faut aussi retirer les moyennes inférieures à 16,2."><span>$0{,}8849$</span></button>
-    <button type="button" data-v="non" data-r="C'est la probabilité de dépasser 19,8 jours."><span>$1-0{,}8849=0{,}1151$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : c'est l'aire entre $-1{,}2$ et $1{,}2$. Dans environ 77 % des échantillons, la moyenne est entre 16,2 et 19,8 jours."><span>$2\times0{,}8849-1=0{,}7698$</span></button>
+    <button type="button" data-v="non" data-r="C'est la probabilité d'être au-dessous de 19,8 jours. Il faut encore enlever les moyennes qui sont au-dessous de 16,2."><span>$0{,}8849$</span></button>
+    <button type="button" data-v="non" data-r="C'est la probabilité d'être au-dessus de 19,8 jours."><span>$1-0{,}8849=0{,}1151$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <p><strong>Avec 144 missions.</strong> L'erreur-type devient $\frac9{\sqrt{144}}=0{,}75$ jour. Donc $z=\frac{1{,}8}{0{,}75}=2{,}4$ et la probabilité est $2\times0{,}9918-1=0{,}9836$.</p>
-<p>Quatre fois plus de missions : la moyenne est presque toujours à moins de 1,8 jour de la vraie valeur.</p>
+<p>Il y a quatre fois plus de missions. Maintenant, l'écart entre la moyenne de l'échantillon et la vraie moyenne (18 jours) est presque toujours plus petit que 1,8 jour.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Peut-on calculer de la même façon la probabilité qu'<strong>une</strong> mission dure plus de 19,8 jours ?</p>
+  <p class="question">Peut-on faire le même calcul pour trouver la probabilité qu'<strong>une seule</strong> mission dure plus de 19,8 jours ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Le théorème parle de la moyenne d'un grand nombre de missions. Il ne dit rien d'une mission seule."><span>Non : on ne connaît pas la loi d'une seule mission</span></button>
-    <button type="button" data-v="non" data-r="Il faudrait savoir que la durée d'une mission suit une loi normale. L'énoncé ne le dit pas."><span>Oui, en prenant $\sigma=9$ à la place de l'erreur-type</span></button>
-    <button type="button" data-v="non" data-r="Cette erreur-type décrit une moyenne de 36 missions, pas une mission."><span>Oui, avec l'erreur-type de 1,5 jour</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Le théorème parle de la moyenne d'un grand nombre de missions. Il ne dit rien sur une seule mission."><span>Non : on ne connaît pas la loi d'une seule mission</span></button>
+    <button type="button" data-v="non" data-r="Il faudrait savoir que la durée d'une mission suit une loi normale. L'énoncé ne le dit pas."><span>Oui, avec $\sigma=9$ à la place de l'erreur-type</span></button>
+    <button type="button" data-v="non" data-r="On utilise cette erreur-type pour la moyenne de 36 missions, pas pour une seule mission."><span>Oui, avec l'erreur-type de 1,5 jour</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -549,44 +549,44 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Finir dans la journée (à vous)</h3>
-<p>Le traitement d'un dossier de prêt dure en moyenne 15 minutes, avec un écart-type de 5 minutes. Une équipe reçoit 36 dossiers pris au hasard. Elle dispose de 570 minutes de travail.</p>
+<p>Dans une banque, il faut en moyenne 15 minutes pour traiter un dossier de prêt, avec un écart-type de 5 minutes. Une équipe reçoit 36 dossiers pris au hasard. Elle a 570 minutes pour les traiter.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="540" data-ok="Exact : $36\times15=540$ minutes." data-non="Multipliez la durée moyenne d'un dossier par le nombre de dossiers." data-aide="$36\times15$.">
-  <p class="question">Quelle est la moyenne du temps <strong>total</strong>, en minutes ?</p>
+<div class="saisie" data-reponse="540" data-ok="Exact : $36\times15=540$ minutes." data-non="Multipliez la durée moyenne d'un dossier par le nombre de dossiers." data-aide="Calculez $36\times15$.">
+  <p class="question">En moyenne, combien de minutes faut-il au <strong>total</strong> pour les 36 dossiers ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="30" data-ok="Exact : $5\times\sqrt{36}=30$ minutes." data-non="Ce sont les variances qui s'ajoutent. L'écart-type du total est $\sigma\sqrt n$." data-aide="$5\times\sqrt{36}=5\times6$.">
+<div class="saisie" data-reponse="30" data-ok="Exact : $5\times\sqrt{36}=30$ minutes." data-non="On n'additionne pas les écarts-types. L'écart-type du total est $\sigma\sqrt n$." data-aide="Calculez $5\times\sqrt{36}=5\times6$.">
   <p class="question">Quel est l'écart-type du temps total, en minutes ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="1" data-ok="Exact : $z=\frac{570-540}{30}=1$." data-non="Valeur moins moyenne du total, divisé par l'écart-type du total." data-aide="$\frac{570-540}{30}$.">
+<div class="saisie" data-reponse="1" data-ok="Exact : $z=\frac{570-540}{30}=1$." data-non="Calculez la valeur moins la moyenne du total. Puis divisez par l'écart-type du total." data-aide="Calculez $\frac{570-540}{30}$.">
   <p class="question">Calculez $z$ pour 570 minutes.</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.1587" data-ok="Exact : $1-0{,}8413=0{,}1587$. L'équipe manquera de temps dans 16 % des cas environ." data-non="On cherche la probabilité de <strong>dépasser</strong> 570 minutes." data-aide="$1-\Phi(1)$, avec $\Phi(1)\approx0{,}8413$.">
-  <p class="question">Quelle est la probabilité que l'équipe manque de temps ? La table donne $\Phi(1)\approx0{,}8413$. Répondez avec 4 décimales.</p>
+<div class="saisie" data-reponse="0.1587" data-ok="Exact : $1-0{,}8413=0{,}1587$. Dans environ 16 % des cas, l'équipe n'aura pas assez de temps." data-non="On cherche la probabilité que le temps total soit <strong>plus grand</strong> que 570 minutes." data-aide="Calculez $1-\Phi(1)$, avec $\Phi(1)\approx0{,}8413$.">
+  <p class="question">Quelle est la probabilité que l'équipe n'ait pas assez de temps ? La table donne $\Phi(1)\approx0{,}8413$. Répondez avec 4 décimales.</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Et avec 35 dossiers ? La moyenne est $35\times15=525$ minutes et l'écart-type $5\sqrt{35}\approx29{,}58$ minutes. Donc $z\approx\frac{45}{29{,}58}\approx1{,}52$, et la table donne $\Phi(1{,}52)\approx0{,}9357$.</p>
+<p>On fait le même calcul avec 35 dossiers. La moyenne du total est $35\times15=525$ minutes et l'écart-type est $5\sqrt{35}\approx29{,}58$ minutes. Donc $z\approx\frac{45}{29{,}58}\approx1{,}52$, et la table donne $\Phi(1{,}52)\approx0{,}9357$.</p>
 <div class="qcm">
-  <p class="question">L'équipe accepte un risque de 10 % au plus. Combien de dossiers peut-elle prendre ?</p>
+  <p class="question">L'équipe veut que le risque de ne pas avoir assez de temps soit de 10 % ou moins. Combien de dossiers peut-elle prendre, au maximum ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Avec 35 dossiers, le risque est $1-0{,}9357=0{,}0643$. Avec 36, il est de 0,1587 : c'est trop."><span>35 dossiers</span></button>
-    <button type="button" data-v="non" data-r="Avec 36 dossiers, le risque est de 0,1587. Il dépasse 10 %."><span>36 dossiers</span></button>
-    <button type="button" data-v="non" data-r="$38\times15=570$. En moyenne, le temps suffirait tout juste : l'équipe déborderait une fois sur deux."><span>38 dossiers</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec 35 dossiers, le risque est $1-0{,}9357=0{,}0643$. Avec 36 dossiers, le risque est de 0,1587 : c'est trop."><span>35 dossiers</span></button>
+    <button type="button" data-v="non" data-r="Avec 36 dossiers, le risque est de 0,1587. C'est plus de 10 %."><span>36 dossiers</span></button>
+    <button type="button" data-v="non" data-r="$38\times15=570$. En moyenne, l'équipe a juste assez de temps. Mais une fois sur deux, il faut plus de temps que cela."><span>38 dossiers</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -601,24 +601,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Ticket de caisse : $\mu=50$ €, $\sigma=12$ € ; 36 tickets tirés au hasard ; probabilité que leur moyenne dépasse 53 €</div>
+  <div class="titre">Copie A · Le montant moyen d'un ticket de caisse est $\mu=50$ €, avec un écart-type $\sigma=12$ €. On tire 36 tickets au hasard. On cherche la probabilité que leur moyenne dépasse 53 €.</div>
   <button type="button" class="ligne" data-r="Juste : c'est le théorème central limite.">$36\geq30$, donc $\bar X$ suit presque une loi normale</button>
-  <button type="button" class="ligne" data-faux="On parle d'une <strong>moyenne</strong> : on divise par l'erreur-type $\frac{12}{\sqrt{36}}=2$. Donc $z=\frac{53-50}2=1{,}5$.">$z=\frac{53-50}{12}=0{,}25$</button>
+  <button type="button" class="ligne" data-faux="On parle d'une <strong>moyenne</strong>, donc il faut diviser par l'erreur-type $\frac{12}{\sqrt{36}}=2$. Donc $z=\frac{53-50}2=1{,}5$.">$z=\frac{53-50}{12}=0{,}25$</button>
   <button type="button" class="ligne" data-r="Juste : on cherche l'aire à droite.">On lit $\Phi(z)$ dans la table, puis on calcule $1-\Phi(z)$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · 400 dons à une association : beaucoup de petits montants, quelques gros ; $\mu=30$ €, $\sigma=40$ €</div>
-  <button type="button" class="ligne" data-r="Juste.">Erreur-type de la moyenne : $\frac{40}{\sqrt{400}}=2$ €</button>
+  <div class="titre">Copie B · Une association reçoit beaucoup de petits dons et quelques gros dons. Pour un don, $\mu=30$ € et $\sigma=40$ €. On tire 400 dons au hasard.</div>
+  <button type="button" class="ligne" data-r="Juste.">L'erreur-type de la moyenne est $\frac{40}{\sqrt{400}}=2$ €</button>
   <button type="button" class="ligne" data-r="Juste : $n$ est grand.">La moyenne $\bar X$ suit presque une loi normale de moyenne 30 €</button>
-  <button type="button" class="ligne" data-r="Juste : 4 fois plus de dons, erreur-type divisée par 2.">Avec 1600 dons, l'erreur-type serait de 1 €</button>
-  <button type="button" class="ligne" data-faux="Le théorème porte sur la <strong>moyenne</strong>. Les dons eux-mêmes gardent leur répartition : beaucoup de petits, quelques gros.">Avec 1600 dons, le montant d'un don suivrait presque une loi normale</button>
+  <button type="button" class="ligne" data-r="Juste : il y a 4 fois plus de dons, donc l'erreur-type est divisée par 2.">Avec 1600 dons, l'erreur-type serait de 1 €</button>
+  <button type="button" class="ligne" data-faux="Le théorème parle seulement de la <strong>moyenne</strong>. Pour les dons, rien ne change : il y a toujours beaucoup de petits dons et quelques gros dons.">Avec 1600 dons, le montant d'un seul don suivrait presque une loi normale</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Poids d'une valise : $\mu=16$ kg, $\sigma=3$ kg ; poids total de 49 valises prises au hasard</div>
-  <button type="button" class="ligne" data-faux="Les <strong>variances</strong> s'ajoutent, pas les écarts-types. L'écart-type du total est $3\times\sqrt{49}=21$ kg.">Écart-type du total : $49\times3=147$ kg</button>
-  <button type="button" class="ligne" data-r="Juste : les moyennes s'ajoutent.">Moyenne du total : $49\times16=784$ kg</button>
+  <div class="titre">Copie C · Le poids moyen d'une valise est $\mu=16$ kg, avec un écart-type $\sigma=3$ kg. On étudie le poids total de 49 valises prises au hasard.</div>
+  <button type="button" class="ligne" data-faux="On additionne les <strong>variances</strong>, pas les écarts-types. L'écart-type du total est $3\times\sqrt{49}=21$ kg.">L'écart-type du total est $49\times3=147$ kg</button>
+  <button type="button" class="ligne" data-r="Juste : on additionne les moyennes.">La moyenne du total est $49\times16=784$ kg</button>
   <button type="button" class="ligne" data-r="Juste : c'est la condition habituelle.">$49\geq30$, donc le total suit presque une loi normale</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -628,7 +628,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="3 et 4">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Moyenne ou total ? Repérez-le avant de choisir l'écart-type.</p>
+<p>Regardez d'abord si l'énoncé parle d'une moyenne ou d'un total. La formule de l'écart-type n'est pas la même.</p>
 <div data-phi></div>
 <div class="scene exo" id="exo"></div>
 </section>
@@ -636,8 +636,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="plusloin" data-exercices="13">
 <div class="num">Pour aller plus loin · facultatif</div>
 <h2>Surveiller une machine</h2>
-<p>Une machine coupe des barres. Bien réglée, elle donne des longueurs, en millimètres, de loi $\cN(200\,,4^2)$. À chaque contrôle, on mesure 16 barres prises au hasard et on calcule leur moyenne. L'erreur-type est $\frac4{\sqrt{16}}=1$ mm.</p>
-<p>On trace deux limites autour de 200. Si la moyenne sort des limites, on arrête la machine pour la vérifier. Voici 10 contrôles d'une journée.</p>
+<p>Une machine coupe des barres de métal. Quand elle est bien réglée, la longueur d'une barre, en millimètres, suit la loi normale $\cN(200\,,4^2)$. À chaque contrôle, on mesure 16 barres prises au hasard et on calcule leur moyenne. L'erreur-type est $\frac4{\sqrt{16}}=1$ mm.</p>
+<p>Sur le graphique, il y a deux limites, une au-dessus et une au-dessous de 200. Si la moyenne n'est pas entre les deux limites, on arrête la machine pour la vérifier. Voici les 10 contrôles d'une journée.</p>
 <div class="scene">
 <div class="puces" id="p-lim"><button type="button">Limites à 1,96 mm</button><button type="button">Limites à 3 mm</button></div>
 <div class="puces" id="p-reg"><button type="button">Machine bien réglée</button><button type="button">Machine déréglée de 2 mm</button></div>
@@ -646,11 +646,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="boutons"><button type="button" id="b-jour">Une autre journée</button></div>
 </div>
 <div class="qcm">
-  <p class="question">Avec 16 barres seulement, pourquoi peut-on utiliser une loi normale ?</p>
+  <p class="question">On mesure seulement 16 barres. Pourquoi peut-on quand même utiliser une loi normale ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : leur moyenne suit alors une loi normale quel que soit $n$. Le théorème central limite n'est pas nécessaire."><span>la longueur d'une barre suit déjà une loi normale</span></button>
-    <button type="button" data-v="non" data-r="16 est inférieur à 30. C'est la loi de départ qui permet de conclure."><span>le théorème central limite s'applique dès 16 observations</span></button>
-    <button type="button" data-v="non" data-r="Répéter les contrôles ne change pas la loi de la moyenne de 16 barres."><span>on fait 10 contrôles, donc 160 mesures dans la journée</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la moyenne suit alors une loi normale, même si $n$ est petit. On n'a pas besoin du théorème central limite."><span>la longueur d'une barre suit déjà une loi normale</span></button>
+    <button type="button" data-v="non" data-r="16 est plus petit que 30. Ici, c'est possible parce que la longueur d'une barre suit déjà une loi normale."><span>on peut utiliser le théorème central limite à partir de 16 barres</span></button>
+    <button type="button" data-v="non" data-r="On calcule une moyenne pour chaque contrôle. Même avec beaucoup de contrôles, c'est toujours la moyenne de 16 barres."><span>on fait 10 contrôles, donc on mesure 160 barres dans la journée</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -661,17 +661,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>$\sigma$ mesure la variation d'une observation à l'autre. L'erreur-type $\frac\sigma{\sqrt n}$ mesure la variation des moyennes d'un échantillon à l'autre.</li>
+<li>$\sigma$ mesure de combien les valeurs changent d'une observation à l'autre. L'erreur-type $\frac\sigma{\sqrt n}$ mesure de combien la moyenne change d'un échantillon à l'autre.</li>
 <li>Pour diviser l'erreur-type par 2, il faut un échantillon 4 fois plus grand.</li>
-<li>Si $n\geq30$, la moyenne suit presque une loi normale, quelle que soit la loi de départ.</li>
-<li>Les observations elles-mêmes ne deviennent pas normales.</li>
-<li>Total de $n$ observations : moyenne $n\mu$, écart-type $\sigma\sqrt n$.</li>
+<li>Si $n\geq30$, la moyenne suit presque une loi normale, même si les observations ne suivent pas une loi normale.</li>
+<li>Attention : avec un grand échantillon, la loi des observations ne change pas. Elle ne devient pas une loi normale.</li>
+<li>Pour le total de $n$ observations, la moyenne est $n\mu$ et l'écart-type est $\sigma\sqrt n$.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 5</b>Exercices 3 et 4. Pour aller plus loin : exercice 13.</div>
   <div class="carte"><b>Dans le cours</b>Parties V.2 et V.3.</div>
-  <div class="carte"><b>Notion suivante</b>Un livreur promet 90 % de livraisons à l'heure. Vous en comptez 86 sur 100 : a-t-il menti ?</div>
+  <div class="carte"><b>Notion suivante</b>Une entreprise de livraison promet 90 % de livraisons à l'heure. Vous comptez 86 livraisons à l'heure sur 100 : a-t-elle menti ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -806,7 +806,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -875,7 +875,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -960,7 +960,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1113,7 +1113,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1158,12 +1158,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1532,9 +1532,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1665,10 +1665,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2105,8 +2105,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2402,11 +2402,11 @@ const depasse = n => simpson(densM(n), 7, 7 + 14 * APPEL.s / Math.sqrt(n) + 6, 4
       const m = Math.max(...suiteN(1, 160).map(k => f(k / 10))), R = repere(svg, {xmin: 0, xmax: 16, ymin: 0, ymax: m * 1.16, pasX: 2, hauteur: 260, margeG: 14, nomX: ""}); R.axes();
       R.entre(f, () => 0, 7, 16, {couleur: "var(--inc)", opacite: .55}); if (n > 1) R.courbe(densM(1), {couleur: "var(--doux)", epaisseur: 2, tirets: "5 5"}); R.courbe(f);
       R.segment(7, 0, 7, m * 1.05, {couleur: "var(--inc)", epaisseur: 2}); R.texte(7, m * 1.05, "7 min", {couleur: "var(--inc)", dx: 6, dy: 4}); R.texte(16, m * .5, n === 1 ? "un appel" : `${n} appels`, {ancre: "end", couleur: "var(--op)"});
-      $("#m-moy").innerHTML = avecTypo((n === 1 ? `Un seul appel : l'écart-type est de 4 minutes. <strong>${pc(depasse(1), 0)}</strong> des appels durent plus de 7 minutes (aire jaune).` : `L'erreur-type est ${et}. La moyenne de ${n} appels dépasse 7 minutes dans <strong>${pc(depasse(n), n < 64 ? 0 : 1)}</strong> des échantillons environ (aire jaune). En pointillé : la courbe d'un seul appel.`));
+      $("#m-moy").innerHTML = avecTypo((n === 1 ? `Pour un seul appel, l'écart-type est de 4 minutes. <strong>${pc(depasse(1), 0)}</strong> des appels durent plus de 7 minutes (aire jaune).` : `L'erreur-type est ${et}. Dans environ <strong>${pc(depasse(n), n < 64 ? 0 : 1)}</strong> des échantillons, la moyenne des ${n} appels dépasse 7 minutes (aire jaune). La courbe en pointillé est celle d'un seul appel.`));
     } else {
       const g = z => f(APPEL.mu + z * se) * se, R = repere(svg, {xmin: -3.5, xmax: 3.5, ymin: 0, ymax: .58, pasX: 1, hauteur: 260, margeG: 14}); R.axes();
       R.courbe(phiD, {couleur: "var(--texte)", epaisseur: 2.4, tirets: "6 5"}); R.courbe(g); R.texte(3.5, .52, n === 1 ? "un appel" : `moyenne de ${n} appels`, {ancre: "end", couleur: "var(--op)"}); R.texte(3.5, .46, "loi normale (pointillé)", {ancre: "end"});
-      $("#m-moy").innerHTML = avecTypo(`L'axe est maintenant gradué en $z$ : la courbe garde la même largeur, on compare seulement les formes. ` + (n < 9 ? "La courbe bleue est loin de la loi normale : elle est décalée et penche d'un côté." : n < 30 ? "La courbe bleue s'approche de la loi normale." : "<strong>La courbe bleue est presque confondue avec la loi normale.</strong> Pourtant, la loi d'un appel n'est pas symétrique."));
+      $("#m-moy").innerHTML = avecTypo(`Maintenant, l'axe montre $z$. La courbe garde toujours la même largeur, et on peut comparer sa forme avec la loi normale. ` + (n < 9 ? "La courbe bleue ne ressemble pas à la loi normale : elle n'est pas symétrique." : n < 30 ? "La courbe bleue ressemble de plus en plus à la loi normale." : "<strong>La courbe bleue est presque la même que la loi normale.</strong> Pourtant, pour un seul appel, la courbe n'est pas symétrique."));
     }
   }, {"r-n": i => TAILLES[i]});
 })();
@@ -2421,8 +2421,8 @@ const ALERTE = [.05, rond(2 * (1 - .99865), 5)]; // probabilité d'une fausse al
     [200 - L, 200 + L].forEach(v => R.segment(.4, v, 10.6, v, {couleur: "var(--pg)", epaisseur: 2.4})); R.segment(.4, 200, 10.6, 200, {couleur: "var(--texte)", tirets: "none"});
     y.forEach((v, i) => R.point(i + 1, v, {couleur: Math.abs(v - 200) > L ? "var(--pg)" : "var(--op)", r: 6})); R.texte(10.6, 207.5, "moyenne de 16 barres (mm)", {ancre: "end", dy: 12});
     const a = ALERTE[k], j = 1 - (1 - a) ** 10;
-    $("#m-carte").innerHTML = avecTypo(`${hors ? `${hors} contrôle${hors > 1 ? "s sortent" : " sort"}` : "Aucun contrôle ne sort"} des limites. ` + (der ? `La machine est déréglée : elle coupe des barres de 202 mm en moyenne. Un contrôle le détecte ${k ? "une fois sur six" : "une fois sur deux"} environ. ` + (k ? "<strong>Des limites larges détectent plus tard un petit déréglage.</strong>" : "")
-      : `La machine est bien réglée : ${hors ? "chaque sortie est" : "une sortie serait"} une fausse alerte. Probabilité d'une fausse alerte : $${p4(a)}$ par contrôle. Au moins une dans la journée : $1-${p4(1 - a)}^{10}\\approx${n3(j)}$.` + (k ? " <strong>Des limites larges évitent presque toutes les fausses alertes.</strong>" : "")));
+    $("#m-carte").innerHTML = avecTypo(`${hors ? `${hors} contrôle${hors > 1 ? "s sont" : " est"}` : "Aucun contrôle n'est"} en dehors des limites. ` + (der ? `La machine est déréglée : elle coupe des barres de 202 mm en moyenne. Un contrôle montre ce problème environ ${k ? "une fois sur six" : "une fois sur deux"}. ` + (k ? "<strong>Quand les limites sont larges, il faut plus de temps pour voir un petit problème de réglage.</strong>" : "")
+      : `La machine est bien réglée : ${hors ? "chaque contrôle en dehors des limites est" : "un contrôle en dehors des limites serait"} une fausse alerte. Pour un contrôle, la probabilité d'une fausse alerte est $${p4(a)}$. La probabilité d'avoir au moins une fausse alerte dans la journée est $1-${p4(1 - a)}^{10}\\approx${n3(j)}$.` + (k ? " <strong>Quand les limites sont larges, il n'y a presque pas de fausses alertes.</strong>" : "")));
   };
   jour(); pucesS("#p-lim", i => { k = i; maj(); }); pucesS("#p-reg", i => { der = i; maj(); }); $("#b-jour").addEventListener("click", () => { jour(); maj(); }); redessiner(maj);
 })();
@@ -2437,40 +2437,40 @@ function tirMoy() { // moyenne : erreur-type simple, borne à deux décimales au
   for (;;) { const r = choisir([6, 8, 10, 12]), e = choisir([.5, 1, 1.5, 2, 2.5]), z = choisir(ZL), s = e * r, mu = Math.round(s * choisir([1.5, 2, 2.5, 3])); if (exactA(z * e, 2)) return {r, n: r * r, e, z, s, mu}; }
 }
 function tirTot() { for (;;) { const r = choisir([6, 7, 8, 9, 10, 12]), s = alea(2, 12), z = choisir(ZL), mu = s * choisir([2, 3, 4]), T = r * r * mu + z * s * r; if (Number.isInteger(rond(T, 6))) return {r, n: r * r, s, z, mu, M: r * r * mu, E: s * r, T: rond(T, 6)}; } }
-const loiPas = (quoi, n, ligne) => pas(`quelle loi utiliser pour ${quoi} ?`, [`une loi normale, car $${n}\\geq30$`, "Oui : c'est le théorème central limite."], "Que dit le théorème central limite quand $n$ est grand ?", [["une loi normale, car chaque observation en suit une", "L'énoncé ne le dit pas, et ce n'est pas nécessaire."], ["aucune, car la loi d'une observation est inconnue", "Avec au moins 30 observations, on peut s'en passer."]], ligne, "\\text{Loi normale}");
+const loiPas = (quoi, n, ligne) => pas(`quelle loi peut-on utiliser pour ${quoi} ?`, [`une loi normale, car $${n}\\geq30$`, "Oui : c'est le théorème central limite."], "Que dit le théorème central limite quand $n$ est grand ?", [["une loi normale, car chaque observation suit une loi normale", "L'énoncé ne le dit pas. Ici, on n'en a pas besoin, car $n$ est grand."], ["aucune, car on ne connaît pas la loi d'une observation", "Avec au moins 30 observations, on n'a pas besoin de connaître cette loi."]], ligne, "\\text{Loi normale}");
 function tirerMoyenne() {
   const [[x, pl, u], {r, n, e, z, s, mu}] = tirObs(tirMoy), t = alea(0, 2), a = rond(mu - z * e, 6), b = rond(mu + z * e, 6), P = PhiT(z), val = t === 2 ? 2 * P - 1 : 1 - P, Z = p4(z), F = phiEcrit(z);
   const zb = (Math.sqrt(n) * (b - mu)) / s, calc = t === 2 ? 2 * rond(PHI(zb)) - 1 : 1 - rond(PHI(zb)); // recalcul : z obtenu autrement, aire par intégration
-  const demande = ["dépasse " + fr(b), "soit inférieure à " + fr(a), `soit comprise entre ${fr(a)} et ${fr(b)}`][t], borne = t === 1 ? a : b, sig = t === 1 ? "-" : "", v = p4(borne), D = t === 2 ? "\\pm" : sig;
-  const L = {d: [`$1-${F}$`, "Il faut l'aire à droite de $z$, ou à gauche de $-z$."], g: [`$${F}$`, t === 0 ? "C'est la probabilité d'être au-dessous de la borne." : t === 1 ? "C'est la probabilité d'être au-dessus de la borne." : "Il reste à retirer ce qui est au-dessous de la première borne."], m: [`$2\\times${F}-1$`, "C'est la probabilité d'être entre $-z$ et $z$."]};
-  return {consigne: `${x} a pour moyenne $\\mu=${mu}$ ${u} et pour écart-type $\\sigma=${p4(s)}$ ${u}. On tire ${n} ${pl} au hasard. Quelle est la probabilité que leur <strong>moyenne</strong> ${demande} ${u} ?`, empile: true, depart: `\\mu=${mu}\\qquad\\sigma=${p4(s)}\\qquad n=${n}`, brut: {val: rond(val), calc: rond(calc)},
+  const demande = ["dépasse " + fr(b), "soit inférieure à " + fr(a), `soit entre ${fr(a)} et ${fr(b)}`][t], borne = t === 1 ? a : b, sig = t === 1 ? "-" : "", v = p4(borne), D = t === 2 ? "\\pm" : sig;
+  const L = {d: [`$1-${F}$`, "Il faut l'aire à droite de $z$, ou à gauche de $-z$."], g: [`$${F}$`, t === 0 ? "C'est la probabilité d'être au-dessous de la borne." : t === 1 ? "C'est la probabilité d'être au-dessus de la borne." : "Il faut encore enlever la probabilité d'être au-dessous de la première borne."], m: [`$2\\times${F}-1$`, "C'est la probabilité d'être entre $-z$ et $z$."]};
+  return {consigne: `${x} est en moyenne de $\\mu=${mu}$ ${u}, avec un écart-type de $\\sigma=${p4(s)}$ ${u}. On tire ${n} ${pl} au hasard. Quelle est la probabilité que leur <strong>moyenne</strong> ${demande} ${u} ?`, empile: true, depart: `\\mu=${mu}\\qquad\\sigma=${p4(s)}\\qquad n=${n}`, brut: {val: rond(val), calc: rond(calc)},
     etapes: [loiPas("la moyenne $\\bar X$", n, `\\text{Moyenne de }\\bar X:\\ ${mu}`),
-      pas("quel est l'écart-type de $\\bar X$ ?", [`$\\frac{${p4(s)}}{\\sqrt{${n}}}=${p4(e)}$`, "Oui : c'est l'erreur-type."], "Une moyenne varie moins qu'une observation.", [[`$${p4(s)}$`, "C'est l'écart-type d'une seule observation."], [`$\\frac{${p4(s)}}{${n}}${eg3(s / n)}$`, "On divise par $\\sqrt n$, pas par $n$."]], `\\frac\\sigma{\\sqrt n}=\\frac{${p4(s)}}{${r}}=${p4(e)}`, "\\text{Erreur-type}"),
-      pas(t === 2 ? `que vaut $z$ pour la borne ${fr(b)} ?` : `que vaut $z$ pour ${fr(borne)} ?`, [`$\\frac{${v}-${mu}}{${p4(e)}}=${sig}${Z}$`, t === 2 ? "Oui. L'autre borne donne la valeur opposée." : "Oui."], "Valeur moins moyenne, divisé par l'erreur-type.", [[`$\\frac{${v}-${mu}}{${p4(s)}}${eg((borne - mu) / s, 2)}$`, "On étudie une moyenne : on divise par l'erreur-type, pas par $\\sigma$."], [`$\\frac{${mu}-${v}}{${p4(e)}}=${sig ? "" : "-"}${Z}$`, "C'est la valeur moins la moyenne, dans cet ordre."]], `z=${D}${Z}`, "\\text{Centrer et réduire}"),
-      pas(`la table donne $\\Phi(${Z})\\approx${F}$. Quel calcul faire ?`, [L[t === 2 ? "m" : "d"][0], t === 2 ? "Oui : l'aire entre les deux bornes." : t ? "Oui : par symétrie, l'aire à gauche de $-z$ est égale à l'aire à droite de $z$." : "Oui : l'aire à droite."], "Dessinez la cloche et coloriez l'aire cherchée.", t === 2 ? [L.g, L.d] : [L.g, L.m], t === 2 ? `2\\,\\Phi(${Z})-1` : t ? `\\Phi(-${Z})=1-\\Phi(${Z})` : `1-\\Phi(${Z})`, "\\text{Aire}")],
-    final: {question: "Quelle est la probabilité, à $10^{-4}$ ?", options: choixP(rond(val), [[P, t === 2 ? "C'est la probabilité d'être au-dessous de la deuxième borne." : "C'est la probabilité de l'événement contraire."], [t === 2 ? 1 - P : 2 * P - 1, t === 2 ? "C'est la probabilité de dépasser la deuxième borne." : "C'est la probabilité d'être entre $-z$ et $z$."], [t === 2 ? 2 * (1 - P) : 1 - PhiT(rond(z / r, 2)), t === 2 ? "C'est la probabilité d'être en dehors des deux bornes." : "Vous avez utilisé $\\sigma$ à la place de l'erreur-type."]])}, verif: `Cela arrive dans ${pc(val)} des échantillons environ.`};
+      pas("quel est l'écart-type de $\\bar X$ ?", [`$\\frac{${p4(s)}}{\\sqrt{${n}}}=${p4(e)}$`, "Oui : c'est l'erreur-type."], "L'écart-type d'une moyenne est plus petit que celui d'une seule observation. Il faut diviser par $\\sqrt n$.", [[`$${p4(s)}$`, "C'est l'écart-type d'une seule observation."], [`$\\frac{${p4(s)}}{${n}}${eg3(s / n)}$`, "Il faut diviser par $\\sqrt n$, pas par $n$."]], `\\frac\\sigma{\\sqrt n}=\\frac{${p4(s)}}{${r}}=${p4(e)}`, "\\text{Erreur-type}"),
+      pas(t === 2 ? `que vaut $z$ pour la borne ${fr(b)} ?` : `que vaut $z$ pour ${fr(borne)} ?`, [`$\\frac{${v}-${mu}}{${p4(e)}}=${sig}${Z}$`, t === 2 ? "Oui. Pour l'autre borne, on trouve le même nombre avec le signe contraire." : "Oui."], "Calculez la valeur moins la moyenne. Puis divisez par l'erreur-type.", [[`$\\frac{${v}-${mu}}{${p4(s)}}${eg((borne - mu) / s, 2)}$`, "On étudie une moyenne, donc il faut diviser par l'erreur-type, pas par $\\sigma$."], [`$\\frac{${mu}-${v}}{${p4(e)}}=${sig ? "" : "-"}${Z}$`, "Le signe est faux : il faut calculer la valeur moins la moyenne."]], `z=${D}${Z}`, "\\text{Centrer et réduire}"),
+      pas(`la table donne $\\Phi(${Z})\\approx${F}$. Quel calcul faut-il faire ?`, [L[t === 2 ? "m" : "d"][0], t === 2 ? "Oui : c'est l'aire entre les deux bornes." : t ? "Oui : la courbe est symétrique, donc l'aire à gauche de $-z$ est égale à l'aire à droite de $z$." : "Oui : c'est l'aire à droite."], "Dessinez la courbe en cloche et coloriez l'aire que vous cherchez.", t === 2 ? [L.g, L.d] : [L.g, L.m], t === 2 ? `2\\,\\Phi(${Z})-1` : t ? `\\Phi(-${Z})=1-\\Phi(${Z})` : `1-\\Phi(${Z})`, "\\text{Aire}")],
+    final: {question: "Quelle est la probabilité, à $10^{-4}$ ?", options: choixP(rond(val), [[P, t === 2 ? "C'est la probabilité d'être au-dessous de la deuxième borne." : "C'est la probabilité du contraire."], [t === 2 ? 1 - P : 2 * P - 1, t === 2 ? "C'est la probabilité d'être au-dessus de la deuxième borne." : "C'est la probabilité d'être entre $-z$ et $z$."], [t === 2 ? 2 * (1 - P) : 1 - PhiT(rond(z / r, 2)), t === 2 ? "C'est la probabilité d'être en dehors des deux bornes." : "C'est le calcul avec $\\sigma$. Il faut utiliser l'erreur-type."]])}, verif: `Cela arrive dans environ ${pc(val)} des échantillons.`};
 }
 function tirerTotal() {
   const [[x, pl, u], {r, n, s, z, mu, M, E, T}] = tirObs(tirTot), P = PhiT(z), Z = p4(z), F = phiEcrit(z), val = 1 - P;
-  return {consigne: `${x} a pour moyenne $\\mu=${mu}$ ${u} et pour écart-type $\\sigma=${s}$ ${u}. On prend ${n} ${pl} au hasard. Quelle est la probabilité que leur <strong>total</strong> dépasse ${fr(T)} ${u} ?`, empile: true, depart: `\\mu=${mu}\\qquad\\sigma=${s}\\qquad n=${n}`, brut: {val: rond(val), calc: rond(1 - rond(PHI((T / n - mu) * Math.sqrt(n) / s)))},
+  return {consigne: `${x} est en moyenne de $\\mu=${mu}$ ${u}, avec un écart-type de $\\sigma=${s}$ ${u}. On prend ${n} ${pl} au hasard. Quelle est la probabilité que leur <strong>total</strong> dépasse ${fr(T)} ${u} ?`, empile: true, depart: `\\mu=${mu}\\qquad\\sigma=${s}\\qquad n=${n}`, brut: {val: rond(val), calc: rond(1 - rond(PHI((T / n - mu) * Math.sqrt(n) / s)))},
     etapes: [loiPas("le total", n, `\\text{Moyenne du total : }${n}\\times${mu}=${M}`),
-      pas("quel est l'écart-type du total ?", [`$${s}\\times\\sqrt{${n}}=${E}$`, "Oui : les variances s'ajoutent, puis on prend la racine."], "Variance du total : $n\\sigma^2$.", [[`$${s}\\times${n}=${s * n}$`, "Ce sont les variances qui s'ajoutent, pas les écarts-types."], [`$\\frac{${s}}{\\sqrt{${n}}}${eg2(s / r)}$`, "C'est l'écart-type de la moyenne, pas celui du total."]], `\\sigma\\sqrt n=${s}\\times${r}=${E}`, "\\text{Écart-type}"),
-      pas(`que vaut $z$ pour ${fr(T)} ?`, [`$\\frac{${T}-${M}}{${E}}=${Z}$`, "Oui."], "Valeur moins moyenne du total, divisé par l'écart-type du total.", [[`$\\frac{${T}-${mu}}{${E}}${eg2((T - mu) / E)}$`, "Il faut retirer la moyenne du total, pas celle d'une observation."], [`$\\frac{${T}-${M}}{${s}}${eg2((T - M) / s)}$`, "Il faut l'écart-type du total, pas celui d'une observation."]], `z=${Z}`, "\\text{Centrer et réduire}"),
-      pas(`la table donne $\\Phi(${Z})\\approx${F}$. Quel calcul faire ?`, [`$1-${F}$`, "Oui : l'aire à droite."], "On cherche la probabilité de dépasser la valeur.", [[`$${F}$`, "C'est la probabilité de ne pas dépasser la valeur."], [`$2\\times${F}-1$`, "C'est la probabilité d'être entre $-z$ et $z$."]], `1-\\Phi(${Z})`, "\\text{Aire}")],
-    final: {question: "Quelle est la probabilité, à $10^{-4}$ ?", options: choixP(rond(val), [[P, "C'est la probabilité de ne pas dépasser la valeur."], [1 - PhiT(rond(z / r, 2)), "Vous avez pris $n\\sigma$ comme écart-type du total."], [2 * P - 1, "C'est la probabilité d'être entre $-z$ et $z$."]])}, verif: `Le total dépasse ${fr(T)} ${u} dans ${pc(val)} des cas environ.`};
+      pas("quel est l'écart-type du total ?", [`$${s}\\times\\sqrt{${n}}=${E}$`, "Oui : on additionne les variances, puis on prend la racine carrée."], "La variance du total est $n\\sigma^2$. L'écart-type est la racine carrée de la variance.", [[`$${s}\\times${n}=${s * n}$`, "Il faut additionner les variances, pas les écarts-types."], [`$\\frac{${s}}{\\sqrt{${n}}}${eg2(s / r)}$`, "C'est l'écart-type de la moyenne, pas celui du total."]], `\\sigma\\sqrt n=${s}\\times${r}=${E}`, "\\text{Écart-type}"),
+      pas(`que vaut $z$ pour ${fr(T)} ?`, [`$\\frac{${T}-${M}}{${E}}=${Z}$`, "Oui."], "Calculez la valeur moins la moyenne du total. Puis divisez par l'écart-type du total.", [[`$\\frac{${T}-${mu}}{${E}}${eg2((T - mu) / E)}$`, "Il faut soustraire la moyenne du total, pas la moyenne d'une seule observation."], [`$\\frac{${T}-${M}}{${s}}${eg2((T - M) / s)}$`, "Il faut diviser par l'écart-type du total, pas par celui d'une seule observation."]], `z=${Z}`, "\\text{Centrer et réduire}"),
+      pas(`la table donne $\\Phi(${Z})\\approx${F}$. Quel calcul faut-il faire ?`, [`$1-${F}$`, "Oui : c'est l'aire à droite."], "On cherche la probabilité d'être au-dessus de la valeur.", [[`$${F}$`, "C'est la probabilité d'être au-dessous de la valeur."], [`$2\\times${F}-1$`, "C'est la probabilité d'être entre $-z$ et $z$."]], `1-\\Phi(${Z})`, "\\text{Aire}")],
+    final: {question: "Quelle est la probabilité, à $10^{-4}$ ?", options: choixP(rond(val), [[P, "C'est la probabilité d'être au-dessous de la valeur."], [1 - PhiT(rond(z / r, 2)), "C'est le calcul avec $n\\sigma$. L'écart-type du total est $\\sigma\\sqrt n$."], [2 * P - 1, "C'est la probabilité d'être entre $-z$ et $z$."]])}, verif: `Dans environ ${pc(val)} des cas, le total dépasse ${fr(T)} ${u}.`};
 }
 guide(() => Math.random() < .55 ? tirerMoyenne() : tirerTotal(), "les exercices 3 et 4 de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const [[x, pl, u], {n, s, e}] = tirObs(tirMoy); return qNum({enonce: `${x} a pour écart-type ${fr(s)} ${u}. On tire ${n} ${pl} au hasard. Quelle est l'erreur-type de la moyenne ?`, juste: e, calcul: Math.sqrt(s * s / n), ecrire: v => `$${p4(v, 2)}$ ${acc(v, u)}`, faux: [[s / n, "On divise par $\\sqrt n$, pas par $n$."], [s, "C'est l'écart-type d'une seule observation."], [s * Math.sqrt(n), "C'est l'écart-type du total."]], corr: `<p>$\\frac{${p4(s)}}{\\sqrt{${n}}}=${p4(e)}$ ${acc(e, u)}.</p>`}); },
-  () => { const {n, r, s, E} = tirTot(); return qNum({enonce: `Le poids d'une palette a pour écart-type ${s} kg. On charge ${n} palettes prises au hasard. Quel est l'écart-type du poids <strong>total</strong> ?`, juste: E, calcul: Math.sqrt(n * s * s), d: 2, unite: " kg", faux: [[n * s, "Les variances s'ajoutent, pas les écarts-types."], [s / r, "C'est l'écart-type du poids moyen."], [n * s * s, "C'est la variance du total : il manque la racine carrée."]], corr: `<p>$\\sigma\\sqrt n=${s}\\times\\sqrt{${n}}=${E}$ kg.</p>`}); },
-  () => { const {n, r, e, z, s, mu} = tirMoy(), a = rond(mu + z * e, 6), P = PhiT(z); return qNum({enonce: `Un délai de livraison a pour moyenne ${mu} heures et pour écart-type ${fr(s)} heures. On tire ${n} livraisons au hasard. Quelle est la probabilité que leur délai moyen dépasse ${fr(a)} heures ? On donne $\\Phi(${p4(z)})\\approx${p4(P)}$ et $\\Phi(${p4(rond(z / r, 2))})\\approx${p4(PhiT(rond(z / r, 2)))}$.`, juste: rond(1 - P), calcul: rond(1 - rond(PHI((a - mu) * Math.sqrt(n) / s))), faux: [[1 - PhiT(rond(z / r, 2)), "On étudie une moyenne : on divise par l'erreur-type, pas par $\\sigma$."], [P, "C'est la probabilité d'être au-dessous."], [2 * (1 - P), "On compte un seul côté : dépasser la valeur."]], corr: `<p>Erreur-type : $\\frac{${p4(s)}}{\\sqrt{${n}}}=${p4(e)}$. Donc $z=\\frac{${p4(a)}-${mu}}{${p4(e)}}=${p4(z)}$, et $1-${p4(P)}=${p4(1 - P)}$.</p>`}); },
-  () => { const {n, r, s, z, mu, M, E, T} = tirTot(); return qNum({enonce: `Une réunion dure en moyenne ${mu} minutes, avec un écart-type de ${s} minutes. On étudie la durée totale de ${n} réunions prises au hasard. Que vaut $z$ pour un total de ${fr(T)} minutes ?`, juste: z, calcul: (T / n - mu) / (s / r), d: 2, faux: [[z / r, "Vous avez pris $n\\sigma$ comme écart-type. C'est $\\sigma\\sqrt n$."], [z * r, "Vous avez pris l'écart-type d'une seule réunion."], [-z, "C'est la valeur moins la moyenne, dans cet ordre."]], corr: `<p>Moyenne : $${n}\\times${mu}=${M}$. Écart-type : $${s}\\times\\sqrt{${n}}=${E}$. Donc $z=\\frac{${T}-${M}}{${E}}=${p4(z)}$.</p>`}); },
-  () => { const k = choisir([2, 3, 4, 5]), n = 10 * alea(3, 9); return qNum({enonce: `On a tiré ${n} dossiers. Combien en faudrait-il au total pour diviser l'erreur-type de la moyenne par ${k} ?`, juste: n * k * k, calcul: (Math.sqrt(n) * k) ** 2, d: 0, unite: " dossiers", faux: [[n * k, `La taille est sous une racine carrée : l'erreur-type serait seulement divisée par $\\sqrt{${k}}$.`], [n + k * k, "On multiplie la taille, on n'ajoute pas."], [n * 2 * k, `Il faut multiplier par $${k}^2$, c'est-à-dire $${k}\\times${k}$.`]], corr: `<p>$${n}\\times${k}^2=${n * k * k}$ dossiers.</p>`}); },
-  () => { const [x, y] = choisir([["Les salaires d'une entreprise", "salaires"], ["Les loyers gérés par une agence", "loyers"], ["Les durées d'attente à un guichet", "attentes"]]), n = choisir([100, 200, 400]); return qTexte(`${x} ne sont pas répartis de façon symétrique. On tire ${n} ${y} au hasard. Que dit le théorème central limite ?`.replace("durées d'attente à un guichet ne sont pas répartis", "durées d'attente à un guichet ne sont pas réparties"), "la moyenne de l'échantillon suit presque une loi normale", [[`les ${n} valeurs tirées suivent presque une loi normale`, "Les valeurs gardent la répartition de départ."], ["la moyenne de l'échantillon est égale à la moyenne $\\mu$", "Elle en est proche, mais elle varie d'un échantillon à l'autre."], ["on ne peut rien calculer, car la répartition n'est pas symétrique", "Le théorème s'applique quelle que soit la loi de départ."]], "<p>Le théorème porte sur la moyenne d'un grand échantillon, pas sur les valeurs elles-mêmes.</p>"); },
-  () => { const n = choisir([8, 10, 12, 15]), mu = alea(4, 9) * 10; return qTexte(`Un dépannage coûte en moyenne ${mu} €, avec un écart-type de ${mu / 2} €. On ne sait rien d'autre sur sa loi. On tire ${n} dépannages au hasard. Peut-on calculer une probabilité sur leur coût moyen avec une loi normale ?`, `non, car ${n} est trop petit et la loi de départ est inconnue`, [["oui, car une moyenne suit toujours une loi normale", "Il faut un grand échantillon, ou une loi normale au départ."], ["oui, car on connaît la moyenne et l'écart-type", "Ces deux nombres ne suffisent pas à connaître la loi."], ["non, car il faut étudier tous les dépannages de l'année", "Avec 30 dépannages ou plus, le calcul serait possible."]], `<p>$${n}<30$ : il faudrait savoir que le coût d'un dépannage suit une loi normale.</p>`); },
-  () => { const n = choisir([50, 100, 200]); return qTexte(`On passe d'un échantillon de ${n} clients à un échantillon de ${4 * n} clients. Quel nombre ne change pas ?`, "l'écart-type $\\sigma$ des dépenses de tous les clients", [["l'erreur-type de la dépense moyenne", "Elle est divisée par 2."], ["la moyenne $\\bar x$ calculée sur l'échantillon", "Elle dépend des clients tirés."], ["la probabilité que $\\bar X$ s'éloigne de $\\mu$ de plus de 1 €", "Elle diminue : la moyenne varie moins."]], "<p>$\\sigma$ décrit la population. Il ne dépend pas de la taille de l'échantillon.</p>"); },
+  () => { const [[x, pl, u], {n, s, e}] = tirObs(tirMoy); return qNum({enonce: `${x} a un écart-type de ${fr(s)} ${u}. On tire ${n} ${pl} au hasard. Quelle est l'erreur-type de la moyenne ?`, juste: e, calcul: Math.sqrt(s * s / n), ecrire: v => `$${p4(v, 2)}$ ${acc(v, u)}`, faux: [[s / n, "Il faut diviser par $\\sqrt n$, pas par $n$."], [s, "C'est l'écart-type d'une seule observation."], [s * Math.sqrt(n), "C'est l'écart-type du total."]], corr: `<p>$\\frac{${p4(s)}}{\\sqrt{${n}}}=${p4(e)}$ ${acc(e, u)}.</p>`}); },
+  () => { const {n, r, s, E} = tirTot(); return qNum({enonce: `Le poids d'une palette a un écart-type de ${s} kg. On met dans un camion ${n} palettes prises au hasard. Quel est l'écart-type du poids <strong>total</strong> ?`, juste: E, calcul: Math.sqrt(n * s * s), d: 2, unite: " kg", faux: [[n * s, "On additionne les variances, pas les écarts-types."], [s / r, "C'est l'écart-type du poids moyen."], [n * s * s, "C'est la variance du total. Il faut encore prendre la racine carrée."]], corr: `<p>$\\sigma\\sqrt n=${s}\\times\\sqrt{${n}}=${E}$ kg.</p>`}); },
+  () => { const {n, r, e, z, s, mu} = tirMoy(), a = rond(mu + z * e, 6), P = PhiT(z); return qNum({enonce: `Une livraison prend en moyenne ${mu} heures, avec un écart-type de ${fr(s)} heures. On tire ${n} livraisons au hasard. Quelle est la probabilité que leur durée moyenne dépasse ${fr(a)} heures ? On donne $\\Phi(${p4(z)})\\approx${p4(P)}$ et $\\Phi(${p4(rond(z / r, 2))})\\approx${p4(PhiT(rond(z / r, 2)))}$.`, juste: rond(1 - P), calcul: rond(1 - rond(PHI((a - mu) * Math.sqrt(n) / s))), faux: [[1 - PhiT(rond(z / r, 2)), "On étudie une moyenne, donc il faut diviser par l'erreur-type, pas par $\\sigma$."], [P, "C'est la probabilité d'être au-dessous de cette durée."], [2 * (1 - P), "Il ne faut pas multiplier par 2 : on cherche seulement la probabilité d'être au-dessus."]], corr: `<p>L'erreur-type est $\\frac{${p4(s)}}{\\sqrt{${n}}}=${p4(e)}$. Donc $z=\\frac{${p4(a)}-${mu}}{${p4(e)}}=${p4(z)}$. La probabilité est $1-${p4(P)}=${p4(1 - P)}$.</p>`}); },
+  () => { const {n, r, s, z, mu, M, E, T} = tirTot(); return qNum({enonce: `Une réunion dure en moyenne ${mu} minutes, avec un écart-type de ${s} minutes. On étudie la durée totale de ${n} réunions prises au hasard. Que vaut $z$ pour un total de ${fr(T)} minutes ?`, juste: z, calcul: (T / n - mu) / (s / r), d: 2, faux: [[z / r, "C'est le calcul avec $n\\sigma$. L'écart-type du total est $\\sigma\\sqrt n$."], [z * r, "C'est le calcul avec l'écart-type d'une seule réunion. Il faut celui du total."], [-z, "Le signe est faux : il faut calculer la valeur moins la moyenne."]], corr: `<p>La moyenne du total est $${n}\\times${mu}=${M}$. L'écart-type du total est $${s}\\times\\sqrt{${n}}=${E}$. Donc $z=\\frac{${T}-${M}}{${E}}=${p4(z)}$.</p>`}); },
+  () => { const k = choisir([2, 3, 4, 5]), n = 10 * alea(3, 9); return qNum({enonce: `On a tiré ${n} dossiers au hasard. On veut diviser l'erreur-type de la moyenne par ${k}. Combien de dossiers faut-il tirer en tout ?`, juste: n * k * k, calcul: (Math.sqrt(n) * k) ** 2, d: 0, unite: " dossiers", faux: [[n * k, `Ce n'est pas assez : avec ce nombre de dossiers, l'erreur-type est seulement divisée par $\\sqrt{${k}}$.`], [n + k * k, "Il faut multiplier le nombre de dossiers, pas faire une addition."], [n * 2 * k, `Il faut multiplier par $${k}^2$, c'est-à-dire par $${k}\\times${k}$.`]], corr: `<p>Il faut $${n}\\times${k}^2=${n * k * k}$ dossiers.</p>`}); },
+  () => { const [x, y] = choisir([["Les salaires d'une entreprise", "salaires"], ["Les loyers gérés par une agence", "loyers"], ["Les durées d'attente à un guichet", "attentes"]]), n = choisir([100, 200, 400]); return qTexte(`${x} ne sont pas répartis de façon symétrique. On tire ${n} ${y} au hasard. Que dit le théorème central limite ?`.replace("durées d'attente à un guichet ne sont pas répartis", "durées d'attente à un guichet ne sont pas réparties"), "la moyenne de l'échantillon suit presque une loi normale", [[`les ${n} valeurs tirées suivent presque une loi normale`, "Le théorème parle de la moyenne. Les valeurs gardent leur répartition de départ."], ["la moyenne de l'échantillon est égale à la moyenne $\\mu$", "Elle est proche de $\\mu$, mais elle change d'un échantillon à l'autre."], ["on ne peut rien calculer, car la répartition n'est pas symétrique", "On peut utiliser le théorème même si la répartition n'est pas symétrique."]], "<p>Le théorème parle de la moyenne d'un grand échantillon, pas de chaque valeur.</p>"); },
+  () => { const n = choisir([8, 10, 12, 15]), mu = alea(4, 9) * 10; return qTexte(`Une réparation coûte en moyenne ${mu} €, avec un écart-type de ${mu / 2} €. On ne sait rien d'autre sur la loi de ce coût. On tire ${n} réparations au hasard. Peut-on utiliser une loi normale pour leur coût moyen ?`, `non, car ${n} est trop petit et on ne connaît pas la loi de départ`, [["oui, car une moyenne suit toujours une loi normale", "Il faut un grand échantillon, ou une loi normale au départ."], ["oui, car on connaît la moyenne et l'écart-type", "Avec ces deux nombres, on ne connaît pas encore la loi."], ["non, car il faut étudier toutes les réparations de l'année", "Avec 30 réparations ou plus, on pourrait faire le calcul."]], `<p>$${n}<30$ : il faudrait savoir que le coût d'une réparation suit une loi normale.</p>`); },
+  () => { const n = choisir([50, 100, 200]); return qTexte(`On étudie les dépenses de ${n} clients tirés au hasard. Puis on recommence avec un échantillon de ${4 * n} clients. Quel nombre ne change pas ?`, "l'écart-type $\\sigma$ des dépenses de tous les clients", [["l'erreur-type de la dépense moyenne", "L'erreur-type est divisée par 2."], ["la moyenne $\\bar x$ calculée sur l'échantillon", "Cette moyenne dépend des clients tirés."], ["la probabilité d'un écart de plus de 1 € entre $\\bar X$ et $\\mu$", "Cette probabilité diminue, car la moyenne change moins avec un grand échantillon."]], "<p>$\\sigma$ décrit la population. Il ne dépend pas de la taille de l'échantillon.</p>"); },
 ]);
 
 demarrerD({nombres: () => { const T = (z, v) => [`table en ${z}`, PhiT(z), v]; return [["appel seul, plus de 7 min (en %)", 100 * depasse(1), 32, 0], ["100 appels, plus de 7 min : moins de 1 %", depasse(100) < .01 ? 1 : 0, 1], ["moyenne de la loi gamma", simpson(x => x * densM(1)(x), 0, 90, 9000), 6, 3], ["écart-type de la loi gamma", Math.sqrt(simpson(x => (x - 6) ** 2 * densM(1)(x), 0, 90, 9000)), 4, 3], ["aire pour 100 appels", simpson(densM(100), 0, 12, 4000), 1, 6],

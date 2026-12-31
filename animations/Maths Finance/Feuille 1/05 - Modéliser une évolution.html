@@ -390,20 +390,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 5 · environ 14 minutes, plus les exercices et le QCM</div>
   <h1>Modéliser une évolution&nbsp;: de la phrase à la suite</h1>
-  <p class="chapeau">Un énoncé de gestion ne dit pas «&nbsp;suite géométrique&nbsp;». Il dit «&nbsp;+3&nbsp;% par an&nbsp;», «&nbsp;intérêts simples&nbsp;», «&nbsp;on retire 20&nbsp;€ chaque mois&nbsp;». Cette page apprend à traduire&nbsp;: phrase, puis relation de récurrence, puis nature, puis formule.</p>
+  <p class="chapeau">Dans un exercice de gestion, on ne vous dit pas «&nbsp;c'est une suite géométrique&nbsp;». On vous dit «&nbsp;+3&nbsp;% par an&nbsp;», «&nbsp;intérêts simples&nbsp;» ou «&nbsp;on retire 20&nbsp;€ chaque mois&nbsp;». Sur cette page, vous apprenez à passer de la phrase à la suite, puis à trouver la formule.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="7 et 8">
   <div class="num">1 · La situation</div>
   <h2>+90&nbsp;€ par an ou +4&nbsp;% par an&nbsp;?</h2>
-  <p>On place 2&nbsp;000&nbsp;€. Offre A&nbsp;: le compte gagne <strong>90&nbsp;€</strong> chaque année. Offre B&nbsp;: le compte gagne <strong>4&nbsp;%</strong> chaque année, les intérêts restant sur le compte. Après un an, A donne 2&nbsp;090&nbsp;€ et B 2&nbsp;080&nbsp;€.</p>
+  <p>On veut placer 2&nbsp;000&nbsp;€. La banque propose deux offres. Avec l'offre A, on gagne <strong>90&nbsp;€</strong> chaque année. Avec l'offre B, on gagne <strong>4&nbsp;%</strong> chaque année, et les intérêts restent sur le compte. Après un an, il y a 2&nbsp;090&nbsp;€ sur le compte avec l'offre A et 2&nbsp;080&nbsp;€ avec l'offre B.</p>
   <div class="qcm">
-    <p class="question">Et après 10 ans&nbsp;?</p>
+    <p class="question">Quelle offre rapporte le plus après 10 ans&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="A gagne toujours 90 € : $2\,000+10\times90=2\,900$ €. B gagne 4 % d'un capital qui grossit : $2\,000\times1{,}04^{10}\approx2\,960{,}49$ €."><span>A reste devant</span></button>
-      <button type="button" data-v="ok" data-r="Oui : A donne $2\,000+10\times90=2\,900$ € (arithmétique), B donne $2\,000\times1{,}04^{10}\approx2\,960{,}49$ € (géométrique). B passe devant la 7<sup>e</sup> année : ses intérêts grossissent chaque année."><span>B est passé devant</span></button>
-      <button type="button" data-v="non" data-r="$2\,900\neq2\,000\times1{,}04^{10}\approx2\,960{,}49$."><span>Elles sont à égalité</span></button>
+      <button type="button" data-v="non" data-r="Avec A, on gagne toujours 90 € : $2\,000+10\times90=2\,900$ €. Avec B, on gagne 4 % d'une somme de plus en plus grande : $2\,000\times1{,}04^{10}\approx2\,960{,}49$ €."><span>l'offre A</span></button>
+      <button type="button" data-v="ok" data-r="Oui. Avec A, on a $2\,000+10\times90=2\,900$ € (suite arithmétique). Avec B, on a $2\,000\times1{,}04^{10}\approx2\,960{,}49$ € (suite géométrique). Avec B, les intérêts augmentent chaque année. À partir de la 7<sup>e</sup> année, on a plus d'argent avec B."><span>l'offre B</span></button>
+      <button type="button" data-v="non" data-r="Avec A, on a $2\,900$ €. Avec B, on a $2\,000\times1{,}04^{10}\approx2\,960{,}49$ €."><span>les deux offres rapportent la même somme</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -412,8 +412,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="7, 8 et 9">
   <div class="num">2 · L'idée</div>
-  <h2>Ajouter un montant ou appliquer un pourcentage</h2>
-  <p>Réglez les deux offres. Un montant fixe donne une progression régulière (suite arithmétique)&nbsp;; un pourcentage donne une progression qui s'accélère (suite géométrique)&nbsp;: tôt ou tard, elle passe devant.</p>
+  <h2>Ajouter une somme fixe ou un pourcentage</h2>
+  <p>Changez les deux offres avec les curseurs. Avec A, on ajoute toujours la même somme&nbsp;: la suite est arithmétique. Avec B, on ajoute un pourcentage&nbsp;: la suite est géométrique et elle augmente de plus en plus vite. Un jour, B dépasse A.</p>
   <div class="scene">
     <div class="reglages5">
       <div class="curseur"><label for="r-b">A&nbsp;: +</label><input id="r-b" type="range" min="20" max="200" step="10" value="90"><b id="v-b"></b></div>
@@ -424,56 +424,57 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-ab" aria-live="polite"></p>
   </div>
 
-  <h3>Et si l'on retire de l'argent chaque mois&nbsp;?</h3>
-  <p>On place un capital <span class="m">C_0</span> à 1&nbsp;% par mois et, chaque fin de mois, <strong>après</strong> les intérêts, on retire 20&nbsp;€&nbsp;: <span class="m">C_{n+1}=1{,}01\,C_n-20</span>. Ni arithmétique, ni géométrique. Faites varier <span class="m">C_0</span>.</p>
+  <h3>Et si on retire de l'argent chaque mois&nbsp;?</h3>
+  <p>On place un capital <span class="m">C_0</span>. Chaque mois, on gagne 1&nbsp;% d'intérêts. À la fin du mois, <strong>après</strong> avoir reçu les intérêts, on retire 20&nbsp;€. On obtient <span class="m">C_{n+1}=1{,}01\,C_n-20</span>. Cette suite n'est ni arithmétique, ni géométrique. Changez <span class="m">C_0</span> avec le curseur.</p>
   <div class="scene">
     <div class="curseur"><label for="r-c0"><span class="m">C_0</span>&nbsp;=</label><input id="r-c0" type="range" min="800" max="3200" step="100" value="2600"><b id="v-c0"></b></div>
     <svg class="graphe" id="g-ret" role="img" aria-label="Solde mois par mois avec un retrait de 20 euros"></svg>
     <p class="mesure" id="m-ret" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>La valeur fixe <span class="m">L</span>.</strong> À 2&nbsp;000&nbsp;€, les intérêts du mois (20&nbsp;€) paient exactement le retrait&nbsp;: le solde ne bouge plus. C'est la solution de <span class="m">L=1{,}01L-20</span>, soit <span class="m">L=2\,000</span>. L'écart au point fixe, <span class="m">U_n=C_n-L</span>, est géométrique&nbsp;:</p>
+    <p><strong>La valeur fixe <span class="m">L</span>.</strong> Avec 2&nbsp;000&nbsp;€ sur le compte, on gagne 20&nbsp;€ d'intérêts et on retire 20&nbsp;€. La somme sur le compte ne change donc jamais. Pour trouver cette valeur fixe, on résout <span class="m">L=1{,}01L-20</span> et on trouve <span class="m">L=2\,000</span>. On calcule ensuite la différence <span class="m">U_n=C_n-L</span>. Cette nouvelle suite est géométrique&nbsp;:</p>
     <div class="md">\begin{aligned} U_{n+1}&=1{,}01C_n-20-2\,000 \\ &=1{,}01\,(C_n-2\,000)=1{,}01\,U_n \end{aligned}</div>
-    <p>Donc <span class="m">C_n=L+(C_0-L)\times1{,}01^n</span>. Au-dessus de <span class="m">L</span>, le capital grossit&nbsp;; en dessous, il fond.</p>
+    <p>Donc <span class="m">C_n=L+(C_0-L)\times1{,}01^n</span>. Si <span class="m">C_0</span> est plus grand que <span class="m">L</span>, le capital augmente. Si <span class="m">C_0</span> est plus petit que <span class="m">L</span>, le capital diminue.</p>
   </div>
 </section>
 
 <!-- =============== 3. MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="7, 8 et 9">
   <div class="num">3 · La méthode</div>
-  <h2>Phrase → récurrence → nature → formule</h2>
+  <h2>De la phrase à la formule</h2>
+  <p>La <strong>relation de récurrence</strong> dit comment on passe d'un terme au terme suivant. La <strong>formule</strong> permet de calculer <span class="m">u_n</span> directement. Une période, c'est un mois, un an, etc.</p>
   <div class="table-defile">
     <table class="donnees modeles">
-      <thead><tr><th>La phrase dit…</th><th>Récurrence</th><th>Nature</th><th>Formule</th></tr></thead>
+      <thead><tr><th>La phrase dit…</th><th>Récurrence</th><th>Type de suite</th><th>Formule</th></tr></thead>
       <tbody>
-        <tr><td data-titre="Phrase">+<span class="m">b</span> (en euros) par période</td><td data-titre="Récurrence"><span class="m">u_{n+1}=u_n+b</span></td><td data-titre="Nature">arithmétique, <span class="m">r=b</span></td><td data-titre="Formule"><span class="m">u_n=u_0+nb</span></td></tr>
-        <tr><td data-titre="Phrase">+<span class="m">t</span>&nbsp;% par période</td><td data-titre="Récurrence"><span class="m">u_{n+1}=(1+t)\,u_n</span></td><td data-titre="Nature">géométrique, <span class="m">q=1+t</span></td><td data-titre="Formule"><span class="m">u_n=u_0(1+t)^n</span></td></tr>
-        <tr><td data-titre="Phrase">−<span class="m">t</span>&nbsp;% par période</td><td data-titre="Récurrence"><span class="m">u_{n+1}=(1-t)\,u_n</span></td><td data-titre="Nature">géométrique, <span class="m">q=1-t</span></td><td data-titre="Formule"><span class="m">u_n=u_0(1-t)^n</span></td></tr>
-        <tr><td data-titre="Phrase">intérêts <strong>simples</strong> au taux <span class="m">t</span> (sur le capital initial)</td><td data-titre="Récurrence"><span class="m">C_{n+1}=C_n+C_0t</span></td><td data-titre="Nature">arithmétique, <span class="m">r=C_0t</span></td><td data-titre="Formule"><span class="m">C_n=C_0(1+nt)</span></td></tr>
-        <tr><td data-titre="Phrase">intérêts <strong>composés</strong> (laissés sur le compte)</td><td data-titre="Récurrence"><span class="m">C_{n+1}=(1+t)\,C_n</span></td><td data-titre="Nature">géométrique, <span class="m">q=1+t</span></td><td data-titre="Formule"><span class="m">C_n=C_0(1+t)^n</span></td></tr>
-        <tr><td data-titre="Phrase">intérêts, <strong>puis</strong> retrait <span class="m">b</span></td><td data-titre="Récurrence"><span class="m">C_{n+1}=(1+t)\,C_n-b</span></td><td data-titre="Nature">ni l'une ni l'autre</td><td data-titre="Formule"><span class="m">C_n=L+(C_0-L)(1+t)^n</span>, <span class="m">L=\frac bt</span></td></tr>
+        <tr><td data-titre="Phrase">+<span class="m">b</span> euros à chaque période</td><td data-titre="Récurrence"><span class="m">u_{n+1}=u_n+b</span></td><td data-titre="Type de suite">arithmétique, <span class="m">r=b</span></td><td data-titre="Formule"><span class="m">u_n=u_0+nb</span></td></tr>
+        <tr><td data-titre="Phrase">hausse au taux <span class="m">t</span> à chaque période</td><td data-titre="Récurrence"><span class="m">u_{n+1}=(1+t)\,u_n</span></td><td data-titre="Type de suite">géométrique, <span class="m">q=1+t</span></td><td data-titre="Formule"><span class="m">u_n=u_0(1+t)^n</span></td></tr>
+        <tr><td data-titre="Phrase">baisse au taux <span class="m">t</span> à chaque période</td><td data-titre="Récurrence"><span class="m">u_{n+1}=(1-t)\,u_n</span></td><td data-titre="Type de suite">géométrique, <span class="m">q=1-t</span></td><td data-titre="Formule"><span class="m">u_n=u_0(1-t)^n</span></td></tr>
+        <tr><td data-titre="Phrase">intérêts <strong>simples</strong> au taux <span class="m">t</span> (toujours calculés sur le capital de départ)</td><td data-titre="Récurrence"><span class="m">C_{n+1}=C_n+C_0t</span></td><td data-titre="Type de suite">arithmétique, <span class="m">r=C_0t</span></td><td data-titre="Formule"><span class="m">C_n=C_0(1+nt)</span></td></tr>
+        <tr><td data-titre="Phrase">intérêts <strong>composés</strong> (ils restent sur le compte et rapportent aussi des intérêts)</td><td data-titre="Récurrence"><span class="m">C_{n+1}=(1+t)\,C_n</span></td><td data-titre="Type de suite">géométrique, <span class="m">q=1+t</span></td><td data-titre="Formule"><span class="m">C_n=C_0(1+t)^n</span></td></tr>
+        <tr><td data-titre="Phrase">on ajoute les intérêts, <strong>puis</strong> on retire <span class="m">b</span></td><td data-titre="Récurrence"><span class="m">C_{n+1}=(1+t)\,C_n-b</span></td><td data-titre="Type de suite">ni arithmétique, ni géométrique</td><td data-titre="Formule"><span class="m">C_n=L+(C_0-L)(1+t)^n</span>, <span class="m">L=\frac bt</span></td></tr>
       </tbody>
     </table>
   </div>
-  <p>Dans les formules, <span class="m">t</span> s'écrit en décimal&nbsp;: 3&nbsp;% donne <span class="m">t=0{,}03</span>. L'ordre compte&nbsp;: «&nbsp;intérêts puis retrait&nbsp;» donne <span class="m">(1+t)C_n-b</span>&nbsp;; «&nbsp;retrait puis intérêts&nbsp;» donnerait <span class="m">(1+t)(C_n-b)</span>.</p>
+  <p>Dans les formules, le taux <span class="m">t</span> est un nombre décimal&nbsp;: pour 3&nbsp;%, on écrit <span class="m">t=0{,}03</span>. L'ordre est important. Si on ajoute les intérêts, puis on retire <span class="m">b</span>, on écrit <span class="m">(1+t)C_n-b</span>. Si on retire d'abord <span class="m">b</span>, on écrit <span class="m">(1+t)(C_n-b)</span>.</p>
 
-  <h3>Exemple 1 · Un loyer indexé (guidé)</h3>
+  <h3>Exemple 1 · Un loyer qui augmente (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
       <p>Un loyer de 900&nbsp;€ augmente de 2&nbsp;% par an. On note <span class="m">\ell_n</span> le loyer après <span class="m">n</span> années.</p>
       <div class="qcm">
-        <p class="question">Quelle relation de récurrence&nbsp;?</p>
+        <p class="question">Quelle relation de récurrence faut-il écrire&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="non" data-r="2 % du loyer, ce n'est pas 0,02 € : c'est $0{,}02\,\ell_n$."><span class="m">\ell_{n+1}=\ell_n+0{,}02</span></button>
           <button type="button" data-v="ok" data-r="Oui : $\ell_n+0{,}02\,\ell_n=1{,}02\,\ell_n$."><span class="m">\ell_{n+1}=1{,}02\,\ell_n</span></button>
-          <button type="button" data-v="non" data-r="Ce serait une hausse de 18 € par an (2 % du loyer de départ, chaque année)."><span class="m">\ell_{n+1}=\ell_n+18</span></button>
+          <button type="button" data-v="non" data-r="Avec cette formule, le loyer augmente toujours de 18 € par an. Mais 2 % du loyer, c'est un peu plus chaque année."><span class="m">\ell_{n+1}=\ell_n+18</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">\begin{gathered} (\ell_n)\ \text{géométrique de raison } 1{,}02 \\ \ell_n=900\times1{,}02^n \\ \ell_5=900\times1{,}02^5\approx993{,}67 \end{gathered}</div>
-      <p>Après 5 ans, le loyer est d'environ 993,67&nbsp;€ (et non <span class="m">900+5\times18=990</span>&nbsp;€).</p>
+      <p>Après 5 ans, le loyer est d'environ 993,67&nbsp;€ (et pas <span class="m">900+5\times18=990</span>&nbsp;€).</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -481,9 +482,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Intérêts simples (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>On place 3&nbsp;000&nbsp;€ à intérêts simples, au taux annuel de 4&nbsp;%. Chaque année, les intérêts valent <span class="m">3\,000\times0{,}04=120</span>&nbsp;€, toujours calculés sur le capital initial&nbsp;: <span class="m">C_{n+1}=C_n+120</span>.</p>
-      <div class="saisie" data-reponse="3960" data-ok="Exact : $C_n=3\,000+120n$ (arithmétique), donc $C_8=3\,000+960=3\,960$ €." data-non="Suite arithmétique de premier terme 3 000 et de raison 120." data-aide="$C_8=3\,000+8\times120$.">
-        <p class="question">Capital après 8 ans&nbsp;?</p>
+      <p>On place 3&nbsp;000&nbsp;€ à intérêts simples, au taux annuel de 4&nbsp;%. Les intérêts sont toujours calculés sur le capital de départ. Chaque année, on gagne donc <span class="m">3\,000\times0{,}04=120</span>&nbsp;€ d'intérêts&nbsp;: <span class="m">C_{n+1}=C_n+120</span>.</p>
+      <div class="saisie" data-reponse="3960" data-ok="Exact : la suite est arithmétique et $C_n=3\,000+120n$, donc $C_8=3\,000+960=3\,960$ €." data-non="La suite est arithmétique : son premier terme est 3 000 et sa raison est 120." data-aide="$C_8=3\,000+8\times120$.">
+        <p class="question">Quel est le capital après 8 ans&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Capital après 8 ans</label><span class="m">C_8=</span><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -491,11 +492,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
 
-  <h3>Exemple 3 · Un retrait régulier (à vous)</h3>
+  <h3>Exemple 3 · Un retrait chaque mois (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>On place 2&nbsp;000&nbsp;€ à 1&nbsp;% par mois. Chaque fin de mois, après les intérêts, on retire 15&nbsp;€&nbsp;: <span class="m">C_{n+1}=1{,}01\,C_n-15</span>.</p>
-      <div class="saisie" data-reponse="2005" data-ok="Exact : $1{,}01\times2\,000-15=2\,020-15=2\,005$." data-non="D'abord les intérêts ($\times1{,}01$), puis le retrait." data-aide="$1{,}01\times2\,000=2\,020$.">
+      <p>On place 2&nbsp;000&nbsp;€ à 1&nbsp;% par mois. À la fin de chaque mois, on ajoute les intérêts, puis on retire 15&nbsp;€&nbsp;: <span class="m">C_{n+1}=1{,}01\,C_n-15</span>.</p>
+      <div class="saisie" data-reponse="2005" data-ok="Exact : $1{,}01\times2\,000-15=2\,020-15=2\,005$." data-non="Ajoutez d'abord les intérêts ($\times1{,}01$), puis soustrayez le retrait." data-aide="$1{,}01\times2\,000=2\,020$.">
         <p class="question">Que vaut <span class="m">C_1</span>&nbsp;?</p>
         <div class="champ"><label for="ex3" class="sr">Valeur de C1</label><span class="m">C_1=</span><input id="ex3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
@@ -505,22 +506,22 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <div class="qcm">
         <p class="question">Quelle est la valeur fixe <span class="m">L</span> (solution de <span class="m">L=1{,}01L-15</span>)&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="$L=1{,}01L-15\iff0{,}01L=15$ : on divise par $0{,}01$, on ne multiplie pas."><span class="m">L=0{,}15</span></button>
-          <button type="button" data-v="ok" data-r="Oui : $0{,}01L=15\iff L=1\,500$. À 1 500 €, les intérêts (15 €) paient exactement le retrait."><span class="m">L=1\,500</span></button>
-          <button type="button" data-v="non" data-r="$L=15$ ne vérifie pas $L=1{,}01L-15$ : $1{,}01\times15-15=0{,}15$."><span class="m">L=15</span></button>
+          <button type="button" data-v="non" data-r="$L=1{,}01L-15\iff0{,}01L=15$. Il faut diviser par $0{,}01$, pas multiplier."><span class="m">L=0{,}15</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $0{,}01L=15\iff L=1\,500$. Avec 1 500 € sur le compte, on gagne 15 € d'intérêts et on retire 15 € : la somme ne change pas."><span class="m">L=1\,500</span></button>
+          <button type="button" data-v="non" data-r="Remplacez $L$ par 15 dans $1{,}01L-15$. On ne retrouve pas 15 : $1{,}01\times15-15=0{,}15$."><span class="m">L=15</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">\begin{aligned} C_n&=1\,500+(2\,000-1\,500)\times1{,}01^n \\ &=1\,500+500\times1{,}01^n \\ C_{12}&=1\,500+500\times1{,}01^{12} \\ &\approx2\,063{,}41 \end{aligned}</div>
-      <p>Contrôle&nbsp;: <span class="m">C_1=1\,500+505=2\,005</span> ✓. Attention&nbsp;: <span class="m">2\,000\times1{,}01^{12}-12\times15\approx2\,073{,}65</span> est faux&nbsp;: les 15&nbsp;€ retirés chaque mois ne rapportent plus d'intérêts ensuite.</p>
+      <p>Vérification&nbsp;: <span class="m">C_1=1\,500+505=2\,005</span> ✓. Attention, ce calcul est faux&nbsp;: <span class="m">2\,000\times1{,}01^{12}-12\times15\approx2\,073{,}65</span>. En effet, les 15&nbsp;€ retirés chaque mois ne sont plus sur le compte. Ils ne rapportent donc plus d'intérêts.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
 
   <div data-rappel-equation>
-    <p>Pour trouver <span class="m">L</span>&nbsp;: <span class="m">L=1{,}01L-15</span>. On retire <span class="m">1{,}01L</span> des deux côtés&nbsp;: <span class="m">-0{,}01L=-15</span>, puis on divise les deux membres par <span class="m">-0{,}01</span>&nbsp;: <span class="m">L=1\,500</span>.</p>
+    <p>Pour trouver <span class="m">L</span>, on résout <span class="m">L=1{,}01L-15</span>. On soustrait <span class="m">1{,}01L</span> des deux côtés&nbsp;: <span class="m">-0{,}01L=-15</span>, puis on divise les deux membres par <span class="m">-0{,}01</span>&nbsp;: <span class="m">L=1\,500</span>.</p>
   </div>
 </section>
 
@@ -531,24 +532,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · Un chiffre d'affaires de 50&nbsp;000&nbsp;€ augmente de 3&nbsp;% par an</div>
+      <div class="titre">Copie A · Une entreprise fait un chiffre d'affaires de 50&nbsp;000&nbsp;€. Il augmente de 3&nbsp;% par an.</div>
       <button type="button" class="ligne" data-r="Juste."><span class="m">u_0=50\,000</span></button>
-      <button type="button" class="ligne" data-faux="3 % du chiffre d'affaires, c'est $0{,}03\,u_n$, pas $0{,}03$ € : $u_{n+1}=1{,}03\,u_n$, suite géométrique, $u_n=50\,000\times1{,}03^n$."><span class="m">u_{n+1}=u_n+0{,}03</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">u_n=50\,000+0{,}03n</span></button>
+      <button type="button" class="ligne" data-faux="3 % du chiffre d'affaires, c'est $0{,}03\,u_n$, pas $0{,}03$ €. Il faut écrire $u_{n+1}=1{,}03\,u_n$. La suite est géométrique et $u_n=50\,000\times1{,}03^n$."><span class="m">u_{n+1}=u_n+0{,}03</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">u_n=50\,000+0{,}03n</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · 1&nbsp;000&nbsp;€ placés à 5&nbsp;% par an, intérêts simples</div>
-      <button type="button" class="ligne" data-r="Juste : les intérêts simples sont calculés sur le capital initial."><span>intérêts annuels&nbsp;: <span class="m">1\,000\times0{,}05=50</span></span></button>
-      <button type="button" class="ligne" data-r="Juste : suite arithmétique de raison 50."><span class="m">C_n=1\,000+50n</span></button>
-      <button type="button" class="ligne" data-faux="C'est la formule des intérêts <strong>composés</strong>. Avec la ligne précédente : $C_4=1\,000+4\times50=1\,200$ €."><span class="m">C_4=1\,000\times1{,}05^4\approx1\,215{,}51</span></button>
+      <div class="titre">Copie B · On place 1&nbsp;000&nbsp;€ à intérêts simples, à 5&nbsp;% par an</div>
+      <button type="button" class="ligne" data-r="Juste : les intérêts simples sont toujours calculés sur le capital de départ."><span>intérêts pour une année&nbsp;: <span class="m">1\,000\times0{,}05=50</span></span></button>
+      <button type="button" class="ligne" data-r="Juste : on ajoute 50 € chaque année. La suite est arithmétique de raison 50."><span class="m">C_n=1\,000+50n</span></button>
+      <button type="button" class="ligne" data-faux="C'est la formule des intérêts <strong>composés</strong>. Il faut utiliser la formule de la ligne d'avant : $C_4=1\,000+4\times50=1\,200$ €."><span class="m">C_4=1\,000\times1{,}05^4\approx1\,215{,}51</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · 3&nbsp;000&nbsp;€ à 2&nbsp;% par mois, retrait de 40&nbsp;€ après les intérêts&nbsp;: solde après 6 mois</div>
-      <button type="button" class="ligne" data-faux="On ne peut pas retirer $6\times40$ à la fin : chaque retrait aurait produit des intérêts. Avec $L=\frac{40}{0{,}02}=2\,000$ : $C_6=2\,000+1\,000\times1{,}02^6\approx3\,126{,}16$ €."><span class="m">C_6=3\,000\times1{,}02^6-6\times40</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">\approx3\,378{,}49-240</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">\approx3\,138{,}49</span></button>
+      <div class="titre">Copie C · On place 3&nbsp;000&nbsp;€ à 2&nbsp;% par mois. Chaque mois, après les intérêts, on retire 40&nbsp;€. On cherche le solde (la somme sur le compte) après 6 mois.</div>
+      <button type="button" class="ligne" data-faux="On ne peut pas soustraire $6\times40$ à la fin, car l'argent déjà retiré ne rapporte plus d'intérêts. Il faut utiliser la valeur fixe. Avec $L=\frac{40}{0{,}02}=2\,000$ : $C_6=2\,000+1\,000\times1{,}02^6\approx3\,126{,}16$ €."><span class="m">C_6=3\,000\times1{,}02^6-6\times40</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\approx3\,378{,}49-240</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\approx3\,138{,}49</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -558,7 +559,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="7, 8 et 9">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Une situation tirée au hasard&nbsp;: écrivez la récurrence, reconnaissez la suite, trouvez la formule, puis calculez une valeur. Calculatrice autorisée.</p>
+  <p>On vous donne une situation au hasard. Écrivez la relation de récurrence, dites si la suite est arithmétique ou géométrique, trouvez la formule, puis calculez un terme. Vous pouvez utiliser une calculatrice.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -568,15 +569,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Montant fixe par période&nbsp;: arithmétique. Pourcentage par période&nbsp;: géométrique, <span class="m">q=1\pm t</span>.</li>
-      <li>Intérêts simples (sur le capital initial)&nbsp;: <span class="m">C_n=C_0(1+nt)</span>. Intérêts composés&nbsp;: <span class="m">C_n=C_0(1+t)^n</span>.</li>
-      <li>Intérêts puis retrait <span class="m">b</span>&nbsp;: <span class="m">C_{n+1}=(1+t)C_n-b</span>, ni arithmétique ni géométrique.</li>
-      <li>Valeur fixe <span class="m">L</span> (solution de <span class="m">L=(1+t)L-b</span>)&nbsp;: <span class="m">C_n-L</span> est géométrique, donc <span class="m">C_n=L+(C_0-L)(1+t)^n</span>.</li>
-      <li>On ne retire pas «&nbsp;<span class="m">n\times b</span>&nbsp;» à la fin&nbsp;: l'argent retiré ne rapporte plus d'intérêts.</li>
+      <li>Si on ajoute ou retire toujours la même somme, la suite est arithmétique. Si on ajoute ou retire toujours le même pourcentage, la suite est géométrique et <span class="m">q=1\pm t</span>.</li>
+      <li>Intérêts simples (calculés sur le capital de départ)&nbsp;: <span class="m">C_n=C_0(1+nt)</span>. Intérêts composés&nbsp;: <span class="m">C_n=C_0(1+t)^n</span>.</li>
+      <li>Si on ajoute les intérêts, puis on retire <span class="m">b</span>, alors <span class="m">C_{n+1}=(1+t)C_n-b</span>. Cette suite n'est ni arithmétique ni géométrique.</li>
+      <li>Dans ce cas, on cherche la valeur fixe <span class="m">L</span>, solution de <span class="m">L=(1+t)L-b</span>. La suite <span class="m">C_n-L</span> est géométrique, donc <span class="m">C_n=L+(C_0-L)(1+t)^n</span>.</li>
+      <li>On ne peut pas soustraire <span class="m">n\times b</span> à la fin, car l'argent déjà retiré ne rapporte plus d'intérêts.</li>
     </ol>
   </div>
   <div class="suite">
-    <div class="carte"><b>Sur la feuille 1</b>Exercices 7, 8 et 9 (partie III). L'exercice 10 (suites étranges) est un défi pour ceux qui veulent aller plus loin.</div>
+    <div class="carte"><b>Sur la feuille 1</b>Exercices 7, 8 et 9 (partie III). L'exercice 10 (suites étranges) est plus difficile, pour aller plus loin.</div>
     <div class="carte"><b>Dans le cours</b>Approfondissement «&nbsp;un ajout ou un retrait fixe&nbsp;» (II.2)&nbsp;; intérêts simples et composés (III.1, III.2).</div>
     <div class="carte"><b>Ensuite</b>Feuille 2&nbsp;: intérêts simples et composés.</div>
   </div>
@@ -714,7 +715,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -783,7 +784,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -868,7 +869,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1021,7 +1022,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1066,12 +1067,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1440,9 +1441,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1573,10 +1574,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1754,9 +1755,9 @@ const pc5 = t => fr(arrondi(t * 100));                             // 0,035 → 
     R.axes();
     for (let n = 0; n <= 20; n++) { R.point(n, A(n), {couleur: "var(--op)", r: 4}); R.point(n, B(n), {couleur: "var(--inc)", r: 4}); }
     let croise = null; for (let n = 1; n <= 200 && croise === null; n++) if (B(n) > A(n) + 1e-9) croise = n;
-    mes.innerHTML = `Après 20 ans&nbsp;: A = ${fr(A(20), 0)}&nbsp;€, B ≈&nbsp;${fr(B(20), 0)}&nbsp;€. ` +
-      (croise === null ? "B ne passe pas devant (en 200 ans)." : croise === 1 ? "B est devant dès la première année." : `B passe devant la <strong>${croise}<sup>e</sup> année</strong>.`) +
-      ` La première année, B gagne ${montant(2000 * t)}&nbsp;€ contre ${b}&nbsp;€ pour A&nbsp;; la vingtième, ${montant(B(19) * t)}&nbsp;€.`;
+    mes.innerHTML = `Après 20 ans, on a ${fr(A(20), 0)}&nbsp;€ avec A et environ ${fr(B(20), 0)}&nbsp;€ avec B. ` +
+      (croise === null ? "B ne dépasse pas A, même après 200 ans." : croise === 1 ? "B rapporte plus que A dès la première année." : `B dépasse A la <strong>${croise}<sup>e</sup> année</strong>.`) +
+      ` La première année, on gagne ${montant(2000 * t)}&nbsp;€ avec B et ${b}&nbsp;€ avec A. La vingtième année, on gagne ${montant(B(19) * t)}&nbsp;€ avec B et toujours ${b}&nbsp;€ avec A.`;
   }
   rb.addEventListener("input", dessiner); rt.addEventListener("input", dessiner); addEventListener("resize", dessiner);
   dessiner();
@@ -1775,9 +1776,9 @@ const pc5 = t => fr(arrondi(t * 100));                             // 0,035 → 
     R.texte(N, L, "L = 2 000", {couleur: "var(--inc)", ancre: "end", dy: -8});
     const vide = C.findIndex(v => v === 0);
     C.forEach((v, n) => { if (vide === -1 || n <= vide) R.point(n, v, {couleur: "var(--op)", r: 3}); });
-    mes.innerHTML = C0 > L ? `Au-dessus de <i>L</i>&nbsp;: les intérêts dépassent les retraits, le capital grossit (${montant(C[N])}&nbsp;€ après 5 ans).`
-      : C0 === L ? "Pile sur <i>L</i>&nbsp;: chaque mois, 20&nbsp;€ d'intérêts, 20&nbsp;€ retirés. Le solde ne bouge pas."
-      : `Sous <i>L</i>&nbsp;: les retraits dépassent les intérêts, le capital fond${vide > 0 ? ` et le compte est vide au mois ${vide}` : ` (${montant(C[N])}&nbsp;€ après 5 ans)`}.`;
+    mes.innerHTML = C0 > L ? `<i>C</i><sub>0</sub> est plus grand que <i>L</i>. On gagne plus de 20&nbsp;€ d'intérêts par mois, donc le capital augmente (${montant(C[N])}&nbsp;€ après 5 ans).`
+      : C0 === L ? "<i>C</i><sub>0</sub> est égal à <i>L</i>. Chaque mois, on gagne 20&nbsp;€ d'intérêts et on retire 20&nbsp;€. Le capital ne change pas."
+      : `<i>C</i><sub>0</sub> est plus petit que <i>L</i>. On gagne moins de 20&nbsp;€ d'intérêts par mois, donc le capital diminue${vide > 0 ? ` et le compte est vide au mois ${vide}` : ` (${montant(C[N])}&nbsp;€ après 5 ans)`}.`;
   }
   r.addEventListener("input", dessiner); addEventListener("resize", dessiner);
   dessiner();
@@ -1789,60 +1790,60 @@ function scenario5() {
   const m = alea(4, 15);
   if (type === "plus") { const X = choisir([500, 800, 1200, 2000]), b = choisir([25, 40, 50, 75, 100]);
     return {type, m, l: "u", u0: X, pas: u => u + b, nat: "ar", r: b, unite: "€",
-      phrase: `Une épargne de ${fr(X)}&nbsp;€ augmente de ${b}&nbsp;€ chaque mois. $u_n$ : épargne après $n$ mois.`,
-      rec: `u_{n+1}=u_n+${b}`, fauxRec: [[`u_{n+1}=${nt(1 + b / 100)}\\,u_n`, `${b} € n'est pas ${b} % : on ajoute un montant fixe.`], [`u_{n+1}=${b}\\,u_n`, "On ajoute, on ne multiplie pas."]],
-      formule: `u_n=${e5(X)}+${b}n`, fauxForm: [[`u_n=${e5(X)}\\times${b}^n`, "On ajoute $" + b + "$ à chaque pas : $" + b + "n$ au total."], [`u_n=${e5(X)}+${b}(n+1)`, "$n$ pas depuis $u_0$ : $" + b + "n$."]],
-      fauxVal: [[X + b * (m - 1), "Un pas de moins : $u_{" + m + "}=u_0+" + m + "\\times" + b + "$."], [X + b * (m + 1), "Un pas de trop."]] }; }
+      phrase: `On a ${fr(X)}&nbsp;€ de côté. Chaque mois, on ajoute ${b}&nbsp;€. On note $u_n$ la somme qu'on a après $n$ mois.`,
+      rec: `u_{n+1}=u_n+${b}`, fauxRec: [[`u_{n+1}=${nt(1 + b / 100)}\\,u_n`, `${b} €, ce n'est pas ${b} %. On ajoute toujours la même somme, on ne multiplie pas.`], [`u_{n+1}=${b}\\,u_n`, "Il faut ajouter, pas multiplier."]],
+      formule: `u_n=${e5(X)}+${b}n`, fauxForm: [[`u_n=${e5(X)}\\times${b}^n`, "Chaque mois, on ajoute $" + b + "$ €. Après $n$ mois, on a ajouté $" + b + "n$ € au total."], [`u_n=${e5(X)}+${b}(n+1)`, "Il y a $n$ pas depuis $u_0$ : on ajoute donc $" + b + "n$, pas plus."]],
+      fauxVal: [[X + b * (m - 1), "Vous avez compté un pas de moins : $u_{" + m + "}=u_0+" + m + "\\times" + b + "$."], [X + b * (m + 1), "Vous avez compté un pas de trop."]] }; }
   if (type === "moins") { const X = choisir([2000, 3000, 5000]), k = choisir([40, 60, 75, 80, 90]);
     return {type, m, l: "u", u0: X, pas: u => u - k, nat: "ar", r: -k, unite: "pièces",
-      phrase: `Un stock de ${fr(X)} pièces diminue de ${k} pièces chaque semaine. $u_n$ : stock après $n$ semaines.`,
-      rec: `u_{n+1}=u_n-${k}`, fauxRec: [[`u_{n+1}=${nt(1 - k / 100)}\\,u_n`, `${k} pièces, pas ${k} % du stock.`], [`u_{n+1}=u_n+${k}`, "Le stock diminue."]],
-      formule: `u_n=${e5(X)}-${k}n`, fauxForm: [[`u_n=${e5(X)}\\times${nt(1 - k / 100)}^n`, "On retire un nombre fixe de pièces : suite arithmétique."], [`u_n=${e5(X)}-${k}(n-1)`, "$n$ pas depuis $u_0$."]],
-      fauxVal: [[X - k * (m - 1), "Un pas de moins."], [X + k * m, "Le stock diminue."]] }; }
+      phrase: `Un magasin a ${fr(X)} pièces en stock. Il en utilise ${k} chaque semaine. On note $u_n$ le stock après $n$ semaines.`,
+      rec: `u_{n+1}=u_n-${k}`, fauxRec: [[`u_{n+1}=${nt(1 - k / 100)}\\,u_n`, `On enlève ${k} pièces, pas ${k} % du stock.`], [`u_{n+1}=u_n+${k}`, "Le stock diminue : il faut soustraire, pas ajouter."]],
+      formule: `u_n=${e5(X)}-${k}n`, fauxForm: [[`u_n=${e5(X)}\\times${nt(1 - k / 100)}^n`, "On enlève toujours le même nombre de pièces : la suite est arithmétique, on ne multiplie pas."], [`u_n=${e5(X)}-${k}(n-1)`, "Il y a $n$ pas depuis $u_0$, pas $n-1$."]],
+      fauxVal: [[X - k * (m - 1), "Vous avez compté un pas de moins : c'est le terme juste avant."], [X + k * m, "Le stock diminue : il faut soustraire, pas ajouter."]] }; }
   if (type === "pctp" || type === "pctm") { const p = type === "pctp", X = choisir(p ? [600, 750, 900, 1200] : [8000, 12000, 20000]), t = choisir(p ? [.01, .02, .025, .03, .04] : [.1, .15, .2, .25]), q = arrondi(p ? 1 + t : 1 - t);
     return {type, m, l: "u", u0: X, pas: u => q * u, nat: "ge", r: q, unite: "€",
-      phrase: p ? `Un loyer de ${fr(X)}&nbsp;€ augmente de ${pc5(t)}&nbsp;% par an. $u_n$ : loyer après $n$ années.` : `Une machine achetée ${fr(X)}&nbsp;€ perd ${pc5(t)}&nbsp;% de sa valeur chaque année. $u_n$ : valeur après $n$ années.`,
-      rec: `u_{n+1}=${nt(q)}\\,u_n`, fauxRec: p ? [[`u_{n+1}=u_n+${nt(t)}`, `${pc5(t)} % du loyer, ce n'est pas $${nt(t)}$ € : on multiplie par $1+${nt(t)}$.`], [`u_{n+1}=${nt(t)}\\,u_n`, `Multiplier par $${nt(t)}$ donne seulement l'augmentation.`]]
-        : [[`u_{n+1}=${nt(1 + t)}\\,u_n`, "La valeur baisse : on multiplie par $1-" + nt(t) + "$."], [`u_{n+1}=u_n-${nt(t)}`, `${pc5(t)} % de la valeur, pas $${centimes(nt(t))}$ €.`]],
-      formule: `u_n=${e5(X)}\\times${nt(q)}^n`, fauxForm: [[`u_n=${e5(X)}${p ? "+" : "-"}${e5(arrondi(X * t))}n`, "Le pourcentage porte sur une valeur qui change : ce n'est pas un montant fixe."], [`u_n=${e5(X)}\\times${nt(q)}^{n+1}`, "$n$ pas depuis $u_0$ : $" + nt(q) + "^n$."]],
-      fauxVal: p ? [[X * (1 + (q - 1) * m), "C'est le calcul à montant fixe : la hausse porte sur un loyer qui change."], [X * q ** (m - 1), "Un pas de moins."]]
-        : [[X * (1 + t) ** m, "La valeur baisse : on multiplie par $" + nt(q) + "$, pas par $" + nt(1 + t) + "$."], [X * q ** (m - 1), "Un pas de moins."]] }; }
+      phrase: p ? `Un loyer de ${fr(X)}&nbsp;€ augmente de ${pc5(t)}&nbsp;% par an. On note $u_n$ le loyer après $n$ années.` : `Une entreprise achète une machine ${fr(X)}&nbsp;€. La machine perd ${pc5(t)}&nbsp;% de sa valeur chaque année. On note $u_n$ sa valeur après $n$ années.`,
+      rec: `u_{n+1}=${nt(q)}\\,u_n`, fauxRec: p ? [[`u_{n+1}=u_n+${nt(t)}`, `${pc5(t)} % du loyer, ce n'est pas $${nt(t)}$ € : on multiplie par $1+${nt(t)}$.`], [`u_{n+1}=${nt(t)}\\,u_n`, `Quand on multiplie par $${nt(t)}$, on trouve seulement l'augmentation, pas le nouveau loyer.`]]
+        : [[`u_{n+1}=${nt(1 + t)}\\,u_n`, "La valeur baisse : il faut multiplier par $1-" + nt(t) + "$."], [`u_{n+1}=u_n-${nt(t)}`, `La machine perd ${pc5(t)} % de sa valeur, pas $${centimes(nt(t))}$ €.`]],
+      formule: `u_n=${e5(X)}\\times${nt(q)}^n`, fauxForm: [[`u_n=${e5(X)}${p ? "+" : "-"}${e5(arrondi(X * t))}n`, "On calcule le pourcentage sur une valeur qui change. Le changement en euros n'est donc pas le même chaque année."], [`u_n=${e5(X)}\\times${nt(q)}^{n+1}`, "Il y a $n$ pas depuis $u_0$ : il faut multiplier par $" + nt(q) + "^n$."]],
+      fauxVal: p ? [[X * (1 + (q - 1) * m), "Dans ce calcul, le loyer augmente toujours de la même somme. Mais on calcule le pourcentage sur un loyer qui change."], [X * q ** (m - 1), "Vous avez compté un pas de moins : c'est le terme juste avant."]]
+        : [[X * (1 + t) ** m, "La valeur baisse : il faut multiplier par $" + nt(q) + "$, pas par $" + nt(1 + t) + "$."], [X * q ** (m - 1), "Vous avez compté un pas de moins : c'est le terme juste avant."]] }; }
   if (type === "simples" || type === "composes") { const s = type === "simples", X = choisir([1000, 1500, 2000, 4000, 5000]), t = choisir([.02, .025, .03, .04, .05]), I = arrondi(X * t), q = arrondi(1 + t);
     return {type, m, l: "C", u0: X, pas: s ? u => u + I : u => q * u, nat: s ? "ar" : "ge", r: s ? I : q, unite: "€",
-      phrase: s ? `On place ${fr(X)}&nbsp;€ à <strong>intérêts simples</strong>, au taux annuel de ${pc5(t)}&nbsp;%. $C_n$ : capital après $n$ années.` : `On place ${fr(X)}&nbsp;€ à <strong>intérêts composés</strong>, au taux annuel de ${pc5(t)}&nbsp;% (les intérêts restent sur le compte). $C_n$ : capital après $n$ années.`,
+      phrase: s ? `On place ${fr(X)}&nbsp;€ à <strong>intérêts simples</strong>, au taux annuel de ${pc5(t)}&nbsp;%. On note $C_n$ le capital après $n$ années.` : `On place ${fr(X)}&nbsp;€ à <strong>intérêts composés</strong>, au taux annuel de ${pc5(t)}&nbsp;% (les intérêts restent sur le compte). On note $C_n$ le capital après $n$ années.`,
       rec: s ? `C_{n+1}=C_n+${e5(I)}` : `C_{n+1}=${nt(q)}\\,C_n`,
-      fauxRec: s ? [[`C_{n+1}=${nt(q)}\\,C_n`, "Ce seraient des intérêts composés. En intérêts simples, les intérêts sont calculés sur le capital initial : $" + centimes(e5(I)) + "$ € chaque année."], [`C_{n+1}=C_n+${nt(t)}`, `Les intérêts valent $${e5(X)}\\times${nt(t)}=${centimes(e5(I))}$ €.`]]
-        : [[`C_{n+1}=C_n+${e5(I)}`, "Ce seraient des intérêts simples : ici, les intérêts portent sur le capital déjà augmenté."], [`C_{n+1}=C_n+${nt(t)}`, `${pc5(t)} % du capital, pas $${nt(t)}$ €.`]],
+      fauxRec: s ? [[`C_{n+1}=${nt(q)}\\,C_n`, "C'est la relation pour des intérêts composés. Les intérêts simples sont toujours calculés sur le capital de départ : on gagne $" + centimes(e5(I)) + "$ € chaque année."], [`C_{n+1}=C_n+${nt(t)}`, `Chaque année, on gagne $${e5(X)}\\times${nt(t)}=${centimes(e5(I))}$ € d'intérêts, pas $${nt(t)}$ €.`]]
+        : [[`C_{n+1}=C_n+${e5(I)}`, "C'est la relation pour des intérêts simples. Ici, les intérêts restent sur le compte et rapportent aussi des intérêts."], [`C_{n+1}=C_n+${nt(t)}`, `On gagne ${pc5(t)} % du capital, pas $${nt(t)}$ €.`]],
       formule: s ? `C_n=${e5(X)}+${e5(I)}n` : `C_n=${e5(X)}\\times${nt(q)}^n`,
-      fauxForm: s ? [[`C_n=${e5(X)}\\times${nt(q)}^n`, "C'est la formule des intérêts composés."], [`C_n=${e5(I)}n`, "Il faut ajouter le capital de départ."]] : [[`C_n=${e5(X)}+${e5(I)}n`, "C'est la formule des intérêts simples."], [`C_n=${e5(X)}\\times${nt(q)}^{n-1}`, "$n$ pas depuis $C_0$."]],
-      fauxVal: s ? [[X * q ** m, "C'est le résultat en intérêts composés."], [I * m, "Ce sont seulement les intérêts cumulés."]] : [[X + I * m, "C'est le résultat en intérêts simples."], [X * q ** (m - 1), "Un pas de moins."]] }; }
+      fauxForm: s ? [[`C_n=${e5(X)}\\times${nt(q)}^n`, "C'est la formule des intérêts composés."], [`C_n=${e5(I)}n`, "Ce sont seulement les intérêts. Il faut ajouter le capital de départ."]] : [[`C_n=${e5(X)}+${e5(I)}n`, "C'est la formule des intérêts simples."], [`C_n=${e5(X)}\\times${nt(q)}^{n-1}`, "Il y a $n$ pas depuis $C_0$, pas $n-1$."]],
+      fauxVal: s ? [[X * q ** m, "C'est le résultat avec des intérêts composés."], [I * m, "C'est seulement le total des intérêts. Il faut ajouter le capital de départ."]] : [[X + I * m, "C'est le résultat avec des intérêts simples."], [X * q ** (m - 1), "Vous avez compté un pas de moins : c'est le terme juste avant."]] }; }
   // retrait après les intérêts
   const t = choisir([.005, .01, .02, .025]), L = choisir([1000, 1500, 2000, 3000, 4000]), b = arrondi(L * t), q = arrondi(1 + t);
   let X; do X = choisir([800, 1200, 1600, 2500, 3500, 5000, 6000]); while (X === L || X < L * .6);
   const d = X - L, M = alea(6, 24);
   return {type, m: M, l: "C", u0: X, pas: u => q * u - b, nat: "ni", L, unite: "€",
-    phrase: `On place ${fr(X)}&nbsp;€ à ${pc5(t)}&nbsp;% par mois. Chaque fin de mois, après les intérêts, on retire ${montant(b)}&nbsp;€. $C_n$ : solde après $n$ mois.`,
-    rec: `C_{n+1}=${nt(q)}\\,C_n-${nt(b)}`, fauxRec: [[`C_{n+1}=${nt(q)}\\,(C_n-${nt(b)})`, "Ici on retire <strong>après</strong> les intérêts : $" + nt(q) + "\\,C_n$ d'abord, puis $-" + nt(b) + "$."], [`C_{n+1}=C_n-${nt(b)}`, "Il manque les intérêts du mois."]],
-    Lrec: `L=${nt(q)}L-${nt(b)}`, fauxL: [[`L=${nt(b)}`, `$L$ vérifie $${nt(t)}L=${nt(b)}$ : on divise par $${nt(t)}$.`], [`L=${e5(arrondi(b * t))}`, `On divise par $${nt(t)}$, on ne multiplie pas.`]],
+    phrase: `On place ${fr(X)}&nbsp;€ à ${pc5(t)}&nbsp;% par mois. À la fin de chaque mois, on ajoute les intérêts, puis on retire ${montant(b)}&nbsp;€. On note $C_n$ la somme sur le compte après $n$ mois.`,
+    rec: `C_{n+1}=${nt(q)}\\,C_n-${nt(b)}`, fauxRec: [[`C_{n+1}=${nt(q)}\\,(C_n-${nt(b)})`, "On retire l'argent <strong>après</strong> les intérêts. On calcule donc d'abord $" + nt(q) + "\\,C_n$, puis on soustrait $" + nt(b) + "$."], [`C_{n+1}=C_n-${nt(b)}`, "Vous avez oublié les intérêts du mois."]],
+    Lrec: `L=${nt(q)}L-${nt(b)}`, fauxL: [[`L=${nt(b)}`, `On obtient $${nt(t)}L=${nt(b)}$. Pour trouver $L$, il faut encore diviser par $${nt(t)}$.`], [`L=${e5(arrondi(b * t))}`, `Il faut diviser par $${nt(t)}$, pas multiplier.`]],
     formule: `C_n=${e5(L)}${d > 0 ? "+" : "-"}${e5(Math.abs(d))}\\times${nt(q)}^n`,
-    fauxForm: [[`C_n=${e5(X)}\\times${nt(q)}^n-${nt(b)}n`, "On ne retire pas $" + nt(b) + "n$ à la fin : l'argent retiré ne rapporte plus d'intérêts."], [`C_n=${e5(L)}+${e5(X)}\\times${nt(q)}^n`, "C'est l'écart $C_0-L=" + e5(d) + "$ qui est multiplié par $" + nt(q) + "^n$."]],
-    fauxVal: [[X * q ** M - b * M, "On a retiré tous les retraits à la fin : faux, l'argent retiré ne rapporte plus d'intérêts."], [X * q ** M, "On a oublié les retraits."], [L + d * q ** (M - 1), "Un pas de moins."]] };
+    fauxForm: [[`C_n=${e5(X)}\\times${nt(q)}^n-${nt(b)}n`, "On ne peut pas soustraire $" + nt(b) + "n$ à la fin, car l'argent déjà retiré ne rapporte plus d'intérêts."], [`C_n=${e5(L)}+${e5(X)}\\times${nt(q)}^n`, "Il faut multiplier la différence $C_0-L=" + e5(d) + "$ par $" + nt(q) + "^n$, pas $C_0$."]],
+    fauxVal: [[X * q ** M - b * M, "Vous avez soustrait tous les retraits à la fin. C'est faux, car l'argent déjà retiré ne rapporte plus d'intérêts."], [X * q ** M, "Vous avez oublié les retraits."], [L + d * q ** (M - 1), "Vous avez compté un pas de moins : c'est le terme juste avant."]] };
 }
 function tirerModele() {
   const s = scenario5(), m = s.m, l = s.l;
   let u = s.u0; for (let k = 0; k < m; k++) u = s.pas(u);
   const nom = {ar: `arithmétique de raison $${nt(s.r)}$`, ge: `géométrique de raison $${nt(s.r)}$`, ni: "ni arithmétique, ni géométrique"};
-  const fauxNat = s.nat === "ar" ? [{choix: `géométrique de raison $${nt(s.r)}$`, v: "non", r: "On ajoute la même quantité : arithmétique."}, {choix: nom.ni, v: "non", r: `$${l}_{n+1}-${l}_n=${nt(s.r)}$ pour tout $n$.`}]
-    : s.nat === "ge" ? [{choix: `arithmétique de raison $${nt(s.r)}$`, v: "non", r: "On multiplie par la même quantité : géométrique."}, {choix: `arithmétique de raison $${e5(arrondi(s.u0 * (s.r - 1)))}$`, v: "non", r: `La variation n'est de $${centimes(e5(arrondi(s.u0 * (s.r - 1))))}$ € que la première fois : elle change ensuite.`}]
-    : [{choix: `géométrique de raison $${nt(arrondi(s.pas(1) + s.pas(0) * -1))}$`, v: "non", r: `Le «&nbsp;$-${nt(arrondi(-s.pas(0)))}$&nbsp;» empêche les quotients d'être constants.`}, {choix: `arithmétique de raison $${nt(arrondi(s.pas(0)))}$`, v: "non", r: "Les intérêts changent d'un mois à l'autre : les différences ne sont pas constantes."}];
+  const fauxNat = s.nat === "ar" ? [{choix: `géométrique de raison $${nt(s.r)}$`, v: "non", r: "On ajoute toujours le même nombre : la suite est arithmétique."}, {choix: nom.ni, v: "non", r: `$${l}_{n+1}-${l}_n=${nt(s.r)}$ pour tout $n$.`}]
+    : s.nat === "ge" ? [{choix: `arithmétique de raison $${nt(s.r)}$`, v: "non", r: "On multiplie toujours par le même nombre : la suite est géométrique."}, {choix: `arithmétique de raison $${e5(arrondi(s.u0 * (s.r - 1)))}$`, v: "non", r: `Le changement est de $${centimes(e5(arrondi(s.u0 * (s.r - 1))))}$ € seulement la première fois. Ensuite, il n'est plus le même.`}]
+    : [{choix: `géométrique de raison $${nt(arrondi(s.pas(1) + s.pas(0) * -1))}$`, v: "non", r: `On multiplie, mais on soustrait aussi $${nt(arrondi(-s.pas(0)))}$. Les quotients ne sont donc pas toujours les mêmes.`}, {choix: `arithmétique de raison $${nt(arrondi(s.pas(0)))}$`, v: "non", r: "Les intérêts changent chaque mois. Les différences ne sont donc pas toujours les mêmes."}];
   const etapes = [
-    { question: "quelle relation de récurrence&nbsp;?", choix: `$${s.rec}$`, ok: "Oui.", indice: "Que fait-on à chaque période : ajouter un montant, multiplier par un coefficient, ou les deux ?",
+    { question: "quelle relation de récurrence faut-il écrire&nbsp;?", choix: `$${s.rec}$`, ok: "Oui.", indice: "Que fait-on à chaque fois ? On ajoute (ou on enlève) toujours le même nombre, on multiplie toujours par le même nombre, ou on fait les deux ?",
       faux: s.fauxRec.map(([c, r]) => ({choix: `$${c}$`, v: "non", r})), ligne: s.rec, note: "\\text{Récurrence}" },
-    { question: "quelle est la nature de la suite&nbsp;?", choix: nom[s.nat], ok: "Oui.", indice: "On ajoute toujours la même chose, on multiplie toujours par la même chose, ou on fait les deux ?",
+    { question: "comment est cette suite&nbsp;?", choix: nom[s.nat], ok: "Oui.", indice: "Regardez la relation de récurrence. On ajoute toujours le même nombre, on multiplie toujours par le même nombre, ou on fait les deux ?",
       faux: fauxNat, ligne: `\\text{${nom[s.nat].replace(/\$/g, "").replace(/raison (.*)$/, "raison }$1\\text{")}}`.replace("\\text{}", ""), note: "\\text{Nature}" }];
-  if (s.nat === "ni") etapes.push({ question: `quelle est la valeur fixe $L$ (solution de $${s.Lrec}$)&nbsp;?`, choix: `$L=${e5(s.L)}$`, ok: "Oui : les intérêts de $L$ paient exactement le retrait.", indice: `$${s.Lrec}$ : regroupez les $L$, puis divisez.`,
+  if (s.nat === "ni") etapes.push({ question: `quelle est la valeur fixe $L$ (solution de $${s.Lrec}$)&nbsp;?`, choix: `$L=${e5(s.L)}$`, ok: "Oui : avec cette somme, les intérêts sont égaux au retrait.", indice: `Dans $${s.Lrec}$, mettez tous les $L$ du même côté, puis divisez.`,
     faux: s.fauxL.map(([c, r]) => ({choix: `$${c}$`, v: "non", r})), ligne: `${s.Lrec}\\iff L=${e5(s.L)}`, note: "\\text{Valeur fixe}" });
-  etapes.push({ question: "quelle formule explicite&nbsp;?", choix: `$${s.formule}$`, ok: "Oui.", indice: s.nat === "ni" ? `$${l}_n-L$ est géométrique de raison $${nt(arrondi(s.pas(1) - s.pas(0)))}$ et de premier terme $${l}_0-L$.` : "Premier terme et raison suffisent.",
+  etapes.push({ question: `quelle formule donne $${l}_n$ directement&nbsp;?`, choix: `$${s.formule}$`, ok: "Oui.", indice: s.nat === "ni" ? `$${l}_n-L$ est géométrique de raison $${nt(arrondi(s.pas(1) - s.pas(0)))}$ et de premier terme $${l}_0-L$.` : "Utilisez le premier terme et la raison.",
     faux: s.fauxForm.map(([c, r]) => ({choix: `$${c}$`, v: "non", r})), ligne: s.formule, note: "\\text{Formule}" });
   const unite = s.unite === "€" ? "&nbsp;€" : "&nbsp;" + s.unite, enUnite = t => s.unite === "€" ? centimes(t) : t, ecrire = v => `$${enUnite(nbTeX(v))}$${unite}`;
   const fv = s.fauxVal.filter(([v]) => cent5(v) !== cent5(u)).filter(([v], i, A) => A.findIndex(([w]) => cent5(w) === cent5(v)) === i).slice(0, 2);
@@ -1856,35 +1857,35 @@ exerciceGuide($("#exo"), {tirer: tirerModele, cle: PAGE, suite: "les exercices 7
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const t = choisir([1.5, 2, 2.5, 3, 4, 6]), X = choisir([30000, 45000, 80000]);
-    return { enonce: `Un chiffre d'affaires de ${fr(X)}&nbsp;€ augmente de ${fr(t)}&nbsp;% par an. Quelle relation&nbsp;?`, choix: [{t: `$u_{n+1}=${nt(1 + t / 100)}\\,u_n$`, ok: true}, {t: `$u_{n+1}=u_n+${nt(t / 100)}$`, r: "Un pourcentage s'applique à $u_n$ : on multiplie."}, {t: `$u_{n+1}=u_n+${e5(X * t / 100)}$`, r: "La hausse ne vaut " + fr(X * t / 100) + " € que la première année."}, {t: `$u_{n+1}=${nt(t / 100)}\\,u_n$`, r: "Ce serait seulement la hausse."}],
-      corr: `<p>$u_{n+1}=u_n+${nt(t / 100)}\\,u_n=${nt(1 + t / 100)}\\,u_n$ : suite géométrique de raison $${nt(1 + t / 100)}$.</p>` }; },
+    return { enonce: `Une entreprise fait un chiffre d'affaires de ${fr(X)}&nbsp;€. Il augmente de ${fr(t)}&nbsp;% par an. On note $u_n$ le chiffre d'affaires après $n$ années. Quelle formule est juste&nbsp;?`, choix: [{t: `$u_{n+1}=${nt(1 + t / 100)}\\,u_n$`, ok: true}, {t: `$u_{n+1}=u_n+${nt(t / 100)}$`, r: "On calcule un pourcentage de $u_n$ : il faut multiplier, pas ajouter."}, {t: `$u_{n+1}=u_n+${e5(X * t / 100)}$`, r: "La hausse est de " + fr(X * t / 100) + " € seulement la première année. Ensuite, elle est plus grande."}, {t: `$u_{n+1}=${nt(t / 100)}\\,u_n$`, r: "Avec cette formule, on trouve seulement la hausse, pas le nouveau chiffre d'affaires."}],
+      corr: `<p>$u_{n+1}=u_n+${nt(t / 100)}\\,u_n=${nt(1 + t / 100)}\\,u_n$. La suite est géométrique de raison $${nt(1 + t / 100)}$.</p>` }; },
   () => { const X = choisir([1000, 2000, 5000]), t = choisir([.02, .03, .04, .05]);
-    return { enonce: `On place ${fr(X)}&nbsp;€ à intérêts <strong>simples</strong> au taux annuel de ${pc5(t)}&nbsp;%. Capital après $n$ années&nbsp;?`, choix: [{t: `$C_n=${e5(X)}\\,(1+${nt(t)}n)$`, ok: true}, {t: `$C_n=${e5(X)}\\times${nt(1 + t)}^n$`, r: "C'est la formule des intérêts composés."}, {t: `$C_n=${e5(X)}+${nt(t)}n$`, r: `Les intérêts annuels valent $${e5(X)}\\times${nt(t)}$, pas $${nt(t)}$.`}, {t: `$C_n=${e5(X)}\\times(1+${nt(t)})\\,n$`, r: "On ajoute les intérêts, on ne multiplie pas par $n$."}],
-      corr: `<p>Intérêts annuels : $${e5(X)}\\times${nt(t)}=${e5(X * t)}$ €, toujours les mêmes. $C_n=${e5(X)}+${e5(X * t)}n=${e5(X)}\\,(1+${nt(t)}n)$.</p>` }; },
+    return { enonce: `On place ${fr(X)}&nbsp;€ à intérêts <strong>simples</strong> au taux annuel de ${pc5(t)}&nbsp;%. Quel est le capital après $n$ années&nbsp;?`, choix: [{t: `$C_n=${e5(X)}\\,(1+${nt(t)}n)$`, ok: true}, {t: `$C_n=${e5(X)}\\times${nt(1 + t)}^n$`, r: "C'est la formule des intérêts composés."}, {t: `$C_n=${e5(X)}+${nt(t)}n$`, r: `Chaque année, on gagne $${e5(X)}\\times${nt(t)}$ euros d'intérêts, pas $${nt(t)}$.`}, {t: `$C_n=${e5(X)}\\times(1+${nt(t)})\\,n$`, r: "Il ne faut pas multiplier tout le capital par $n$, seulement les intérêts."}],
+      corr: `<p>Chaque année, on gagne la même somme : $${e5(X)}\\times${nt(t)}=${e5(X * t)}$ €. Donc $C_n=${e5(X)}+${e5(X * t)}n=${e5(X)}\\,(1+${nt(t)}n)$.</p>` }; },
   () => { const X = choisir([1000, 2500, 4000]), t = choisir([.02, .03, .04, .05]), n = alea(3, 10), v = X * (1 + t) ** n;
-    return qValeur({enonce: `On place ${fr(X)}&nbsp;€ à intérêts <strong>composés</strong> au taux annuel de ${pc5(t)}&nbsp;%. Capital après ${n} ans&nbsp;?`, juste: v, calcul: X * Math.pow(1 + t, n), unite: "&nbsp;€",
-      faux: [{v: X * (1 + n * t), r: "C'est le calcul en intérêts simples."}, {v: X * (1 + t) ** (n - 1), r: "Un an de moins."}, {v: X * (1 + t) * n, r: "Une puissance, pas un produit par " + n + "."}],
+    return qValeur({enonce: `On place ${fr(X)}&nbsp;€ à intérêts <strong>composés</strong> au taux annuel de ${pc5(t)}&nbsp;%. Quel est le capital après ${n} ans&nbsp;?`, juste: v, calcul: X * Math.pow(1 + t, n), unite: "&nbsp;€",
+      faux: [{v: X * (1 + n * t), r: "C'est le calcul avec des intérêts simples."}, {v: X * (1 + t) ** (n - 1), r: "Vous avez compté une année de moins."}, {v: X * (1 + t) * n, r: "Il faut une puissance " + n + ". Il ne faut pas multiplier par " + n + "."}],
       corr: `<p>$C_{${n}}=${e5(X)}\\times${nt(1 + t)}^{${n}}${centimes(egTeX(v))}$ €.</p>`}); },
   () => { const X = choisir([1200, 2000, 3000]), t = choisir([.02, .025, .04, .05]), n = alea(3, 12), v = X * (1 + n * t);
-    return qValeur({enonce: `On place ${fr(X)}&nbsp;€ à intérêts <strong>simples</strong> au taux annuel de ${pc5(t)}&nbsp;%. Capital après ${n} ans&nbsp;?`, juste: v, calcul: X + n * X * t, unite: "&nbsp;€",
-      faux: [{v: X * (1 + t) ** n, r: "C'est le calcul en intérêts composés."}, {v: X * t * n, r: "Ce sont seulement les intérêts."}, {v: X + n * t, r: "Les intérêts annuels valent $" + e5(X * t) + "$ €."}],
+    return qValeur({enonce: `On place ${fr(X)}&nbsp;€ à intérêts <strong>simples</strong> au taux annuel de ${pc5(t)}&nbsp;%. Quel est le capital après ${n} ans&nbsp;?`, juste: v, calcul: X + n * X * t, unite: "&nbsp;€",
+      faux: [{v: X * (1 + t) ** n, r: "C'est le calcul avec des intérêts composés."}, {v: X * t * n, r: "Ce sont seulement les intérêts. Il faut ajouter le capital de départ."}, {v: X + n * t, r: "Chaque année, on gagne $" + e5(X * t) + "$ € d'intérêts."}],
       corr: `<p>$C_{${n}}=${e5(X)}+${n}\\times${e5(X * t)}=${nbTeX(v)}$ €.</p>`}); },
   () => { const [b, t, n] = choisir([[60, .04, 3], [100, .03, 5], [100, .03, 40], [150, .05, 6], [150, .05, 25], [50, .02, 10], [50, .02, 40], [90, .04, 5], [90, .04, 8]]), X = 2000, A = X + b * n, B = X * (1 + t) ** n;
     const bonne = B > A ? "B" : "A";
-    return { enonce: `${fr(X)}&nbsp;€ placés. Offre A&nbsp;: +${b}&nbsp;€ par an. Offre B&nbsp;: +${pc5(t)}&nbsp;% par an (intérêts laissés sur le compte). Après ${n} ans, laquelle donne le plus&nbsp;?`,
-      choix: [{t: `${bonne}`, ok: true}, {t: bonne === "A" ? "B" : "A", r: `A : $${e5(A)}$ € ; B : $${centimes(nbTeX(B))}$ €.`}, {t: "Égalité", r: `A : $${e5(A)}$ € ; B : $${centimes(nbTeX(B))}$ €.`}],
-      corr: `<p>A : $${e5(X)}+${n}\\times${b}=${e5(A)}$ €. B : $${e5(X)}\\times${nt(1 + t)}^{${n}}${centimes(egTeX(B))}$ €.</p>`,
+    return { enonce: `On place ${fr(X)}&nbsp;€. Avec l'offre A, on gagne ${b}&nbsp;€ par an. Avec l'offre B, on gagne ${pc5(t)}&nbsp;% par an (les intérêts restent sur le compte). Quelle offre rapporte le plus après ${n} ans&nbsp;?`,
+      choix: [{t: `${bonne}`, ok: true}, {t: bonne === "A" ? "B" : "A", r: `Avec A, on a $${e5(A)}$ €. Avec B, on a $${centimes(nbTeX(B))}$ €.`}, {t: "les deux rapportent la même somme", r: `Avec A, on a $${e5(A)}$ €. Avec B, on a $${centimes(nbTeX(B))}$ €.`}],
+      corr: `<p>Avec A, on a $${e5(X)}+${n}\\times${b}=${e5(A)}$ €. Avec B, on a $${e5(X)}\\times${nt(1 + t)}^{${n}}${centimes(egTeX(B))}$ €.</p>`,
       controle: () => Math.abs(A - B) < 1 ? ["presque égalité"] : [] }; },
   () => { const q = choisir([1.01, 1.02, 1.005]), b = choisir([10, 20, 30]);
-    return { enonce: `On pose $C_{n+1}=${nt(q)}\\,C_n-${b}$ avec $C_0=5\\,000$. La suite $(C_n)$ est&nbsp;:`, choix: [{t: "ni arithmétique, ni géométrique", ok: true}, {t: `géométrique de raison $${nt(q)}$`, r: `Le «&nbsp;$-${b}$&nbsp;» empêche les quotients d'être constants.`}, {t: `arithmétique de raison $-${b}$`, r: "Les intérêts changent chaque mois : les différences ne sont pas constantes."}],
-      corr: `<p>$C_1=${nbTeX(5000 * q - b)}$, $C_2=${nbTeX(q * (5000 * q - b) - b)}$ : différences et quotients ne sont pas constants. On étudie plutôt $C_n-L$.</p>` }; },
+    return { enonce: `On donne $C_{n+1}=${nt(q)}\\,C_n-${b}$ et $C_0=5\\,000$. La suite $(C_n)$ est&nbsp;:`, choix: [{t: "ni arithmétique, ni géométrique", ok: true}, {t: `géométrique de raison $${nt(q)}$`, r: `On multiplie, mais on soustrait aussi $${b}$. Les quotients ne sont donc pas toujours les mêmes.`}, {t: `arithmétique de raison $-${b}$`, r: "On multiplie aussi par un nombre. Les différences ne sont donc pas toujours les mêmes."}],
+      corr: `<p>$C_1=${nbTeX(5000 * q - b)}$, $C_2=${nbTeX(q * (5000 * q - b) - b)}$. Les différences ne sont pas toujours les mêmes, et les quotients non plus. Pour étudier cette suite, on utilise $C_n-L$, où $L$ est la valeur fixe.</p>` }; },
   () => { const t = choisir([.005, .01, .02, .025, .04]), L = choisir([500, 1000, 1500, 2000, 4000]), b = arrondi(L * t), q = arrondi(1 + t);
-    return qValeur({enonce: `On pose $C_{n+1}=${nt(q)}\\,C_n-${nt(b)}$. Quelle est la valeur fixe $L$, solution de $L=${nt(q)}L-${nt(b)}$&nbsp;?`, juste: L, calcul: b / (q - 1),
-      faux: [{v: b, r: `$${nt(t)}L=${nt(b)}$ : on divise par $${nt(t)}$.`}, {v: b * t, r: "On divise par $" + nt(t) + "$, on ne multiplie pas."}, {v: b / q, r: `On regroupe les $L$ : $${nt(q)}L-L=${nt(t)}L$.`}],
+    return qValeur({enonce: `On donne $C_{n+1}=${nt(q)}\\,C_n-${nt(b)}$. Quelle est la valeur fixe $L$, solution de $L=${nt(q)}L-${nt(b)}$&nbsp;?`, juste: L, calcul: b / (q - 1),
+      faux: [{v: b, r: `On obtient $${nt(t)}L=${nt(b)}$. Pour trouver $L$, il faut encore diviser par $${nt(t)}$.`}, {v: b * t, r: "Il faut diviser par $" + nt(t) + "$, pas multiplier."}, {v: b / q, r: `Il faut d'abord mettre tous les $L$ du même côté : $${nt(q)}L-L=${nt(t)}L$.`}],
       corr: `<p>$L=${nt(q)}L-${nt(b)}\\iff ${nt(b)}=${nt(t)}L\\iff L=\\frac{${nt(b)}}{${nt(t)}}=${e5(L)}$.</p>`}); },
   () => { const t = choisir([.01, .02]), L = choisir([1000, 2000]), b = arrondi(L * t), q = arrondi(1 + t), X = choisir([2500, 3000, 4000]), n = alea(6, 12), v = L + (X - L) * q ** n;
-    return qValeur({enonce: `On place ${fr(X)}&nbsp;€ à ${pc5(t)}&nbsp;% par mois et on retire ${fr(b)}&nbsp;€ chaque fin de mois, après les intérêts. On admet que $C_n=${e5(L)}+${e5(X - L)}\\times${nt(q)}^n$. Solde après ${n} mois&nbsp;?`, juste: v, calcul: (() => { let c = X; for (let k = 0; k < n; k++) c = q * c - b; return c; })(), unite: "&nbsp;€",
-      faux: [{v: X * q ** n - n * b, r: "On ne retire pas tous les retraits à la fin : l'argent retiré ne rapporte plus d'intérêts."}, {v: X * q ** n, r: "On a oublié les retraits."}, {v: L + X * q ** n, r: "C'est l'écart $C_0-L$ qui est multiplié."}],
+    return qValeur({enonce: `On place ${fr(X)}&nbsp;€ à ${pc5(t)}&nbsp;% par mois. À la fin de chaque mois, on ajoute les intérêts, puis on retire ${fr(b)}&nbsp;€. On a déjà trouvé la formule $C_n=${e5(L)}+${e5(X - L)}\\times${nt(q)}^n$. Quelle somme y a-t-il sur le compte après ${n} mois&nbsp;?`, juste: v, calcul: (() => { let c = X; for (let k = 0; k < n; k++) c = q * c - b; return c; })(), unite: "&nbsp;€",
+      faux: [{v: X * q ** n - n * b, r: "On ne peut pas soustraire tous les retraits à la fin, car l'argent déjà retiré ne rapporte plus d'intérêts."}, {v: X * q ** n, r: "Vous avez oublié les retraits."}, {v: L + X * q ** n, r: "Il faut multiplier la différence $C_0-L$, pas $C_0$."}],
       corr: `<p>$C_{${n}}=${e5(L)}+${e5(X - L)}\\times${nt(q)}^{${n}}${centimes(egTeX(v))}$ €.</p>`}); },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});

@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 5 · environ 13 minutes, plus les exercices et le QCM</div>
   <h1>Variance expliquée et R²</h1>
-  <p class="chapeau">Une droite de régression n'explique pas tout. Quelle part des différences explique-t-elle, et quelle part reste à expliquer ?</p>
+  <p class="chapeau">Les valeurs de $y$ ne sont pas toutes égales. Avec la droite de régression, on explique une partie de ces différences, mais pas tout. Sur cette page, vous apprenez à calculer la part expliquée.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Une phrase dans un rapport</h2>
-<p>Une chaîne de salons de coiffure veut comprendre pourquoi le chiffre d'affaires change d'un salon à l'autre. Elle relève le nombre de passants devant chaque vitrine. Le coefficient de corrélation vaut $r=0{,}7$. La directrice écrit : « Le passage explique 70 % de la variance du chiffre d'affaires. »</p>
+<h2>La phrase de la directrice</h2>
+<p>Une entreprise a plusieurs salons de coiffure. Le chiffre d'affaires n'est pas le même dans tous les salons. Pour comprendre pourquoi, on compte le nombre de passants devant chaque salon. Entre le nombre de passants et le chiffre d'affaires, on trouve $r=0{,}7$. La directrice écrit : « Le nombre de passants explique 70 % de la variance du chiffre d'affaires. »</p>
 <div class="qcm">
   <p class="question">A-t-elle raison ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="En effet, elle se trompe : la part expliquée est $r^2=0{,}7^2=0{,}49$, soit 49 %. Plus de la moitié de la variance vient d'autre chose."><span>non, il en explique moins</span></button>
-    <button type="button" data-v="non" data-r="$r$ mesure la force et le sens du lien. Ce n'est pas la part de variance expliquée."><span>oui, puisque $r=0{,}7$</span></button>
-    <button type="button" data-v="non" data-r="C'est le contraire : élever au carré un nombre entre 0 et 1 le diminue."><span>non, il en explique davantage</span></button>
+    <button type="button" data-v="ok" data-r="Oui, la directrice se trompe. La part expliquée est $r^2=0{,}7^2=0{,}49$, soit 49 %. Plus de la moitié de la variance vient d'autre chose."><span>non, il explique moins de 70 %</span></button>
+    <button type="button" data-v="non" data-r="$r$ mesure la force et le sens du lien. Ce n'est pas la part de variance expliquée."><span>oui, car $r=0{,}7$</span></button>
+    <button type="button" data-v="non" data-r="C'est le contraire : quand on met au carré un nombre entre 0 et 1, on trouve un nombre plus petit."><span>non, il explique plus de 70 %</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Couper la variance en deux</h2>
-<p>Voici cinq salons imaginaires. Réglez la <strong>pente</strong> de la droite, puis le <strong>bruit</strong> : l'effet de tout le reste (l'équipe, les tarifs, le quartier). La barre montre $\Var(y)$ et ses deux morceaux. Lequel change à chaque réglage ?</p>
+<h2>Partager la variance en deux</h2>
+<p>On imagine cinq salons. Avec les curseurs, changez la <strong>pente</strong> de la droite, puis le <strong>bruit</strong>. Le bruit est l'effet de tout le reste : l'équipe, les tarifs, le quartier… La barre montre $\Var(y)$, partagée en deux morceaux. Quel morceau change avec la pente ? Quel morceau change avec le bruit ?</p>
 <div class="scene">
 <svg class="graphe" id="g-n" role="img" aria-label="Cinq salons, droite de régression et résidus"></svg>
 <svg class="graphe" id="g-b" role="img" aria-label="Variance totale partagée entre variance expliquée et variance résiduelle"></svg>
@@ -457,45 +457,45 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-d">Bruit</label><input id="r-d" type="range" min="0" max="3" step="0.5" value="1"><b id="v-r-d"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Laissez le bruit à 1. La pente passe de 1 à 3. Que fait $R^2$ ?</p>
+  <p class="question">Laissez le bruit à 1 et changez la pente de 1 à 3. $R^2$ augmente-t-il ou diminue-t-il ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : la variance résiduelle reste à 2, mais la variance expliquée passe de 2 à 18. $R^2$ passe de 0,5 à 0,9."><span>il augmente, car le morceau expliqué grandit</span></button>
-    <button type="button" data-v="non" data-r="Les résidus sont bien les mêmes, mais ils pèsent moins dans une variance totale plus grande."><span>il ne change pas, car les résidus sont les mêmes</span></button>
-    <button type="button" data-v="non" data-r="$\Var(y)$ augmente, mais c'est le morceau expliqué qui grandit."><span>il diminue, car la variance de $y$ augmente</span></button>
+    <button type="button" data-v="non" data-r="C'est vrai, les résidus sont les mêmes. Mais la variance totale est plus grande, donc la part des résidus est plus petite."><span>il ne change pas, car les résidus sont les mêmes</span></button>
+    <button type="button" data-v="non" data-r="$\Var(y)$ augmente parce que le morceau expliqué est plus grand. La part expliquée est donc plus grande aussi."><span>il diminue, car la variance de $y$ augmente</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
 <p><strong>Deux morceaux.</strong> La <strong>variance expliquée</strong> $\Ve$ est la variance des valeurs ajustées $\hat y_i$. La <strong>variance résiduelle</strong> $\Vr$ est la moyenne des carrés des résidus $e_i$. Pour la droite de régression :</p>
 <div class="md">\Var(y)=\Ve+\Vr</div>
-<p><strong>Coefficient de détermination.</strong> C'est la part de la variance de $y$ expliquée par la droite. Il est compris entre 0 et 1.</p>
+<p><strong>Coefficient de détermination.</strong> $R^2$ est la part de la variance de $y$ expliquée par la droite. Il est toujours entre 0 et 1.</p>
 <div class="md">\begin{aligned}R^2&amp;=\frac{\Ve}{\Var(y)}\\&amp;=1-\frac{\Vr}{\Var(y)}=r^2\end{aligned}</div>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="5 et 4 (question 1)">
 <div class="num">3 · La méthode</div>
-<h2>Des résidus à R²</h2>
+<h2>Calculer R² à partir des résidus</h2>
 <div class="encadre">
 <ol>
-<li>Calculer les valeurs ajustées $\hat y_i=ax_i+b$, puis les résidus $e_i=y_i-\hat y_i$. Contrôle : leur somme est nulle.</li>
-<li>$\Vr$ : la <strong>moyenne</strong> des carrés des résidus.</li>
-<li>$\Var(y)$ : moyenne des carrés de $y$, moins carré de la moyenne. Puis $\Ve=\Var(y)-\Vr$.</li>
-<li>$R^2=\frac{\Ve}{\Var(y)}$. L'écrire en pourcentage, dans une phrase.</li>
-<li>Pour retrouver $r$ : $\sqrt{R^2}$ si la droite monte, $-\sqrt{R^2}$ si elle descend.</li>
+<li>Calculer les valeurs ajustées $\hat y_i=ax_i+b$, puis les résidus $e_i=y_i-\hat y_i$. Vérifier : la somme des résidus est égale à 0.</li>
+<li>Calculer $\Vr$ : c'est la <strong>moyenne</strong> des carrés des résidus.</li>
+<li>Calculer $\Var(y)$ : la moyenne des carrés de $y$, moins le carré de la moyenne. Puis calculer $\Ve=\Var(y)-\Vr$.</li>
+<li>Calculer $R^2=\frac{\Ve}{\Var(y)}$. Donner le résultat en pourcentage, dans une phrase.</li>
+<li>Pour retrouver $r$, prendre $\sqrt{R^2}$ si la droite monte, et $-\sqrt{R^2}$ si la droite descend.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les rayons d'un supermarché (guidé)</h3>
-<p>Un supermarché relève, pour cinq rayons, la longueur $x$ d'étagères, en mètres, et les ventes $y$ d'une journée, en centaines d'euros. La droite de régression est $y=4x+6$.</p>
+<p>Pour cinq rayons, un supermarché a noté la longueur $x$ des étagères, en mètres, et le montant $y$ des ventes d'une journée, en centaines d'euros. La droite de régression est $y=4x+6$.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="table-defile"><table class="loi"><tbody><tr><th>$x_i$</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>$y_i$</th><td>15</td><td>16</td><td>22</td><td>28</td><td>29</td></tr><tr><th>$\hat y_i$</th><td>14</td><td>18</td><td>22</td><td class="on">?</td><td>30</td></tr></tbody></table></div>
 <div class="qcm">
   <p class="question">Quel est le résidu du rayon de 5 mètres ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : la valeur ajustée est $4\times5+6=26$. Ce rayon vend 200 € de plus que prévu."><span>$28-26=2$</span></button>
-    <button type="button" data-v="non" data-r="Le résidu est observé <strong>moins</strong> prévu."><span>$26-28=-2$</span></button>
-    <button type="button" data-v="non" data-r="22 est la moyenne de $y$. On compare à la valeur ajustée, $4\times5+6=26$."><span>$28-22=6$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la valeur ajustée est $4\times5+6=26$. Les ventes de ce rayon sont plus élevées que prévu, de 200 €."><span>$28-26=2$</span></button>
+    <button type="button" data-v="non" data-r="La soustraction est à l'envers : c'est la valeur observée <strong>moins</strong> la valeur prévue."><span>$26-28=-2$</span></button>
+    <button type="button" data-v="non" data-r="22 est la moyenne de $y$. Il faut soustraire la valeur ajustée, $4\times5+6=26$."><span>$28-22=6$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -507,7 +507,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : c'est la moyenne des carrés des résidus."><span>$\frac{10}{5}=2$</span></button>
     <button type="button" data-v="non" data-r="10 est la somme. Il faut encore diviser par le nombre de rayons."><span>10</span></button>
-    <button type="button" data-v="non" data-r="La somme des résidus est toujours nulle. On élève au carré avant d'additionner."><span>$\frac{0}{5}=0$</span></button>
+    <button type="button" data-v="non" data-r="La somme des résidus est toujours égale à 0. Il faut mettre les résidus au carré avant de les additionner."><span>$\frac{0}{5}=0$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -520,33 +520,33 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Comment interpréter ce résultat ?</p>
+  <p class="question">Que veut dire ce résultat ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les 5,9 % restants viennent d'autres facteurs : le type de produits, les prix, l'emplacement."><span>la longueur du rayon explique 94,1 % de la variance des ventes</span></button>
-    <button type="button" data-v="non" data-r="$R^2$ ne compte pas les points. Ici, un seul rayon sur cinq est exactement sur la droite."><span>94,1 % des rayons sont exactement sur la droite de régression</span></button>
-    <button type="button" data-v="non" data-r="$R^2$ ne donne pas l'erreur d'une prévision. Il parle de la variance de tous les rayons."><span>chaque prévision de vente est juste à 94,1 %, donc fausse à 5,9 %</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Les 5,9 % qui restent viennent d'autre chose : le type de produits, les prix, l'emplacement…"><span>la longueur du rayon explique 94,1 % de la variance des ventes</span></button>
+    <button type="button" data-v="non" data-r="$R^2$ n'est pas un pourcentage de points. Ici, un seul rayon sur cinq est exactement sur la droite."><span>94,1 % des rayons sont exactement sur la droite de régression</span></button>
+    <button type="button" data-v="non" data-r="$R^2$ ne dit pas si une prévision est juste. Il parle de la variance des ventes pour tous les rayons ensemble."><span>chaque prévision de vente est juste à 94,1 %, donc fausse à 5,9 %</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>La droite $y=4x+6$ monte, donc $r$ est positif : $r=\sqrt{\frac{32}{34}}\approx0{,}970$.</p>
+<p>On peut aussi retrouver $r$. La droite $y=4x+6$ monte, donc $r$ est positif : $r=\sqrt{\frac{32}{34}}\approx0{,}970$.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Les antennes d'une association (à vous)</h3>
-<p>Une association relève, pour cinq antennes, la distance $x$ au centre-ville, en kilomètres, et le nombre $y$ de bénévoles. La droite de régression est $y=-2x+20$.</p>
+<p>Une association a cinq antennes (cinq bureaux dans la région). Pour chaque antenne, elle a noté la distance $x$ jusqu'au centre-ville, en kilomètres, et le nombre $y$ de bénévoles. La droite de régression est $y=-2x+20$.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>Distance $x_i$</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Bénévoles $y_i$</th><td>18</td><td>17</td><td>13</td><td>11</td><td>11</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="-1" data-ok="Exact : la droite prévoit $-2\times3+20=14$ bénévoles, donc $13-14=-1$." data-non="Calculez la valeur prévue pour $x=3$, puis faites observé moins prévu." data-aide="La valeur prévue est $-2\times3+20=14$.">
+<div class="saisie" data-reponse="-1" data-ok="Exact : le nombre prévu par la droite est $-2\times3+20=14$ bénévoles, donc le résidu est $13-14=-1$." data-non="Calculez la valeur prévue pour $x=3$, puis calculez la valeur observée moins la valeur prévue." data-aide="La valeur prévue est $-2\times3+20=14$.">
   <p class="question">Quel est le résidu de l'antenne située à 3 km ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Les cinq résidus sont 0, 1, −1, −1 et 1. Leur somme est bien nulle.</p>
+<p>Les cinq résidus sont 0, 1, −1, −1 et 1. Leur somme est bien égale à 0.</p>
 <div class="saisie" data-reponse="0.8" data-ok="Exact : $\frac{0+1+1+1+1}{5}=\frac{4}{5}=0{,}8$." data-non="C'est la moyenne des carrés des résidus : additionnez les carrés, puis divisez par 5." data-aide="La somme des carrés vaut 4.">
   <p class="question">Que vaut la variance résiduelle ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
@@ -577,24 +577,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Salaire $y$ selon l'ancienneté $x$ ; la droite est croissante et $R^2=0{,}81$</div>
+  <div class="titre">Copie A · Dans une entreprise, $x$ est l'ancienneté et $y$ est le salaire. La droite est croissante et $R^2=0{,}81$</div>
   <button type="button" class="ligne" data-r="Juste : c'est la définition de $R^2$.">L'ancienneté explique 81 % de la variance des salaires</button>
-  <button type="button" class="ligne" data-faux="$R^2$ ne compte pas des points. Il se peut même qu'aucun salarié ne soit exactement sur la droite.">81 % des salariés sont donc sur la droite</button>
+  <button type="button" class="ligne" data-faux="$R^2$ n'est pas un pourcentage de salariés. Il est même possible qu'aucun salarié ne soit exactement sur la droite.">81 % des salariés sont donc sur la droite</button>
   <button type="button" class="ligne" data-r="Juste : la droite est croissante, donc $r=+\sqrt{0{,}81}$.">Le coefficient de corrélation est $r=0{,}9$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Droite $y=-3x+50$, avec $\Var(y)=25$ et $\Vr=9$</div>
+  <div class="titre">Copie B · La droite est $y=-3x+50$, avec $\Var(y)=25$ et $\Vr=9$</div>
   <button type="button" class="ligne" data-r="Juste.">$\Ve=25-9=16$</button>
   <button type="button" class="ligne" data-r="Juste.">$R^2=\frac{16}{25}=0{,}64$</button>
-  <button type="button" class="ligne" data-faux="La pente est négative, donc $r$ aussi : $r=-\sqrt{0{,}64}=-0{,}8$.">$r=\sqrt{0{,}64}=0{,}8$</button>
+  <button type="button" class="ligne" data-faux="La pente est négative, donc $r$ est négatif aussi : $r=-\sqrt{0{,}64}=-0{,}8$.">$r=\sqrt{0{,}64}=0{,}8$</button>
   <button type="button" class="ligne" data-r="Juste : $1-0{,}64=0{,}36$.">36 % de la variance de $y$ n'est pas expliquée par la droite</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Une droite de régression laisse cinq résidus : 3, −1, −4, 1 et 1</div>
+  <div class="titre">Copie C · Pour une droite de régression, les cinq résidus sont 3, −1, −4, 1 et 1</div>
   <button type="button" class="ligne" data-faux="28 est la <strong>somme</strong> des carrés. La variance résiduelle est leur moyenne : $\frac{28}{5}=5{,}6$.">$\Vr=9+1+16+1+1=28$</button>
-  <button type="button" class="ligne" data-r="Juste : c'est toujours le cas pour une droite de régression.">La somme des résidus est nulle</button>
+  <button type="button" class="ligne" data-r="Juste : c'est toujours le cas pour une droite de régression.">La somme des résidus est égale à 0</button>
   <button type="button" class="ligne" data-r="Juste : son résidu, $-4$, est négatif.">Le troisième point est au-dessous de la droite</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -604,7 +604,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="5 et 4 (question 1)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>La droite de régression est donnée. Mesurez ce qu'elle explique, ou retrouvez $r$.</p>
+<p>La droite de régression est donnée. Calculez la part de variance expliquée, ou retrouvez $r$.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -614,16 +614,16 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="memo">
 <ol>
 <li>$\Var(y)=\Ve+\Vr$ : ce que la droite explique, plus ce qui reste.</li>
-<li>$\Vr$ est la moyenne des carrés des résidus. La somme des résidus est toujours nulle.</li>
-<li>$R^2=\frac{\Ve}{\Var(y)}=r^2$ est compris entre 0 et 1. Plus il est proche de 1, meilleur est l'ajustement.</li>
-<li>$R^2=0{,}81$ se lit : « $x$ explique 81 % de la variance de $y$ ». Il ne parle ni du nombre de points sur la droite, ni d'une cause.</li>
-<li>$r=\sqrt{R^2}$ ou $r=-\sqrt{R^2}$ : le signe est celui de la pente.</li>
+<li>$\Vr$ est la moyenne des carrés des résidus. La somme des résidus est toujours égale à 0.</li>
+<li>$R^2=\frac{\Ve}{\Var(y)}=r^2$ est toujours entre 0 et 1. Plus $R^2$ est proche de 1, plus les points sont proches de la droite.</li>
+<li>$R^2=0{,}81$ veut dire : « $x$ explique 81 % de la variance de $y$ ». Ce n'est pas un pourcentage de points sur la droite, et ce n'est pas la preuve d'une cause.</li>
+<li>$r=\sqrt{R^2}$ ou $r=-\sqrt{R^2}$ : $r$ a le même signe que la pente.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 3</b>Exercice 5, et la question 1 de l'exercice 4.</div>
   <div class="carte"><b>Dans le cours</b>Partie III.5.</div>
-  <div class="carte"><b>Notion suivante</b>Un $R^2$ très élevé peut tromper : un seul point isolé, ou une cause cachée, suffit.</div>
+  <div class="carte"><b>Notion suivante</b>Attention : même avec un $R^2$ très élevé, on peut se tromper. Il suffit d'un seul point isolé ou d'une cause cachée.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -758,7 +758,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -827,7 +827,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -912,7 +912,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1065,7 +1065,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1110,12 +1110,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1484,9 +1484,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1617,10 +1617,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2057,8 +2057,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2357,18 +2357,18 @@ const PAGE = "sb3n5";
     const y = X.map((x, i) => 30 + a * (x - 3) + d * P[i]), S = regr(X, y), res = moy(X.map((x, i) => (y[i] - S.a * x - S.b) ** 2)), expl = S.vy - res, e2 = expl > 1e-9 ? rond(expl, 6) : 0, r2 = rond(res, 6), R2 = e2 / S.vy;
     nuageD($("#g-n"), {x: X, y, xmin: 0, xmax: 6, ymin: 15, ymax: 45, pasX: 1, pasY: 10, nomX: "passants (centaines par heure)", nomY: "CA (milliers d'euros)", droite: [S.a, S.b], residus: true, hauteur: 260});
     barre(e2, r2);
-    $("#m-n").innerHTML = avecTypo(!S.vy ? "Tous les salons ont le même chiffre d'affaires : $\\Var(y)=0$. Il n'y a rien à expliquer, et $R^2$ n'est pas défini."
-      : `$R^2=\\frac{${p4(e2)}}{${p4(S.vy)}}${eg3(R2)}$ : le passage explique <strong>${pc(R2)}</strong> de la variance du chiffre d'affaires. ` + (!a ? "La droite est horizontale : connaître le passage n'aide pas à prévoir." : !d ? "Tous les points sont sur la droite." : a < 0 ? `La droite descend, donc $r=-\\sqrt{R^2}${eg3(-Math.sqrt(R2))}$. Avec la pente opposée, $R^2$ serait le même.` : `La droite monte, donc $r=\\sqrt{R^2}${eg3(Math.sqrt(R2))}$.`));
+    $("#m-n").innerHTML = avecTypo(!S.vy ? "Tous les salons ont le même chiffre d'affaires : $\\Var(y)=0$. Il n'y a aucune différence à expliquer, et on ne peut pas calculer $R^2$."
+      : `$R^2=\\frac{${p4(e2)}}{${p4(S.vy)}}${eg3(R2)}$ : le nombre de passants explique <strong>${pc(R2)}</strong> de la variance du chiffre d'affaires. ` + (!a ? "La droite est horizontale : le nombre de passants n'aide pas à prévoir le chiffre d'affaires." : !d ? "Tous les points sont sur la droite." : a < 0 ? `La droite descend, donc $r=-\\sqrt{R^2}${eg3(-Math.sqrt(R2))}$. Avec la même pente mais positive, $R^2$ serait le même.` : `La droite monte, donc $r=\\sqrt{R^2}${eg3(Math.sqrt(R2))}$.`));
   });
 })();
 
 /* ================= Générateur ================= */
 const VAR = [
-  {intro: "Une chaîne de restaurants relève, pour cinq établissements, le nombre $x$ de serveurs et le chiffre d'affaires $y$ d'une soirée, en centaines d'euros.", X: [2, 3, 4, 5, 6], A: [3, 4, 5], B: [10, 15], D: [1, 2], nx: "Le nombre de serveurs", ny: "du chiffre d'affaires"},
-  {intro: "Une imprimerie relève, pour cinq commandes, le nombre $x$ de pages, en milliers, et le temps de production $y$, en minutes.", X: [2, 4, 6, 8, 10], A: [3, 4], B: [12, 20], D: [2, 3, 4], nx: "Le nombre de pages", ny: "du temps de production"},
-  {intro: "Un cinéma relève, pour cinq dimanches, la température $x$, en degrés, et le nombre $y$ de spectateurs de la première séance.", X: [12, 16, 20, 24, 28], A: [-2, -3], B: [120, 130], D: [4, 5, 6], nx: "La température", ny: "du nombre de spectateurs"},
-  {intro: "Une mutuelle relève, pendant cinq semaines, le nombre $x$ de salariés absents et le nombre $y$ de dossiers traités.", X: [1, 2, 3, 4, 5], A: [-4, -6], B: [60, 75], D: [1, 2, 3], nx: "Le nombre d'absents", ny: "du nombre de dossiers traités"},
-  {intro: "Un hôtel relève, pour cinq salles de réunion, le nombre $x$ de places, en dizaines, et le prix $y$ de la journée, en dizaines d'euros.", X: [2, 4, 6, 8, 10], A: [4, 5], B: [10, 15], D: [3, 4, 5], nx: "Le nombre de places", ny: "du prix"}];
+  {intro: "Pour cinq restaurants, on a noté le nombre $x$ de serveurs et le chiffre d'affaires $y$ d'une soirée, en centaines d'euros.", X: [2, 3, 4, 5, 6], A: [3, 4, 5], B: [10, 15], D: [1, 2], nx: "Le nombre de serveurs", ny: "du chiffre d'affaires"},
+  {intro: "Pour cinq commandes, une imprimerie a noté le nombre $x$ de pages, en milliers, et le temps d'impression $y$, en minutes.", X: [2, 4, 6, 8, 10], A: [3, 4], B: [12, 20], D: [2, 3, 4], nx: "Le nombre de pages", ny: "du temps d'impression"},
+  {intro: "Pour cinq dimanches, un cinéma a noté la température $x$, en degrés, et le nombre $y$ de spectateurs de la première séance.", X: [12, 16, 20, 24, 28], A: [-2, -3], B: [120, 130], D: [4, 5, 6], nx: "La température", ny: "du nombre de spectateurs"},
+  {intro: "Pendant cinq semaines, une mutuelle a noté le nombre $x$ de salariés absents et le nombre $y$ de dossiers traités.", X: [1, 2, 3, 4, 5], A: [-4, -6], B: [60, 75], D: [1, 2, 3], nx: "Le nombre d'absents", ny: "du nombre de dossiers traités"},
+  {intro: "Un hôtel loue cinq salles de réunion. Pour chaque salle, on a noté le nombre $x$ de places, en dizaines, et le prix $y$ pour une journée, en dizaines d'euros.", X: [2, 4, 6, 8, 10], A: [4, 5], B: [10, 15], D: [3, 4, 5], nx: "Le nombre de places", ny: "du prix"}];
 const MOTIFS = [[1, -2, 0, 2, -1], [1, -1, -1, 1, 0], [0, 1, -1, -1, 1], [2, -1, -2, -1, 2], [1, -2, 1, 0, 0]]; // somme nulle et sans lien avec x : la droite est exactement ax+b
 function tirVar() { // R² entre 0,5 et 0,98
   for (;;) {
@@ -2381,33 +2381,33 @@ const listeE = L => L.map(v => fr(v)).join(" ; ");
 function tirPart() { // premier type : des résidus à R²
   const S = tirVar(), {T, e, res, expl, vy, R2} = S, Q = somme(e.map(v => v * v));
   return {consigne: `${T.intro}${tabL([["$x_i$", ...S.x], ["$y_i$", ...S.y]])}La droite de régression est $y=${affT(S.a, S.b)}$, et $\\Var(y)=${p4(vy)}$. Quelle part de la variance de $y$ cette droite explique-t-elle ?`, empile: true, depart: `\\hat y=${affT(S.a, S.b)}`, brut: {val: 100 * R2, calc: 100 * corr2(S.x, S.y) ** 2},
-    etapes: [pas("quels sont les cinq résidus ?", [listeE(e), "Oui : observé moins prévu, et leur somme est nulle."], `Pour chaque $x$, calculez la valeur ajustée, puis $y_i-\\hat y_i$. Par exemple, pour $x=${S.x[0]}$, la valeur ajustée est ${fr(S.a * S.x[0] + S.b)}.`, [[listeE(e.map(v => -v)), "Les signes sont inversés : c'est observé moins prévu."], [listeE(S.y.map(v => rond(v - S.my, 6))), "Ce sont les écarts à la moyenne. Il faut les écarts à la droite."]], `e_i:\\ ${e.map(v => p4(v)).join("\\,;\\ ")}`, "\\text{Résidus}"),
-      pas("que vaut la variance résiduelle ?", [`$\\frac{${p4(Q)}}{5}=${p4(res)}$`, "Oui : la moyenne des carrés des résidus."], "Élevez chaque résidu au carré, additionnez, puis divisez par 5.", [[`$${p4(Q)}$`, "C'est la somme des carrés : il reste à diviser par 5."], [`$\\frac{${p4(somme(e.map(Math.abs)))}}{5}=${p4(somme(e.map(Math.abs)) / 5)}$`, "Vous avez oublié d'élever les résidus au carré."]].filter(([c]) => c !== `$\\frac{${p4(Q)}}{5}=${p4(res)}$`), `\\Vr=${p4(res)}`, "\\text{Ce qui reste}"),
-      pas("que vaut la variance expliquée ?", [`$${p4(vy)}-${p4(res)}=${p4(expl)}$`, "Oui : le total, moins ce qui reste."], "La variance de $y$ est la somme de la variance expliquée et de la variance résiduelle.", [[`$${p4(vy)}+${p4(res)}=${p4(vy + res)}$`, "Une partie ne peut pas dépasser le total."], [`$\\frac{${p4(res)}}{${p4(vy)}}${eg3(res / vy)}$`, "C'est la <strong>part</strong> non expliquée."]], `\\Ve=${p4(expl)}`, "\\text{Ce qui est expliqué}")],
-    final: {question: "Quelle part de la variance de $y$ la droite explique-t-elle, au dixième près ?", options: choixP(100 * R2, [[100 * res / vy, "C'est la part <strong>non</strong> expliquée."], [100 * Math.sqrt(R2), "Vous avez donné $r$ (sans son signe), pas $R^2$."], [100 * expl / (vy + res), "On divise la variance expliquée par $\\Var(y)$."]], 1, " %")}, verif: `$R^2=\\frac{${p4(expl)}}{${p4(vy)}}${eg3(R2)}$. ${T.nx} explique ${pc(R2)} de la variance ${T.ny}.`};
+    etapes: [pas("quels sont les cinq résidus ?", [listeE(e), "Oui : c'est la valeur observée moins la valeur prévue. La somme des cinq résidus est égale à 0."], `Pour chaque $x$, calculez la valeur ajustée, puis $y_i-\\hat y_i$. Par exemple, pour $x=${S.x[0]}$, la valeur ajustée est ${fr(S.a * S.x[0] + S.b)}.`, [[listeE(e.map(v => -v)), "Les signes sont faux : c'est la valeur observée moins la valeur prévue."], [listeE(S.y.map(v => rond(v - S.my, 6))), "Vous avez calculé les écarts avec la moyenne. Il faut calculer les écarts avec la droite."]], `e_i:\\ ${e.map(v => p4(v)).join("\\,;\\ ")}`, "\\text{Résidus}"),
+      pas("que vaut la variance résiduelle ?", [`$\\frac{${p4(Q)}}{5}=${p4(res)}$`, "Oui : c'est la moyenne des carrés des résidus."], "Mettez chaque résidu au carré, additionnez les carrés, puis divisez par 5.", [[`$${p4(Q)}$`, "C'est la somme des carrés. Il faut encore la diviser par 5."], [`$\\frac{${p4(somme(e.map(Math.abs)))}}{5}=${p4(somme(e.map(Math.abs)) / 5)}$`, "Vous avez oublié de mettre les résidus au carré."]].filter(([c]) => c !== `$\\frac{${p4(Q)}}{5}=${p4(res)}$`), `\\Vr=${p4(res)}`, "\\text{Ce qui reste}"),
+      pas("que vaut la variance expliquée ?", [`$${p4(vy)}-${p4(res)}=${p4(expl)}$`, "Oui : on soustrait la variance résiduelle de la variance de $y$."], "La variance de $y$ est la somme de la variance expliquée et de la variance résiduelle.", [[`$${p4(vy)}+${p4(res)}=${p4(vy + res)}$`, "C'est impossible : la variance expliquée est une partie de $\\Var(y)$, donc elle est plus petite."], [`$\\frac{${p4(res)}}{${p4(vy)}}${eg3(res / vy)}$`, "C'est la part <strong>non</strong> expliquée. On cherche la variance expliquée."]], `\\Ve=${p4(expl)}`, "\\text{Ce qui est expliqué}")],
+    final: {question: "Quelle part de la variance de $y$ la droite explique-t-elle, au dixième près ?", options: choixP(100 * R2, [[100 * res / vy, "C'est la part <strong>non</strong> expliquée."], [100 * Math.sqrt(R2), "Vous avez donné $r$ (sans son signe), pas $R^2$."], [100 * expl / (vy + res), "Il faut diviser la variance expliquée par $\\Var(y)$, sans rien ajouter."]], 1, " %")}, verif: `$R^2=\\frac{${p4(expl)}}{${p4(vy)}}${eg3(R2)}$. ${T.nx} explique ${pc(R2)} de la variance ${T.ny}.`};
 }
 function tirR2() { // second type : retrouver r, avec son signe
   const S = tirVar(), {T, res, expl, vy, R2, a} = S, r = Math.sign(a) * Math.sqrt(R2), sens = a > 0 ? "positif" : "négatif", autre = a > 0 ? "négatif" : "positif";
-  return {consigne: `${T.intro} La droite de régression est $y=${affT(a, S.b)}$. On a $\\Var(y)=${p4(vy)}$ et $\\Vr=${p4(res)}$. Retrouvez $r$ au millième près.`, empile: true, depart: `y=${affT(a, S.b)}`, brut: {val: r, calc: corr2(S.x, S.y)},
-    etapes: [pas("comment calculer $R^2$ ?", [`$1-\\frac{${p4(res)}}{${p4(vy)}}${eg3(R2)}$`, "Oui : 1, moins la part non expliquée."], "La variance résiduelle est la partie que la droite n'explique pas.", [[`$\\frac{${p4(res)}}{${p4(vy)}}${eg3(res / vy)}$`, "C'est la part <strong>non</strong> expliquée."], [`$${p4(vy)}-${p4(res)}=${p4(expl)}$`, "C'est la variance expliquée. $R^2$ est une part, entre 0 et 1."]], `R^2${eg3(R2)}`, "\\text{Part expliquée}"),
-      pas("quel est le signe de $r$ ?", [`${sens}, comme la pente`, "Oui : $r$, la covariance et la pente ont toujours le même signe."], "Regardez si la droite monte ou descend.", [a > 0 ? [`${autre}, car $R^2$ est inférieur à 1`, "$R^2$ ne donne pas le signe. Il faut regarder la pente."] : [`${autre}, car $R^2$ est positif`, "$R^2$ est toujours positif. Il ne donne pas le signe de $r$."], ["on ne peut pas le savoir", "La droite est donnée : regardez sa pente."]], `r=${a > 0 ? "" : "-"}\\sqrt{R^2}`, "\\text{Signe}")],
-    final: {question: "Que vaut $r$ ?", options: choixP(r, [[-r, "Le signe de $r$ est celui de la pente."], [Math.sign(a) * R2, "Il manque la racine carrée."], [Math.sign(a) * R2 * R2, "Il faut prendre la racine carrée de $R^2$, pas son carré."]], 3)}, verif: `Le lien linéaire est ${a > 0 ? "croissant" : "décroissant"}${Math.abs(r) >= .9 ? " et très fort" : Math.abs(r) >= .8 ? " et fort" : ", mais les points restent assez dispersés"}. ${T.nx} explique ${pc(R2)} de la variance ${T.ny}.`};
+  return {consigne: `${T.intro} La droite de régression est $y=${affT(a, S.b)}$. On a $\\Var(y)=${p4(vy)}$ et $\\Vr=${p4(res)}$. Que vaut $r$, arrondi au millième ?`, empile: true, depart: `y=${affT(a, S.b)}`, brut: {val: r, calc: corr2(S.x, S.y)},
+    etapes: [pas("comment calculer $R^2$ ?", [`$1-\\frac{${p4(res)}}{${p4(vy)}}${eg3(R2)}$`, "Oui : on calcule 1 moins la part non expliquée."], "Calculez d'abord la part non expliquée : la variance résiduelle divisée par la variance de $y$.", [[`$\\frac{${p4(res)}}{${p4(vy)}}${eg3(res / vy)}$`, "C'est la part <strong>non</strong> expliquée."], [`$${p4(vy)}-${p4(res)}=${p4(expl)}$`, "C'est la variance expliquée. Il faut encore la diviser par $\\Var(y)$ pour trouver $R^2$."]], `R^2${eg3(R2)}`, "\\text{Part expliquée}"),
+      pas("quel est le signe de $r$ ?", [`${sens}, comme la pente`, "Oui : $r$, la covariance et la pente ont toujours le même signe."], "Regardez si la droite monte ou descend.", [a > 0 ? [`${autre}, car $R^2$ est plus petit que 1`, "$R^2$ ne donne pas le signe. Il faut regarder la pente."] : [`${autre}, car $R^2$ est positif`, "$R^2$ est toujours positif. Il ne donne pas le signe de $r$."], ["on ne peut pas le savoir", "On peut le savoir : regardez la pente de la droite."]], `r=${a > 0 ? "" : "-"}\\sqrt{R^2}`, "\\text{Signe}")],
+    final: {question: "Que vaut $r$ ?", options: choixP(r, [[-r, "$r$ a le même signe que la pente."], [Math.sign(a) * R2, "Vous avez oublié la racine carrée."], [Math.sign(a) * R2 * R2, "Il faut prendre la racine carrée de $R^2$, pas son carré."]], 3)}, verif: `Le lien linéaire est ${a > 0 ? "croissant" : "décroissant"}${Math.abs(r) >= .9 ? " et très fort" : Math.abs(r) >= .8 ? " et fort" : ", mais les points sont assez loin de la droite"}. ${T.nx} explique ${pc(R2)} de la variance ${T.ny}.`};
 }
 guide(() => Math.random() < .6 ? tirPart() : tirR2(), "l'exercice 5 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const r = choisir([.6, .7, .8, .85, -.6, -.7, -.75, -.8, -.9]); return qNum({enonce: `Entre deux variables $x$ et $y$, on a $r=${p4(r)}$. Quel pourcentage de la variance de $y$ la droite de régression explique-t-elle ?`, juste: 100 * r * r, calcul: 100 * Math.exp(2 * Math.log(Math.abs(r))), d: 2, unite: " %", faux: [[100 * Math.abs(r), "C'est $r$ sans son signe. Il faut l'élever au carré."], [100 * (1 - r * r), "C'est la part non expliquée."], [100 * Math.sqrt(Math.abs(r)), "Il faut le carré, pas la racine carrée."]], corr: `<p>$R^2=${r < 0 ? `(${p4(r)})` : p4(r)}^2=${p4(r * r)}$, soit ${pc(r * r, 2)}.</p>`}); },
-  () => { const vy = choisir([20, 40, 50, 80]), k = choisir([.1, .15, .2, .3, .35]), v = rond(vy * k, 4); return qNum({enonce: `On a $\\Var(y)=${vy}$ et $\\Vr=${p4(v)}$. Que vaut $R^2$ ?`, juste: 1 - k, calcul: (vy - v) / vy, d: 3, faux: [[k, "C'est la part <strong>non</strong> expliquée."], [vy - v, "C'est la variance expliquée. Il reste à diviser par $\\Var(y)$."], [Math.sqrt(1 - k), "C'est $r$ sans son signe, pas $R^2$."]], corr: `<p>$\\Ve=${vy}-${p4(v)}=${p4(vy - v)}$, donc $R^2=\\frac{${p4(vy - v)}}{${vy}}=${p4(1 - k)}$.</p>`}); },
-  () => { const k = choisir([1, 2, 3]), e = choisir(MOTIFS.slice(0, 4)).map(v => v * k + 0), Q = somme(e.map(v => v * v)), A = somme(e.map(Math.abs)); return qNum({enonce: `Une droite de régression laisse cinq résidus : ${listeE(e)}. Que vaut la variance résiduelle ?`, juste: Q / 5, calcul: varBis(e, [1, 1, 1, 1, 1]), d: 2, faux: [[Q, "C'est la somme des carrés : il reste à diviser par 5."], [0, "La somme des résidus est nulle, mais on additionne leurs <strong>carrés</strong>."], [A / 5 === Q / 5 ? Q / 4 : A / 5, A === Q ? "On divise par le nombre de résidus, 5." : "Il faut élever les résidus au carré."]], corr: `<p>$\\frac{${e.map(v => p4(v * v)).join("+")}}{5}=${p4(Q / 5)}$.</p>`}); },
-  () => { const [q, m] = choisir([[.64, .8], [.81, .9], [.49, .7], [.36, .6]]), a = choisir([-5, -3, -2, 2, 4]), b = alea(30, 60), s = Math.sign(a); return qNum({enonce: `La droite de régression est $y=${affT(a, b)}$, et $R^2=${p4(q)}$. Que vaut $r$ ?`, juste: s * m, calcul: s * Math.sqrt(q), d: 4, faux: [[-s * m, "Le signe de $r$ est celui de la pente."], [s * q, "Il faut prendre la racine carrée."], [s * rond(q * q, 4), "Il faut la racine carrée, pas le carré."]], corr: `<p>$\\sqrt{${p4(q)}}=${p4(m)}$. La pente est ${a > 0 ? "positive" : "négative"}, donc $r=${p4(s * m)}$.</p>`}); },
-  () => { const L = [alea(1, 4), -alea(1, 4), alea(1, 4), -alea(5, 8)], s = -somme(L); return qNum({enonce: `Une droite de régression laisse cinq résidus. Les quatre premiers sont ${listeE(L)}. Que vaut le cinquième ?`, juste: s, calcul: L.reduce((a, b) => a - b, 0), d: 0, faux: [[-s, "C'est la somme des quatre premiers. Le cinquième doit la compenser."], [0, "C'est la <strong>somme</strong> des cinq résidus qui vaut 0."], [somme(L.map(Math.abs)), "Gardez les signes pour additionner."]], corr: `<p>La somme des cinq résidus est nulle. Les quatre premiers totalisent $${p4(-s)}$, donc le cinquième vaut $${p4(s)}$.</p>`}); },
-  () => { const p = choisir([64, 72, 81, 90]), [x, z, y, u] = choisir([["la surface d'un logement", "au loyer", "des loyers", "logements"], ["l'âge d'une machine", "au coût de réparation", "des coûts de réparation", "machines"], ["la distance", "aux frais de livraison", "des frais de livraison", "livraisons"]]); return qTexte(`Une droite de régression relie ${x} $x$ ${z} $y$. On trouve $R^2=${p4(p / 100)}$. Quelle phrase est juste ?`, `${x} explique ${p} % de la variance ${y}`, [[`${p} % des ${u} sont exactement sur la droite`, "$R^2$ ne compte pas des points."], [`chaque prévision est juste à ${p} %`, "$R^2$ ne donne pas l'erreur d'une prévision."], [`${x} est la cause ${y} dans ${p} % des cas`, "$R^2$ ne prouve pas une cause."]], "<p>$R^2$ est la part de la variance de $y$ expliquée par la droite.</p>"); },
-  () => { const [r1, r2] = choisir([[-.9, .8], [-.85, .7], [-.8, .6], [-.95, .9]]), [q, x1, x2] = choisir([["les ventes d'un magasin", "le prix", "le nombre de vendeurs"], ["la durée d'un trajet", "la vitesse autorisée", "le trafic"], ["la satisfaction des clients", "le temps d'attente", "le nombre de services proposés"]]); return qTexte(`Pour prévoir ${q}, on teste deux variables : ${x1}, avec $r=${p4(r1)}$, et ${x2}, avec $r=${p4(r2)}$. Laquelle explique la plus grande part de la variance ?`, `${x1} : $R^2=${p4(r1 * r1)}$`, [[`${x2} : son coefficient $r$ est le plus grand`, "Un $r$ négatif peut être très fort. On compare les carrés."], [`${x2} : une variable avec $r<0$ n'explique rien`, "Un lien décroissant explique aussi la variance de $y$."], ["les deux autant : seul le signe de $r$ change", "Même sans le signe, les deux valeurs de $r$ sont différentes."]], `<p>$(${p4(r1)})^2=${p4(r1 * r1)}$ est plus grand que $${p4(r2)}^2=${p4(r2 * r2)}$.</p>`, () => r1 * r1 > r2 * r2 ? [] : ["comparaison fausse"]); },
+  () => { const r = choisir([.6, .7, .8, .85, -.6, -.7, -.75, -.8, -.9]); return qNum({enonce: `Entre deux variables $x$ et $y$, on a $r=${p4(r)}$. Quel pourcentage de la variance de $y$ la droite de régression explique-t-elle ?`, juste: 100 * r * r, calcul: 100 * Math.exp(2 * Math.log(Math.abs(r))), d: 2, unite: " %", faux: [[100 * Math.abs(r), "C'est $r$ sans son signe. Il faut encore mettre ce nombre au carré."], [100 * (1 - r * r), "C'est la part non expliquée."], [100 * Math.sqrt(Math.abs(r)), "Il faut mettre $r$ au carré, pas prendre la racine carrée."]], corr: `<p>$R^2=${r < 0 ? `(${p4(r)})` : p4(r)}^2=${p4(r * r)}$, soit ${pc(r * r, 2)}.</p>`}); },
+  () => { const vy = choisir([20, 40, 50, 80]), k = choisir([.1, .15, .2, .3, .35]), v = rond(vy * k, 4); return qNum({enonce: `On a $\\Var(y)=${vy}$ et $\\Vr=${p4(v)}$. Que vaut $R^2$ ?`, juste: 1 - k, calcul: (vy - v) / vy, d: 3, faux: [[k, "C'est la part <strong>non</strong> expliquée."], [vy - v, "C'est la variance expliquée. Il faut encore la diviser par $\\Var(y)$."], [Math.sqrt(1 - k), "C'est $r$ sans son signe, pas $R^2$."]], corr: `<p>$\\Ve=${vy}-${p4(v)}=${p4(vy - v)}$, donc $R^2=\\frac{${p4(vy - v)}}{${vy}}=${p4(1 - k)}$.</p>`}); },
+  () => { const k = choisir([1, 2, 3]), e = choisir(MOTIFS.slice(0, 4)).map(v => v * k + 0), Q = somme(e.map(v => v * v)), A = somme(e.map(Math.abs)); return qNum({enonce: `Pour une droite de régression, les cinq résidus sont ${listeE(e)}. Que vaut la variance résiduelle ?`, juste: Q / 5, calcul: varBis(e, [1, 1, 1, 1, 1]), d: 2, faux: [[Q, "C'est la somme des carrés. Il faut encore la diviser par 5."], [0, "La somme des résidus est égale à 0. Mais ici, il faut additionner leurs <strong>carrés</strong>."], [A / 5 === Q / 5 ? Q / 4 : A / 5, A === Q ? "Il faut diviser par 5, le nombre de résidus." : "Il faut mettre les résidus au carré."]], corr: `<p>$\\frac{${e.map(v => p4(v * v)).join("+")}}{5}=${p4(Q / 5)}$.</p>`}); },
+  () => { const [q, m] = choisir([[.64, .8], [.81, .9], [.49, .7], [.36, .6]]), a = choisir([-5, -3, -2, 2, 4]), b = alea(30, 60), s = Math.sign(a); return qNum({enonce: `La droite de régression est $y=${affT(a, b)}$, et $R^2=${p4(q)}$. Que vaut $r$ ?`, juste: s * m, calcul: s * Math.sqrt(q), d: 4, faux: [[-s * m, "$r$ a le même signe que la pente."], [s * q, "Il faut prendre la racine carrée."], [s * rond(q * q, 4), "Il faut prendre la racine carrée de $R^2$, pas son carré."]], corr: `<p>$\\sqrt{${p4(q)}}=${p4(m)}$. La pente est ${a > 0 ? "positive" : "négative"}, donc $r=${p4(s * m)}$.</p>`}); },
+  () => { const L = [alea(1, 4), -alea(1, 4), alea(1, 4), -alea(5, 8)], s = -somme(L); return qNum({enonce: `Pour une droite de régression, on a cinq résidus. Les quatre premiers sont ${listeE(L)}. Que vaut le cinquième ?`, juste: s, calcul: L.reduce((a, b) => a - b, 0), d: 0, faux: [[-s, "C'est la somme des quatre premiers. Avec le cinquième, la somme doit être égale à 0."], [0, "C'est la <strong>somme</strong> des cinq résidus qui vaut 0."], [somme(L.map(Math.abs)), "N'oubliez pas les signes quand vous additionnez."]], corr: `<p>La somme des cinq résidus est égale à 0. La somme des quatre premiers est $${p4(-s)}$, donc le cinquième vaut $${p4(s)}$.</p>`}); },
+  () => { const p = choisir([64, 72, 81, 90]), [x, z, y, u] = choisir([["la surface d'un logement", "le loyer", "des loyers", "logements"], ["l'âge d'une machine", "le coût de réparation", "des coûts de réparation", "machines"], ["la distance", "les frais de livraison", "des frais de livraison", "livraisons"]]); return qTexte(`On étudie le lien entre ${x} $x$ et ${z} $y$. Avec la droite de régression, on trouve $R^2=${p4(p / 100)}$. Quelle phrase est juste ?`, `${x} explique ${p} % de la variance ${y}`, [[`${p} % des ${u} sont exactement sur la droite`, "$R^2$ n'est pas un pourcentage de points."], [`chaque prévision est juste à ${p} %`, "$R^2$ ne dit pas si une prévision est juste."], [`${x} est la cause ${y} dans ${p} % des cas`, "$R^2$ ne prouve pas une cause."]], "<p>$R^2$ est la part de la variance de $y$ expliquée par la droite.</p>"); },
+  () => { const [r1, r2] = choisir([[-.9, .8], [-.85, .7], [-.8, .6], [-.95, .9]]), [q, x1, x2] = choisir([["les ventes d'un magasin", "le prix", "le nombre de vendeurs"], ["la durée d'un trajet", "la vitesse autorisée", "le trafic"], ["la satisfaction des clients", "le temps d'attente", "le nombre de services proposés"]]); return qTexte(`Pour prévoir ${q}, on essaie deux variables : ${x1} ($r=${p4(r1)}$) et ${x2} ($r=${p4(r2)}$). Quelle variable explique la plus grande part de la variance ?`, `${x1} : $R^2=${p4(r1 * r1)}$`, [[`${x2} : son coefficient $r$ est le plus grand`, "Il faut comparer les carrés. Avec un $r$ négatif, le lien peut être très fort."], [`${x2} : une variable avec $r<0$ n'explique rien`, "Si $r$ est négatif, le lien est décroissant. La variable explique quand même une part de la variance."], ["c'est pareil : seul le signe de $r$ est différent", "Même sans le signe, les deux valeurs de $r$ sont différentes."]], `<p>$(${p4(r1)})^2=${p4(r1 * r1)}$ est plus grand que $${p4(r2)}^2=${p4(r2 * r2)}$.</p>`, () => r1 * r1 > r2 * r2 ? [] : ["comparaison fausse"]); },
   () => choisir([
-    () => { const p = choisir([60, 70, 75]); return qTexte(`Le nombre d'heures travaillées explique ${p} % de la variance des salaires d'une équipe. D'où viennent les ${100 - p} % restants ?`, "d'autres facteurs, comme le poste ou l'ancienneté", [["d'erreurs de calcul dans la droite de régression", "La droite peut être juste et laisser des résidus."], [`des ${100 - p} % de salariés qui ne travaillent pas assez`, "$R^2$ ne compte pas des personnes."], ["de rien : la droite de régression est donc inutile", `Expliquer ${p} % de la variance est déjà utile.`]], "<p>Les résidus contiennent l'effet de tout ce que $x$ ne mesure pas.</p>"); },
-    () => qTexte("On exprime $y$ en euros au lieu de milliers d'euros. Que devient $R^2$ ?", "il ne change pas", [["il est multiplié par 1000", "C'est l'effet sur la pente et sur la covariance."], ["il est multiplié par $1000^2$", "C'est l'effet sur les variances. Mais $R^2$ est un quotient de deux variances."], ["il est divisé par 1000", "$R^2$ n'a pas d'unité."]], "<p>$\\Ve$ et $\\Var(y)$ sont multipliées par le même nombre : leur quotient ne change pas.</p>"),
-    () => qTexte("Une droite de régression a $R^2=0$. Que peut-on dire ?", "elle est horizontale : elle n'aide pas à prévoir", [["tous les points sont sur la droite", "Ce serait $R^2=1$."], ["la droite est verticale et monte très vite", "Une droite de régression n'est jamais verticale."], ["$x$ et $y$ n'ont aucun lien d'aucune sorte", "Il n'y a pas de lien <strong>linéaire</strong>. Un lien en forme de courbe reste possible."]], "<p>$R^2=0$ donne $r=0$, donc une pente nulle : la droite prévoit toujours $\\bar y$.</p>"),
+    () => { const p = choisir([60, 70, 75]); return qTexte(`Le nombre d'heures travaillées explique ${p} % de la variance des salaires d'une équipe. D'où viennent les ${100 - p} % qui restent ?`, "d'autre chose, comme le poste ou l'ancienneté", [["d'erreurs de calcul dans la droite de régression", "Il n'y a pas d'erreur. Même avec la bonne droite, il y a des résidus."], [`des ${100 - p} % de salariés qui ne travaillent pas assez`, "$R^2$ n'est pas un pourcentage de personnes."], ["de rien : la droite de régression est donc inutile", `La droite est utile : elle explique déjà ${p} % de la variance.`]], "<p>Les résidus viennent de tout ce qui a un effet sur $y$, sauf $x$.</p>"); },
+    () => qTexte("On écrit $y$ en euros au lieu de milliers d'euros. $R^2$ change-t-il ?", "il ne change pas", [["il est multiplié par 1000", "C'est la pente et la covariance qui sont multipliées par 1000, pas $R^2$."], ["il est multiplié par $1000^2$", "Ce sont les variances qui sont multipliées par $1000^2$. Mais pour $R^2$, on divise une variance par une autre."], ["il est divisé par 1000", "$R^2$ n'a pas d'unité."]], "<p>$\\Ve$ et $\\Var(y)$ sont multipliées par le même nombre : quand on les divise, le résultat ne change pas.</p>"),
+    () => qTexte("Pour une droite de régression, on trouve $R^2=0$. Que peut-on dire de cette droite ?", "elle est horizontale : elle n'aide pas à prévoir", [["tous les points sont sur la droite", "Dans ce cas, on aurait $R^2=1$."], ["la droite est verticale et monte très vite", "Une droite de régression n'est jamais verticale."], ["$x$ et $y$ n'ont aucun lien d'aucune sorte", "Il n'y a pas de lien <strong>linéaire</strong>. Mais il peut y avoir un lien en forme de courbe."]], "<p>Si $R^2=0$, alors $r=0$ et la pente est égale à 0. Avec cette droite, la valeur prévue est toujours $\\bar y$.</p>"),
   ])(),
 ]);
 

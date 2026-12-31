@@ -428,19 +428,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 6 · Notion 1 · environ 15 minutes, plus les exercices et le QCM</div>
   <h1>Hypothèses, décision et valeur p</h1>
-  <p class="chapeau">Un échantillon ne donne presque jamais la valeur habituelle. Un test sert à décider si l'écart est trop grand pour venir du seul hasard, en connaissant le risque de se tromper.</p>
+  <p class="chapeau">Avec un échantillon, on ne trouve presque jamais exactement la valeur habituelle. Il y a un écart. Cet écart est-il dû au hasard, ou quelque chose a-t-il vraiment changé ? Un test aide à décider, et on connaît le risque de se tromper.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Une assurance moins chère</h2>
-<p>Chez un voyagiste, 40 % des clients prennent l'assurance annulation. Le voyagiste baisse le prix de cette assurance. Sur 400 clients tirés au hasard, 174 la prennent maintenant, soit 43,5 %.</p>
+<h2>L'assurance est moins chère : se vend-elle mieux ?</h2>
+<p>Dans une agence de voyages, 40 % des clients prennent l'assurance annulation. L'agence baisse le prix de cette assurance. Ensuite, elle tire 400 clients au hasard. Parmi eux, 174 ont pris l'assurance, soit 43,5 %.</p>
 <div class="qcm">
-  <p class="question">Peut-on déjà conclure que le nouveau prix attire plus de clients ?</p>
+  <p class="question">Peut-on déjà conclure que plus de clients prennent l'assurance avec le nouveau prix ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui. Même si rien n'a changé, environ 8 échantillons sur 100 donnent 174 clients ou plus."><span>non : le hasard du tirage peut expliquer cet écart</span></button>
-    <button type="button" data-v="non" data-r="43,5 % est la part dans l'échantillon. Avec 400 autres clients, on aurait trouvé une autre valeur, peut-être moins de 40 %."><span>oui : 43,5 % est plus grand que 40 %</span></button>
-    <button type="button" data-v="non" data-r="Un échantillon tiré au hasard donne une information. Il faut seulement tenir compte de sa marge d'erreur."><span>non : il faut interroger tous les clients du voyagiste</span></button>
+    <button type="button" data-v="non" data-r="43,5 % est la proportion dans l'échantillon. Avec 400 autres clients, on aurait trouvé une autre valeur, peut-être moins de 40 %."><span>oui : 43,5 % est plus grand que 40 %</span></button>
+    <button type="button" data-v="non" data-r="Un échantillon tiré au hasard donne déjà une information. Mais il ne faut pas oublier la marge d'erreur."><span>non : il faut interroger tous les clients de l'agence</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,8 +448,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Un écart trop grand pour le hasard ?</h2>
-<p>On suppose que rien n'a changé. On mesure alors l'écart entre l'échantillon et cette supposition, en nombre d'erreurs-types : c'est la <strong>statistique de test</strong>, notée $\zobs$. Pour le voyagiste, elle vaut environ 1,4. Déplacez-la, puis changez la question et le seuil.</p>
+<h2>L'écart est-il trop grand pour être dû au hasard ?</h2>
+<p>On suppose que rien n'a changé. Puis on calcule l'écart entre l'échantillon et la valeur habituelle, en nombre d'erreurs-types. Ce nombre s'appelle la <strong>statistique de test</strong>. On le note $\zobs$. Pour l'agence de voyages, $\zobs$ est environ égal à 1,4. Avec le curseur, changez $\zobs$. Changez aussi la question et le seuil.</p>
 <div class="scene">
 <div class="puces" id="p-s"><button type="button">a augmenté ?</button><button type="button">a diminué ?</button><button type="button">a changé ?</button></div>
 <div class="puces" id="p-al"><button type="button">seuil 5 %</button><button type="button">seuil 1 %</button></div>
@@ -461,32 +461,32 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-z">Statistique</label><input id="r-z" type="range" min="-3.2" max="3.2" step="0.05" value="1.4"><b id="v-r-z"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">La statistique est exactement égale à la valeur critique, au bord de la zone de rejet. Que vaut alors la valeur p ?</p>
+  <p class="question">La statistique est exactement au bord de la zone de rejet : elle est égale à la valeur critique. Dans ce cas, quelle est la valeur p ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : l'aire jaune est alors égale à l'aire rouge. C'est pour cela que les deux méthodes donnent toujours la même décision."><span>le seuil $\alpha$</span></button>
-    <button type="button" data-v="non" data-r="L'aire jaune n'est jamais nulle : un écart encore plus grand reste possible."><span>0, car on est au bord</span></button>
-    <button type="button" data-v="non" data-r="0,5 correspond à une statistique nulle, dans un test à droite ou à gauche."><span>0,5, la moitié de l'aire</span></button>
+    <button type="button" data-v="non" data-r="L'aire jaune n'est jamais égale à 0, car un écart encore plus grand est toujours possible."><span>0, car on est au bord</span></button>
+    <button type="button" data-v="non" data-r="La valeur p est 0,5 quand la statistique est égale à 0, dans un test à droite ou à gauche."><span>0,5, la moitié de l'aire</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
 <p><strong>Hypothèse nulle $H_0$.</strong> La situation de référence : « rien n'a changé ». On l'écrit avec le signe « = ».</p>
-<p><strong>Hypothèse alternative $H_1$.</strong> Ce que l'on cherche à montrer. On l'écrit avec le signe « &gt; », « &lt; » ou « ≠ ».</p>
-<p><strong>Seuil $\alpha$.</strong> La probabilité, choisie à l'avance, de rejeter $H_0$ alors qu'elle est vraie. Souvent $\alpha=5\,\%$.</p>
-<p><strong>Valeur p.</strong> La probabilité, si $H_0$ est vraie, d'obtenir un écart au moins aussi grand que celui observé, dans le sens de $H_1$. On rejette $H_0$ quand la valeur p est inférieure ou égale à $\alpha$.</p>
+<p><strong>Hypothèse alternative $H_1$.</strong> C'est ce que l'on cherche à montrer. On l'écrit avec le signe « &gt; », « &lt; » ou « ≠ ».</p>
+<p><strong>Seuil $\alpha$.</strong> C'est la probabilité de rejeter $H_0$ alors que $H_0$ est vraie. On choisit ce seuil avant de faire le test. Souvent, on prend $\alpha=5\,\%$.</p>
+<p><strong>Valeur p.</strong> On suppose que $H_0$ est vraie. La valeur p est la probabilité de trouver un écart au moins aussi grand que l'écart observé, dans le sens de $H_1$. On rejette $H_0$ quand la valeur p est inférieure ou égale à $\alpha$.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="1 et 2">
 <div class="num">3 · La méthode</div>
-<h2>De la question à la décision</h2>
+<h2>Les étapes d'un test</h2>
 <div class="encadre">
 <ol>
-<li>Nommer le paramètre : une proportion $p$ ou une moyenne $\mu$, et dans quelle population.</li>
-<li>Écrire $H_0$ avec le signe « = » et la valeur de référence. Écrire $H_1$ : son sens vient de la question, jamais des données.</li>
+<li>Dire quel est le paramètre : une proportion $p$ ou une moyenne $\mu$ ? Dans quelle population ?</li>
+<li>Écrire $H_0$ avec le signe « = » et la valeur de référence. Écrire $H_1$ avec « &gt; », « &lt; » ou « ≠ ». Pour choisir ce signe, on lit la question. On ne regarde jamais les données.</li>
 <li>Choisir le seuil $\alpha$ avant de regarder les résultats.</li>
-<li>Décider : comparer $\zobs$ à la valeur critique, ou la valeur p à $\alpha$.</li>
-<li>Conclure dans les termes de l'énoncé.</li>
+<li>Décider : comparer $\zobs$ avec la valeur critique, ou comparer la valeur p avec $\alpha$.</li>
+<li>Conclure par une phrase, avec les mots de l'énoncé.</li>
 </ol>
 </div>
 <p>Valeurs critiques de la loi normale :</p>
@@ -495,47 +495,47 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <tr><th>a diminué ? (à gauche)</th><td>$p&lt;p_0$</td><td>−1,645</td><td>−2,326</td></tr>
 <tr><th>a changé ? (bilatéral)</th><td>$p\neq p_0$</td><td>±1,960</td><td>±2,576</td></tr>
 </tbody></table></div>
-<p>On rejette $H_0$ si $\zobs$ atteint la valeur critique ou va plus loin.</p>
-<p><strong>Deux questions sans $p$ ni $\mu$.</strong> « Ces deux variables sont-elles liées ? » : test du khi-deux d'indépendance, avec $H_0$ : « les variables sont indépendantes ». « La répartition est-elle celle annoncée ? » : test du khi-deux de conformité, avec $H_0$ : « les proportions sont celles annoncées ».</p>
+<p>On rejette $H_0$ si $\zobs$ est égal à la valeur critique, ou s'il est encore plus loin de 0, du même côté.</p>
+<p><strong>Pour deux questions, il n'y a ni $p$ ni $\mu$.</strong> « Y a-t-il un lien entre ces deux variables ? » On fait un test du khi-deux d'indépendance. $H_0$ est : « les variables sont indépendantes ». « La répartition est-elle la même que la répartition annoncée ? » On fait un test du khi-deux de conformité. $H_0$ est : « les proportions sont celles annoncées ».</p>
 <div data-phi></div>
 <h3>Exemple 1 · Les paniers abandonnés (guidé)</h3>
-<p>Sur un site marchand, 70 % des paniers sont abandonnés avant le paiement. Le site essaie une nouvelle page de paiement, plus chère. Il l'adoptera si un test, au seuil de 5 %, montre que la part d'abandons a diminué.</p>
+<p>Sur un site de vente en ligne, 70 % des paniers sont abandonnés : le client part avant de payer. Le site essaie une nouvelle page de paiement, mais cette page coûte plus cher. Le site fait un test au seuil de 5 %. Il garde la nouvelle page si le test montre que la proportion de paniers abandonnés a diminué.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
-  <p class="question">$p$ est la part de paniers abandonnés avec la nouvelle page. Quelles hypothèses faut-il écrire ?</p>
+  <p class="question">On note $p$ la proportion de paniers abandonnés avec la nouvelle page. Quelles hypothèses faut-il écrire ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : $H_0$ dit « rien n'a changé », $H_1$ dit ce que le site cherche à montrer."><span>$H_0:p=0{,}70$ contre $H_1:p&lt;0{,}70$</span></button>
-    <button type="button" data-v="non" data-r="Les rôles sont échangés. L'égalité est toujours dans $H_0$."><span>$H_0:p&lt;0{,}70$ contre $H_1:p=0{,}70$</span></button>
-    <button type="button" data-v="non" data-r="La question a un sens : la part a-t-elle <strong>diminué</strong> ?"><span>$H_0:p=0{,}70$ contre $H_1:p\neq0{,}70$</span></button>
+    <button type="button" data-v="non" data-r="Les deux hypothèses sont inversées. Le signe « = » est toujours dans $H_0$."><span>$H_0:p&lt;0{,}70$ contre $H_1:p=0{,}70$</span></button>
+    <button type="button" data-v="non" data-r="L'énoncé dit si on cherche plus ou moins : la proportion a-t-elle <strong>diminué</strong> ?"><span>$H_0:p=0{,}70$ contre $H_1:p\neq0{,}70$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>L'échantillon donne $\zobs=-1{,}75$. Le signe moins indique que la part observée est au-dessous de 70 %.</p>
+<p>Avec l'échantillon, on trouve $\zobs=-1{,}75$. Il y a un signe moins, car la proportion observée est plus petite que 70 %.</p>
 <div class="qcm">
-  <p class="question">Que décide-t-on au seuil de 5 % ?</p>
+  <p class="question">Quelle est la décision au seuil de 5 % ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : la statistique est dans la zone de rejet, à gauche. Le site adopte la nouvelle page."><span>on rejette $H_0$, car $-1{,}75\leq-1{,}645$</span></button>
-    <button type="button" data-v="non" data-r="Le test est à gauche : on compare à $-1{,}645$. Et $-1{,}75$ est plus loin de 0 que $-1{,}645$."><span>on ne rejette pas $H_0$, car $-1{,}75&lt;1{,}645$</span></button>
-    <button type="button" data-v="non" data-r="$1{,}960$ sert au test bilatéral. Ici, les 5 % sont tous à gauche."><span>on ne rejette pas $H_0$, car $1{,}75&lt;1{,}960$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la statistique est dans la zone de rejet, à gauche. Le site garde la nouvelle page."><span>on rejette $H_0$, car $-1{,}75\leq-1{,}645$</span></button>
+    <button type="button" data-v="non" data-r="Le test est à gauche : il faut comparer avec $-1{,}645$, pas avec $1{,}645$. Et $-1{,}75$ est plus petit que $-1{,}645$."><span>on ne rejette pas $H_0$, car $-1{,}75&lt;1{,}645$</span></button>
+    <button type="button" data-v="non" data-r="$1{,}960$ est la valeur critique d'un test bilatéral. Ici, les 5 % sont tous à gauche."><span>on ne rejette pas $H_0$, car $1{,}75&lt;1{,}960$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>La valeur p.</strong> Le test est à gauche : c'est l'aire à gauche de $-1{,}75$. La courbe est symétrique, donc cette aire est aussi celle à droite de $1{,}75$. On lit $\Phi(1{,}75)$ dans la table.</p>
+<p><strong>La valeur p.</strong> Le test est à gauche, donc la valeur p est l'aire à gauche de $-1{,}75$. La courbe est symétrique : cette aire est égale à l'aire à droite de $1{,}75$. On lit $\Phi(1{,}75)$ dans la table.</p>
 <div class="md">\begin{gathered}\P(Z\leq-1{,}75)=1-\Phi(1{,}75)\\=1-0{,}9599=0{,}0401\end{gathered}</div>
-<p>$0{,}0401\leq0{,}05$ : on rejette $H_0$. C'est bien la même décision.</p>
+<p>Comme $0{,}0401\leq0{,}05$, on rejette $H_0$. C'est la même décision qu'avec la valeur critique.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Et si le site avait choisi un seuil de 1 % ?</p>
+  <p class="question">Quelle est la décision avec un seuil de 1 % ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui. On retrouve la décision avec la valeur critique : $-1{,}75>-2{,}326$."><span>on ne rejette pas $H_0$, car $0{,}0401>0{,}01$</span></button>
-    <button type="button" data-v="non" data-r="Un seuil plus faible demande un écart plus grand. Ici, la valeur p dépasse 0,01."><span>on rejette $H_0$, car $0{,}0401$ est petit</span></button>
-    <button type="button" data-v="non" data-r="La valeur p ne dépend pas du seuil. On la compare seulement à un autre nombre."><span>il faut recalculer la valeur p</span></button>
+    <button type="button" data-v="non" data-r="Il faut comparer avec le seuil. Ici, la valeur p est plus grande que 0,01, donc on ne rejette pas $H_0$."><span>on rejette $H_0$, car $0{,}0401$ est petit</span></button>
+    <button type="button" data-v="non" data-r="La valeur p ne change pas quand on change le seuil. Il faut seulement comparer la valeur p avec 0,01."><span>il faut recalculer la valeur p</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -546,13 +546,13 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <tr><th>On rejette $H_0$</th><td class="on">erreur de type I</td><td>bonne décision</td></tr>
 <tr><th>On ne rejette pas $H_0$</th><td>bonne décision</td><td class="on">erreur de type II</td></tr>
 </tbody></table></div>
-<p>Le risque d'erreur de type I est $\alpha$. Le risque d'erreur de type II est noté $\beta$. Avec le même échantillon, baisser $\alpha$ fait augmenter $\beta$.</p>
+<p>Le risque d'erreur de type I est $\alpha$. On note $\beta$ le risque d'erreur de type II. Avec le même échantillon, si on choisit un $\alpha$ plus petit, $\beta$ augmente.</p>
 <div class="qcm">
-  <p class="question">Pour le site, que serait une erreur de type I ?</p>
+  <p class="question">Pour le site, quelle situation est une erreur de type I ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on rejette $H_0$ à tort. Conséquence : une dépense inutile."><span>payer la nouvelle page alors qu'elle ne change rien</span></button>
-    <button type="button" data-v="non" data-r="C'est l'erreur de type II : ne pas rejeter $H_0$ alors qu'elle est fausse. Conséquence : des ventes perdues."><span>renoncer à la nouvelle page alors qu'elle est efficace</span></button>
-    <button type="button" data-v="non" data-r="Ici, le site rejette $H_0$ et la baisse est réelle : c'est une bonne décision."><span>payer la nouvelle page, qui réduit bien les abandons</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on rejette $H_0$ alors que $H_0$ est vraie. Le site paie la nouvelle page pour rien."><span>payer la nouvelle page alors qu'elle ne change rien</span></button>
+    <button type="button" data-v="non" data-r="C'est l'erreur de type II : on ne rejette pas $H_0$ alors que $H_0$ est fausse. Le site perd des ventes."><span>ne pas garder la nouvelle page alors qu'elle est efficace</span></button>
+    <button type="button" data-v="non" data-r="Ici, le site rejette $H_0$, et il y a vraiment moins de paniers abandonnés. C'est une bonne décision."><span>payer la nouvelle page, et avoir vraiment moins d'abandons</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -560,25 +560,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Le paiement par mois (à vous)</h3>
-<p>L'an dernier, 45 % des adhérents d'une mutuelle payaient chaque mois. La mutuelle veut savoir si cette part a changé. Un échantillon donne $\zobs=2{,}10$. Le seuil est de 5 %.</p>
+<p>L'an dernier, dans une mutuelle, 45 % des adhérents payaient chaque mois (les autres payaient une fois par an). La mutuelle veut savoir si cette proportion a changé. Avec un échantillon, on trouve $\zobs=2{,}10$. Le seuil est de 5 %.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="0.45" data-ok="Exact : $H_0:p=0{,}45$ contre $H_1:p\neq0{,}45$. La question ne donne pas de sens : le test est bilatéral." data-non="$H_0$ dit que rien n'a changé. Écrivez la proportion en nombre décimal." data-aide="La référence est 45 %, soit $\frac{45}{100}$.">
+<div class="saisie" data-reponse="0.45" data-ok="Exact : $H_0:p=0{,}45$ contre $H_1:p\neq0{,}45$. La question ne dit pas si la proportion a augmenté ou diminué : le test est bilatéral." data-non="$H_0$ dit que rien n'a changé. Écrivez la proportion en nombre décimal." data-aide="La référence est 45 %, soit $\frac{45}{100}$.">
   <p class="question">Complétez $H_0:p=\dots$ avec un nombre décimal.</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="1.96" data-ok="Exact : $|2{,}10|\geq1{,}960$, donc on rejette $H_0$." data-non="Le test est bilatéral. Relisez la troisième ligne du tableau des valeurs critiques." data-aide="Bilatéral, seuil de 5 % : on laisse 2,5 % de chaque côté.">
+<div class="saisie" data-reponse="1.96" data-ok="Exact : $|2{,}10|\geq1{,}960$, donc on rejette $H_0$." data-non="Le test est bilatéral. Regardez la troisième ligne du tableau des valeurs critiques." data-aide="Le test est bilatéral et le seuil est de 5 %. Il y a donc 2,5 % de chaque côté.">
   <p class="question">À quelle valeur critique faut-il comparer $|\zobs|$ ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.0358" data-ok="Exact : $2\times(1-0{,}9821)=0{,}0358$. Elle est inférieure à $0{,}05$ : on rejette $H_0$." data-non="Le test est bilatéral : il faut compter les deux côtés." data-aide="Aire à droite de $2{,}10$ : $1-0{,}9821=0{,}0179$. Multipliez par 2.">
-  <p class="question">La table donne $\Phi(2{,}10)=0{,}9821$. Que vaut la valeur p ? (4 décimales)</p>
+<div class="saisie" data-reponse="0.0358" data-ok="Exact : $2\times(1-0{,}9821)=0{,}0358$. La valeur p est inférieure à $0{,}05$, donc on rejette $H_0$." data-non="Le test est bilatéral : il faut compter les deux côtés." data-aide="L'aire à droite de $2{,}10$ est $1-0{,}9821=0{,}0179$. Multipliez cette aire par 2.">
+  <p class="question">La table donne $\Phi(2{,}10)=0{,}9821$. Quelle est la valeur p ? (4 décimales)</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -587,9 +587,9 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Quelle phrase conclut correctement ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : une phrase dans les termes de l'énoncé, avec le seuil."><span>au seuil de 5 %, les données montrent que la part des paiements par mois a changé</span></button>
-    <button type="button" data-v="non" data-r="Quand rien ne change, le hasard donne un écart au moins aussi grand dans 3,58 % des échantillons. Le doute est faible, pas nul."><span>il est certain que la part des paiements par mois n'est plus de 45 %</span></button>
-    <button type="button" data-v="non" data-r="La valeur p suppose déjà que $H_0$ est vraie. Elle ne dit pas si $H_0$ est probable."><span>il y a 3,58 % de chances que la part soit restée égale à 45 %</span></button>
+    <button type="button" data-v="ok" data-r="Oui : c'est une phrase avec les mots de l'énoncé, et elle donne le seuil."><span>au seuil de 5 %, on conclut que la proportion de paiements par mois a changé</span></button>
+    <button type="button" data-v="non" data-r="On n'est pas certain. Même si rien n'a changé, on trouve un écart au moins aussi grand dans 3,58 % des échantillons."><span>il est certain que la proportion de paiements par mois n'est plus de 45 %</span></button>
+    <button type="button" data-v="non" data-r="Pour calculer la valeur p, on suppose déjà que $H_0$ est vraie. La valeur p ne donne donc pas la probabilité de $H_0$."><span>il y a 3,58 % de chances que la proportion soit encore égale à 45 %</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -604,25 +604,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · « La note moyenne des clients, 7,2 l'an dernier, a-t-elle augmenté ? » Dans l'échantillon, $\bar x=7{,}5$</div>
+  <div class="titre">Copie A · « L'an dernier, la note moyenne donnée par les clients était de 7,2. A-t-elle augmenté cette année ? » Dans l'échantillon, on trouve $\bar x=7{,}5$</div>
   <button type="button" class="ligne" data-r="Juste : le paramètre concerne toute la population.">$\mu$ est la note moyenne de tous les clients cette année</button>
-  <button type="button" class="ligne" data-faux="$\bar x$ est déjà connu : c'est $7{,}5$. Une hypothèse porte sur la population : $H_0:\mu=7{,}2$.">$H_0:\bar x=7{,}2$</button>
-  <button type="button" class="ligne" data-r="Juste : la question demande une hausse.">$H_1:\mu>7{,}2$</button>
+  <button type="button" class="ligne" data-faux="On connaît déjà $\bar x$ : c'est $7{,}5$. Une hypothèse parle toujours de la population. Il faut écrire $H_0:\mu=7{,}2$.">$H_0:\bar x=7{,}2$</button>
+  <button type="button" class="ligne" data-r="Juste : on demande si la note a augmenté.">$H_1:\mu>7{,}2$</button>
   <button type="button" class="ligne" data-r="Juste : le signe est $>$ dans $H_1$.">Le test est unilatéral à droite</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · $H_0:p=0{,}60$ contre $H_1:p\neq0{,}60$ ; $\zobs=1{,}20$ ; seuil de 5 % ; $\Phi(1{,}20)=0{,}8849$</div>
+  <div class="titre">Copie B · On teste $H_0:p=0{,}60$ contre $H_1:p\neq0{,}60$ au seuil de 5 %. On trouve $\zobs=1{,}20$. La table donne $\Phi(1{,}20)=0{,}8849$</div>
   <button type="button" class="ligne" data-r="Juste.">$|1{,}20|&lt;1{,}960$ : on ne rejette pas $H_0$</button>
-  <button type="button" class="ligne" data-r="Juste : le test est bilatéral, on compte les deux côtés.">Valeur p : $2\times(1-0{,}8849)=0{,}2302$</button>
-  <button type="button" class="ligne" data-faux="Ne pas rejeter n'est pas prouver. D'autres valeurs, comme $0{,}61$, sont aussi compatibles avec les données.">Les données prouvent donc que $p=0{,}60$</button>
+  <button type="button" class="ligne" data-r="Juste : le test est bilatéral, donc on compte les deux côtés.">La valeur p est $2\times(1-0{,}8849)=0{,}2302$</button>
+  <button type="button" class="ligne" data-faux="On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie. D'autres valeurs sont aussi possibles avec ces données, par exemple $0{,}61$.">Les données prouvent donc que $p=0{,}60$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Test unilatéral à droite ; valeur p de 0,03 ; seuil de 5 %</div>
-  <button type="button" class="ligne" data-faux="La valeur p est calculée <strong>en supposant</strong> $H_0$ vraie. Elle dit que, dans ce cas, 3 % des échantillons donnent un écart au moins aussi grand.">$H_0$ a 3 % de chances d'être vraie</button>
+  <div class="titre">Copie C · On fait un test unilatéral à droite au seuil de 5 %. La valeur p est 0,03</div>
+  <button type="button" class="ligne" data-faux="Pour calculer la valeur p, on <strong>suppose</strong> que $H_0$ est vraie. Dans ce cas, on trouve un écart au moins aussi grand dans 3 % des échantillons.">$H_0$ a 3 % de chances d'être vraie</button>
   <button type="button" class="ligne" data-r="Juste.">$0{,}03\leq0{,}05$ : on rejette $H_0$</button>
-  <button type="button" class="ligne" data-r="Juste : $0{,}03>0{,}01$.">Au seuil de 1 %, on n'aurait pas rejeté $H_0$</button>
+  <button type="button" class="ligne" data-r="Juste : $0{,}03>0{,}01$.">Au seuil de 1 %, on ne rejette pas $H_0$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -631,7 +631,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="1 et 2">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Deux sortes d'exercices : écrire les hypothèses, ou lire une décision et ses risques. Dites d'abord ce que l'on cherche à montrer.</p>
+<p>Il y a deux types d'exercices : écrire les hypothèses d'un test, ou trouver la décision et l'erreur possible. Cherchez d'abord ce que l'on veut montrer.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -640,17 +640,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>$H_0$ s'écrit avec le signe « = ». $H_1$ traduit la question. Les deux portent sur $p$ ou $\mu$, jamais sur l'échantillon.</li>
-<li>On rejette $H_0$ si la statistique atteint la valeur critique, ou si la valeur p est inférieure ou égale à $\alpha$. Les deux méthodes donnent la même décision.</li>
+<li>On écrit $H_0$ avec le signe « = ». On écrit $H_1$ à partir de la question. Les deux hypothèses parlent de $p$ ou $\mu$, jamais de l'échantillon.</li>
+<li>On rejette $H_0$ si la statistique est dans la zone de rejet, ou si la valeur p est inférieure ou égale à $\alpha$. Les deux méthodes donnent la même décision.</li>
 <li>La valeur p n'est pas la probabilité que $H_0$ soit vraie.</li>
-<li>Type I : rejeter $H_0$ alors qu'elle est vraie. Type II : ne pas la rejeter alors qu'elle est fausse.</li>
-<li>On écrit « on ne rejette pas $H_0$ » : ne pas rejeter n'est pas prouver.</li>
+<li>Erreur de type I : on rejette $H_0$ alors que $H_0$ est vraie. Erreur de type II : on ne rejette pas $H_0$ alors que $H_0$ est fausse.</li>
+<li>On écrit « on ne rejette pas $H_0$ ». Cela ne prouve pas que $H_0$ est vraie.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 6</b>Exercices 1 et 2.</div>
   <div class="carte"><b>Dans le cours</b>Partie VII.1, et la remarque sur la valeur p dans la partie VII.2.</div>
-  <div class="carte"><b>Notion suivante</b>D'où vient $\zobs$ ? Calculez-la vous-même pour tester une proportion.</div>
+  <div class="carte"><b>Notion suivante</b>Comment calculer $\zobs$ pour tester une proportion ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -785,7 +785,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -854,7 +854,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -939,7 +939,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1092,7 +1092,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1137,12 +1137,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1511,9 +1511,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1644,10 +1644,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2084,8 +2084,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2380,30 +2380,30 @@ const cmpZ = (z, c, s) => compTeX(z, c, s).replace("|-", "|{-}"), vpT =(z, s) =>
       G.entre(phiD, () => 0, Math.min(x, 4 * e), Math.max(x, 4 * e), {couleur: "var(--pg)", opacite: .5}); G.segment(x, 0, x, .34, {couleur: "var(--pg)", epaisseur: 2}); G.texte(x, .34, fr(x, 3), {couleur: "var(--pg)", ancre: (int ? -e : e) > 0 ? "start" : "end", dx: (int ? -e : e) * 5, dy: 5}).setAttribute("style", HALO); G.texte(4 * e, .13, "rejet", {couleur: "var(--pg)", ancre: e > 0 ? "end" : "start"}).setAttribute("style", HALO); });
     const R = rejetS($("#g-vp"), {obs: z, nomObs: "z", hauteur: 200, aire: s === "d" ? [[z, 4]] : s === "g" ? [[-4, z]] : [[u, 4], [-4, -u]]}), t = p < .001 ? "moins de 0,1 %" : pc(p);
     R.texte(z > 0 ? -4 : 4, .36, `p${NBSP}: ` + t.replace(/ %/, NBSP + "%"), {couleur: "var(--inc)", ancre: z > 0 ? "start" : "end"}).setAttribute("style", HALO);
-    $("#m-z").innerHTML = avecTypo(`Statistique : $${cmpZ(z, c, s)}$. Elle est <strong>${r ? "dans" : "hors de"}</strong> la zone de rejet. Valeur p : ${t}, ${p <= al ? "inférieure" : "supérieure"} à ${pc(al)}. ${r ? `Avec les deux méthodes, <strong>on rejette $H_0$</strong>.` : `Avec les deux méthodes, <strong>on ne rejette pas $H_0$</strong>.`}`);
+    $("#m-z").innerHTML = avecTypo(`On compare la statistique et la valeur critique : $${cmpZ(z, c, s)}$. La statistique ${r ? "<strong>est dans</strong>" : "<strong>n'est pas dans</strong>"} la zone de rejet. La valeur p (${t}) est ${p <= al ? "inférieure" : "supérieure"} à ${pc(al)}. ${r ? `Avec les deux méthodes, <strong>on rejette $H_0$</strong>.` : `Avec les deux méthodes, <strong>on ne rejette pas $H_0$</strong>.`}`);
   });
 })();
 
 /* ================= Générateur ================= */
 const Maj = t => t[0].toUpperCase() + t.slice(1);
 // Avant / après : [grandeur, paramètre, références, unité]. Annonce : [qui annonce, qui en doute, grandeur, paramètre, références, unité].
-const AVANT = [["la part des commandes livrées en point relais", "p", [25, 30, 45], " %"], ["la part des dossiers rendus en retard", "p", [12, 15, 18], " %"], ["la durée moyenne d'un appel", "\\mu", [4, 6, 7], " minutes"], ["la dépense moyenne par table", "\\mu", [42, 56, 64], " €"], ["la consommation moyenne d'un camion", "\\mu", [28, 31, 34], " litres aux 100 km"]];
-const ANNONCE = [["Un fabricant", "Un laboratoire","la durée de vie moyenne de ses batteries", "\\mu", [18, 24, 36], " mois"], ["Une plateforme", "Un journaliste","la part des livreurs satisfaits", "p", [70, 80, 85], " %"], ["Un fournisseur", "Un contrôleur","la masse moyenne de ses sacs", "\\mu", [10, 20, 25], " kg"], ["Une régie publicitaire", "Un institut d'études","la part des lecteurs abonnés", "p", [55, 60, 65], " %"]];
-const LIEN = [["Une mutuelle se demande si la formule choisie dépend de la situation familiale.", "la formule choisie et la situation familiale", "es"], ["Une agence de voyages se demande si la destination dépend du mode de réservation.", "la destination et le mode de réservation", "s"], ["Un éditeur se demande si le format acheté, papier ou numérique, dépend du genre du livre.", "le format acheté et le genre du livre", "s"]];
-const REPART = [["Un standard a 5 lignes téléphoniques. Il veut savoir si les appels se répartissent également entre elles.", "chaque ligne reçoit la même proportion d'appels, $\\frac15$"], ["Un fournisseur annonce 50 % de stylos bleus, 30 % de noirs et 20 % de rouges. Un client vérifie cette répartition.", "les proportions sont 50 %, 30 % et 20 %"], ["Une mairie a 4 guichets. Elle veut savoir si les usagers se répartissent également entre eux.", "chaque guichet reçoit la même proportion d'usagers, $\\frac14$"]];
-const FIN = {d: ["a augmenté", "que c'est plus"], g: ["a diminué", "que c'est moins"], b: ["a changé", ""]};
+const AVANT = [["la proportion de commandes livrées en point relais", "p", [25, 30, 45], " %"], ["la proportion de dossiers rendus en retard", "p", [12, 15, 18], " %"], ["la durée moyenne d'un appel", "\\mu", [4, 6, 7], " minutes"], ["la dépense moyenne par table", "\\mu", [42, 56, 64], " €"], ["la consommation moyenne d'un camion", "\\mu", [28, 31, 34], " litres aux 100 km"]];
+const ANNONCE = [["Un fabricant", "Un laboratoire","la durée de vie moyenne de ses batteries", "\\mu", [18, 24, 36], " mois"], ["Une plateforme", "Un journaliste","la proportion de livreurs satisfaits", "p", [70, 80, 85], " %"], ["Un fournisseur", "Un contrôleur","la masse moyenne d'un sac", "\\mu", [10, 20, 25], " kg"], ["Un journal", "Un institut d'études","la proportion de lecteurs abonnés", "p", [55, 60, 65], " %"]];
+const LIEN = [["Une mutuelle propose plusieurs formules. Elle veut savoir si la formule choisie dépend de la situation familiale.", "la formule choisie et la situation familiale", "es"], ["Une agence de voyages veut savoir si la destination choisie dépend du mode de réservation (en ligne ou en agence).", "la destination et le mode de réservation", "s"], ["Un éditeur vend des livres papier et des livres numériques. Il veut savoir si le format acheté dépend du genre du livre.", "le format acheté et le genre du livre", "s"]];
+const REPART = [["Un service client a 5 lignes téléphoniques. Il veut savoir si chaque ligne reçoit autant d'appels que les autres.", "chaque ligne reçoit la même proportion d'appels, $\\frac15$"], ["Un fournisseur vend des lots de stylos. Il annonce 50 % de stylos bleus, 30 % de stylos noirs et 20 % de stylos rouges. Un client veut vérifier cette répartition.", "les proportions sont 50 %, 30 % et 20 %"], ["Une mairie a 4 guichets. Elle veut savoir si chaque guichet reçoit autant d'usagers que les autres.", "chaque guichet reçoit la même proportion d'usagers, $\\frac14$"]];
+const FIN = {d: ["a augmenté", "que c'est plus que cela"], g: ["a diminué", "que c'est moins que cela"], b: ["a changé", ""]};
 function question() { // question de gestion → {t, par, x, s}
   const s = choisir(["d", "g", "b"]);
   if (Math.random() < .5) { const [nom, par, V, u] = choisir(AVANT), v = choisir(V); return {t: `L'an dernier, ${nom} était de ${v}${u}. On veut savoir si elle ${FIN[s][0]}.`, par, x: par === "p" ? v / 100 : v, s}; }
   const [qui, doute, nom, par, V, u] = choisir(ANNONCE), v = choisir(V);
-  return {t: `${qui} annonce que ${nom} est de ${v}${u}. ${doute} ${s === "b" ? "vérifie cette annonce, sans idée sur le sens de l'écart" : "pense " + FIN[s][1]}.`, par, x: par === "p" ? v / 100 : v, s};
+  return {t: `${qui} annonce que ${nom} est de ${v}${u}. ${doute} ${s === "b" ? "veut savoir si c'est vrai" : "pense " + FIN[s][1]}.`, par, x: par === "p" ? v / 100 : v, s};
 }
 const DEC = [
-  {t: "Une banque se demande si la part de virements refusés par erreur, 3 % d'habitude, a augmenté. Si le test le montre, elle change de logiciel.", p: .03, s: "d", I: "changer de logiciel alors que la part n'a pas augmenté", II: "garder le logiciel alors que les refus sont plus fréquents"},
-  {t: "Dans un centre de formation, 20 % des candidats échouent. Le centre essaie une nouvelle préparation. Il la généralise si le test montre une baisse des échecs.", p: .2, s: "g", I: "généraliser une préparation qui ne change rien", II: "abandonner une préparation efficace"},
-  {t: "Une papeterie se demande si la part de clients professionnels, 35 % l'an dernier, a changé. Si le test le montre, elle modifie ses horaires.", p: .35, s: "b", I: "modifier les horaires alors que la clientèle est la même", II: "garder les horaires alors que la clientèle a changé"},
-  {t: "Une assurance se demande si la part de dossiers incomplets, 12 % d'habitude, a augmenté. Si le test le montre, elle refait son formulaire.", p: .12, s: "d", I: "refaire le formulaire alors qu'il ne pose pas plus de problèmes", II: "garder un formulaire qui pose plus de problèmes"},
-  {t: "Un musée se demande si la part de visiteurs qui achètent à la boutique, 40 % d'habitude, a diminué. Si le test le montre, il réaménage la boutique.", p: .4, s: "g", I: "réaménager la boutique alors que les achats n'ont pas baissé", II: "ne rien changer alors que les achats ont baissé"}];
+  {t: "D'habitude, une banque refuse 3 % des virements par erreur. Elle fait un test pour savoir si cette proportion a augmenté. Si oui, elle change de logiciel.", p: .03, s: "d", I: "changer de logiciel alors que la proportion n'a pas augmenté", II: "garder le logiciel alors qu'il y a plus de refus"},
+  {t: "Dans un centre de formation, 20 % des candidats échouent. Le centre essaie une nouvelle préparation. Il fait un test pour savoir si la proportion d'échecs a diminué. Si oui, il propose cette préparation à tous les candidats.", p: .2, s: "g", I: "proposer à tous une préparation qui ne change rien", II: "ne pas garder une préparation efficace"},
+  {t: "L'an dernier, 35 % des clients d'une papeterie étaient des professionnels. La papeterie fait un test pour savoir si cette proportion a changé. Si oui, elle change ses horaires.", p: .35, s: "b", I: "changer les horaires alors que la proportion est la même", II: "garder les horaires alors que la proportion a changé"},
+  {t: "D'habitude, une assurance reçoit 12 % de dossiers incomplets. Elle fait un test pour savoir si cette proportion a augmenté. Si oui, elle refait son formulaire.", p: .12, s: "d", I: "refaire le formulaire alors qu'il ne pose pas plus de problèmes", II: "garder un formulaire qui pose plus de problèmes"},
+  {t: "D'habitude, 40 % des visiteurs d'un musée achètent quelque chose à la boutique. Le musée fait un test pour savoir si cette proportion a diminué. Si oui, il refait la boutique.", p: .4, s: "g", I: "refaire la boutique alors que la proportion n'a pas diminué", II: "ne rien changer alors que la proportion a diminué"}];
 function tirDec() { for (;;) { const D = choisir(DEC), {s} = D, al = choisir([.05, .05, .01]), u = alea(95, 285) / 100, z = (s === "g" ? -1 : s === "d" ? 1 : choisir([-1, 1])) * u, c = critN(al, s), p = vpT(z, s); if (Math.abs(u - c) > .025 && Math.abs(p - al) > .0015) return {...D, z, u, al, A: Math.round(100 * al), c, vp: p, rej: rejette(z, c, s), pv: pvN(z, s)}; } }
 const ecrVp = (u, s) => s === "b" ? `2\\times(1-${p4(PhiT(u))})=${p4(vpT(u, s))}` : `1-${p4(PhiT(u))}=${p4(vpT(u, s))}`;
 function tirerH() {
@@ -2411,43 +2411,43 @@ function tirerH() {
   if (h < .15 || h > .85) { // khi-deux
     const lien = h < .15, [t, d, ac] = choisir(lien ? LIEN : REPART), bon = lien ? "i" : "c", H0 = lien ? `${d} sont indépendant${ac}` : d, autre = lien ? "c" : "i";
     return {consigne: `${t} Écrivez les hypothèses et donnez le type de test.`, empile: true, depart: "H_0\\text{ ?}\\qquad H_1\\text{ ?}", brut: {val: lien ? 1 : 2, calc: /dépend/.test(t) ? 1 : 2, texte: true},
-      etapes: [pas("sur quoi porte la question ?", lien ? ["le lien entre deux variables", "Oui : l'une dépend-elle de l'autre ?"] : ["la répartition entre plusieurs catégories", "Oui : on compare toute une répartition à une autre."], lien ? "Cherchez combien de variables sont citées." : "Combien de proportions faut-il comparer en même temps ?", [["une seule proportion $p$", lien ? "Aucune proportion de référence n'est donnée." : "Il y a plusieurs catégories, donc plusieurs proportions."], ["une moyenne $\\mu$", "Aucune moyenne n'est citée : on compte des personnes ou des objets par catégorie."], lien ? ["la répartition d'une seule variable", "Deux variables sont citées."] : ["le lien entre deux variables", "Une seule variable est citée."]], lien ? "\\text{Deux variables}" : "\\text{Une répartition}", "\\text{Question}"),
-        pas("quelle est l'hypothèse nulle $H_0$ ?", [H0, "Oui : c'est la situation de référence."], "$H_0$ est la situation de référence, sans effet particulier.", lien ? [[`${d} sont lié${ac}`, "C'est ce que l'on cherche à montrer : c'est $H_1$."], [`${d} ont la même moyenne`, "Ces variables sont qualitatives : elles n'ont pas de moyenne."]] : [["au moins une proportion est différente", "C'est ce que l'on cherche à montrer : c'est $H_1$."], ["les proportions sont celles de l'échantillon", "L'échantillon est connu. L'hypothèse porte sur la population."]], lien ? "H_0:\\text{ indépendance}" : "H_0:\\text{ répartition de référence}", "\\text{Référence}"),
-        pas("quelle est l'hypothèse alternative $H_1$ ?", lien ? ["les deux variables sont liées", "Oui."] : ["au moins une proportion est différente", "Oui : une seule différence suffit."], "C'est le contraire de $H_0$.", lien ? [["l'une des variables est la cause de l'autre", "Un test montre un lien, pas une cause."], ["les deux variables ont des effectifs différents", "On ne compare pas des effectifs, mais des répartitions."]] : [["toutes les proportions sont différentes", "Il suffit qu'une proportion change pour que $H_0$ soit fausse."], ["les catégories sont liées", "Une seule variable est étudiée : on ne parle pas de lien."]], lien ? "H_1:\\text{ lien}" : "H_1:\\text{ autre répartition}", "\\text{Alternative}")],
-      final: {question: "Quel est le type de test ?", options: [bon, autre, "b"].map(k => ({choix: TYPES[k], v: k === bon ? "ok" : "non", r: k === bon ? "Oui." : k === "b" ? "Un test bilatéral porte sur une seule proportion ou une seule moyenne." : lien ? "La conformité compare une seule variable à une répartition annoncée." : "L'indépendance concerne deux variables."}))}, verif: lien ? "Le calcul de ce test est l'objet de la notion 4." : "Le calcul de ce test est l'objet de la notion 5."};
+      etapes: [pas("sur quoi porte la question ?", lien ? ["le lien entre deux variables", "Oui : on veut savoir si une variable dépend de l'autre."] : ["la répartition entre plusieurs catégories", "Oui : on compare deux répartitions entières."], lien ? "Combien y a-t-il de variables dans l'énoncé ?" : "Combien de proportions faut-il comparer en même temps ?", [["une seule proportion $p$", lien ? "L'énoncé ne donne pas de proportion de référence." : "Il y a plusieurs catégories, donc plusieurs proportions."], ["une moyenne $\\mu$", "Il n'y a pas de moyenne dans l'énoncé. On compte des personnes ou des objets dans chaque catégorie."], lien ? ["la répartition d'une seule variable", "Il y a deux variables dans l'énoncé."] : ["le lien entre deux variables", "Il y a une seule variable dans l'énoncé."]], lien ? "\\text{Deux variables}" : "\\text{Une répartition}", "\\text{Question}"),
+        pas("quelle est l'hypothèse nulle $H_0$ ?", [H0, "Oui : c'est la situation de référence."], "$H_0$ est la situation de référence : rien de spécial.", lien ? [[`${d} sont lié${ac}`, "C'est ce que l'on cherche à montrer : c'est $H_1$."], [`${d} ont la même moyenne`, "Ces variables sont qualitatives : elles n'ont pas de moyenne."]] : [["au moins une proportion est différente", "C'est ce que l'on cherche à montrer : c'est $H_1$."], ["les proportions sont celles de l'échantillon", "On connaît déjà l'échantillon. L'hypothèse parle de la population."]], lien ? "H_0:\\text{ indépendance}" : "H_0:\\text{ répartition de référence}", "\\text{Référence}"),
+        pas("quelle est l'hypothèse alternative $H_1$ ?", lien ? ["les deux variables sont liées", "Oui."] : ["au moins une proportion est différente", "Oui : une seule différence suffit."], "C'est le contraire de $H_0$.", lien ? [["l'une des variables est la cause de l'autre", "Un test montre un lien, pas une cause."], ["les deux variables ont des effectifs différents", "On ne compare pas des effectifs, mais des répartitions."]] : [["toutes les proportions sont différentes", "Si une seule proportion est différente, $H_0$ est déjà fausse."], ["les catégories sont liées", "Une seule variable est étudiée : on ne parle pas de lien."]], lien ? "H_1:\\text{ lien}" : "H_1:\\text{ autre répartition}", "\\text{Alternative}")],
+      final: {question: "Quel est le type de test ?", options: [bon, autre, "b"].map(k => ({choix: TYPES[k], v: k === bon ? "ok" : "non", r: k === bon ? "Oui." : k === "b" ? "On fait un test bilatéral pour une seule proportion ou une seule moyenne." : lien ? "Avec un test de conformité, on étudie une seule variable. Ici, il y en a deux." : "Avec un test d'indépendance, on étudie deux variables. Ici, il y en a une seule."}))}, verif: lien ? "Vous apprendrez à calculer ce test dans la notion 4." : "Vous apprendrez à calculer ce test dans la notion 5."};
   }
   if (h < .5) { // hypothèses sur p ou µ
     const {t, par, x, s} = question(), pr = par === "p", es = pr ? "\\hat p" : "\\bar x", o = CONTR[s], signe = H1T(par, x, s);
     return {consigne: `${t} Écrivez les hypothèses et donnez le type de test.`, empile: true, depart: `\\text{Référence : }${p4(x)}`, brut: {val: ["d", "g", "b"].indexOf(s), calc: signe.includes(">") ? 0 : signe.includes("<") ? 1 : 2, texte: true},
-      etapes: [pas("quel est le paramètre ?", [pr ? "une proportion $p$ dans la population" : "une moyenne $\\mu$ dans la population", "Oui."], "Une part en pourcentage, ou une moyenne avec une unité ?", [[pr ? "une moyenne $\\mu$ dans la population" : "une proportion $p$ dans la population", pr ? "On étudie une part, en pourcentage." : "On étudie une grandeur avec une unité."], [`la valeur $${es}$ dans l'échantillon`, "Elle sera connue. Une hypothèse porte sur la population."]], `\\text{Paramètre : }${par}`, "\\text{Paramètre}"),
-        pas("quelle est l'hypothèse nulle $H_0$ ?", [`$${H0E(par, x)}$`, "Oui : la valeur de référence, avec le signe « = »."], "$H_0$ dit que rien n'a changé, ou que l'annonce est exacte.", [[`$${H0E(es, x)}$ dans l'échantillon`, `Une hypothèse porte sur $${par}$, pas sur la valeur observée.`], [`$${signe.replace("H_1", "H_0")}$`, "C'est ce que l'on cherche à montrer. $H_0$ s'écrit avec le signe « = »."]], H0E(par, x), "\\text{Référence}"),
-        pas("quelle est l'hypothèse alternative $H_1$ ?", [`$${signe}$`, "Oui."], "Traduisez le verbe de la question : plus, moins, ou autre chose ?", [[`$${H1T(par, x, o)}$`, s === "b" ? "La question n'indique pas de sens." : "Relisez la question : c'est l'autre sens."], [`$${H1T(par, x, s === "b" ? "g" : "b")}$`, s === "b" ? "La question n'indique pas de sens." : "La question indique un sens."]], signe, "\\text{Alternative}")],
+      etapes: [pas("quel est le paramètre ?", [pr ? "une proportion $p$ dans la population" : "une moyenne $\\mu$ dans la population", "Oui."], "Est-ce que l'énoncé donne un pourcentage, ou une moyenne avec une unité ?", [[pr ? "une moyenne $\\mu$ dans la population" : "une proportion $p$ dans la population", pr ? "L'énoncé donne un pourcentage : c'est une proportion." : "L'énoncé donne une valeur moyenne, avec une unité."], [`la valeur $${es}$ dans l'échantillon`, "On connaît cette valeur grâce à l'échantillon. Une hypothèse parle de la population."]], `\\text{Paramètre : }${par}`, "\\text{Paramètre}"),
+        pas("quelle est l'hypothèse nulle $H_0$ ?", [`$${H0E(par, x)}$`, "Oui : la valeur de référence, avec le signe « = »."], "$H_0$ dit que rien n'a changé, ou que l'annonce est exacte.", [[`$${H0E(es, x)}$ dans l'échantillon`, `Une hypothèse parle de $${par}$, pas de la valeur observée.`], [`$${signe.replace("H_1", "H_0")}$`, "C'est ce que l'on cherche à montrer. $H_0$ s'écrit avec le signe « = »."]], H0E(par, x), "\\text{Référence}"),
+        pas("quelle est l'hypothèse alternative $H_1$ ?", [`$${signe}$`, "Oui."], "Relisez l'énoncé. Veut-on montrer que c'est plus, que c'est moins, ou seulement que c'est différent ?", [[`$${H1T(par, x, o)}$`, s === "b" ? "L'énoncé ne dit pas si c'est plus ou moins : le test est bilatéral." : "Relisez l'énoncé : c'est l'autre sens."], [`$${H1T(par, x, s === "b" ? "g" : "b")}$`, s === "b" ? "L'énoncé ne dit pas si c'est plus ou moins : le test est bilatéral." : "L'énoncé dit si on cherche plus ou moins : le test n'est pas bilatéral."]], signe, "\\text{Alternative}")],
       final: {question: "Quel est le type de test ?", options: ["d", "g", "b"].map(k => ({choix: TYPES[k], v: k === s ? "ok" : "non", r: k === s ? "Oui." : "Regardez le signe dans $H_1$ : $>$ à droite, $<$ à gauche, $\\neq$ bilatéral."}))}, verif: "Le sens est choisi avant de voir les données."};
   }
   const {t, p, s, I, II, z, u, al, A, c, vp, rej, pv} = tirDec(), c2 = critN(al, s === "b" ? "d" : "b"), regle = regleTeX("\\zobs", c, s), autreV = s === "b" ? vpT(u, "d") : vpT(u, "b");
   const OK = rej ? `on rejette $H_0$ ; l'erreur possible est de type I : ${I}` : `on ne rejette pas $H_0$ ; l'erreur possible est de type II : ${II}`;
   return {consigne: `${t} On trouve $\\zobs=${p4(z)}$. Le seuil est de ${A} %. La table donne $\\Phi(${p4(u)})=${p4(PhiT(u))}$.`, empile: true, depart: `\\zobs=${p4(z)}\\qquad\\alpha=${p4(al)}`, brut: {val: vp, calc: rond((s === "b" ? 2 : 1) * (1 - rond(.5 + simpson(phiD, 0, u), 4)), 4), texte: true, rej, pv, alpha: al},
-    etapes: [pas("quelles sont les hypothèses ?", [hyp2("p", p, s), "Oui."], "$H_0$ : rien n'a changé. $H_1$ : ce que l'on cherche à montrer.", [[hyp2("p", p, CONTR[s]), s === "b" ? "La question n'indique pas de sens." : "Relisez la question : c'est l'autre sens."], [s === "b" ? hyp2("p", p, "g") : hyp2("p", p, "b"), s === "b" ? "La question n'indique pas de sens." : "La question indique un sens."]], `${H0E("p", p)}\\quad ${H1T("p", p, s)}`, "\\text{Hypothèses}"),
-      pas(`quand rejette-t-on $H_0$ au seuil de ${A} % ?`, [`si $${regle}$`, "Oui."], "Le sens du test donne le côté. Le seuil donne la valeur critique.", [[`si $${regleTeX("\\zobs", c2, s)}$`, s === "b" ? `Le test est bilatéral : le seuil de ${A} % se partage entre les deux côtés.` : `C'est la valeur critique d'un test bilatéral. Ici, les ${A} % sont d'un seul côté.`], [`si $${s === "b" ? regleTeX("\\zobs", c, "d") : regleTeX("\\zobs", c, CONTR[s])}$`, s === "b" ? "Un écart vers le bas compte aussi : le test est bilatéral." : "Ce n'est pas le bon côté."]], `\\text{Rejet si }${regle}`, "\\text{Règle}"),
-      pas("quelle est la valeur p ?", [`$${ecrVp(u, s)}$`, `Oui${s === "g" ? " : par symétrie, l'aire à gauche est égale à l'aire à droite" : s === "b" ? " : on compte les deux côtés" : ""}.`], s === "b" ? "Le test est bilatéral : il y a une aire de chaque côté." : "C'est l'aire au-delà de la statistique, dans le sens de $H_1$.", [[`$${p4(PhiT(u))}$`, `$\\Phi(${p4(u)})$ est l'aire à gauche de ${fr(u)}. Il faut l'aire ${s === "d" ? `à droite de ${fr(u)}` : s === "g" ? `à gauche de ${fr(z)}` : `au-delà de ${fr(u)}, de chaque côté`}.`], [`$${ecrVp(u, s === "b" ? "d" : "b")}$`, s === "b" ? "Il manque l'autre côté." : "Le test est d'un seul côté : on ne multiplie pas par 2."]], `\\text{valeur p}=${p4(vp)}`, "\\text{Valeur p}")],
-    final: {question: "Que décide-t-on, et quelle erreur risque-t-on ?", options: [{choix: OK, v: "ok", r: `Oui : $${cmpZ(z, c, s)}$, et $${p4(vp)}${rej ? "\\leq" : ">"}${p4(al)}$.`},
+    etapes: [pas("quelles sont les hypothèses ?", [hyp2("p", p, s), "Oui."], "$H_0$ : rien n'a changé. $H_1$ : ce que l'on cherche à montrer.", [[hyp2("p", p, CONTR[s]), s === "b" ? "L'énoncé ne dit pas si c'est plus ou moins : le test est bilatéral." : "Relisez l'énoncé : c'est l'autre sens."], [s === "b" ? hyp2("p", p, "g") : hyp2("p", p, "b"), s === "b" ? "L'énoncé ne dit pas si c'est plus ou moins : le test est bilatéral." : "L'énoncé dit si on cherche plus ou moins : le test n'est pas bilatéral."]], `${H0E("p", p)}\\quad ${H1T("p", p, s)}`, "\\text{Hypothèses}"),
+      pas(`quand rejette-t-on $H_0$ au seuil de ${A} % ?`, [`si $${regle}$`, "Oui."], "Le sens du test donne le côté. Le seuil donne la valeur critique.", [[`si $${regleTeX("\\zobs", c2, s)}$`, s === "b" ? `Le test est bilatéral : le seuil de ${A} % se partage entre les deux côtés.` : `C'est la valeur critique d'un test bilatéral. Ici, les ${A} % sont d'un seul côté.`], [`si $${s === "b" ? regleTeX("\\zobs", c, "d") : regleTeX("\\zobs", c, CONTR[s])}$`, s === "b" ? "Le test est bilatéral : il faut regarder les deux côtés." : "Ce n'est pas le bon côté."]], `\\text{Rejet si }${regle}`, "\\text{Règle}"),
+      pas("quelle est la valeur p ?", [`$${ecrVp(u, s)}$`, `Oui${s === "g" ? " : par symétrie, l'aire à gauche est égale à l'aire à droite" : s === "b" ? " : on compte les deux côtés" : ""}.`], s === "b" ? "Le test est bilatéral : il y a une aire de chaque côté." : "C'est l'aire au-delà de la statistique, dans le sens de $H_1$.", [[`$${p4(PhiT(u))}$`, `$\\Phi(${p4(u)})$ est l'aire à gauche de ${fr(u)}. Il faut l'aire ${s === "d" ? `à droite de ${fr(u)}` : s === "g" ? `à gauche de ${fr(z)}` : `au-delà de ${fr(u)}, de chaque côté`}.`], [`$${ecrVp(u, s === "b" ? "d" : "b")}$`, s === "b" ? "Le test est bilatéral : il faut aussi compter l'autre côté." : "Le test est d'un seul côté : il ne faut pas multiplier par 2."]], `\\text{valeur p}=${p4(vp)}`, "\\text{Valeur p}")],
+    final: {question: "Quelle est la décision, et quelle erreur est possible ?", options: [{choix: OK, v: "ok", r: `Oui : $${cmpZ(z, c, s)}$, et $${p4(vp)}${rej ? "\\leq" : ">"}${p4(al)}$.`},
       {choix: rej ? `on ne rejette pas $H_0$ ; l'erreur possible est de type II : ${II}` : `on rejette $H_0$ ; l'erreur possible est de type I : ${I}`, v: "non", r: `Comparez encore : $${cmpZ(z, c, s)}$.`},
-      rej ? {choix: `on rejette $H_0$ ; l'erreur possible est de type II : ${II}`, v: "non", r: "La décision est juste. Mais l'erreur de type II se produit quand on ne rejette pas $H_0$."} : {choix: "on accepte $H_0$ ; aucune erreur n'est possible, car elle est prouvée", v: "non", r: "Ne pas rejeter n'est pas prouver. Un écart réel a pu passer inaperçu."}]}, verif: `La valeur p, ${fr(vp)}, est ${rej ? "inférieure" : "supérieure"} à ${fr(al)}.`};
+      rej ? {choix: `on rejette $H_0$ ; l'erreur possible est de type II : ${II}`, v: "non", r: "La décision est juste. Mais l'erreur de type II se produit quand on ne rejette pas $H_0$."} : {choix: "on accepte $H_0$ ; aucune erreur n'est possible, car elle est prouvée", v: "non", r: "On n'a pas prouvé que $H_0$ est vraie. Il y a peut-être un vrai changement que le test n'a pas vu."}]}, verif: `La valeur p, ${fr(vp)}, est ${rej ? "inférieure" : "supérieure"} à ${fr(al)}.`};
 }
 guide(tirerH, "les exercices 1 et 2 de la feuille 6");
 
 /* ================= QCM final ================= */
 const zT = (a = 90, b = 280) => alea(a, b) / 100;
 qcmP([
-  () => { const {t, par, x, s} = question(), es = par === "p" ? "\\hat p" : "\\bar x"; return qTexte(`${t} Quelles hypothèses faut-il écrire ?`, hyp2(par, x, s), [[hyp2(par, x, CONTR[s]), s === "b" ? "La question n'indique pas de sens." : "Le sens de $H_1$ ne correspond pas à la question."], [hyp2(es, x, s), `Les hypothèses portent sur $${par}$, dans la population.`], [`$${H1T(par, x, s).replace("H_1", "H_0")}$ contre $${H0E(par, x).replace("H_0", "H_1")}$`, "Les deux hypothèses sont échangées."]], "<p>$H_0$ : la référence, avec le signe « = ». $H_1$ : ce que l'on cherche à montrer.</p>"); },
-  () => { const s = choisir(["d", "g", "b"]), al = choisir([.05, .01]), c = critN(al, s), c2 = critN(al, s === "b" ? "d" : "b"), A = Math.round(100 * al), p = 5 * alea(3, 17) / 100; return qTexte(`On teste ${hyp2("p", p, s)} au seuil de ${A} %. Quand rejette-t-on $H_0$ ?`, `si $${regleTeX("\\zobs", c, s)}$`, [[`si $${regleTeX("\\zobs", c2, s)}$`, s === "b" ? "En bilatéral, le seuil se partage entre les deux côtés." : "C'est la valeur critique d'un test bilatéral."], [`si $${regleTeX("\\zobs", c, CONTR[s])}$`, s === "b" ? "Un écart vers le bas compte aussi." : "Ce n'est pas le bon côté."], [s === "g" ? `si $\\zobs>-${n3(c)}$` : s === "d" ? `si $\\zobs<${n3(c)}$` : `si $|\\zobs|<${n3(c)}$`, "C'est la zone où l'on ne rejette pas $H_0$."]], `<p>Le test est ${NOMSENS[s]}, et la valeur critique est ${s === "g" ? "−" : ""}${fr(c)}.</p>`, () => Math.abs(pvN(s === "g" ? -c : c, s) - al) < 1e-4 ? [] : ["valeur critique fausse"]); },
-  () => { const u = zT(), g = Math.random() < .5, z = g ? -u : u, v = vpT(u, "d"); return qNum({enonce: `Un test unilatéral ${g ? "à gauche" : "à droite"} donne $\\zobs=${p4(z)}$. La table donne $\\Phi(${p4(u)})=${p4(PhiT(u))}$. Quelle est la valeur p ?`, juste: v, calcul: rond(1 - rond(.5 + simpson(phiD, 0, u), 4), 4), faux: [[PhiT(u), "Cette aire est du mauvais côté : elle compte tous les écarts plus petits."], [vpT(u, "b"), "On ne multiplie par 2 que dans un test bilatéral."], [v / 2, "Le test est d'un seul côté : il n'y a rien à partager."]], corr: `<p>$1-${p4(PhiT(u))}=${p4(v)}$${g ? " : par symétrie, l'aire à gauche est égale à l'aire à droite" : ""}.</p>`}); },
-  () => { const u = zT(), v = vpT(u, "b"); return qNum({enonce: `On teste si une proportion a changé, et l'on trouve $\\zobs=${p4(u)}$. La table donne $\\Phi(${p4(u)})=${p4(PhiT(u))}$. Quelle est la valeur p ?`, juste: v, calcul: rond(2 * (1 - rond(.5 + simpson(phiD, 0, u), 4)), 4), faux: [[v / 2, "« A changé » : le test est bilatéral, il faut compter les deux côtés."], [PhiT(u), "Cette aire est du mauvais côté."], [1 - v, "C'est l'aire centrale, entre les deux queues."]], corr: `<p>$2\\times(1-${p4(PhiT(u))})=${p4(v)}$.</p>`}); },
+  () => { const {t, par, x, s} = question(), es = par === "p" ? "\\hat p" : "\\bar x"; return qTexte(`${t} Quelles hypothèses faut-il écrire ?`, hyp2(par, x, s), [[hyp2(par, x, CONTR[s]), s === "b" ? "L'énoncé ne dit pas si c'est plus ou moins : le test est bilatéral." : "Le sens de $H_1$ ne correspond pas à la question."], [hyp2(es, x, s), `Les hypothèses portent sur $${par}$, dans la population.`], [`$${H1T(par, x, s).replace("H_1", "H_0")}$ contre $${H0E(par, x).replace("H_0", "H_1")}$`, "Les deux hypothèses sont échangées."]], "<p>$H_0$ : la référence, avec le signe « = ». $H_1$ : ce que l'on cherche à montrer.</p>"); },
+  () => { const s = choisir(["d", "g", "b"]), al = choisir([.05, .01]), c = critN(al, s), c2 = critN(al, s === "b" ? "d" : "b"), A = Math.round(100 * al), p = 5 * alea(3, 17) / 100; return qTexte(`On teste ${hyp2("p", p, s)} au seuil de ${A} %. Quand rejette-t-on $H_0$ ?`, `si $${regleTeX("\\zobs", c, s)}$`, [[`si $${regleTeX("\\zobs", c2, s)}$`, s === "b" ? "En bilatéral, le seuil se partage entre les deux côtés." : "C'est la valeur critique d'un test bilatéral."], [`si $${regleTeX("\\zobs", c, CONTR[s])}$`, s === "b" ? "Le test est bilatéral : il faut aussi regarder l'autre côté." : "Ce n'est pas le bon côté."], [s === "g" ? `si $\\zobs>-${n3(c)}$` : s === "d" ? `si $\\zobs<${n3(c)}$` : `si $|\\zobs|<${n3(c)}$`, "C'est la zone où l'on ne rejette pas $H_0$."]], `<p>Le test est ${NOMSENS[s]}, et la valeur critique est ${s === "g" ? "−" : ""}${fr(c)}.</p>`, () => Math.abs(pvN(s === "g" ? -c : c, s) - al) < 1e-4 ? [] : ["valeur critique fausse"]); },
+  () => { const u = zT(), g = Math.random() < .5, z = g ? -u : u, v = vpT(u, "d"); return qNum({enonce: `On fait un test unilatéral ${g ? "à gauche" : "à droite"}. On trouve $\\zobs=${p4(z)}$. La table donne $\\Phi(${p4(u)})=${p4(PhiT(u))}$. Quelle est la valeur p ?`, juste: v, calcul: rond(1 - rond(.5 + simpson(phiD, 0, u), 4), 4), faux: [[PhiT(u), "C'est l'aire de l'autre côté de la courbe. Il faut calculer 1 moins ce nombre."], [vpT(u, "b"), "On multiplie par 2 seulement pour un test bilatéral. Ici, le test est unilatéral."], [v / 2, "Il ne faut pas diviser par 2 : le test est d'un seul côté."]], corr: `<p>$1-${p4(PhiT(u))}=${p4(v)}$${g ? " : par symétrie, l'aire à gauche est égale à l'aire à droite" : ""}.</p>`}); },
+  () => { const u = zT(), v = vpT(u, "b"); return qNum({enonce: `On teste si une proportion a changé, et l'on trouve $\\zobs=${p4(u)}$. La table donne $\\Phi(${p4(u)})=${p4(PhiT(u))}$. Quelle est la valeur p ?`, juste: v, calcul: rond(2 * (1 - rond(.5 + simpson(phiD, 0, u), 4)), 4), faux: [[v / 2, "« A changé » : le test est bilatéral, il faut compter les deux côtés."], [PhiT(u), "C'est l'aire à gauche. Il faut l'aire à droite, puis multiplier par 2."], [1 - v, "C'est l'aire au milieu de la courbe. Il faut l'aire des deux côtés."]], corr: `<p>$2\\times(1-${p4(PhiT(u))})=${p4(v)}$.</p>`}); },
   () => { const [s, u, b] = choisir([["à 5 %, mais pas à 1 %", 0, [.013, .02, .024, .031, .042]], ["à 5 % et aussi à 1 %", 1, [.001, .003, .006, .008]], ["ni à 5 %, ni à 1 %", 2, [.06, .08, .11, .18, .24]]]), v = choisir(b), T = ["à 5 %, mais pas à 1 %", "à 5 % et aussi à 1 %", "ni à 5 %, ni à 1 %", "à 1 %, mais pas à 5 %"]; return qTexte(`Un logiciel affiche une valeur p de ${fr(v)}. À quels seuils rejette-t-on $H_0$ ?`, s, [[T[(u + 1) % 3], "Comparez la valeur p à 0,05, puis à 0,01."], [T[(u + 2) % 3], "On rejette quand la valeur p est inférieure ou égale au seuil."], [T[3], "Si l'on rejette à 1 %, on rejette aussi à 5 %."]], `<p>$${p4(v)}${v <= .05 ? "\\leq" : ">"}0{,}05$ et $${p4(v)}${v <= .01 ? "\\leq" : ">"}0{,}01$.</p>`, () => (v <= .05 ? v <= .01 ? 1 : 0 : 2) === u ? [] : ["seuils mal comparés"]); },
-  () => { const v = choisir([2, 4, 7, 12]); return qTexte(`Un logiciel affiche une valeur p de ${fr(v / 100)}. Que signifie ce nombre ?`, `si $H_0$ est vraie, ${v} % des échantillons donnent un écart au moins aussi grand`, [[`d'après cet échantillon, l'hypothèse $H_0$ a ${v} % de chances d'être vraie`, "La valeur p est calculée en supposant déjà $H_0$ vraie."], [`d'après cet échantillon, l'hypothèse $H_1$ a ${100 - v} % de chances d'être vraie`, "La valeur p n'est pas la probabilité d'une hypothèse."], [`la proportion de la population a changé de ${v} % par rapport à la référence`, "La valeur p ne mesure pas la taille de l'écart."]], "<p>C'est une probabilité calculée sous l'hypothèse $H_0$.</p>"); },
-  () => { const D = choisir(DEC), un = Math.random() < .5; return qTexte(`${D.t} Que serait une erreur de type ${un ? "I" : "II"} ?`, un ? D.I : D.II, [[un ? D.II : D.I, `C'est l'erreur de type ${un ? "II" : "I"}.`], ["se tromper en calculant la statistique de test", "Les erreurs de type I et II viennent du hasard du tirage, pas d'une faute de calcul."], ["choisir un seuil trop élevé avant de faire le test", "Le seuil est un choix. Ce n'est pas une erreur de décision."]], un ? "<p>Type I : rejeter $H_0$ alors qu'elle est vraie.</p>" : "<p>Type II : ne pas rejeter $H_0$ alors qu'elle est fausse.</p>"); },
-  () => { if (Math.random() < .5) { const n = 5 * alea(8, 14); return qTexte(`Un test avec $H_0:p=${p4(n / 100)}$ ne conduit pas à rejeter $H_0$. Que peut-on dire ?`, "les données ne suffisent pas à montrer un écart avec la référence", [[`les données prouvent que la proportion est égale à ${n} %`, "Ne pas rejeter n'est pas prouver."], ["la proportion observée est exactement égale à la référence", "Elle peut être différente : l'écart est seulement trop petit pour conclure."], ["l'hypothèse $H_1$ est fausse, et il ne faut plus la tester", "On n'a pas réussi à la montrer. Un échantillon plus grand le pourrait peut-être."]], "<p>On écrit « on ne rejette pas $H_0$ », jamais « $H_0$ est vraie ».</p>"); }
-    const [a, b] = choisir([[5, 1], [1, 5]]), bas = b < a; return qTexte(`Avec le même échantillon, on passe d'un seuil de ${a} % à un seuil de ${b} %. Que deviennent les risques ?`, `le risque de type I ${bas ? "diminue" : "augmente"}, le risque de type II ${bas ? "augmente" : "diminue"}`, [[`le risque de type I ${bas ? "augmente" : "diminue"}, le risque de type II ${bas ? "diminue" : "augmente"}`, "Le seuil est justement le risque de type I."], [`les deux risques ${bas ? "diminuent" : "augmentent"} en même temps`, "Si l'on rejette plus facilement, on manque moins de vrais écarts, et inversement."], ["le risque de type I change, le risque de type II reste le même", "La zone de rejet change, donc la probabilité de manquer un écart réel change aussi."]], "<p>Pour diminuer les deux risques à la fois, il faut un échantillon plus grand.</p>", () => (critN(b / 100, "d") > critN(a / 100, "d")) === bas ? [] : ["sens"]); },
+  () => { const v = choisir([2, 4, 7, 12]); return qTexte(`Un logiciel affiche une valeur p de ${fr(v / 100)}. Que signifie ce nombre ?`, `si $H_0$ est vraie, on trouve un écart au moins aussi grand dans ${v} % des échantillons`, [[`d'après cet échantillon, l'hypothèse $H_0$ a ${v} % de chances d'être vraie`, "Pour calculer la valeur p, on suppose déjà que $H_0$ est vraie."], [`d'après cet échantillon, l'hypothèse $H_1$ a ${100 - v} % de chances d'être vraie`, "La valeur p n'est pas la probabilité d'une hypothèse."], [`la proportion de la population a changé de ${v} % par rapport à la référence`, "La valeur p ne mesure pas la taille de l'écart."]], "<p>Pour calculer cette probabilité, on suppose que $H_0$ est vraie.</p>"); },
+  () => { const D = choisir(DEC), un = Math.random() < .5; return qTexte(`${D.t} Quelle situation est une erreur de type ${un ? "I" : "II"} ?`, un ? D.I : D.II, [[un ? D.II : D.I, `C'est l'erreur de type ${un ? "II" : "I"}.`], ["se tromper en calculant la statistique de test", "Les erreurs de type I et II viennent du hasard du tirage, pas d'une faute de calcul."], ["choisir un seuil trop élevé avant de faire le test", "Le seuil est un choix. Ce n'est pas une erreur de décision."]], un ? "<p>Erreur de type I : on rejette $H_0$ alors que $H_0$ est vraie.</p>" : "<p>Erreur de type II : on ne rejette pas $H_0$ alors que $H_0$ est fausse.</p>"); },
+  () => { if (Math.random() < .5) { const n = 5 * alea(8, 14); return qTexte(`On fait un test avec $H_0:p=${p4(n / 100)}$. On ne rejette pas $H_0$. Que peut-on dire ?`, "les données ne suffisent pas à montrer un écart avec la référence", [[`les données prouvent que la proportion est égale à ${n} %`, "On ne rejette pas $H_0$, mais on n'a pas prouvé que $H_0$ est vraie."], ["la proportion observée est exactement égale à la référence", "La proportion observée peut être différente. Mais l'écart est trop petit pour conclure."], ["l'hypothèse $H_1$ est fausse, et il ne faut plus la tester", "On n'a pas réussi à montrer $H_1$. Avec un échantillon plus grand, on peut peut-être y arriver."]], "<p>On écrit « on ne rejette pas $H_0$ », jamais « $H_0$ est vraie ».</p>"); }
+    const [a, b] = choisir([[5, 1], [1, 5]]), bas = b < a; return qTexte(`On garde le même échantillon. Le seuil passe de ${a} % à ${b} %. Comment changent les risques ?`, `le risque de type I ${bas ? "diminue" : "augmente"}, le risque de type II ${bas ? "augmente" : "diminue"}`, [[`le risque de type I ${bas ? "augmente" : "diminue"}, le risque de type II ${bas ? "diminue" : "augmente"}`, "C'est le contraire : le seuil est le risque de type I."], [`les deux risques ${bas ? "diminuent" : "augmentent"} en même temps`, "Non : avec le même échantillon, quand un risque augmente, l'autre diminue."], ["le risque de type I change, le risque de type II reste le même", "La zone de rejet change, donc le risque de ne pas voir un vrai changement change aussi."]], "<p>Pour diminuer les deux risques à la fois, il faut un échantillon plus grand.</p>", () => (critN(b / 100, "d") > critN(a / 100, "d")) === bas ? [] : ["sens"]); },
 ]);
 
 demarrerD({nombres: () => { const lb = k => Math.exp(lnG(401) - lnG(k + 1) - lnG(401 - k) + k * Math.log(.4) + (400 - k) * Math.log(.6)); return [["part observée", 100 * 174 / 400, 43.5], ["échantillons sur 100", 100 * sommeDe(174, 400, lb), 8, 0], ["z voyagiste",.035 / Math.sqrt(.24 / 400), 1.4, 1],

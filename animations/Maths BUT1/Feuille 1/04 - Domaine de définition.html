@@ -393,14 +393,14 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 4 · environ 8 minutes, plus les exercices et le QCM</div>
   <h1>Domaine de définition</h1>
-  <p class="chapeau">Une formule n'a pas toujours un sens. Le <strong>domaine de définition</strong> est l'ensemble des valeurs de <span class="inc">x</span> pour lesquelles on peut faire le calcul. Deux interdits suffisent pour l'instant&nbsp;: diviser par zéro, et prendre la racine d'un nombre négatif.</p>
+  <p class="chapeau">On ne peut pas toujours faire un calcul. Le <strong>domaine de définition</strong> est l'ensemble des valeurs de <span class="inc">x</span> pour lesquelles le calcul est possible. Pour l'instant, deux choses sont interdites&nbsp;: diviser par zéro, et prendre la racine d'un nombre négatif.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="4">
   <div class="num">1 · La situation</div>
-  <h2>Le tableur proteste</h2>
-  <p>Un contrôleur de gestion calcule le coût moyen par article (coût total divisé par la quantité) et, dans une autre colonne, la racine carrée d'un écart. Voici ce qu'affiche le tableur&nbsp;:</p>
+  <h2>Le tableur affiche des erreurs</h2>
+  <p>Dans un tableur, un employé calcule le coût moyen d'un article&nbsp;: c'est le coût total divisé par la quantité. Dans une autre colonne, il calcule la racine carrée d'un écart. Deux cases affichent une erreur&nbsp;:</p>
   <div class="table-defile">
     <table class="tableur">
       <tr><th>Quantité</th><th>Coût total</th><th>Coût moyen</th><th>Écart</th><th>√ écart</th></tr>
@@ -410,10 +410,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </table>
   </div>
   <div class="qcm">
-    <p class="question">Pourquoi ces deux erreurs&nbsp;?</p>
+    <p class="question">Pourquoi le tableur affiche-t-il ces deux erreurs&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="ok" data-r="Oui : $\dfrac{300}{0}$ n'existe pas (aucun nombre multiplié par 0 ne donne 300), et aucun réel n'a un carré égal à $-16$. Le domaine de définition, c'est l'ensemble des valeurs pour lesquelles le tableur ne renvoie pas d'erreur."><span>Division par 0, et racine d'un nombre négatif</span></button>
-      <button type="button" data-v="non" data-r="Le tableur n'a pas de bug : ces deux calculs n'ont réellement aucun sens avec des nombres réels."><span>Un bug du tableur</span></button>
+      <button type="button" data-v="ok" data-r="Oui : $\dfrac{300}{0}$ n'existe pas (aucun nombre multiplié par 0 ne donne 300), et aucun nombre réel n'a un carré égal à $-16$. Le domaine de définition, c'est l'ensemble des valeurs pour lesquelles le tableur n'affiche pas d'erreur."><span>Division par 0, et racine d'un nombre négatif</span></button>
+      <button type="button" data-v="non" data-r="Le tableur n'a pas de bug : ces deux calculs sont vraiment impossibles avec des nombres réels."><span>Un bug du tableur</span></button>
       <button type="button" data-v="non" data-r="Les montants sont normaux. C'est la quantité 0 (au dénominateur) et l'écart négatif (sous la racine) qui posent problème."><span>Les montants sont trop grands</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
@@ -423,38 +423,38 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="4">
   <div class="num">2 · L'idée</div>
-  <h2>Balayer la droite et repérer les valeurs interdites</h2>
-  <p>Choisissez une expression, puis balayez la droite des réels&nbsp;: chaque valeur de <span class="inc">x</span> est testée. En vert, le calcul est possible&nbsp;; en rouge, il ne l'est pas. Vous pouvez aussi déplacer <span class="inc">x</span> vous-même.</p>
+  <h2>Chercher les valeurs interdites</h2>
+  <p>Choisissez une expression, puis cliquez sur «&nbsp;Tester les valeurs&nbsp;». La page teste alors toutes les valeurs de <span class="inc">x</span> entre −6 et 6. En vert, le calcul est possible. En rouge, le calcul est impossible. Vous pouvez aussi déplacer <span class="inc">x</span> vous-même.</p>
   <div class="scene">
     <div class="puces" id="d-puces"></div>
     <svg id="d-svg" viewBox="0 0 640 110" role="img" aria-label="Droite des réels de -6 à 6, valeurs autorisées en vert et interdites en rouge"></svg>
     <div class="reglage-x"><label for="r-x"><span class="m">x</span>&nbsp;=</label><button type="button" class="pas" id="x-moins" aria-label="Diminuer x de 0,25">−</button><input id="r-x" type="range" min="-6" max="6" step="0.25" value="1"><button type="button" class="pas" id="x-plus" aria-label="Augmenter x de 0,25">+</button><b id="v-x" class="inc">1</b></div>
     <p id="d-etat" aria-live="polite"></p>
     <div class="md" id="d-domaine" data-manuel></div>
-    <div class="boutons" style="justify-content:center"><button type="button" class="principal" id="d-balayer">Balayer la droite →</button></div>
+    <div class="boutons" style="justify-content:center"><button type="button" class="principal" id="d-balayer">Tester les valeurs →</button></div>
   </div>
   <div class="encadre cle">
     <p><strong>Les deux interdits</strong> (cours, II.1)&nbsp;:</p>
     <ul>
-      <li>un <strong>dénominateur</strong> doit être <strong>non nul</strong>&nbsp;: <span class="m">\dfrac{A}{B}</span> demande <span class="m">B\neq0</span>&nbsp;;</li>
-      <li>sous une <strong>racine carrée</strong>, le nombre doit être <strong>positif ou nul</strong>&nbsp;: <span class="m">\sqrt{A}</span> demande <span class="m">A\geq0</span> (et <span class="m">\sqrt{0}=0</span> existe).</li>
+      <li>un <strong>dénominateur</strong> doit être <strong>non nul</strong>, c'est-à-dire différent de 0. Pour calculer <span class="m">\dfrac{A}{B}</span>, il faut <span class="m">B\neq0</span>&nbsp;;</li>
+      <li>sous une <strong>racine carrée</strong>, le nombre doit être <strong>positif ou nul</strong>. Pour calculer <span class="m">\sqrt{A}</span>, il faut <span class="m">A\geq0</span> (zéro est permis&nbsp;: <span class="m">\sqrt{0}=0</span>).</li>
     </ul>
-    <p>Un troisième viendra avec le logarithme&nbsp;: <span class="m">\ln A</span> demande <span class="m">A>0</span> (notion 10).</p>
+    <p>Vous verrez un troisième interdit avec le logarithme (notion 10)&nbsp;: pour calculer <span class="m">\ln A</span>, il faut <span class="m">A>0</span>.</p>
   </div>
 </section>
 
 <!-- =============== 3. MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="4">
   <div class="num">3 · La méthode</div>
-  <h2>Trouver un domaine en quatre temps</h2>
+  <h2>Trouver un domaine en quatre étapes</h2>
   <div class="encadre">
     <ol>
       <li><strong>Repérer</strong> les zones à risque&nbsp;: chaque dénominateur, chaque racine.</li>
       <li><strong>Écrire</strong> une condition par zone (<span class="m">\neq0</span> ou <span class="m">\geq0</span>).</li>
-      <li><strong>Résoudre</strong> chaque condition (attention au sens si on divise par un négatif).</li>
-      <li><strong>Conclure</strong> en intervalles&nbsp;: toutes les conditions doivent être vraies <strong>en même temps</strong>.</li>
+      <li><strong>Résoudre</strong> chaque condition. Attention&nbsp;: si on divise par un nombre négatif, le sens de l'inégalité change.</li>
+      <li><strong>Conclure</strong> avec des intervalles&nbsp;: toutes les conditions doivent être vraies <strong>en même temps</strong>.</li>
     </ol>
-    <p>Notations&nbsp;: <span class="m">[a,+\infty[</span> contient <span class="m">a</span>, <span class="m">]a,+\infty[</span> ne le contient pas&nbsp;; <span class="m">\R\setminus\{a\}</span> («&nbsp;<span class="m">\R</span> privé de <span class="m">a</span>&nbsp;») est l'ensemble des réels sauf <span class="m">a</span>.</p>
+    <p>Notations&nbsp;: <span class="m">[a,+\infty[</span> contient <span class="m">a</span>, mais <span class="m">]a,+\infty[</span> ne contient pas <span class="m">a</span>. <span class="m">\R\setminus\{a\}</span> se lit «&nbsp;<span class="m">\R</span> privé de <span class="m">a</span>&nbsp;»&nbsp;: ce sont tous les nombres réels sauf <span class="m">a</span>.</p>
   </div>
 
   <h3>Exemple 1 · Deux conditions (guidé)</h3>
@@ -466,20 +466,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
         <div class="choix">
           <button type="button" data-v="non" data-r="Il y a aussi une racine : $\sqrt{x+1}$."><span>Le dénominateur seulement</span></button>
           <button type="button" data-v="ok" data-r="Oui : le dénominateur $x-4$ et la racine de $x+1$."><span>Le dénominateur <span class="m">x-4</span> et la racine <span class="m">\sqrt{x+1}</span></span></button>
-          <button type="button" data-v="non" data-r="Le 3 au numérateur ne pose aucun problème : seul un dénominateur nul est interdit."><span>Le numérateur 3</span></button>
+          <button type="button" data-v="non" data-r="Le 3 au numérateur ne pose aucun problème : c'est le dénominateur qui ne doit pas être nul."><span>Le numérateur 3</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
-      <p><strong>Écrire et résoudre</strong> les deux conditions&nbsp;:</p>
+      <p><strong>On écrit et on résout</strong> les deux conditions&nbsp;:</p>
       <div class="md">\begin{aligned} x-4\neq0 &\iff x\neq4 \\ x+1\geq0 &\iff x\geq-1 \end{aligned}</div>
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Les deux doivent être vraies en même temps. Quel est le domaine&nbsp;?</p>
+        <p class="question">Les deux conditions doivent être vraies en même temps. Quel est le domaine&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="Il faut aussi retirer $4$, où le dénominateur s'annule."><span class="m">[-1,+\infty[</span></button>
+          <button type="button" data-v="non" data-r="Il faut aussi enlever $4$, car cette valeur donne un dénominateur nul."><span class="m">[-1,+\infty[</span></button>
           <button type="button" data-v="ok" data-r="Oui : les réels à partir de $-1$, sauf $4$."><span class="m">[-1,4[\,\cup\,]4,+\infty[</span></button>
           <button type="button" data-v="non" data-r="$-1$ est autorisé : $\sqrt{0}=0$ existe. Le crochet doit être fermé en $-1$."><span class="m">]-1,4[\,\cup\,]4,+\infty[</span></button>
         </div>
@@ -488,7 +488,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="carte"><div class="md">D_f=[-1,4[\,\cup\,]4,+\infty[</div>
-      <p>Le symbole <span class="m">\cup</span> («&nbsp;union&nbsp;») recolle deux intervalles. Contrôle&nbsp;: <span class="m">f(0)=-\tfrac34+1</span> existe, <span class="m">f(4)</span> et <span class="m">f(-2)</span> n'existent pas.</p></div>
+      <p>Le symbole <span class="m">\cup</span> («&nbsp;union&nbsp;») réunit deux intervalles. Contrôle&nbsp;: <span class="m">f(0)=-\tfrac34+1</span> existe, <span class="m">f(4)</span> et <span class="m">f(-2)</span> n'existent pas.</p></div>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -502,7 +502,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
         <div class="choix">
           <button type="button" data-v="ok" data-r="Oui : ce qui est sous la racine doit être positif ou nul."><span class="m">6-2x\geq0</span></button>
           <button type="button" data-v="non" data-r="$\sqrt{0}=0$ existe : la condition est $\geq0$, pas $>0$."><span class="m">6-2x>0</span></button>
-          <button type="button" data-v="non" data-r="Il n'y a pas de dénominateur : la condition porte sur la racine."><span class="m">6-2x\neq0</span></button>
+          <button type="button" data-v="non" data-r="Il n'y a pas de dénominateur : il faut regarder ce qui est sous la racine."><span class="m">6-2x\neq0</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -525,9 +525,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div data-rappel-equation>
-    <p>Résoudre une condition, c'est résoudre une (in)équation&nbsp;: même méthode. Pour <span class="m">6-2x\geq0</span>&nbsp;:</p>
+    <p>Résoudre une condition, c'est résoudre une équation ou une inéquation. La méthode est la même. Pour <span class="m">6-2x\geq0</span>&nbsp;:</p>
     <div class="md">\begin{aligned} & 6-2x\geq0 \\ \iff{}& {-}2x\geq-6 \quad (\fct{z-6}) \\ \iff{}& x\leq3 \quad (\fct{z/(-2)}) \end{aligned}</div>
-    <p>On enlève 6 <strong>des deux côtés</strong>, puis on divise <strong>les deux membres</strong> par <span class="m">-2</span>&nbsp;: cette fonction est décroissante, le sens s'inverse. Le «&nbsp;6 qui passe de l'autre côté&nbsp;» fait oublier que <span class="m">-2</span> multiplie <span class="m">x</span>.</p>
+    <p>On enlève 6 <strong>des deux côtés</strong>, puis on divise <strong>les deux membres</strong> par <span class="m">-2</span>. Diviser par un nombre négatif, c'est appliquer une fonction décroissante&nbsp;: le sens de l'inégalité s'inverse. Ne dites pas «&nbsp;le 6 passe de l'autre côté&nbsp;»&nbsp;: on oublie alors que <span class="m">-2</span> multiplie <span class="m">x</span>.</p>
   </div>
 </section>
 
@@ -539,34 +539,34 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="copies">
     <div class="copie">
       <div class="titre">Copie A · Domaine de <span class="m">f(x)=\dfrac{\sqrt{x+3}}{x-1}</span></div>
-      <button type="button" class="ligne" data-r="Juste : une condition pour la racine, une pour le dénominateur."><span class="m">x+3\geq0</span> et <span class="m">x-1\neq0</span></button>
+      <button type="button" class="ligne" data-r="Juste : il y a une condition pour la racine et une condition pour le dénominateur."><span class="m">x+3\geq0</span> et <span class="m">x-1\neq0</span></button>
       <button type="button" class="ligne" data-r="Juste."><span class="m">\iff x\geq-3</span> et <span class="m">x\neq1</span></button>
-      <button type="button" class="ligne" data-faux="Il faut aussi retirer $1$ : $D=[-3,1[\cup]1,+\infty[$. Pour $x=1$, le dénominateur est nul."><span class="m">D=[-3,+\infty[</span></button>
+      <button type="button" class="ligne" data-faux="Il faut aussi enlever $1$ : $D=[-3,1[\cup]1,+\infty[$. Pour $x=1$, le dénominateur est nul."><span class="m">D=[-3,+\infty[</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Domaine de <span class="m">g(x)=\sqrt{10-2x}</span></div>
-      <button type="button" class="ligne" data-faux="$\sqrt0=0$ existe : la condition est $10-2x\geq0$, et la borne 5 est incluse."><span class="m">10-2x&gt;0</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">\iff -2x&gt;-10</span></button>
-      <button type="button" class="ligne" data-r="Juste à partir de la ligne précédente : diviser par $-2$ inverse le sens. L&#x27;erreur est avant."><span class="m">\iff x&lt;5</span></button>
+      <button type="button" class="ligne" data-faux="$\sqrt0=0$ existe : la condition est $10-2x\geq0$, et 5 est dans le domaine."><span class="m">10-2x&gt;0</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\iff -2x&gt;-10</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste (diviser par $-2$ inverse le sens), mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\iff x&lt;5</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie C · Domaine de <span class="m">h(x)=\dfrac{1}{x^2-4}</span></div>
-      <button type="button" class="ligne" data-r="Juste : le dénominateur ne doit pas s&#x27;annuler."><span class="m">x^2-4\neq0</span></button>
+      <button type="button" class="ligne" data-r="Juste : le dénominateur ne doit pas être nul."><span class="m">x^2-4\neq0</span></button>
       <button type="button" class="ligne" data-faux="$x^2=4$ a deux solutions : $2$ et $-2$. Il faut $x\neq2$ et $x\neq-2$, donc $D=\R\setminus\{-2,2\}$."><span class="m">\iff x\neq2</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">D=\R\setminus\{2\}</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">D=\R\setminus\{2\}</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
-  <div class="encadre attention"><p><strong>Le réflexe qui sauve&nbsp;:</strong> tester une valeur dans le domaine trouvé, et une valeur juste en dehors.</p></div>
+  <div class="encadre attention"><p><strong>Le bon réflexe&nbsp;:</strong> testez une valeur qui est dans le domaine trouvé, puis une valeur qui n'est pas dans ce domaine.</p></div>
 </section>
 
 <!-- =============== 5. À VOUS =============== -->
 <section class="bloc" id="avous" data-exercices="4">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Pour chaque fonction&nbsp;: choisissez la condition, résolvez-la, puis choisissez le domaine.</p>
+  <p>Pour chaque fonction, choisissez d'abord la bonne condition. Résolvez cette condition, puis choisissez le domaine.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -577,9 +577,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="memo">
     <ol>
       <li>Dénominateur&nbsp;: <span class="m">\neq0</span>. Racine carrée&nbsp;: <span class="m">\geq0</span> (crochet fermé).</li>
-      <li>Une condition par zone à risque&nbsp;; toutes vraies en même temps.</li>
-      <li>Diviser une inégalité par un négatif inverse son sens.</li>
-      <li>Écrire le résultat en intervalles&nbsp;: <span class="m">\R\setminus\{a\}</span>, <span class="m">[a,+\infty[</span>, <span class="m">\cup</span> pour recoller.</li>
+      <li>On écrit une condition par zone à risque. Toutes les conditions doivent être vraies en même temps.</li>
+      <li>Quand on divise une inégalité par un nombre négatif, son sens s'inverse.</li>
+      <li>On écrit le résultat avec des intervalles&nbsp;: <span class="m">\R\setminus\{a\}</span>, <span class="m">[a,+\infty[</span>, et <span class="m">\cup</span> pour réunir deux intervalles.</li>
     </ol>
   </div>
   <div class="suite">
@@ -721,7 +721,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -790,7 +790,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -875,7 +875,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1028,7 +1028,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1073,12 +1073,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1447,9 +1447,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1580,10 +1580,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1699,7 +1699,7 @@ const EXPR = [
     $("#v-x").textContent = fr(x, 2);
     const v = E.f(x);
     etat.innerHTML = avecMaths(`$${E.tex.replace(/x/g, `(${nt(x)})`).replace(/\((-?[\d{},]+)\)\^2/g, "($1)^2")}$ : `) +
-      (ok ? `<span class="okc">calcul possible, ${fr(v, 3)}</span>` : `<span class="pg">pas de sens (${v})</span>`);
+      (ok ? `<span class="okc">calcul possible, ${fr(v, 3)}</span>` : `<span class="pg">calcul impossible (${v})</span>`);
     dom.innerHTML = peint >= 6 ? tex(`D=${E.D}`, true) : "";
     $$("#d-puces button").forEach((b, i) => b.classList.toggle("choisi", i === choix));
   }
@@ -1740,26 +1740,26 @@ const MODELES = [
   { nom: "k/(x-a)", tirer() {
     const a = nonNul(-9, 9), k = alea(1, 9);
     return { depart: `f(x)=\\dfrac{${k}}{${xm(a)}}`, f: x => k / (x - a), points: [a], etapes: [
-      { question: "quelle condition&nbsp;?", choix: `$${xm(a)}\\neq0$`, ok: "Oui : le dénominateur ne doit pas s'annuler.", indice: "Où est la zone à risque : un dénominateur ou une racine ?",
+      { question: "quelle condition&nbsp;?", choix: `$${xm(a)}\\neq0$`, ok: "Oui : le dénominateur ne doit pas être nul.", indice: "Où est la zone à risque : un dénominateur ou une racine ?",
         faux: [{choix: `$${xm(a)}\\geq0$`, v: "non", r: "Il n'y a pas de racine : un dénominateur peut être négatif, il ne doit juste pas valoir 0."},
                {choix: "$x\\neq0$", v: "non", r: `Le dénominateur est $${xm(a)}$, pas $x$.`}],
         ligne: `${xm(a)}\\neq0 \\iff x\\neq${nt(a)}` }],
       final: {question: "Dernière étape : quel est le domaine&nbsp;?", options: [
-        opt(IV.prive(a), "ok", "Oui : tous les réels sauf celui qui annule le dénominateur.", dedans.prive(a)),
+        opt(IV.prive(a), "ok", "Oui : tous les réels sauf celui qui donne un dénominateur nul.", dedans.prive(a)),
         opt(IV.prive(-a), "non", `$${xm(a)}=0$ pour $x=${nt(a)}$ : attention au signe.`, dedans.prive(-a)),
-        opt(IV.droiteO(a), "non", "Les valeurs plus petites sont aussi autorisées : seul un point est interdit.", dedans.droiteO(a))]},
+        opt(IV.droiteO(a), "non", "Les valeurs plus petites sont aussi autorisées : une seule valeur est interdite.", dedans.droiteO(a))]},
       resultat: `D=${IV.prive(a)}` };
   }},
   { nom: "sqrt(x-a)", tirer() {
     const a = nonNul(-9, 9);
     return { depart: `f(x)=\\sqrt{${xm(a)}}`, f: x => Math.sqrt(x - a), points: [a], etapes: [
-      { question: "quelle condition&nbsp;?", choix: `$${xm(a)}\\geq0$`, ok: "Oui : sous la racine, positif ou nul.", indice: "La zone à risque est la racine.",
-        faux: [{choix: `$${xm(a)}>0$`, v: "non", r: "$\\sqrt0=0$ existe : la condition est $\\geq0$."}, {choix: `$${xm(a)}\\neq0$`, v: "non", r: "Il n'y a pas de dénominateur : la condition porte sur le signe sous la racine."}],
+      { question: "quelle condition&nbsp;?", choix: `$${xm(a)}\\geq0$`, ok: "Oui : le nombre sous la racine doit être positif ou nul.", indice: "La zone à risque est la racine.",
+        faux: [{choix: `$${xm(a)}>0$`, v: "non", r: "$\\sqrt0=0$ existe : la condition est $\\geq0$."}, {choix: `$${xm(a)}\\neq0$`, v: "non", r: "Il n'y a pas de dénominateur : il faut regarder le signe du nombre sous la racine."}],
         ligne: `${xm(a)}\\geq0 \\iff x\\geq${nt(a)}` }],
       final: {question: "Dernière étape : quel est le domaine&nbsp;?", options: [
         opt(IV.droiteF(a), "ok", "Oui, crochet fermé : la valeur $" + nt(a) + "$ donne $\\sqrt0=0$.", dedans.droiteF(a)),
         opt(IV.droiteO(a), "non", "$\\sqrt0=0$ existe : le crochet est fermé.", dedans.droiteO(a)),
-        opt(IV.gaucheF(a), "non", "Testez $x=" + nt(a - 1) + "$ : on obtient la racine d'un négatif.", dedans.gaucheF(a))]},
+        opt(IV.gaucheF(a), "non", "Testez $x=" + nt(a - 1) + "$ : on obtient la racine d'un nombre négatif.", dedans.gaucheF(a))]},
       resultat: `D=${IV.droiteF(a)}` };
   }},
   { nom: "sqrt(b-kx)", tirer() {
@@ -1767,13 +1767,13 @@ const MODELES = [
     const dep = b === 0 ? `-${k}x` : `${b}-${k}x`;
     return { depart: `f(x)=\\sqrt{${dep}}`, f: x => Math.sqrt(b - k * x), points: [m], etapes: [
       { question: "quelle condition&nbsp;?", choix: `$${dep}\\geq0$`, ok: "Oui.", indice: "La zone à risque est la racine.",
-        faux: [{choix: `$${dep}\\neq0$`, v: "non", r: "Pas de dénominateur : la condition porte sur la racine."}, {choix: `$${dep}>0$`, v: "non", r: "$\\sqrt0=0$ existe : $\\geq0$."}],
+        faux: [{choix: `$${dep}\\neq0$`, v: "non", r: "Il n'y a pas de dénominateur : il faut regarder ce qui est sous la racine."}, {choix: `$${dep}>0$`, v: "non", r: "$\\sqrt0=0$ existe : la condition est $\\geq0$."}],
         ligne: `${dep}\\geq0 \\iff -${k}x\\geq${nt(-b)}` },
       { question: `on divise par $-${k}$ : que devient le sens&nbsp;?`, choix: "le sens s'inverse", ok: `Oui : diviser par un nombre négatif inverse l'inégalité.`, indice: "Que se passe-t-il quand on divise une inégalité par un nombre négatif ?",
-        faux: [{choix: "le sens reste le même", v: "non", r: `Test : $x=${nt(m + 1)}$ donne $\\sqrt{${nt(b - k * (m + 1))}}$, impossible. Diviser par un négatif inverse le sens.`}],
+        faux: [{choix: "le sens reste le même", v: "non", r: `Test : $x=${nt(m + 1)}$ donne $\\sqrt{${nt(b - k * (m + 1))}}$, impossible. Diviser par un nombre négatif inverse le sens.`}],
         ligne: `\\iff x\\leq${nt(m)}` }],
       final: {question: "Dernière étape : quel est le domaine&nbsp;?", options: [
-        opt(IV.gaucheF(m), "ok", "Oui.", dedans.gaucheF(m)), opt(IV.droiteF(m), "non", "Le sens s'inverse en divisant par un négatif.", dedans.droiteF(m)),
+        opt(IV.gaucheF(m), "ok", "Oui.", dedans.gaucheF(m)), opt(IV.droiteF(m), "non", "Quand on divise par un nombre négatif, le sens s'inverse.", dedans.droiteF(m)),
         opt(IV.gaucheF(-m), "non", `Attention au signe : $${nt(-b)}\\div(-${k})=${nt(m)}$.`, dedans.gaucheF(-m))]},
       resultat: `D=${IV.gaucheF(m)}` };
   }},
@@ -1786,7 +1786,7 @@ const MODELES = [
         ligne: `\\text{interdits : } x=${nt(a)} \\text{ et } x=${nt(b)}` }],
       final: {question: "Dernière étape : quel est le domaine&nbsp;?", options: [
         opt(IV.prive2(a, b), "ok", "Oui : on retire les deux valeurs.", dedans.prive2(a, b)),
-        opt(IV.prive2(-a, -b), "non", "Attention aux signes : chaque facteur s'annule en sa propre valeur.", dedans.prive2(-a, -b)),
+        opt(IV.prive2(-a, -b), "non", "Attention aux signes : cherchez la valeur de $x$ qui rend chaque facteur égal à 0.", dedans.prive2(-a, -b)),
         opt(IV.prive(a), "non", "Il y a deux valeurs interdites.", dedans.prive(a))]},
       resultat: `D=${IV.prive2(a, b)}` };
   }},
@@ -1794,11 +1794,11 @@ const MODELES = [
     const k = alea(1, 9);
     return { depart: `f(x)=\\dfrac{${k}}{x}+\\sqrt{x}`, f: x => k / x + Math.sqrt(x), points: [0], etapes: [
       { question: "quelles conditions&nbsp;?", choix: "$x\\neq0$ et $x\\geq0$", ok: "Oui : une condition pour le dénominateur, une pour la racine.", indice: "Il y a deux zones à risque.",
-        faux: [{choix: "$x\\geq0$ seulement", v: "non", r: "Et le dénominateur ? Il interdit $x=0$."}, {choix: "$x\\neq0$ seulement", v: "non", r: "Et la racine ? Elle interdit les négatifs."}],
+        faux: [{choix: "$x\\geq0$ seulement", v: "non", r: "Et le dénominateur ? Il interdit $x=0$."}, {choix: "$x\\neq0$ seulement", v: "non", r: "Et la racine ? Elle interdit les nombres négatifs."}],
         ligne: "x\\neq0 \\text{ et } x\\geq0 \\iff x>0" }],
       final: {question: "Dernière étape : quel est le domaine&nbsp;?", options: [
-        opt(IV.droiteO(0), "ok", "Oui : positif, mais pas zéro.", dedans.droiteO(0)), opt(IV.droiteF(0), "non", "$x=0$ annule le dénominateur.", dedans.droiteF(0)),
-        opt(IV.prive(0), "non", "Les négatifs sont interdits par la racine.", dedans.prive(0))]},
+        opt(IV.droiteO(0), "ok", "Oui : positif, mais pas zéro.", dedans.droiteO(0)), opt(IV.droiteF(0), "non", "Avec $x=0$, le dénominateur est nul.", dedans.droiteF(0)),
+        opt(IV.prive(0), "non", "La racine interdit les nombres négatifs.", dedans.prive(0))]},
       resultat: `D=${IV.droiteO(0)}` };
   }},
 ];
@@ -1813,35 +1813,35 @@ exerciceGuide($("#exo"), {tirer: tirerExo, cle: PAGE, suite: "l'exercice 4 de la
 /* ================= QCM final noté (commun/qcm-final.js) ================= */
 const QCM = [
   () => { const a = alea(1, 9), c = nonNul(-6, 6);
-    return { enonce: `Domaine de définition de $f(x)=\\dfrac{${a}}{x${sg(-c)}}$&nbsp;:`,
+    return { enonce: `Quel est le domaine de définition de $f(x)=\\dfrac{${a}}{x${sg(-c)}}$&nbsp;?`,
       choix: [{t: `$\\R\\setminus\\{${nt(c)}\\}$`, ok: true}, {t: `$\\R\\setminus\\{${nt(-c)}\\}$`, r: `Le dénominateur s'annule quand $x${sg(-c)}=0$, c'est-à-dire $x=${nt(c)}$.`},
         {t: `$]${nt(c)},+\\infty[$`, r: "Un dénominateur doit seulement être non nul : il peut être négatif."}, {t: "$\\R$", r: `Pour $x=${nt(c)}$, on diviserait par 0.`}],
       corr: `<p>Condition : $x${sg(-c)}\\neq0\\iff x\\neq${nt(c)}$ $(\\fct{z${sg(c)}})$. Donc $D_f=\\R\\setminus\\{${nt(c)}\\}$.</p>` }; },
   () => { const c = nonNul(-8, 8);
-    return { enonce: `Domaine de définition de $g(x)=\\sqrt{x${sg(-c)}}$&nbsp;:`,
-      choix: [{t: `$[${nt(c)},+\\infty[$`, ok: true}, {t: `$]${nt(c)},+\\infty[$`, r: `$\\sqrt0=0$ existe : $${nt(c)}$ est inclus, crochet fermé.`},
-        {t: `$]-\\infty,${nt(c)}]$`, r: `Pour $x$ grand, $x${sg(-c)}$ est positif : le domaine part vers $+\\infty$.`}, {t: `$[${nt(-c)},+\\infty[$`, r: `$x${sg(-c)}\\geq0\\iff x\\geq${nt(c)}$ : attention au signe.`}],
+    return { enonce: `Quel est le domaine de définition de $g(x)=\\sqrt{x${sg(-c)}}$&nbsp;?`,
+      choix: [{t: `$[${nt(c)},+\\infty[$`, ok: true}, {t: `$]${nt(c)},+\\infty[$`, r: `$\\sqrt0=0$ existe : $${nt(c)}$ est dans le domaine, donc le crochet est fermé.`},
+        {t: `$]-\\infty,${nt(c)}]$`, r: `Pour $x$ grand, $x${sg(-c)}$ est positif : le domaine va jusqu'à $+\\infty$.`}, {t: `$[${nt(-c)},+\\infty[$`, r: `$x${sg(-c)}\\geq0\\iff x\\geq${nt(c)}$ : attention au signe.`}],
       corr: `<p>Condition : $x${sg(-c)}\\geq0\\iff x\\geq${nt(c)}$ $(\\fct{z${sg(c)}})$, donc $D_g=[${nt(c)},+\\infty[$.</p>` }; },
   () => { const m = alea(2, 5), q = nonNul(-5, 6), k = m * q;
-    return { enonce: `Domaine de définition de $h(x)=\\sqrt{${nt(k)}-${m}x}$&nbsp;:`,
+    return { enonce: `Quel est le domaine de définition de $h(x)=\\sqrt{${nt(k)}-${m}x}$&nbsp;?`,
       choix: [{t: `$]-\\infty,${nt(q)}]$`, ok: true}, {t: `$[${nt(q)},+\\infty[$`, r: `En divisant les deux membres par $-${m}$ (négatif), le sens de l'inégalité s'inverse.`},
-        {t: `$]-\\infty,${nt(-q)}]$`, r: `Erreur de signe : $-${m}x\\geq${nt(-k)}\\iff x\\leq${nt(q)}$.`}, {t: `$]-\\infty,${nt(q)}[$`, r: `$\\sqrt0$ existe : $${nt(q)}$ est inclus.`}],
+        {t: `$]-\\infty,${nt(-q)}]$`, r: `Erreur de signe : $-${m}x\\geq${nt(-k)}\\iff x\\leq${nt(q)}$.`}, {t: `$]-\\infty,${nt(q)}[$`, r: `$\\sqrt0$ existe : $${nt(q)}$ est dans le domaine.`}],
       corr: `<p>$${nt(k)}-${m}x\\geq0\\iff -${m}x\\geq${nt(-k)}$ $(\\fct{z${sg(-k)}})$ $\\iff x\\leq${nt(q)}$ $(\\fct{z/(-${m})}$, le sens s'inverse$)$. Donc $]-\\infty,${nt(q)}]$.</p>`,
       controle: () => k - m * (q - .5) >= 0 && k - m * (q + .5) < 0 ? [] : ["domaine faux"] }; },
   () => { const a = alea(1, 6); let b; do b = alea(1, 6); while (b === a);
-    return { enonce: `Domaine de définition de $f(x)=\\dfrac{1}{(x-${a})(x+${b})}$&nbsp;:`,
+    return { enonce: `Quel est le domaine de définition de $f(x)=\\dfrac{1}{(x-${a})(x+${b})}$&nbsp;?`,
       choix: [{t: `$\\R\\setminus\\{-${b},${a}\\}$`, ok: true}, {t: `$\\R\\setminus\\{${a},${b}\\}$`, r: `$x+${b}=0\\iff x=-${b}$.`},
-        {t: `$\\R\\setminus\\{${a}\\}$`, r: `Le facteur $x+${b}$ peut aussi s'annuler.`}, {t: `$]${a},+\\infty[$`, r: "Le dénominateur doit être non nul, pas positif."}],
+        {t: `$\\R\\setminus\\{${a}\\}$`, r: `Le facteur $x+${b}$ peut aussi s'annuler.`}, {t: `$]${a},+\\infty[$`, r: "Le dénominateur ne doit pas être nul, mais il peut être négatif."}],
       corr: `<p>Un produit est nul si l'un des facteurs est nul : il faut $x\\neq${a}$ et $x\\neq-${b}$. Donc $\\R\\setminus\\{-${b},${a}\\}$.</p>` }; },
   () => { const a = alea(1, 6), b = alea(1, 7);
-    return { enonce: `Domaine de définition de $f(x)=\\dfrac{\\sqrt{x+${a}}}{x-${b}}$&nbsp;:`,
-      choix: [{t: `$[-${a},${b}[\\,\\cup\\,]${b},+\\infty[$`, ok: true}, {t: `$[-${a},+\\infty[$`, r: `Il faut aussi retirer $${b}$, où le dénominateur s'annule.`},
-        {t: `$]-${a},${b}[\\,\\cup\\,]${b},+\\infty[$`, r: `$\\sqrt0$ existe : $-${a}$ est inclus.`}, {t: `$\\R\\setminus\\{${b}\\}$`, r: "La racine impose aussi une condition."}],
+    return { enonce: `Quel est le domaine de définition de $f(x)=\\dfrac{\\sqrt{x+${a}}}{x-${b}}$&nbsp;?`,
+      choix: [{t: `$[-${a},${b}[\\,\\cup\\,]${b},+\\infty[$`, ok: true}, {t: `$[-${a},+\\infty[$`, r: `Il faut aussi enlever $${b}$, car cette valeur donne un dénominateur nul.`},
+        {t: `$]-${a},${b}[\\,\\cup\\,]${b},+\\infty[$`, r: `$\\sqrt0$ existe : $-${a}$ est dans le domaine.`}, {t: `$\\R\\setminus\\{${b}\\}$`, r: "Il y a aussi une condition pour la racine."}],
       corr: `<p>Deux conditions <strong>en même temps</strong> : $x+${a}\\geq0\\iff x\\geq-${a}$, et $x-${b}\\neq0\\iff x\\neq${b}$.</p>` }; },
   () => { const a = alea(2, 7);
-    return { enonce: `Domaine de définition de $f(x)=\\dfrac{1}{x^2-${a * a}}$&nbsp;:`,
+    return { enonce: `Quel est le domaine de définition de $f(x)=\\dfrac{1}{x^2-${a * a}}$&nbsp;?`,
       choix: [{t: `$\\R\\setminus\\{-${a},${a}\\}$`, ok: true}, {t: `$\\R\\setminus\\{${a}\\}$`, r: `$x^2=${a * a}$ a deux solutions : $${a}$ et $-${a}$.`},
-        {t: `$\\R\\setminus\\{${a * a}\\}$`, r: `C'est $x^2$ qui ne doit pas valoir $${a * a}$, pas $x$.`}, {t: `$]-${a},${a}[$`, r: `Au-delà de $-${a}$ et de $${a}$, le dénominateur est positif, donc non nul : ces valeurs conviennent aussi.`}],
+        {t: `$\\R\\setminus\\{${a * a}\\}$`, r: `C'est $x^2$ qui ne doit pas valoir $${a * a}$, pas $x$.`}, {t: `$]-${a},${a}[$`, r: `Avant $-${a}$ et après $${a}$, le dénominateur est positif, donc il n'est pas nul : ces valeurs sont aussi dans le domaine.`}],
       corr: `<p>$x^2-${a * a}=(x-${a})(x+${a})$ s'annule en $${a}$ et en $-${a}$.</p>` }; },
   () => { const a = alea(1, 6);
     return { enonce: `Pour $f(x)=\\dfrac{1}{x}+\\sqrt{x+${a}}$, quelle valeur est dans le domaine de définition&nbsp;?`,
@@ -1853,7 +1853,7 @@ const QCM = [
         {t: `$\\iff ${m}x\\geq-${k}\\quad(\\fct{z+${k}})$`, r: `On a ajouté $${k}$ à gauche seulement : à droite, $0+${k}=${k}$.`},
         {t: `$\\iff x-${k}\\geq0\\quad(\\fct{z/${m}})$`, r: `En divisant par $${m}$, on divise <strong>tout</strong> le membre : $x-${fracTeX(k, m)}$.`},
         {t: `$\\iff ${m}x\\leq${k}\\quad(\\fct{z+${k}})$`, r: "Ajouter un nombre ne change jamais le sens d'une inégalité (fonction croissante)."}],
-      corr: `$$\\begin{aligned} & ${m}x-${k}\\geq0 \\\\ \\iff{}& ${m}x\\geq${k} \\quad (\\fct{z+${k}}) \\\\ \\iff{}& x\\geq${q} \\quad (\\fct{z/${m}}) \\end{aligned}$$<p>Même opération des deux côtés ; diviser par $${m}>0$ garde le sens.</p>` }; },
+      corr: `$$\\begin{aligned} & ${m}x-${k}\\geq0 \\\\ \\iff{}& ${m}x\\geq${k} \\quad (\\fct{z+${k}}) \\\\ \\iff{}& x\\geq${q} \\quad (\\fct{z/${m}}) \\end{aligned}$$<p>On fait la même opération des deux côtés. Quand on divise par $${m}>0$, le sens ne change pas.</p>` }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

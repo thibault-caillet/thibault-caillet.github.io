@@ -387,20 +387,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 2 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Passer d'un terme à un autre, retrouver la raison</h1>
-  <p class="chapeau">Pour aller de <span class="m">u_k</span> à <span class="m">u_n</span>, on fait <span class="m">n-k</span> pas. Chaque pas ajoute <span class="m">r</span> (arithmétique) ou multiplie par <span class="m">q</span> (géométrique). Compter les pas, c'est tout le secret.</p>
+  <p class="chapeau">Passer d'un terme au terme suivant, c'est faire un pas. Pour aller de <span class="m">u_k</span> à <span class="m">u_n</span>, il faut donc <span class="m">n-k</span> pas. À chaque pas, on ajoute <span class="m">r</span> (suite arithmétique) ou on multiplie par <span class="m">q</span> (suite géométrique). Le plus important est de bien compter les pas.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="2">
   <div class="num">1 · La situation</div>
   <h2>Un abonnement qui augmente chaque année</h2>
-  <p>Le prix d'un abonnement logiciel augmente chaque année <strong>du même montant</strong>. Il valait 48&nbsp;€ en 2022 et vaut 60&nbsp;€ en 2026.</p>
+  <p>Une entreprise paie un abonnement pour un logiciel. Le prix augmente chaque année <strong>du même nombre d'euros</strong>. En 2022, l'abonnement coûtait 48&nbsp;€. En 2026, il coûte 60&nbsp;€.</p>
   <div class="qcm">
-    <p class="question">De combien augmente-t-il chaque année&nbsp;?</p>
+    <p class="question">De combien d'euros le prix augmente-t-il chaque année&nbsp;?</p>
     <div class="choix">
       <button type="button" data-v="non" data-r="De 2022 à 2026, il y a 5 années (5 prix), mais seulement <strong>4 hausses</strong> : 2022→2023, 2023→2024, 2024→2025, 2025→2026."><span>de 2,40&nbsp;€ (12 ÷ 5)</span></button>
-      <button type="button" data-v="ok" data-r="Oui : 4 hausses entre 2022 et 2026, $\dfrac{60-48}{4}=3$ €. On compte les <strong>pas</strong>, pas les années."><span>de 3&nbsp;€ (12 ÷ 4)</span></button>
-      <button type="button" data-v="non" data-r="12 € est la hausse totale sur 4 ans, pas la hausse annuelle."><span>de 12&nbsp;€</span></button>
+      <button type="button" data-v="ok" data-r="Oui : 4 hausses entre 2022 et 2026, $\dfrac{60-48}{4}=3$ €. Il faut compter les <strong>hausses</strong>, pas les années."><span>de 3&nbsp;€ (12 ÷ 4)</span></button>
+      <button type="button" data-v="non" data-r="12 €, c'est la hausse totale en 4 ans. On cherche la hausse pour une seule année."><span>de 12&nbsp;€</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -410,7 +410,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee" data-exercices="2 et 3">
   <div class="num">2 · L'idée</div>
   <h2>Compter les pas entre deux termes</h2>
-  <p>Choisissez deux indices <span class="m">k</span> et <span class="m">n</span>. Chaque pas, marqué au-dessus du terme d'arrivée, ajoute <span class="m">r</span> (suite arithmétique) ou multiplie par <span class="m">q</span> (suite géométrique).</p>
+  <p>Dans <span class="m">u_n</span>, le nombre <span class="m">n</span> s'appelle l'indice. Choisissez deux indices <span class="m">k</span> et <span class="m">n</span> avec les curseurs. À chaque pas, on ajoute <span class="m">r</span> (suite arithmétique) ou on multiplie par <span class="m">q</span> (suite géométrique).</p>
   <div class="scene">
     <div class="puces" id="p-type"><button type="button" data-t="ar">Arithmétique</button><button type="button" data-t="ge">Géométrique</button></div>
     <div class="frise-reg">
@@ -422,7 +422,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-frise" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Les formules explicites.</strong> Avec <span class="m">k=0</span>, on retrouve les formules du cours&nbsp;:</p>
+    <p><strong>Les formules explicites.</strong> Avec ces formules, on calcule <span class="m">u_n</span> directement, à partir de <span class="m">u_0</span> ou d'un autre terme <span class="m">u_k</span>&nbsp;:</p>
     <div class="md">\begin{gathered} \text{arithmétique :} \\ u_n=u_0+nr \\ u_n=u_k+(n-k)\,r \\[8pt] \text{géométrique :} \\ u_n=u_0\times q^n \\ u_n=u_k\times q^{\,n-k} \end{gathered}</div>
   </div>
 </section>
@@ -433,21 +433,21 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>Retrouver la raison, puis le premier terme</h2>
   <div class="encadre">
     <ol>
-      <li>Écrire le lien entre les deux termes connus&nbsp;: <span class="m">u_n=u_k+(n-k)\,r</span> ou <span class="m">u_n=u_k\times q^{\,n-k}</span>.</li>
-      <li>Isoler la raison&nbsp;: <span class="m">r=\dfrac{u_n-u_k}{n-k}</span>&nbsp;; pour une suite géométrique, <span class="m">q^{\,n-k}=\dfrac{u_n}{u_k}</span> donc <span class="m">q=\Big(\dfrac{u_n}{u_k}\Big)^{1/(n-k)}</span>&nbsp;: une <strong>racine</strong>, pas une division.</li>
-      <li>Redescendre à <span class="m">u_0</span>&nbsp;: <span class="m">u_0=u_k-kr</span>, ou <span class="m">u_0=\dfrac{u_k}{q^k}</span>.</li>
+      <li>Écrire la formule avec les deux termes qu'on connaît&nbsp;: <span class="m">u_n=u_k+(n-k)\,r</span> ou <span class="m">u_n=u_k\times q^{\,n-k}</span>.</li>
+      <li>Calculer la raison. Pour une suite arithmétique, <span class="m">r=\dfrac{u_n-u_k}{n-k}</span>. Pour une suite géométrique, <span class="m">q^{\,n-k}=\dfrac{u_n}{u_k}</span>, donc <span class="m">q=\Big(\dfrac{u_n}{u_k}\Big)^{1/(n-k)}</span>. On prend une <strong>racine</strong>, on ne divise pas par <span class="m">n-k</span>.</li>
+      <li>Revenir au premier terme <span class="m">u_0</span>&nbsp;: <span class="m">u_0=u_k-kr</span> (suite arithmétique) ou <span class="m">u_0=\dfrac{u_k}{q^k}</span> (suite géométrique).</li>
     </ol>
   </div>
 
   <h3>Exemple 1 · Arithmétique (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Une suite arithmétique vérifie <span class="m">v_4=23</span> et <span class="m">v_9=48</span>. Trouver <span class="m">r</span>, <span class="m">v_0</span>, puis <span class="m">v_{12}</span>.</p>
+      <p>Une suite est arithmétique. On sait que <span class="m">v_4=23</span> et <span class="m">v_9=48</span>. On cherche <span class="m">r</span>, <span class="m">v_0</span>, puis <span class="m">v_{12}</span>.</p>
       <div class="qcm">
-        <p class="question">Combien de pas entre <span class="m">v_4</span> et <span class="m">v_9</span>&nbsp;?</p>
+        <p class="question">Combien y a-t-il de pas entre <span class="m">v_4</span> et <span class="m">v_9</span>&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="ok" data-r="Oui : $9-4=5$ pas, donc $v_9=v_4+5r$."><span>5</span></button>
-          <button type="button" data-v="non" data-r="Il y a 6 <strong>termes</strong> de $v_4$ à $v_9$, mais 5 <strong>pas</strong> entre eux."><span>6</span></button>
+          <button type="button" data-v="non" data-r="De $v_4$ à $v_9$, il y a 6 <strong>termes</strong>, mais seulement 5 <strong>pas</strong>."><span>6</span></button>
           <button type="button" data-v="non" data-r="On part de $v_4$, pas de $v_0$ : $9-4=5$ pas."><span>9</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -465,7 +465,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="md">\begin{gathered} v_n=3+5n \\ v_{12}=3+5\times12=63 \end{gathered}</div>
-      <p>Contrôle&nbsp;: <span class="m">v_4=3+20=23</span> ✓ et <span class="m">v_9=3+45=48</span> ✓.</p>
+      <p>Vérification&nbsp;: <span class="m">v_4=3+20=23</span> ✓ et <span class="m">v_9=3+45=48</span> ✓.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -473,23 +473,23 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Géométrique (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Une suite géométrique de raison <span class="m">q&gt;0</span> vérifie <span class="m">w_1=50</span> et <span class="m">w_4=400</span>.</p>
+      <p>Une suite est géométrique, de raison <span class="m">q&gt;0</span>. On sait que <span class="m">w_1=50</span> et <span class="m">w_4=400</span>. On cherche <span class="m">q</span>, <span class="m">w_0</span>, puis <span class="m">w_6</span>.</p>
       <div class="qcm">
-        <p class="question">Quelle relation&nbsp;?</p>
+        <p class="question">Quelle formule est juste&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="On multiplie par $q$ à chaque pas : 3 pas donnent $q^3$, pas $3q$."><span class="m">400=50\times3q</span></button>
-          <button type="button" data-v="ok" data-r="Oui : $4-1=3$ pas, chacun multiplie par $q$."><span class="m">400=50\times q^3</span></button>
-          <button type="button" data-v="non" data-r="On part de $w_1$ : $4-1=3$ pas, pas 4."><span class="m">400=50\times q^4</span></button>
+          <button type="button" data-v="non" data-r="On multiplie par $q$ à chaque pas. Avec 3 pas, on multiplie par $q^3$, pas par $3q$."><span class="m">400=50\times3q</span></button>
+          <button type="button" data-v="ok" data-r="Oui : il y a $4-1=3$ pas, et on multiplie par $q$ à chaque pas."><span class="m">400=50\times q^3</span></button>
+          <button type="button" data-v="non" data-r="On part de $w_1$, pas de $w_0$ : il y a $4-1=3$ pas."><span class="m">400=50\times q^4</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">\begin{aligned} & 400=50\,q^3 \\ \iff{}& q^3=8 && (\fct{z/50}) \\ \iff{}& q=8^{1/3}=2 && (\fct{z^{1/3}}) \end{aligned}</div>
-      <p>On défait le cube par la racine cubique <span class="m">z\mapsto z^{1/3}</span>, valable car <span class="m">q&gt;0</span>. Contrôle&nbsp;: <span class="m">2^3=8</span> ✓.</p>
+      <p>Pour enlever la puissance 3, on prend la racine cubique <span class="m">z\mapsto z^{1/3}</span>. On peut le faire, car <span class="m">q&gt;0</span>. Vérification&nbsp;: <span class="m">2^3=8</span> ✓.</p>
     </div>
     <div class="etape">
-      <div class="saisie" data-reponse="25" data-ok="Exact : $w_0=\dfrac{w_1}{q}=\dfrac{50}{2}=25$." data-non="Pour redescendre d'un pas, on divise par $q$." data-aide="$w_1=w_0\times2$, donc $w_0=50/2$.">
+      <div class="saisie" data-reponse="25" data-ok="Exact : $w_0=\dfrac{w_1}{q}=\dfrac{50}{2}=25$." data-non="Pour revenir en arrière d'un pas, il faut diviser par $q$, pas soustraire." data-aide="$w_1=w_0\times2$, donc $w_0=50/2$.">
         <p class="question">Que vaut <span class="m">w_0</span>&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Valeur de w0</label><span class="m">w_0=</span><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
@@ -504,20 +504,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 3 · Quel indice&nbsp;? (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>On pose <span class="m">u_n=12+7n</span>. Pour quel <span class="m">n</span> a-t-on <span class="m">u_n=96</span>&nbsp;?</p>
-      <div class="saisie" data-reponse="12" data-ok="Exact : $12+7n=96\iff7n=84\iff n=12$, qui est bien un entier naturel." data-non="Enlevez 12 des deux côtés, puis divisez par 7." data-aide="$7n=84$.">
-        <p class="question">Indice <span class="m">n</span>&nbsp;?</p>
+      <p>On donne la suite <span class="m">u_n=12+7n</span>. Pour quel indice <span class="m">n</span> a-t-on <span class="m">u_n=96</span>&nbsp;?</p>
+      <div class="saisie" data-reponse="12" data-ok="Exact : $12+7n=96\iff7n=84\iff n=12$. C'est bien un nombre entier." data-non="Enlevez 12 des deux côtés, puis divisez par 7." data-aide="$7n=84$.">
+        <p class="question">Que vaut <span class="m">n</span>&nbsp;?</p>
         <div class="champ"><label for="ex3" class="sr">Indice n</label><span class="m">n=</span><input id="ex3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Et pour <span class="m">u_n=100</span>&nbsp;?</p>
+        <p class="question">Et maintenant, pour quel indice <span class="m">n</span> a-t-on <span class="m">u_n=100</span>&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="$12+7n=100$ donne $n=\dfrac{88}{7}\approx12{,}57$ : ce n'est pas un indice."><span class="m">n\approx12{,}57</span></button>
+          <button type="button" data-v="non" data-r="Le calcul donne bien $n=\dfrac{88}{7}\approx12{,}57$. Mais un indice est toujours un nombre entier."><span class="m">n\approx12{,}57</span></button>
           <button type="button" data-v="non" data-r="$u_{13}=12+91=103\neq100$."><span class="m">n=13</span></button>
-          <button type="button" data-v="ok" data-r="Oui : $n=\dfrac{88}{7}$ n'est pas un entier. $u_{12}=96$ et $u_{13}=103$ : la suite «&nbsp;saute&nbsp;» par-dessus 100."><span>Aucun indice ne convient</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $n=\dfrac{88}{7}$ n'est pas un entier. $u_{12}=96$ et $u_{13}=103$ : aucun terme n'est égal à 100."><span>Aucun indice n'est possible</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -526,7 +526,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div data-rappel-equation>
-    <p>Dans <span class="m">48=23+5r</span>, on enlève 23 <strong>des deux côtés</strong>, puis on divise les deux membres par 5. Dans <span class="m">q^3=8</span>, la dernière opération subie par <span class="m">q</span> est le cube&nbsp;: on applique <span class="m">z\mapsto z^{1/3}</span> aux deux membres, et non une division par 3.</p>
+    <p>Dans <span class="m">48=23+5r</span>, on enlève 23 <strong>des deux côtés</strong>, puis on divise les deux membres par 5. Dans <span class="m">q^3=8</span>, <span class="m">q</span> est à la puissance 3. Pour enlever cette puissance, on applique <span class="m">z\mapsto z^{1/3}</span> aux deux membres. On ne divise pas par 3.</p>
   </div>
 </section>
 
@@ -537,24 +537,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · Suite arithmétique avec <span class="m">v_2=11</span> et <span class="m">v_8=29</span>&nbsp;: trouver <span class="m">r</span></div>
+      <div class="titre">Copie A · Une suite arithmétique a pour termes <span class="m">v_2=11</span> et <span class="m">v_8=29</span>. On cherche <span class="m">r</span> et <span class="m">v_0</span>.</div>
       <button type="button" class="ligne" data-faux="Entre $v_2$ et $v_8$, il y a $8-2=6$ pas : $v_8=v_2+6r$, donc $r=\dfrac{18}{6}=3$ et $v_0=11-6=5$."><span class="m">v_8=v_2+7r</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">29=11+7r\iff r=\dfrac{18}{7}\approx2{,}57</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle des lignes précédentes. L&#x27;erreur est avant… une raison qui « tombe mal » doit alerter."><span class="m">v_0=11-2\times\dfrac{18}{7}\approx5{,}86</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">29=11+7r\iff r=\dfrac{18}{7}\approx2{,}57</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut. Une raison comme $18/7$ est bizarre : dans ce cas, vérifiez vos calculs."><span class="m">v_0=11-2\times\dfrac{18}{7}\approx5{,}86</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · Suite géométrique (<span class="m">q&gt;0</span>) avec <span class="m">u_1=16</span> et <span class="m">u_5=81</span>&nbsp;: trouver <span class="m">q</span></div>
+      <div class="titre">Copie B · Une suite géométrique (<span class="m">q&gt;0</span>) a pour termes <span class="m">u_1=16</span> et <span class="m">u_5=81</span>. On cherche <span class="m">q</span>.</div>
       <button type="button" class="ligne" data-r="Juste : $5-1=4$ pas."><span class="m">u_5=u_1\times q^4</span></button>
       <button type="button" class="ligne" data-r="Juste : $81\div16=5{,}0625$."><span class="m">q^4=\dfrac{81}{16}=5{,}0625</span></button>
-      <button type="button" class="ligne" data-faux="On défait la puissance 4 par une racine quatrième, pas en divisant par 4 : $q=5{,}0625^{1/4}=1{,}5$. Contrôle : $1{,}5^4=5{,}0625$ ✓."><span class="m">q=\dfrac{5{,}0625}{4}\approx1{,}27</span></button>
+      <button type="button" class="ligne" data-faux="Pour enlever la puissance 4, on prend la racine quatrième, on ne divise pas par 4 : $q=5{,}0625^{1/4}=1{,}5$. Vérification : $1{,}5^4=5{,}0625$ ✓."><span class="m">q=\dfrac{5{,}0625}{4}\approx1{,}27</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · Suite arithmétique avec <span class="m">u_6=40</span> et <span class="m">r=3</span>&nbsp;: trouver <span class="m">u_0</span> et <span class="m">u_{10}</span></div>
+      <div class="titre">Copie C · Dans une suite arithmétique, <span class="m">u_6=40</span> et <span class="m">r=3</span>. On cherche <span class="m">u_0</span> et <span class="m">u_{10}</span>.</div>
       <button type="button" class="ligne" data-r="Juste."><span class="m">u_6=u_0+6r</span></button>
-      <button type="button" class="ligne" data-faux="On redescend de 6 pas : $u_0=40-6\times3=22$. Puis $u_{10}=22+30=52$."><span class="m">u_0=40-3=37</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">u_{10}=37+10\times3=67</span></button>
+      <button type="button" class="ligne" data-faux="Il y a 6 pas entre $u_0$ et $u_6$ : $u_0=40-6\times3=22$. Ensuite, $u_{10}=22+30=52$."><span class="m">u_0=40-3=37</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">u_{10}=37+10\times3=67</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -564,7 +564,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="2 et 3">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Retrouver la raison et le premier terme d'une suite arithmétique ou géométrique, ou trouver l'indice d'un terme. Gardez un brouillon et une calculatrice.</p>
+  <p>Selon l'exercice, vous cherchez la raison et le premier terme d'une suite, ou l'indice d'un terme. Prenez un brouillon et une calculatrice.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -574,17 +574,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>De <span class="m">u_k</span> à <span class="m">u_n</span>&nbsp;: <span class="m">n-k</span> pas (et <span class="m">n-k+1</span> termes).</li>
-      <li>Arithmétique&nbsp;: <span class="m">u_n=u_0+nr=u_k+(n-k)\,r</span>, et <span class="m">r=\dfrac{u_n-u_k}{n-k}</span>.</li>
-      <li>Géométrique&nbsp;: <span class="m">u_n=u_0\,q^n=u_k\,q^{\,n-k}</span>, et <span class="m">q=\Big(\dfrac{u_n}{u_k}\Big)^{1/(n-k)}</span>&nbsp;: une racine, jamais une division par <span class="m">n-k</span>.</li>
-      <li>Redescendre&nbsp;: <span class="m">u_0=u_k-kr</span> ou <span class="m">u_0=\dfrac{u_k}{q^k}</span>. Contrôler avec les deux termes donnés.</li>
-      <li>Résoudre <span class="m">u_n=b</span>&nbsp;: la solution doit être un entier naturel, sinon aucun terme ne vaut <span class="m">b</span>.</li>
+      <li>De <span class="m">u_k</span> à <span class="m">u_n</span>, il y a <span class="m">n-k</span> pas (et <span class="m">n-k+1</span> termes).</li>
+      <li>Suite arithmétique&nbsp;: <span class="m">u_n=u_0+nr=u_k+(n-k)\,r</span>, et <span class="m">r=\dfrac{u_n-u_k}{n-k}</span>.</li>
+      <li>Suite géométrique&nbsp;: <span class="m">u_n=u_0\,q^n=u_k\,q^{\,n-k}</span>, et <span class="m">q=\Big(\dfrac{u_n}{u_k}\Big)^{1/(n-k)}</span>. On prend une racine, on ne divise jamais par <span class="m">n-k</span>.</li>
+      <li>Pour revenir au premier terme&nbsp;: <span class="m">u_0=u_k-kr</span> ou <span class="m">u_0=\dfrac{u_k}{q^k}</span>. Vérifiez ensuite votre résultat avec les deux termes de l'énoncé.</li>
+      <li>Quand on résout <span class="m">u_n=b</span>, on doit trouver un nombre entier positif ou nul pour <span class="m">n</span>. Sinon, aucun terme n'est égal à <span class="m">b</span>.</li>
     </ol>
   </div>
   <div class="suite">
     <div class="carte"><b>Sur la feuille 1</b>Exercices 2 et 3 (partie I).</div>
     <div class="carte"><b>Dans le cours</b>Suites arithmétiques et géométriques (II.1, II.2)&nbsp;: méthodes pour déterminer la raison et le terme initial.</div>
-    <div class="carte"><b>Notion suivante</b>Additionner les termes&nbsp;: sommes arithmétiques et géométriques.</div>
+    <div class="carte"><b>Notion suivante</b>Additionner les termes d'une suite arithmétique ou géométrique.</div>
   </div>
   <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques financières · Thibault Caillet</p>
 </section>
@@ -720,7 +720,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -789,7 +789,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -874,7 +874,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1027,7 +1027,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1072,12 +1072,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1446,9 +1446,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1579,10 +1579,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1679,8 +1679,8 @@ const lin2 = (a, b) => `${nt(a)}${b === 1 ? "+" : b === -1 ? "-" : sg(b)}n`;
     });
     const d = n - k;
     $("#f-frise").innerHTML = tex(type === "ar" ? `u_{${n}}=u_{${k}}+${d === 1 ? "" : d}\\,r` : `u_{${n}}=u_{${k}}\\times q${d === 1 ? "" : `^{${d}}`}`, true);
-    $("#m-frise").innerHTML = d === 0 ? "Même terme&nbsp;: aucun pas." : `De <i>u</i><sub>${k}</sub> à <i>u</i><sub>${n}</sub>&nbsp;: <strong>${d} pas</strong> (${n}&nbsp;−&nbsp;${k}), pour ${d + 1} termes. ` +
-      (type === "ar" ? `On ajoute ${d} fois <i>r</i>.` : `On multiplie ${d} fois par <i>q</i>, d'où la puissance ${d}.`);
+    $("#m-frise").innerHTML = d === 0 ? "C'est le même terme&nbsp;: il n'y a aucun pas." : `De <i>u</i><sub>${k}</sub> à <i>u</i><sub>${n}</sub>, il y a <strong>${d} pas</strong> (${n}&nbsp;−&nbsp;${k}) et ${d + 1} termes. ` +
+      (type === "ar" ? `On ajoute ${d} fois <i>r</i>.` : `On multiplie ${d} fois par <i>q</i>&nbsp;: c'est <i>q</i> à la puissance ${d}.`);
   }
   rk.addEventListener("input", () => dessiner(rk)); rn.addEventListener("input", () => dessiner(rn));
   $("#p-type").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { type = b.dataset.t; dessiner(); } });
@@ -1693,24 +1693,24 @@ function tirerAr() {
   do { a = alea(-10, 40); r = nonNul(-9, 12); k = alea(1, 5); uk = a + k * r; } while (uk === 0 || a === 0);
   const d = alea(2, 6), n = k + d, m = n + alea(1, 6), un = a + n * r, um = a + m * r;
   const fk = k === 1 ? "u_0=u_1-r" : `u_0=u_{${k}}-${k}r`;
-  return { consigne: `Suite arithmétique : $u_{${k}}=${uk}$ et $u_{${n}}=${un}$. Trouvez $r$, $u_0$, puis $u_{${m}}$.`, depart: `u_{${k}}=${uk}\\ \\text{et}\\ u_{${n}}=${un}`, brut: {type: "ar", a, r, k, n, m, uk, un},
+  return { consigne: `Dans une suite arithmétique, on sait que $u_{${k}}=${uk}$ et $u_{${n}}=${un}$. Trouvez $r$, $u_0$, puis $u_{${m}}$.`, depart: `u_{${k}}=${uk}\\ \\text{et}\\ u_{${n}}=${un}`, brut: {type: "ar", a, r, k, n, m, uk, un},
     etapes: [
-      { question: `quelle relation entre $u_{${k}}$ et $u_{${n}}$&nbsp;?`, choix: `$${un}=${uk}+${d}r$`, ok: `Oui : $${n}-${k}=${d}$ pas.`, indice: "Comptez les pas entre les deux indices.",
-        faux: [{choix: `$${un}=${uk}+${d + 1}r$`, v: "non", r: `Il y a ${d + 1} termes, mais ${d} pas.`}, {choix: `$${un}=${uk}\\times r^{${d}}$`, v: "non", r: "On ajoute $r$ à chaque pas : c'est une suite arithmétique."}],
+      { question: `quelle formule relie $u_{${k}}$ et $u_{${n}}$&nbsp;?`, choix: `$${un}=${uk}+${d}r$`, ok: `Oui : il y a $${n}-${k}=${d}$ pas.`, indice: "Comptez les pas entre les deux indices.",
+        faux: [{choix: `$${un}=${uk}+${d + 1}r$`, v: "non", r: `Il y a ${d + 1} termes, mais seulement ${d} pas.`}, {choix: `$${un}=${uk}\\times r^{${d}}$`, v: "non", r: "C'est une suite arithmétique : à chaque pas, on ajoute $r$, on ne multiplie pas."}],
         ligne: `${un}=${uk}+${d}r`, lien: "\\Rightarrow" },
-      { question: "pour isoler $r$, première opération&nbsp;?", choix: `$\\fct{z${sg(-uk)}}$`, ok: `Oui : on retire $${nt(uk)}$ des deux côtés.`, indice: `Le terme $${d}r$ est accompagné de $${nt(uk)}$ : enlevez-le des deux côtés.`,
-        faux: [{choix: `$\\fct{z/${d}}$`, v: "non", r: `Il faudrait diviser <strong>tout</strong> le membre, $${uk}$ compris : retirez d'abord $${nt(uk)}$.`}, {choix: `$\\fct{z${sg(uk)}}$`, v: "non", r: "Le signe est inversé : pour faire disparaître $" + nt(uk) + "$, on applique l'opération contraire."}].filter(f => uk !== 0),
+      { question: "pour isoler $r$, quelle opération faut-il faire en premier&nbsp;?", choix: `$\\fct{z${sg(-uk)}}$`, ok: `Oui : on enlève $${nt(uk)}$ des deux côtés.`, indice: `À côté de $${d}r$, il y a $${nt(uk)}$. Il faut enlever ce nombre des deux côtés.`,
+        faux: [{choix: `$\\fct{z/${d}}$`, v: "non", r: `Pour diviser, il faudrait diviser <strong>tout</strong> le membre, même $${uk}$. C'est plus simple d'enlever d'abord $${nt(uk)}$.`}, {choix: `$\\fct{z${sg(uk)}}$`, v: "non", r: "C'est le mauvais signe : pour faire disparaître $" + nt(uk) + "$, il faut faire l'opération contraire."}].filter(f => uk !== 0),
         ligne: `${un - uk}=${d}r`, note: `\\fct{z${sg(-uk)}}` },
-      { question: "puis&nbsp;?", choix: `$\\fct{z/${d}}$`, ok: `Oui : le ${d} multiplie $r$.`, indice: `$${d}r$, c'est $${d}\\times r$.`,
-        faux: [{choix: `$\\fct{z-${d}}$`, v: "non", r: `Le ${d} multiplie $r$ : on divise.`}, {choix: `$\\fct{${d}z}$`, v: "non", r: "On s'éloigne de $r$ : on divise."}],
+      { question: "quelle est l'opération suivante&nbsp;?", choix: `$\\fct{z/${d}}$`, ok: `Oui : $r$ est multiplié par ${d}, donc on divise par ${d}.`, indice: `$${d}r$, c'est $${d}\\times r$.`,
+        faux: [{choix: `$\\fct{z-${d}}$`, v: "non", r: `$r$ est multiplié par ${d} : il faut diviser, pas soustraire.`}, {choix: `$\\fct{${d}z}$`, v: "non", r: "Il faut diviser, pas multiplier."}],
         ligne: `r=${r}`, note: `\\fct{z/${d}}` },
-      { question: "comment obtenir $u_0$&nbsp;?", choix: `$${fk}$`, ok: `Oui : ${k} pas entre $u_0$ et $u_{${k}}$.`, indice: `$u_{${k}}=u_0+${k === 1 ? "" : k}r$.`,
-        faux: [...(k > 1 ? [{choix: `$u_0=u_{${k}}-r$`, v: "non", r: `Il y a ${k} pas entre $u_0$ et $u_{${k}}$, pas un seul.`}] : []), {choix: `$u_0=u_{${k}}+${k === 1 ? "" : k}r$`, v: "non", r: "On redescend : on retire les pas."}, {choix: `$u_0=u_{${k}}-${k + 1}r$`, v: "non", r: `${k} pas seulement.`}],
+      { question: "comment obtenir $u_0$&nbsp;?", choix: `$${fk}$`, ok: `Oui : il y a ${k} pas entre $u_0$ et $u_{${k}}$.`, indice: `$u_{${k}}=u_0+${k === 1 ? "" : k}r$.`,
+        faux: [...(k > 1 ? [{choix: `$u_0=u_{${k}}-r$`, v: "non", r: `Il y a ${k} pas entre $u_0$ et $u_{${k}}$, pas un seul.`}] : []), {choix: `$u_0=u_{${k}}+${k === 1 ? "" : k}r$`, v: "non", r: "On revient en arrière : il faut soustraire, pas ajouter."}, {choix: `$u_0=u_{${k}}-${k + 1}r$`, v: "non", r: `Il y a seulement ${k} pas entre $u_0$ et $u_{${k}}$.`}],
         ligne: `u_0=${uk}-${mul2(k, r)}=${a}`, lien: "\\Rightarrow" }],
     finale: {lien: "\\Rightarrow", ligne: `u_{${m}}=${a}+${mul2(m, r)}=${um}`},
     question: `Dernière étape : calculez $u_{${m}}$.`, inconnue: `u_{${m}}`, reponse: um,
-    retourFaux: v => egaux(v, a + (m - 1) * r) ? `$u_{${m}}=u_0+${m}r$ : ${m} pas depuis $u_0$.` : egaux(v, un + m * r) ? `Depuis $u_{${n}}$, il y a $${m}-${n}$ pas.` : "Ce n'est pas la bonne valeur.",
-    aideFinale: `$u_{${m}}=u_0+${m}r=${a}+${mul2(m, r)}$.`, verif: `$u_n=${lin2(a, r)}$. Contrôle : $u_{${k}}=${uk}$ ✓, $u_{${n}}=${un}$ ✓.` };
+    retourFaux: v => egaux(v, a + (m - 1) * r) ? `Il y a ${m} pas depuis $u_0$ : $u_{${m}}=u_0+${m}r$.` : egaux(v, un + m * r) ? `Quand on part de $u_{${n}}$, il y a seulement $${m}-${n}$ pas.` : "Ce n'est pas la bonne valeur.",
+    aideFinale: `$u_{${m}}=u_0+${m}r=${a}+${mul2(m, r)}$.`, verif: `$u_n=${lin2(a, r)}$. Vérification : $u_{${k}}=${uk}$ ✓, $u_{${n}}=${un}$ ✓.` };
 }
 const CAS_GE = [[2, 6], [3, 4], [.5, 5], [1.5, 4], [1.1, 4], [1.2, 4], [.8, 4], [4, 3], [1.5, 3]]; // [q, exposant maximal]
 function tirerGe() {
@@ -1720,39 +1720,39 @@ function tirerGe() {
     if (n > emax || d < 2 || (q === 2 && d === 2)) continue; // 4/2 = 2 et 2² = 4 : la division semblerait défaire la puissance
     const uk = arrondi(a * q ** k), un = arrondi(a * q ** n), um = arrondi(a * q ** m), qd = arrondi(q ** d);
     if (uk === 1 || [uk, un, qd].some(v => decimales2(v) > 4) || decimales2(um) > 3 || um > 1e6) continue;
-    const fauxU0 = k === 1 ? {choix: `$u_0=u_1-q$`, v: "non", r: "Pour redescendre d'un pas, on divise par $q$."} : {choix: `$u_0=\\dfrac{u_{${k}}}{q}$`, v: "non", r: `${k} pas : on divise par $q^{${k}}$.`};
-    return { consigne: `Suite géométrique ($q>0$) : $u_{${k}}=${nt(uk)}$ et $u_{${n}}=${nt(un)}$. Trouvez $q$, $u_0$, puis $u_{${m}}$.`, depart: `u_{${k}}=${nt(uk)}\\ \\text{et}\\ u_{${n}}=${nt(un)}`, brut: {type: "ge", a, q, k, n, m, uk, un},
+    const fauxU0 = k === 1 ? {choix: `$u_0=u_1-q$`, v: "non", r: "Pour revenir en arrière d'un pas, il faut diviser par $q$, pas soustraire."} : {choix: `$u_0=\\dfrac{u_{${k}}}{q}$`, v: "non", r: `Il y a ${k} pas : il faut diviser par $q^{${k}}$.`};
+    return { consigne: `Dans une suite géométrique ($q>0$), on sait que $u_{${k}}=${nt(uk)}$ et $u_{${n}}=${nt(un)}$. Trouvez $q$, $u_0$, puis $u_{${m}}$.`, depart: `u_{${k}}=${nt(uk)}\\ \\text{et}\\ u_{${n}}=${nt(un)}`, brut: {type: "ge", a, q, k, n, m, uk, un},
       etapes: [
-        { question: `quelle relation entre $u_{${k}}$ et $u_{${n}}$&nbsp;?`, choix: `$${nt(un)}=${nt(uk)}\\times q^{${d}}$`, ok: `Oui : ${d} pas, chacun multiplie par $q$.`, indice: "Comptez les pas ; chaque pas multiplie par $q$.",
-          faux: [{choix: `$${nt(un)}=${nt(uk)}\\times q^{${d + 1}}$`, v: "non", r: `${n}-${k}=${d} pas.`}, {choix: `$${nt(un)}=${nt(uk)}+${d}q$`, v: "non", r: "On multiplie par $q$ à chaque pas, on n'ajoute pas."}],
+        { question: `quelle formule relie $u_{${k}}$ et $u_{${n}}$&nbsp;?`, choix: `$${nt(un)}=${nt(uk)}\\times q^{${d}}$`, ok: `Oui : il y a ${d} pas, et on multiplie par $q$ à chaque pas.`, indice: "Comptez les pas entre les deux indices. À chaque pas, on multiplie par $q$.",
+          faux: [{choix: `$${nt(un)}=${nt(uk)}\\times q^{${d + 1}}$`, v: "non", r: `Il y a ${n}-${k}=${d} pas.`}, {choix: `$${nt(un)}=${nt(uk)}+${d}q$`, v: "non", r: "On multiplie par $q$ à chaque pas, on n'ajoute pas."}],
           ligne: `${nt(un)}=${nt(uk)}\\,q^{${d}}`, lien: "\\Rightarrow" },
-        { question: `pour isoler $q^{${d}}$&nbsp;?`, choix: `$\\fct{z/${nt(uk)}}$`, ok: `Oui : $q^{${d}}$ est multiplié par $${nt(uk)}$.`, indice: `$q^{${d}}$ est multiplié par $${nt(uk)}$.`,
-          faux: [{choix: `$\\fct{z^{1/${d}}}$`, v: "non", r: `La puissance n'est pas encore seule : elle est multipliée par $${nt(uk)}$. On divise d'abord.`}, {choix: `$\\fct{z-${nt(uk)}}$`, v: "non", r: `$${nt(uk)}$ multiplie : on divise.`}],
+        { question: `pour isoler $q^{${d}}$, quelle opération faut-il faire&nbsp;?`, choix: `$\\fct{z/${nt(uk)}}$`, ok: `Oui : $q^{${d}}$ est multiplié par $${nt(uk)}$, donc on divise par ce nombre.`, indice: `$q^{${d}}$ est multiplié par $${nt(uk)}$.`,
+          faux: [{choix: `$\\fct{z^{1/${d}}}$`, v: "non", r: `$q^{${d}}$ n'est pas encore seul : il est multiplié par $${nt(uk)}$. Il faut d'abord diviser.`}, {choix: `$\\fct{z-${nt(uk)}}$`, v: "non", r: `$q^{${d}}$ est multiplié par $${nt(uk)}$ : il faut diviser, pas soustraire.`}],
           ligne: `q^{${d}}=${nt(qd)}`, note: `\\fct{z/${nt(uk)}}` },
-        { question: `pour obtenir $q$&nbsp;?`, choix: `$\\fct{z^{1/${d}}}$`, ok: `Oui : la racine ${d === 2 ? "carrée" : d === 3 ? "cubique" : d + "-ième"} défait la puissance ${d} ($q>0$).`, indice: `Quelle fonction défait $z\\mapsto z^{${d}}$ ?`,
-          faux: [{choix: `$\\fct{z/${d}}$`, v: "non", r: `Une puissance ne se défait pas par une division : le nombre $\\frac{${nt(qd)}}{${d}}$, élevé à la puissance ${d}, ne redonne pas $${nt(qd)}$.`}, {choix: `$\\fct{z-${d}}$`, v: "non", r: "Soustraire ne défait pas une puissance."}],
+        { question: `comment obtenir $q$&nbsp;?`, choix: `$\\fct{z^{1/${d}}}$`, ok: `Oui : la racine ${d === 2 ? "carrée" : d === 3 ? "cubique" : d + "-ième"} enlève la puissance ${d} (on peut le faire, car $q>0$).`, indice: `Quelle opération enlève une puissance ${d} ?`,
+          faux: [{choix: `$\\fct{z/${d}}$`, v: "non", r: `Une division n'enlève pas une puissance. Vérifiez : si on met $\\frac{${nt(qd)}}{${d}}$ à la puissance ${d}, on ne retrouve pas $${nt(qd)}$.`}, {choix: `$\\fct{z-${d}}$`, v: "non", r: "Une soustraction n'enlève pas une puissance."}],
           ligne: `q=${nt(qd)}^{1/${d}}=${nt(q)}`, note: `\\fct{z^{1/${d}}}` },
-        { question: "comment obtenir $u_0$&nbsp;?", choix: k === 1 ? "$u_0=\\dfrac{u_1}{q}$" : `$u_0=\\dfrac{u_{${k}}}{q^{${k}}}$`, ok: `Oui : $u_{${k}}=u_0\\times q${k === 1 ? "" : "^{" + k + "}"}$.`, indice: `$u_{${k}}=u_0\\times q${k === 1 ? "" : "^{" + k + "}"}$ : on redescend en divisant.`,
-          faux: [{choix: `$u_0=u_{${k}}\\times q${k === 1 ? "" : "^{" + k + "}"}$`, v: "non", r: "On redescend : on divise par $q$ à chaque pas."}, fauxU0],
+        { question: "comment obtenir $u_0$&nbsp;?", choix: k === 1 ? "$u_0=\\dfrac{u_1}{q}$" : `$u_0=\\dfrac{u_{${k}}}{q^{${k}}}$`, ok: `Oui : $u_{${k}}=u_0\\times q${k === 1 ? "" : "^{" + k + "}"}$.`, indice: `$u_{${k}}=u_0\\times q${k === 1 ? "" : "^{" + k + "}"}$. Pour revenir en arrière, il faut diviser.`,
+          faux: [{choix: `$u_0=u_{${k}}\\times q${k === 1 ? "" : "^{" + k + "}"}$`, v: "non", r: "On revient en arrière : à chaque pas, il faut diviser par $q$, pas multiplier."}, fauxU0],
           ligne: `u_0=\\dfrac{${nt(uk)}}{${nt(q)}${k === 1 ? "" : "^{" + k + "}"}}=${nt(a)}`, lien: "\\Rightarrow" }],
       finale: {lien: "\\Rightarrow", ligne: `u_{${m}}=${nt(a)}\\times${nt(q)}^{${m}}=${milliers(nt(um))}`},
       question: `Dernière étape : calculez $u_{${m}}$ (valeur exacte).`, inconnue: `u_{${m}}`, reponse: um,
-      retourFaux: v => egaux(v, arrondi(a * q ** (m - 1))) ? `$u_{${m}}=u_0\\times q^{${m}}$ : ${m} pas depuis $u_0$.` : egaux(v, arrondi(a * q * m)) ? "C'est une puissance, pas un produit par l'indice." : "Ce n'est pas la bonne valeur.",
-      aideFinale: `$u_{${m}}=${nt(a)}\\times${nt(q)}^{${m}}$ (calculatrice : <code>${String(a)}*${String(q)}^${m}</code>).`, verif: `$u_n=${nt(a)}\\times${nt(q)}^n$. Contrôle : $u_{${k}}=${nt(uk)}$ ✓, $u_{${n}}=${nt(un)}$ ✓.` };
+      retourFaux: v => egaux(v, arrondi(a * q ** (m - 1))) ? `Il y a ${m} pas depuis $u_0$ : $u_{${m}}=u_0\\times q^{${m}}$.` : egaux(v, arrondi(a * q * m)) ? `Vous avez multiplié par ${m}. Il faut mettre $q$ à la puissance ${m}.` : "Ce n'est pas la bonne valeur.",
+      aideFinale: `$u_{${m}}=${nt(a)}\\times${nt(q)}^{${m}}$ (calculatrice : <code>${String(a)}*${String(q)}^${m}</code>).`, verif: `$u_n=${nt(a)}\\times${nt(q)}^n$. Vérification : $u_{${k}}=${nt(uk)}$ ✓, $u_{${n}}=${nt(un)}$ ✓.` };
   }
 }
 function tirerIndice() {
   const a = alea(2, 40), r = alea(2, 12), n = alea(4, 25), V = a + n * r;
-  return { consigne: `On pose $u_n=${lin2(a, r)}$. Pour quel indice $n$ a-t-on $u_n=${V}$&nbsp;?`, depart: `${lin2(a, r)}=${V}`, brut: {type: "ind", a, r, n, V},
+  return { consigne: `On donne la suite $u_n=${lin2(a, r)}$. Pour quel indice $n$ a-t-on $u_n=${V}$&nbsp;?`, depart: `${lin2(a, r)}=${V}`, brut: {type: "ind", a, r, n, V},
     etapes: [
-      { question: "première opération&nbsp;?", choix: `$\\fct{z-${a}}$`, ok: `Oui : on retire $${a}$ des deux côtés.`, indice: `$${r}n$ est accompagné de $+${a}$.`,
-        faux: [{choix: `$\\fct{z/${r}}$`, v: "non", r: `Diviser tout le membre par $${r}$ laisserait $\\frac{${a}}{${r}}$ : retirez d'abord $${a}$.`}, {choix: `$\\fct{z+${a}}$`, v: "non", r: "Pour faire disparaître $+" + a + "$, on retire " + a + "."}],
+      { question: "quelle opération faut-il faire en premier&nbsp;?", choix: `$\\fct{z-${a}}$`, ok: `Oui : on enlève $${a}$ des deux côtés.`, indice: `À côté de $${r}n$, il y a $${a}$. Il faut d'abord enlever ce nombre.`,
+        faux: [{choix: `$\\fct{z/${r}}$`, v: "non", r: `Si on divise tout le membre par $${r}$, il reste une fraction, $\\frac{${a}}{${r}}$. C'est plus simple d'enlever d'abord $${a}$.`}, {choix: `$\\fct{z+${a}}$`, v: "non", r: "Pour faire disparaître $+" + a + "$, il faut soustraire " + a + "."}],
         ligne: `${r}n=${V - a}`, note: `\\fct{z-${a}}` },
-      { question: "puis&nbsp;?", choix: `$\\fct{z/${r}}$`, ok: `Oui : le ${r} multiplie $n$.`, indice: `$${r}n=${r}\\times n$.`,
-        faux: [{choix: `$\\fct{z-${r}}$`, v: "non", r: `Le ${r} multiplie $n$ : on divise.`}, {choix: `$\\fct{${r}z}$`, v: "non", r: "On s'éloigne de $n$."}],
+      { question: "quelle est l'opération suivante&nbsp;?", choix: `$\\fct{z/${r}}$`, ok: `Oui : $n$ est multiplié par ${r}, donc on divise par ${r}.`, indice: `$${r}n=${r}\\times n$.`,
+        faux: [{choix: `$\\fct{z-${r}}$`, v: "non", r: `$n$ est multiplié par ${r} : il faut diviser, pas soustraire.`}, {choix: `$\\fct{${r}z}$`, v: "non", r: "Il faut diviser, pas multiplier."}],
         ligne: `n=${n}`, note: `\\fct{z/${r}}` }],
-    cache: "n=\\inc{?}", question: "Dernière étape : l'indice $n$ (un entier naturel).", inconnue: "n", reponse: n,
-    retourFaux: v => egaux(v, (V + a) / r) ? `On retire $${a}$, on ne l'ajoute pas.` : egaux(v, V / r - a) ? "On retire d'abord $" + a + "$, puis on divise." : "Ce n'est pas le bon indice.",
+    cache: "n=\\inc{?}", question: "Dernière étape : que vaut l'indice $n$ ? (C'est un nombre entier.)", inconnue: "n", reponse: n,
+    retourFaux: v => egaux(v, (V + a) / r) ? `Il faut soustraire $${a}$, pas l'ajouter.` : egaux(v, V / r - a) ? "Il faut d'abord soustraire $" + a + "$, puis diviser." : "Ce n'est pas le bon indice.",
     aideFinale: `$n=\\dfrac{${V - a}}{${r}}$.`, verif: `$u_{${n}}=${a}+${r}\\times${n}=${V}$ ✓.` };
 }
 function tirerExo() { const t = Math.random(); return t < .4 ? tirerAr() : t < .8 ? tirerGe() : tirerIndice(); }
@@ -1761,42 +1761,42 @@ exerciceGuide($("#exo"), {tirer: tirerExo, cle: PAGE, suite: "les exercices 2 et
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const a = alea(5, 60), r = nonNul(-8, 15), m = alea(6, 30), v = a + m * r;
-    return qValeur({enonce: `Suite arithmétique : $u_0=${a}$ et $r=${r}$. Que vaut $u_{${m}}$&nbsp;?`, juste: v, calcul: a + r * m,
-      faux: [{v: a + (m - 1) * r, r: `${m} pas séparent $u_0$ de $u_{${m}}$.`}, {v: (a + r) * m, r: `$u_{${m}}=u_0+${m}r$ : on ne multiplie pas $u_0$.`}, {v: a + m + r, r: `$${m}r$ est un produit.`}],
+    return qValeur({enonce: `Une suite arithmétique a pour premier terme $u_0=${a}$ et pour raison $r=${r}$. Que vaut $u_{${m}}$&nbsp;?`, juste: v, calcul: a + r * m,
+      faux: [{v: a + (m - 1) * r, r: `Il y a ${m} pas entre $u_0$ et $u_{${m}}$.`}, {v: (a + r) * m, r: `On multiplie seulement $r$ par ${m}, pas $u_0$ : $u_{${m}}=u_0+${m}r$.`}, {v: a + m + r, r: `$${m}r$ veut dire $${m}\\times r$ : il faut multiplier, pas additionner.`}],
       corr: `<p>$u_{${m}}=u_0+${m}r=${a}+${mul2(m, r)}=${v}$.</p>`}); },
   () => { const k = alea(3, 8), uk = alea(10, 80), r = nonNul(-6, 9), n = k + alea(3, 12), v = uk + (n - k) * r;
-    return qValeur({enonce: `Suite arithmétique : $u_{${k}}=${uk}$ et $r=${r}$. Que vaut $u_{${n}}$&nbsp;?`, juste: v, calcul: uk + r * (n - k),
-      faux: [{v: uk + n * r, r: `De $u_{${k}}$ à $u_{${n}}$ : $${n}-${k}$ pas, pas ${n}.`}, {v: uk + (n - k + 1) * r, r: `$${n}-${k}=${n - k}$ pas.`}, {v: uk + (n - k) * r - k * r, r: "Restez sur $u_{" + k + "}$ : pas besoin de redescendre à $u_0$."}],
+    return qValeur({enonce: `Dans une suite arithmétique, $u_{${k}}=${uk}$ et $r=${r}$. Que vaut $u_{${n}}$&nbsp;?`, juste: v, calcul: uk + r * (n - k),
+      faux: [{v: uk + n * r, r: `De $u_{${k}}$ à $u_{${n}}$, il y a seulement $${n}-${k}$ pas. Il n'y en a pas ${n}.`}, {v: uk + (n - k + 1) * r, r: `Il y a $${n}-${k}=${n - k}$ pas.`}, {v: uk + (n - k) * r - k * r, r: "On part de $u_{" + k + "}$. Il ne faut pas revenir à $u_0$."}],
       corr: `<p>$u_{${n}}=u_{${k}}+(${n}-${k})r=${uk}+${mul2(n - k, r)}=${v}$.</p>`}); },
   () => { const k = alea(1, 6), d = alea(3, 8), n = k + d, r = nonNul(-7, 9), uk = alea(-10, 50), un = uk + d * r;
-    return qValeur({enonce: `Suite arithmétique : $u_{${k}}=${uk}$ et $u_{${n}}=${un}$. Que vaut la raison $r$&nbsp;?`, juste: r, calcul: (un - uk) / (n - k),
-      faux: [{v: (un - uk) / (d + 1), r: `$${n}-${k}=${d}$ pas, pas ${d + 1}.`}, {v: (un - uk) / n, r: `On part de $u_{${k}}$ : ${d} pas.`}, {v: un - uk, r: "C'est l'écart total sur les " + d + " pas."}],
+    return qValeur({enonce: `Dans une suite arithmétique, $u_{${k}}=${uk}$ et $u_{${n}}=${un}$. Que vaut la raison $r$&nbsp;?`, juste: r, calcul: (un - uk) / (n - k),
+      faux: [{v: (un - uk) / (d + 1), r: `Il y a $${n}-${k}=${d}$ pas. Il n'y en a pas ${d + 1}.`}, {v: (un - uk) / n, r: `On part de $u_{${k}}$, pas de $u_0$ : il y a ${d} pas.`}, {v: un - uk, r: "C'est la différence totale pour les " + d + " pas. Il faut encore diviser par " + d + "."}],
       corr: `<p>$u_{${n}}=u_{${k}}+${d}r$, donc $r=\\dfrac{${un}-${nt(uk, true)}}{${d}}=\\dfrac{${un - uk}}{${d}}=${r}$.</p>`}); },
   () => { let q, d, k, uk, un;
     do { [q, d] = choisir([[2, 3], [3, 2], [2, 4], [1.5, 2], [1.1, 2], [1.2, 2], [.5, 3], [3, 3], [1.5, 4], [1.1, 3]]); k = alea(1, 3); const a = choisir([4, 8, 10, 16, 20, 100]); uk = arrondi(a * q ** k); un = arrondi(a * q ** (k + d)); }
     while (uk === 1 || decimales2(uk) > 3 || decimales2(un) > 3);
     const rap = arrondi(un / uk);
-    return qValeur({enonce: `Suite géométrique de raison $q>0$ : $u_{${k}}=${nt(uk)}$ et $u_{${k + d}}=${milliers(nt(un))}$. Que vaut $q$&nbsp;?`, juste: q, calcul: Math.pow(un / uk, 1 / d),
-      faux: [{v: rap / d, r: `$q^{${d}}=${nt(rap)}$ : on prend une racine, on ne divise pas par ${d}.`}, {v: rap, r: `C'est $q^{${d}}$, pas $q$.`}, {v: Math.pow(rap, 1 / (d + 1)), r: `${d} pas, donc une racine d'ordre ${d}.`}],
+    return qValeur({enonce: `Dans une suite géométrique de raison $q>0$, $u_{${k}}=${nt(uk)}$ et $u_{${k + d}}=${milliers(nt(un))}$. Que vaut $q$&nbsp;?`, juste: q, calcul: Math.pow(un / uk, 1 / d),
+      faux: [{v: rap / d, r: `On a $q^{${d}}=${nt(rap)}$. Pour trouver $q$, il faut prendre une racine, pas diviser par ${d}.`}, {v: rap, r: `C'est $q^{${d}}$, pas $q$. Il faut encore prendre une racine.`}, {v: Math.pow(rap, 1 / (d + 1)), r: `Il y a ${d} pas : il faut calculer la puissance $1/${d}$.`}],
       corr: `<p>$u_{${k + d}}=u_{${k}}\\,q^{${d}}$, donc $q^{${d}}=\\dfrac{${milliers(nt(un))}}{${nt(uk)}}=${nt(rap)}$ et $q=${nt(rap)}^{1/${d}}=${nt(q)}$.</p>`}); },
   () => { const k = alea(2, 9), r = nonNul(-9, 12), a = alea(-5, 40), uk = a + k * r;
-    return qValeur({enonce: `Suite arithmétique : $u_{${k}}=${uk}$ et $r=${r}$. Que vaut $u_0$&nbsp;?`, juste: a, calcul: uk - k * r,
-      faux: [{v: uk - r, r: `${k} pas séparent $u_0$ de $u_{${k}}$.`}, {v: uk + k * r, r: "Pour redescendre, on retire les pas."}, {v: uk - (k + 1) * r, r: `${k} pas, pas ${k + 1}.`}],
+    return qValeur({enonce: `Dans une suite arithmétique, $u_{${k}}=${uk}$ et $r=${r}$. Que vaut $u_0$&nbsp;?`, juste: a, calcul: uk - k * r,
+      faux: [{v: uk - r, r: `Il y a ${k} pas entre $u_0$ et $u_{${k}}$, pas un seul.`}, {v: uk + k * r, r: "On revient en arrière : il faut soustraire, pas ajouter."}, {v: uk - (k + 1) * r, r: `Il y a ${k} pas. Il n'y en a pas ${k + 1}.`}],
       corr: `<p>$u_{${k}}=u_0+${k}r$, donc $u_0=${uk}-${mul2(k, r)}=${a}$.</p>`}); },
   () => { const [q, m] = choisir([[2, 5], [2, 7], [3, 4], [1.5, 3], [1.1, 3], [1.2, 2], [.5, 4], [1.05, 2], [.9, 3]]), a = choisir([3, 5, 10, 20, 100, 1000]), v = a * q ** m;
-    return qValeur({enonce: `Suite géométrique : $u_0=${a}$ et $q=${nt(q)}$. Que vaut $u_{${m}}$&nbsp;?`, juste: v, calcul: a * Math.pow(q, m),
-      faux: [{v: a * q ** (m - 1), r: `${m} pas depuis $u_0$ : $q^{${m}}$.`}, {v: a + m * q, r: "On multiplie par $q$ à chaque pas, on n'ajoute pas."}, {v: a * q * m, r: `$q^{${m}}$, pas $q\\times${m}$.`}],
+    return qValeur({enonce: `Une suite géométrique a pour premier terme $u_0=${a}$ et pour raison $q=${nt(q)}$. Que vaut $u_{${m}}$&nbsp;?`, juste: v, calcul: a * Math.pow(q, m),
+      faux: [{v: a * q ** (m - 1), r: `Il y a ${m} pas depuis $u_0$ : il faut multiplier par $q^{${m}}$.`}, {v: a + m * q, r: "On multiplie par $q$ à chaque pas, on n'ajoute pas."}, {v: a * q * m, r: `Il faut calculer $q^{${m}}$, pas $q\\times${m}$.`}],
       corr: `<p>$u_{${m}}=u_0\\times q^{${m}}=${a}\\times${nt(q)}^{${m}}${nbTeX(v).startsWith("\\approx") ? "" : "="}${nbTeX(v)}$.</p>`}); },
   () => { const a = alea(3, 30), r = alea(3, 9), exact = Math.random() < .6, n = alea(5, 20), V = a + n * r + (exact ? 0 : alea(1, r - 1));
     const sol = (V - a) / r;
-    return { enonce: `On pose $u_n=${a}+${r}n$. Pour quel indice $n$ a-t-on $u_n=${V}$&nbsp;?`,
-      choix: [{t: exact ? `$n=${n}$` : "aucun indice ne convient", ok: true}, {t: exact ? "aucun indice ne convient" : `$n=${Math.ceil(sol)}$`, r: exact ? `$n=\\frac{${V - a}}{${r}}=${n}$ est un entier.` : `$u_{${Math.ceil(sol)}}=${a + Math.ceil(sol) * r}\\neq${V}$.`},
-        {t: `$n=${nb2(V / r - a)}$`, r: `On retire d'abord $${a}$, puis on divise par $${r}$.`}, {t: `$n=${nb2((V + a) / r)}$`, r: `On retire $${a}$ des deux côtés, on ne l'ajoute pas.`}],
-      corr: `<p>$${a}+${r}n=${V}\\iff${r}n=${V - a}\\iff n=\\frac{${V - a}}{${r}}${exact ? `=${n}` : `\\approx${nt(Math.round(sol * 100) / 100)}`}$. ${exact ? "C'est un entier naturel." : "Ce n'est pas un entier : aucun terme ne vaut " + V + "."}</p>`,
+    return { enonce: `On donne la suite $u_n=${a}+${r}n$. Pour quel indice $n$ a-t-on $u_n=${V}$&nbsp;?`,
+      choix: [{t: exact ? `$n=${n}$` : "aucun indice n'est possible", ok: true}, {t: exact ? "aucun indice n'est possible" : `$n=${Math.ceil(sol)}$`, r: exact ? `$n=\\frac{${V - a}}{${r}}=${n}$ est un entier.` : `$u_{${Math.ceil(sol)}}=${a + Math.ceil(sol) * r}\\neq${V}$.`},
+        {t: `$n=${nb2(V / r - a)}$`, r: `Il faut d'abord soustraire $${a}$, puis diviser par $${r}$.`}, {t: `$n=${nb2((V + a) / r)}$`, r: `Il faut soustraire $${a}$ des deux côtés, pas l'ajouter.`}],
+      corr: `<p>$${a}+${r}n=${V}\\iff${r}n=${V - a}\\iff n=\\frac{${V - a}}{${r}}${exact ? `=${n}` : `\\approx${nt(Math.round(sol * 100) / 100)}`}$. ${exact ? "C'est bien un nombre entier." : "Ce n'est pas un nombre entier : aucun terme n'est égal à " + V + "."}</p>`,
       controle: () => [...(exact !== Number.isInteger(arrondi(sol)) ? ["exact ?"] : []), ...(exact && sol !== n ? ["n faux"] : [])] }; },
   () => { const [q, k] = choisir([[2, 3], [2, 4], [3, 2], [1.5, 2], [1.1, 2], [.5, 3], [1.2, 2], [4, 2]]), a = choisir([5, 10, 25, 40, 100, 1000]), uk = arrondi(a * q ** k);
-    return qValeur({enonce: `Suite géométrique : $u_{${k}}=${milliers(nt(uk))}$ et $q=${nt(q)}$. Que vaut $u_0$&nbsp;?`, juste: a, calcul: uk / Math.pow(q, k),
-      faux: [{v: uk * q ** k, r: "Pour redescendre, on divise par $q$ à chaque pas."}, {v: uk / q, r: `${k} pas : on divise par $q^{${k}}$.`}, {v: uk - k * q, r: "On divise par $q$, on ne retire pas."}],
+    return qValeur({enonce: `Dans une suite géométrique, $u_{${k}}=${milliers(nt(uk))}$ et $q=${nt(q)}$. Que vaut $u_0$&nbsp;?`, juste: a, calcul: uk / Math.pow(q, k),
+      faux: [{v: uk * q ** k, r: "On revient en arrière : à chaque pas, il faut diviser par $q$, pas multiplier."}, {v: uk / q, r: `Il y a ${k} pas : il faut diviser par $q^{${k}}$.`}, {v: uk - k * q, r: "Il faut diviser par $q$, pas soustraire."}],
       corr: `<p>$u_{${k}}=u_0\\times q^{${k}}$, donc $u_0=\\dfrac{${milliers(nt(uk))}}{${nt(q)}^{${k}}}=${milliers(nt(a))}$.</p>`}); },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});

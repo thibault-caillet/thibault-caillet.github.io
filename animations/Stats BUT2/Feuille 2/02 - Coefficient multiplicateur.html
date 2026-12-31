@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 2 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Coefficient multiplicateur</h1>
-  <p class="chapeau">Une hausse ou une baisse en % est une multiplication. Pour revenir en arrière, on divise. Cette idée suffit pour les remises, la TVA et les prix d'avant.</p>
+  <p class="chapeau">Pour appliquer une hausse ou une baisse en %, on multiplie. Pour retrouver la valeur d'avant, on divise. C'est tout ce qu'il faut savoir pour les remises et la TVA.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Baisser de 40 %, puis remonter de 40 %</h2>
-<p>En basse saison, un hôtel baisse le prix d'une chambre de 40 % : elle passe de 150 € à 90 €. Au printemps, le directeur veut retrouver le prix de départ. Il demande : « Remontez les prix de 40 %. »</p>
+<p>En basse saison, un hôtel baisse le prix d'une chambre de 40 %. Le prix passe de 150 € à 90 €. Au printemps, le directeur veut retrouver le prix de départ. Il demande : « Augmentez les prix de 40 %. »</p>
 <div class="qcm">
-  <p class="question">Quel prix obtient-on ?</p>
+  <p class="question">Quel est le prix de la chambre après cette hausse ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : les 40 % de hausse se calculent sur 90 €, donc $90+36=126$. Il manque 24 € pour revenir à 150 €."><span>126 €</span></button>
-    <button type="button" data-v="non" data-r="La baisse portait sur 150 €, mais la hausse porte sur 90 € seulement. Elle est donc plus petite, en euros."><span>150 €</span></button>
-    <button type="button" data-v="non" data-r="Vous ajoutez 40 €. Il faut ajouter 40 % de 90 €."><span>130 €</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la hausse de 40 % est calculée sur 90 €, donc $90+36=126$. Il manque 24 € pour revenir à 150 €."><span>126 €</span></button>
+    <button type="button" data-v="non" data-r="La baisse de 40 % est calculée sur 150 €, mais la hausse de 40 % est calculée sur 90 €. En euros, la hausse est donc plus petite que la baisse."><span>150 €</span></button>
+    <button type="button" data-v="non" data-r="Vous avez ajouté 40 €. Il faut ajouter 40 % de 90 €."><span>130 €</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Trouver le chemin du retour</h2>
-<p>Un prix part de 100 €. Choisissez une première évolution. Réglez ensuite la seconde pour revenir <strong>exactement</strong> à 100 €. Au départ, on essaie avec le même pourcentage, en sens contraire (une baisse s'arrête à 100 %).</p>
+<h2>Revenir au prix de départ</h2>
+<p>Un prix est de 100 €. Choisissez d'abord une hausse ou une baisse. Le prix change. Déplacez ensuite le curseur pour revenir <strong>exactement</strong> à 100 €. Au début, le curseur est placé sur le même pourcentage, dans l'autre sens. Vous allez voir que cela ne marche pas.</p>
 <div class="scene">
 <div class="puces" id="p-t"><button type="button">+25 %</button><button type="button">+100 %</button><button type="button">−50 %</button><button type="button">+300 %</button></div>
 <svg class="graphe" id="g-ar" role="img" aria-label="Trois barres : prix de départ, prix après la première évolution, prix après la seconde"></svg>
@@ -456,20 +456,20 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-r">Retour</label><input id="r-r" type="range" min="-100" max="120" step="5" value="-25"><b id="v-r-r"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Le prix d'un carton augmente de 10 %. Quelle baisse le ramène à son prix de départ ?</p>
+  <p class="question">Le prix d'un carton augmente de 10 %. Quelle baisse faut-il ensuite pour revenir au prix de départ ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : la baisse porte sur un prix plus élevé, donc un pourcentage plus petit suffit. $\frac{1}{1{,}10}\approx0{,}909$, soit une baisse d'environ 9,1 %."><span>un peu moins de 10 %</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la baisse est calculée sur un prix plus élevé, donc il faut un pourcentage plus petit. $\frac{1}{1{,}10}\approx0{,}909$, soit une baisse d'environ 9,1 %."><span>un peu moins de 10 %</span></button>
     <button type="button" data-v="non" data-r="$1{,}10\times0{,}90=0{,}99$ : le prix serait 1 % plus bas qu'au départ."><span>exactement 10 %</span></button>
-    <button type="button" data-v="non" data-r="Avec une baisse de 10 %, on descend déjà trop : $1{,}10\times0{,}90=0{,}99$."><span>un peu plus de 10 %</span></button>
+    <button type="button" data-v="non" data-r="Avec une baisse de 10 %, le prix est déjà trop bas : $1{,}10\times0{,}90=0{,}99$."><span>un peu plus de 10 %</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Taux d'évolution et coefficient multiplicateur.</strong> Quand une grandeur passe de $V_0$ à $V_1$ :</p>
+<p><strong>Taux d'évolution et coefficient multiplicateur.</strong> Une valeur passe de $V_0$ (départ) à $V_1$ (arrivée). Le taux d'évolution est $t$ et le coefficient multiplicateur est $CM$ :</p>
 <div class="md">t=\frac{V_1-V_0}{V_0}</div>
 <div class="md">CM=\frac{V_1}{V_0}=1+t</div>
 <p>Hausse de 8 % : $CM=1+0{,}08=1{,}08$. Baisse de 8 % : $CM=1-0{,}08=0{,}92$.</p>
-<p><strong>Aller et retour.</strong> $V_1=V_0\times CM$ et $V_0=\frac{V_1}{CM}$. L'évolution qui ramène au départ a pour coefficient $\frac{1}{CM}$.</p>
+<p><strong>Aller et retour.</strong> $V_1=V_0\times CM$ et $V_0=\frac{V_1}{CM}$. Pour revenir à la valeur de départ, il faut une évolution de coefficient $\frac{1}{CM}$.</p>
 </div>
 </section>
 
@@ -478,11 +478,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>Départ ou arrivée ?</h2>
 <div class="encadre">
 <ol>
-<li>Traduire le pourcentage en coefficient $CM$ : 100 % plus la hausse, ou 100 % moins la baisse.</li>
-<li>Regarder la valeur donnée : est-ce celle de <strong>départ</strong> ou celle d'<strong>arrivée</strong> ?</li>
-<li>Départ connu : on multiplie par $CM$. Arrivée connue : on <strong>divise</strong> par $CM$.</li>
-<li>Pour un taux : calculer un coefficient, puis enlever 1.</li>
-<li>TVA : le taux s'applique au prix hors taxe (HT). Donc $TTC=HT\times CM$.</li>
+<li>Calculer le coefficient $CM$ : 100 % plus la hausse, ou 100 % moins la baisse.</li>
+<li>Regarder la valeur donnée dans l'énoncé : est-ce la valeur de <strong>départ</strong> ou la valeur d'<strong>arrivée</strong> ?</li>
+<li>Si on connaît la valeur de départ, on multiplie par $CM$. Si on connaît la valeur d'arrivée, on <strong>divise</strong> par $CM$.</li>
+<li>Pour trouver un taux d'évolution, calculer le coefficient, puis enlever 1.</li>
+<li>La TVA est calculée sur le prix hors taxe (HT). Le prix toutes taxes comprises (TTC) est donc $TTC=HT\times CM$.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Un prix avant remise, un prix hors taxe (guidé)</h3>
@@ -492,8 +492,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Quel est le coefficient multiplicateur de la remise ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : après la remise, il reste 65 % du prix."><span>$1-0{,}35=0{,}65$</span></button>
-    <button type="button" data-v="non" data-r="0,35 donne le montant de la remise, pas le prix qui reste."><span>$0{,}35$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : après la remise, on paie 65 % du prix."><span>$1-0{,}35=0{,}65$</span></button>
+    <button type="button" data-v="non" data-r="Avec 0,35, on calcule le montant de la remise, pas le prix à payer."><span>$0{,}35$</span></button>
     <button type="button" data-v="non" data-r="Ce serait une hausse de 35 %."><span>$1+0{,}35=1{,}35$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -501,63 +501,63 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">156 € est le prix d'arrivée. Comment retrouver le prix de départ ?</p>
+  <p class="question">156 € est le prix d'arrivée. Quel était le prix de départ ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : le prix de départ multiplié par 0,65 donne 156. On défait la multiplication par une division."><span>$\frac{156}{0{,}65}=240$ €</span></button>
-    <button type="button" data-v="non" data-r="Vous ajoutez 35 % du prix <strong>réduit</strong>. La remise était calculée sur le prix de départ."><span>$156\times1{,}35=210{,}60$ €</span></button>
-    <button type="button" data-v="non" data-r="Ce serait une seconde remise de 35 %."><span>$156\times0{,}65=101{,}40$ €</span></button>
+    <button type="button" data-v="ok" data-r="Oui : le prix de départ multiplié par 0,65 donne 156. Pour retrouver le prix de départ, on divise."><span>$\frac{156}{0{,}65}=240$ €</span></button>
+    <button type="button" data-v="non" data-r="Vous avez ajouté 35 % du prix <strong>réduit</strong>. Mais la remise est calculée sur le prix de départ."><span>$156\times1{,}35=210{,}60$ €</span></button>
+    <button type="button" data-v="non" data-r="Vous avez fait une seconde remise de 35 %."><span>$156\times0{,}65=101{,}40$ €</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>On vérifie dans le sens de l'aller :</p>
+<p>On vérifie en partant du prix de départ :</p>
 <div class="md">240\times0{,}65=156</div>
-<p>Passons à la TVA. Une facture de transport s'élève à 462 € TTC (toutes taxes comprises), avec une TVA de 10 %.</p>
+<p>Voici maintenant un exemple avec la TVA. Une facture de transport est de 462 € TTC (toutes taxes comprises). La TVA est de 10 %.</p>
 <div class="qcm">
   <p class="question">Quel est le prix hors taxe ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : le TTC est le HT multiplié par 1,10. On divise."><span>$\frac{462}{1{,}10}=420$ €</span></button>
-    <button type="button" data-v="non" data-r="Vous retirez 10 % du prix TTC. Or la TVA vaut 10 % du prix <strong>HT</strong>."><span>$462\times0{,}90=415{,}80$ €</span></button>
+    <button type="button" data-v="ok" data-r="Oui : le prix TTC est le prix HT multiplié par 1,10. Pour retrouver le prix HT, on divise."><span>$\frac{462}{1{,}10}=420$ €</span></button>
+    <button type="button" data-v="non" data-r="Vous avez enlevé 10 % du prix TTC. Mais la TVA est égale à 10 % du prix <strong>HT</strong>."><span>$462\times0{,}90=415{,}80$ €</span></button>
     <button type="button" data-v="non" data-r="10 est un pourcentage, pas un montant en euros."><span>$462-10=452$ €</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Le montant de la TVA est la différence des deux prix :</p>
+<p>Le montant de la TVA est la différence entre les deux prix :</p>
 <div class="md">462-420=42</div>
 <p>La TVA est de 42 €. C'est bien 10 % de 420 €.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Quatre questions rapides (à vous)</h3>
-<p>Les situations sont indépendantes, sauf les deux questions sur la TVA.</p>
+<p>Chaque question parle d'une nouvelle situation, sauf les deux questions sur la TVA, qui vont ensemble.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="540" data-ok="Exact : $\frac{621}{1{,}15}=540$ colis." data-non="621 est la valeur d'arrivée : il faut remonter dans le temps." data-aide="Le coefficient est 1,15. Divisez 621 par 1,15.">
-  <p class="question">Un entrepôt traite 621 colis par heure, soit 15 % de plus que l'an dernier. Combien en traitait-il l'an dernier ?</p>
+<div class="saisie" data-reponse="540" data-ok="Exact : $\frac{621}{1{,}15}=540$ colis." data-non="621 est la valeur d'arrivée. On cherche la valeur de départ : quelle opération faut-il faire ?" data-aide="Le coefficient est 1,15. Divisez 621 par 1,15.">
+  <p class="question">Un entrepôt prépare 621 colis par heure. C'est 15 % de plus que l'an dernier. Combien de colis préparait-il par heure l'an dernier ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="80" data-ok="Exact : $\frac{84{,}40}{1{,}055}=80$ €." data-non="Le taux de TVA s'applique au prix HT. Quel est le coefficient qui fait passer du HT au TTC ?" data-aide="Le coefficient est $1+0{,}055=1{,}055$. Divisez 84,40 par ce nombre.">
+<div class="saisie" data-reponse="80" data-ok="Exact : $\frac{84{,}40}{1{,}055}=80$ €." data-non="La TVA est calculée sur le prix HT. Par quel nombre faut-il multiplier le prix HT pour avoir le prix TTC ?" data-aide="Le coefficient est $1+0{,}055=1{,}055$. Divisez 84,40 par ce nombre.">
   <p class="question">Une caisse de fruits coûte 84,40 € TTC, avec une TVA de 5,5 %. Quel est son prix HT, en euros ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="4.4" data-ok="Exact : $84{,}40-80=4{,}40$ €." data-non="La TVA est la différence entre le prix TTC et le prix HT." data-aide="Le prix HT est de 80 €. Retirez-le de 84,40 €.">
+<div class="saisie" data-reponse="4.4" data-ok="Exact : $84{,}40-80=4{,}40$ €." data-non="La TVA est la différence entre le prix TTC et le prix HT." data-aide="Le prix HT est de 80 €. Calculez 84,40 moins 80.">
   <p class="question">Quel est le montant de la TVA sur cette caisse, en euros ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="60" data-ok="Exact : le coefficient de la hausse est 2,5. Celui du retour est $\frac{1}{2{,}5}=0{,}4$, soit une baisse de 60 %." data-non="Attention au coefficient : une hausse de 150 % s'ajoute aux 100 % de départ." data-aide="$CM=1+1{,}50=2{,}5$. Calculez $\frac{1}{2{,}5}$, puis l'écart avec 1.">
-  <p class="question">Pendant une grève, un tarif de transport augmente de 150 %. De quel pourcentage doit-il baisser ensuite pour revenir à son niveau de départ ?</p>
+<div class="saisie" data-reponse="60" data-ok="Exact : le coefficient de la hausse est 2,5. Pour revenir au départ, le coefficient est $\frac{1}{2{,}5}=0{,}4$. C'est une baisse de 60 %." data-non="Calculez d'abord le coefficient de la hausse. Il faut ajouter les 150 % aux 100 % de départ." data-aide="$CM=1+1{,}50=2{,}5$. Calculez $\frac{1}{2{,}5}$, puis la différence avec 1.">
+  <p class="question">Pendant une grève, le prix d'un trajet augmente de 150 %. De quel pourcentage doit-il baisser ensuite pour revenir au prix de départ ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -573,23 +573,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="copies">
 <div class="copie">
   <div class="titre">Copie A · Un abonnement coûte 48 € TTC, avec une TVA de 20 %</div>
-  <button type="button" class="ligne" data-r="Juste : on ajoute au prix HT 20 % de lui-même.">Le prix TTC est le prix HT multiplié par 1,20</button>
-  <button type="button" class="ligne" data-faux="On a retiré 20 % du prix TTC, alors que la TVA est calculée sur le prix HT. On divise : $\frac{48}{1{,}20}=40$ €.">Le prix HT est donc $48\times0{,}80=38{,}40$ €</button>
-  <button type="button" class="ligne" data-r="Juste : le taux de TVA s'applique au prix HT.">Pour un prix HT de 100 €, la TVA serait de 20 €</button>
+  <button type="button" class="ligne" data-r="Juste : on ajoute au prix HT 20 % de ce prix HT.">Le prix TTC est le prix HT multiplié par 1,20</button>
+  <button type="button" class="ligne" data-faux="On a retiré 20 % du prix TTC, mais la TVA est calculée sur le prix HT. Il faut diviser : $\frac{48}{1{,}20}=40$ €.">Le prix HT est donc $48\times0{,}80=38{,}40$ €</button>
+  <button type="button" class="ligne" data-r="Juste : la TVA est calculée sur le prix HT.">Pour un prix HT de 100 €, la TVA serait de 20 €</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · La consommation d'un atelier, de 500 kWh par jour, augmente de 120 %</div>
-  <button type="button" class="ligne" data-faux="1,2 correspond à une hausse de 20 %. Pour une hausse de 120 % : $CM=1+1{,}20=2{,}2$. La consommation passe à 1100 kWh.">Le coefficient multiplicateur est 1,2</button>
-  <button type="button" class="ligne" data-r="Juste : c'est la hausse seule, 120 % de 500.">La hausse est de $1{,}20\times500=600$ kWh par jour</button>
-  <button type="button" class="ligne" data-r="Juste : une hausse de 100 % donnerait déjà le double.">La consommation fait plus que doubler</button>
+  <div class="titre">Copie B · Un atelier consomme 500 kWh par jour. Sa consommation augmente de 120 %</div>
+  <button type="button" class="ligne" data-faux="1,2 correspond à une hausse de 20 %. Pour une hausse de 120 % : $CM=1+1{,}20=2{,}2$. La nouvelle consommation est de 1100 kWh par jour.">Le coefficient multiplicateur est 1,2</button>
+  <button type="button" class="ligne" data-r="Juste : c'est la hausse seulement, 120 % de 500.">La hausse est de $1{,}20\times500=600$ kWh par jour</button>
+  <button type="button" class="ligne" data-r="Juste : avec une hausse de 100 %, la consommation double déjà.">La consommation fait plus que doubler</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Après une baisse de 10 %, une prime est de 720 €</div>
-  <button type="button" class="ligne" data-r="Juste : il reste 90 % de la prime.">Le coefficient multiplicateur de la baisse est 0,90</button>
-  <button type="button" class="ligne" data-r="Juste : on connaît l'arrivée, on divise.">Avant la baisse, la prime était de $\frac{720}{0{,}90}=800$ €</button>
-  <button type="button" class="ligne" data-faux="Une hausse de 10 % donnerait $720\times1{,}10=792$ €. Il faut $\frac{800}{720}-1\approx11{,}1\,\%$ de hausse, car elle porte sur un montant plus petit.">Une hausse de 10 % la ramènerait à 800 €</button>
+  <div class="titre">Copie C · Une prime a baissé de 10 %. Elle est maintenant de 720 €</div>
+  <button type="button" class="ligne" data-r="Juste : le salarié reçoit encore 90 % de la prime.">Le coefficient multiplicateur de la baisse est 0,90</button>
+  <button type="button" class="ligne" data-r="Juste : on connaît la valeur d'arrivée, donc on divise.">Avant la baisse, la prime était de $\frac{720}{0{,}90}=800$ €</button>
+  <button type="button" class="ligne" data-faux="Une hausse de 10 % donnerait $720\times1{,}10=792$ €. Il faut une hausse de $\frac{800}{720}-1\approx11{,}1\,\%$, car elle est calculée sur un montant plus petit.">Avec une hausse de 10 %, la prime revient à 800 €</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -598,7 +598,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="2 (question 3) et 3">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Avant de calculer, dites si la valeur donnée est celle de départ ou celle d'arrivée.</p>
+<p>Avant de calculer, demandez-vous : la valeur de l'énoncé est-elle la valeur de départ ou la valeur d'arrivée ?</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -608,16 +608,16 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="memo">
 <ol>
 <li>$CM=\frac{V_1}{V_0}=1+t$. Hausse de 30 % : 1,30. Baisse de 30 % : 0,70. Hausse de 130 % : 2,30.</li>
-<li>Valeur d'arrivée : on multiplie par $CM$. Valeur de départ : on <strong>divise</strong> par $CM$.</li>
+<li>Pour trouver la valeur d'arrivée, on multiplie par $CM$. Pour trouver la valeur de départ, on <strong>divise</strong> par $CM$.</li>
 <li>Le taux est $CM-1$. Il est négatif pour une baisse.</li>
-<li>L'évolution qui ramène au départ a pour coefficient $\frac{1}{CM}$. Ce n'est jamais le taux opposé.</li>
+<li>Pour revenir à la valeur de départ, le coefficient est $\frac{1}{CM}$. On ne revient jamais au départ avec le même pourcentage dans l'autre sens.</li>
 <li>La TVA est un pourcentage du prix HT : $HT=\frac{TTC}{CM}$.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 2</b>Question 3 de l'exercice 2, et exercice 3.</div>
   <div class="carte"><b>Dans le cours</b>Partie II.2.</div>
-  <div class="carte"><b>Notion suivante</b>Plusieurs évolutions de suite : quelle hausse régulière aurait mené au même résultat ?</div>
+  <div class="carte"><b>Notion suivante</b>Un prix change plusieurs années de suite. Quel est son taux d'évolution moyen par an ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -752,7 +752,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -821,7 +821,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -906,7 +906,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1059,7 +1059,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1104,12 +1104,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1478,9 +1478,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1611,10 +1611,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2051,8 +2051,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2349,52 +2349,52 @@ const PAGE = "sb2n2";
     V.forEach((v, i) => add("text", {x: X(i), y: Y(v) - 7, "text-anchor": "middle", class: "etiquette", fill: "var(--texte)", style: HALO}, fine(eur(v))));
     [a, b].forEach((c, i) => { const x = W * (i + 1) / 3; add("text", {x, y: 15, "text-anchor": "middle", class: "etiquette", fill: i ? `var(--${fini ? "ok" : "inc"})` : "var(--op)"}, "× " + fr(c)); add("path", {d: `M${x - 30} 25H${x + 26}m-6 -5l6 5l-6 5`, fill: "none", stroke: "var(--doux)", "stroke-width": 1.8}); });
     const e = V[2] - 100, mot = v => v > 0 ? "hausse" : "baisse";
-    $("#m-ar").innerHTML = avecTypo(`Aller : ${mot(t)} de ${Math.abs(t)} %, donc $CM=${nt(a)}$. Retour essayé : ${r ? `${mot(r)} de ${Math.abs(r)} %` : "aucune évolution"}.<br>` + (fini ? `$${nt(a)}\\times${nt(b)}=1$ : <span class="okc">le retour à 100 € est exact</span>. Le bon coefficient est $\\frac{1}{${nt(a)}}=${nt(b)}$.` : `$100\\times${nt(a)}\\times${nt(b)}=${nt(V[2])}$ : ${e > 0 ? `il y a ${eur(e)} de trop` : `il manque ${eur(-e)}`}.`));
+    $("#m-ar").innerHTML = avecTypo(`Première évolution : ${mot(t)} de ${Math.abs(t)} %, donc $CM=${nt(a)}$. Pour revenir, vous essayez : ${r ? `${mot(r)} de ${Math.abs(r)} %` : "aucun changement"}.<br>` + (fini ? `$${nt(a)}\\times${nt(b)}=1$ : <span class="okc">on revient exactement à 100 €</span>. Le bon coefficient est $\\frac{1}{${nt(a)}}=${nt(b)}$.` : `$100\\times${nt(a)}\\times${nt(b)}=${nt(V[2])}$ : ${e > 0 ? `il y a ${eur(e)} de trop` : `il manque ${eur(-e)}`}.`));
   }, {"r-r": r => sgP(r / 100).replace("+0", "0").replace(" ", NBSP)});
 })();
 
 /* ================= Générateur ================= */
 const choixE = (bon, faux) => { const e = v => `$${euT(v)}$ €`, vus = new Set([e(bon)]), L = []; for (const [v, r] of faux) if (v > 0 && !vus.has(e(v)) && L.length < 3) { vus.add(e(v)); L.push({choix: e(v), v: "non", r}); } return [{choix: e(bon), v: "ok", r: "Oui.", val: bon}, ...L]; };
 const GR = ["le loyer mensuel d'un garage", "le prix d'une palette de papier", "la prime annuelle d'un vendeur", "le budget publicitaire d'une boutique", "la cotisation d'un club professionnel"], maj1 = s => s[0].toUpperCase() + s.slice(1), pro = s => s.startsWith("la ") ? "Elle" : "Il", c4 = v => rond(v, 6);
-const pasCM = (h, t, exp) => { const T = p4(t / 100), bon = `$1${h ? "+" : "-"}${T}=${p4(1 + (h ? t : -t) / 100)}$`; return pas("quel est le coefficient multiplicateur ?", [bon, exp], h ? "On garde les 100 % de départ, et on ajoute la hausse." : "On part de 100 %, et on retire la baisse.", [[`$${T}$`, h ? "Il manque les 100 % de départ." : "C'est la part retirée, pas la part qui reste."], h ? [`$1-${T}=${p4(1 - t / 100)}$`, "Ce serait une baisse."] : [`$1+${T}=${p4(1 + t / 100)}$`, "Ce serait une hausse."], h && t >= 10 && t < 100 ? [`$1+${p4(t / 1000)}=${p4(1 + t / 1000)}$`, `Vérifiez l'écriture décimale : $\\frac{${nt(t)}}{100}=${T}$.`] : [bon, ""]], `CM=1${h ? "+" : "-"}${T}=${p4(1 + (h ? t : -t) / 100)}`, "\\text{Coefficient}"); };
+const pasCM = (h, t, exp) => { const T = p4(t / 100), bon = `$1${h ? "+" : "-"}${T}=${p4(1 + (h ? t : -t) / 100)}$`; return pas("quel est le coefficient multiplicateur ?", [bon, exp], h ? "On part de 100 % et on ajoute la hausse." : "On part de 100 % et on enlève la baisse.", [[`$${T}$`, h ? "Vous avez oublié les 100 % de départ." : "C'est ce qu'on enlève, pas ce qui reste."], h ? [`$1-${T}=${p4(1 - t / 100)}$`, "Ce serait une baisse."] : [`$1+${T}=${p4(1 + t / 100)}$`, "Ce serait une hausse."], h && t >= 10 && t < 100 ? [`$1+${p4(t / 1000)}=${p4(1 + t / 1000)}$`, `La virgule est mal placée : $\\frac{${nt(t)}}{100}=${T}$.`] : [bon, ""]], `CM=1${h ? "+" : "-"}${T}=${p4(1 + (h ? t : -t) / 100)}`, "\\text{Coefficient}"); };
 function tirerV() { // valeur de départ (arrivée connue) ou valeur d'arrivée (départ connu)
   const g = choisir(GR), h = Math.random() < .5, t = choisir(h ? [4, 6, 12, 15, 30, 45, 120] : [5, 12, 15, 24, 35, 40, 60]), CM = c4(1 + (h ? t : -t) / 100), V0 = 100 * choisir([3, 4, 5, 6, 8, 12, 15]), V1 = c4(V0 * CM), dep = Math.random() < .7, nom = h ? "hausse" : "baisse", inv = c4(1 + (h ? -t : t) / 100), K = nt(CM);
   const bon = dep ? V0 : V1, X = dep ? V1 : V0;
   return {consigne: dep ? `Après une ${nom} de ${t} %, ${g} est de ${eur(V1)}. Quelle était sa valeur avant cette ${nom} ?` : `${maj1(g)} est de ${eur(V0)}. ${pro(g)} ${h ? "augmente" : "baisse"} de ${t} %. Quelle est sa nouvelle valeur ?`, empile: true, depart: dep ? `V_1=${euT(V1)}` : `V_0=${euT(V0)}`, brut: {val: bon, calc: dep ? V1 * 100 / (100 + (h ? t : -t)) : V0 + (h ? 1 : -1) * V0 * t / 100},
-    etapes: [pasCM(h, t, h ? "Oui : les 100 % de départ, plus la hausse." : `Oui : il reste ${100 - t} % de la valeur de départ.`),
-      pas(`quel calcul donne la valeur ${dep ? "de départ" : "d'arrivée"} ?`, [dep ? `diviser ${euT(X).replace("{,}", ",")} par ${fr(CM)}` : `multiplier ${euT(X).replace("{,}", ",")} par ${fr(CM)}`, dep ? "Oui : on connaît l'arrivée, on défait la multiplication." : "Oui : on connaît le départ, on applique le coefficient."], "La valeur donnée est-elle celle de départ ou celle d'arrivée ?", [[dep ? `multiplier ${euT(X).replace("{,}", ",")} par ${fr(CM)}` : `diviser ${euT(X).replace("{,}", ",")} par ${fr(CM)}`, dep ? `Vous appliqueriez la ${nom} une seconde fois.` : "On divise seulement pour revenir en arrière."], inv > 0 ? [`multiplier ${euT(X).replace("{,}", ",")} par ${fr(inv)}`, dep ? "Le taux opposé ne ramène pas au départ : il ne porte pas sur le même montant." : "Le sens de l'évolution est inversé."] : [`diviser ${euT(X).replace("{,}", ",")} par ${fr(t / 100)}`, "On utilise le coefficient, pas le taux."]], dep ? `V_0=\\frac{${euT(V1)}}{${K}}` : `V_1=${euT(V0)}\\times${K}`, "\\text{Calcul}")],
-    final: {question: `Quelle est la valeur ${dep ? "de départ" : "d'arrivée"} ?`, options: choixE(bon, [[X * inv, dep ? "Vous avez appliqué le taux opposé à la valeur d'arrivée." : "Vous avez inversé le sens de l'évolution."], [dep ? X * CM : X / CM, dep ? "Vous avez multiplié au lieu de diviser." : "Vous avez divisé au lieu de multiplier."], [X * t / 100, "Vous avez calculé un pourcentage de la valeur donnée, pas la valeur cherchée."], [X + (h === dep ? -t : t), "Le taux est un pourcentage, pas un montant en euros."]])}, verif: `Contrôle : $${euT(V0)}\\times${K}=${euT(V1)}$.`};
+    etapes: [pasCM(h, t, h ? "Oui : on ajoute la hausse aux 100 % de départ." : `Oui : il reste ${100 - t} % de la valeur de départ.`),
+      pas(`quel calcul donne la valeur ${dep ? "de départ" : "d'arrivée"} ?`, [dep ? `diviser ${euT(X).replace("{,}", ",")} par ${fr(CM)}` : `multiplier ${euT(X).replace("{,}", ",")} par ${fr(CM)}`, dep ? "Oui : on connaît la valeur d'arrivée, donc on divise par le coefficient." : "Oui : on connaît la valeur de départ, donc on multiplie par le coefficient."], "La valeur de l'énoncé est-elle la valeur de départ ou la valeur d'arrivée ?", [[dep ? `multiplier ${euT(X).replace("{,}", ",")} par ${fr(CM)}` : `diviser ${euT(X).replace("{,}", ",")} par ${fr(CM)}`, dep ? `Avec ce calcul, on compte la ${nom} deux fois.` : "On divise seulement pour retrouver la valeur de départ."], inv > 0 ? [`multiplier ${euT(X).replace("{,}", ",")} par ${fr(inv)}`, dep ? "On ne revient pas au départ avec le même pourcentage dans l'autre sens : il n'est pas calculé sur le même montant." : "Vous avez confondu une hausse et une baisse."] : [`diviser ${euT(X).replace("{,}", ",")} par ${fr(t / 100)}`, "Il faut utiliser le coefficient, pas le taux."]], dep ? `V_0=\\frac{${euT(V1)}}{${K}}` : `V_1=${euT(V0)}\\times${K}`, "\\text{Calcul}")],
+    final: {question: `Quelle est la valeur ${dep ? "de départ" : "d'arrivée"} ?`, options: choixE(bon, [[X * inv, dep ? "Vous avez utilisé le même pourcentage dans l'autre sens. Il faut diviser par le coefficient." : "Vous avez confondu une hausse et une baisse."], [dep ? X * CM : X / CM, dep ? "Vous avez multiplié au lieu de diviser." : "Vous avez divisé au lieu de multiplier."], [X * t / 100, "Vous avez calculé un pourcentage de la valeur de l'énoncé. Ce n'est pas la valeur qu'on cherche."], [X + (h === dep ? -t : t), "Le taux est un pourcentage, pas un montant en euros."]])}, verif: `On vérifie : $${euT(V0)}\\times${K}=${euT(V1)}$.`};
 }
 function tirerTVA() {
-  const [quoi, L] = choisir([["Un sac de farine professionnel", [5.5]], ["Un lot de manuels", [5.5]], ["Une course en taxi", [10]], ["Un repas d'équipe", [10]], ["Une imprimante de bureau", [20]], ["Une licence de logiciel", [20]], ["Une réparation", [20]]]), t = choisir(L), HT = 20 * alea(2, 15), CM = c4(1 + t / 100), TTC = c4(HT * CM), tva = c4(TTC - HT), q = Math.random() < .5, X = euT(TTC).replace("{,}", ",");
+  const [quoi, L] = choisir([["Un grand sac de farine", [5.5]], ["Un lot de manuels", [5.5]], ["Une course en taxi", [10]], ["Un repas d'équipe", [10]], ["Une imprimante de bureau", [20]], ["Une licence de logiciel", [20]], ["Une réparation", [20]]]), t = choisir(L), HT = 20 * alea(2, 15), CM = c4(1 + t / 100), TTC = c4(HT * CM), tva = c4(TTC - HT), q = Math.random() < .5, X = euT(TTC).replace("{,}", ",");
   if (!exactA(TTC, 2)) return tirerTVA();
   return {consigne: `${quoi} coûte ${eur(TTC)} TTC, avec une TVA de ${fr(t)} %. Quel est ${q ? "le montant de la TVA" : "le prix hors taxe"} ?`, empile: true, depart: `TTC=${euT(TTC)}`, brut: {val: q ? tva : HT, calc: q ? TTC * t / (100 + t) : TTC * 100 / (100 + t)},
-    etapes: [pas("quel coefficient fait passer du prix HT au prix TTC ?", [`$${nt(CM)}$`, "Oui : le prix HT, plus la TVA."], "TTC = HT + TVA, et la TVA est un pourcentage du HT.", [[`$${p4(t / 100)}$`, "Il donne seulement le montant de la TVA."], [`$${p4(1 - t / 100)}$`, "Ce serait une baisse."]], `TTC=HT\\times${nt(CM)}`, "\\text{Coefficient}"),
-      pas("comment obtenir le prix HT ?", [`diviser ${X} par ${fr(CM)}`, "Oui : le prix TTC est la valeur d'arrivée."], "Le prix TTC est la valeur d'arrivée.", [[`multiplier ${X} par ${fr(c4(1 - t / 100))}`, "Le taux de TVA s'applique au prix HT, pas au prix TTC."], [`multiplier ${X} par ${fr(CM)}`, "Vous ajouteriez la TVA une seconde fois."]], `HT=\\frac{${euT(TTC)}}{${nt(CM)}}=${euT(HT)}`, "\\text{Prix HT}"),
-      ...(q ? [pas("et le montant de la TVA ?", ["prix TTC moins prix HT", "Oui : c'est ce qu'on a ajouté au prix HT."], "TTC = HT + TVA.", [[`${fr(t)} % du prix TTC`, "Le taux s'applique au prix HT."], ["prix TTC plus prix HT", "La TVA est une partie du prix TTC, pas une somme."]], `TVA=${euT(TTC)}-${euT(HT)}`, "\\text{TVA}")] : [])],
-    final: {question: q ? "Quel est le montant de la TVA ?" : "Quel est le prix hors taxe ?", options: choixE(q ? tva : HT, q ? [[TTC * t / 100, "Vous avez appliqué le taux au prix TTC."], [HT, "C'est le prix HT."], [t, "Le taux est un pourcentage, pas un montant."], [TTC * CM - TTC, "Le taux s'applique au prix HT."]] : [[TTC * (1 - t / 100), "Vous avez retiré le taux du prix TTC. Il s'applique au prix HT."], [TTC - t, "Le taux est un pourcentage, pas un montant en euros."], [TTC * CM, "Vous avez ajouté la TVA une seconde fois."]])}, verif: `Contrôle : $${euT(HT)}\\times${nt(CM)}=${euT(TTC)}$.`};
+    etapes: [pas("quel coefficient fait passer du prix HT au prix TTC ?", [`$${nt(CM)}$`, "Oui : le prix TTC est le prix HT plus la TVA."], "TTC = HT + TVA, et la TVA est un pourcentage du prix HT.", [[`$${p4(t / 100)}$`, "Avec ce nombre, on calcule seulement le montant de la TVA."], [`$${p4(1 - t / 100)}$`, "Ce serait une baisse."]], `TTC=HT\\times${nt(CM)}`, "\\text{Coefficient}"),
+      pas("comment calculer le prix HT ?", [`diviser ${X} par ${fr(CM)}`, "Oui : le prix TTC est la valeur d'arrivée, donc on divise."], "Le prix TTC est la valeur d'arrivée. On cherche la valeur de départ, le prix HT.", [[`multiplier ${X} par ${fr(c4(1 - t / 100))}`, "La TVA est calculée sur le prix HT, pas sur le prix TTC."], [`multiplier ${X} par ${fr(CM)}`, "Avec ce calcul, on ajoute la TVA une seconde fois."]], `HT=\\frac{${euT(TTC)}}{${nt(CM)}}=${euT(HT)}`, "\\text{Prix HT}"),
+      ...(q ? [pas("comment calculer le montant de la TVA ?", ["prix TTC moins prix HT", "Oui : c'est ce qu'on a ajouté au prix HT."], "TTC = HT + TVA.", [[`${fr(t)} % du prix TTC`, "La TVA est calculée sur le prix HT, pas sur le prix TTC."], ["prix TTC plus prix HT", "La TVA est une partie du prix TTC : il faut soustraire, pas ajouter."]], `TVA=${euT(TTC)}-${euT(HT)}`, "\\text{TVA}")] : [])],
+    final: {question: q ? "Quel est le montant de la TVA ?" : "Quel est le prix hors taxe ?", options: choixE(q ? tva : HT, q ? [[TTC * t / 100, "Vous avez calculé la TVA sur le prix TTC. Elle est calculée sur le prix HT."], [HT, "C'est le prix HT, pas le montant de la TVA."], [t, "Le taux est un pourcentage, pas un montant."], [TTC * CM - TTC, "La TVA est calculée sur le prix HT, pas sur le prix TTC."]] : [[TTC * (1 - t / 100), "Vous avez enlevé un pourcentage du prix TTC. Mais la TVA est calculée sur le prix HT."], [TTC - t, "Le taux est un pourcentage, pas un montant en euros."], [TTC * CM, "Vous avez ajouté la TVA une seconde fois."]])}, verif: `On vérifie : $${euT(HT)}\\times${nt(CM)}=${euT(TTC)}$.`};
 }
 function tirerR() { // évolution qui ramène au départ
   const [h, t] = choisir([[true, 6], [true, 15], [true, 30], [true, 40], [true, 140], [true, 220], [false, 4], [false, 12], [false, 15], [false, 30], [false, 36], [false, 45], [false, 75]]), CM = c4(1 + (h ? t : -t) / 100), R = 100 * (1 / CM - 1), nom = h ? "hausse" : "baisse", ctr = h ? "baisse" : "hausse", v = Math.abs(R);
   const [qui, pron] = choisir([["Les ventes d'une boutique", "elles"], ["Les frais de livraison d'un site", "ils"], ["Les effectifs d'un atelier", "ils"]]), qq = `${maj1(ctr) === "Baisse" ? "baisser" : "augmenter"}`;
-  return {consigne: `${qui} ${h ? "augmentent" : "baissent"} de ${t} %. De quel pourcentage doivent-${pron} ${qq} ensuite pour revenir à leur niveau de départ ? Arrondissez au dixième.`, empile: true, depart: `t=${h ? "+" : "-"}${t}\\,\\%`, brut: {val: v, calc: 100 * t / (100 + (h ? t : -t))},
-    etapes: [pasCM(h, t, "Oui : c'est le coefficient de l'aller."),
-      pas("quel est le coefficient du retour ?", [`$\\frac{1}{${nt(CM)}}${eg(1 / CM)}$`, "Oui : l'aller et le retour donnent ensemble un coefficient de 1."], `Le produit des deux coefficients doit être égal à 1.`, [...(1 + (h ? -t : t) / 100 > 0 ? [[`$${p4(1 + (h ? -t : t) / 100)}$`, `$${nt(CM)}\\times${p4(1 + (h ? -t : t) / 100)}=${p4(CM * (1 + (h ? -t : t) / 100))}$ : on ne revient pas à 1.`]] : [[`$\\frac{1}{${nt(t / 100)}}${eg(100 / t)}$`, "On utilise le coefficient de l'aller, pas son taux."]]), [`$-${nt(CM)}$`, "Un coefficient multiplicateur est toujours positif."]], `\\frac{1}{${nt(CM)}}${eg(1 / CM)}`, "\\text{Retour}")],
-    final: {question: `Quelle est la ${ctr} nécessaire, en pourcentage ?`, options: choixP(v, [[t, "Le même taux en sens contraire ne ramène pas au départ : il ne porte pas sur le même montant."], [100 / CM, "C'est le coefficient écrit en %. Comparez-le à 100 %."], [Math.abs(100 - t), "Ce nombre vient du taux de l'aller. Il faut partir du coefficient du retour."]], 1, " %")}, verif: `Le taux du retour est $\\frac{1}{${nt(CM)}}-1${egP(R / 100)}$.`};
+  return {consigne: `${qui} ${h ? "augmentent" : "baissent"} de ${t} %. De quel pourcentage doivent-${pron} ${qq} ensuite pour revenir au niveau de départ ? Arrondissez au dixième.`, empile: true, depart: `t=${h ? "+" : "-"}${t}\\,\\%`, brut: {val: v, calc: 100 * t / (100 + (h ? t : -t))},
+    etapes: [pasCM(h, t, "Oui : c'est le coefficient de la première évolution."),
+      pas("quel coefficient faut-il pour revenir au départ ?", [`$\\frac{1}{${nt(CM)}}${eg(1 / CM)}$`, "Oui : si on multiplie les deux coefficients, on trouve 1. On est revenu au départ."], `Le produit des deux coefficients doit être égal à 1.`, [...(1 + (h ? -t : t) / 100 > 0 ? [[`$${p4(1 + (h ? -t : t) / 100)}$`, `$${nt(CM)}\\times${p4(1 + (h ? -t : t) / 100)}=${p4(CM * (1 + (h ? -t : t) / 100))}$ : on ne revient pas à 1.`]] : [[`$\\frac{1}{${nt(t / 100)}}${eg(100 / t)}$`, "Il faut utiliser le coefficient de la première évolution, pas son taux."]]), [`$-${nt(CM)}$`, "Un coefficient multiplicateur est toujours positif."]], `\\frac{1}{${nt(CM)}}${eg(1 / CM)}`, "\\text{Retour}")],
+    final: {question: `Quelle ${ctr} faut-il, en pourcentage ?`, options: choixP(v, [[t, "On ne revient pas au départ avec le même pourcentage dans l'autre sens : il n'est pas calculé sur le même montant."], [100 / CM, "C'est le coefficient écrit en %. Il faut encore calculer la différence avec 100 %."], [Math.abs(100 - t), "Vous avez utilisé le taux de la première évolution. Il faut utiliser le coefficient qui permet de revenir au départ."]], 1, " %")}, verif: `Pour revenir au départ, le taux est $\\frac{1}{${nt(CM)}}-1${egP(R / 100)}$.`};
 }
 guide(() => { const u = Math.random(); return u < .4 ? tirerV() : u < .7 ? tirerTVA() : tirerR(); }, "l'exercice 3 de la feuille 2");
 
 /* ================= QCM final ================= */
 const enE = v => `$${euT(v)}$ €`;
 qcmP([
-  () => { const t = choisir([15, 25, 35, 40, 45]), V0 = 20 * alea(3, 15), CM = c4(1 - t / 100), V1 = c4(V0 * CM); return qNum({enonce: `Après une remise de ${t} %, ${choisir(["un écran", "une chaise de bureau", "un logiciel", "une valise"])} coûte ${eur(V1)}. Quel était son prix avant la remise ?`, juste: V0, calcul: V1 * 100 / (100 - t), d: 2, ecrire: enE, faux: [[V1 * (1 + t / 100), "La remise a été calculée sur l'ancien prix, pas sur le prix réduit."], [V1 * CM, "Vous avez appliqué la remise une seconde fois."], [V1 + t, "Le taux est un pourcentage, pas un montant."]], corr: `<p>$CM=${nt(CM)}$, donc $\\frac{${euT(V1)}}{${nt(CM)}}=${euT(V0)}$ €.</p>`}); },
-  () => { const HT = 10 * alea(3, 30), TTC = HT * 1.2; return qNum({enonce: `Une prestation est facturée ${eur(TTC)} TTC, avec une TVA de 20 %. Quel est son prix hors taxe ?`, juste: HT, calcul: TTC - TTC / 6, d: 2, ecrire: enE, faux: [[TTC * .8, "Vous avez retiré 20 % du prix TTC. La TVA vaut 20 % du prix HT."], [TTC - 20, "20 est un pourcentage, pas un montant."], [TTC * 1.2, "Vous avez ajouté la TVA une seconde fois."]], corr: `<p>$\\frac{${euT(TTC)}}{1{,}20}=${euT(HT)}$ €.</p>`}); },
-  () => { const V0 = choisir([40, 50, 80, 200, 250]), t = choisir([-40, -30, -20, -10, 10, 20, 30, 50, 60]), V1 = c4(V0 * (1 + t / 100)); return qNum({enonce: `Le stock d'un magasin passe de ${V0} à ${V1} articles. Quel est son taux d'évolution ?`, juste: t, calcul: 100 * V1 / V0 - 100, d: 1, unite: " %", faux: [[100 * (V1 - V0) / V1, "On divise par la valeur de départ."], [-t, "Le signe est faux : regardez si le stock augmente ou baisse."], [V1 - V0, "C'est l'écart en nombre d'articles."], [100 * V1 / V0, "C'est le coefficient écrit en %. Il faut encore retirer 100 %."]], corr: `<p>$\\frac{${nt(V1)}-${V0}}{${V0}}=${nt(t)}\\,\\%$.</p>`}); },
-  () => { const t = choisir([10, 20, 30, 35, 40, 60, 65]), v = 100 / (1 - t / 100) - 100; return qNum({enonce: `La fréquentation d'un salon professionnel baisse de ${t} %. Quelle hausse la ramènerait à son niveau de départ ?`, juste: v, calcul: 100 * t / (100 - t), d: 1, unite: " %", faux: [[t, "Cette hausse porterait sur une fréquentation plus faible : elle ne suffit pas."], [100 * t / (100 + t), "Le coefficient de la baisse est inférieur à 1."], [100 / (1 - t / 100), "C'est le coefficient écrit en %. Il faut encore retirer 100 %."]], corr: `<p>$CM=${nt(c4(1 - t / 100))}$, et $\\frac{1}{${nt(c4(1 - t / 100))}}-1${egP(v / 100)}$.</p>`}); },
-  () => { const HT = 10 * alea(4, 18), TTC = HT * 1.1; return qNum({enonce: `Une nuit d'hôtel coûte ${eur(TTC)} TTC, avec une TVA de 10 %. Quel est le montant de la TVA ?`, juste: HT / 10, calcul: TTC / 11, d: 2, ecrire: enE, faux: [[TTC / 10, "Vous avez pris 10 % du prix TTC. La TVA est calculée sur le prix HT."], [HT, "C'est le prix HT."], [10, "10 est un pourcentage, pas un montant."], [TTC * .9, "C'est un prix, et le taux y est appliqué au TTC."]], corr: `<p>$HT=\\frac{${euT(TTC)}}{1{,}10}=${euT(HT)}$ €, puis $${euT(TTC)}-${euT(HT)}=${euT(HT / 10)}$ €.</p>`}); },
-  () => { const t = choisir([110, 130, 140, 160, 180, 250]), k = v => `$${p4(v)}$`; return qTexte(`Le nombre de commandes d'un site augmente de ${t} %. Quel est le coefficient multiplicateur ?`, k(1 + t / 100), [[k(t / 100), `Ce coefficient correspond à une hausse de ${t - 100} %.`], [k(1 + t / 1000), `$\\frac{${t}}{100}=${p4(t / 100)}$ : la virgule est mal placée.`], [`$${t}$`, "Il faut écrire le pourcentage en nombre décimal, puis ajouter 1."]], `<p>$CM=1+${p4(t / 100)}=${p4(1 + t / 100)}$ : les 100 % de départ, plus la hausse.</p>`, () => proches(100 * (1 + t / 100), 100 + t) ? [] : ["coefficient faux"]); },
-  () => { const t = choisir([3, 7, 12, 18, 24, 35, 42]), h = Math.random() < .4, CM = c4(1 + (h ? t : -t) / 100); return qTexte(`Une charge est multipliée par ${fr(CM)}. Comment a-t-elle évolué ?`, h ? `Elle a augmenté de ${t} %` : `Elle a baissé de ${t} %`, h ? [[`Elle a baissé de ${t} %`, "Un coefficient supérieur à 1 correspond à une hausse."], [`Elle a augmenté de ${100 + t} %`, "Il faut retirer les 100 % de départ."], [`Elle a augmenté de ${fr(CM)} %`, "Un coefficient n'est pas un taux."]] : [[`Elle a baissé de ${100 - t} %`, `Il reste ${100 - t} % de la charge.`], [`Elle a augmenté de ${100 - t} %`, "Un coefficient inférieur à 1 correspond à une baisse."], [`Elle a baissé de ${fr(CM)} %`, "Un coefficient n'est pas un taux."]], `<p>$t=CM-1=${nt(CM)}-1=${nt(c4(CM - 1))}$.</p>`); },
-  () => { const t = choisir([10, 20, 30, 40]), h = Math.random() < .5, p = c4((1 + t / 100) * (1 - t / 100)); return qTexte(`Un tarif ${h ? "augmente" : "baisse"} de ${t} %, puis ${h ? "baisse" : "augmente"} de ${t} %. Où se trouve-t-il à la fin ?`, "Plus bas qu'au départ", [["Exactement au même niveau", "Les deux pourcentages ne portent pas sur le même montant."], ["Plus haut qu'au départ", `Calculez le produit $${nt(c4(1 + t / 100))}\\times${nt(c4(1 - t / 100))}$.`], ["Cela dépend du tarif de départ", "Le résultat est le même en pourcentage pour tous les tarifs."]], `<p>$${nt(c4(1 + (h ? t : -t) / 100))}\\times${nt(c4(1 + (h ? -t : t) / 100))}=${nt(p)}$ : le tarif perd ${fr(c4(100 - 100 * p))} % au total.</p>`, () => p < 1 ? [] : ["produit supérieur à 1"]); },
+  () => { const t = choisir([15, 25, 35, 40, 45]), V0 = 20 * alea(3, 15), CM = c4(1 - t / 100), V1 = c4(V0 * CM); return qNum({enonce: `Après une remise de ${t} %, ${choisir(["un écran", "une chaise de bureau", "un logiciel", "une valise"])} coûte ${eur(V1)}. Quel était son prix avant la remise ?`, juste: V0, calcul: V1 * 100 / (100 - t), d: 2, ecrire: enE, faux: [[V1 * (1 + t / 100), "La remise est calculée sur l'ancien prix, pas sur le prix réduit."], [V1 * CM, "Vous avez fait la remise une seconde fois."], [V1 + t, "Le taux est un pourcentage, pas un montant."]], corr: `<p>$CM=${nt(CM)}$, donc $\\frac{${euT(V1)}}{${nt(CM)}}=${euT(V0)}$ €.</p>`}); },
+  () => { const HT = 10 * alea(3, 30), TTC = HT * 1.2; return qNum({enonce: `La réparation d'un ordinateur coûte ${eur(TTC)} TTC, avec une TVA de 20 %. Quel est le prix hors taxe ?`, juste: HT, calcul: TTC - TTC / 6, d: 2, ecrire: enE, faux: [[TTC * .8, "Vous avez enlevé 20 % du prix TTC. Mais la TVA est égale à 20 % du prix HT."], [TTC - 20, "20 est un pourcentage, pas un montant."], [TTC * 1.2, "Vous avez ajouté la TVA une seconde fois."]], corr: `<p>$\\frac{${euT(TTC)}}{1{,}20}=${euT(HT)}$ €.</p>`}); },
+  () => { const V0 = choisir([40, 50, 80, 200, 250]), t = choisir([-40, -30, -20, -10, 10, 20, 30, 50, 60]), V1 = c4(V0 * (1 + t / 100)); return qNum({enonce: `Le stock d'un magasin passe de ${V0} à ${V1} articles. Quel est son taux d'évolution ?`, juste: t, calcul: 100 * V1 / V0 - 100, d: 1, unite: " %", faux: [[100 * (V1 - V0) / V1, "Il faut diviser par la valeur de départ, pas par la valeur d'arrivée."], [-t, "Le signe n'est pas le bon : regardez si le stock augmente ou baisse."], [V1 - V0, "C'est la différence en nombre d'articles, pas en %."], [100 * V1 / V0, "C'est le coefficient écrit en %. Il faut encore enlever 100 %."]], corr: `<p>$\\frac{${nt(V1)}-${V0}}{${V0}}=${nt(t)}\\,\\%$.</p>`}); },
+  () => { const t = choisir([10, 20, 30, 35, 40, 60, 65]), v = 100 / (1 - t / 100) - 100; return qNum({enonce: `Le nombre de visiteurs d'un salon professionnel baisse de ${t} %. Quelle hausse faut-il ensuite pour revenir au nombre de départ ?`, juste: v, calcul: 100 * t / (100 - t), d: 1, unite: " %", faux: [[t, "Cette hausse est calculée sur un nombre de visiteurs plus petit : elle ne suffit pas."], [100 * t / (100 + t), "Vous avez pris le coefficient d'une hausse. Pour une baisse, le coefficient est plus petit que 1."], [100 / (1 - t / 100), "C'est le coefficient écrit en %. Il faut encore enlever 100 %."]], corr: `<p>$CM=${nt(c4(1 - t / 100))}$, et $\\frac{1}{${nt(c4(1 - t / 100))}}-1${egP(v / 100)}$.</p>`}); },
+  () => { const HT = 10 * alea(4, 18), TTC = HT * 1.1; return qNum({enonce: `Une nuit d'hôtel coûte ${eur(TTC)} TTC, avec une TVA de 10 %. Quel est le montant de la TVA ?`, juste: HT / 10, calcul: TTC / 11, d: 2, ecrire: enE, faux: [[TTC / 10, "Vous avez pris 10 % du prix TTC. La TVA est calculée sur le prix HT."], [HT, "C'est le prix HT, pas le montant de la TVA."], [10, "10 est un pourcentage, pas un montant."], [TTC * .9, "C'est le prix TTC moins 10 %, pas le montant de la TVA."]], corr: `<p>$HT=\\frac{${euT(TTC)}}{1{,}10}=${euT(HT)}$ €, puis $${euT(TTC)}-${euT(HT)}=${euT(HT / 10)}$ €.</p>`}); },
+  () => { const t = choisir([110, 130, 140, 160, 180, 250]), k = v => `$${p4(v)}$`; return qTexte(`Le nombre de commandes d'un site augmente de ${t} %. Quel est le coefficient multiplicateur ?`, k(1 + t / 100), [[k(t / 100), `Ce coefficient correspond à une hausse de ${t - 100} %.`], [k(1 + t / 1000), `$\\frac{${t}}{100}=${p4(t / 100)}$ : la virgule est mal placée.`], [`$${t}$`, "Il faut diviser le pourcentage par 100, puis ajouter 1."]], `<p>$CM=1+${p4(t / 100)}=${p4(1 + t / 100)}$. On ajoute la hausse aux 100 % de départ.</p>`, () => proches(100 * (1 + t / 100), 100 + t) ? [] : ["coefficient faux"]); },
+  () => { const t = choisir([3, 7, 12, 18, 24, 35, 42]), h = Math.random() < .4, CM = c4(1 + (h ? t : -t) / 100); return qTexte(`Entre deux années, le loyer d'une entreprise est multiplié par ${fr(CM)}. Comment a-t-il changé ?`, h ? `Il a augmenté de ${t} %` : `Il a baissé de ${t} %`, h ? [[`Il a baissé de ${t} %`, "Si le coefficient est plus grand que 1, c'est une hausse."], [`Il a augmenté de ${100 + t} %`, "Il faut enlever les 100 % de départ."], [`Il a augmenté de ${fr(CM)} %`, "Un coefficient n'est pas un taux. Pour trouver le taux, il faut enlever 1."]] : [[`Il a baissé de ${100 - t} %`, `${100 - t} %, c'est ce qui reste du loyer, pas la baisse.`], [`Il a augmenté de ${100 - t} %`, "Si le coefficient est plus petit que 1, c'est une baisse."], [`Il a baissé de ${fr(CM)} %`, "Un coefficient n'est pas un taux. Pour trouver le taux, il faut enlever 1."]], `<p>$t=CM-1=${nt(CM)}-1=${nt(c4(CM - 1))}$.</p>`); },
+  () => { const t = choisir([10, 20, 30, 40]), h = Math.random() < .5, p = c4((1 + t / 100) * (1 - t / 100)); return qTexte(`Un prix ${h ? "augmente" : "baisse"} de ${t} %, puis ${h ? "baisse" : "augmente"} de ${t} %. Quel est le prix à la fin ?`, "Plus bas qu'au départ", [["Exactement le même qu'au départ", "Les deux pourcentages ne sont pas calculés sur le même montant."], ["Plus haut qu'au départ", `Multipliez les deux coefficients : $${nt(c4(1 + t / 100))}\\times${nt(c4(1 - t / 100))}$.`], ["Cela dépend du prix de départ", "Non : en pourcentage, le résultat est le même pour tous les prix."]], `<p>$${nt(c4(1 + (h ? t : -t) / 100))}\\times${nt(c4(1 + (h ? -t : t) / 100))}=${nt(p)}$ : le prix a baissé de ${fr(c4(100 - 100 * p))} % au total.</p>`, () => p < 1 ? [] : ["produit supérieur à 1"]); },
 ]);
 
 demarrerD({nombres: () => [["chambre baissée", 150 * .6, 90], ["chambre remontée", 90 * 1.4, 126], ["il manque", 150 - 126, 24], ["40 % de 90", 90 * .4, 36], ["1/1,10", 1 / 1.1, .909, 3], ["baisse de 9,1", 100 * (1 - 1 / 1.1), 9.1, 1], ["1,10 × 0,90", 1.1 * .9, .99], ["fauteuil", 156 / .65, 240], ["fauteuil, erreur 1", 156 * 1.35, 210.6], ["fauteuil, erreur 2", 156 * .65, 101.4],

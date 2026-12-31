@@ -399,19 +399,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 7 · environ 13 minutes, plus les exercices et le QCM</div>
   <h1>Comparer des emprunts, pas seulement leurs intérêts</h1>
-  <p class="chapeau">Un emprunt qui coûte moins d'intérêts est-il toujours moins cher&nbsp;? Pas forcément&nbsp;: payer plus tard, c'est garder son argent plus longtemps. Pour comparer, on ramène tout <strong>à la même date</strong>.</p>
+  <p class="chapeau">Si un emprunt a moins d'intérêts, est-il toujours moins cher&nbsp;? Non, pas toujours. Quand on paie plus tard, on garde son argent plus longtemps, et on peut le placer. Pour comparer deux emprunts, on calcule la valeur de tous les paiements <strong>à la même date</strong>.</p>
 </div>
 
 <!-- =============== 1. LA SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="13">
 <div class="num">1 · La situation</div>
 <h2>Trois offres pour 12&nbsp;000&nbsp;€</h2>
-<p>Une entreprise emprunte 12&nbsp;000&nbsp;€ sur 3 ans à 6&nbsp;%. La banque propose trois modes de remboursement. Total des intérêts&nbsp;: 2&nbsp;160&nbsp;€ in fine, environ 1&nbsp;467,95&nbsp;€ avec des annuités constantes, 1&nbsp;440&nbsp;€ avec des amortissements constants.</p><div class="qcm">
+<p>Une entreprise emprunte 12&nbsp;000&nbsp;€ sur 3 ans, à 6&nbsp;% par an. La banque propose trois façons de rembourser. In fine, l'entreprise paie 2&nbsp;160&nbsp;€ d'intérêts en tout. Avec des annuités constantes, elle paie environ 1&nbsp;467,95&nbsp;€ d'intérêts. Avec des amortissements constants, elle paie 1&nbsp;440&nbsp;€ d'intérêts.</p><div class="qcm">
   <p class="question">Quelle offre est la moins chère&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="bof" data-r="C'est le plus petit total d'intérêts. Mais ce total additionne des euros payés à des dates différentes : il manque une information pour conclure."><span>les amortissements constants</span></button>
-    <button type="button" data-v="ok" data-r="Oui : il faut savoir ce que l'entreprise peut faire de son argent en attendant. C'est l'objet de cette page."><span>on ne peut pas encore répondre</span></button>
-    <button type="button" data-v="non" data-r="C'est le plus grand total d'intérêts. Cela peut quand même être le bon choix, mais pas toujours."><span>in fine</span></button>
+    <button type="button" data-v="bof" data-r="C'est l'offre avec le moins d'intérêts. Mais on ne paie pas aux mêmes dates dans les trois offres. Il manque une information pour répondre."><span>les amortissements constants</span></button>
+    <button type="button" data-v="ok" data-r="Oui : il faut savoir combien l'entreprise gagne si elle place son argent en attendant de payer. C'est ce que vous allez voir sur cette page."><span>on ne peut pas encore répondre</span></button>
+    <button type="button" data-v="non" data-r="C'est l'offre avec le plus d'intérêts. Parfois, c'est quand même le bon choix, mais pas toujours."><span>in fine</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -420,8 +420,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="13">
 <div class="num">2 · L'idée</div>
-<h2>Quel taux pour l'argent gardé&nbsp;?</h2>
-<p>Pour chaque offre, on calcule la somme à placer <strong>aujourd'hui</strong> pour pouvoir payer toutes les échéances&nbsp;: la valeur actuelle des paiements, au taux de placement de l'entreprise. Déplacez ce taux.</p>
+<h2>Combien rapporte l'argent qu'on garde&nbsp;?</h2>
+<p>L'entreprise peut placer son argent. Pour chaque offre, on calcule la somme qu'elle doit placer <strong>aujourd'hui</strong> pour pouvoir faire tous les paiements. Cette somme est la valeur actuelle des paiements, au taux de placement de l'entreprise. Changez ce taux avec le curseur.</p>
 <div class="scene">
   <div class="curseur"><label for="r-i">Taux de placement</label><input id="r-i" type="range" min="0" max="12" step="0.5" value="2"><b id="v-i"></b></div>
   <svg class="graphe" id="g-va" role="img" aria-label="Valeur actuelle des trois échéanciers selon le taux de placement"></svg>
@@ -429,22 +429,22 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p class="mesure" id="m-va" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p>Au <strong>taux de l'emprunt</strong>, tous les modes de remboursement ont la même valeur actuelle&nbsp;: le capital <span class="m">C_0</span>. Ils sont <strong>financièrement équivalents</strong>.</p>
-<p>Si l'argent gardé rapporte <strong>moins</strong> que le taux de l'emprunt, mieux vaut rembourser tôt. S'il rapporte <strong>plus</strong>, mieux vaut rembourser tard.</p>
-</div><h3>Pourquoi l'in fine n'est pas «&nbsp;plus cher&nbsp;» au taux de l'emprunt</h3><div class="scene etapes">
+<p>Si on actualise au <strong>taux de l'emprunt</strong>, les trois façons de rembourser ont la même valeur actuelle&nbsp;: le capital <span class="m">C_0</span>. On dit qu'elles sont <strong>financièrement équivalentes</strong>.</p>
+<p>Si le taux de placement est <strong>plus petit</strong> que le taux de l'emprunt, il vaut mieux rembourser tôt. Si le taux de placement est <strong>plus grand</strong>, il vaut mieux rembourser tard.</p>
+</div><h3>Si le placement rapporte autant que l'emprunt, l'in fine n'est pas plus cher. Pourquoi&nbsp;?</h3><div class="scene etapes">
 <div class="etape">
-<p>Comparons, à 6&nbsp;%, in fine et amortissements constants (4&nbsp;000&nbsp;€ par an). In fine, on garde plus longtemps l'argent non remboursé&nbsp;:</p><div class="qcm">
-  <p class="question">Combien garde-t-on en plus pendant la deuxième année&nbsp;?</p>
+<p>On compare l'emprunt in fine et l'emprunt à amortissements constants (4&nbsp;000&nbsp;€ de capital par an), à 6&nbsp;%. Avec l'emprunt in fine, on rembourse le capital à la fin. On garde donc cet argent plus longtemps.</p><div class="qcm">
+  <p class="question">Pendant la deuxième année, combien d'argent garde-t-on en plus avec l'emprunt in fine&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="C'est ce que l'on garde en plus pendant la troisième année."><span>8&nbsp;000&nbsp;€</span></button>
-    <button type="button" data-v="ok" data-r="Oui : le premier amortissement, que l'on n'a pas eu à payer."><span>4&nbsp;000&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="In fine, la dette reste à 12 000 €, au lieu de 8 000 €."><span>rien</span></button>
+    <button type="button" data-v="non" data-r="C'est l'argent qu'on garde en plus pendant la troisième année."><span>8&nbsp;000&nbsp;€</span></button>
+    <button type="button" data-v="ok" data-r="Oui : in fine, on n'a pas payé le premier amortissement, donc on garde cet argent."><span>4&nbsp;000&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="Si : in fine, la dette est encore de 12 000 €. Avec des amortissements constants, elle est de 8 000 €. On garde donc la différence."><span>rien</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Pendant la troisième année, on garde 8&nbsp;000&nbsp;€ de plus. Placées à 6&nbsp;%, ces sommes rapportent&nbsp;:</p><div class="md">0{,}06\times4\,000+0{,}06\times8\,000=720</div><p>C'est exactement le surcoût en intérêts&nbsp;: <span class="m">2\,160-1\,440=720</span>&nbsp;€. Au taux de l'emprunt, les deux se compensent.</p>
+<p>Pendant la troisième année, on garde 8&nbsp;000&nbsp;€ de plus. Si on place cet argent à 6&nbsp;%, on gagne&nbsp;:</p><div class="md">0{,}06\times4\,000+0{,}06\times8\,000=720</div><p>In fine, on paie aussi <span class="m">2\,160-1\,440=720</span>&nbsp;€ d'intérêts de plus. On paie 720&nbsp;€ de plus, mais on gagne 720&nbsp;€ avec le placement. Les deux offres coûtent donc la même chose.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -453,45 +453,45 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 3. LA MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="13">
 <div class="num">3 · La méthode</div>
-<h2>Échéancier, taux de placement, valeur actuelle</h2>
+<h2>Écrire les paiements, puis les actualiser</h2>
 <div class="encadre">
   <ol>
-    <li>Écrire les paiements de chaque offre, avec leurs dates.</li>
-    <li>Choisir le taux qui correspond à <strong>l'emprunteur</strong>&nbsp;: ce que son argent lui rapporte.</li>
-    <li>Actualiser chaque échéancier à ce taux, et garder la plus petite valeur actuelle.</li>
-    <li>Contrôle&nbsp;: au taux de l'emprunt, chaque valeur actuelle redonne le capital.</li>
+    <li>Écrire l'<strong>échéancier</strong> de chaque offre, c'est-à-dire la liste des paiements avec leurs dates.</li>
+    <li>Prendre le <strong>taux de placement</strong>&nbsp;: c'est le taux auquel l'emprunteur (celui qui rembourse) peut placer son argent.</li>
+    <li>Actualiser les paiements de chaque offre à ce taux, puis choisir l'offre avec la plus petite valeur actuelle.</li>
+    <li>Pour vérifier, actualiser au taux de l'emprunt&nbsp;: on doit retrouver le capital emprunté.</li>
   </ol>
 
 </div><h3>Exemple 1 · Les échéanciers (à vous)</h3><div class="scene etapes">
 <div class="etape">
-<p>12&nbsp;000&nbsp;€ sur 3 ans à 6&nbsp;%.</p><div class="table-defile"><table class="donnees serre"><thead><tr><th>Date</th><th>In fine</th><th>Annuités constantes</th><th>Amort. constants</th></tr></thead><tbody>
-<tr><td>1</td><td>720</td><td>4&nbsp;489,32</td><td>4&nbsp;720</td></tr><tr><td>2</td><td>720</td><td>4&nbsp;489,32</td><td>4&nbsp;480</td></tr><tr><td>3</td><td>12&nbsp;720</td><td>4&nbsp;489,32</td><td>?</td></tr></tbody></table></div><div class="saisie" data-reponse="4240" data-ok="Exact : $4\,000+0{,}06\times4\,000=4\,240$ €." data-non="Il reste 4 000 € de dette avant ce paiement." data-aide="$4\,000+240$.">
-  <p class="question">Dernier paiement avec des amortissements constants&nbsp;?</p>
+<p>On emprunte 12&nbsp;000&nbsp;€ sur 3 ans, à 6&nbsp;% par an. Le tableau donne les paiements de chaque offre, en euros.</p><div class="table-defile"><table class="donnees serre"><thead><tr><th>Date</th><th>In fine</th><th>Annuités constantes</th><th>Amort. constants</th></tr></thead><tbody>
+<tr><td>1</td><td>720</td><td>4&nbsp;489,32</td><td>4&nbsp;720</td></tr><tr><td>2</td><td>720</td><td>4&nbsp;489,32</td><td>4&nbsp;480</td></tr><tr><td>3</td><td>12&nbsp;720</td><td>4&nbsp;489,32</td><td>?</td></tr></tbody></table></div><div class="saisie" data-reponse="4240" data-ok="Exact : $4\,000+0{,}06\times4\,000=4\,240$ €." data-non="Avant ce paiement, la dette est de 4 000 €. Il faut payer cette dette et les intérêts." data-aide="$4\,000+240$.">
+  <p class="question">Quel est le dernier paiement avec des amortissements constants&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">a_3=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
-</div><h3>Exemple 2 · L'argent gardé rapporte 2&nbsp;% (guidé)</h3><div class="scene etapes">
+</div><h3>Exemple 2 · L'entreprise place son argent à 2&nbsp;% (guidé)</h3><div class="scene etapes">
 <div class="etape">
-<p>Amortissements constants&nbsp;:</p><div class="md">\dfrac{4\,720}{1{,}02}+\dfrac{4\,480}{1{,}02^2}+\dfrac{4\,240}{1{,}02^3}\approx12\,928{,}93</div><p>In fine&nbsp;:</p><div class="md">\dfrac{720}{1{,}02}+\dfrac{720}{1{,}02^2}+\dfrac{12\,720}{1{,}02^3}\approx13\,384{,}26</div>
+<p>On calcule les valeurs actuelles à 2&nbsp;%. Avec des amortissements constants&nbsp;:</p><div class="md">\dfrac{4\,720}{1{,}02}+\dfrac{4\,480}{1{,}02^2}+\dfrac{4\,240}{1{,}02^3}\approx12\,928{,}93</div><p>In fine&nbsp;:</p><div class="md">\dfrac{720}{1{,}02}+\dfrac{720}{1{,}02^2}+\dfrac{12\,720}{1{,}02^3}\approx13\,384{,}26</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Et les annuités constantes donnent ≈&nbsp;12&nbsp;946,67&nbsp;€. Quel mode choisir&nbsp;?</p>
+  <p class="question">Avec des annuités constantes, on trouve ≈&nbsp;12&nbsp;946,67&nbsp;€. Quelle offre faut-il choisir&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : c'est la plus petite somme à mobiliser aujourd'hui. Rembourser tôt évite de payer 6 % sur un argent qui ne rapporte que 2 %."><span>amortissements constants</span></button>
-    <button type="button" data-v="non" data-r="C'est la plus grande valeur actuelle, donc le mode le plus coûteux ici."><span>in fine</span></button>
-    <button type="button" data-v="non" data-r="Les valeurs actuelles sont différentes : l'écart dépasse 450 €."><span>peu importe</span></button>
+    <button type="button" data-v="ok" data-r="Oui : c'est la plus petite valeur actuelle. L'emprunt coûte 6 % et le placement rapporte seulement 2 %. Il vaut donc mieux rembourser tôt."><span>amortissements constants</span></button>
+    <button type="button" data-v="non" data-r="C'est la plus grande valeur actuelle, donc l'offre la plus chère ici."><span>in fine</span></button>
+    <button type="button" data-v="non" data-r="Les valeurs actuelles sont différentes. Entre la plus petite et la plus grande, il y a plus de 450 €."><span>les trois offres coûtent pareil</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
-</div><h3>Exemple 3 · L'argent gardé rapporte 8&nbsp;% (à vous)</h3><div class="scene etapes">
+</div><h3>Exemple 3 · L'entreprise place son argent à 8&nbsp;% (à vous)</h3><div class="scene etapes">
 <div class="etape">
-<p>L'entreprise peut investir à 8&nbsp;%. Valeurs actuelles&nbsp;: amortissements constants ≈&nbsp;11&nbsp;577,10&nbsp;€, annuités constantes ≈&nbsp;11&nbsp;569,41&nbsp;€.</p><div class="saisie" data-reponse="11381.5" data-ok="Exact : $\dfrac{720}{1{,}08}+\dfrac{720}{1{,}08^2}+\dfrac{12\,720}{1{,}08^3}\approx11\,381{,}50$ €. C'est la plus petite : l'in fine devient le meilleur choix." data-non="Trois paiements : 720, 720 et 12 720 €, actualisés à 8 %." data-aide="$666{,}67+617{,}28+10\,097{,}55$.">
-  <p class="question">Valeur actuelle de l'in fine à 8&nbsp;%, au centime&nbsp;?</p>
+<p>L'entreprise peut maintenant placer son argent à 8&nbsp;%. On calcule les valeurs actuelles à 8&nbsp;%. Avec des amortissements constants, on trouve ≈&nbsp;11&nbsp;577,10&nbsp;€. Avec des annuités constantes, on trouve ≈&nbsp;11&nbsp;569,41&nbsp;€.</p><div class="saisie" data-reponse="11381.5" data-ok="Exact : $\dfrac{720}{1{,}08}+\dfrac{720}{1{,}08^2}+\dfrac{12\,720}{1{,}08^3}\approx11\,381{,}50$ €. C'est la plus petite valeur actuelle : ici, il faut choisir l'emprunt in fine." data-non="Il y a trois paiements : 720 €, 720 € et 12 720 €. Il faut les actualiser à 8 %." data-aide="$666{,}67+617{,}28+10\,097{,}55$.">
+  <p class="question">Quelle est la valeur actuelle des paiements in fine, à 8&nbsp;%, au centime&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">V_0=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -507,24 +507,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Comparer deux offres de même capital, taux et durée</div>
-  <button type="button" class="ligne" data-r="Juste : c'est une donnée de l'énoncé.">intérêts totaux&nbsp;: 900&nbsp;€ et 1&nbsp;400&nbsp;€</button>
-  <button type="button" class="ligne" data-faux="On additionne des euros versés à des dates différentes. Au taux de l'emprunt, les deux offres se valent ; tout dépend de ce que rapporte l'argent gardé.">la première est donc toujours la moins chère</button>
-  <button type="button" class="ligne" data-r="Juste : c'est la bonne méthode.">pour trancher, on peut comparer les valeurs actuelles</button>
+  <div class="titre">Copie A · On compare deux offres avec le même capital, le même taux et la même durée</div>
+  <button type="button" class="ligne" data-r="Juste : ces totaux sont donnés dans l'énoncé.">total des intérêts&nbsp;: 900&nbsp;€ pour la première offre et 1&nbsp;400&nbsp;€ pour la deuxième</button>
+  <button type="button" class="ligne" data-faux="Le total des intérêts additionne des paiements faits à des dates différentes. Il faut aussi savoir combien rapporte l'argent qu'on garde. Si le taux de placement est égal au taux de l'emprunt, les deux offres coûtent la même chose.">la première est donc toujours la moins chère</button>
+  <button type="button" class="ligne" data-r="Juste : c'est la bonne méthode.">pour choisir, on peut comparer les valeurs actuelles</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · 6&nbsp;000&nbsp;€ sur 2 ans à 5&nbsp;% in fine&nbsp;; l'argent placé rapporte 2&nbsp;%</div>
+  <div class="titre">Copie B · On emprunte 6&nbsp;000&nbsp;€ in fine sur 2 ans, à 5&nbsp;%. On peut placer son argent à 2&nbsp;%. On cherche la valeur actuelle des paiements pour l'emprunteur.</div>
   <button type="button" class="ligne" data-r="Juste.">paiements&nbsp;: 300&nbsp;€ puis 6&nbsp;300&nbsp;€</button>
-  <button type="button" class="ligne" data-faux="Le calcul est juste, mais au mauvais taux : on veut la valeur pour l'emprunteur, donc à 2 %. $V_0=\dfrac{300}{1{,}02}+\dfrac{6\,300}{1{,}02^2}\approx6\,349{,}48$ €."><span class="m">V_0=\dfrac{300}{1{,}05}+\dfrac{6\,300}{1{,}05^2}=6\,000</span></button>
-  <button type="button" class="ligne" data-r="Juste : c'est un contrôle utile de l'échéancier.">au taux de l'emprunt, on retrouve toujours le capital</button>
+  <button type="button" class="ligne" data-faux="Le calcul est juste, mais ce n'est pas le bon taux. L'emprunteur place son argent à 2 %, donc il faut actualiser à 2 %. $V_0=\dfrac{300}{1{,}02}+\dfrac{6\,300}{1{,}02^2}\approx6\,349{,}48$ €."><span class="m">V_0=\dfrac{300}{1{,}05}+\dfrac{6\,300}{1{,}05^2}=6\,000</span></button>
+  <button type="button" class="ligne" data-r="Juste : on peut utiliser ce calcul pour vérifier la liste des paiements.">si on actualise au taux de l'emprunt, on retrouve toujours le capital</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · 8&nbsp;000&nbsp;€ sur 2 ans à 4&nbsp;%&nbsp;; l'argent placé rapporte 6&nbsp;%</div>
+  <div class="titre">Copie C · On emprunte 8&nbsp;000&nbsp;€ sur 2 ans, à 4&nbsp;%. On peut placer son argent à 6&nbsp;%.</div>
   <button type="button" class="ligne" data-r="Juste.">in fine&nbsp;: 320&nbsp;€ puis 8&nbsp;320&nbsp;€, valeur actuelle ≈&nbsp;7&nbsp;706,66&nbsp;€</button>
   <button type="button" class="ligne" data-r="Juste.">amortissements constants&nbsp;: 4&nbsp;320&nbsp;€ puis 4&nbsp;160&nbsp;€, valeur actuelle ≈&nbsp;7&nbsp;777,86&nbsp;€</button>
-  <button type="button" class="ligne" data-faux="Ce sont des &lt;strong&gt;dépenses&lt;/strong&gt; : on choisit la plus petite valeur actuelle, donc l'in fine.">on choisit la plus grande valeur&nbsp;: amortissements constants</button>
+  <button type="button" class="ligne" data-faux="Ce sont des &lt;strong&gt;dépenses&lt;/strong&gt; : on choisit la plus petite valeur actuelle, donc l'emprunt in fine.">on choisit la plus grande valeur actuelle, donc les amortissements constants</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -534,7 +534,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="13">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Deux modes de remboursement, un taux de placement&nbsp;: écrivez les échéanciers, actualisez, concluez.</p>
+<p>On compare deux façons de rembourser un emprunt. Écrivez les paiements de chaque offre, actualisez-les au taux de placement, puis choisissez la meilleure offre.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -544,11 +544,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
   <ol>
-    <li>Le total des intérêts additionne des euros de dates différentes&nbsp;: il ne suffit pas pour comparer.</li>
-    <li>Au taux de l'emprunt, tous les échéanciers valent le capital emprunté.</li>
-    <li>Taux de placement <strong>inférieur</strong> au taux de l'emprunt&nbsp;: rembourser tôt (amortissements constants).</li>
-    <li>Taux de placement <strong>supérieur</strong>&nbsp;: rembourser tard (in fine).</li>
-    <li>On compare des dépenses&nbsp;: la meilleure offre a la plus <strong>petite</strong> valeur actuelle.</li>
+    <li>Le total des intérêts ne suffit pas pour comparer deux offres, car on ne paie pas aux mêmes dates.</li>
+    <li>Si on actualise au taux de l'emprunt, toutes les offres ont la même valeur actuelle&nbsp;: le capital emprunté.</li>
+    <li>Si le taux de placement est <strong>plus petit</strong> que le taux de l'emprunt, il vaut mieux rembourser tôt (amortissements constants).</li>
+    <li>Si le taux de placement est <strong>plus grand</strong> que le taux de l'emprunt, il vaut mieux rembourser tard (in fine).</li>
+    <li>Les paiements sont des dépenses. La meilleure offre est donc celle qui a la plus <strong>petite</strong> valeur actuelle.</li>
   </ol>
 </div>
 <div class="suite">
@@ -690,7 +690,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -759,7 +759,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -844,7 +844,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -997,7 +997,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1042,12 +1042,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1416,9 +1416,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1549,10 +1549,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1878,7 +1878,7 @@ const PAGE = "mf3n7";
     R.axes(); F.forEach(f => R.courbe(x => valActuelle(f.a, x / 100), {couleur: f.c, epaisseur: 2.5, b: 12}));
     R.segment(i * 100, 9000, i * 100, 14500, {couleur: "var(--ok)"}); F.forEach((f, j) => R.point(i * 100, V[j], {couleur: f.c, r: 5}));
     $("#l-va").innerHTML = F.map((f, j) => `<div class="rang${!egal && V[j] === min ? " mieux" : ""}"><span><i style="background:${f.c}"></i>${f.nom}</span><b>${euT(V[j])}&nbsp;€</b></div>`).join("");
-    $("#m-va").innerHTML = egal ? "Taux de placement = taux de l'emprunt&nbsp;: les trois offres sont <strong>équivalentes</strong>, elles valent 12&nbsp;000&nbsp;€." : i < .06 ? "L'argent gardé rapporte <strong>moins</strong> que 6&nbsp;%&nbsp;: mieux vaut rembourser tôt." : "L'argent gardé rapporte <strong>plus</strong> que 6&nbsp;%&nbsp;: mieux vaut rembourser tard.";
+    $("#m-va").innerHTML = egal ? "Le taux de placement est égal au taux de l'emprunt. Les trois offres sont <strong>équivalentes</strong>&nbsp;: leur valeur actuelle est de 12&nbsp;000&nbsp;€." : i < .06 ? "L'argent placé rapporte <strong>moins</strong> que 6&nbsp;%&nbsp;: il vaut mieux rembourser tôt." : "L'argent placé rapporte <strong>plus</strong> que 6&nbsp;%&nbsp;: il vaut mieux rembourser tard.";
   }
   r.addEventListener("input", dessiner); addEventListener("resize", dessiner); dessiner();
 })();
@@ -1890,13 +1890,13 @@ function tirerCompare() {
   const n = alea(2, 3), m = 1000 * alea(2, 8), C0 = n * m, t = choisir([.03, .04, .05, .06]); let i; do i = choisir([.01, .02, .03, .04, .05, .06, .07, .08]); while (Math.abs(i - t) < .009);
   const IF = echInFine(C0, t, n), AC = echConstants(C0, t, n), vI = valActuelle(IF.map(l => l.a), i), vA = valActuelle(AC.map(l => l.a), i), mieuxA = vA < vI;
   let s = 0; [...IF].reverse().forEach(l => { s = (s + l.a) / (1 + i); });
-  const phrase = (x, y, c) => `in fine ${egMontant(x)}&nbsp;€, constants ${egMontant(y)}&nbsp;€&nbsp;: choisir <strong>${c}</strong>`, NOM = ["l'in fine", "les amortissements constants"];
-  return { consigne: `Emprunt de ${euT(C0)}&nbsp;€ sur ${n} ans à ${pct(t)}. L'argent de l'entreprise lui rapporte ${pct(i)}. Faut-il choisir in fine ou amortissements constants&nbsp;?`, depart: `C_0=${mo(C0)}\\qquad\\tau=${nt(t)}`, empile: true, brut: {val: vI, calc: s, texte: true, mieuxA, i, t, f: frac7(IF, i)},
-    etapes: [{ question: "les paiements in fine&nbsp;?", choix: `$${suite7(IF)}$`, ok: "Oui : les intérêts chaque année, le capital à la fin.", indice: `Intérêts annuels : $${nt(t)}\\times${mo(C0)}$.`, faux: [{choix: `$${suite7(IF.map((l, j) => ({a: j < n - 1 ? l.a : C0})))}$`, v: "non", r: "Le dernier paiement contient aussi une année d'intérêts."}, {choix: `$${suite7(IF.map((l, j) => ({a: j < n - 1 ? 0 : C0 * (1 + n * t)})))}$`, v: "non", r: "Les intérêts sont payés chaque année."}], ligne: `\\text{in fine : }${suite7(IF)}`, note: "\\text{Échéancier 1}" },
-      { question: "les paiements avec des amortissements constants&nbsp;?", choix: `$${suite7(AC)}$`, ok: "Oui : même amortissement, intérêts en baisse.", indice: `Amortissement : $${mo(C0)}\\div${n}=${mo(m)}$, plus les intérêts sur la dette restante.`, faux: [{choix: `$${suite7(AC.map(() => ({a: AC[0].a})))}$`, v: "non", r: "Les intérêts baissent avec la dette."}, {choix: `$${suite7(AC.map(() => ({a: m})))}$`, v: "non", r: "Il manque les intérêts."}], ligne: `\\text{constants : }${suite7(AC)}`, note: "\\text{Échéancier 2}" },
-      { question: "à quel taux actualiser les paiements&nbsp;?", choix: `$${pctT(i)}$, le taux de placement`, ok: "Oui : c'est ce que rapporte l'argent gardé par l'entreprise.", indice: "Que gagne l'entreprise en payant plus tard ?", faux: [{choix: `$${pctT(t)}$, le taux de l'emprunt`, v: "non", r: `À ce taux, les deux échéanciers valent ${euT(C0)} € : on ne peut pas les départager.`}, {choix: "aucun, on additionne les paiements", v: "non", r: "On additionnerait des euros de dates différentes."}], ligne: `V_0=${frac7(IF, i)}`, note: "\\text{Valeur actuelle (in fine)}" }],
-    final: {question: "Dernière étape&nbsp;: valeurs actuelles et conclusion&nbsp;?", options: [{choix: phrase(vI, vA, NOM[+mieuxA]), v: "ok", r: "Oui."}, {choix: phrase(vI, vA, NOM[+!mieuxA]), v: "non", r: "Ce sont des dépenses : on choisit la plus petite valeur actuelle."}, {choix: phrase(C0, C0, "indifféremment"), v: "non", r: "Ce serait vrai au taux de l'emprunt, pas au taux de placement."}]},
-    verif: `Taux de placement (${pct(i)}) ${i < t ? "inférieur" : "supérieur"} au taux de l'emprunt (${pct(t)}) : mieux vaut rembourser ${i < t ? "tôt" : "tard"}.` };
+  const phrase = (x, y, c) => `in fine ${egMontant(x)}&nbsp;€, constants ${egMontant(y)}&nbsp;€&nbsp;: on choisit <strong>${c}</strong>`, NOM = ["l'emprunt in fine", "les amortissements constants"];
+  return { consigne: `Une entreprise emprunte ${euT(C0)}&nbsp;€ sur ${n} ans, à ${pct(t)} par an. Elle peut placer son argent à ${pct(i)} par an. Doit-elle choisir un emprunt in fine ou des amortissements constants&nbsp;?`, depart: `C_0=${mo(C0)}\\qquad\\tau=${nt(t)}`, empile: true, brut: {val: vI, calc: s, texte: true, mieuxA, i, t, f: frac7(IF, i)},
+    etapes: [{ question: "quels sont les paiements avec un emprunt in fine&nbsp;?", choix: `$${suite7(IF)}$`, ok: "Oui : on paie les intérêts chaque année, et on rembourse le capital à la fin.", indice: `Chaque année, les intérêts sont de $${nt(t)}\\times${mo(C0)}$.`, faux: [{choix: `$${suite7(IF.map((l, j) => ({a: j < n - 1 ? l.a : C0})))}$`, v: "non", r: "Le dernier paiement contient aussi une année d'intérêts."}, {choix: `$${suite7(IF.map((l, j) => ({a: j < n - 1 ? 0 : C0 * (1 + n * t)})))}$`, v: "non", r: "On paie les intérêts chaque année, pas seulement à la fin."}], ligne: `\\text{in fine : }${suite7(IF)}`, note: "\\text{Échéancier 1}" },
+      { question: "quels sont les paiements avec des amortissements constants&nbsp;?", choix: `$${suite7(AC)}$`, ok: "Oui : l'amortissement est le même chaque année, et les intérêts baissent.", indice: `L'amortissement est $${mo(C0)}\\div${n}=${mo(m)}$. Ajoutez chaque année les intérêts sur la dette restante.`, faux: [{choix: `$${suite7(AC.map(() => ({a: AC[0].a})))}$`, v: "non", r: "La dette baisse chaque année, donc les intérêts baissent aussi."}, {choix: `$${suite7(AC.map(() => ({a: m})))}$`, v: "non", r: "Il manque les intérêts."}], ligne: `\\text{constants : }${suite7(AC)}`, note: "\\text{Échéancier 2}" },
+      { question: "à quel taux faut-il actualiser les paiements&nbsp;?", choix: `$${pctT(i)}$, le taux de placement`, ok: "Oui : c'est ce que l'entreprise gagne quand elle garde son argent.", indice: "Si l'entreprise paie plus tard, elle place son argent. À quel taux ?", faux: [{choix: `$${pctT(t)}$, le taux de l'emprunt`, v: "non", r: `À ce taux, les deux offres ont la même valeur actuelle, ${euT(C0)} €. On ne peut pas choisir.`}, {choix: "aucun, on additionne les paiements", v: "non", r: "On ne peut pas additionner des paiements faits à des dates différentes sans les actualiser."}], ligne: `V_0=${frac7(IF, i)}`, note: "\\text{Valeur actuelle (in fine)}" }],
+    final: {question: "Dernière étape&nbsp;: quelles sont les valeurs actuelles, et que faut-il choisir&nbsp;?", options: [{choix: phrase(vI, vA, NOM[+mieuxA]), v: "ok", r: "Oui."}, {choix: phrase(vI, vA, NOM[+!mieuxA]), v: "non", r: "Ce sont des dépenses : on choisit la plus petite valeur actuelle."}, {choix: phrase(C0, C0, "l'un ou l'autre"), v: "non", r: "On trouve ces valeurs avec le taux de l'emprunt. Il faut utiliser le taux de placement."}]},
+    verif: `Le taux de placement (${pct(i)}) est plus ${i < t ? "petit" : "grand"} que le taux de l'emprunt (${pct(t)}) : il vaut mieux rembourser ${i < t ? "tôt" : "tard"}.` };
 }
 exerciceGuide($("#exo"), {tirer: tirerCompare, cle: PAGE, suite: "l'exercice 13 de la feuille 3"});
 
@@ -1904,21 +1904,21 @@ exerciceGuide($("#exo"), {tirer: tirerCompare, cle: PAGE, suite: "l'exercice 13 
 const MODES7 = ["les amortissements constants", "le remboursement in fine"];
 const QCM = [
   () => { const t = choisir([.05, .06, .07]), i = choisir([.01, .02, .03]);
-    return { enonce: `Emprunt à ${pct(t)}. L'argent de l'entreprise lui rapporte ${pct(i)}, taux utilisé pour actualiser. À capital et durée égaux, quel mode de remboursement a la plus petite valeur actuelle&nbsp;?`, choix: [{t: MODES7[0], ok: true}, {t: MODES7[1], r: "Garder l'argent rapporte moins que ce que coûte la dette."}, {t: "aucun : ils sont équivalents", r: "Seulement si les deux taux sont égaux."}], corr: "<p>Placement moins rémunéré que l'emprunt : rembourser tôt.</p>",
+    return { enonce: `Une entreprise emprunte à ${pct(t)}. Elle peut placer son argent à ${pct(i)}, et elle actualise à ce taux. Le capital et la durée sont les mêmes. Quelle façon de rembourser a la plus petite valeur actuelle&nbsp;?`, choix: [{t: MODES7[0], ok: true}, {t: MODES7[1], r: "Le placement rapporte moins que ce que coûte l'emprunt. Il vaut mieux rembourser tôt."}, {t: "aucun : ils sont équivalents", r: "C'est vrai seulement si les deux taux sont égaux."}], corr: "<p>Le taux de placement est plus petit que le taux de l'emprunt : il vaut mieux rembourser tôt.</p>",
       controle: () => valActuelle(echConstants(9000, t, 3).map(l => l.a), i) < valActuelle(echInFine(9000, t, 3).map(l => l.a), i) ? [] : ["classement faux"] }; },
   () => { const t = choisir([.02, .03]), i = choisir([.05, .06, .08]);
-    return { enonce: `Emprunt à ${pct(t)}. L'entreprise peut investir à ${pct(i)}. Quel mode lui est le plus favorable&nbsp;?`, choix: [{t: MODES7[1], ok: true}, {t: MODES7[0], r: "L'argent gardé rapporte plus que la dette ne coûte : mieux vaut rembourser tard."}, {t: "ils sont équivalents", r: "Seulement si les deux taux sont égaux."}], corr: "<p>Placement plus rémunéré que l'emprunt : rembourser tard.</p>",
+    return { enonce: `Une entreprise emprunte à ${pct(t)}. Elle peut placer son argent à ${pct(i)}. Quelle façon de rembourser doit-elle choisir&nbsp;?`, choix: [{t: MODES7[1], ok: true}, {t: MODES7[0], r: "Le placement rapporte plus que ce que coûte l'emprunt. Il vaut mieux rembourser tard."}, {t: "ils sont équivalents", r: "C'est vrai seulement si les deux taux sont égaux."}], corr: "<p>Le taux de placement est plus grand que le taux de l'emprunt : il vaut mieux rembourser tard.</p>",
       controle: () => valActuelle(echConstants(9000, t, 3).map(l => l.a), i) > valActuelle(echInFine(9000, t, 3).map(l => l.a), i) ? [] : ["classement faux"] }; },
   () => { const C0 = 1000 * alea(5, 20), t = choisir([.04, .05]), n = 3;
-    return qEuro({enonce: `Emprunt in fine de ${euT(C0)}&nbsp;€ sur 3 ans à ${pct(t)}. Valeur actuelle de ses paiements, au taux de ${pct(t)}&nbsp;?`, juste: C0, calcul: valActuelle(echInFine(C0, t, n).map(l => l.a), t), faux: [{v: C0 * (1 + n * t), r: "C'est le total des paiements, sans actualiser."}, {v: C0 * (1 + t) ** n, r: "C'est la valeur à la date 3."}, {v: C0 / (1 + t) ** n, r: "Il manque les intérêts payés chaque année."}], corr: "<p>Au taux de l'emprunt, tout échéancier vaut le capital emprunté.</p>"}); },
+    return qEuro({enonce: `On emprunte ${euT(C0)}&nbsp;€ in fine sur 3 ans, à ${pct(t)}. On actualise les paiements au même taux, ${pct(t)}. Quelle est leur valeur actuelle&nbsp;?`, juste: C0, calcul: valActuelle(echInFine(C0, t, n).map(l => l.a), t), faux: [{v: C0 * (1 + n * t), r: "C'est le total des paiements, sans actualiser."}, {v: C0 * (1 + t) ** n, r: "C'est la valeur à la date 3."}, {v: C0 / (1 + t) ** n, r: "Il manque les intérêts payés chaque année."}], corr: "<p>Si on actualise au taux de l'emprunt, on retrouve toujours le capital emprunté.</p>"}); },
   () => { const C0 = choisir([5000, 10000]), t = .05, i = choisir([.02, .03]), v = C0 * t / (1 + i) + C0 * (1 + t) / (1 + i) ** 2;
-    return qEuro({enonce: `Emprunt in fine de ${euT(C0)}&nbsp;€ sur 2 ans à 5&nbsp;%. Valeur actuelle des paiements, au taux de placement de ${pct(i)}&nbsp;?`, juste: v, calcul: valActuelle(echInFine(C0, t, 2).map(l => l.a), i), faux: [{v: C0, r: "Ce serait vrai au taux de l'emprunt."}, {v: C0 * 1.1, r: "C'est le total des paiements, sans actualiser."}, {v: C0 * 1.1 / (1 + i) ** 2, r: "Le premier paiement a lieu à la date 1."}], corr: `<p>$\\frac{${mo(C0 * t)}}{${qDe(i)}}+\\frac{${mo(C0 * (1 + t))}}{${qDe(i)}^2}${moEg(v)}$ €.</p>`}); },
+    return qEuro({enonce: `On emprunte ${euT(C0)}&nbsp;€ in fine sur 2 ans, à 5&nbsp;%. Le taux de placement est de ${pct(i)}. Quelle est la valeur actuelle des paiements, à ce taux de placement&nbsp;?`, juste: v, calcul: valActuelle(echInFine(C0, t, 2).map(l => l.a), i), faux: [{v: C0, r: "On trouve le capital si on actualise au taux de l'emprunt. Ici, il faut le taux de placement."}, {v: C0 * 1.1, r: "C'est le total des paiements, sans actualiser."}, {v: C0 * 1.1 / (1 + i) ** 2, r: "On fait le premier paiement à la date 1, pas à la date 2."}], corr: `<p>$\\frac{${mo(C0 * t)}}{${qDe(i)}}+\\frac{${mo(C0 * (1 + t))}}{${qDe(i)}^2}${moEg(v)}$ €.</p>`}); },
   () => { const [n, m, t] = [3, choisir([1000, 2000, 3000]), choisir([.04, .05])], d = totalE(echInFine(n * m, t, n), "I") - totalE(echConstants(n * m, t, n), "I");
-    return qEuro({enonce: `${euT(n * m)}&nbsp;€ sur 3 ans à ${pct(t)}. De combien les intérêts totaux in fine dépassent-ils ceux des amortissements constants&nbsp;?`, juste: d, calcul: t * m + t * 2 * m, faux: [{v: 0, r: "La dette baisse plus vite avec des amortissements constants."}, {v: n * n * m * t, r: "Ce sont les intérêts totaux in fine."}, {v: 6 * m * t, r: "Ce sont les intérêts totaux avec des amortissements constants."}], corr: `<p>In fine : $${mo(n * n * m * t)}$ €. Constants : $${mo(6 * m * t)}$ €. Écart : $${mo(d)}$ €.</p>`}); },
-  () => ({ enonce: "Pourquoi le total des intérêts ne suffit-il pas pour comparer deux emprunts&nbsp;?", choix: [{t: "il mélange des dates différentes", ok: true}, {t: "il oublie le capital à rembourser", r: "Le capital est le même dans les deux offres."}, {t: "il dépend des arrondis", r: "Les arrondis ne changent que quelques centimes."}], corr: "<p>On compare des sommes à une même date.</p>" }),
+    return qEuro({enonce: `On emprunte ${euT(n * m)}&nbsp;€ sur 3 ans, à ${pct(t)}. Combien d'intérêts paie-t-on en plus avec un emprunt in fine qu'avec des amortissements constants&nbsp;?`, juste: d, calcul: t * m + t * 2 * m, faux: [{v: 0, r: "Avec des amortissements constants, la dette baisse chaque année, donc on paie moins d'intérêts."}, {v: n * n * m * t, r: "C'est le total des intérêts in fine. On cherche la différence."}, {v: 6 * m * t, r: "C'est le total des intérêts avec des amortissements constants. On cherche la différence."}], corr: `<p>In fine, on paie $${mo(n * n * m * t)}$ € d'intérêts. Avec des amortissements constants, on paie $${mo(6 * m * t)}$ €. La différence est de $${mo(d)}$ €.</p>`}); },
+  () => ({ enonce: "Pourquoi le total des intérêts ne suffit-il pas pour comparer deux emprunts&nbsp;?", choix: [{t: "on ne paie pas aux mêmes dates", ok: true}, {t: "on oublie le capital à rembourser", r: "Le capital est le même dans les deux offres."}, {t: "les arrondis changent le résultat", r: "Les arrondis changent seulement quelques centimes."}], corr: "<p>Pour comparer des sommes, il faut calculer leur valeur à la même date.</p>" }),
   () => { const a = 100 * alea(95, 105), b = a + choisir([150, 280, 420]);
-    return { enonce: `Deux échéanciers de remboursement ont pour valeurs actuelles, au taux de placement de l'emprunteur, ${euT(a)}&nbsp;€ (offre A) et ${euT(b)}&nbsp;€ (offre B). Que choisir&nbsp;?`, choix: [{t: "l'offre A", ok: true}, {t: "l'offre B", r: "Ce sont des dépenses : on prend la plus petite."}, {t: "peu importe", r: "Les valeurs actuelles diffèrent."}], corr: "<p>La plus petite valeur actuelle des paiements est la moins coûteuse.</p>" }; },
-  () => ({ enonce: "À même capital, même taux et même durée, classez les intérêts totaux du plus petit au plus grand.", choix: [{t: "amortissements constants, annuités constantes, in fine", ok: true}, {t: "in fine, annuités constantes, amortissements constants", r: "In fine, la dette reste entière jusqu'au bout : c'est le plus grand total."}, {t: "annuités constantes, amortissements constants, in fine", r: "Au début, les amortissements constants remboursent plus de capital que les annuités constantes."}], corr: "<p>Plus le capital est remboursé tôt, moins il produit d'intérêts.</p>",
+    return { enonce: `Une entreprise veut emprunter. Elle a deux offres. Elle actualise les paiements à son taux de placement. Elle trouve ${euT(a)}&nbsp;€ pour l'offre A et ${euT(b)}&nbsp;€ pour l'offre B. Quelle offre doit-elle choisir&nbsp;?`, choix: [{t: "l'offre A", ok: true}, {t: "l'offre B", r: "Ce sont des dépenses : on choisit la plus petite valeur actuelle."}, {t: "les deux offres coûtent pareil", r: "Les valeurs actuelles sont différentes."}], corr: "<p>L'offre la moins chère est celle qui a la plus petite valeur actuelle.</p>" }; },
+  () => ({ enonce: "On compare trois emprunts avec le même capital, le même taux et la même durée. Classez-les, du plus petit total d'intérêts au plus grand.", choix: [{t: "amortissements constants, annuités constantes, in fine", ok: true}, {t: "in fine, annuités constantes, amortissements constants", r: "In fine, la dette ne baisse pas avant la fin. C'est donc là qu'on paie le plus d'intérêts."}, {t: "annuités constantes, amortissements constants, in fine", r: "Au début, on rembourse plus de capital avec des amortissements constants. On paie donc moins d'intérêts en tout."}], corr: "<p>Plus on rembourse le capital tôt, moins on paie d'intérêts.</p>",
     controle: () => { const T = f => totalE(f(10000, .05, 5), "I"); return T(echConstants) < T(echAnnuites) && T(echAnnuites) < T(echInFine) ? [] : ["classement faux"]; } }),
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});

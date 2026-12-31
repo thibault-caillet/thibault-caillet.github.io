@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 6 · environ 11 minutes, plus les exercices et le QCM</div>
   <h1>Erreur-type et taille d'échantillon</h1>
-  <p class="chapeau">Un client attend parfois 2 minutes, parfois 40. Pourtant, la moyenne sur 100 clients change très peu d'un jour à l'autre. Cette stabilité a une formule.</p>
+  <p class="chapeau">Un client attend parfois 2 minutes, parfois 40 minutes. Pourtant, si on calcule chaque jour l'attente moyenne de 100 clients, cette moyenne change très peu. Une formule permet de calculer de combien elle change.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Une moyenne varie moins qu'un individu</h2>
-<p>La durée d'attente d'un client a un écart-type de 8 minutes. On calcule la moyenne de 16 clients, puis on recommence avec 16 autres clients, et ainsi de suite.</p>
+<h2>Une moyenne change moins qu'une seule valeur</h2>
+<p>L'écart-type de la durée d'attente des clients est de 8 minutes. On choisit 16 clients et on calcule leur attente moyenne. Puis on recommence plusieurs fois avec 16 autres clients. On obtient plusieurs moyennes.</p>
 <div class="qcm">
-  <p class="question">De combien ces moyennes s'écartent-elles, en général, de la vraie moyenne&nbsp;?</p>
+  <p class="question">En général, quel est l'écart entre une de ces moyennes et la vraie moyenne&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Dans un groupe de 16, les longues et les courtes attentes se compensent en partie&nbsp;: la moyenne varie moins."><span>D'environ 8 minutes, comme les clients</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $\frac{8}{\sqrt{16}}=2\text{.}$ On divise par la &lt;strong&gt;racine&lt;/strong&gt; de l&#x27;effectif."><span>D'environ 2 minutes</span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est $\frac{8}{16}\text{.}$ La compensation n&#x27;est pas aussi forte&nbsp;: on divise par $\sqrt{16}\text{.}$"><span>D'environ 0,5 minute</span></button>
+    <button type="button" data-v="non" data-r="Dans un groupe de 16 clients, il y a des attentes longues et des attentes courtes. La moyenne change donc moins que l&#x27;attente d&#x27;un seul client."><span>Environ 8 minutes, comme pour un client</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $\frac{8}{\sqrt{16}}=2\text{.}$ On divise par la &lt;strong&gt;racine carrée&lt;/strong&gt; du nombre de clients."><span>Environ 2 minutes</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est $\frac{8}{16}\text{.}$ Il faut diviser par $\sqrt{16}\text{,}$ pas par 16."><span>Environ 0,5 minute</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,7 +448,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="idee" data-exercices="6 (questions 1 à 3)">
 <div class="num">2 · L'idée</div>
 <h2>Des milliers de moyennes</h2>
-<p>Choisissez la forme de la population (en haut), puis la taille <span class="m">n</span> des échantillons. Le graphique du bas montre 3&nbsp;000 moyennes d'échantillons&nbsp;; la courbe jaune est la loi normale annoncée par la théorie.</p>
+<p>Choisissez la forme de la population avec les boutons. Puis choisissez la taille <span class="m">n</span> des échantillons avec le curseur. On tire 3&nbsp;000 échantillons et on calcule la moyenne de chaque échantillon. Le graphique du bas montre ces 3&nbsp;000 moyennes. La courbe jaune est la loi normale du cours.</p>
 <div class="scene">
 <div class="puces" id="p-forme" role="group"><button type="button" data-k="0">Très asymétrique</button><button type="button" data-k="1">Deux groupes</button><button type="button" data-k="2">Normale</button></div>
 <svg class="graphe" id="g-ind" role="img" aria-label="Répartition des valeurs individuelles"></svg>
@@ -457,74 +457,74 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="curseur"><label for="r-nt">Taille <span class="m">n</span></label><input id="r-nt" type="range" min="1" max="100" step="1" value="1"><b id="v-r-nt"></b></div>
 </div>
 <div class="encadre cle">
-<p><strong>Erreur-type</strong> de la moyenne&nbsp;: écart-type de <span class="m">\bar X\text{,}</span> c'est-à-dire des moyennes d'échantillons.</p>
+<p>L'<strong>erreur-type</strong> de la moyenne est l'écart-type de <span class="m">\bar X\text{.}</span> Elle dit de combien la moyenne change, en général, d'un échantillon à l'autre.</p>
 <div class="md">\E(\bar X)=\mu\qquad \SE(\bar X)=\frac{\sigma}{\sqrt n}</div>
-<p>Si <span class="m">\sigma</span> est inconnu, on l'estime par <span class="m">\frac{s}{\sqrt n}\text{.}</span></p>
+<p>Si on ne connaît pas <span class="m">\sigma\text{,}</span> on utilise l'écart-type <span class="m">s</span> de l'échantillon&nbsp;: l'erreur-type est alors estimée par <span class="m">\frac{s}{\sqrt n}\text{.}</span></p>
 </div>
 <div class="encadre cle">
-<p><strong>Théorème central limite</strong>&nbsp;: quand <span class="m">n</span> est assez grand, <span class="m">\bar X</span> suit approximativement une loi normale, <strong>même si les individus ne la suivent pas</strong>.</p>
+<p><strong>Théorème central limite</strong>&nbsp;: quand <span class="m">n</span> est assez grand, <span class="m">\bar X</span> suit approximativement une loi normale, <strong>même si les valeurs de la population ne suivent pas une loi normale</strong>.</p>
 </div>
 <div class="encadre attention">
-<p>Le repère <span class="m">n\geq30</span> n'est pas une garantie&nbsp;: avec une population très asymétrique, il faut parfois bien plus. Et les données individuelles, elles, ne deviennent jamais normales.</p>
+<p>On dit souvent que <span class="m">n\geq30</span> suffit. Ce n'est pas toujours vrai&nbsp;: si la population est très asymétrique, il faut parfois un échantillon beaucoup plus grand. Attention&nbsp;: la loi normale est pour la moyenne. Les valeurs de la population gardent leur forme.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="5 (question 4) et 6">
 <div class="num">3 · La méthode</div>
-<h2>Individus ou moyennes&nbsp;?</h2>
+<h2>Une seule valeur ou une moyenne&nbsp;?</h2>
 <div class="encadre">
 <ol>
-<li>Se demander de quoi l'on parle&nbsp;: d'un individu <span class="m">\text{(}\sigma\text{)}</span> ou d'une moyenne <span class="m">\text{(}\frac{\sigma}{\sqrt n}\text{)}</span>&nbsp;?</li>
-<li>Pour une moyenne&nbsp;: <span class="m">\SE(\bar X)=\frac{\sigma}{\sqrt n}\text{,}</span> ou <span class="m">\frac{s}{\sqrt n}\text{.}</span></li>
+<li>Se poser la question&nbsp;: parle-t-on d'un seul individu ou d'une moyenne&nbsp;? Pour un individu, on utilise <span class="m">\sigma\text{.}</span> Pour une moyenne, on utilise <span class="m">\frac{\sigma}{\sqrt n}\text{.}</span></li>
+<li>Pour une moyenne&nbsp;: <span class="m">\SE(\bar X)=\frac{\sigma}{\sqrt n}\text{,}</span> ou <span class="m">\frac{s}{\sqrt n}</span> si on ne connaît pas <span class="m">\sigma\text{.}</span></li>
 <li>Pour une proportion&nbsp;: <span class="m">\SE(\widehat P)=\sqrt{\frac{p(1-p)}{n}}\text{.}</span></li>
-<li>Pour diviser l'erreur-type par 2, multiplier <span class="m">n</span> par 4. Par 3, multiplier <span class="m">n</span> par 9.</li>
+<li>Pour diviser l'erreur-type par 2, il faut multiplier <span class="m">n</span> par 4. Pour la diviser par 3, il faut multiplier <span class="m">n</span> par 9.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Le temps de préparation (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Le temps de préparation d'une commande a pour moyenne <span class="m">\mu=15</span> minutes et pour écart-type <span class="m">\sigma=4</span> minutes. On prélève 25 commandes.</p>
+<p>Dans un entrepôt, il faut en moyenne <span class="m">\mu=15</span> minutes pour préparer une commande. L'écart-type est <span class="m">\sigma=4</span> minutes. On tire 25 commandes au hasard.</p>
 <div class="md">\E(\bar X)=15\qquad \Var(\bar X)=\frac{16}{25}=0{,}64</div>
 <div class="md">\SE(\bar X)=\frac{4}{\sqrt{25}}=0{,}8\text{ minute}</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">On prélève maintenant 100 commandes. Que devient l'erreur-type&nbsp;?</p>
+  <p class="question">Maintenant, on tire 100 commandes au hasard. Combien vaut l'erreur-type&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 4 fois plus de données, une erreur-type divisée par 2."><span>0,4 minute</span></button>
-    <button type="button" data-v="non" data-r="L&#x27;effectif est multiplié par 4, mais l&#x27;erreur-type est divisée par $\sqrt4=2\text{.}$"><span>0,2 minute</span></button>
-    <button type="button" data-v="non" data-r="Plus de données donnent plus de précision, pas moins."><span>3,2 minutes</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il y a 4 fois plus de commandes, donc l&#x27;erreur-type est divisée par 2."><span>0,4 minute</span></button>
+    <button type="button" data-v="non" data-r="Le nombre de commandes est multiplié par 4, mais l'erreur-type est divisée par $\sqrt4=2\text{.}$"><span>0,2 minute</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est le contraire&nbsp;: avec plus de commandes, l&#x27;erreur-type est plus petite."><span>3,2 minutes</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Et la dispersion des commandes individuelles&nbsp;?</p>
+  <p class="question">Et l'écart-type du temps pour une seule commande&nbsp;: est-ce qu'il change&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: prélever plus de commandes ne les rend pas plus semblables."><span>Elle ne change pas&nbsp;: <span class="m">\sigma=4</span> minutes</span></button>
-    <button type="button" data-v="non" data-r="Seule la &lt;strong&gt;moyenne&lt;/strong&gt; devient plus stable."><span>Elle est aussi divisée par 2</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: les commandes sont toujours aussi différentes les unes des autres, même si on en observe plus."><span>Non, c'est toujours <span class="m">\sigma=4</span> minutes</span></button>
+    <button type="button" data-v="non" data-r="Avec plus de commandes, c&#x27;est seulement la &lt;strong&gt;moyenne&lt;/strong&gt; qui change moins."><span>Oui, il est aussi divisé par 2</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>Quelle est la loi de <span class="m">\bar X</span> pour <span class="m">n=25</span>&nbsp;?</strong> Si les temps individuels suivent une loi normale&nbsp;: <span class="m">\bar X\sim\cN(15\,;\,0{,}64)\text{,}</span> exactement. Sinon, le théorème central limite donne une approximation, d'autant meilleure que <span class="m">n</span> est grand.</p>
+<p><strong>Quelle est la loi de <span class="m">\bar X</span> pour <span class="m">n=25</span>&nbsp;?</strong> Si les temps de préparation suivent une loi normale, alors <span class="m">\bar X</span> suit exactement la loi <span class="m">\cN(15\,;\,0{,}64)\text{.}</span> Sinon, le théorème central limite dit que c'est à peu près vrai. Plus <span class="m">n</span> est grand, plus l'approximation est bonne.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Une proportion (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>20&nbsp;% des clients d'un opérateur changent d'offre chaque année&nbsp;: <span class="m">p=0{,}2\text{.}</span> On en interroge 400.</p>
-<div class="saisie" data-reponse="0.02" data-ok="Exact&nbsp;: $\sqrt{\frac{0{,}2\times0{,}8}{400}}=\sqrt{0{,}0004}=0{,}02\text{.}$" data-non="$\sqrt{\frac{p(1-p)}{n}}\text{.}$" data-aide="$\sqrt{\frac{0{,}16}{400}}\text{.}$">
+<p>Chez un opérateur de téléphone, 20&nbsp;% des clients changent d'offre chaque année&nbsp;: <span class="m">p=0{,}2\text{.}</span> On interroge 400 clients.</p>
+<div class="saisie" data-reponse="0.02" data-ok="Exact&nbsp;: $\sqrt{\frac{0{,}2\times0{,}8}{400}}=\sqrt{0{,}0004}=0{,}02\text{.}$" data-non="Utilisez la formule $\sqrt{\frac{p(1-p)}{n}}\text{.}$" data-aide="$\sqrt{\frac{0{,}16}{400}}\text{.}$">
   <p class="question">Que vaut l'erreur-type de <span class="m">\widehat P</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\SE(\widehat P)=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="1600" data-ok="Exact&nbsp;: diviser l&#x27;erreur-type par 2 demande 4 fois plus de clients." data-non="L&#x27;erreur-type est divisée par 2&nbsp;: par combien multiplier $n$&nbsp;?" data-aide="$4\times400\text{.}$">
+<div class="saisie" data-reponse="1600" data-ok="Exact&nbsp;: pour diviser l&#x27;erreur-type par 2, il faut 4 fois plus de clients." data-non="L&#x27;erreur-type passe de 0,02 à 0,01&nbsp;: elle est divisée par 2. Par combien faut-il multiplier $n$&nbsp;?" data-aide="$4\times400\text{.}$">
   <p class="question">Combien de clients faut-il interroger pour que l'erreur-type soit de 0,01&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">n=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -540,24 +540,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · <span class="m">\sigma=10</span>&nbsp;€, <span class="m">n=25</span> tickets de caisse</div>
+  <div class="titre">Copie A · L'écart-type des tickets de caisse est <span class="m">\sigma=10</span>&nbsp;€. On tire <span class="m">n=25</span> tickets.</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\SE(\bar X)=\frac{10}{\sqrt{25}}=2</span>&nbsp;€</button>
-  <button type="button" class="ligne" data-faux="2&nbsp;€ concerne les &lt;strong&gt;moyennes&lt;/strong&gt; de 25 tickets. Un ticket s&#x27;écarte d&#x27;environ 10&nbsp;€.">Un ticket s'écarte donc en général de 2&nbsp;€ de la moyenne</button>
+  <button type="button" class="ligne" data-faux="2&nbsp;€ est l&#x27;écart pour la &lt;strong&gt;moyenne&lt;/strong&gt; de 25 tickets. Pour un seul ticket, l&#x27;écart est en général d&#x27;environ 10&nbsp;€.">Donc, en général, l'écart entre un ticket et la moyenne est de 2&nbsp;€</button>
   <button type="button" class="ligne" data-r="Juste.">Avec 100 tickets, l'erreur-type serait de 1&nbsp;€</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · On veut diviser l'erreur-type par 3</div>
-  <button type="button" class="ligne" data-r="Juste.">Formule&nbsp;: <span class="m">\frac{\sigma}{\sqrt n}</span></button>
-  <button type="button" class="ligne" data-faux="$\sqrt{3n}$ n&#x27;est qu&#x27;environ 1,73 fois plus grand. Il faut multiplier $n$ par $3^2=9\text{.}$">Il suffit de multiplier <span class="m">n</span> par 3</button>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">\sigma</span> ne change pas, seule la taille de l'échantillon varie</button>
+  <button type="button" class="ligne" data-r="Juste.">L'erreur-type est <span class="m">\frac{\sigma}{\sqrt n}</span></button>
+  <button type="button" class="ligne" data-faux="$\sqrt{3n}$ est seulement environ 1,73 fois plus grand que $\sqrt n\text{.}$ Il faut multiplier $n$ par $3^2=9\text{.}$">Il suffit de multiplier <span class="m">n</span> par 3</button>
+  <button type="button" class="ligne" data-r="Juste."><span class="m">\sigma</span> ne change pas, on change seulement la taille de l'échantillon</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Montants très asymétriques, <span class="m">n=200</span></div>
-  <button type="button" class="ligne" data-r="Juste, si aucune valeur n&#x27;est vraiment extrême."><span class="m">\bar X</span> suit approximativement une loi normale</button>
-  <button type="button" class="ligne" data-faux="Le théorème porte sur la &lt;strong&gt;moyenne&lt;/strong&gt;. Les montants, eux, restent asymétriques.">Les 200 montants suivent donc une loi normale</button>
-  <button type="button" class="ligne" data-r="Juste.">C'est l'effet du théorème central limite</button>
+  <div class="titre">Copie C · On note <span class="m">n=200</span> montants d'achat. Leur répartition est très asymétrique.</div>
+  <button type="button" class="ligne" data-r="Juste, sauf si quelques montants sont vraiment énormes."><span class="m">\bar X</span> suit approximativement une loi normale</button>
+  <button type="button" class="ligne" data-faux="Le théorème parle seulement de la &lt;strong&gt;moyenne&lt;/strong&gt;. Les montants gardent une forme asymétrique.">Donc les 200 montants suivent une loi normale</button>
+  <button type="button" class="ligne" data-r="Juste.">Pour la moyenne, on utilise le théorème central limite</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -566,7 +566,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="5 (question 4) et 6">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Moyenne ou proportion, erreur-type ou taille d'échantillon&nbsp;: choisissez la bonne formule.</p>
+<p>On vous demande une erreur-type ou une taille d'échantillon. Lisez bien l'énoncé, puis choisissez la bonne formule.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -575,17 +575,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">\sigma</span>&nbsp;: dispersion des individus. <span class="m">\frac{\sigma}{\sqrt n}</span>&nbsp;: dispersion des moyennes.</li>
-<li>Proportion&nbsp;: <span class="m">\SE(\widehat P)=\sqrt{\frac{p(1-p)}{n}}\text{.}</span></li>
-<li><span class="m">n</span> multiplié par 4&nbsp;: erreur-type divisée par 2.</li>
-<li>Individus normaux&nbsp;: <span class="m">\bar X\sim\cN\left(\mu\,;\,\frac{\sigma^2}{n}\right)\text{,}</span> exactement.</li>
-<li>Sinon, pour <span class="m">n</span> assez grand&nbsp;: loi normale approchée (théorème central limite).</li>
+<li><span class="m">\sigma</span> mesure la dispersion des individus. <span class="m">\frac{\sigma}{\sqrt n}</span> mesure la dispersion des moyennes.</li>
+<li>Pour une proportion, l'erreur-type est <span class="m">\SE(\widehat P)=\sqrt{\frac{p(1-p)}{n}}\text{.}</span></li>
+<li>Si on multiplie <span class="m">n</span> par 4, l'erreur-type est divisée par 2.</li>
+<li>Si les individus suivent une loi normale, alors <span class="m">\bar X\sim\cN\left(\mu\,;\,\frac{\sigma^2}{n}\right)</span> exactement.</li>
+<li>Sinon, quand <span class="m">n</span> est assez grand, <span class="m">\bar X</span> suit à peu près cette loi (théorème central limite).</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 1</b>Exercice 5 (question 4) et exercice 6.</div>
   <div class="carte"><b>Dans le cours</b>Parties 3.2 à 3.4.</div>
-  <div class="carte"><b>Ensuite</b>Feuille 2&nbsp;: transformer l'erreur-type en intervalle de confiance.</div>
+  <div class="carte"><b>Ensuite</b>Feuille 2&nbsp;: calculer un intervalle de confiance avec l'erreur-type.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 3 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -720,7 +720,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -789,7 +789,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -874,7 +874,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1027,7 +1027,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1072,12 +1072,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1446,9 +1446,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1579,10 +1579,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2019,8 +2019,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2110,48 +2110,48 @@ const PAGE = "st1n6";
   // trois populations sur [0, 60], de moyennes et écarts-types connus
   const POP = [{mu: 12, s: 12, f: x => x < 0 ? 0 : Math.exp(-x / 12) / 12, t: () => -12 * Math.log(1 - Math.random())},
     {mu: .6 * 14 + .4 * 44, s: Math.sqrt(16 + .24 * 900), f: x => .6 * phiD((x - 14) / 4) / 4 + .4 * phiD((x - 44) / 4) / 4, t: () => Math.random() < .6 ? normAlea(14, 4) : normAlea(44, 4)}, {mu: 30, s: 8, f: x => phiD((x - 30) / 8) / 8, t: () => normAlea(30, 8)}];
-  const T = ["très asymétriques : beaucoup d'attentes courtes, quelques très longues", "réparties en deux groupes", "réparties selon une loi normale"]; let k = 0, n = 1, min;
+  const T = ["La population est très asymétrique : il y a beaucoup d'attentes courtes et quelques attentes très longues", "La population est formée de deux groupes", "La population suit une loi normale"]; let k = 0, n = 1, min;
   function dessiner() {
     const P = POP[k], se = P.s / Math.sqrt(n), M = 3000, larg = n < 4 ? 2 : n < 25 ? 1 : .5, H = {};
     aireD($("#g-ind"), P.f, {xmin: 0, xmax: 60, ymax: k === 0 ? .09 : .066, a: 0, b: -1, pasX: 10, hauteur: 150, nomX: "valeurs", marques: [[P.mu, "μ = " + fr(P.mu)]]});
     for (let i = 0; i < M; i++) { let s = 0; for (let j = 0; j < n; j++) s += P.t(); const c = Math.floor(s / n / larg) * larg + larg / 2; H[c] = (H[c] || 0) + 1 / M / larg; }
     const pts = Object.entries(H).map(([x, h]) => [+x, h]), ymax = Math.max(phiD(0) / se, ...pts.map(p => p[1])) * 1.15;
     barresS($("#g-moy"), {pts, xmin: 0, xmax: 60, ymax, pasX: 10, larg, hauteur: 220, nomX: "moyennes", courbe: x => phiD((x - P.mu) / se) / se});
-    $("#m-tcl").innerHTML = avecTypo(`Valeurs individuelles ${T[k]}, avec $\\sigma${eg(P.s, 1)}$. ` + (n === 1 ? "Avec $n=1$, une « moyenne » est une valeur individuelle : augmentez $n$." : `Erreur-type : $\\frac{\\sigma}{\\sqrt{${n}}}${eg(se, 2)}$. ` + (k === 2 ? "La courbe convient quel que soit $n$." : n < (k ? 15 : 40) ? "La forme de la population se voit encore." : "Les moyennes suivent bien la courbe en cloche, alors que la population n'a pas changé.")));
+    $("#m-tcl").innerHTML = avecTypo(`${T[k]}. Son écart-type est $\\sigma${eg(P.s, 1)}$. ` + (n === 1 ? "Avec $n=1$, chaque échantillon a une seule valeur, donc la moyenne est cette valeur. Augmentez $n$." : `L'erreur-type est $\\frac{\\sigma}{\\sqrt{${n}}}${eg(se, 2)}$. ` + (k === 2 ? "Les moyennes suivent la loi normale, même si $n$ est petit." : n < (k ? 15 : 40) ? "Les moyennes ne suivent pas encore bien la courbe jaune : augmentez $n$." : "Les moyennes suivent bien la courbe en cloche. Pourtant, la population a toujours la même forme.")));
   }
   pucesS("#p-forme", i => { k = i; dessiner(); }); const el = $("#r-nt"); el.addEventListener("input", () => { $("#v-r-nt").textContent = el.value; clearTimeout(min); min = setTimeout(() => { n = +el.value; dessiner(); }, 60); }); $("#v-r-nt").textContent = "1"; redessiner(dessiner);
 })();
 
 /* ================= Générateur ================= */
-const MOYS = [["La durée d'un appel", "minutes"], ["Le montant d'une commande", "euros"], ["Le délai d'une livraison", "heures"], ["La masse d'un sachet", "grammes"]];
+const MOYS = [["La durée d'un appel", "minutes"], ["Le montant d'une commande", "euros"], ["Le délai d'une livraison", "heures"], ["Le poids d'un sachet", "grammes"]];
 function tirerSE() {
   const type = alea(0, 2), r = choisir([4, 5, 6, 8, 10, 12, 20]), n = r * r;
   if (type === 0) { const [q, u] = choisir(MOYS), s = alea(2, /appel/.test(q) ? 5 : 30), mu = s * alea(3, 5), val = s / r, connu = Math.random() < .5;
-    return {consigne: `${q} a une moyenne de ${mu} ${u} et un écart-type ${connu ? "de population" : "corrigé, calculé sur l'échantillon,"} de ${s} ${u}. L'échantillon compte ${n} observations. Calculez l'erreur-type de la moyenne.`, empile: true, depart: "\\SE(\\bar X)=\\ ?", brut: {val, calc: Math.sqrt(s * s / n)},
-      etapes: [pas("quelle dispersion cherche-t-on ?", ["celle des moyennes d'échantillons", "Oui : c'est l'erreur-type."], "L'erreur-type est la précision d'une moyenne.", [["celle des observations individuelles", `Elle est déjà donnée : ${s} ${u}.`], ["celle de la population tout entière", "La population est fixe. C'est la moyenne qui varie, d'un échantillon à l'autre."]], `${connu ? "\\sigma" : "s"}=${s}\\qquad n=${n}`, "\\text{Données}"),
-        pas("quelle formule ?", [`$\\frac{${s}}{\\sqrt{${n}}}$`, "Oui : l'écart-type divisé par la racine de $n$."], "On divise par la racine carrée de l'effectif.", [[`$\\frac{${s}}{${n}}$`, "On divise par $\\sqrt n$, pas par $n$."], [`$\\frac{${mu}}{\\sqrt{${n}}}$`, "La moyenne n'intervient pas."]], `\\SE(\\bar X)=\\dfrac{${s}}{${r}}`, "\\text{Formule}")],
-      final: {question: `Que vaut l'erreur-type, en ${u}${exactA(val, 3) ? "" : " (arrondie au millième)"} ?`, options: choixP(val, [[s / n, "On divise par $\\sqrt n$."], [s, "C'est la dispersion des individus."], [mu / r, "Il faut partir de l'écart-type."], [s * r, "On divise, on ne multiplie pas."]], 3)}, verif: `Une observation s'écarte d'environ ${s} ${u} de la moyenne ; une moyenne de ${n} observations, d'environ ${fr(rond(val, 3), 3)}.`}; }
+    return {consigne: `${q} a une moyenne de ${mu} ${u} et un écart-type ${connu ? "" : "corrigé (calculé avec l'échantillon) "}de ${s} ${u}. L'échantillon a ${n} observations. Calculez l'erreur-type de la moyenne.`, empile: true, depart: "\\SE(\\bar X)=\\ ?", brut: {val, calc: Math.sqrt(s * s / n)},
+      etapes: [pas("que mesure l'erreur-type ?", ["la dispersion des moyennes d'échantillons", "Oui : elle dit de combien la moyenne change d'un échantillon à l'autre."], "L'erreur-type dit si une moyenne est précise.", [["la dispersion des observations", `C'est l'écart-type. L'énoncé le donne déjà : ${s} ${u}.`], ["la différence entre deux populations", "Il y a une seule population. C'est la moyenne qui change d'un échantillon à l'autre."]], `${connu ? "\\sigma" : "s"}=${s}\\qquad n=${n}`, "\\text{Données}"),
+        pas("quelle formule faut-il utiliser ?", [`$\\frac{${s}}{\\sqrt{${n}}}$`, "Oui : on divise l'écart-type par la racine carrée de $n$."], "Il faut diviser l'écart-type par la racine carrée de la taille de l'échantillon.", [[`$\\frac{${s}}{${n}}$`, "Il faut diviser par $\\sqrt n$, pas par $n$."], [`$\\frac{${mu}}{\\sqrt{${n}}}$`, "Il faut utiliser l'écart-type, pas la moyenne."]], `\\SE(\\bar X)=\\dfrac{${s}}{${r}}`, "\\text{Formule}")],
+      final: {question: `Que vaut l'erreur-type, en ${u}${exactA(val, 3) ? "" : " (arrondie au millième)"} ?`, options: choixP(val, [[s / n, "Il faut diviser par $\\sqrt n$, pas par $n$."], [s, "C'est l'écart-type : il faut encore diviser par $\\sqrt n$."], [mu / r, "Il faut utiliser l'écart-type, pas la moyenne."], [s * r, "Il faut diviser par $\\sqrt n$, pas multiplier."]], 3)}, verif: `Pour une seule observation, l'écart avec la vraie moyenne est en général d'environ ${s} ${u}. Pour une moyenne de ${n} observations, l'écart est plus petit : environ ${fr(rond(val, 3), 3)}.`}; }
   if (type === 1) { const p = choisir([.1, .2, .5, .8, .9]), sq = Math.sqrt(p * (1 - p)), val = sq / r; return {consigne: `Dans une population, la proportion de clients fidèles est $p=${p4(p)}$. On interroge ${n} clients. Calculez l'erreur-type de $\\widehat P$.`, empile: true, depart: "\\SE(\\widehat P)=\\ ?", brut: {val, calc: Math.sqrt(p - p * p) / Math.sqrt(n)},
-      etapes: [pas("que vaut la variance d'une seule réponse (1 ou 0) ?", [`$${p4(p)}\\times${p4(1 - p)}=${p4(p * (1 - p))}$`, "Oui : $p(1-p)$."], "Loi de Bernoulli.", [[`$${p4(p)}$`, "C'est l'espérance."], [`$${p4(p)}^2=${p4(p * p)}$`, "On multiplie $p$ par $1-p$."]].filter(f => p !== .5 || f[0].indexOf("^2") < 0), `p(1-p)=${p4(p * (1 - p))}`, "\\text{Une réponse}"),
-        pas("et l'erreur-type de $\\widehat P$ ?", [`$\\sqrt{\\frac{${p4(p * (1 - p))}}{${n}}}$`, "Oui."], "Diviser la variance par $n$, puis prendre la racine.", [[`$\\frac{${p4(p * (1 - p))}}{${n}}$`, "C'est la variance : il manque la racine carrée."], [`$\\sqrt{${n}\\times${p4(p * (1 - p))}}$`, "C'est l'écart-type du nombre de succès."]], `\\SE(\\widehat P)=\\sqrt{\\dfrac{${p4(p * (1 - p))}}{${n}}}`, "\\text{Proportion}")],
-      final: {question: `Que vaut l'erreur-type${exactA(val, 4) ? "" : " (arrondie à $10^{-4}$)"} ?`, options: choixP(val, [[p * (1 - p) / n, "Il manque la racine carrée."], [sq, "C'est l'écart-type d'une seule réponse."], [Math.sqrt(n) * sq, "C'est l'écart-type du nombre de succès."]])}, verif: "Plus $n$ est grand, plus la proportion observée est stable."}; }
-  const k = alea(2, 5), n0 = 10 * alea(3, 20), val = n0 * k * k, se = alea(4, 30) / 10; return {consigne: `Avec ${n0} observations, l'erreur-type d'une moyenne est de ${fr(k * se)}. Combien d'observations faut-il pour la ramener à ${fr(se)}, à dispersion identique ?`, empile: true, depart: `\\dfrac{\\sigma}{\\sqrt{${n0}}}=${p4(k * se)}`, brut: {val, calc: (k * se * Math.sqrt(n0) / se) ** 2},
-      etapes: [pas("par combien faut-il diviser l'erreur-type ?", [`par ${k}`, "Oui."], `Comparez ${fr(k * se)} et ${fr(se)}.`, [[`par ${k * k}`, "Calculez le rapport des deux erreurs-types."], [`par ${fr(rond(k * se - se, 2))}`, "C'est la différence, pas le rapport."]].filter(f => f[0] !== `par ${k}`), `${p4(k * se)}\\div${k}=${p4(se)}`, "\\text{Rapport}"),
-        pas("par combien faut-il alors multiplier $n$ ?", [`par $${k}^2=${k * k}$`, "Oui : l'effectif est sous une racine."], `$\\sqrt n$ doit être ${k} fois plus grand.`, [[`par $${k}$`, `$\\sqrt n$ ne serait multiplié que par $\\sqrt{${k}}$.`], [`par $\\sqrt{${k}}$`, "C'est l'inverse : il faut le carré."]], `n=${n0}\\times${k * k}`, "\\text{Effet de la racine}")],
-      question: "Combien d'observations au total ?", inconnue: "n", reponse: val, retourFaux: v => egaux(v, n0 * k) ? "L'effectif est sous une racine carrée." : "Reprenez le produit.", aideFinale: `$${n0}\\times${k * k}$.`, verif: "La précision coûte cher : le nombre d'observations augmente comme le carré."};
+      etapes: [pas("que vaut la variance d'une seule réponse (1 ou 0) ?", [`$${p4(p)}\\times${p4(1 - p)}=${p4(p * (1 - p))}$`, "Oui : $p(1-p)$."], "C'est la loi de Bernoulli : la variance est $p(1-p)$.", [[`$${p4(p)}$`, "C'est l'espérance, pas la variance."], [`$${p4(p)}^2=${p4(p * p)}$`, "Il faut multiplier $p$ par $1-p$, pas par $p$."]].filter(f => p !== .5 || f[0].indexOf("^2") < 0), `p(1-p)=${p4(p * (1 - p))}`, "\\text{Une réponse}"),
+        pas("comment calculer l'erreur-type de $\\widehat P$ ?", [`$\\sqrt{\\frac{${p4(p * (1 - p))}}{${n}}}$`, "Oui."], "Divisez la variance par $n$, puis prenez la racine carrée.", [[`$\\frac{${p4(p * (1 - p))}}{${n}}$`, "C'est la variance : il faut encore prendre la racine carrée."], [`$\\sqrt{${n}\\times${p4(p * (1 - p))}}$`, "C'est l'écart-type du nombre de succès."]], `\\SE(\\widehat P)=\\sqrt{\\dfrac{${p4(p * (1 - p))}}{${n}}}`, "\\text{Proportion}")],
+      final: {question: `Que vaut l'erreur-type${exactA(val, 4) ? "" : " (arrondie à $10^{-4}$)"} ?`, options: choixP(val, [[p * (1 - p) / n, "Vous avez oublié la racine carrée."], [sq, "C'est l'écart-type d'une seule réponse : il faut encore diviser par $\\sqrt n$."], [Math.sqrt(n) * sq, "C'est l'écart-type du nombre de succès."]])}, verif: "Plus $n$ est grand, moins la proportion observée change d'un échantillon à l'autre."}; }
+  const k = alea(2, 5), n0 = 10 * alea(3, 20), val = n0 * k * k, se = alea(4, 30) / 10; return {consigne: `Avec ${n0} observations, l'erreur-type d'une moyenne est de ${fr(k * se)}. L'écart-type des observations ne change pas. Combien d'observations faut-il pour avoir une erreur-type de ${fr(se)} ?`, empile: true, depart: `\\dfrac{\\sigma}{\\sqrt{${n0}}}=${p4(k * se)}`, brut: {val, calc: (k * se * Math.sqrt(n0) / se) ** 2},
+      etapes: [pas("par combien faut-il diviser l'erreur-type ?", [`par ${k}`, "Oui."], `Divisez ${fr(k * se)} par ${fr(se)}.`, [[`par ${k * k}`, "Il faut diviser une erreur-type par l'autre."], [`par ${fr(rond(k * se - se, 2))}`, "Vous avez soustrait. Il faut diviser une erreur-type par l'autre."]].filter(f => f[0] !== `par ${k}`), `${p4(k * se)}\\div${k}=${p4(se)}`, "\\text{Rapport}"),
+        pas("par combien faut-il multiplier $n$ ?", [`par $${k}^2=${k * k}$`, "Oui : dans la formule, on divise par $\\sqrt n$, donc il faut le carré."], `$\\sqrt n$ doit être ${k} fois plus grand.`, [[`par $${k}$`, `Dans ce cas, $\\sqrt n$ est seulement multiplié par $\\sqrt{${k}}$.`], [`par $\\sqrt{${k}}$`, "C'est l'inverse : il faut le carré."]], `n=${n0}\\times${k * k}`, "\\text{Effet de la racine}")],
+      question: "Combien d'observations faut-il au total ?", inconnue: "n", reponse: val, retourFaux: v => egaux(v, n0 * k) ? "Il y a une racine carrée dans la formule : il faut multiplier $n$ par le carré." : "Refaites la multiplication.", aideFinale: `$${n0}\\times${k * k}$.`, verif: "Pour être plus précis, il faut beaucoup plus d'observations."};
 }
 guide(tirerSE, "les exercices 5 (question 4) et 6 de la feuille 1");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const r = choisir([4, 5, 6, 8, 10]), s = r * alea(1, 6) / 2; return qNum({enonce: `$\\sigma=${p4(s)}$ et $n=${r * r}$. Que vaut l'erreur-type de $\\bar X$ ?`, juste: s / r, calcul: Math.sqrt(s * s / r / r), faux: [[s / r / r, "On divise par $\\sqrt n$, pas par $n$."], [s, "C'est la dispersion des individus."], [s * r, "On divise, on ne multiplie pas."]], corr: `<p>$\\frac{${p4(s)}}{\\sqrt{${r * r}}}=\\frac{${p4(s)}}{${r}}=${p4(s / r)}$.</p>`}); },
-  () => { const k = alea(2, 5); return qTexte(`On multiplie la taille de l'échantillon par ${k * k}. Que devient l'erreur-type de la moyenne ?`, `elle est divisée par ${k}`, [[`elle est divisée par ${k * k}`, "L'effectif est sous une racine carrée."], [`elle est multipliée par ${k}`, "Plus de données donnent plus de précision."], ["elle ne change pas", "Seule la dispersion des individus ne change pas."]], `<p>$\\sqrt{${k * k}}=${k}$.</p>`); },
-  () => { const k = alea(2, 4), n = 10 * alea(3, 12); return qNum({enonce: `Une étude porte sur ${n} clients. Combien en faudrait-il pour diviser l'erreur-type par ${k} ?`, juste: n * k * k, calcul: (Math.sqrt(n) * k) ** 2, faux: [[n * k, "L'effectif est sous une racine carrée."], [n * k ** 4, "Une seule mise au carré suffit."], [n + k * k, "On multiplie l'effectif, on n'ajoute pas."]], corr: `<p>$${n}\\times${k}^2=${n * k * k}$.</p>`}); },
-  () => { const p = choisir([.1, .2, .5, .8]), n = choisir([100, 225, 400, 900]); return qNum({enonce: `$p=${p4(p)}$ et $n=${n}$. Que vaut l'erreur-type de $\\widehat P$ ?`, juste: Math.sqrt(p * (1 - p) / n), calcul: Math.sqrt(p * (1 - p)) / Math.sqrt(n), faux: [[p * (1 - p) / n, "Il manque la racine carrée."], [Math.sqrt(p * (1 - p)), "Il faut diviser par $\\sqrt n$."], [Math.sqrt(p / n), "Il manque le facteur $1-p$."]], corr: `<p>$\\sqrt{\\frac{${p4(p * (1 - p))}}{${n}}}${eg(Math.sqrt(p * (1 - p) / n))}$.</p>`}); },
-  () => { const s = choisir([6, 8, 12, 14, 16, 18]), [q, u] = choisir(MOYS); return qTexte(`${q} a un écart-type de ${s} ${u}. On calcule une moyenne sur 100 observations : son erreur-type est de ${fr(s / 10)} ${uniteV(u, s / 10)}. Que décrit ce second nombre ?`, "la variation des moyennes d'un échantillon à l'autre", [["la variation des observations dans l'échantillon", `C'est le rôle de l'écart-type : ${s} ${u}.`], ["l'erreur de mesure commise sur chaque observation", "Il ne s'agit pas d'un défaut de mesure."], ["l'écart entre la plus grande et la plus petite valeur", "C'est l'étendue."]], "<p>L'erreur-type mesure la précision de la moyenne.</p>"); },
-  () => qTexte("Des montants d'achat sont très asymétriques. Que dit le théorème central limite pour un grand échantillon ?", "la moyenne $\\bar X$ suit presque une loi normale", [["les montants d'achat suivent presque une loi normale", "Les données individuelles gardent leur forme."], ["la moyenne $\\bar X$ est exactement égale à $\\mu$", "$\\bar X$ varie encore autour de $\\mu$."], ["l'écart-type des montants devient presque nul", "Seule l'erreur-type de la moyenne diminue."]], "<p>Le théorème porte sur la moyenne, pas sur les individus.</p>"),
-  () => { const mu = alea(20, 60), s = choisir([6, 8, 10, 12]), n = choisir([4, 16, 25]); return qTexte(`Les durées suivent $\\cN(${mu}\\,;\\,${s * s})$. Quelle est la loi de $\\bar X$ pour $n=${n}$ ?`, `$\\cN(${mu}\\,;\\,${p4(s * s / n)})$`, [[`$\\cN(${mu}\\,;\\,${s * s})$`, "La moyenne varie moins que les individus."], [`$\\cN(${p4(mu / n)}\\,;\\,${p4(s * s / n)})$`, "$\\bar X$ reste centrée sur $\\mu$."], [`$\\cN(${mu}\\,;\\,${p4(s / Math.sqrt(n))})$`, "Le second paramètre est la variance, pas l'écart-type."]], `<p>$\\Var(\\bar X)=\\frac{${s * s}}{${n}}=${p4(s * s / n)}$.</p>`); },
-  () => { const N = choisir([200000, 500000]); return qTexte(`Une ville compte ${N} habitants. Un étudiant écrit : « La population est très grande, donc la moyenne de mes 8 observations suit une loi normale. » Que faut-il corriger ?`, "c'est la taille de l'échantillon qui compte, et 8 est petit", [["rien, une grande population suffit à justifier la normalité", "La taille de la population ne joue pas ce rôle."], ["il faut que la population dépasse un million d'habitants", "La taille de la population ne justifie jamais la normalité."], ["il faut remplacer la moyenne par la valeur la plus fréquente", "Le problème vient de la justification, pas du calcul."]], "<p>Avec 8 observations, il faudrait savoir que les individus suivent eux-mêmes une loi normale.</p>"); },
+  () => { const r = choisir([4, 5, 6, 8, 10]), s = r * alea(1, 6) / 2; return qNum({enonce: `Une population a un écart-type $\\sigma=${p4(s)}$. On tire un échantillon de taille $n=${r * r}$. Que vaut l'erreur-type de $\\bar X$ ?`, juste: s / r, calcul: Math.sqrt(s * s / r / r), faux: [[s / r / r, "Il faut diviser par $\\sqrt n$, pas par $n$."], [s, "C'est l'écart-type de la population : il faut encore diviser par $\\sqrt n$."], [s * r, "Il faut diviser par $\\sqrt n$, pas multiplier."]], corr: `<p>$\\frac{${p4(s)}}{\\sqrt{${r * r}}}=\\frac{${p4(s)}}{${r}}=${p4(s / r)}$.</p>`}); },
+  () => { const k = alea(2, 5); return qTexte(`On multiplie la taille de l'échantillon par ${k * k}. Que devient l'erreur-type de la moyenne ?`, `elle est divisée par ${k}`, [[`elle est divisée par ${k * k}`, "Dans la formule, on divise par $\\sqrt n$, pas par $n$."], [`elle est multipliée par ${k}`, "C'est le contraire : avec plus de données, l'erreur-type est plus petite."], ["elle ne change pas", "C'est l'écart-type de la population qui ne change pas. L'erreur-type change avec $n$."]], `<p>$\\sqrt{${k * k}}=${k}$.</p>`); },
+  () => { const k = alea(2, 4), n = 10 * alea(3, 12); return qNum({enonce: `Pour une étude, on a interrogé ${n} clients. Combien de clients faut-il interroger pour diviser l'erreur-type par ${k} ?`, juste: n * k * k, calcul: (Math.sqrt(n) * k) ** 2, faux: [[n * k, "Il y a une racine carrée dans la formule : il faut multiplier par le carré."], [n * k ** 4, "Il faut mettre au carré une seule fois."], [n + k * k, "Il faut multiplier, pas additionner."]], corr: `<p>$${n}\\times${k}^2=${n * k * k}$.</p>`}); },
+  () => { const p = choisir([.1, .2, .5, .8]), n = choisir([100, 225, 400, 900]); return qNum({enonce: `Dans une population, la proportion est $p=${p4(p)}$. On tire un échantillon de taille $n=${n}$. Que vaut l'erreur-type de $\\widehat P$ ?`, juste: Math.sqrt(p * (1 - p) / n), calcul: Math.sqrt(p * (1 - p)) / Math.sqrt(n), faux: [[p * (1 - p) / n, "Vous avez oublié la racine carrée."], [Math.sqrt(p * (1 - p)), "Vous avez oublié de diviser par $\\sqrt n$."], [Math.sqrt(p / n), "Vous avez oublié de multiplier par $1-p$."]], corr: `<p>$\\sqrt{\\frac{${p4(p * (1 - p))}}{${n}}}${eg(Math.sqrt(p * (1 - p) / n))}$.</p>`}); },
+  () => { const s = choisir([6, 8, 12, 14, 16, 18]), [q, u] = choisir(MOYS); return qTexte(`${q} a un écart-type de ${s} ${u}. On calcule la moyenne de 100 observations. L'erreur-type de cette moyenne est de ${fr(s / 10)} ${uniteV(u, s / 10)}. Que mesure cette erreur-type ?`, "la dispersion des moyennes d'un échantillon à l'autre", [["la dispersion des observations dans l'échantillon", `C'est l'écart-type qui mesure cela : ${s} ${u}.`], ["l'erreur qu'on fait en mesurant chaque observation", "L'erreur-type ne parle pas d'erreurs de mesure."], ["l'écart entre la plus grande et la plus petite valeur", "C'est l'étendue."]], "<p>L'erreur-type dit si la moyenne est précise : plus elle est petite, plus la moyenne est précise.</p>"); },
+  () => qTexte("La répartition des montants d'achat est très asymétrique. On prend un grand échantillon. Que dit le théorème central limite ?", "la moyenne $\\bar X$ suit presque une loi normale", [["les montants d'achat suivent presque une loi normale", "Non, les montants gardent leur forme asymétrique."], ["la moyenne $\\bar X$ est exactement égale à $\\mu$", "$\\bar X$ est proche de $\\mu$, mais n'est pas exactement égal à $\\mu$."], ["l'écart-type des montants devient presque égal à 0", "C'est l'erreur-type de la moyenne qui diminue, pas l'écart-type des montants."]], "<p>Le théorème parle de la moyenne, pas des montants un par un.</p>"),
+  () => { const mu = alea(20, 60), s = choisir([6, 8, 10, 12]), n = choisir([4, 16, 25]); return qTexte(`Les durées suivent la loi normale $\\cN(${mu}\\,;\\,${s * s})$. Quelle est la loi de $\\bar X$ pour $n=${n}$ ?`, `$\\cN(${mu}\\,;\\,${p4(s * s / n)})$`, [[`$\\cN(${mu}\\,;\\,${s * s})$`, "C'est la loi d'une seule durée. La moyenne varie moins : il faut diviser la variance par $n$."], [`$\\cN(${p4(mu / n)}\\,;\\,${p4(s * s / n)})$`, "L'espérance de $\\bar X$ est toujours $\\mu$ : il ne faut pas la diviser."], [`$\\cN(${mu}\\,;\\,${p4(s / Math.sqrt(n))})$`, "Dans la notation, le deuxième nombre est la variance, pas l'écart-type."]], `<p>$\\Var(\\bar X)=\\frac{${s * s}}{${n}}=${p4(s * s / n)}$.</p>`); },
+  () => { const N = choisir([200000, 500000]); return qTexte(`Une ville a ${N} habitants. Un étudiant interroge 8 habitants et écrit : « La population est très grande, donc la moyenne de mes 8 observations suit une loi normale. » Quelle est son erreur ?`, "il faut regarder la taille de l'échantillon, et 8 est petit", [["il n'y a pas d'erreur, car la population est très grande", "Si : une grande population ne suffit pas. C'est l'échantillon qui doit être grand."], ["il faut une population de plus d'un million d'habitants", "La taille de la population ne change rien ici."], ["il faut prendre la valeur la plus fréquente, pas la moyenne", "On peut calculer la moyenne. C'est l'explication de l'étudiant qui est fausse."]], "<p>Avec 8 observations, on peut utiliser la loi normale seulement si on sait que les valeurs de la population suivent une loi normale.</p>"); },
 ]);
 demarrerS();
 </script>

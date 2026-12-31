@@ -399,19 +399,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 2 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Valeur actuelle de versements, et versement à prévoir</h1>
-  <p class="chapeau">Combien valent <strong>aujourd'hui</strong> des paiements étalés sur plusieurs années&nbsp;? On les actualise un par un, puis on additionne. La même formule, lue à l'envers, donne le versement nécessaire pour atteindre un objectif.</p>
+  <p class="chapeau">On va recevoir plusieurs paiements dans les prochaines années. Combien valent-ils <strong>aujourd'hui</strong>&nbsp;? On actualise chaque paiement, puis on additionne. On peut aussi se demander combien il faut verser chaque année pour avoir une certaine somme plus tard.</p>
 </div>
 
 <!-- =============== 1. LA SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="3">
 <div class="num">1 · La situation</div>
 <h2>Trois paiements de 1&nbsp;000&nbsp;€ à recevoir</h2>
-<p>Un client vous doit 1&nbsp;000&nbsp;€ à la fin de chacune des trois prochaines années. Il propose de tout régler <strong>aujourd'hui</strong>. Vous placez votre argent à 5&nbsp;% par an.</p><div class="qcm">
-  <p class="question">Quel montant, versé aujourd'hui, serait équivalent&nbsp;?</p>
+<p>Un client doit vous payer 1&nbsp;000&nbsp;€ à la fin de chaque année pendant 3 ans. Il propose de tout payer <strong>aujourd'hui</strong>, en une seule fois. Vous pouvez placer votre argent à 5&nbsp;% par an.</p><div class="qcm">
+  <p class="question">Quelle somme payée aujourd'hui a la même valeur que ces trois paiements&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : $\dfrac{1\,000}{1{,}05}+\dfrac{1\,000}{1{,}05^2}+\dfrac{1\,000}{1{,}05^3}\approx2\,723{,}25$ €."><span>≈&nbsp;2&nbsp;723,25&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="Recevoir 3 000 € tout de suite vaut mieux que les recevoir en trois ans : ce n'est pas équivalent."><span>3&nbsp;000&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="$\dfrac{3\,000}{1{,}05^3}$ : on ferait comme si tout arrivait à la date 3."><span>≈&nbsp;2&nbsp;591,51&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="Si vous recevez 3 000 € tout de suite, vous pouvez les placer. C'est donc mieux que de les recevoir en trois ans."><span>3&nbsp;000&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="Avec $\dfrac{3\,000}{1{,}05^3}$, on fait comme si le client payait tout dans 3 ans."><span>≈&nbsp;2&nbsp;591,51&nbsp;€</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -420,8 +420,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="3">
 <div class="num">2 · L'idée</div>
-<h2>Changer la date d'évaluation</h2>
-<p>Quatre versements de 1&nbsp;000&nbsp;€, aux dates 1 à 4. Choisissez la date où on les compare, et le taux. En jaune, les intérêts gagnés&nbsp;; en pointillés, ce que l'on perd en revenant vers le passé.</p>
+<h2>La valeur change avec la date</h2>
+<p>On fait quatre versements de 1&nbsp;000&nbsp;€, aux dates 1, 2, 3 et 4. Choisissez une date et un taux&nbsp;: la page calcule la valeur des versements à cette date. Le jaune montre les intérêts gagnés. Les pointillés montrent ce qu'on retire quand on calcule la valeur à une date plus tôt.</p>
 <div class="scene">
   <div class="curseur"><label for="r-d">Date</label><input id="r-d" type="range" min="0" max="4" step="1" value="0"><b id="v-d"></b></div>
   <div class="curseur"><label for="r-t">Taux</label><input id="r-t" type="range" min="0" max="10" step="1" value="5"><b id="v-t"></b></div>
@@ -429,24 +429,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p class="mesure" id="m-frise" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Valeur actuelle</strong> (date 0) de versements <span class="m">a_1,\dots,a_n</span> de fin de période&nbsp;: le versement de la date <span class="m">k</span> est divisé par <span class="m">(1+\tau)^k</span>.</p>
+<p>La <strong>valeur actuelle</strong> des versements <span class="m">a_1,\dots,a_n</span> (en fin de période) est leur valeur à la date 0, c'est-à-dire aujourd'hui. On divise le versement de la date <span class="m">k</span> par <span class="m">(1+\tau)^k</span>, puis on additionne&nbsp;:</p>
 <div class="md">V_0=\sum_{k=1}^{n}a_k\,(1+\tau)^{-k}</div>
-<p>Versements constants, <span class="m">\tau&gt;0</span>&nbsp;:</p>
+<p>Si tous les versements sont égaux à <span class="m">a</span>, et si <span class="m">\tau&gt;0</span>&nbsp;:</p>
 <div class="md">V_0=a\,\dfrac{1-(1+\tau)^{-n}}{\tau}</div>
 </div><h3>D'où vient cette formule&nbsp;?</h3><div class="scene etapes">
 <div class="etape">
 <p>On connaît déjà la valeur à la date <span class="m">n</span> (notion 1)&nbsp;:</p><div class="md">C_n=a\,\dfrac{(1+\tau)^n-1}{\tau}</div><div class="qcm">
   <p class="question">Comment passer de la date <span class="m">n</span> à la date <span class="m">0</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="C'est le trajet vers le futur."><span>multiplier par <span class="m">(1+\tau)^n</span></span></button>
-    <button type="button" data-v="non" data-r="On ne fait pas une moyenne : on change de date."><span>diviser par <span class="m">n</span></span></button>
+    <button type="button" data-v="non" data-r="Quand on multiplie, on calcule une valeur plus tard. Ici, on cherche une valeur plus tôt."><span>multiplier par <span class="m">(1+\tau)^n</span></span></button>
+    <button type="button" data-v="non" data-r="Quand on divise par $n$, on fait une moyenne. Ici, on veut changer de date."><span>diviser par <span class="m">n</span></span></button>
     <button type="button" data-v="ok" data-r="Oui : c'est une actualisation. $V_0=C_n(1+\tau)^{-n}$."><span>diviser par <span class="m">(1+\tau)^n</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="md">\begin{aligned} V_0&=a\,\dfrac{(1+\tau)^n-1}{\tau}\,(1+\tau)^{-n} \\ &=a\,\dfrac{1-(1+\tau)^{-n}}{\tau} \end{aligned}</div><p>En distribuant&nbsp;: <span class="m">(1+\tau)^n(1+\tau)^{-n}=1</span>.</p>
+<div class="md">\begin{aligned} V_0&=a\,\dfrac{(1+\tau)^n-1}{\tau}\,(1+\tau)^{-n} \\ &=a\,\dfrac{1-(1+\tau)^{-n}}{\tau} \end{aligned}</div><p>On distribue <span class="m">(1+\tau)^{-n}</span>, et on utilise <span class="m">(1+\tau)^n(1+\tau)^{-n}=1</span>.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -458,32 +458,32 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>Choisir la date, puis la formule</h2>
 <div class="table-defile"><table class="donnees serre"><thead><tr><th></th><th>À la date 0</th><th>À la date <span class="m">n</span></th></tr></thead><tbody>
 <tr><td>Versements égaux</td><td><span class="m">a\,\dfrac{1-(1+\tau)^{-n}}{\tau}</span></td><td><span class="m">a\,\dfrac{(1+\tau)^n-1}{\tau}</span></td></tr>
-<tr><td>Versements différents</td><td>terme à terme, <span class="m">\div(1+\tau)^k</span></td><td>terme à terme, <span class="m">\times(1+\tau)^{n-k}</span></td></tr></tbody></table></div><div class="encadre">
+<tr><td>Versements différents</td><td>un calcul par versement, <span class="m">\div(1+\tau)^k</span></td><td>un calcul par versement, <span class="m">\times(1+\tau)^{n-k}</span></td></tr></tbody></table></div><div class="encadre">
   <ol>
-    <li>Quelle date&nbsp;? «&nbsp;Aujourd'hui, valeur, prix&nbsp;»&nbsp;: date 0. «&nbsp;Constituer, atteindre&nbsp;»&nbsp;: date <span class="m">n</span>.</li>
-    <li>Montants égaux&nbsp;? Formule. Sinon, un calcul par versement.</li>
-    <li>Versement cherché&nbsp;? Écrire l'équation, puis diviser les deux membres par le facteur qui multiplie <span class="m">a</span>.</li>
+    <li>Choisir la date. Si on cherche une valeur ou un prix aujourd'hui, c'est la date 0. Si on veut avoir une somme à la fin, c'est la date <span class="m">n</span>.</li>
+    <li>Regarder les montants. S'ils sont égaux, on utilise la formule. Sinon, on fait un calcul par versement.</li>
+    <li>Si on cherche le versement <span class="m">a</span>, écrire l'équation, puis diviser les deux membres par le nombre qui multiplie <span class="m">a</span>.</li>
   </ol>
 
 </div><h3>Exemple 1 · Versements différents (guidé)</h3><div class="scene etapes">
 <div class="etape">
-<p>On doit recevoir 500&nbsp;€, 800&nbsp;€ puis 1&nbsp;000&nbsp;€ aux dates 1, 2 et 3. Taux&nbsp;: 4&nbsp;% par an.</p><div class="md">\begin{aligned} V_0&=\dfrac{500}{1{,}04}+\dfrac{800}{1{,}04^2}+\dfrac{1\,000}{1{,}04^3} \\ &\approx 2\,109{,}41 \end{aligned}</div>
+<p>On va recevoir 500&nbsp;€, 800&nbsp;€ puis 1&nbsp;000&nbsp;€ aux dates 1, 2 et 3. Le taux est de 4&nbsp;% par an. La valeur actuelle est&nbsp;:</p><div class="md">\begin{aligned} V_0&=\dfrac{500}{1{,}04}+\dfrac{800}{1{,}04^2}+\dfrac{1\,000}{1{,}04^3} \\ &\approx 2\,109{,}41 \end{aligned}</div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="2372.8" data-ok="Exact : $500\times1{,}04^2+800\times1{,}04+1\,000=2\,372{,}80$ €." data-non="Le premier versement est placé 2 ans, le deuxième 1 an, le troisième 0." data-aide="$540{,}80+832+1\,000$.">
-  <p class="question">Et leur valeur à la date 3&nbsp;?</p>
+<div class="saisie" data-reponse="2372.8" data-ok="Exact : $500\times1{,}04^2+800\times1{,}04+1\,000=2\,372{,}80$ €." data-non="Jusqu'à la date 3, le premier versement est placé 2 ans et le deuxième 1 an. Le troisième ne rapporte pas d'intérêts." data-aide="$540{,}80+832+1\,000$.">
+  <p class="question">Combien valent ces trois versements à la date 3&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">C_3=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Contrôle&nbsp;: <span class="m">\dfrac{2\,372{,}80}{1{,}04^3}\approx2\,109{,}41</span>&nbsp;€ ✓. Les deux résultats décrivent les mêmes versements, vus à deux dates.</p>
+<p>Vérification&nbsp;: <span class="m">\dfrac{2\,372{,}80}{1{,}04^3}\approx2\,109{,}41</span>&nbsp;€ ✓. Les deux résultats sont la valeur des mêmes versements, à deux dates différentes.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div><h3>Exemple 2 · Versements égaux (à vous)</h3><div class="scene etapes">
 <div class="etape">
-<p>Une machine rapporte 2&nbsp;500&nbsp;€ à la fin de chaque année pendant 4 ans. Taux&nbsp;: 3&nbsp;% par an.</p><div class="saisie" data-reponse="9292.75" data-ok="Exact : $2\,500\times\dfrac{1-1{,}03^{-4}}{0{,}03}\approx9\,292{,}75$ €. C'est le prix maximal à payer pour cette machine." data-non="Date 0, versements égaux : $a\times\dfrac{1-(1+\tau)^{-n}}{\tau}$." data-aide="Calculatrice : &lt;code&gt;2500*(1-1.03^(-4))/0.03&lt;/code&gt;.">
-  <p class="question">Valeur actuelle de ces recettes, au centime&nbsp;?</p>
+<p>Une entreprise veut acheter une machine. Cette machine lui rapportera 2&nbsp;500&nbsp;€ à la fin de chaque année pendant 4 ans. Le taux est de 3&nbsp;% par an.</p><div class="saisie" data-reponse="9292.75" data-ok="Exact : $2\,500\times\dfrac{1-1{,}03^{-4}}{0{,}03}\approx9\,292{,}75$ €. L'entreprise ne doit pas payer cette machine plus cher." data-non="On cherche la valeur à la date 0, et les versements sont égaux. Utilisez $a\times\dfrac{1-(1+\tau)^{-n}}{\tau}$." data-aide="Calculatrice : &lt;code&gt;2500*(1-1.03^(-4))/0.03&lt;/code&gt;.">
+  <p class="question">Quelle est la valeur actuelle de ces recettes, au centime&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">V_0=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -491,23 +491,23 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div><h3>Exemple 3 · Retrouver le versement (à vous)</h3><div class="scene etapes">
 <div class="etape">
-<p>On veut disposer de 12&nbsp;000&nbsp;€ dans 4 ans, avec 4 versements égaux de fin d'année, à 3&nbsp;%.</p><div class="qcm">
-  <p class="question">Quelle équation&nbsp;?</p>
+<p>On veut avoir 12&nbsp;000&nbsp;€ dans 4 ans. On verse la même somme <span class="m">a</span> à la fin de chaque année, donc 4 fois, à 3&nbsp;% par an.</p><div class="qcm">
+  <p class="question">Quelle équation faut-il écrire&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="non" data-r="Les 12 000 € sont à la date 4, pas à la date 0."><span><span class="m">a\,\dfrac{1-1{,}03^{-4}}{0{,}03}=12\,000</span></span></button>
-    <button type="button" data-v="ok" data-r="Oui : l'objectif est à la date 4, on utilise la valeur acquise."><span><span class="m">a\,\dfrac{1{,}03^4-1}{0{,}03}=12\,000</span></span></button>
-    <button type="button" data-v="non" data-r="Tous les versements ne restent pas placés 4 ans."><span><span class="m">4a\times1{,}03^4=12\,000</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui : on veut les 12 000 € à la date 4, donc on utilise la valeur acquise."><span><span class="m">a\,\dfrac{1{,}03^4-1}{0{,}03}=12\,000</span></span></button>
+    <button type="button" data-v="non" data-r="Les versements ne restent pas tous placés 4 ans."><span><span class="m">4a\times1{,}03^4=12\,000</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">\begin{aligned} a&=12\,000\times\dfrac{0{,}03}{1{,}03^4-1} \\ &\approx2\,868{,}3245 \end{aligned}</div><div class="qcm">
-  <p class="question">Quel montant verser, au centime, pour obtenir <strong>au moins</strong> 12&nbsp;000&nbsp;€&nbsp;?</p>
+  <p class="question">Combien faut-il verser chaque année, au centime, pour avoir <strong>au moins</strong> 12&nbsp;000&nbsp;€&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="non" data-r="$2\,868{,}32\times\dfrac{1{,}03^4-1}{0{,}03}\approx11\,999{,}98$ € : il manque 2 centimes."><span>2&nbsp;868,32&nbsp;€</span></button>
-    <button type="button" data-v="ok" data-r="Oui : on arrondit au centime &lt;strong&gt;supérieur&lt;/strong&gt;, on obtient environ 12 000,02 €."><span>2&nbsp;868,33&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="Suffisant, mais bien plus que nécessaire : les intérêts aident."><span>3&nbsp;000&nbsp;€</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on arrondit au centime &lt;strong&gt;supérieur&lt;/strong&gt;. On a alors environ 12 000,02 €."><span>2&nbsp;868,33&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="Avec 3 000 €, on aura assez, mais on verse trop. Grâce aux intérêts, on peut verser moins."><span>3&nbsp;000&nbsp;€</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -524,22 +524,22 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Valeur aujourd'hui de 5 paiements de 600&nbsp;€ (fin d'année), à 4&nbsp;%</div>
+  <div class="titre">Copie A · On recevra 600&nbsp;€ à la fin de chaque année pendant 5 ans. On cherche la valeur aujourd'hui, à 4&nbsp;% par an.</div>
   <button type="button" class="ligne" data-r="Juste.">date 0, versements égaux</button>
   <button type="button" class="ligne" data-faux="C'est la valeur à la date 5. À la date 0 : $600\times\dfrac{1-1{,}04^{-5}}{0{,}04}\approx2\,671{,}09$ €."><span class="m">V_0=600\times\dfrac{1{,}04^5-1}{0{,}04}</span></button>
-  <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. Une valeur actuelle supérieure au total des paiements (3 000 €) doit alerter."><span class="m">\approx3\,249{,}79</span></button>
+  <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d'une ligne fausse. L'erreur est plus haut. La valeur actuelle doit être plus petite que le total des paiements (3 000 €)."><span class="m">\approx3\,249{,}79</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Valeur actuelle de 400&nbsp;€ (date 1), 700&nbsp;€ (date 2), 900&nbsp;€ (date 3), à 5&nbsp;%</div>
-  <button type="button" class="ligne" data-r="Le calcul est juste… mais cette moyenne ne sert à rien ici. L'erreur est dans son utilisation.">total&nbsp;: 2&nbsp;000&nbsp;€, moyenne&nbsp;: <span class="m">\dfrac{2\,000}{3}\approx666{,}67</span></button>
-  <button type="button" class="ligne" data-faux="La formule demande des versements égaux. Terme à terme : $\dfrac{400}{1{,}05}+\dfrac{700}{1{,}05^2}+\dfrac{900}{1{,}05^3}\approx1\,793{,}33$ €."><span class="m">V_0=666{,}67\times\dfrac{1-1{,}05^{-3}}{0{,}05}\approx1\,815{,}51</span></button>
-  <button type="button" class="ligne" data-r="Juste : actualisée à un taux positif, une somme de paiements diminue.">c'est moins que 2&nbsp;000&nbsp;€, ce qui est normal</button>
+  <div class="titre">Copie B · On recevra 400&nbsp;€ à la date 1, 700&nbsp;€ à la date 2 et 900&nbsp;€ à la date 3. On cherche la valeur actuelle, à 5&nbsp;% par an.</div>
+  <button type="button" class="ligne" data-r="Le calcul de la moyenne est juste, mais on n'en a pas besoin ici. L'erreur est dans la ligne qui utilise cette moyenne.">total&nbsp;: 2&nbsp;000&nbsp;€, moyenne&nbsp;: <span class="m">\dfrac{2\,000}{3}\approx666{,}67</span></button>
+  <button type="button" class="ligne" data-faux="On peut utiliser cette formule seulement si les versements sont égaux. Ici, il faut un calcul par versement : $\dfrac{400}{1{,}05}+\dfrac{700}{1{,}05^2}+\dfrac{900}{1{,}05^3}\approx1\,793{,}33$ €."><span class="m">V_0=666{,}67\times\dfrac{1-1{,}05^{-3}}{0{,}05}\approx1\,815{,}51</span></button>
+  <button type="button" class="ligne" data-r="Juste : avec un taux positif, la valeur actuelle est plus petite que le total des paiements.">c'est moins que 2&nbsp;000&nbsp;€, ce qui est normal</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Versement annuel pour avoir 9&nbsp;000&nbsp;€ dans 3 ans, à 2&nbsp;%</div>
-  <button type="button" class="ligne" data-r="Juste : l'objectif est à la date 3."><span class="m">a\times\dfrac{1{,}02^3-1}{0{,}02}=9\,000</span></button>
+  <div class="titre">Copie C · On veut avoir 9&nbsp;000&nbsp;€ dans 3 ans, à 2&nbsp;% par an. On cherche la somme à verser à la fin de chaque année.</div>
+  <button type="button" class="ligne" data-r="Juste : on veut avoir cette somme à la date 3."><span class="m">a\times\dfrac{1{,}02^3-1}{0{,}02}=9\,000</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">a\times3{,}0604=9\,000</span></button>
   <button type="button" class="ligne" data-faux="$a$ est multiplié par $3{,}0604$ : on &lt;strong&gt;divise&lt;/strong&gt; les deux membres. $a\approx2\,940{,}79$ €."><span class="m">a=9\,000\times3{,}0604=27\,543{,}60</span></button>
   <p class="retour" aria-live="polite"></p>
@@ -551,7 +551,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="3 et 4">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Trois types de situations&nbsp;: versements égaux, versements différents, versement à retrouver.</p>
+<p>Il y a trois sortes d'exercices. Les versements sont égaux, ou ils sont différents, ou on cherche combien il faut verser.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -561,11 +561,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
   <ol>
-    <li>Date 0&nbsp;: on divise chaque versement par <span class="m">(1+\tau)^k</span>.</li>
+    <li>Pour avoir la valeur à la date 0, on divise le versement de la date <span class="m">k</span> par <span class="m">(1+\tau)^k</span>.</li>
     <li>Versements égaux&nbsp;: <span class="m">V_0=a\,\dfrac{1-(1+\tau)^{-n}}{\tau}</span>.</li>
-    <li>Lien entre les deux dates&nbsp;: <span class="m">V_0=C_n(1+\tau)^{-n}</span>.</li>
-    <li>Montants différents&nbsp;: jamais la formule, toujours terme à terme.</li>
-    <li>Retrouver <span class="m">a</span>&nbsp;: équation, puis on divise par le facteur. Pour «&nbsp;au moins&nbsp;», on arrondit au centime supérieur.</li>
+    <li>Pour passer de la date <span class="m">n</span> à la date 0&nbsp;: <span class="m">V_0=C_n(1+\tau)^{-n}</span>.</li>
+    <li>Si les montants sont différents, on n'utilise pas la formule. On fait un calcul par versement.</li>
+    <li>Pour trouver le versement <span class="m">a</span>, on écrit l'équation, puis on divise par le nombre qui multiplie <span class="m">a</span>. Si on veut «&nbsp;au moins&nbsp;» une somme, on arrondit au centime supérieur.</li>
   </ol>
 </div>
 <div class="suite">
@@ -707,7 +707,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -776,7 +776,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -861,7 +861,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1014,7 +1014,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1059,12 +1059,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1433,9 +1433,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1566,10 +1566,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1891,7 +1891,7 @@ const PAGE = "mf3n2";
   function dessiner() {
     const d = +r.value, t = +rt.value / 100, S = friseE(svg, {n, flux, date: d, t}), V0 = valActuelle([1000, 1000, 1000, 1000], t);
     $("#v-d").textContent = "date " + d; $("#v-t").textContent = fr(t * 100) + " %";
-    $("#m-frise").innerHTML = `Valeur totale à la date ${d}&nbsp;: <strong>${euT(S)}&nbsp;€</strong>. ` + (t === 0 ? "Avec un taux nul, la date ne change rien&nbsp;: 4&nbsp;000&nbsp;€." : d === 0 ? "C'est la valeur actuelle <i>V</i>₀, inférieure aux 4&nbsp;000&nbsp;€ versés." : `Contrôle&nbsp;: ${euT(V0)} × ${fr(1 + t)}${EXPOSANT(d)} ≈\u00a0${euT(S)}.`);
+    $("#m-frise").innerHTML = `Valeur totale à la date ${d}&nbsp;: <strong>${euT(S)}&nbsp;€</strong>. ` + (t === 0 ? "Quand le taux est de 0&nbsp;%, la valeur est la même à toutes les dates&nbsp;: 4&nbsp;000&nbsp;€." : d === 0 ? "C'est la valeur actuelle <i>V</i>₀. Elle est plus petite que les 4&nbsp;000&nbsp;€ versés." : `Vérification&nbsp;: ${euT(V0)} × ${fr(1 + t)}${EXPOSANT(d)} ≈\u00a0${euT(S)}.`);
   }
   [r, rt].forEach(x => x.addEventListener("input", dessiner)); addEventListener("resize", dessiner); dessiner();
 })();
@@ -1902,53 +1902,53 @@ function tirerActuelle() {
   if (type === "V") {
     const a = choisir([400, 600, 1000, 1500, 2000, 3000]), n = alea(3, 9), V = a * (1 - q ** -n) / t, f = fAct(a, t, n);
     return { consigne: `Un contrat rapporte ${euT(a)}&nbsp;€ à la fin de chaque année pendant ${n} ans. Quelle est sa valeur aujourd'hui, au taux de ${pct(t)}&nbsp;?`, depart: `a=${mo(a)}\\qquad\\tau=${nt(t)}`, empile: true, brut: {val: V, calc: valActuelle(Array(n).fill(a), t), f},
-      etapes: [{ question: "à quelle date évalue-t-on&nbsp;?", choix: "à la date 0", ok: "Oui : on cherche la valeur aujourd'hui.", indice: "Le mot important est « aujourd'hui ».", faux: [{choix: `à la date ${n}`, v: "non", r: "Ce serait la valeur acquise, après le dernier versement."}, {choix: "à la date 1", v: "non", r: "C'est la date du premier versement, pas celle de l'évaluation."}], ligne: "\\text{date d'évaluation : }0", note: "\\text{Date}" },
-        { question: "quelle formule&nbsp;?", choix: `$${f}$`, ok: "Oui : versements égaux, à la date 0.", indice: "Valeur actuelle : l'exposant est négatif.", faux: [{choix: `$${fAcq(a, t, n)}$`, v: "non", r: `C'est la valeur à la date ${n}.`}, {choix: `$\\dfrac{${mo(n * a)}}{${qDe(t)}^{${n}}}$`, v: "non", r: "Tous les versements n'arrivent pas à la dernière date."}], ligne: `V_0=${f}`, note: "\\text{Formule}" }],
-      final: {question: "Dernière étape&nbsp;: la valeur actuelle, au centime&nbsp;?", options: choixE(V, [[a * (q ** n - 1) / t, `C'est la valeur à la date ${n}.`], [n * a, "C'est le total des versements, sans actualiser."], [n * a / q ** n, "Tous les versements n'arrivent pas à la dernière date."]])},
-      verif: `$V_0${moEg(V)}$ €, moins que les ${euT(n * a)} € versés.` };
+      etapes: [{ question: "à quelle date faut-il calculer la valeur&nbsp;?", choix: "à la date 0", ok: "Oui : on cherche la valeur aujourd'hui.", indice: "Le mot important est « aujourd'hui ».", faux: [{choix: `à la date ${n}`, v: "non", r: "C'est la date de la valeur acquise, après le dernier versement."}, {choix: "à la date 1", v: "non", r: "C'est la date du premier versement. On cherche la valeur aujourd'hui."}], ligne: "\\text{date choisie : }0", note: "\\text{Date}" },
+        { question: "quelle formule faut-il utiliser&nbsp;?", choix: `$${f}$`, ok: "Oui : les versements sont égaux, et on cherche leur valeur à la date 0.", indice: "Dans la formule de la valeur actuelle, l'exposant est négatif.", faux: [{choix: `$${fAcq(a, t, n)}$`, v: "non", r: `C'est la valeur à la date ${n}.`}, {choix: `$\\dfrac{${mo(n * a)}}{${qDe(t)}^{${n}}}$`, v: "non", r: "On ne reçoit pas tous les versements à la dernière date."}], ligne: `V_0=${f}`, note: "\\text{Formule}" }],
+      final: {question: "Dernière étape&nbsp;: quelle est la valeur actuelle, au centime&nbsp;?", options: choixE(V, [[a * (q ** n - 1) / t, `C'est la valeur à la date ${n}.`], [n * a, "C'est le total des versements, sans actualiser."], [n * a / q ** n, "On ne reçoit pas tous les versements à la dernière date."]])},
+      verif: `$V_0${moEg(V)}$ €. C'est moins que le total des versements, ${euT(n * a)} €.` };
   }
   if (type === "var") {
     const [x, y, z] = melanger([choisir([300, 500, 800]), choisir([1000, 1200, 1500]), choisir([2000, 2500, 600])]), V = x / q + y / q ** 2 + z / q ** 3, T = qDe(t);
     const f = `\\frac{${mo(x)}}{${T}}+\\frac{${mo(y)}}{${T}^2}+\\frac{${mo(z)}}{${T}^3}`;
-    return { consigne: `On recevra ${euT(x)}&nbsp;€, ${euT(y)}&nbsp;€ et ${euT(z)}&nbsp;€ aux dates 1, 2 et 3. Valeur aujourd'hui, au taux de ${pct(t)}&nbsp;?`, depart: `${mo(x)}\\;;\\;${mo(y)}\\;;\\;${mo(z)}`, empile: true, brut: {val: V, calc: valAcquise([x, y, z], t) / q ** 3, f},
-      etapes: [{ question: "formule d'annuités constantes ou calcul terme à terme&nbsp;?", choix: "terme à terme", ok: "Oui : les montants sont différents.", indice: "Les trois montants sont-ils égaux ?", faux: [{choix: "formule, avec la moyenne des montants", v: "non", r: "La formule demande des versements égaux ; la moyenne ne tient pas compte des dates."}, {choix: "additionner les montants, puis actualiser 3 ans", v: "non", r: "Les montants n'arrivent pas tous à la date 3."}], ligne: "\\text{terme à terme}", note: "\\text{Méthode}" },
-        { question: "quel calcul&nbsp;?", choix: `$${f}$`, ok: "Oui : chaque somme est divisée selon sa propre date.", indice: "La somme de la date $k$ est divisée par $" + T + "^k$.", faux: [{choix: `$${mo(x)}+\\frac{${mo(y)}}{${T}}+\\frac{${mo(z)}}{${T}^2}$`, v: "non", r: "Le premier versement a lieu à la date 1, pas aujourd'hui."}, {choix: `$${mo(x)}\\times${T}^2+${mo(y)}\\times${T}+${mo(z)}$`, v: "non", r: "C'est la valeur à la date 3."}], ligne: `V_0=${f}`, note: "\\text{Calcul}" }],
-      final: {question: "Dernière étape&nbsp;: la valeur actuelle, au centime&nbsp;?", options: choixE(V, [[V * q, "Chaque versement a été actualisé un an de moins qu'il ne faut."], [x + y + z, "C'est le total, sans actualiser."], [(x + y + z) / q ** 3, "Tout n'arrive pas à la date 3."]])},
+    return { consigne: `On recevra ${euT(x)}&nbsp;€, ${euT(y)}&nbsp;€ et ${euT(z)}&nbsp;€ aux dates 1, 2 et 3. Combien valent ces sommes aujourd'hui, au taux de ${pct(t)} par an&nbsp;?`, depart: `${mo(x)}\\;;\\;${mo(y)}\\;;\\;${mo(z)}`, empile: true, brut: {val: V, calc: valAcquise([x, y, z], t) / q ** 3, f},
+      etapes: [{ question: "comment faut-il calculer&nbsp;?", choix: "faire un calcul par versement", ok: "Oui : les montants sont différents.", indice: "Les trois montants sont-ils égaux ?", faux: [{choix: "utiliser la formule, avec la moyenne des montants", v: "non", r: "La formule marche seulement si les versements sont égaux. Avec la moyenne, on oublie que les dates sont différentes."}, {choix: "additionner les montants, puis actualiser 3 ans", v: "non", r: "On ne reçoit pas tous les montants à la date 3."}], ligne: "\\text{un calcul par versement}", note: "\\text{Méthode}" },
+        { question: "quel calcul donne la valeur actuelle&nbsp;?", choix: `$${f}$`, ok: "Oui : pour chaque somme, l'exposant est la date où on la reçoit.", indice: "On divise la somme de la date $k$ par $" + T + "^k$.", faux: [{choix: `$${mo(x)}+\\frac{${mo(y)}}{${T}}+\\frac{${mo(z)}}{${T}^2}$`, v: "non", r: "On reçoit la première somme à la date 1, pas aujourd'hui."}, {choix: `$${mo(x)}\\times${T}^2+${mo(y)}\\times${T}+${mo(z)}$`, v: "non", r: "C'est la valeur à la date 3."}], ligne: `V_0=${f}`, note: "\\text{Calcul}" }],
+      final: {question: "Dernière étape&nbsp;: quelle est la valeur actuelle, au centime&nbsp;?", options: choixE(V, [[V * q, "Il manque un an d'actualisation pour chaque versement."], [x + y + z, "C'est le total, sans actualiser."], [(x + y + z) / q ** 3, "On ne reçoit pas tout à la date 3."]])},
       verif: `$V_0${moEg(V)}$ €.` };
   }
   const C = choisir([5000, 8000, 10000, 15000, 20000]), n = alea(3, 9), a = C * t / (q ** n - 1), f = fVerse(C, t, n), eq = `a\\times\\dfrac{${qDe(t)}^{${n}}-1}{${nt(t)}}=${mo(C)}`;
   let acc = 0; for (let k = 0; k < n; k++) acc = acc * q + 1;
-  return { consigne: `On veut disposer de ${euT(C)}&nbsp;€ dans ${n} ans, avec ${n} versements égaux de fin d'année, à ${pct(t)}. Quel versement (valeur arrondie au centime)&nbsp;?`, depart: `C_{${n}}=${mo(C)}`, empile: true, brut: {val: a, calc: C / acc, f},
-    etapes: [{ question: "quelle équation&nbsp;?", choix: `$${eq}$`, ok: `Oui : l'objectif est à la date ${n}.`, indice: `Les ${euT(C)} € sont-ils à la date 0 ou à la date ${n} ?`, faux: [{choix: `$a\\times\\dfrac{1-${qDe(t)}^{-${n}}}{${nt(t)}}=${mo(C)}$`, v: "non", r: `Cette formule place les ${euT(C)} € à la date 0.`}, {choix: `$a\\times${qDe(t)}^{${n}}=${mo(C)}$`, v: "non", r: "C'est l'équation d'un seul versement, à la date 0."}], ligne: eq, note: "\\text{Équation}" },
-      { question: "comment isoler $a$&nbsp;?", choix: `$a=${f}$`, ok: "Oui : on divise les deux membres par la fraction, donc on multiplie par son inverse.", indice: "La fraction est un nombre qui multiplie $a$.", faux: [{choix: `$a=${mo(C)}\\times\\dfrac{${qDe(t)}^{${n}}-1}{${nt(t)}}$`, v: "non", r: "On divise par la fraction, on ne multiplie pas."}, {choix: `$a=\\dfrac{${mo(C)}}{${n}}$`, v: "non", r: "C'est le versement sans aucun intérêt."}], ligne: `a=${f}`, note: "\\text{On divise par la fraction}" }],
-    final: {question: "Dernière étape&nbsp;: le versement&nbsp;?", options: choixE(a, [[C / n, "Sans intérêts : les intérêts permettent de verser moins."], [C * t / (1 - q ** -n), "C'est l'annuité qui rembourserait un emprunt du même montant."], [C / q ** n, "C'est la somme à placer en une seule fois aujourd'hui."]])},
-    verif: `$a${moEg(a)}$ €. Contrôle : c'est un peu moins que $${mo(C)}\\div${n}${moEg(C / n)}$ €.` };
+  return { consigne: `On veut avoir ${euT(C)}&nbsp;€ dans ${n} ans. On verse la même somme à la fin de chaque année, donc ${n} fois, à ${pct(t)} par an. Combien faut-il verser chaque année (arrondi au centime)&nbsp;?`, depart: `C_{${n}}=${mo(C)}`, empile: true, brut: {val: a, calc: C / acc, f},
+    etapes: [{ question: "quelle équation faut-il écrire&nbsp;?", choix: `$${eq}$`, ok: `Oui : on veut avoir cette somme à la date ${n}.`, indice: `Veut-on avoir les ${euT(C)} € à la date 0 ou à la date ${n} ?`, faux: [{choix: `$a\\times\\dfrac{1-${qDe(t)}^{-${n}}}{${nt(t)}}=${mo(C)}$`, v: "non", r: `Avec cette formule, on a les ${euT(C)} € à la date 0.`}, {choix: `$a\\times${qDe(t)}^{${n}}=${mo(C)}$`, v: "non", r: "C'est l'équation pour un seul versement, à la date 0."}], ligne: eq, note: "\\text{Équation}" },
+      { question: "comment isoler $a$&nbsp;?", choix: `$a=${f}$`, ok: "Oui : on divise les deux membres par la fraction, donc on multiplie par son inverse.", indice: "La fraction est un nombre qui multiplie $a$.", faux: [{choix: `$a=${mo(C)}\\times\\dfrac{${qDe(t)}^{${n}}-1}{${nt(t)}}$`, v: "non", r: "La fraction multiplie $a$. Pour isoler $a$, on divise par la fraction."}, {choix: `$a=\\dfrac{${mo(C)}}{${n}}$`, v: "non", r: "C'est le versement sans aucun intérêt."}], ligne: `a=${f}`, note: "\\text{On divise par la fraction}" }],
+    final: {question: "Dernière étape&nbsp;: combien faut-il verser chaque année&nbsp;?", options: choixE(a, [[C / n, "C'est le calcul sans intérêts. Grâce aux intérêts, on peut verser moins."], [C * t / (1 - q ** -n), "C'est la somme à payer chaque année pour rembourser un emprunt du même montant."], [C / q ** n, "C'est la somme à placer en une seule fois aujourd'hui."]])},
+    verif: `$a${moEg(a)}$ €. Vérification : c'est un peu moins que $${mo(C)}\\div${n}${moEg(C / n)}$ €.` };
 }
 exerciceGuide($("#exo"), {tirer: tirerActuelle, cle: PAGE, suite: "les exercices 3 et 4 de la feuille 3"});
 
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const a = choisir([700, 1200, 2500]), t = choisir([.03, .04, .05]), n = alea(4, 8), v = a * (1 - (1 + t) ** -n) / t;
-    return qEuro({enonce: `Valeur aujourd'hui de ${n} versements de ${euT(a)}&nbsp;€ en fin d'année, à ${pct(t)}&nbsp;?`, juste: v, calcul: valActuelle(Array(n).fill(a), t),
-      faux: [{v: a * ((1 + t) ** n - 1) / t, r: `C'est la valeur à la date ${n}.`}, {v: n * a, r: "C'est le total, sans actualiser."}, {v: n * a / (1 + t) ** n, r: "Tout n'arrive pas à la dernière date."}], corr: `$$${fAct(a, t, n)}${moEg(v)}$$`}); },
+    return qEuro({enonce: `On recevra ${euT(a)}&nbsp;€ à la fin de chaque année pendant ${n} ans. Combien valent ces versements aujourd'hui, à ${pct(t)} par an&nbsp;?`, juste: v, calcul: valActuelle(Array(n).fill(a), t),
+      faux: [{v: a * ((1 + t) ** n - 1) / t, r: `C'est la valeur à la date ${n}.`}, {v: n * a, r: "C'est le total, sans actualiser."}, {v: n * a / (1 + t) ** n, r: "On ne reçoit pas tout à la dernière date."}], corr: `$$${fAct(a, t, n)}${moEg(v)}$$`}); },
   () => { const x = choisir([1000, 2000]), y = choisir([3000, 1500]), t = choisir([.04, .05]), v = x / (1 + t) + y / (1 + t) ** 2;
-    return qEuro({enonce: `On recevra ${euT(x)}&nbsp;€ dans 1 an et ${euT(y)}&nbsp;€ dans 2 ans. Valeur actuelle à ${pct(t)}&nbsp;?`, juste: v, calcul: valAcquise([x, y], t) / (1 + t) ** 2,
-      faux: [{v: x + y / (1 + t), r: "La première somme arrive dans 1 an, pas aujourd'hui."}, {v: (x + y) / (1 + t) ** 2, r: "La première somme n'attend qu'un an."}, {v: x + y, r: "C'est le total, sans actualiser."}], corr: `<p>$\\frac{${mo(x)}}{${qDe(t)}}+\\frac{${mo(y)}}{${qDe(t)}^2}${moEg(v)}$ €.</p>`}); },
+    return qEuro({enonce: `On recevra ${euT(x)}&nbsp;€ dans 1 an et ${euT(y)}&nbsp;€ dans 2 ans. Quelle est la valeur actuelle de ces deux sommes, à ${pct(t)} par an&nbsp;?`, juste: v, calcul: valAcquise([x, y], t) / (1 + t) ** 2,
+      faux: [{v: x + y / (1 + t), r: "On reçoit la première somme dans 1 an, pas aujourd'hui."}, {v: (x + y) / (1 + t) ** 2, r: "On reçoit la première somme dans 1 an, pas dans 2 ans."}, {v: x + y, r: "C'est le total, sans actualiser."}], corr: `<p>$\\frac{${mo(x)}}{${qDe(t)}}+\\frac{${mo(y)}}{${qDe(t)}^2}${moEg(v)}$ €.</p>`}); },
   () => { const n = alea(4, 9), t = choisir([.02, .03]), C = choisir([6000, 9000, 14000]), a = C * t / ((1 + t) ** n - 1);
-    return qEuro({enonce: `Quel versement de fin d'année, répété ${n} fois à ${pct(t)}, permet de constituer ${euT(C)}&nbsp;€ à la date ${n}&nbsp;?`, juste: a, calcul: C / valAcquise(Array(n).fill(1), t),
-      faux: [{v: C / n, r: "On oublie les intérêts."}, {v: annuite(C, t, n), r: "Cette formule sert à rembourser un emprunt (somme à la date 0)."}, {v: C / (1 + t) ** n, r: "C'est la somme à placer en une seule fois."}], corr: `$$a=${fVerse(C, t, n)}${moEg(a)}$$`}); },
+    return qEuro({enonce: `On veut avoir ${euT(C)}&nbsp;€ dans ${n} ans. On verse la même somme à la fin de chaque année pendant ces ${n} ans, à ${pct(t)} par an. Combien faut-il verser chaque année&nbsp;?`, juste: a, calcul: C / valAcquise(Array(n).fill(1), t),
+      faux: [{v: C / n, r: "Vous avez oublié les intérêts."}, {v: annuite(C, t, n), r: "Cette formule sert à rembourser un emprunt (somme à la date 0)."}, {v: C / (1 + t) ** n, r: "C'est la somme à placer en une seule fois."}], corr: `$$a=${fVerse(C, t, n)}${moEg(a)}$$`}); },
   () => { const n = alea(3, 8), t = choisir([.03, .05]), V = choisir([4000, 7000]);
-    return qEuro({enonce: `La valeur actuelle de ${n} versements est ${euT(V)}&nbsp;€, au taux de ${pct(t)}. Que valent-ils à la date ${n}&nbsp;?`, juste: V * (1 + t) ** n, calcul: V * Math.exp(n * Math.log(1 + t)),
-      faux: [{v: V / (1 + t) ** n, r: "Vers le futur, on multiplie."}, {v: V * (1 + n * t), r: "C'est le modèle des intérêts simples."}, {v: V, r: "La valeur change avec la date."}], corr: `<p>$C_{${n}}=V_0\\times${qDe(t)}^{${n}}${moEg(V * (1 + t) ** n)}$ €.</p>`}); },
-  () => ({ enonce: "Des versements annuels valent 800&nbsp;€, 900&nbsp;€ et 1&nbsp;000&nbsp;€. Pour leur valeur actuelle, on&nbsp;:", choix: [{t: "actualise chaque versement selon sa date", ok: true}, {t: "utilise la formule avec $a=900$ (la moyenne)", r: "La moyenne ignore les dates : la formule demande des versements égaux."}, {t: "actualise le total 2 700 € sur 3 ans", r: "Tout n'arrive pas à la date 3."}],
-    corr: "<p>Montants différents : calcul terme à terme.</p>" }),
+    return qEuro({enonce: `On fait ${n} versements, un à la fin de chaque année. Leur valeur actuelle est ${euT(V)}&nbsp;€, au taux de ${pct(t)} par an. Combien valent ces versements à la date ${n}&nbsp;?`, juste: V * (1 + t) ** n, calcul: V * Math.exp(n * Math.log(1 + t)),
+      faux: [{v: V / (1 + t) ** n, r: "On cherche une valeur plus tard : on multiplie."}, {v: V * (1 + n * t), r: "C'est la formule des intérêts simples."}, {v: V, r: "La valeur change avec la date."}], corr: `<p>$C_{${n}}=V_0\\times${qDe(t)}^{${n}}${moEg(V * (1 + t) ** n)}$ €.</p>`}); },
+  () => ({ enonce: "On recevra 800&nbsp;€ dans 1 an, 900&nbsp;€ dans 2 ans et 1&nbsp;000&nbsp;€ dans 3 ans. Pour calculer la valeur actuelle, on&nbsp;:", choix: [{t: "actualise chaque versement avec sa propre date", ok: true}, {t: "utilise la formule avec $a=900$ (la moyenne)", r: "La formule marche seulement si les versements sont égaux. Avec la moyenne, on oublie les dates."}, {t: "actualise le total 2 700 € sur 3 ans", r: "On ne reçoit pas tout dans 3 ans."}],
+    corr: "<p>Les montants sont différents : on fait un calcul par versement.</p>" }),
   () => { const n = choisir([5, 8]), t = choisir([.03, .04]), a = 1000;
-    return { enonce: `Quelle formule donne la valeur à la date 0 de ${n} versements de 1&nbsp;000&nbsp;€ (fin d'année), à ${pct(t)}&nbsp;?`, choix: [{t: `$${fAct(a, t, n)}$`, ok: true}, {t: `$${fAcq(a, t, n)}$`, r: `C'est la valeur à la date ${n}.`}, {t: `$${mo(a)}\\times\\dfrac{1-${qDe(t)}^{${n}}}{${nt(t)}}$`, r: "L'exposant doit être négatif ; ici le résultat serait négatif."}, {t: `$${mo(a)}\\times${qDe(t)}^{-${n}}$`, r: "C'est la valeur actuelle du seul dernier versement."}],
+    return { enonce: `On recevra 1&nbsp;000&nbsp;€ à la fin de chaque année pendant ${n} ans, à ${pct(t)} par an. Quelle formule donne la valeur à la date 0&nbsp;?`, choix: [{t: `$${fAct(a, t, n)}$`, ok: true}, {t: `$${fAcq(a, t, n)}$`, r: `C'est la valeur à la date ${n}.`}, {t: `$${mo(a)}\\times\\dfrac{1-${qDe(t)}^{${n}}}{${nt(t)}}$`, r: "L'exposant doit être négatif. Avec cette formule, on trouve un résultat négatif."}, {t: `$${mo(a)}\\times${qDe(t)}^{-${n}}$`, r: "C'est la valeur actuelle du dernier versement seulement."}],
       corr: `<p>$V_0=a\\,\\frac{1-(1+\\tau)^{-n}}{\\tau}$.</p>` }; },
   () => { const c = choisir([32, 41, 13]), s = 1500 + (c + .3) / 100;
-    return { enonce: `Le versement théorique pour atteindre un objectif est $${nt(arrondi(s))}$&nbsp;€. Quel versement au centime garantit <strong>au moins</strong> l'objectif&nbsp;?`, choix: [{t: eur(1500 + (c + 1) / 100), ok: true}, {t: eur(1500 + c / 100), r: "Légèrement insuffisant : il manquerait quelques centimes."}, {t: eur(1500), r: "Insuffisant."}],
-      corr: "<p>Pour garantir « au moins », on arrondit au centime supérieur.</p>" }; },
-  () => ({ enonce: "Si le taux d'actualisation <strong>augmente</strong>, la valeur actuelle d'une série de versements futurs&nbsp;:", choix: [{t: "diminue", ok: true}, {t: "augmente", r: "On divise par des nombres plus grands."}, {t: "ne change pas", r: "Elle ne dépend pas que des montants, mais aussi du taux."}], corr: "<p>Chaque versement est divisé par $(1+\\tau)^k$, qui augmente avec $\\tau$.</p>" }),
+    return { enonce: `On veut avoir <strong>au moins</strong> une certaine somme à la fin. Avec l'équation, on trouve un versement de $${nt(arrondi(s))}$&nbsp;€. Combien faut-il verser, au centime&nbsp;?`, choix: [{t: eur(1500 + (c + 1) / 100), ok: true}, {t: eur(1500 + c / 100), r: "C'est un peu trop petit : il manquera quelques centimes à la fin."}, {t: eur(1500), r: "Ce versement est trop petit : on n'aura pas la somme voulue."}],
+      corr: "<p>Pour être sûr d'avoir « au moins » la somme voulue, on arrondit au centime supérieur.</p>" }; },
+  () => ({ enonce: "On recevra plusieurs versements plus tard. Si le taux <strong>augmente</strong>, leur valeur actuelle&nbsp;:", choix: [{t: "diminue", ok: true}, {t: "augmente", r: "Quand le taux augmente, on divise par des nombres plus grands, donc le résultat diminue."}, {t: "ne change pas", r: "La valeur actuelle dépend des montants, mais aussi du taux."}], corr: "<p>On divise chaque versement par $(1+\\tau)^k$. Si $\\tau$ augmente, ce nombre augmente aussi, donc le résultat diminue.</p>" }),
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

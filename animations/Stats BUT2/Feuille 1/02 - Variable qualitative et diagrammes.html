@@ -427,20 +427,20 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 2 · environ 11 minutes, plus les exercices et le QCM</div>
   <h1>Variable qualitative et diagrammes</h1>
-  <p class="chapeau">Un nombre seul ne suffit pas : 30 clients, mais sur combien ? On calcule des parts, on les dessine, et on vérifie que le dessin ne trompe personne.</p>
+  <p class="chapeau">30 clients ont répondu « oui ». Est-ce beaucoup ? On ne peut pas le savoir si on ne connaît pas le nombre total de clients. Il faut donc calculer une part (une fréquence). Ensuite, on fait un graphique, et on vérifie qu'il ne trompe personne.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Un graphique très convaincant</h2>
-<p>Une société compare ses deux centres d'appels, Lille et Nantes. Le directeur de Nantes présente la part de clients satisfaits avec ce graphique.</p>
+<h2>Peut-on faire confiance à ce graphique ?</h2>
+<p>Une entreprise a deux centres d'appels, à Lille et à Nantes. Le directeur de Nantes montre ce graphique. Il indique le pourcentage de clients satisfaits dans chaque centre.</p>
 <svg class="graphe" id="g-sit" role="img" aria-label="Deux barres : Lille 50 pour cent, Nantes 54 pour cent. L'axe vertical commence à 48 pour cent."></svg>
 <div class="qcm">
-  <p class="question">Que montrent vraiment ces données ?</p>
+  <p class="question">Quelle phrase est juste ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : 54 contre 50. L'axe commence à 48 %, alors le petit écart paraît énorme."><span>Nantes a 4 clients satisfaits de plus sur 100</span></button>
-    <button type="button" data-v="non" data-r="La barre est trois fois plus haute, mais 54 n'est pas le triple de 50. Regardez où commence l'axe."><span>Nantes a trois fois plus de clients satisfaits</span></button>
-    <button type="button" data-v="non" data-r="La barre est courte parce que l'axe commence à 48 %. À Lille, un client sur deux est satisfait."><span>à Lille, presque aucun client n'est satisfait</span></button>
+    <button type="button" data-v="ok" data-r="Oui : 54 sur 100 à Nantes et 50 sur 100 à Lille. L'écart est petit, mais il paraît énorme, car l'axe commence à 48 %."><span>Nantes a 4 clients satisfaits de plus sur 100</span></button>
+    <button type="button" data-v="non" data-r="La barre de Nantes est trois fois plus haute, mais 54 n'est pas le triple de 50. Regardez à quel nombre commence l'axe vertical."><span>Nantes a trois fois plus de clients satisfaits</span></button>
+    <button type="button" data-v="non" data-r="La barre de Lille est petite, car l'axe commence à 48 %. À Lille, un client sur deux est satisfait."><span>à Lille, presque aucun client n'est satisfait</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,8 +448,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Les mêmes parts, plusieurs dessins</h2>
-<p>Un magasin classe ses réclamations par motif. Réglez les effectifs. Passez ensuite à l'axe tronqué : les données ne changent pas, l'impression change.</p>
+<h2>Les mêmes données, plusieurs graphiques</h2>
+<p>Des clients se plaignent à un magasin. Le magasin compte les réclamations pour chaque motif : retard, panne ou facture. Changez les trois effectifs. Choisissez ensuite « axe tronqué » : l'axe ne commence plus à 0. Les données sont les mêmes, mais les écarts paraissent plus grands.</p>
 <div class="scene">
 <div class="puces" id="p-axe"><button type="button">axe à partir de 0</button><button type="button">axe tronqué</button></div>
 <svg class="graphe" id="g-bar" role="img" aria-label="Diagramme en barres des fréquences des trois motifs"></svg>
@@ -460,17 +460,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-c">Facture</label><input id="r-c" type="range" min="10" max="40" step="1" value="12"><b id="v-r-c"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Les trois effectifs doublent. Que deviennent les angles du diagramme circulaire ?</p>
+  <p class="question">On multiplie les trois effectifs par deux. Que deviennent les angles du diagramme circulaire ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : le total double aussi, donc chaque part reste la même. Le disque montre des parts, pas des nombres."><span>ils ne changent pas</span></button>
-    <button type="button" data-v="non" data-r="Leur somme vaudrait 720 degrés. Un tour complet mesure toujours 360 degrés."><span>ils doublent aussi</span></button>
-    <button type="button" data-v="non" data-r="Le total double, mais chaque effectif double aussi : la part ne change pas."><span>ils sont divisés par deux</span></button>
+    <button type="button" data-v="ok" data-r="Oui : le total double aussi, donc chaque part reste la même. Le diagramme circulaire montre des parts, pas des effectifs."><span>ils ne changent pas</span></button>
+    <button type="button" data-v="non" data-r="La somme des angles serait 720 degrés. C'est impossible : un tour complet mesure toujours 360 degrés."><span>ils doublent aussi</span></button>
+    <button type="button" data-v="non" data-r="Le total double, mais chaque effectif double aussi. Les parts ne changent donc pas."><span>ils sont divisés par deux</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Effectif et fréquence.</strong> L'effectif $n_i$ est le nombre d'individus de la modalité $x_i$. Sa fréquence est $f_i=\frac{n_i}N$, où $N$ est l'effectif total. La somme des fréquences vaut 1.</p>
-<p><strong>Diagramme circulaire.</strong> L'angle d'un secteur est $\theta_i=f_i\times360^\circ$. <strong>Diagramme en barres.</strong> La hauteur d'une barre est la fréquence (ou l'effectif). L'axe vertical commence à 0.</p>
+<p><strong>Effectif et fréquence.</strong> Une <strong>modalité</strong> $x_i$ est une réponse possible. Son effectif $n_i$ est le nombre d'individus qui ont cette réponse. Sa fréquence est $f_i=\frac{n_i}N$, où $N$ est l'effectif total. La somme des fréquences vaut 1.</p>
+<p><strong>Diagramme circulaire.</strong> Chaque modalité a un secteur (une part du disque). L'angle d'un secteur est $\theta_i=f_i\times360^\circ$. <strong>Diagramme en barres.</strong> La hauteur d'une barre est la fréquence (ou l'effectif). L'axe vertical commence à 0.</p>
 <p><strong>Mode.</strong> C'est la modalité qui a le plus grand effectif.</p>
 </div>
 </section>
@@ -480,22 +480,22 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>Fréquences, angles, mode</h2>
 <div class="encadre">
 <ol>
-<li>Nommer la variable et son type. Additionner les effectifs pour obtenir $N$.</li>
+<li>Dire quelle est la variable et quel est son type. Additionner les effectifs pour trouver l'effectif total $N$.</li>
 <li>Diviser chaque effectif par $N$. Vérifier que la somme des fréquences vaut 1.</li>
-<li>Multiplier chaque fréquence par $360^\circ$. Vérifier que la somme des angles vaut $360^\circ$.</li>
-<li>Lire le mode : c'est une modalité, pas un nombre.</li>
+<li>Multiplier chaque fréquence par $360^\circ$ pour trouver les angles. Vérifier que la somme des angles vaut $360^\circ$.</li>
+<li>Donner le mode. C'est une modalité, pas un effectif.</li>
 <li>Pour comparer deux groupes de tailles différentes, comparer les fréquences, pas les effectifs.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les clients d'un cabinet comptable (guidé)</h3>
-<p>Un cabinet a 120 clients : 54 commerces, 36 artisans, 18 associations et 12 agriculteurs. La variable est l'activité du client. Elle est qualitative nominale.</p>
+<p>Un cabinet comptable a 120 clients : 54 commerces, 36 artisans, 18 associations et 12 agriculteurs. La variable est l'activité du client. C'est une variable qualitative nominale.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
   <p class="question">Quelle est la fréquence des artisans ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : l'effectif divisé par le total. 30 % des clients sont des artisans."><span>$\frac{36}{120}=0{,}30$</span></button>
-    <button type="button" data-v="non" data-r="84 est le nombre des <strong>autres</strong> clients. On divise par le total, 120."><span>$\frac{36}{84}\approx0{,}43$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on divise l'effectif par le total. 30 % des clients sont des artisans."><span>$\frac{36}{120}=0{,}30$</span></button>
+    <button type="button" data-v="non" data-r="84 est le nombre des <strong>autres</strong> clients. Il faut diviser par le nombre total de clients, 120."><span>$\frac{36}{84}\approx0{,}43$</span></button>
     <button type="button" data-v="non" data-r="Une fréquence ne dépasse jamais 1. La fraction est à l'envers."><span>$\frac{120}{36}\approx3{,}33$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -506,7 +506,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Quel est l'angle du secteur « commerces » ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : 45 % du tour complet."><span>$0{,}45\times360^\circ=162^\circ$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on prend 45 % d'un tour complet."><span>$0{,}45\times360^\circ=162^\circ$</span></button>
     <button type="button" data-v="non" data-r="C'est le pourcentage, 45 %. Un tour complet mesure 360 degrés, pas 100."><span>$0{,}45\times100^\circ=45^\circ$</span></button>
     <button type="button" data-v="non" data-r="180 degrés, c'est un demi-tour. Le disque entier mesure 360 degrés."><span>$0{,}45\times180^\circ=81^\circ$</span></button>
   </div>
@@ -514,7 +514,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 </div>
 <div class="etape">
-<p>On complète le tableau. Les deux totaux de contrôle sont justes : 1 et $360^\circ$.</p>
+<p>On fait le même calcul pour les autres activités et on complète le tableau. On vérifie les deux totaux : la somme des fréquences est bien 1 et la somme des angles est bien $360^\circ$.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th></th><th>$n_i$</th><th>$f_i$</th><th>$\theta_i$</th></tr></thead><tbody><tr><th>Commerces</th><td>54</td><td>0,45</td><td>162°</td></tr><tr><th>Artisans</th><td>36</td><td>0,30</td><td>108°</td></tr><tr><th>Associations</th><td>18</td><td>0,15</td><td>54°</td></tr><tr><th>Agriculteurs</th><td>12</td><td>0,10</td><td>36°</td></tr><tr><th>Total</th><td class="marge">120</td><td class="marge">1</td><td class="marge">360°</td></tr></tbody></table></div>
 </div>
 <div class="etape">
@@ -530,11 +530,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Peut-on donner une médiane ?</p>
+  <p class="question">Peut-on trouver une médiane ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Pour trouver une médiane, il faut ranger les individus. Ici, le mode est le seul indicateur de position possible."><span>non, car les activités n'ont pas d'ordre</span></button>
-    <button type="button" data-v="non" data-r="27 est au milieu des <strong>effectifs</strong>. La médiane doit être au milieu des <strong>clients</strong>, rangés selon leur activité."><span>oui : $\frac{36+18}2=27$, au milieu du tableau</span></button>
-    <button type="button" data-v="non" data-r="Le total est pair, mais la vraie raison est ailleurs : une médiane peut exister avec un total pair."><span>non, car le nombre de clients est pair</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Pour trouver une médiane, il faut ranger les individus dans l'ordre. Ici, il n'y a pas d'ordre : on peut seulement donner le mode."><span>non, car les activités n'ont pas d'ordre</span></button>
+    <button type="button" data-v="non" data-r="27 est au milieu des <strong>effectifs</strong>. Pour une médiane, il faut ranger les <strong>clients</strong>, et on ne peut pas ranger des activités."><span>oui : $\frac{36+18}2=27$, au milieu du tableau</span></button>
+    <button type="button" data-v="non" data-r="Le nombre de clients est pair, mais ce n'est pas la raison : on peut trouver une médiane avec un nombre pair."><span>non, car le nombre de clients est pair</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -542,33 +542,33 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Une agence de voyages (à vous)</h3>
-<p>En 2025, une agence a eu 150 clients : 63 à l'hôtel, 45 en location, 27 en camping. Les autres ont choisi une croisière.</p>
+<p>En 2025, une agence de voyages a eu 150 clients : 63 ont choisi l'hôtel, 45 une location et 27 le camping. Les autres ont choisi une croisière.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="15" data-ok="Exact : $150-63-45-27=15$." data-non="La somme des quatre effectifs vaut 150." data-aide="$63+45+27=135$. Combien manque-t-il pour aller à 150 ?">
+<div class="saisie" data-reponse="15" data-ok="Exact : $150-63-45-27=15$." data-non="Il y a 150 clients en tout : la somme des quatre effectifs doit être 150." data-aide="$63+45+27=135$. Combien manque-t-il pour arriver à 150 ?">
   <p class="question">Combien de clients ont choisi une croisière ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.42" data-ok="Exact : $\frac{63}{150}=0{,}42$, soit 42 % des clients." data-non="Divisez l'effectif par le total des clients." data-aide="Il y a 63 clients à l'hôtel, sur 150.">
+<div class="saisie" data-reponse="0.42" data-ok="Exact : $\frac{63}{150}=0{,}42$, soit 42 % des clients." data-non="Divisez l'effectif de l'hôtel par le nombre total de clients." data-aide="63 clients sur 150 ont choisi l'hôtel.">
   <p class="question">Quelle est la fréquence de l'hôtel ? Écrivez un nombre entre 0 et 1.</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="64.8" data-ok="Exact : $\frac{27}{150}=0{,}18$, puis $0{,}18\times360^\circ=64{,}8^\circ$." data-non="Calculez d'abord la fréquence du camping, puis prenez cette part de 360 degrés." data-aide="La fréquence du camping est $\frac{27}{150}=0{,}18$.">
+<div class="saisie" data-reponse="64.8" data-ok="Exact : $\frac{27}{150}=0{,}18$, puis $0{,}18\times360^\circ=64{,}8^\circ$." data-non="Calculez d'abord la fréquence du camping. Multipliez ensuite cette fréquence par 360 degrés." data-aide="La fréquence du camping est $\frac{27}{150}=0{,}18$.">
   <p class="question">Quel est l'angle du secteur « camping », en degrés, au dixième près ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>En 2026, l'agence a 200 clients. Il y en a encore 63 à l'hôtel.</p>
-<div class="saisie" data-reponse="31.5" data-ok="Exact : $\frac{63}{200}=31{,}5\,\%$. Le <strong>nombre</strong> n'a pas changé, mais la <strong>part</strong> est passée de 42 % à 31,5 %. Les clients se tournent davantage vers les autres formules." data-non="Le total a changé : divisez par le nombre de clients de 2026." data-aide="Calculez $\frac{63}{200}$, puis multipliez par 100.">
-  <p class="question">Quel pourcentage des clients choisit l'hôtel en 2026 ?</p>
+<p>En 2026, l'agence a 200 clients. Il y a encore 63 clients qui choisissent l'hôtel.</p>
+<div class="saisie" data-reponse="31.5" data-ok="Exact : $\frac{63}{200}=31{,}5\,\%$. Le <strong>nombre</strong> n'a pas changé, mais la <strong>part</strong> est passée de 42 % à 31,5 %. En 2026, une plus grande part des clients a choisi autre chose que l'hôtel." data-non="Le total a changé : divisez par le nombre de clients de 2026." data-aide="Calculez $\frac{63}{200}$, puis multipliez par 100.">
+  <p class="question">Quel pourcentage des clients a choisi l'hôtel en 2026 ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -583,24 +583,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · 40 outils loués dans la journée : 22 perceuses, 10 ponceuses, 8 scies</div>
+  <div class="titre">Copie A · Un magasin a loué 40 outils dans la journée : 22 perceuses, 10 ponceuses et 8 scies</div>
   <button type="button" class="ligne" data-r="Juste.">Fréquence des perceuses : $\frac{22}{40}=0{,}55$</button>
   <button type="button" class="ligne" data-r="Juste.">Angle du secteur : $0{,}55\times360^\circ=198^\circ$</button>
-  <button type="button" class="ligne" data-faux="22 est l'effectif du mode. Le mode est une modalité : ici, la perceuse.">Le mode est 22</button>
-  <button type="button" class="ligne" data-r="Juste : 55 % dépasse la moitié.">Plus de la moitié des outils loués sont des perceuses</button>
+  <button type="button" class="ligne" data-faux="22 est l'effectif du mode. Le mode est une modalité : ici, c'est la perceuse.">Le mode est 22</button>
+  <button type="button" class="ligne" data-r="Juste : 55 %, c'est plus que la moitié.">Plus de la moitié des outils loués sont des perceuses</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Premier contact de 60 clients : 27 par téléphone, 21 par courriel, 12 par messagerie</div>
-  <button type="button" class="ligne" data-faux="On a rangé les <strong>effectifs</strong>, pas les clients. Les moyens de contact n'ont pas d'ordre : il n'y a pas de médiane.">On range : 12, 21, 27. La médiane est donc le courriel</button>
+  <div class="titre">Copie B · 60 clients ont contacté un magasin : 27 par téléphone, 21 par courriel et 12 par messagerie</div>
+  <button type="button" class="ligne" data-faux="On a rangé les <strong>effectifs</strong>, pas les clients. Téléphone, courriel et messagerie n'ont pas d'ordre, donc il n'y a pas de médiane.">On range les nombres : 12, 21, 27. La médiane est donc le courriel</button>
   <button type="button" class="ligne" data-r="Juste.">Fréquence du téléphone : $\frac{27}{60}=45\,\%$</button>
   <button type="button" class="ligne" data-r="Juste : c'est la modalité la plus fréquente.">Le mode est le téléphone</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Commandes livrées en point relais : 30 sur 150 en 2025, 30 sur 120 en 2026</div>
+  <div class="titre">Copie C · Un site livre des commandes en point relais : 30 commandes sur 150 en 2025, et 30 commandes sur 120 en 2026</div>
   <button type="button" class="ligne" data-r="Juste : 30 commandes chaque année.">Le nombre de livraisons en point relais est stable</button>
-  <button type="button" class="ligne" data-faux="Le total a baissé. Pour 30 commandes sur un total plus petit, la part est plus grande : 25 % au lieu de 20 %.">Le nombre est stable, donc la part est stable aussi</button>
+  <button type="button" class="ligne" data-faux="Le nombre total de commandes a baissé. 30 commandes sur un total plus petit, c'est une part plus grande : 25 % au lieu de 20 %.">Le nombre est stable, donc la part est stable aussi</button>
   <button type="button" class="ligne" data-r="Juste.">Part en 2025 : $\frac{30}{150}=20\,\%$</button>
   <button type="button" class="ligne" data-r="Juste.">Part en 2026 : $\frac{30}{120}=25\,\%$</button>
   <p class="retour" aria-live="polite"></p>
@@ -611,7 +611,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="2">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Deux types d'exercices sont tirés au hasard : trouver l'angle d'un secteur, ou comparer une part entre deux années.</p>
+<p>Il y a deux sortes d'exercices : trouver l'angle d'un secteur, ou comparer une part entre deux années.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -621,16 +621,16 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="memo">
 <ol>
 <li>Fréquence : $f_i=\frac{n_i}N$. Angle : $\theta_i=f_i\times360^\circ$.</li>
-<li>Deux contrôles : la somme des fréquences vaut 1, celle des angles vaut $360^\circ$.</li>
+<li>Pour vérifier vos calculs : la somme des fréquences doit être 1 et la somme des angles doit être $360^\circ$.</li>
 <li>Le mode est la modalité la plus fréquente. Pour une variable nominale, il n'y a pas de médiane.</li>
 <li>L'axe d'un diagramme en barres commence à 0. Sinon, les écarts paraissent plus grands.</li>
-<li>Un effectif stable ne veut pas dire une part stable : regardez le total.</li>
+<li>Si l'effectif ne change pas, la part peut quand même changer. Regardez toujours le total.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 1</b>Exercice 2.</div>
   <div class="carte"><b>Dans le cours</b>Partie I.2.</div>
-  <div class="carte"><b>Notion suivante</b>Quand les valeurs sont rangées, on peut les cumuler. « Au plus 2 », « au moins 2 » : qui compte-t-on ?</div>
+  <div class="carte"><b>Notion suivante</b>Les effectifs cumulés. Que veulent dire « au plus 2 » et « au moins 2 » ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -765,7 +765,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -834,7 +834,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -919,7 +919,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1072,7 +1072,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1117,12 +1117,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1491,9 +1491,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1624,10 +1624,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2064,8 +2064,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2366,14 +2366,14 @@ redessiner(() => barresAxe($("#g-sit"), {x: ["Lille", "Nantes"], p: [.5, .54], y
     const L = [a, b, c], N = somme(L), F = L.map(v => v / N), M = Math.max(...L), m = Math.min(...L), y0 = tronque ? rond(Math.floor((m / N - .03) / .05 + 1e-9) * .05, 2) : 0, ymax = rond(Math.ceil((M / N + .06) / .1 - 1e-9) * .1, 1);
     barresAxe($("#g-bar"), {x: noms, p: F, y0, ymax, pasY: ymax - y0 > .41 ? .1 : .05}); disqueD($("#g-dis"), {L, noms, texte: i => `${noms[i]}${NBSP}: ${fr(rond(360 * F[i], 1), 1)}°`, hauteur: 190});
     const modes = noms.filter((_, i) => L[i] === M), haut = noms[L.indexOf(M)], bas = noms[L.indexOf(m)], vrai = M / m, vu = (M / N - y0) / (m / N - y0), fois = v => `${exactA(v, 1) ? "" : "environ "}${fr(rond(v, 1), 1)} fois`;
-    $("#m-f").innerHTML = avecTypo(`$N=${a}+${b}+${c}=${N}$. Retard : part $f=\\frac{${a}}{${N}}${eg3(a / N)}$, angle $\\theta=\\frac{${a}}{${N}}\\times360^\\circ${eg1(360 * a / N)}^\\circ$. `
-      + (modes.length === 3 ? "Les trois motifs sont à égalité." : modes.length === 2 ? `Les motifs les plus fréquents (les modes) sont « ${modes[0]} » et « ${modes[1]} ».` : `Le motif le plus fréquent (le mode) est « ${haut} ».`)
-      + (M === m ? "" : tronque ? `<br>L'axe commence à ${pc(y0)}. La barre « ${haut} » <strong>paraît</strong> ${fois(vu)} plus haute que la barre « ${bas} ». En réalité, l'effectif est ${fois(vrai)} plus grand.` : `<br>La barre « ${haut} » est ${fois(vrai)} plus haute que la barre « ${bas} », comme les effectifs : ${M} contre ${m}.`));
+    $("#m-f").innerHTML = avecTypo(`$N=${a}+${b}+${c}=${N}$. Pour le motif « Retard », la fréquence est $f=\\frac{${a}}{${N}}${eg3(a / N)}$ et l'angle est $\\theta=\\frac{${a}}{${N}}\\times360^\\circ${eg1(360 * a / N)}^\\circ$. `
+      + (modes.length === 3 ? "Les trois motifs ont le même effectif." : modes.length === 2 ? `Les motifs les plus fréquents (les modes) sont « ${modes[0]} » et « ${modes[1]} ».` : `Le motif le plus fréquent (le mode) est « ${haut} ».`)
+      + (M === m ? "" : tronque ? `<br>L'axe commence à ${pc(y0)}. La barre « ${haut} » <strong>paraît</strong> ${fois(vu)} plus haute que la barre « ${bas} ». En réalité, son effectif est seulement ${fois(vrai)} plus grand.` : `<br>La barre « ${haut} » est ${fois(vrai)} plus haute que la barre « ${bas} ». C'est normal : son effectif est aussi ${fois(vrai)} plus grand (${M} et ${m}).`));
   });
 })();
 
 /* ================= Tirages ================= */
-const SOND = [["tickets du service informatique", ["matériel", "logiciel", "réseau", "mot de passe"]], ["dons reçus par une association", ["chèque", "virement", "prélèvement", "espèces"]], ["contrats d'un assureur", ["auto", "habitation", "santé", "voyage"]], ["postes ouverts dans l'année", ["CDI", "CDD", "alternance", "intérim"]], ["achats d'un restaurant", ["viande", "légumes", "boissons", "épicerie"]]];
+const SOND = [["demandes reçues par le service informatique", ["matériel", "logiciel", "réseau", "mot de passe"]], ["dons reçus par une association", ["chèque", "virement", "prélèvement", "espèces"]], ["contrats d'un assureur", ["auto", "habitation", "santé", "voyage"]], ["offres d'emploi d'une entreprise", ["CDI", "CDD", "alternance", "intérim"]], ["achats d'un restaurant", ["viande", "légumes", "boissons", "épicerie"]]];
 const ANNEES = [["contrats", "signés en ligne"], ["salariés", "en télétravail"], ["colis", "livrés en point relais"], ["factures", "payées en retard"], ["chambres", "réservées par une agence"]];
 function tirSond() { // quatre effectifs différents ; fréquences exactes au millième, donc angles exacts au dixième
   const [q, m] = choisir(SOND); let N, L; do { N = choisir([40, 50, 80, 120, 200]); L = [0, 0, 0].map(() => alea(3, Math.floor(N * .45))); L.push(N - somme(L)); } while (new Set(L).size < 4 || L.some(v => v < .08 * N || 2 * v === N) || L.some(v => !exactA(v / N, 3)));
@@ -2387,32 +2387,32 @@ function tirAnnees() { // l'effectif est stable, ou varie dans l'autre sens que 
 /* ================= Générateur ================= */
 function tirerAngle() {
   const {q, m, N, L} = tirSond(), c = L[3], f = c / N, ang = 360 * f, mode = m[L.indexOf(Math.max(...L))];
-  return {consigne: `${N} ${q} sont classés par catégorie : ${L.slice(0, 3).map((v, i) => `${v} en « ${m[i]} »`).join(", ")}. Les autres sont en « ${m[3]} ». Quel est l'angle du secteur « ${m[3]} » dans un diagramme circulaire ?`, empile: true, depart: `N=${N}`, brut: {val: ang, calc: 360 - 360 * somme(L.slice(0, 3)) / N},
-    etapes: [pas(`quel est l'effectif de « ${m[3]} » ?`, [`$${N}-${L.slice(0, 3).join("-")}=${c}$`, "Oui."], "La somme des quatre effectifs vaut l'effectif total.", [[`$${L.slice(0, 3).join("+")}=${N - c}$`, "C'est l'effectif des trois autres réunies."], [`$${N}-${L[0]}=${N - L[0]}$`, "Il faut retirer les trois autres effectifs."]], `n_4=${c}`, "\\text{Effectif}"),
-      pas("quelle est sa fréquence ?", [`$\\frac{${c}}{${N}}${eg3(f)}$`, "Oui : l'effectif divisé par le total."], "Une fréquence est une part du total.", [[`$\\frac{${c}}{${N - c}}${eg3(c / (N - c))}$`, "On divise par le total, pas par l'effectif des autres."], [`$\\frac{${N}}{${c}}${eg3(N / c)}$`, "Une fréquence ne dépasse jamais 1."]], `f_4=\\frac{${c}}{${N}}${eg3(f)}`, "\\text{Fréquence}"),
-      pas("comment obtenir l'angle ?", [`$${n3(f)}\\times360^\\circ$`, "Oui : une part du tour complet."], "Le disque entier mesure 360 degrés.", [[`$${n3(f)}\\times100^\\circ$`, "Cela donne un pourcentage."], [`$${n3(f)}\\times180^\\circ$`, "180 degrés, c'est un demi-tour."]], `\\theta_4=${n3(f)}\\times360^\\circ`, "\\text{Angle}")],
-    final: {question: "Quel est l'angle, en degrés ?", options: choixP(ang, [[100 * f, "C'est le pourcentage."], [180 * f, "Un tour complet mesure 360 degrés."], [360 - ang, "C'est l'angle des trois autres secteurs réunis."], [360 * L[0] / N, `C'est l'angle de « ${m[0]} ».`]], 1)}, verif: `Le secteur représente ${pc(f)} du total. Le mode est « ${mode} ».`};
+  return {consigne: `On classe ${N} ${q} en quatre catégories. Il y en a ${L.slice(0, 3).map((v, i) => `${v} dans la catégorie « ${m[i]} »`).join(", ")}. Les autres sont dans la catégorie « ${m[3]} ». Quel est l'angle du secteur « ${m[3]} » dans un diagramme circulaire ?`, empile: true, depart: `N=${N}`, brut: {val: ang, calc: 360 - 360 * somme(L.slice(0, 3)) / N},
+    etapes: [pas(`quel est l'effectif de « ${m[3]} » ?`, [`$${N}-${L.slice(0, 3).join("-")}=${c}$`, "Oui."], "La somme des quatre effectifs est égale au total.", [[`$${L.slice(0, 3).join("+")}=${N - c}$`, "C'est l'effectif des trois autres catégories ensemble."], [`$${N}-${L[0]}=${N - L[0]}$`, "Il faut enlever les trois autres effectifs, pas seulement le premier."]], `n_4=${c}`, "\\text{Effectif}"),
+      pas("quelle est sa fréquence ?", [`$\\frac{${c}}{${N}}${eg3(f)}$`, "Oui : on divise l'effectif par le total."], "Une fréquence est une part du total.", [[`$\\frac{${c}}{${N - c}}${eg3(c / (N - c))}$`, "Il faut diviser par le total, pas par l'effectif des autres."], [`$\\frac{${N}}{${c}}${eg3(N / c)}$`, "Une fréquence ne dépasse jamais 1."]], `f_4=\\frac{${c}}{${N}}${eg3(f)}`, "\\text{Fréquence}"),
+      pas("comment calculer l'angle ?", [`$${n3(f)}\\times360^\\circ$`, "Oui : on prend une part d'un tour complet."], "Le disque entier mesure 360 degrés.", [[`$${n3(f)}\\times100^\\circ$`, "Avec ce calcul, on trouve un pourcentage, pas un angle."], [`$${n3(f)}\\times180^\\circ$`, "180 degrés, c'est un demi-tour. Il faut un tour complet."]], `\\theta_4=${n3(f)}\\times360^\\circ`, "\\text{Angle}")],
+    final: {question: "Quel est l'angle, en degrés ?", options: choixP(ang, [[100 * f, "C'est le pourcentage, pas l'angle."], [180 * f, "Un tour complet mesure 360 degrés."], [360 - ang, "C'est l'angle des trois autres secteurs ensemble."], [360 * L[0] / N, `C'est l'angle de « ${m[0]} ».`]], 1)}, verif: `Le secteur représente ${pc(f)} du total. Le mode est « ${mode} ».`};
 }
 function tirerPart() {
   const {q, v, N1, N2, a, b, p, r} = tirAnnees(), sens = r > p ? "augmente" : "baisse", contraire = r > p ? "baisse" : "augmente", num = a === b ? "stable" : b > a ? "en hausse" : "en baisse";
-  return {consigne: `En 2025, ${a} ${q} sur ${N1} sont ${v}. En 2026, ${b} sur ${N2}. Comment évolue la part des ${q} ${v} ?`, empile: true, depart: `${a}\\text{ sur }${N1}\\quad\\text{puis}\\quad${b}\\text{ sur }${N2}`, brut: {val: 100 * r, calc: 100 - 100 * (N2 - b) / N2, texte: true},
-    etapes: [pas("que faut-il comparer ?", ["les fréquences", "Oui : les totaux sont différents."], `Le total passe de ${N1} à ${N2}.`, [["les effectifs", `Les totaux sont différents : ${N1} et ${N2}. L'effectif seul ne donne pas la part.`], ["les totaux", "Le total ne dit rien sur la part demandée."]], "\\text{comparer }\\frac{n}{N}", "\\text{Choix}"),
-      pas("quelle est la part en 2025 ?", [`$\\frac{${a}}{${N1}}=${pcT(p)}$`, "Oui."], "On divise par le total de 2025.", [[`$\\frac{${a}}{${N1 - a}}${egP(a / (N1 - a))}$`, "On divise par le total, pas par les autres."], [`$\\frac{${a}}{${N2}}${egP(a / N2)}$`, "C'est le total de 2026."]], `f_{202{5}}=${pcT(p)}`, "\\text{Part}"),
-      pas("quelle est la part en 2026 ?", [`$\\frac{${b}}{${N2}}=${pcT(r)}$`, "Oui."], "Le total a changé.", [[`$\\frac{${b}}{${N1}}${egP(b / N1)}$`, "C'est le total de 2025."], [`$\\frac{${b}}{${N2 - b}}${egP(b / (N2 - b))}$`, "On divise par le total, pas par les autres."]], `f_{202{6}}=${pcT(r)}`, "\\text{Part}")],
-    final: {question: "Comment évolue cette part ?", options: [{choix: `elle ${sens}, de ${pc(p)} à ${pc(r)}`, v: "ok", r: "Oui."}, {choix: `elle ${contraire}, de ${pc(r)} à ${pc(p)}`, v: "non", r: "Les deux années sont échangées."}, a === b ? {choix: `elle est stable : ${a} les deux années`, v: "non", r: "C'est le nombre qui est stable. Le total, lui, a changé."} : {choix: `elle ${contraire}, de ${a} à ${b}`, v: "non", r: "Ce sont les effectifs. Le total a changé."}]}, verif: `Le nombre est ${num}, mais la part ${sens}, car le total ${N2 > N1 ? "a augmenté" : "a diminué"}${a === b ? "" : " encore plus vite"}.`};
+  return {consigne: `En 2025, ${a} ${q} sur ${N1} sont ${v}. En 2026, ${b} ${q} sur ${N2} sont ${v}. Comment évolue la part des ${q} ${v} ?`, empile: true, depart: `${a}\\text{ sur }${N1}\\quad\\text{puis}\\quad${b}\\text{ sur }${N2}`, brut: {val: 100 * r, calc: 100 - 100 * (N2 - b) / N2, texte: true},
+    etapes: [pas("que faut-il comparer ?", ["les fréquences", "Oui : les totaux sont différents."], `Le total passe de ${N1} à ${N2}.`, [["les effectifs", `Les totaux sont différents : ${N1} et ${N2}. Avec l'effectif seul, on ne connaît pas la part.`], ["les totaux", "Avec les totaux seuls, on ne peut pas calculer la part demandée."]], "\\text{comparer }\\frac{n}{N}", "\\text{Choix}"),
+      pas("quelle est la part en 2025 ?", [`$\\frac{${a}}{${N1}}=${pcT(p)}$`, "Oui."], "Il faut diviser par le total de 2025.", [[`$\\frac{${a}}{${N1 - a}}${egP(a / (N1 - a))}$`, "Il faut diviser par le total, pas par l'effectif des autres."], [`$\\frac{${a}}{${N2}}${egP(a / N2)}$`, "Vous avez divisé par le total de 2026. Il faut le total de 2025."]], `f_{202{5}}=${pcT(p)}`, "\\text{Part}"),
+      pas("quelle est la part en 2026 ?", [`$\\frac{${b}}{${N2}}=${pcT(r)}$`, "Oui."], "Le total a changé : il faut prendre le total de 2026.", [[`$\\frac{${b}}{${N1}}${egP(b / N1)}$`, "Vous avez divisé par le total de 2025. Il faut le total de 2026."], [`$\\frac{${b}}{${N2 - b}}${egP(b / (N2 - b))}$`, "Il faut diviser par le total, pas par l'effectif des autres."]], `f_{202{6}}=${pcT(r)}`, "\\text{Part}")],
+    final: {question: "Comment évolue cette part ?", options: [{choix: `elle ${sens}, de ${pc(p)} à ${pc(r)}`, v: "ok", r: "Oui."}, {choix: `elle ${contraire}, de ${pc(r)} à ${pc(p)}`, v: "non", r: "Vous avez échangé les deux années."}, a === b ? {choix: `elle est stable : ${a} les deux années`, v: "non", r: "C'est l'effectif qui est stable. Mais le total a changé, donc la part change aussi."} : {choix: `elle ${contraire}, de ${a} à ${b}`, v: "non", r: "Ce sont les effectifs. Le total a changé, donc il faut comparer les parts."}]}, verif: `L'effectif est ${num}, mais la part ${sens}, car le total ${N2 > N1 ? "a augmenté" : "a diminué"}${a === b ? "" : " encore plus vite"}.`};
 }
 guide(() => Math.random() < .5 ? tirerAngle() : tirerPart(), "l'exercice 2 de la feuille 1");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {q, m, N, L} = tirSond(), i = alea(0, 3), n = L[i]; return qNum({enonce: `Voici ${N} ${q}, dont ${n} dans la catégorie « ${m[i]} ». Quelle est la fréquence de cette catégorie ?`, juste: n / N, calcul: 1 - somme(L.filter((_, j) => j !== i)) / N, d: 3, faux: [[n / (N - n), "On divise par le total, pas par l'effectif des autres."], [1 - n / N, "C'est la fréquence des autres modalités."], [N / n, "Une fréquence ne dépasse jamais 1."]], corr: `<p>$\\frac{${n}}{${N}}${eg3(n / N)}$.</p>`}); },
-  () => { const N = choisir([140, 160, 240, 300, 360]), p = choisir([15, 20, 30, 35, 45].filter(p => N * p % 100 === 0)), n = N * p / 100, [q, v] = choisir(ANNEES); return qNum({enonce: `Parmi ${N} ${q}, ${p} % sont ${v}. Combien de ${q} cela fait-il ?`, juste: n, calcul: N - N * (100 - p) / 100, d: 0, faux: [[p, "C'est le pourcentage, pas l'effectif."], [N - n, "C'est l'effectif des autres."], [N - p, "On ne retire pas un pourcentage d'un effectif : on multiplie le total par la fréquence."]], corr: `<p>Effectif = fréquence × total : $${n2(p / 100)}\\times${N}=${n}$.</p>`}); },
-  () => { const {q, m, N, L} = tirSond(), i = alea(0, 3), f = L[i] / N, a = 360 * f; return qNum({enonce: `Voici ${N} ${q}, dont ${L[i]} dans la catégorie « ${m[i]} ». Dans un diagramme circulaire, quel est l'angle de ce secteur, en degrés ?`, juste: a, calcul: 360 - 360 * (N - L[i]) / N, d: 1, faux: [[100 * f, "C'est le pourcentage. Un tour complet mesure 360 degrés."], [180 * f, "Le disque entier mesure 360 degrés, pas 180."], [L[i], "C'est l'effectif. Il faut d'abord la part, puis une part de 360 degrés."], [360 - a, "C'est l'angle du reste du disque."]], corr: `<p>$f=\\frac{${L[i]}}{${N}}${eg3(f)}$, puis $${n3(f)}\\times360^\\circ=${n1(a)}^\\circ$.</p>`}); },
-  () => { const a = choisir([18, 36, 54, 72, 90, 108, 126, 162]), f = a / 360; return qNum({enonce: `Dans un diagramme circulaire, un secteur a un angle de ${a} degrés. Quel pourcentage représente-t-il ?`, juste: 100 * f, calcul: a / 3.6, d: 1, unite: " %", faux: [[a, "C'est l'angle. Le tour complet mesure 360 degrés, pas 100."], [100 * a / 180, "Le disque entier mesure 360 degrés, pas 180."], [100 - 100 * f, "C'est le pourcentage du reste du disque."]], corr: `<p>$\\frac{${a}}{360}=${n2(f)}$, soit ${pc(f)}.</p>`}); },
-  () => { const {q, m, L} = tirSond(), k = L.indexOf(Math.max(...L)), der = m[L.indexOf(Math.min(...L))]; return qTexte(`Voici des ${q}.${tabL([["Modalité", ...m.map(maju2)], ["Effectif", ...L]].reduce((T, r) => T.length ? T.map((l, i) => [...l, r[i]]) : r.map(c => [c]), []), {tete: true})}Quel est le mode ?`, `la modalité « ${m[k]} »`, [[`le nombre ${L[k]}`, "C'est l'effectif du mode. Le mode est une modalité."], [`la modalité « ${der} »`, "C'est la moins fréquente."], ["il n'y en a pas : la variable est qualitative", "Le mode existe pour toutes les variables, même qualitatives."]], `<p>Le plus grand effectif est ${L[k]} : le mode est « ${m[k]} ».</p>`, () => L.every(v => v <= L[k]) ? [] : ["mode faux"]); },
-  () => { const t = choisir([30, 40, 60, 70]), d = choisir([2, 3]), k = choisir([2, 3]), a = t + d, b = t + k * d, [q, v] = choisir(ANNEES); return qTexte(`Sur un graphique, l'axe vertical commence à ${t} %. La part des ${q} ${v} y passe de ${a} % à ${b} %. La seconde barre est ${k === 2 ? "deux" : "trois"} fois plus haute que la première. Que faut-il comprendre ?`, `sur 100 ${q}, ${b - a} de plus sont ${v} : le dessin exagère l'écart`, [[`la part a été multipliée par ${k}, comme la hauteur de la barre`, `${b} n'est pas ${k} fois ${a}. L'axe ne commence pas à 0.`], [`sur 100 ${q}, ${b} de plus sont ${v} : c'est la hauteur de la barre`, `${b} % est la nouvelle part. L'écart est $${b}-${a}=${b - a}$ ${q} sur 100.`], ["la part n'a pas changé, le dessin invente l'écart", `Elle passe bien de ${a} % à ${b} %. L'écart existe, mais il est petit.`]], `<p>L'écart est $${b}-${a}=${b - a}$ ${q} sur 100. Avec un axe à partir de 0, les deux barres auraient presque la même hauteur.</p>`, () => (b - t) / (a - t) === k ? [] : ["rapport des hauteurs faux"]); },
-  () => { const {q, v, N1, N2, a, b, p, r} = tirAnnees(), s = r > p ? "augmenté" : "baissé", c = r > p ? "baissé" : "augmenté"; return qTexte(`En 2025, ${a} ${q} sur ${N1} sont ${v}. En 2026, ${b} sur ${N2}. Quelle phrase est juste ?`, `la part a ${s} : ${pc(p)}, puis ${pc(r)}`, [[a === b ? `la part est stable : ${a}, puis ${b}` : `la part a ${c} : ${a}, puis ${b}`, "Ce sont les effectifs. Le total a changé."], [`la part a ${c} : ${pc(a / N2)}, puis ${pc(b / N1)}`, "Chaque effectif se divise par le total de son année."], ["on ne peut pas comparer : les totaux sont différents", "Les fréquences servent justement à cela."]], `<p>$\\frac{${a}}{${N1}}=${pcT(p)}$ et $\\frac{${b}}{${N2}}=${pcT(r)}$.</p>`, () => proches(a, p * N1) && proches(b, r * N2) && (r - p) * (s === "augmenté" ? 1 : -1) > 0 ? [] : ["parts fausses"]); },
-  () => { const [q, m] = choisir(SOND); return qTexte(`On étudie des ${q} : ${m.map(x => `« ${x} »`).join(", ")}. Quel indicateur peut-on donner ?`, "le mode, c'est-à-dire la modalité la plus fréquente", [["la médiane, c'est-à-dire la modalité du milieu", "Ces modalités n'ont pas d'ordre : il n'y a pas de milieu."], ["la moyenne, c'est-à-dire la modalité centrale", "On ne peut pas additionner ces réponses."], ["aucun, car les réponses ne sont pas des nombres", "On peut compter les réponses, donc trouver la plus fréquente."]], "<p>La variable est qualitative nominale. Le mode est le seul indicateur de position possible.</p>"); },
+  () => { const {q, m, N, L} = tirSond(), i = alea(0, 3), n = L[i]; return qNum({enonce: `Voici ${N} ${q}, dont ${n} dans la catégorie « ${m[i]} ». Quelle est la fréquence de cette catégorie ?`, juste: n / N, calcul: 1 - somme(L.filter((_, j) => j !== i)) / N, d: 3, faux: [[n / (N - n), "Il faut diviser par le total, pas par l'effectif des autres."], [1 - n / N, "C'est la fréquence des autres modalités."], [N / n, "Une fréquence ne dépasse jamais 1."]], corr: `<p>$\\frac{${n}}{${N}}${eg3(n / N)}$.</p>`}); },
+  () => { const N = choisir([140, 160, 240, 300, 360]), p = choisir([15, 20, 30, 35, 45].filter(p => N * p % 100 === 0)), n = N * p / 100, [q, v] = choisir(ANNEES); return qNum({enonce: `Une entreprise a ${N} ${q}. ${p} % des ${q} sont ${v}. Combien de ${q} sont ${v} ?`, juste: n, calcul: N - N * (100 - p) / 100, d: 0, faux: [[p, "C'est le pourcentage, pas l'effectif."], [N - n, "C'est l'effectif des autres."], [N - p, "On ne peut pas soustraire un pourcentage d'un effectif. Il faut multiplier le total par la fréquence."]], corr: `<p>Effectif = fréquence × total : $${n2(p / 100)}\\times${N}=${n}$.</p>`}); },
+  () => { const {q, m, N, L} = tirSond(), i = alea(0, 3), f = L[i] / N, a = 360 * f; return qNum({enonce: `Voici ${N} ${q}, dont ${L[i]} dans la catégorie « ${m[i]} ». Dans un diagramme circulaire, quel est l'angle de ce secteur, en degrés ?`, juste: a, calcul: 360 - 360 * (N - L[i]) / N, d: 1, faux: [[100 * f, "C'est le pourcentage. Un tour complet mesure 360 degrés."], [180 * f, "Le disque entier mesure 360 degrés, pas 180."], [L[i], "C'est l'effectif. Il faut calculer la fréquence, puis la multiplier par 360 degrés."], [360 - a, "C'est l'angle du reste du disque."]], corr: `<p>$f=\\frac{${L[i]}}{${N}}${eg3(f)}$, puis $${n3(f)}\\times360^\\circ=${n1(a)}^\\circ$.</p>`}); },
+  () => { const a = choisir([18, 36, 54, 72, 90, 108, 126, 162]), f = a / 360; return qNum({enonce: `Dans un diagramme circulaire, le secteur d'une modalité a un angle de ${a} degrés. Quel pourcentage du total représente cette modalité ?`, juste: 100 * f, calcul: a / 3.6, d: 1, unite: " %", faux: [[a, "C'est l'angle. Le tour complet mesure 360 degrés, pas 100."], [100 * a / 180, "Le disque entier mesure 360 degrés, pas 180."], [100 - 100 * f, "C'est le pourcentage du reste du disque."]], corr: `<p>$\\frac{${a}}{360}=${n2(f)}$, soit ${pc(f)}.</p>`}); },
+  () => { const {q, m, L} = tirSond(), k = L.indexOf(Math.max(...L)), der = m[L.indexOf(Math.min(...L))]; return qTexte(`On a compté des ${q}.${tabL([["Modalité", ...m.map(maju2)], ["Effectif", ...L]].reduce((T, r) => T.length ? T.map((l, i) => [...l, r[i]]) : r.map(c => [c]), []), {tete: true})}Quel est le mode ?`, `la modalité « ${m[k]} »`, [[`le nombre ${L[k]}`, "C'est l'effectif du mode. Le mode est une modalité."], [`la modalité « ${der} »`, "C'est la modalité la moins fréquente."], ["il n'y a pas de mode : la variable est qualitative", "On peut trouver le mode de toutes les variables, même qualitatives."]], `<p>Le plus grand effectif est ${L[k]}, donc le mode est « ${m[k]} ».</p>`, () => L.every(v => v <= L[k]) ? [] : ["mode faux"]); },
+  () => { const t = choisir([30, 40, 60, 70]), d = choisir([2, 3]), k = choisir([2, 3]), a = t + d, b = t + k * d, [q, v] = choisir(ANNEES); return qTexte(`Sur un graphique, l'axe vertical commence à ${t} %. D'après ce graphique, la part des ${q} ${v} passe de ${a} % à ${b} %. La deuxième barre est ${k === 2 ? "deux" : "trois"} fois plus haute que la première. Quelle phrase est juste ?`, `sur 100 ${q}, ${b - a} de plus sont ${v} : l'écart paraît trop grand sur le dessin`, [[`la part a été multipliée par ${k}, comme la hauteur de la barre`, `${b} n'est pas ${k} fois ${a}. L'axe ne commence pas à 0.`], [`sur 100 ${q}, ${b} de plus sont ${v} : c'est la hauteur de la barre`, `${b} % est la nouvelle part, pas l'écart. L'écart est $${b}-${a}=${b - a}$ ${q} sur 100.`], ["la part n'a pas changé : l'écart est seulement dû au dessin", `Elle passe bien de ${a} % à ${b} %. L'écart existe, mais il est petit.`]], `<p>L'écart est $${b}-${a}=${b - a}$ ${q} sur 100. Si l'axe commençait à 0, les deux barres auraient presque la même hauteur.</p>`, () => (b - t) / (a - t) === k ? [] : ["rapport des hauteurs faux"]); },
+  () => { const {q, v, N1, N2, a, b, p, r} = tirAnnees(), s = r > p ? "augmenté" : "baissé", c = r > p ? "baissé" : "augmenté"; return qTexte(`En 2025, ${a} ${q} sur ${N1} sont ${v}. En 2026, ${b} ${q} sur ${N2} sont ${v}. Quelle phrase est juste ?`, `la part a ${s} : ${pc(p)}, puis ${pc(r)}`, [[a === b ? `la part est stable : ${a}, puis ${b}` : `la part a ${c} : ${a}, puis ${b}`, "Ce sont les effectifs. Le total a changé, donc il faut comparer les parts."], [`la part a ${c} : ${pc(a / N2)}, puis ${pc(b / N1)}`, "Vous avez échangé les totaux. Il faut diviser chaque effectif par le total de la même année."], ["on ne peut pas comparer : les totaux sont différents", "On peut comparer : il suffit de calculer les fréquences."]], `<p>$\\frac{${a}}{${N1}}=${pcT(p)}$ et $\\frac{${b}}{${N2}}=${pcT(r)}$.</p>`, () => proches(a, p * N1) && proches(b, r * N2) && (r - p) * (s === "augmenté" ? 1 : -1) > 0 ? [] : ["parts fausses"]); },
+  () => { const [q, m] = choisir(SOND); return qTexte(`On classe des ${q} en quatre catégories : ${m.map(x => `« ${x} »`).join(", ")}. Quel indicateur peut-on donner ?`, "le mode, c'est-à-dire la modalité la plus fréquente", [["la médiane, c'est-à-dire la modalité du milieu", "Ces modalités n'ont pas d'ordre, donc il n'y a pas de milieu."], ["la moyenne, c'est-à-dire la modalité centrale", "On ne peut pas additionner ces réponses."], ["aucun, car les réponses ne sont pas des nombres", "On peut compter les réponses et trouver la plus fréquente."]], "<p>La variable est qualitative nominale. On peut seulement donner le mode.</p>"); },
 ]);
 function maju2(s) { return s[0].toUpperCase() + s.slice(1); }
 

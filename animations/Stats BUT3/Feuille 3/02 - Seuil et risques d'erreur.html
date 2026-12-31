@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 2 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Seuil et risques d'erreur</h1>
-  <p class="chapeau">Un test décide sans certitude. Il peut donner une fausse alerte, ou laisser passer un vrai problème. On ne supprime pas ces deux erreurs, mais on choisit la fréquence de la première.</p>
+  <p class="chapeau">Après un test, on prend une décision, mais on n'est jamais sûr à 100&nbsp;%. On peut faire deux erreurs&nbsp;: donner une fausse alerte, ou ne pas voir un vrai problème. On ne peut pas supprimer ces erreurs. Mais on peut choisir le risque de fausse alerte.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Une alarme trop sensible&nbsp;?</h2>
-<p>Une alarme incendie peut se tromper de deux façons&nbsp;: sonner sans feu, ou rester muette pendant un feu.</p>
+<p>Une alarme incendie peut faire deux erreurs&nbsp;: sonner quand il n'y a pas de feu, ou ne pas sonner quand il y a un feu.</p>
 <div class="qcm">
-  <p class="question">On règle l'alarme pour qu'elle sonne moins souvent sans raison. Que se passe-t-il&nbsp;?</p>
+  <p class="question">On change le réglage&nbsp;: l'alarme donne moins de fausses alertes. Quel est l'inconvénient&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Moins de fausses alertes, mais plus d'oublis. Un test statistique a le même défaut."><span>elle risque davantage de manquer un vrai feu</span></button>
-    <button type="button" data-v="non" data-r="Une alarme moins sensible détecte aussi moins bien."><span>elle se trompe moins dans tous les cas</span></button>
-    <button type="button" data-v="non" data-r="La sensibilité agit sur les deux erreurs."><span>rien d'autre ne change</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Il y a moins de fausses alertes, mais plus de feux que l'alarme ne voit pas. C'est pareil avec un test statistique."><span>elle risque plus de ne pas sonner pendant un vrai feu</span></button>
+    <button type="button" data-v="non" data-r="Non. Si l'alarme sonne moins souvent, elle peut aussi ne pas sonner pendant un vrai feu."><span>aucun&nbsp;: elle fait moins d'erreurs dans tous les cas</span></button>
+    <button type="button" data-v="non" data-r="Si. Quand on change le réglage, on change les deux erreurs."><span>aucun&nbsp;: l'autre erreur ne change pas</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,7 +448,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
 <h2>Deux courbes, deux risques</h2>
-<p>Une direction teste <span class="m">H_0:p\leq0{,}60</span> contre <span class="m">H_1:p&gt;0{,}60\text{.}</span> À gauche, la courbe si <span class="m">p=0{,}60\text{.}</span> À droite, la courbe si la vraie proportion est 0,66.</p>
+<p>Une entreprise veut savoir si plus de 60&nbsp;% de ses clients sont satisfaits. Elle teste <span class="m">H_0:p\leq0{,}60</span> contre <span class="m">H_1:p&gt;0{,}60\text{.}</span> La courbe de gauche montre les résultats possibles si <span class="m">p=0{,}60\text{.}</span> La courbe de droite montre les résultats possibles si la vraie proportion est 0,66.</p>
 <div class="scene">
 <div class="puces" id="p-al"><button type="button"><span class="m">\alpha=10</span>&nbsp;%</button><button type="button"><span class="m">\alpha=5</span>&nbsp;%</button><button type="button"><span class="m">\alpha=1</span>&nbsp;%</button></div>
 <svg class="graphe" id="g-ab" role="img" aria-label="Risques alpha et bêta"></svg>
@@ -456,56 +456,56 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="curseur"><label for="r-ab">Taille <span class="m">n</span></label><input id="r-ab" type="range" min="50" max="800" step="50" value="200"><b id="v-r-ab"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Comment réduire les deux risques à la fois&nbsp;?</p>
+  <p class="question">Comment diminuer les deux risques en même temps&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les deux courbes s'écartent."><span>interroger plus de personnes</span></button>
-    <button type="button" data-v="non" data-r="La zone rouge diminue, mais la zone jaune augmente."><span>diminuer <span class="m">\alpha</span></span></button>
-    <button type="button" data-v="non" data-r="C'est l'inverse&nbsp;: plus de fausses alertes, moins d'oublis."><span>augmenter <span class="m">\alpha</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec plus de personnes, les deux courbes sont plus loin l'une de l'autre&nbsp;: on les distingue mieux."><span>interroger plus de personnes</span></button>
+    <button type="button" data-v="non" data-r="Le risque de fausse alerte (zone rouge) diminue, mais le risque d'oubli (zone jaune) augmente."><span>diminuer <span class="m">\alpha</span></span></button>
+    <button type="button" data-v="non" data-r="Le risque d'oubli diminue, mais le risque de fausse alerte augmente."><span>augmenter <span class="m">\alpha</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Erreur de type I</strong>&nbsp;: rejeter <span class="m">H_0</span> alors qu'elle est vraie. Risque limité par le seuil <span class="m">\alpha\text{.}</span></p>
-<p><strong>Erreur de type II</strong>&nbsp;: ne pas rejeter <span class="m">H_0</span> alors qu'elle est fausse. Risque <span class="m">\beta\text{.}</span></p>
-<p><strong>Puissance</strong>&nbsp;: <span class="m">1-\beta\text{,}</span> la probabilité de détecter un écart qui existe.</p>
+<p><strong>Erreur de type I</strong>&nbsp;: rejeter <span class="m">H_0</span> alors qu'elle est vraie. C'est une fausse alerte. Le risque de faire cette erreur est au maximum <span class="m">\alpha\text{,}</span> le seuil du test.</p>
+<p><strong>Erreur de type II</strong>&nbsp;: ne pas rejeter <span class="m">H_0</span> alors qu'elle est fausse. C'est un oubli. Le risque de faire cette erreur est <span class="m">\beta\text{.}</span></p>
+<p><strong>Puissance</strong>&nbsp;: <span class="m">1-\beta\text{,}</span> la probabilité de voir un écart quand il existe vraiment.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="1 (questions 4 et 5) et 4 (question 3)">
 <div class="num">3 · La méthode</div>
-<h2>Décrire une erreur avec des mots</h2>
+<h2>Expliquer une erreur avec des mots</h2>
 <div class="encadre">
 <ol>
-<li>Écrire <span class="m">H_0</span> et <span class="m">H_1</span> en français.</li>
-<li>Type I&nbsp;: on conclut <span class="m">H_1</span> alors que <span class="m">H_0</span> est vraie.</li>
-<li>Type II&nbsp;: on ne détecte pas <span class="m">H_1</span> alors qu'elle est vraie.</li>
-<li>Dire quelle est la conséquence concrète.</li>
+<li>Écrire <span class="m">H_0</span> et <span class="m">H_1</span> avec des mots.</li>
+<li>Pour le type I, écrire&nbsp;: «&nbsp;on conclut <span class="m">H_1\text{,}</span> mais en réalité <span class="m">H_0</span> est vraie&nbsp;».</li>
+<li>Pour le type II, écrire&nbsp;: «&nbsp;on ne conclut pas <span class="m">H_1\text{,}</span> mais en réalité <span class="m">H_1</span> est vraie&nbsp;».</li>
+<li>Dire ce qui se passe à cause de cette erreur.</li>
 </ol>
 </div>
 <div class="table-defile"><table class="loi"><thead><tr><th>Décision</th><th><span class="m">H_0</span> est vraie</th><th><span class="m">H_0</span> est fausse</th></tr></thead><tbody><tr><th>Rejeter <span class="m">H_0</span></th><td>erreur de type I</td><td>bonne décision</td></tr><tr><th>Ne pas rejeter <span class="m">H_0</span></th><td>bonne décision</td><td>erreur de type II</td></tr></tbody></table></div>
 <h3>Exemple 1 · Un nouveau fournisseur (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une entreprise a 6&nbsp;% de pièces défectueuses. Elle teste un nouveau fournisseur&nbsp;: <span class="m">H_0:p\geq0{,}06</span> contre <span class="m">H_1:p&lt;0{,}06\text{.}</span></p>
+<p>Une entreprise achète des pièces. Avec son fournisseur actuel, 6&nbsp;% des pièces ont un défaut. Elle veut savoir si un nouveau fournisseur est meilleur. Elle teste <span class="m">H_0:p\geq0{,}06</span> contre <span class="m">H_1:p&lt;0{,}06\text{.}</span></p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que serait une erreur de type I&nbsp;?</p>
+  <p class="question">Ici, quelle est l'erreur de type I&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. On changerait de fournisseur pour rien."><span>conclure que le nouveau fournisseur est meilleur alors qu'il ne l'est pas</span></button>
-    <button type="button" data-v="non" data-r="C'est l'erreur de type II."><span>ne pas voir qu'il est meilleur</span></button>
-    <button type="button" data-v="non" data-r="Une erreur de type I vient du hasard du tirage, pas d'une faute de calcul."><span>se tromper dans le calcul de <span class="m">\hat p</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. L'entreprise change de fournisseur pour rien."><span>dire que le nouveau fournisseur est meilleur, mais c'est faux</span></button>
+    <button type="button" data-v="non" data-r="C'est l'erreur de type II."><span>ne pas voir que le nouveau fournisseur est meilleur</span></button>
+    <button type="button" data-v="non" data-r="Une erreur de type I est due au hasard de l'échantillon, pas à une faute de calcul."><span>se tromper dans le calcul de <span class="m">\hat p</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Le seuil est <span class="m">\alpha=5</span>&nbsp;%. Que signifie-t-il&nbsp;?</p>
+  <p class="question">Le seuil est <span class="m">\alpha=5</span>&nbsp;%. Que veut dire ce seuil&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: c'est un risque calculé quand $H_0$ est vraie."><span>si le fournisseur n'est pas meilleur, on se trompe au plus 5 fois sur 100</span></button>
-    <button type="button" data-v="non" data-r="$H_0$ est vraie ou fausse. Le seuil décrit la méthode, pas l'hypothèse."><span>il y a 5&nbsp;% de chances que <span class="m">H_0</span> soit vraie</span></button>
-    <button type="button" data-v="non" data-r="Le seuil ne porte pas sur les pièces."><span>5&nbsp;% des pièces sont défectueuses</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: c'est le risque de fausse alerte, calculé quand $H_0$ est vraie."><span>si le fournisseur n'est pas meilleur, on se trompe au maximum 5 fois sur 100</span></button>
+    <button type="button" data-v="non" data-r="$H_0$ est vraie ou fausse, ce n'est pas une question de chance. Le seuil est le risque d'erreur de la méthode quand $H_0$ est vraie."><span>il y a 5&nbsp;% de chances que <span class="m">H_0</span> soit vraie</span></button>
+    <button type="button" data-v="non" data-r="Le seuil ne parle pas des pièces. C'est un risque d'erreur du test."><span>5&nbsp;% des pièces ont un défaut</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -515,30 +515,30 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h3>Exemple 2 · Le choix du seuil (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un test sert à décider d'arrêter une ligne de production. L'arrêt coûte très cher. <span class="m">H_0</span>&nbsp;: la ligne fonctionne bien.</p>
+<p>Dans une usine, on contrôle une machine. On fait un test avec <span class="m">H_0</span>&nbsp;: «&nbsp;la machine fonctionne bien&nbsp;». Si on rejette <span class="m">H_0\text{,}</span> on arrête la machine. Arrêter la machine coûte très cher.</p>
 <div class="qcm">
-  <p class="question">Quelle erreur veut-on surtout éviter&nbsp;?</p>
+  <p class="question">Quelle erreur coûte très cher ici&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span>la type I&nbsp;: arrêter une ligne qui fonctionne bien</span></button>
-    <button type="button" data-v="non" data-r="Elle existe aussi, mais l'énoncé insiste sur le coût de l'arrêt."><span>la type II&nbsp;: ne pas arrêter une ligne en panne</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on arrête la machine pour rien."><span>l'erreur de type I&nbsp;: arrêter une machine qui fonctionne bien</span></button>
+    <button type="button" data-v="non" data-r="Cette erreur existe aussi. Mais l'énoncé dit que c'est l'arrêt qui coûte très cher."><span>l'erreur de type II&nbsp;: ne pas arrêter une machine qui fonctionne mal</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quel seuil choisir&nbsp;?</p>
+  <p class="question">Pour éviter cette erreur, quel seuil faut-il choisir&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: on rejette $H_0$ plus difficilement."><span>1&nbsp;% plutôt que 5&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="On aurait plus de fausses alertes."><span>10&nbsp;% plutôt que 5&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="Le seuil fixe la fréquence des fausses alertes."><span>cela n'a pas d'effet</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: avec 1&nbsp;%, on rejette $H_0$ moins souvent. Il y a donc moins de fausses alertes."><span>1&nbsp;% plutôt que 5&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="Avec 10&nbsp;%, il y a plus de fausses alertes."><span>10&nbsp;% plutôt que 5&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="Si, le seuil est important&nbsp;: il donne le risque de fausse alerte."><span>n'importe lequel, le seuil ne change rien</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="2" data-ok="Exact&nbsp;: $200\times0{,}01=2\text{.}$" data-non="Multipliez le nombre de contrôles par le seuil." data-aide="1&nbsp;% de 200.">
-  <p class="question">Sur 200 contrôles d'une ligne qui fonctionne bien, au seuil de 1&nbsp;%, combien de fausses alertes attend-on au plus&nbsp;?</p>
+<div class="saisie" data-reponse="2" data-ok="Exact&nbsp;: $200\times0{,}01=2\text{.}$" data-non="Multipliez le nombre de contrôles par le seuil." data-aide="Calculez 1&nbsp;% de 200.">
+  <p class="question">La machine fonctionne bien. On fait 200 contrôles au seuil de 1&nbsp;%. En moyenne, combien y a-t-il de fausses alertes, au maximum&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -554,23 +554,23 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="copies">
 <div class="copie">
   <div class="titre">Copie A · On ne rejette pas <span class="m">H_0</span> au seuil de 5&nbsp;%</div>
-  <button type="button" class="ligne" data-r="Juste.">Les données ne suffisent pas à montrer <span class="m">H_1</span></button>
-  <button type="button" class="ligne" data-faux="Ne pas rejeter n'est pas prouver. L'échantillon est peut-être trop petit pour détecter l'écart."><span class="m">H_0</span> est donc vraie</button>
-  <button type="button" class="ligne" data-r="Juste.">On a pu commettre une erreur de type II</button>
+  <button type="button" class="ligne" data-r="Juste.">Les données ne suffisent pas pour montrer <span class="m">H_1</span></button>
+  <button type="button" class="ligne" data-faux="On ne rejette pas $H_0\text{,}$ mais cela ne prouve pas que $H_0$ est vraie. L'échantillon est peut-être trop petit pour voir l'écart.">Donc <span class="m">H_0</span> est vraie</button>
+  <button type="button" class="ligne" data-r="Juste.">On a peut-être fait une erreur de type II</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · On rejette <span class="m">H_0</span> au seuil de 5&nbsp;%</div>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">H_1</span> est retenue</button>
-  <button type="button" class="ligne" data-r="Juste.">On a pu commettre une erreur de type I</button>
-  <button type="button" class="ligne" data-faux="Le seuil décrit la fréquence des erreurs quand $H_0$ est vraie. Ce n'est pas la probabilité d'une hypothèse.">Il y a 95&nbsp;% de chances que <span class="m">H_1</span> soit vraie</button>
+  <button type="button" class="ligne" data-r="Juste.">On conclut <span class="m">H_1</span></button>
+  <button type="button" class="ligne" data-r="Juste.">On a peut-être fait une erreur de type I</button>
+  <button type="button" class="ligne" data-faux="Le seuil est le risque d'erreur quand $H_0$ est vraie. Il ne donne pas la probabilité qu'une hypothèse soit vraie.">Il y a 95&nbsp;% de chances que <span class="m">H_1</span> soit vraie</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie C · On passe de <span class="m">\alpha=5</span>&nbsp;% à <span class="m">\alpha=1</span>&nbsp;%, avec les mêmes données</div>
-  <button type="button" class="ligne" data-r="Juste.">Le rejet devient plus difficile</button>
-  <button type="button" class="ligne" data-r="Juste.">Le risque de type I diminue</button>
-  <button type="button" class="ligne" data-faux="Elle diminue&nbsp;: on détecte moins facilement un vrai écart.">La puissance augmente</button>
+  <button type="button" class="ligne" data-r="Juste.">On rejette <span class="m">H_0</span> plus difficilement</button>
+  <button type="button" class="ligne" data-r="Juste.">Le risque d'erreur de type I diminue</button>
+  <button type="button" class="ligne" data-faux="La puissance diminue&nbsp;: on voit moins facilement un écart qui existe vraiment.">La puissance augmente</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -579,7 +579,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="1 (question 4)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une situation, une décision, la réalité. Quelle erreur a-t-on commise&nbsp;?</p>
+<p>On donne la décision du test et la réalité. Est-ce une bonne décision ou une erreur&nbsp;? Si c'est une erreur, est-elle de type I ou de type II&nbsp;?</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -588,11 +588,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Type I&nbsp;: fausse alerte. On rejette <span class="m">H_0</span> alors qu'elle est vraie.</li>
-<li>Type II&nbsp;: oubli. On ne rejette pas <span class="m">H_0</span> alors qu'elle est fausse.</li>
-<li><span class="m">\alpha</span> limite le risque de type I. Ce n'est pas la probabilité que <span class="m">H_0</span> soit vraie.</li>
-<li>Baisser <span class="m">\alpha</span> augmente <span class="m">\beta\text{.}</span> Seul un échantillon plus grand réduit les deux.</li>
-<li>Ne pas rejeter <span class="m">H_0</span> ne la prouve pas.</li>
+<li>L'erreur de type I est une fausse alerte. On rejette <span class="m">H_0</span> alors qu'elle est vraie.</li>
+<li>L'erreur de type II est un oubli. On ne rejette pas <span class="m">H_0</span> alors qu'elle est fausse.</li>
+<li><span class="m">\alpha</span> est le risque maximum d'erreur de type I. Ce n'est pas la probabilité que <span class="m">H_0</span> soit vraie.</li>
+<li>Quand on diminue <span class="m">\alpha\text{,}</span> <span class="m">\beta</span> augmente. Pour diminuer les deux risques, il faut un échantillon plus grand.</li>
+<li>Si on ne rejette pas <span class="m">H_0\text{,}</span> on n'a pas prouvé que <span class="m">H_0</span> est vraie.</li>
 </ol>
 </div>
 <div class="suite">
@@ -733,7 +733,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -802,7 +802,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -887,7 +887,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1040,7 +1040,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1085,12 +1085,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1459,9 +1459,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1592,10 +1592,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2032,8 +2032,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2125,38 +2125,38 @@ const PAGE = "st3n2";
     const c = zq(1 - AL[k]), d = .06 / Math.sqrt(.24 / n), g = x => phiD(x - d), b = Phi(c - d), R = repere($("#g-ab"), {xmin: -3.5, xmax: 7.5, ymin: 0, ymax: .46, hauteur: 250, margeG: 14}); R.axes();
     R.entre(phiD, () => 0, c, 7.5, {couleur: "var(--pg)", opacite: .6}); R.entre(g, () => 0, -3.5, c, {couleur: "var(--inc)", opacite: .4}); R.courbe(phiD); R.courbe(g, {couleur: "var(--texte)", tirets: "7 4"});
     R.segment(c, 0, c, .43, {couleur: "var(--texte)", epaisseur: 2, tirets: "none"}); R.texte(c, .43, "rejet →", {dx: 5, dy: 4}); R.texte(-1.15, .27, "p = 0,60", {ancre: "end", couleur: "var(--op)"}); R.texte(d + 1.15, .27, "p = 0,66");
-    $("#m-ab").innerHTML = avecTypo(`${n} personnes. Fausse alerte (zone rouge) : ${fr(AL[k] * 100)} %. Oubli (zone jaune) : $\\beta\\approx${p4(b * 100, 0)}$ %. On détecte l'écart environ ${fr(Math.round((1 - b) * 100))} fois sur 100.`);
+    $("#m-ab").innerHTML = avecTypo(`On interroge ${n} personnes. Le risque de fausse alerte (zone rouge) est ${fr(AL[k] * 100)} %. Le risque d'oubli (zone jaune) est $\\beta\\approx${p4(b * 100, 0)}$ %. Donc on voit l'écart environ ${fr(Math.round((1 - b) * 100))} fois sur 100.`);
   });
 })();
 
 /* ================= Générateur ================= */
 const ERR = [
   ["Une banque teste si plus de 20 % de ses clients utilisent le virement instantané.", "plus de 20 % des clients l'utilisent", "20 % des clients ou moins l'utilisent"],
-  ["Un atelier teste si le temps moyen de montage est inférieur à 15 minutes.", "le temps moyen est inférieur à 15 minutes", "le temps moyen est d'au moins 15 minutes"],
-  ["Une usine teste si la masse moyenne des sacs diffère de 25 kg.", "la masse moyenne n'est pas de 25 kg", "la masse moyenne est de 25 kg"],
-  ["Un site teste si sa nouvelle page fait dépasser 5 % d'inscriptions.", "le taux d'inscription dépasse 5 %", "le taux d'inscription ne dépasse pas 5 %"],
+  ["Un atelier teste si le temps moyen de montage est inférieur à 15 minutes.", "le temps moyen est inférieur à 15 minutes", "le temps moyen est de 15 minutes ou plus"],
+  ["Une usine teste si le poids moyen des sacs est différent de 25 kg.", "le poids moyen n'est pas de 25 kg", "le poids moyen est de 25 kg"],
+  ["Un site a une nouvelle page. Il teste si plus de 5 % des visiteurs s'inscrivent.", "plus de 5 % des visiteurs s'inscrivent", "5 % des visiteurs ou moins s'inscrivent"],
   ["Un restaurant teste si moins de 10 % des réservations sont annulées.", "moins de 10 % des réservations sont annulées", "au moins 10 % des réservations sont annulées"]];
 const ISSUE = (rej, vraie) => rej ? (vraie ? "erreur de type I" : "bonne décision") : (vraie ? "bonne décision" : "erreur de type II");
 function tirerErr() {
   const [q, h1, h0] = choisir(ERR), rej = Math.random() < .5, vraie = Math.random() < .5, I = ISSUE(rej, vraie);
-  return {consigne: `${q} Le test ${rej ? "conduit à rejeter" : "ne conduit pas à rejeter"} $H_0$. Plus tard, on apprend la vérité : ${vraie ? h0 : h1}.`, empile: true, depart: rej ? "\\text{Rejet de }H_0" : "\\text{Non-rejet de }H_0", brut: {val: 1, calc: ISSUE(rej, vraie) === ({"11": "erreur de type I", "10": "bonne décision", "01": "bonne décision", "00": "erreur de type II"})[`${+rej}${+vraie}`] ? 1 : 0, texte: true},
-    etapes: [pas("que dit $H_0$ ?", [h0, "Oui."], "$H_1$ est ce que l'on veut montrer. $H_0$ est le contraire.", [[h1, "C'est ce que l'on veut montrer : c'est $H_1$."], ["le test est faux", "$H_0$ parle de la population."]], "H_0\\text{ : le contraire de }H_1", "\\text{Hypothèse}"),
-      pas("dans la réalité, $H_0$ est-elle vraie ?", [vraie ? "oui, $H_0$ est vraie" : "non, $H_0$ est fausse", "Oui."], "Comparez la vérité à la phrase de $H_0$.", [[vraie ? "non, $H_0$ est fausse" : "oui, $H_0$ est vraie", "Relisez la vérité et comparez-la à $H_0$."], ["on ne peut pas le savoir", "Ici, l'énoncé donne la vérité."]], vraie ? "H_0\\text{ est vraie}" : "H_0\\text{ est fausse}", "\\text{Réalité}"),
-      pas("le test a-t-il conclu à $H_1$ ?", [rej ? "oui, il a rejeté $H_0$" : "non, il n'a pas rejeté $H_0$", "Oui."], "Relisez la décision.", [[rej ? "non, il n'a pas rejeté $H_0$" : "oui, il a rejeté $H_0$", "Relisez la décision."], ["il a prouvé $H_0$", "Un test ne prouve jamais $H_0$."]], rej ? "\\text{On a conclu à }H_1" : "\\text{On n'a pas conclu à }H_1", "\\text{Décision}")],
-    final: {question: "Quel est le bilan ?", options: ["erreur de type I", "erreur de type II", "bonne décision"].map(t => ({choix: t, v: t === I ? "ok" : "non", r: t === I ? "Oui." : "Croisez la décision et la réalité dans le tableau."}))}, verif: vraie ? (rej ? "C'est une fausse alerte." : "On n'a pas crié au loup.") : rej ? "L'écart existait et il a été détecté." : "L'écart existait et il est passé inaperçu."};
+  return {consigne: `${q} Après le test, ${rej ? "on rejette" : "on ne rejette pas"} $H_0$. Plus tard, on apprend la vérité : ${vraie ? h0 : h1}.`, empile: true, depart: rej ? "\\text{Rejet de }H_0" : "\\text{Non-rejet de }H_0", brut: {val: 1, calc: ISSUE(rej, vraie) === ({"11": "erreur de type I", "10": "bonne décision", "01": "bonne décision", "00": "erreur de type II"})[`${+rej}${+vraie}`] ? 1 : 0, texte: true},
+    etapes: [pas("que dit $H_0$ ?", [h0, "Oui."], "$H_1$ est ce qu'on veut montrer. $H_0$ est le contraire.", [[h1, "C'est ce qu'on veut montrer : c'est $H_1$, pas $H_0$."], ["le test est faux", "$H_0$ parle de la population, pas du test."]], "H_0\\text{ : le contraire de }H_1", "\\text{Hypothèse}"),
+      pas("dans la réalité, $H_0$ est-elle vraie ?", [vraie ? "oui, $H_0$ est vraie" : "non, $H_0$ est fausse", "Oui."], "Relisez la dernière phrase de l'énoncé. Est-ce que c'est la même phrase que $H_0$ ?", [[vraie ? "non, $H_0$ est fausse" : "oui, $H_0$ est vraie", "Relisez la vérité à la fin de l'énoncé et comparez-la à $H_0$."], ["on ne peut pas le savoir", "Ici, l'énoncé donne la vérité."]], vraie ? "H_0\\text{ est vraie}" : "H_0\\text{ est fausse}", "\\text{Réalité}"),
+      pas("après le test, a-t-on conclu $H_1$ ?", [rej ? "oui, on a rejeté $H_0$" : "non, on n'a pas rejeté $H_0$", "Oui."], "Relisez la décision dans l'énoncé.", [[rej ? "non, on n'a pas rejeté $H_0$" : "oui, on a rejeté $H_0$", "Relisez la décision dans l'énoncé."], ["on a prouvé que $H_0$ est vraie", "Un test ne prouve jamais que $H_0$ est vraie."]], rej ? "\\text{On a conclu à }H_1" : "\\text{On n'a pas conclu à }H_1", "\\text{Décision}")],
+    final: {question: "Est-ce une bonne décision ou une erreur ?", options: ["erreur de type I", "erreur de type II", "bonne décision"].map(t => ({choix: t, v: t === I ? "ok" : "non", r: t === I ? "Oui." : "Regardez le tableau de la partie 3 : trouvez la ligne de la décision et la colonne de la réalité."}))}, verif: vraie ? (rej ? "C'est une fausse alerte." : "On n'a pas donné de fausse alerte.") : rej ? "$H_1$ est vraie, et le test l'a vu." : "$H_1$ est vraie, mais le test ne l'a pas vu : c'est un oubli."};
 }
 guide(tirerErr, "les exercices 1 et 4 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const [q, h1, h0] = choisir(ERR); return qTexte(`${q} Que serait une erreur de type I ?`, `conclure que ${h1}, alors que ce n'est pas le cas`, [[`ne pas voir que ${h1}`, "C'est l'erreur de type II."], [`conclure que ${h1}, et c'est bien le cas`, "C'est une bonne décision."], ["mal calculer la statistique", "L'erreur vient du hasard du tirage, pas d'une faute de calcul."]], "<p>Type I : on rejette $H_0$ alors qu'elle est vraie.</p>"); },
-  () => { const [q, h1, h0] = choisir(ERR); return qTexte(`${q} Que serait une erreur de type II ?`, `ne pas détecter que ${h1}, alors que c'est le cas`, [[`conclure que ${h1}, alors que ce n'est pas le cas`, "C'est l'erreur de type I."], [`ne pas rejeter $H_0$ alors qu${/^[aeiouéè]/.test(h0) ? "'" : "e "}${h0}`, "C'est une bonne décision."], ["choisir un mauvais seuil", "Le seuil est un choix, pas une erreur de décision."]], "<p>Type II : on ne rejette pas $H_0$ alors qu'elle est fausse.</p>"); },
-  () => { const N = 100 * alea(2, 10), a = choisir([1, 5, 10]), v = N * a / 100; return qNum({enonce: `On réalise ${fr(N)} tests au seuil de ${a} %, tous dans des cas où $H_0$ est vraie. Combien de fausses alertes attend-on environ ?`, juste: v, calcul: N - N * (1 - a / 100), faux: [[N - v, "C'est le nombre de bonnes décisions."], [a, "C'est le nombre attendu pour 100 tests."], [0, "Même une bonne méthode se trompe parfois."]], corr: `<p>$${nt(N)}\\times${p4(a / 100)}=${nt(v)}$.</p>`}); },
-  () => qTexte("Que signifie « seuil de 5 % » ?", "si $H_0$ est vraie, on la rejette à tort dans 5 % des cas au plus", [["$H_0$ a 5 % de chances d'être vraie", "Le seuil décrit la méthode, pas l'hypothèse."], ["$H_1$ a 95 % de chances d'être vraie", "Le seuil ne donne pas la probabilité d'une hypothèse."], ["5 % des données sont fausses", "Le seuil ne porte pas sur les données."]], "<p>$\\alpha$ est le risque de fausse alerte.</p>"),
-  () => { const [a, b] = choisir([[5, 1], [10, 5], [10, 1]]); return qTexte(`On passe d'un seuil de ${a} % à un seuil de ${b} %, sans changer l'échantillon. Que devient $\\beta$ ?`, "il augmente", [["il diminue", "On rejette moins souvent : on détecte aussi moins bien."], ["il ne change pas", "Les deux risques sont liés."], [`il devient égal à ${100 - b} %`, "$\\beta$ dépend aussi de la vraie valeur et de l'effectif."]], "<p>Un rejet plus difficile donne moins de fausses alertes et plus d'oublis.</p>", () => Phi(zq(1 - b / 100) - 1.7) > Phi(zq(1 - a / 100) - 1.7) ? [] : ["sens faux"]); },
-  () => { const b = 5 * alea(2, 12); return qNum({enonce: `Dans une situation donnée, $\\beta=${b}$ %. Quelle est la puissance du test ?`, juste: 100 - b, calcul: (1 - b / 100) * 100, unite: " %", faux: [[b, "C'est le risque d'oubli."], [95, "C'est $1-\\alpha$ au seuil de 5 %."], [b / 2, "La puissance est $1-\\beta$."]], corr: `<p>Puissance : $1-\\beta=${100 - b}$ %. C'est la probabilité de détecter l'écart.</p>`}); },
-  () => { const n = choisir([20, 30, 40]); return qTexte(`Sur ${n} clients seulement, un test ne rejette pas $H_0$. Que peut-on dire ?`, "l'échantillon est peut-être trop petit pour détecter un écart", [["$H_0$ est prouvée", "Ne pas rejeter n'est pas prouver."], ["$H_1$ est fausse", "On n'a pas réussi à la mettre en évidence, c'est différent."], ["on a commis une erreur de type I", "Une erreur de type I suppose un rejet."]], "<p>Avec peu de données, la puissance est faible.</p>"); },
-  () => { const [t, r] = choisir([["Une fausse alerte coûte très cher.", 1], ["Manquer un vrai problème serait grave, une fausse alerte ne coûte presque rien.", 10]]); return qTexte(`${t} Entre 1 % et 10 %, quel seuil faut-il préférer ?`, `${r} %`, [[`${11 - r} %`, r === 1 ? "Un seuil élevé donne plus de fausses alertes." : "Un seuil faible donne plus d'oublis."], ["peu importe", "Le seuil change la fréquence des deux erreurs."]], "<p>Un seuil faible évite les fausses alertes. Un seuil élevé évite les oublis.</p>"); },
+  () => { const [q, h1, h0] = choisir(ERR); return qTexte(`${q} Ici, quelle est l'erreur de type I ?`, `conclure que ${h1}, mais c'est faux`, [[`ne pas voir que ${h1}`, "C'est l'erreur de type II."], [`conclure que ${h1}, et c'est vrai`, "C'est une bonne décision."], ["mal calculer la statistique", "L'erreur est due au hasard de l'échantillon, pas à une faute de calcul."]], "<p>Dans une erreur de type I, on rejette $H_0$ alors qu'elle est vraie.</p>"); },
+  () => { const [q, h1, h0] = choisir(ERR); return qTexte(`${q} Ici, quelle est l'erreur de type II ?`, `ne pas conclure que ${h1}, mais en réalité c'est vrai`, [[`conclure que ${h1}, mais en réalité c'est faux`, "C'est l'erreur de type I."], [`ne pas rejeter $H_0$ alors qu${/^[aeiouéè]/.test(h0) ? "'" : "e "}${h0}`, "C'est une bonne décision."], ["choisir un mauvais seuil", "On choisit le seuil avant le test. Ce n'est pas une erreur de type II."]], "<p>Dans une erreur de type II, on ne rejette pas $H_0$ alors qu'elle est fausse.</p>"); },
+  () => { const N = 100 * alea(2, 10), a = choisir([1, 5, 10]), v = N * a / 100; return qNum({enonce: `On fait ${fr(N)} tests au seuil de ${a} %. Dans tous ces tests, $H_0$ est vraie. Environ combien de fausses alertes va-t-on avoir ?`, juste: v, calcul: N - N * (1 - a / 100), faux: [[N - v, "C'est le nombre de bonnes décisions."], [a, "C'est le nombre de fausses alertes pour 100 tests."], [0, "Même avec une bonne méthode, il y a parfois des erreurs."]], corr: `<p>$${nt(N)}\\times${p4(a / 100)}=${nt(v)}$.</p>`}); },
+  () => qTexte("Que veut dire « seuil de 5 % » ?", "si $H_0$ est vraie, on la rejette dans 5 % des cas au maximum", [["$H_0$ a 5 % de chances d'être vraie", "Le seuil est un risque d'erreur. Il ne donne pas la probabilité que $H_0$ soit vraie."], ["$H_1$ a 95 % de chances d'être vraie", "Le seuil ne donne pas la probabilité qu'une hypothèse soit vraie."], ["5 % des données sont fausses", "Le seuil ne parle pas des données. C'est un risque d'erreur du test."]], "<p>Le seuil $\\alpha$ est le risque maximum de fausse alerte.</p>"),
+  () => { const [a, b] = choisir([[5, 1], [10, 5], [10, 1]]); return qTexte(`On garde le même échantillon. Le seuil était ${a} %, on choisit maintenant ${b} %. Que devient $\\beta$, le risque d'oubli ?`, "il augmente", [["il diminue", "C'est le contraire : on rejette $H_0$ moins souvent, donc on oublie plus souvent un vrai écart."], ["il ne change pas", "Si, il change : quand on change $\\alpha$, on change aussi $\\beta$."], [`il devient égal à ${100 - b} %`, "On ne calcule pas $\\beta$ avec 100 % moins le seuil. Il dépend aussi de la vraie valeur et de la taille de l'échantillon."]], "<p>Avec un seuil plus petit, on rejette $H_0$ moins souvent. Il y a donc moins de fausses alertes, mais plus d'oublis.</p>", () => Phi(zq(1 - b / 100) - 1.7) > Phi(zq(1 - a / 100) - 1.7) ? [] : ["sens faux"]); },
+  () => { const b = 5 * alea(2, 12); return qNum({enonce: `Pour un test, le risque d'oublier un vrai écart est $\\beta=${b}$ %. Quelle est la puissance du test ?`, juste: 100 - b, calcul: (1 - b / 100) * 100, unite: " %", faux: [[b, "C'est le risque d'oubli."], [95, "C'est $1-\\alpha$ au seuil de 5 %. La puissance se calcule avec $\\beta$."], [b / 2, "Il ne faut pas diviser par 2. La puissance est $1-\\beta$."]], corr: `<p>La puissance est $1-\\beta=${100 - b}$ %. C'est la probabilité de voir l'écart quand il existe.</p>`}); },
+  () => { const n = choisir([20, 30, 40]); return qTexte(`On interroge seulement ${n} clients. Après le test, on ne rejette pas $H_0$. Que peut-on dire ?`, "l'échantillon est peut-être trop petit pour voir un écart", [["on a prouvé que $H_0$ est vraie", "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."], ["on a prouvé que $H_1$ est fausse", "Les données ne suffisent pas pour montrer $H_1$. Cela ne prouve pas que $H_1$ est fausse."], ["on a fait une erreur de type I", "C'est impossible : dans une erreur de type I, on rejette $H_0$."]], "<p>Avec peu de données, la puissance est petite : on ne voit pas toujours un écart qui existe.</p>"); },
+  () => { const [t, r] = choisir([["Une fausse alerte coûte très cher.", 1], ["Il est très grave de ne pas voir un vrai problème. Une fausse alerte ne coûte presque rien.", 10]]); return qTexte(`${t} Entre 1 % et 10 %, quel seuil faut-il choisir ?`, `${r} %`, [[`${11 - r} %`, r === 1 ? "Avec un grand seuil, il y a plus de fausses alertes." : "Avec un petit seuil, il y a plus d'oublis."], ["n'importe lequel", "Non, le seuil change le risque des deux erreurs."]], "<p>Avec un petit seuil, il y a moins de fausses alertes. Avec un grand seuil, il y a moins d'oublis.</p>"); },
 ]);
 demarrerS();
 </script>

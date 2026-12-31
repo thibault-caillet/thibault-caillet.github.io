@@ -392,20 +392,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">BUT 1 GEA · Mathématiques financières · Semestre 1</div>
   <h1>Feuille 0&nbsp;: calculs et équations</h1>
-  <p class="chapeau">Les outils de calcul qui servent toute l'année. La plupart sont déjà expliqués dans les pages de maths de BUT 1&nbsp;: ce sommaire vous y conduit, exercice par exercice. Deux pages sont propres à la finance&nbsp;: isoler une variable, et lire une somme.</p>
+  <p class="chapeau">Cette feuille revoit les calculs dont vous aurez besoin toute l'année. Presque tous sont déjà expliqués dans les pages de maths de BUT 1. Pour chaque exercice, ce sommaire indique la page à ouvrir. Deux pages sont nouvelles&nbsp;: isoler une variable dans une formule, et lire une somme.</p>
 </div>
 
 <section class="bloc" id="mode">
   <h2>Mode d'emploi</h2>
   <div class="encadre">
     <ol>
-      <li>Commencez par les exercices de la feuille. Un calcul vous bloque&nbsp;? Ouvrez la page indiquée en face de l'exercice. Les deux pages marquées <strong>1</strong> et <strong>2</strong> sont à faire en entier.</li>
-      <li>Sur chaque page, faites les animations et les exemples <strong>avant</strong> les exercices. Gardez un brouillon et une calculatrice.</li>
-      <li>Entraînez-vous jusqu'à <strong>5 réussites d'affilée</strong> dans la partie «&nbsp;À vous&nbsp;».</li>
-      <li>Puis faites les exercices de la feuille, sur papier, avec la rédaction attendue. Chaque partie d'une page indique les exercices qui lui correspondent (pastille «&nbsp;ex.&nbsp;» en haut de l'écran).</li>
-      <li>Terminez chaque page par son <strong>QCM d'entraînement</strong> (8 questions, avec correction détaillée)&nbsp;: les valeurs changent à chaque fois, refaites-le autant que vous voulez.</li>
+      <li>Commencez par les exercices de la feuille. Si vous êtes bloqué par un calcul, ouvrez la page indiquée pour cet exercice. Faites en entier les deux pages qui portent les numéros <strong>1</strong> et <strong>2</strong>.</li>
+      <li>Sur chaque page, faites les animations et les exemples <strong>avant</strong> les exercices. Prenez un brouillon et une calculatrice.</li>
+      <li>Entraînez-vous jusqu'à avoir <strong>5 bonnes réponses de suite</strong> dans la partie «&nbsp;À vous&nbsp;».</li>
+      <li>Faites ensuite les exercices de la feuille de TD sur papier, en rédigeant vos réponses comme en contrôle. En haut de l'écran, la pastille «&nbsp;ex.&nbsp;» indique quels exercices faire.</li>
+      <li>Terminez chaque page par son <strong>QCM d'entraînement</strong> (8 questions, avec correction détaillée)&nbsp;: les nombres changent à chaque fois. Vous pouvez refaire le QCM autant de fois que vous voulez.</li>
     </ol>
-    <p class="doux" style="font-size:15px">Les liens ci-dessous fonctionnent si vous téléchargez les deux dossiers entiers du Drive, «&nbsp;Maths BUT1&nbsp;» et «&nbsp;Maths Finance&nbsp;», placés côte à côte.</p>
+    <p class="doux" style="font-size:15px">Les liens ci-dessous fonctionnent si vous téléchargez les deux dossiers entiers du Drive, «&nbsp;Maths BUT1&nbsp;» et «&nbsp;Maths Finance&nbsp;», et si vous les mettez au même endroit.</p>
   </div>
 </section>
 
@@ -539,7 +539,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -608,7 +608,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -693,7 +693,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -740,24 +740,24 @@ const PAGES = [{"id": "mf0-01-isoler-variable", "fichier": "01 - Isoler une vari
 const PARTIES = [
   ["Partie I · Consolider les calculs de base", [
     ["f1-01-priorites", "Priorités opératoires et signes", "exercice 1", "Ordre des opérations, signe moins devant une puissance ou une parenthèse."],
-    ["f1-03-puissances-fractions", "Puissances et fractions", "exercice 2", "Réduire au même dénominateur, multiplier, diviser des fractions."],
+    ["f1-03-puissances-fractions", "Puissances et fractions", "exercice 2", "Mettre des fractions au même dénominateur, les multiplier, les diviser."],
     ["f1-07-pourcentages-tva", "Pourcentages et réciproque : la TVA", "exercice 3", "Passer du pourcentage au décimal et au coefficient multiplicateur."],
-    ["f1-02-developper-factoriser", "Développer et factoriser", "exercice 4", "Distribuer, trouver un facteur commun, contrôler."]]],
+    ["f1-02-developper-factoriser", "Développer et factoriser", "exercice 4", "Distribuer, trouver un facteur commun, vérifier."]]],
   ["Partie II · Résoudre et isoler une variable", [
-    ["f1-08-resoudre-equation", "Résoudre une équation en appliquant une fonction", "exercice 5", "La même opération des deux côtés, dans l'ordre inverse de la construction."],
-    ["f1-04-domaine", "Domaine de définition", "exercice 6 (valeurs interdites)", "Repérer les valeurs qui annulent un dénominateur."],
-    ["mf0-01-isoler-variable", "Isoler une variable dans une formule", "exercices 6 (exemple 2), 7 et 8", "Même méthode, avec des lettres à la place des nombres ; inconnue au dénominateur."]]],
+    ["f1-08-resoudre-equation", "Résoudre une équation en appliquant une fonction", "exercice 5", "Faire la même opération des deux côtés, en commençant par enlever la dernière."],
+    ["f1-04-domaine", "Domaine de définition", "exercice 6 (valeurs interdites)", "Trouver les valeurs pour lesquelles le dénominateur est égal à zéro."],
+    ["mf0-01-isoler-variable", "Isoler une variable dans une formule", "exercices 6 (exemple 2), 7 et 8", "La même méthode, avec des lettres à la place des nombres. Que faire si l'inconnue est au dénominateur ?"]]],
   ["Partie III · Puissances et racines", [
     ["f1-03-puissances-fractions", "Puissances et fractions", "exercices 9, 10 et 12", "Règles sur les exposants, exposants négatifs, exposants fractionnaires (exemple 3)."],
-    ["f1-13a-taux-moyen", "Taux d'évolution moyen", "exercice 11", "Retrouver la base d'une puissance : prendre une racine, pas diviser."]]],
+    ["f1-13a-taux-moyen", "Taux d'évolution moyen", "exercice 11", "Pour enlever une puissance, on prend une racine, on ne divise pas."]]],
   ["Partie IV · Retrouver un exposant", [
     ["f1-10-exp-ln", "Exponentielle, logarithme et puissances", "exercices 13 et 14", "Le logarithme fait descendre l'exposant."],
-    ["mf1-04-seuils", "Seuils : atteindre, atteindre au moins, dépasser", "exercice 15", "Du réel au premier entier qui convient ; sens de l'inégalité."]]],
+    ["mf1-04-seuils", "Seuils : atteindre, atteindre au moins, dépasser", "exercice 15", "Trouver le premier nombre entier qui convient. Faire attention au sens de l'inégalité."]]],
   ["Partie V · Combiner les méthodes", [
-    ["mf0-01-isoler-variable", "Isoler une variable dans une formule", "exercices 16, 17 (questions 2 à 4) et 18", "Base ou exposant ? Dénominateur, fraction traitée comme un seul nombre."],
+    ["mf0-01-isoler-variable", "Isoler une variable dans une formule", "exercices 16, 17 (questions 2 à 4) et 18", "L'inconnue est dans la base, en exposant ou au dénominateur. Traiter une fraction comme un seul nombre."],
     ["mf0-02-sommes-sigma", "Lire et écrire une somme avec le symbole Σ", "exercice 17 (question 1)", "Exemple 5 : multiplier toute une somme, puis soustraire."]]],
   ["Partie VI · Lire et écrire des sommes", [
-    ["mf0-02-sommes-sigma", "Lire et écrire une somme avec le symbole Σ", "exercice 19", "Indice, bornes, nombre de termes, puissances décroissantes."]]],
+    ["mf0-02-sommes-sigma", "Lire et écrire une somme avec le symbole Σ", "exercice 19", "Indice, bornes, nombre de termes, puissances qui diminuent."]]],
 ];
 (() => {
   const zone = $("#parties"), P = window.ANIM_PAGES || {};

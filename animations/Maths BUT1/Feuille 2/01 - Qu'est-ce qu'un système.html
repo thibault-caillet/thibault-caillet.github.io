@@ -374,32 +374,32 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 1 · environ 8 minutes, plus les exercices et le QCM</div>
   <h1>Qu'est-ce qu'un système&nbsp;? Nombre de solutions</h1>
-  <p class="chapeau">Plusieurs équations, plusieurs inconnues, et une question&nbsp;: quelles valeurs vérifient <strong>toutes</strong> les équations à la fois&nbsp;? Avant de résoudre, on apprend à lire un système et à deviner combien de solutions il peut avoir.</p>
+  <p class="chapeau">Un système, ce sont plusieurs équations avec les mêmes inconnues. On cherche les valeurs qui vérifient <strong>toutes</strong> les équations à la fois. Avant de résoudre un système, on apprend à le lire et à prévoir combien de solutions il peut avoir.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="1">
   <div class="num">1 · La situation</div>
   <h2>Cartes et affiches</h2>
-  <p>Une boutique vend des cartes à 2&nbsp;€ et des affiches à 5&nbsp;€. Aujourd'hui, elle a vendu 14 articles pour 46&nbsp;€. Avec <span class="inc">x</span> cartes et <span class="inc">y</span> affiches&nbsp;:</p>
+  <p>Une boutique vend des cartes à 2&nbsp;€ et des affiches à 5&nbsp;€. Aujourd'hui, elle a vendu 14 articles en tout et elle a reçu 46&nbsp;€. On note <span class="inc">x</span> le nombre de cartes vendues et <span class="inc">y</span> le nombre d'affiches vendues&nbsp;:</p>
   <div class="md" data-sys="1,1,14;2,5,46" data-notes="\text{(nombre d'articles)}|\text{(recette)}" data-sol="8,6"></div>
   <div class="qcm">
     <p class="question">Lequel de ces couples est une solution du système&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="$6+8=14$ ✓ mais $2\times6+5\times8=52\neq46$ : une seule équation vérifiée ne suffit pas."><span class="m">(x,y)=(6,8)</span></button>
+      <button type="button" data-v="non" data-r="$6+8=14$ ✓ mais $2\times6+5\times8=52\neq46$ : il faut que les deux équations soient vérifiées, pas une seule."><span class="m">(x,y)=(6,8)</span></button>
       <button type="button" data-v="ok" data-r="Oui : $8+6=14$ et $2\times8+5\times6=16+30=46$. Les deux équations sont vérifiées."><span class="m">(x,y)=(8,6)</span></button>
       <button type="button" data-v="non" data-r="$10+4=14$ ✓ mais $20+20=40\neq46$."><span class="m">(x,y)=(10,4)</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
-  <div class="encadre cle"><p><strong>Une solution</strong> d'un système, c'est un jeu de valeurs (ici un couple) qui vérifie <strong>toutes</strong> les équations en même temps.</p></div>
+  <div class="encadre cle"><p><strong>Une solution</strong> d'un système, c'est une valeur pour chaque inconnue (ici, un couple). Ces valeurs doivent vérifier <strong>toutes</strong> les équations en même temps.</p></div>
 </section>
 
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="1">
   <div class="num">2 · L'idée</div>
   <h2>Deux équations, deux droites</h2>
-  <p>Avec deux inconnues, les solutions d'une équation forment une droite. Les solutions du système sont les points communs aux deux droites. Ici <span class="m">L_1 :\ x+y=4</span> est fixe&nbsp;; réglez <span class="m">L_2 :\ ax+y=c</span>.</p>
+  <p>Avec deux inconnues, chaque équation correspond à une droite. Les solutions du système sont les points communs aux deux droites. Ici, la droite <span class="m">L_1 :\ x+y=4</span> ne bouge pas. Changez <span class="m">a</span> et <span class="m">c</span> pour déplacer la droite <span class="m">L_2 :\ ax+y=c</span>.</p>
   <div class="scene">
     <div class="puces" id="d-cas"></div>
     <svg class="graphe" id="d-svg" role="img" aria-label="Deux droites, sécantes, parallèles ou confondues"></svg>
@@ -408,7 +408,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-d" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Trois cas seulement.</strong> Un système linéaire n'a <strong>aucune</strong> solution, ou bien il en a <strong>une seule</strong>, ou bien <strong>une infinité</strong>. Jamais exactement deux&nbsp;: dès que deux droites ont deux points communs, elles sont confondues.</p>
+    <p><strong>Il y a seulement trois cas.</strong> Un système linéaire a <strong>zéro</strong> solution, <strong>une seule</strong> solution ou <strong>une infinité</strong> de solutions. Il n'a jamais exactement deux solutions&nbsp;: si deux droites ont deux points communs, c'est la même droite (on dit qu'elles sont confondues).</p>
   </div>
 </section>
 
@@ -418,25 +418,26 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>Lire un système avant de le résoudre</h2>
   <div class="encadre">
     <ul>
-      <li>Compter les <strong>inconnues</strong>&nbsp;: toutes les lettres du système, même celles absentes d'une ligne (coefficient 0).</li>
+      <li>Compter les <strong>inconnues</strong>&nbsp;: toutes les lettres du système, même si une lettre n'est pas dans toutes les lignes (son coefficient est alors 0).</li>
       <li>Compter les <strong>équations</strong>&nbsp;: les lignes.</li>
-      <li>Autant d'équations que d'inconnues&nbsp;: le système est <strong>carré</strong>. Cela ne garantit pas une solution unique.</li>
-      <li>Repérer à l'œil une équation <strong>redondante</strong> (multiple d'une autre&nbsp;: elle n'apporte rien) ou <strong>contradictoire</strong> (mêmes coefficients, mais un second membre incompatible).</li>
+      <li>S'il y a autant d'équations que d'inconnues, le système est <strong>carré</strong>. Mais un système carré n'a pas toujours une seule solution.</li>
+      <li>Regarder si une équation est <strong>redondante</strong>&nbsp;: c'est une autre équation multipliée par un nombre, elle ne sert à rien.</li>
+        <li>Regarder si deux équations sont <strong>contradictoires</strong>&nbsp;: le membre de gauche est le même, mais pas le second membre.</li>
     </ul>
   </div>
   <div class="scene etapes">
     <div class="etape">
       <div class="md" data-sys="1,2,-1,3;1,-1,1,0"></div>
       <div class="qcm">
-        <p class="question">Combien d'inconnues, combien d'équations&nbsp;?</p>
+        <p class="question">Combien y a-t-il d'inconnues et d'équations&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : $x$, $y$ et $z$, dans deux équations. Système non carré."><span>3 inconnues, 2 équations</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $x$, $y$ et $z$, dans deux équations. Le système n'est pas carré."><span>3 inconnues, 2 équations</span></button>
           <button type="button" data-v="non" data-r="Il y a aussi $z$ : 3 inconnues."><span>2 inconnues, 2 équations</span></button>
           <button type="button" data-v="non" data-r="Il n'y a que deux lignes : 2 équations."><span>3 inconnues, 3 équations</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
-      <p class="glose">Moins d'équations que d'inconnues et pas de contradiction visible&nbsp;: on s'attend à une infinité de solutions. Le pivot de Gauss le confirmera (notion 6).</p>
+      <p class="glose">Il y a moins d'équations que d'inconnues, et les équations ne se contredisent pas. Il y a donc sûrement une infinité de solutions. On le vérifiera avec le pivot de Gauss (notion 6).</p>
     </div>
     <div class="etape">
       <div class="md" data-sys="1,-2,3;2,-4,6"></div>
@@ -444,8 +445,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
         <p class="question">Que remarquez-vous&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="non" data-r="Regardez les coefficients : $2$, $-4$, $6$ sont les doubles de $1$, $-2$, $3$."><span>Rien de particulier</span></button>
-          <button type="button" data-v="ok" data-r="Oui : $L_2=2L_1$, second membre compris. Elle n'apporte aucune information : c'est en fait une seule droite, une infinité de solutions."><span><span class="m">L_2</span> est le double de <span class="m">L_1</span>&nbsp;: elle est redondante</span></button>
-          <button type="button" data-v="non" data-r="Les seconds membres sont compatibles : $6=2\times3$."><span>Les deux équations se contredisent</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $L_2=2L_1$, même pour le second membre. $L_2$ n'apporte aucune information. On a une seule droite, donc une infinité de solutions."><span><span class="m">L_2</span> est le double de <span class="m">L_1</span>&nbsp;: elle est redondante</span></button>
+          <button type="button" data-v="non" data-r="Le second membre est aussi multiplié par 2 : $6=2\times3$. Les équations disent la même chose."><span>Les deux équations se contredisent</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -453,11 +454,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="etape">
       <div class="md" data-sys="1,1,3;1,1,5"></div>
       <div class="qcm">
-        <p class="question">Et ici&nbsp;?</p>
+        <p class="question">Que pensez-vous de ces deux équations&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : $x+y$ ne peut pas valoir à la fois 3 et 5. Deux droites parallèles distinctes : aucune solution."><span>Contradictoires&nbsp;: aucune solution</span></button>
-          <button type="button" data-v="non" data-r="Les seconds membres diffèrent : $3\neq5$."><span>Redondantes&nbsp;: une infinité</span></button>
-          <button type="button" data-v="non" data-r="Le système est carré, mais cela ne garantit rien."><span>Carré, donc une solution</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $x+y$ ne peut pas valoir à la fois 3 et 5. Les deux droites sont parallèles et ne se touchent pas : il n'y a aucune solution."><span>Contradictoires&nbsp;: aucune solution</span></button>
+          <button type="button" data-v="non" data-r="Les seconds membres ne sont pas égaux : $3\neq5$."><span>Redondantes&nbsp;: une infinité</span></button>
+          <button type="button" data-v="non" data-r="Le système est carré, mais un système carré peut aussi avoir zéro solution ou une infinité de solutions."><span>Carré, donc une solution</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -465,7 +466,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
   <div data-rappel-equation>
-    <p>Un système, c'est plusieurs équations à la fois&nbsp;: toutes les règles de la feuille 1 restent valables pour chacune. Pour transformer une équation du système, on fait la même opération à ses deux membres&nbsp;; c'est ce qu'on fera ligne par ligne avec le pivot de Gauss.</p>
+    <p>Chaque ligne d'un système est une équation. Les règles de la feuille 1 sont donc toujours vraies&nbsp;: pour transformer une ligne, on fait la même opération sur ses deux membres. C'est ce qu'on fera avec le pivot de Gauss.</p>
   </div>
 </section>
 
@@ -479,21 +480,21 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <div class="titre">Copie A · Étudier <span class="m" data-sys="1,1,2;2,2,5"></span></div>
       <button type="button" class="ligne" data-r="Juste.">2 inconnues, 2 équations</button>
       <button type="button" class="ligne" data-r="Juste : autant d&#x27;équations que d&#x27;inconnues.">le système est carré</button>
-      <button type="button" class="ligne" data-faux="Carré ne veut pas dire « une solution ». Ici $2x+2y=2\times2=4$ d&#x27;après $L_1$, mais $L_2$ impose 5 : contradiction, aucune solution.">donc il a une seule solution</button>
+      <button type="button" class="ligne" data-faux="Un système carré n&#x27;a pas toujours une solution. Ici, $L_1$ donne $2x+2y=2\times2=4$, mais $L_2$ dit que $2x+2y=5$. C&#x27;est impossible : il n&#x27;y a aucune solution.">donc il a une seule solution</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Étudier <span class="m" data-sys="1,1,1,6;1,-1,0,0"></span></div>
-      <button type="button" class="ligne" data-faux="$z$ est une inconnue du système, même si elle est absente de $L_2$ (coefficient 0) : 3 inconnues.">2 inconnues&nbsp;: <span class="m">x</span> et <span class="m">y</span></button>
+      <button type="button" class="ligne" data-faux="$z$ est une inconnue du système, même si elle n&#x27;est pas dans $L_2$ (coefficient 0). Il y a donc 3 inconnues.">2 inconnues&nbsp;: <span class="m">x</span> et <span class="m">y</span></button>
       <button type="button" class="ligne" data-r="Juste.">2 équations</button>
-      <button type="button" class="ligne" data-r="Ce raisonnement découle de la première ligne. L&#x27;erreur est avant.">le système est carré</button>
+      <button type="button" class="ligne" data-r="Avec 2 inconnues, ce serait juste. Mais le nombre d&#x27;inconnues est faux : l&#x27;erreur est plus haut.">le système est carré</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie C · Étudier <span class="m" data-sys="1,1,3;2,2,6"></span></div>
       <button type="button" class="ligne" data-r="Juste : $1+2=3$ et $2+4=6$, puis $3+0=3$ et $6+0=6$."><span class="m">(1,2)</span> et <span class="m">(3,0)</span> sont solutions</button>
-      <button type="button" class="ligne" data-faux="Dès qu&#x27;un système linéaire a deux solutions, il en a une infinité : ici $L_2=2L_1$, et tous les points de la droite $x+y=3$ conviennent, comme $(2,1)$ ou $(0,3)$.">donc le système a exactement deux solutions</button>
-      <button type="button" class="ligne" data-r="Ce raisonnement découle de la ligne précédente. L&#x27;erreur est avant.">on donne les deux couples</button>
+      <button type="button" class="ligne" data-faux="Si un système linéaire a deux solutions, il a une infinité de solutions. Ici $L_2=2L_1$ : tous les points de la droite $x+y=3$ sont des solutions, par exemple $(2,1)$ ou $(0,3)$.">donc le système a exactement deux solutions</button>
+      <button type="button" class="ligne" data-r="Cette ligne utilise la ligne au-dessus, qui est fausse. L&#x27;erreur est plus haut.">on donne les deux couples</button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -503,7 +504,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="1">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Comptez inconnues et équations, puis conjecturez le nombre de solutions.</p>
+  <p>Comptez les inconnues et les équations, puis dites combien de solutions le système a, à votre avis.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -514,15 +515,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="memo">
     <ol>
       <li>Une solution vérifie <strong>toutes</strong> les équations à la fois.</li>
-      <li>Inconnues = toutes les lettres&nbsp;; équations = les lignes&nbsp;; carré = autant des deux.</li>
-      <li>Nombre de solutions&nbsp;: aucune, une seule ou une infinité, jamais deux.</li>
-      <li>Redondante&nbsp;: multiple d'une autre ligne. Contradictoire&nbsp;: même membre de gauche, second membre incompatible.</li>
+      <li>Les inconnues sont les lettres, les équations sont les lignes. Le système est carré s'il y a autant de lignes que de lettres.</li>
+      <li>Il y a zéro solution, une seule solution ou une infinité de solutions, mais jamais exactement deux.</li>
+      <li>Une ligne est redondante si c'est une autre ligne multipliée par un nombre. Deux lignes sont contradictoires si le membre de gauche est le même, mais pas le second membre.</li>
     </ol>
   </div>
   <div class="suite">
-    <div class="carte"><b>Sur la feuille 2</b>Exercice 1 (partie I)&nbsp;: les conjectures se confirmeront avec le pivot.</div>
+    <div class="carte"><b>Sur la feuille 2</b>Exercice 1 (partie I)&nbsp;: vous vérifierez vos réponses plus tard, avec le pivot de Gauss.</div>
     <div class="carte"><b>Dans le cours</b>Définitions des systèmes linéaires.</div>
-    <div class="carte"><b>Notion suivante</b>Remonter l'escalier&nbsp;: les systèmes qui se résolvent tout seuls.</div>
+    <div class="carte"><b>Notion suivante</b>Remonter l'escalier&nbsp;: les systèmes faciles à résoudre.</div>
   </div>
   <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques pour la gestion · Thibault Caillet</p>
 </section>
@@ -658,7 +659,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -727,7 +728,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -812,7 +813,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -965,7 +966,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1010,12 +1011,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1471,9 +1472,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1604,10 +1605,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1878,24 +1879,24 @@ function etapeOp(E, vars) {
   const {j, i, col, a, b, p, c, avant} = E, v = vars[col], m = avant.length;
   const faux = [];
   // 1. Mauvais signe : les termes s'ajoutent.
-  faux.push({choix: `$${opTeX(j, i, a, -b)}$`, v: "non", r: `On obtiendrait $${nt(a * c - b * p)}${v}$ : les termes en $${v}$ s'ajoutent au lieu de s'annuler. Le signe de l'opération doit compenser.`});
+  faux.push({choix: `$${opTeX(j, i, a, -b)}$`, v: "non", r: `On obtiendrait $${nt(a * c - b * p)}${v}$ : les termes en $${v}$ s'ajoutent au lieu de s'annuler. Il faut changer le signe de l'opération.`});
   // 2. Selon la situation : réutiliser une ligne déjà traitée, inverser les multiplicateurs, ou oublier la ligne remplacée.
   if (i > 0 && avant[0][0]) {
-    faux.push({choix: `$${opTeX(j, 0, a, b)}$`, v: "non", r: `La ligne 1 a déjà servi : elle ferait réapparaître des $${vars[0]}$ sous l'escalier. À cette étape, on n'utilise que la ligne du pivot, $L_${i + 1}$.`});
+    faux.push({choix: `$${opTeX(j, 0, a, b)}$`, v: "non", r: `La ligne 1 a déjà servi. Si on l'utilise encore, les $${vars[0]}$ reviennent sous l'escalier. À cette étape, on n'utilise que la ligne du pivot, $L_${i + 1}$.`});
   } else if (Math.abs(b) !== a && Math.abs(b) * c - Math.sign(b) * a * p) {
     const a2 = Math.abs(b), b2 = Math.sign(b) * a;
     faux.push({choix: `$${opTeX(j, i, a2, b2)}$`, v: "non", r: `Les multiplicateurs sont inversés : on obtiendrait $${nt(a2 * c + b2 * p)}${v}$. On multiplie $L_${j + 1}$ par le coefficient du pivot, et $L_${i + 1}$ par celui à annuler.`});
   } else {
     const k = [...Array(m).keys()].find(t => t !== j && t !== i);
-    if (k !== undefined) faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(a, k)}${b < 0 ? "-" : "+"}${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : la ligne remplacée, $L_${j + 1}$, doit apparaître dans la formule avec un coefficient non nul. Sinon son information est perdue.`});
-    else faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : $L_${j + 1}$ doit apparaître dans la formule, sinon son information est perdue.`});
+    if (k !== undefined) faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(a, k)}${b < 0 ? "-" : "+"}${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : la ligne remplacée, $L_${j + 1}$, doit apparaître dans la formule avec un coefficient non nul. Sinon, on perd cette équation.`});
+    else faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : $L_${j + 1}$ doit apparaître dans la formule. Sinon, on perd cette équation.`});
   }
   const calc = `${a === 1 ? "" : a + "\\times"}${nt(c, true)}${b < 0 ? "-" : "+"}${Math.abs(b) === 1 ? "" : Math.abs(b) + "\\times"}${nt(p, true)}=0`;
   return {
     question: `pour annuler le terme en $${v}$ de $L_${j + 1}$ (le pivot est $${nt(p)}$, ligne ${i + 1}), quelle opération&nbsp;?`,
     choix: `$${opTeX(j, i, a, b)}$`, faux,
-    ok: `Oui : en $${v}$, $${calc}$. L'opération porte sur toute la ligne, second membre compris.`,
-    indice: `Faites apparaître le même coefficient devant $${v}$ dans $L_${j + 1}$ et dans la ligne du pivot, puis soustrayez. Ici : $${nt(c)}$ et $${nt(p)}$.`,
+    ok: `Oui : en $${v}$, $${calc}$. On fait l'opération sur toute la ligne, second membre compris.`,
+    indice: `Il faut le même coefficient devant $${v}$ dans $L_${j + 1}$ et dans la ligne du pivot. Ensuite, on soustrait. Pour l'instant, les coefficients sont $${nt(c)}$ et $${nt(p)}$.`,
     deux: poseTeX(avant[j], avant[i], a, b, j, i, vars, col),
     ligne: sysTeX(E.apres, {vars, piv: [[i, col]]}), // l'opération est écrite au-dessus (note)
     note: opTeX(j, i, a, b),
@@ -1906,7 +1907,7 @@ function etapeEchange(E, vars) {
     question: `le coefficient de $${vars[E.col]}$ dans $L_${E.i + 1}$ est nul. Que faire&nbsp;?`,
     choix: `$${nomL(E.i)}\\leftrightarrow ${nomL(E.j)}$`,
     faux: [{choix: "Garder $0$ comme pivot", v: "non", r: "Un pivot nul ne permet d'annuler aucun terme : $0\\times$ une ligne vaut toujours 0."},
-           {choix: "Conclure : aucune solution", v: "non", r: "Un pivot nul n'est pas une contradiction : il suffit d'échanger avec une ligne du dessous."}],
+           {choix: "Conclure : aucune solution", v: "non", r: "Un pivot nul ne veut pas dire qu'il n'y a pas de solution : il suffit d'échanger avec une ligne du dessous."}],
     ok: `Oui : on échange avec une ligne dont le coefficient de $${vars[E.col]}$ n'est pas nul. Échanger deux lignes ne change pas les solutions.`,
     indice: "Un pivot doit être non nul. Cherchez une ligne du dessous qui contient ce terme.",
     ligne: sysTeX(E.apres, {vars, piv: [[E.i, E.col]]}),
@@ -2009,13 +2010,13 @@ function combinateur(zone, {Lj, Li, j = 1, i = 0, col = 0, vars = VARS.slice(0, 
     $("[data-k=a] b", zone).textContent = fr(a); $("[data-k=b] b", zone).textContent = fr(b);
     const mes = $(".combi-mes", zone);
     if (a === 0) { $(".combi-pose", zone).innerHTML = ""; mes.className = "mesure combi-mes retour non";
-      mes.innerHTML = avecMaths(`<strong>Interdit</strong> : multiplier $L_${j + 1}$ par 0 efface cette équation. Le coefficient de la ligne remplacée doit être non nul.`); return; }
+      mes.innerHTML = avecMaths(`<strong>Interdit</strong> : si on multiplie $L_${j + 1}$ par 0, on perd cette équation. Le coefficient de la ligne remplacée doit être non nul.`); return; }
     const op = b ? opTeX(j, i, a, b) : `${nomL(j)}\\leftarrow ${multL(a, j)}`;
     $(".combi-pose", zone).innerHTML = tex(`\\begin{gathered} ${op} \\\\[4pt] ${poseTeX(Lj, Li, a, b, j, i, vars, col)} \\end{gathered}`, true);
     const r = a * Lj[col] + b * Li[col], v = vars[col];
     mes.className = "mesure combi-mes retour " + (r === 0 ? "ok" : "bof");
     mes.innerHTML = avecMaths(r === 0 ? `<strong>Le terme en $${v}$ a disparu</strong> : $${a}\\times${nt(Lj[col], true)}${b < 0 ? "-" : "+"}${Math.abs(b)}\\times${nt(Li[col], true)}=0$.`
-      : `Il reste $${monome(r, v)}$. Cherchez des multiplicateurs qui donnent le <strong>même coefficient</strong> devant $${v}$, de signes opposés.`);
+      : `Il reste $${monome(r, v)}$. Cherchez deux multiplicateurs pour obtenir devant $${v}$ des coefficients <strong>opposés</strong> (par exemple 6 et −6).`);
     zone.dispatchEvent(new CustomEvent("combi", {detail: {a, b, r}}));
   };
   $$(".reg", zone).forEach(reg => {
@@ -2052,9 +2053,9 @@ const XY = ["x", "y"];
     R.texte(tL, c - a * tL, "L₂", {couleur: "var(--inc)", dy: c - a * tL > 6.8 ? 18 : -8, dx: a < 0 ? -6 : 0, ancre: a < 0 ? "end" : "start"});
     let t;
     if (a !== 1) { const x = (c - 4) / (a - 1), y = 4 - x; if (x > -2 && x < 8 && y > -4 && y < 8) R.point(x, y, {couleur: "var(--ok)"});
-      t = `Droites <strong>sécantes</strong> : un seul point commun, $(x,y)${[x, y].every(v => egaux(v, Math.round(v * 100) / 100)) ? "=" : "\\approx"}(${nt(Math.round(x * 100) / 100)}${egaux(x, Math.round(x)) && egaux(y, Math.round(y)) ? "," : "\\,;\\,"}${nt(Math.round(y * 100) / 100)})$. <strong>Une seule solution.</strong>`; }
-    else if (c !== 4) t = "Droites <strong>parallèles distinctes</strong> : aucun point commun. <strong>Aucune solution</strong> : les équations se contredisent ($x+y$ ne peut pas valoir 4 et " + c + ").";
-    else t = "Droites <strong>confondues</strong> : tous leurs points sont communs. <strong>Une infinité de solutions</strong> : $L_2$ est la même équation que $L_1$.";
+      t = `Les droites sont <strong>sécantes</strong> : elles ont un seul point commun, $(x,y)${[x, y].every(v => egaux(v, Math.round(v * 100) / 100)) ? "=" : "\\approx"}(${nt(Math.round(x * 100) / 100)}${egaux(x, Math.round(x)) && egaux(y, Math.round(y)) ? "," : "\\,;\\,"}${nt(Math.round(y * 100) / 100)})$. <strong>Une seule solution.</strong>`; }
+    else if (c !== 4) t = "Les droites sont <strong>parallèles et distinctes</strong> : elles n'ont aucun point commun. <strong>Aucune solution</strong> : les équations se contredisent ($x+y$ ne peut pas valoir 4 et " + c + ").";
+    else t = "Les droites sont <strong>confondues</strong> : c'est la même droite. <strong>Une infinité de solutions</strong> : $L_2$ est la même équation que $L_1$.";
     mes.innerHTML = avecMaths(`$L_2 :\\ ${a ? `${a === 1 ? "" : a === -1 ? "-" : nt(a)}x+` : ""}y=${nt(c)}$. ` + t);
     $$("button", puces).forEach((b, i) => b.classList.toggle("choisi", CAS[i][1] === a && CAS[i][2] === c));
   }
@@ -2069,27 +2070,27 @@ function tirerSysteme() {
   const cas = choisir(["unique", "sous", "redondant", "contradictoire"]);
   let S, vars, rep, pourquoi;
   if (cas === "unique") { do S = [[nonNul(-4, 5), nonNul(-4, 5), alea(-9, 9)], [nonNul(-4, 5), nonNul(-4, 5), alea(-9, 9)]]; while (S[0][0] * S[1][1] === S[0][1] * S[1][0]);
-    vars = XY; rep = "une"; pourquoi = "Les coefficients des deux lignes ne sont pas proportionnels : deux droites sécantes, une seule solution."; }
+    vars = XY; rep = "une"; pourquoi = "Les coefficients des deux lignes ne sont pas proportionnels : les deux droites se coupent en un seul point, donc il y a une seule solution."; }
   if (cas === "sous") { do S = [[nonNul(-3, 4), alea(-3, 4), alea(-3, 4), alea(-9, 9)], [nonNul(-3, 4), alea(-3, 4), alea(-3, 4), alea(-9, 9)]];
     while (S.some(L => L.slice(0, 3).filter(Boolean).length < 2) || [1, 2].some(k => !S[0][k] && !S[1][k]) || S[0].slice(0, 3).every((v, k) => v * S[1][0] === S[1][k] * S[0][0]));
-    vars = VARS; rep = "inf"; pourquoi = "Moins d'équations que d'inconnues, et les lignes ne se contredisent pas : une inconnue restera libre, une infinité de solutions."; }
+    vars = VARS; rep = "inf"; pourquoi = "Il y a moins d'équations que d'inconnues, et les lignes ne se contredisent pas. On peut choisir la valeur d'une inconnue, donc il y a une infinité de solutions."; }
   if (cas === "redondant" || cas === "contradictoire") { const L = [nonNul(-4, 5), nonNul(-4, 5), alea(-6, 6)], k = choisir([2, 3, -1, -2]);
     const L2 = L.map(v => k * v); if (cas === "contradictoire") L2[2] += nonNul(-3, 3);
     S = [L, L2]; vars = XY; rep = cas === "redondant" ? "inf" : "aucune";
-    pourquoi = cas === "redondant" ? `$L_2=${k === -1 ? "-" : k}L_1$, second membre compris : $L_2$ n'apporte rien. Une infinité de solutions.` : `Les membres de gauche vérifient $L_2=${k === -1 ? "-" : k}L_1$, mais pas les seconds membres : $${nt(L2[2])}\\neq${nt(k * L[2])}$. Contradiction, aucune solution.`; }
+    pourquoi = cas === "redondant" ? `$L_2=${k === -1 ? "-" : k}L_1$, même pour le second membre : $L_2$ n'apporte rien. Il y a une infinité de solutions.` : `Pour les membres de gauche, on a $L_2=${k === -1 ? "-" : k}L_1$. Mais ce n'est pas vrai pour les seconds membres : $${nt(L2[2])}\\neq${nt(k * L[2])}$. Les équations se contredisent : il n'y a aucune solution.`; }
   const n = vars.filter((v, k) => S.some(L => L[k])).length, m = S.length;
   const opts = Object.entries(TYPES).map(([cle, t]) => ({choix: t, v: cle === rep ? "ok" : "non", r: cle === rep ? pourquoi : `Non. ${pourquoi}`}));
   return {
     consigne: "Lisez ce système", empile: true, depart: sysTeX(S, {vars}), brut: {S, cas, rep},
     etapes: [
-      {question: "combien d'inconnues&nbsp;?", choix: `${n} inconnues`, ok: `Oui : ${vars.map(v => `$${v}$`).join(", ")}.`, indice: "Comptez toutes les lettres, même absentes d'une ligne.",
+      {question: "combien y a-t-il d'inconnues&nbsp;?", choix: `${n} inconnues`, ok: `Oui : ${vars.map(v => `$${v}$`).join(", ")}.`, indice: "Comptez toutes les lettres, même si une lettre n'est pas dans toutes les lignes.",
        faux: autresN(n, [n - 1, n + 1, m === n ? n + 2 : m]).map(k => ({choix: `${k} inconnue${k > 1 ? "s" : ""}`, v: "non", r: `Les inconnues sont ${vars.map(v => `$${v}$`).join(", ")}.`})), ligne: `\\text{${n} inconnues : } ${vars.join(",\\ ")}`},
-      {question: "combien d'équations&nbsp;?", choix: `${m} équations`, ok: "Oui : une par ligne.", indice: "Comptez les lignes.",
-       faux: autresN(m, [m + 1, m - 1, m + 2]).map(k => ({choix: `${k} équation${k > 1 ? "s" : ""}`, v: "non", r: "Une équation par ligne."})), ligne: `\\text{${m} équations}`},
-      {question: "le système est-il carré&nbsp;?", choix: m === n ? "Oui" : "Non", ok: m === n ? "Oui : autant d'équations que d'inconnues." : "En effet : le nombre d'équations diffère du nombre d'inconnues.",
+      {question: "combien y a-t-il d'équations&nbsp;?", choix: `${m} équations`, ok: "Oui : il y a une équation par ligne.", indice: "Comptez les lignes.",
+       faux: autresN(m, [m + 1, m - 1, m + 2]).map(k => ({choix: `${k} équation${k > 1 ? "s" : ""}`, v: "non", r: "Il y a une équation par ligne."})), ligne: `\\text{${m} équations}`},
+      {question: "le système est-il carré&nbsp;?", choix: m === n ? "Oui" : "Non", ok: m === n ? "Oui : il y a autant d'équations que d'inconnues." : "Oui, il n'est pas carré : il n'y a pas autant d'équations que d'inconnues.",
        indice: "Carré : autant d'équations que d'inconnues.", faux: [{choix: m === n ? "Non" : "Oui", v: "non", r: `${m} équations, ${n} inconnues.`}], ligne: m === n ? "\\text{système carré}" : "\\text{système non carré}"},
     ],
-    final: {question: "Conjecturez le nombre de solutions&nbsp;:", options: opts},
+    final: {question: "À votre avis, combien de solutions a ce système&nbsp;?", options: opts},
     verif: pourquoi,
   };
 }
@@ -2099,38 +2100,38 @@ exerciceGuide($("#exo"), {tirer: tirerSysteme, cle: PAGE, suite: "l'exercice 1 d
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const absent = alea(0, 2), S = [[nonNul(-3, 4), nonNul(-3, 4), nonNul(-3, 4), alea(-9, 9)], [nonNul(-3, 4), nonNul(-3, 4), nonNul(-3, 4), alea(-9, 9)]]; S[1][absent] = 0;
-    return { enonce: `Combien d'inconnues compte le système $${sysTeX(S)}$&nbsp;?`,
-      choix: [{t: "3", ok: true}, {t: "2", r: `$${VARS[absent]}$ est absente de la ligne 2 mais reste une inconnue du système.`}, {t: "5", r: "On compte les lettres différentes, pas les termes."}],
-      corr: "<p>Les inconnues sont $x$, $y$ et $z$ : 3 inconnues, même si l'une manque dans une ligne.</p>" }; },
+    return { enonce: `Combien d'inconnues y a-t-il dans le système $${sysTeX(S)}$&nbsp;?`,
+      choix: [{t: "3", ok: true}, {t: "2", r: `$${VARS[absent]}$ n'est pas dans la ligne 2, mais c'est quand même une inconnue du système.`}, {t: "5", r: "On compte les lettres différentes, pas les termes."}],
+      corr: "<p>Les inconnues sont $x$, $y$ et $z$ : 3 inconnues, même si une lettre manque dans une ligne.</p>" }; },
   () => { const m = alea(2, 4), n = alea(2, 3);
-    return { enonce: `Un système a ${m} équations et ${n} inconnues. Il est carré&nbsp;:`,
+    return { enonce: `Un système a ${m} équations et ${n} inconnues. Est-il carré&nbsp;?`,
       choix: [{t: m === n ? "oui" : "non", ok: true}, {t: m === n ? "non" : "oui", r: "Carré signifie autant d'équations que d'inconnues."}, {t: "on ne peut pas savoir sans le résoudre", r: "Il suffit de compter : carré signifie autant d'équations que d'inconnues."}],
       corr: `<p>${m} équations, ${n} inconnues : ${m === n ? "carré" : "non carré"}.</p>` }; },
   () => { const T = tirerCarre(2), s = T.sol, ok = L => T.S.every(Li => evalLigne(Li, L) === Li[2]);
     const cands = [[s[1], s[0]], [s[0] + 1, s[1]], [-s[0], s[1]], [s[0], s[1] - 1]].filter(L => !ok(L)).filter((L, k, A) => A.findIndex(M => M.join() === L.join()) === k).slice(0, 2);
     return { enonce: `Lequel de ces couples est solution de $${sysTeX(T.S, {vars: XY})}$&nbsp;?`,
-      choix: [{t: `$(${nt(s[0])},${nt(s[1])})$`, ok: true}, ...cands.map(L => ({t: `$(${nt(L[0])},${nt(L[1])})$`, r: "Remplacez dans les deux équations : l'une n'est pas vérifiée."}))],
+      choix: [{t: `$(${nt(s[0])},${nt(s[1])})$`, ok: true}, ...cands.map(L => ({t: `$(${nt(L[0])},${nt(L[1])})$`, r: "Remplacez $x$ et $y$ dans les deux équations : une des équations n'est pas vérifiée."}))],
       corr: `<p>$(${nt(s[0])},${nt(s[1])})$ vérifie les deux équations : ${T.S.map(L => `$${nt(evalLigne(L, s))}=${nt(L[2])}$`).join(" et ")}.</p>`,
       controle: () => ok(s) && cands.length === 2 ? [] : ["faux"] }; },
   () => ({ enonce: "Un système linéaire peut-il avoir exactement deux solutions&nbsp;?",
       choix: [{t: "Non, c'est impossible", ok: true}, {t: "Oui, si on a deux équations", r: "Deux droites ont 0, 1 ou une infinité de points communs."}, {t: "Oui, si on a deux inconnues", r: "Le nombre d'inconnues ne change rien à cette règle."}],
-      corr: "<p>Dès que deux solutions existent, tout le segment (et toute la droite) qui les joint est solution : une infinité.</p>" }),
+      corr: "<p>Si un système a deux solutions, tous les points de la droite qui passe par ces deux solutions sont aussi des solutions. Il y en a donc une infinité.</p>" }),
   () => { const a = nonNul(-3, 3), b = alea(1, 4), c1 = alea(-5, 5); let c2; do c2 = alea(-5, 5); while (c2 === c1);
     const S = [[a, b, c1], [a, b, c2]];
     return { enonce: `Le système $${sysTeX(S, {vars: XY})}$ a&nbsp;:`,
       choix: [{t: "aucune solution", ok: true}, {t: "une seule solution", r: "Les membres de gauche sont identiques, mais pas les seconds membres."}, {t: "une infinité de solutions", r: `$${nt(c1)}\\neq${nt(c2)}$ : contradiction.`}],
-      corr: `<p>Le même membre de gauche ne peut pas valoir $${nt(c1)}$ et $${nt(c2)}$ : deux droites parallèles distinctes, aucune solution.</p>` }; },
+      corr: `<p>Le même membre de gauche ne peut pas valoir à la fois $${nt(c1)}$ et $${nt(c2)}$. Les deux droites sont parallèles et distinctes : il n'y a aucune solution.</p>` }; },
   () => { const L = [nonNul(-3, 4), nonNul(-3, 4), alea(-6, 6)], k = choisir([2, 3, -2, 4]), S = [L, L.map(v => k * v)];
     return { enonce: `Le système $${sysTeX(S, {vars: XY})}$ a&nbsp;:`,
-      choix: [{t: "une infinité de solutions", ok: true}, {t: "exactement une solution", r: `$L_2=${k}L_1$ : une seule équation en réalité.`}, {t: "aucune solution", r: "Les seconds membres sont compatibles."}],
-      corr: `<p>$L_2=${k}L_1$, second membre compris : $L_2$ est redondante. Il reste une équation à deux inconnues, une droite : une infinité de solutions.</p>` }; },
+      choix: [{t: "une infinité de solutions", ok: true}, {t: "exactement une solution", r: `$L_2=${k}L_1$ : les deux lignes disent la même chose, on a donc une seule équation.`}, {t: "aucune solution", r: "Les deux équations ne se contredisent pas."}],
+      corr: `<p>$L_2=${k}L_1$, même pour le second membre : $L_2$ est redondante. Il reste une seule équation à deux inconnues. C'est une droite, donc il y a une infinité de solutions.</p>` }; },
   () => { const cas = alea(0, 2), noms = ["sécantes", "parallèles distinctes", "confondues"], rep = ["une seule solution", "aucune solution", "une infinité de solutions"];
-    return { enonce: `Les deux équations d'un système à deux inconnues représentent deux droites ${noms[cas]}. Le système a&nbsp;:`,
+    return { enonce: `Les deux équations d'un système à deux inconnues représentent deux droites ${noms[cas]}. Combien de solutions a le système&nbsp;?`,
       choix: rep.map((t, i) => ({t, ok: i === cas, r: "Comptez les points communs aux deux droites."})), corr: `<p>Droites ${noms[cas]} : ${rep[cas]}.</p>` }; },
   () => { const p1 = choisir([2, 3, 4]), p2 = choisir([5, 6, 8]), x = alea(3, 12), y = alea(2, 10), N = x + y, R = p1 * x + p2 * y;
-    return { enonce: `Une boutique vend des cartes à ${p1}&nbsp;€ et des affiches à ${p2}&nbsp;€. Elle a vendu ${N} articles pour ${R}&nbsp;€. Avec $x$ cartes et $y$ affiches, quel système traduit l'énoncé&nbsp;?`,
-      choix: [{t: `$${sysTeX([[1, 1, N], [p1, p2, R]], {vars: XY})}$`, ok: true}, {t: `$${sysTeX([[1, 1, R], [p1, p2, N]], {vars: XY})}$`, r: "Le nombre d'articles et la recette sont échangés."},
-        {t: `$${sysTeX([[p1, p2, N], [1, 1, R]], {vars: XY})}$`, r: "Les prix multiplient les quantités dans l'équation de la recette."}, {t: `$${sysTeX([[1, 1, N], [p2, p1, R]], {vars: XY})}$`, r: "Les cartes ($x$) coûtent " + p1 + " €."}],
+    return { enonce: `Une boutique vend des cartes à ${p1}&nbsp;€ et des affiches à ${p2}&nbsp;€. Elle a vendu ${N} articles pour ${R}&nbsp;€. On note $x$ le nombre de cartes et $y$ le nombre d'affiches. Quel système correspond à cette situation&nbsp;?`,
+      choix: [{t: `$${sysTeX([[1, 1, N], [p1, p2, R]], {vars: XY})}$`, ok: true}, {t: `$${sysTeX([[1, 1, R], [p1, p2, N]], {vars: XY})}$`, r: "Vous avez échangé le nombre d'articles et la recette."},
+        {t: `$${sysTeX([[p1, p2, N], [1, 1, R]], {vars: XY})}$`, r: "Les prix doivent être dans l'équation de la recette, pas dans celle du nombre d'articles."}, {t: `$${sysTeX([[1, 1, N], [p2, p1, R]], {vars: XY})}$`, r: "Les cartes ($x$) coûtent " + p1 + " €."}],
       corr: `<p>Nombre d'articles : $x+y=${N}$. Recette : $${p1}x+${p2}y=${R}$.</p>` }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});

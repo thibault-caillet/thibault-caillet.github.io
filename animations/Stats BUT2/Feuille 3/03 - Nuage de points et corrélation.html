@@ -433,20 +433,20 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 3 · environ 14 minutes, plus les exercices et le QCM</div>
   <h1>Nuage de points et corrélation</h1>
-  <p class="chapeau">Deux nombres relevés sur chaque individu, et un dessin apparaît. Un coefficient, $r$, dit ensuite si les points ressemblent à une droite, et dans quel sens elle va.</p>
+  <p class="chapeau">Pour chaque individu, on note deux nombres. On peut alors dessiner un point pour chaque individu : c'est un nuage de points. Ensuite, on calcule un nombre, $r$, qui indique si les points sont presque sur une droite, et si cette droite monte ou descend.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Un coût facile à prévoir ?</h2>
-<p>Deux usines relèvent l'âge de huit machines et leur coût d'entretien annuel. Chaque machine devient un point. Les deux dessins ont la même échelle.</p>
+<p>Dans deux usines, on a noté l'âge de huit machines et le coût de leur entretien pendant un an. Chaque point est une machine. Les deux dessins ont la même échelle.</p>
 <svg class="graphe" id="g-usines" role="img" aria-label="Deux nuages de points. Usine A : points dispersés qui montent vite. Usine B : points presque alignés qui montent lentement."></svg>
 <div class="qcm">
-  <p class="question">Dans quelle usine le coût suit-il l'âge le plus régulièrement ?</p>
+  <p class="question">On connaît l'âge d'une machine. Dans quelle usine peut-on le mieux prévoir son coût d'entretien ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. On compare l'alignement, pas la pente. Le coefficient $r$ le confirme : environ 0,96 pour B, contre 0,70 pour A."><span>l'usine B : ses points sont presque alignés</span></button>
-    <button type="button" data-v="non" data-r="Le coût monte plus vite, c'est vrai. Mais deux machines presque du même âge ont des coûts très différents."><span>l'usine A : son nuage monte plus vite</span></button>
-    <button type="button" data-v="non" data-r="Les deux nuages montent. Mais l'un est beaucoup plus dispersé que l'autre."><span>les deux de la même façon : ils montent</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Il faut regarder si les points sont alignés, pas si le nuage monte vite. Le coefficient $r$, que l'on verra plus bas, donne la même réponse : environ 0,96 pour B, contre 0,70 pour A."><span>l'usine B : ses points sont presque alignés</span></button>
+    <button type="button" data-v="non" data-r="C'est vrai, le coût monte plus vite. Mais deux machines qui ont presque le même âge ont des coûts très différents. Il est donc difficile de prévoir."><span>l'usine A : son nuage monte plus vite</span></button>
+    <button type="button" data-v="non" data-r="Les deux nuages montent, mais les points de l'usine A sont beaucoup plus dispersés."><span>dans les deux usines : les deux nuages montent</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -455,7 +455,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
 <h2>Quatre zones autour du point moyen</h2>
-<p>Voici douze commerciaux : leur nombre de rendez-vous $x$ et leurs ventes $y$. Les deux traits passent par le point moyen, marqué d'une croix jaune. Un point bleu fait monter la covariance : ses deux écarts ont le même signe. Un point corail la fait baisser. Déplacez $r$, puis changez l'unité des ventes.</p>
+<p>Chaque point est un commercial : $x$ est son nombre de rendez-vous et $y$ est le montant de ses ventes. La croix jaune est le point moyen. Pour chaque point, on regarde l'écart de $x$ à sa moyenne et l'écart de $y$ à sa moyenne. Si le point est bleu, les deux écarts ont le même signe : la covariance augmente. Si le point est corail, les deux écarts ont des signes différents : la covariance diminue. Changez la valeur de $r$ avec le curseur, puis changez l'unité des ventes.</p>
 <div class="scene">
 <div class="puces" id="p-unite"><button type="button">ventes en milliers d'euros</button><button type="button">ventes en euros</button></div>
 <svg class="graphe" id="g-r" role="img" aria-label="Nuage de douze points, partagé en quatre zones par les deux moyennes"></svg>
@@ -463,21 +463,21 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="mesure" id="m-r" aria-live="polite"></div>
 </div>
 <div class="qcm">
-  <p class="question">Que se passe-t-il quand on passe des milliers d'euros aux euros ?</p>
+  <p class="question">On écrit les ventes en euros au lieu de milliers d'euros. Qu'est-ce qui change ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui. Toutes les ventes sont multipliées par 1000, donc la covariance aussi. Mais le dessin est le même : $r$ n'a pas d'unité."><span>la covariance change, mais $r$ reste le même</span></button>
-    <button type="button" data-v="non" data-r="$r$ serait alors bien plus grand que 1. Or il reste toujours entre $-1$ et $1$."><span>la covariance et $r$ sont multipliés par 1000</span></button>
-    <button type="button" data-v="non" data-r="La covariance dépend des unités. Regardez le texte sous le dessin."><span>rien ne change, ni la covariance ni $r$</span></button>
+    <button type="button" data-v="non" data-r="Si on multiplie $r$ par 1000, il devient beaucoup plus grand que 1. C'est impossible : $r$ est toujours entre $-1$ et $1$."><span>la covariance et $r$ sont multipliés par 1000</span></button>
+    <button type="button" data-v="non" data-r="La covariance dépend des unités. Regardez sa valeur sous le dessin quand vous changez l'unité."><span>rien ne change, ni la covariance ni $r$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Covariance.</strong> C'est la moyenne des produits des écarts :</p>
+<p><strong>Covariance.</strong> Pour chaque individu, on multiplie l'écart de $x$ à sa moyenne par l'écart de $y$ à sa moyenne. La covariance est la moyenne de ces produits :</p>
 <div class="md">\Cov(x,y)=\frac1N\sum(x_i-\bar x)(y_i-\bar y)</div>
-<p>On la calcule plus vite avec : $\Cov(x,y)=\frac1N\sum x_iy_i-\bar x\,\bar y$. Son signe donne le sens du lien.</p>
-<p><strong>Coefficient de corrélation linéaire.</strong> Il n'a pas d'unité et reste entre $-1$ et $1$ :</p>
+<p>Le calcul est plus rapide avec : $\Cov(x,y)=\frac1N\sum x_iy_i-\bar x\,\bar y$. Si la covariance est positive, le lien est croissant. Si elle est négative, le lien est décroissant.</p>
+<p><strong>Coefficient de corrélation linéaire.</strong> Il n'a pas d'unité et il est toujours entre $-1$ et $1$ :</p>
 <div class="md">r=\frac{\Cov(x,y)}{\sigma_x\,\sigma_y}</div>
-<p>$r=1$ ou $r=-1$ : les points sont exactement alignés. $r$ proche de 0 : pas de lien <strong>linéaire</strong>.</p>
+<p>Si $r=1$ ou $r=-1$, les points sont exactement alignés. Si $r$ est proche de 0, il n'y a pas de lien <strong>linéaire</strong> (pas de lien en forme de droite).</p>
 </div>
 </section>
 
@@ -487,16 +487,16 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="encadre">
 <ol>
 <li>Tracer le nuage et placer le <strong>point moyen</strong> $(\bar x\,;\bar y)$. Les points ressemblent-ils à une droite ?</li>
-<li>Ajouter les lignes $x_i^2$, $y_i^2$ et $x_iy_i$, puis leurs sommes.</li>
-<li>Variances : moyenne des carrés, moins carré de la moyenne.</li>
-<li>Covariance : moyenne des produits, moins produit des moyennes.</li>
+<li>Ajouter dans le tableau les lignes $x_i^2$, $y_i^2$ et $x_iy_i$. Calculer la somme de chaque ligne.</li>
+<li>Calculer les deux variances : la moyenne des carrés, moins le carré de la moyenne.</li>
+<li>Calculer la covariance : la moyenne des produits, moins le produit des moyennes.</li>
 <li>Diviser la covariance par $\sigma_x\times\sigma_y$, c'est-à-dire par $\sqrt{\Var(x)}\times\sqrt{\Var(y)}$.</li>
-<li>Interpréter : le <strong>signe</strong> donne le sens, la <strong>distance à 0</strong> donne la force. Les mots « faible », « moyen » ou « fort » n'ont pas de limite officielle.</li>
+<li>Interpréter $r$. Le <strong>signe</strong> dit si le lien est croissant ou décroissant. La <strong>distance à 0</strong> dit si le lien est fort : plus $r$ est loin de 0, plus le lien est fort. Il n'y a pas de règle officielle pour dire à partir de quand un lien est « faible », « moyen » ou « fort ».</li>
 </ol>
-<p>La calculatrice donne $r$ directement, en mode statistique à deux variables.</p>
+<p>Avec la calculatrice, on obtient $r$ directement, en mode statistique à deux variables.</p>
 </div>
 <h3>Exemple 1 · Le coût des tournées (guidé)</h3>
-<p>Un transporteur relève la distance $x$ de cinq tournées, en dizaines de kilomètres, et leur coût $y$, en euros.</p>
+<p>Un transporteur a noté la distance et le coût de cinq tournées de livraison. La distance $x$ est en dizaines de kilomètres et le coût $y$ est en euros.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>$x_i$</th><td>2</td><td>4</td><td>5</td><td>6</td><td>8</td><td class="marge">25</td></tr><tr><th>$y_i$</th><td>25</td><td>31</td><td>44</td><td>42</td><td>58</td><td class="marge">200</td></tr><tr><th>$x_i^2$</th><td>4</td><td>16</td><td>25</td><td>36</td><td>64</td><td class="marge">145</td></tr><tr><th>$y_i^2$</th><td>625</td><td>961</td><td>1936</td><td>1764</td><td>3364</td><td class="marge">8650</td></tr><tr><th>$x_iy_i$</th><td>50</td><td>124</td><td>220</td><td>252</td><td>464</td><td class="marge">1110</td></tr></tbody></table></div>
 <p class="doux" style="font-size:15px">La dernière colonne contient les sommes.</p>
 <svg class="graphe" id="g-ex1" role="img" aria-label="Nuage des cinq tournées et point moyen"></svg>
@@ -505,9 +505,9 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Quelles sont les coordonnées du point moyen ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : 50 km et 40 € en moyenne. Ce n'est pas l'un des cinq points."><span>$\left(\frac{25}5\,;\frac{200}5\right)=(5\,;40)$</span></button>
-    <button type="button" data-v="non" data-r="C'est la tournée du milieu, pas la moyenne."><span>$(5\,;44)$</span></button>
-    <button type="button" data-v="non" data-r="Ce sont les sommes : divisez-les par 5."><span>$(25\,;200)$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : en moyenne, une tournée fait 50 km et coûte 40 €. Le point moyen n'est pas un des cinq points du nuage."><span>$\left(\frac{25}5\,;\frac{200}5\right)=(5\,;40)$</span></button>
+    <button type="button" data-v="non" data-r="C'est la tournée du milieu, pas le point moyen."><span>$(5\,;44)$</span></button>
+    <button type="button" data-v="non" data-r="Ce sont les sommes. Il faut encore les diviser par 5."><span>$(25\,;200)$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -517,8 +517,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Que vaut la covariance ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Elle est positive : le coût augmente avec la distance."><span>$\frac{1110}5-5\times40=22$</span></button>
-    <button type="button" data-v="non" data-r="Il reste à retirer le produit des moyennes."><span>$\frac{1110}5=222$</span></button>
+    <button type="button" data-v="ok" data-r="Oui. La covariance est positive : quand la distance augmente, le coût a tendance à augmenter."><span>$\frac{1110}5-5\times40=22$</span></button>
+    <button type="button" data-v="non" data-r="Il faut encore soustraire le produit des moyennes."><span>$\frac{1110}5=222$</span></button>
     <button type="button" data-v="non" data-r="Il faut d'abord diviser la somme des produits par 5."><span>$1110-5\times40=910$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -529,43 +529,43 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
   <p class="question">Quel calcul donne $r$ ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : on divise par les deux écarts-types, donc par les racines carrées des variances."><span>$\frac{22}{\sqrt4\times\sqrt{130}}\approx0{,}965$</span></button>
-    <button type="button" data-v="non" data-r="4 et 130 sont les variances. Il faut leurs racines carrées."><span>$\frac{22}{4\times130}\approx0{,}042$</span></button>
-    <button type="button" data-v="non" data-r="Il manque l'écart-type de $y$. Un coefficient $r$ ne peut pas dépasser 1."><span>$\frac{22}{\sqrt4}=11$</span></button>
+    <button type="button" data-v="non" data-r="4 et 130 sont les variances. Il faut prendre leurs racines carrées."><span>$\frac{22}{4\times130}\approx0{,}042$</span></button>
+    <button type="button" data-v="non" data-r="Vous avez oublié l'écart-type de $y$. De plus, $r$ ne peut pas être plus grand que 1."><span>$\frac{22}{\sqrt4}=11$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Comment interpréter $r\approx0{,}965$ ?</p>
+  <p class="question">On trouve $r\approx0{,}965$. Qu'est-ce que cela veut dire ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : le signe donne le sens, et 0,965 est proche de 1."><span>le lien linéaire est croissant et très fort</span></button>
-    <button type="button" data-v="non" data-r="$r$ n'est pas un pourcentage de points."><span>96,5 % des tournées sont sur une droite</span></button>
-    <button type="button" data-v="non" data-r="$r$ n'est pas une pente. La pente se calcule autrement : c'est la page suivante."><span>le coût monte de 0,965 € par dizaine de kilomètres</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $r$ est positif, donc le lien est croissant. Et 0,965 est proche de 1, donc le lien est très fort."><span>le lien linéaire est croissant et très fort</span></button>
+    <button type="button" data-v="non" data-r="$r$ n'est pas un pourcentage. Il indique si les points sont proches d'une droite."><span>96,5 % des tournées sont sur une droite</span></button>
+    <button type="button" data-v="non" data-r="$r$ n'est pas une pente. On calcule la pente autrement : vous verrez cela dans la page suivante."><span>le coût monte de 0,965 € par dizaine de kilomètres</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>Et si la distance était en kilomètres ?</strong> Toutes les valeurs de $x$ sont multipliées par 10. La covariance aussi : elle vaut 220. L'écart-type de $x$ aussi : il passe de 2 à 20. Donc $r$ ne change pas :</p>
+<p><strong>Et si la distance était en kilomètres ?</strong> Toutes les valeurs de $x$ sont multipliées par 10. La covariance est donc multipliée par 10 : elle vaut 220. L'écart-type de $x$ est aussi multiplié par 10 : il passe de 2 à 20. Donc $r$ ne change pas :</p>
 <div class="md">r=\frac{220}{20\times\sqrt{130}}\approx0{,}965</div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Le prix du menu (à vous)</h3>
-<p>Un restaurant a testé cinq prix de menu. $x$ est le prix, en euros, et $y$ le nombre de menus vendus par jour.</p>
+<p>Un restaurant a essayé cinq prix différents pour son menu. $x$ est le prix du menu, en euros, et $y$ est le nombre de menus vendus par jour.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>$x_i$</th><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td></tr><tr><th>$y_i$</th><td>62</td><td>60</td><td>47</td><td>41</td><td>40</td></tr></tbody></table></div>
 <p>On donne $\sum x_i^2=1020$, $\sum y_i^2=12934$ et $\sum x_iy_i=3374$. Les moyennes sont $\bar x=14$ et $\bar y=50$.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="8" data-ok="Exact : $204-196=8$. De même, $\Var(y)=\frac{12934}5-50^2=86{,}8$." data-non="Moyenne des carrés, moins carré de la moyenne." data-aide="Calculez $\frac{1020}5-14^2$.">
+<div class="saisie" data-reponse="8" data-ok="Exact : $204-196=8$. De même, $\Var(y)=\frac{12934}5-50^2=86{,}8$." data-non="Calculez la moyenne des carrés, puis soustrayez le carré de la moyenne." data-aide="Calculez $\frac{1020}5-14^2$.">
   <p class="question">Que vaut $\Var(x)$ ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="-25.2" data-ok="Exact : $674{,}8-700=-25{,}2$. Le signe est négatif : plus le menu est cher, moins on en vend." data-non="Moyenne des produits, moins produit des moyennes. Attention au signe." data-aide="Calculez $\frac{3374}5-14\times50$.">
+<div class="saisie" data-reponse="-25.2" data-ok="Exact : $674{,}8-700=-25{,}2$. Le signe est négatif : plus le menu est cher, moins on en vend." data-non="Calculez la moyenne des produits, puis soustrayez le produit des moyennes. Attention au signe." data-aide="Calculez $\frac{3374}5-14\times50$.">
   <p class="question">Que vaut $\Cov(x,y)$ ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -579,7 +579,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="-2520" data-ok="Exact : tous les $x_i$ sont multipliés par 100, donc la covariance aussi. Le coefficient $r$ reste égal à $-0{,}956$ environ." data-non="Quel nombre multiplie tous les prix ? La covariance suit." data-aide="1 € vaut 100 centimes : multipliez $-25{,}2$ par 100.">
+<div class="saisie" data-reponse="-2520" data-ok="Exact : tous les $x_i$ sont multipliés par 100, donc la covariance aussi. Le coefficient $r$ reste égal à $-0{,}956$ environ." data-non="Par quel nombre faut-il multiplier tous les prix ? La covariance est multipliée par le même nombre." data-aide="1 € vaut 100 centimes : multipliez $-25{,}2$ par 100.">
   <p class="question">On écrit maintenant les prix en centimes. Que devient $\Cov(x,y)$ ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -595,25 +595,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Étude 1, ventes en euros : $\Cov=5000$. Étude 2, ventes en milliers d'euros : $\Cov=8$</div>
-  <button type="button" class="ligne" data-faux="La covariance dépend des unités. En milliers d'euros, celle de l'étude 1 vaudrait 5. Pour comparer la force de deux liens, on compare leurs coefficients $r$.">5000 dépasse 8 : le lien est plus fort dans l'étude 1</button>
+  <div class="titre">Copie A · On étudie deux fois le lien entre le nombre de rendez-vous et les ventes. Dans l'étude 1, les ventes sont en euros et $\Cov=5000$. Dans l'étude 2, les ventes sont en milliers d'euros et $\Cov=8$</div>
+  <button type="button" class="ligne" data-faux="La covariance dépend des unités. Avec des ventes en milliers d'euros, la covariance de l'étude 1 serait 5. Pour savoir quel lien est le plus fort, il faut comparer les coefficients $r$.">5000 est plus grand que 8, donc le lien est plus fort dans l'étude 1</button>
   <button type="button" class="ligne" data-r="Juste : les deux covariances sont positives.">Les deux liens sont croissants</button>
   <button type="button" class="ligne" data-r="Juste : $r$ n'a pas d'unité.">Il faut calculer $r$ pour comparer les deux études</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Prix et bénéfice de neuf produits. Les points dessinent un U renversé et $r=0{,}02$</div>
+  <div class="titre">Copie B · On étudie le prix et le bénéfice de neuf produits. Les points forment un U à l'envers et $r=0{,}02$</div>
   <button type="button" class="ligne" data-r="Juste : $r$ est proche de 0.">Il n'y a pas de lien linéaire</button>
-  <button type="button" class="ligne" data-faux="Le lien est net, mais il n'a pas la forme d'une droite : le bénéfice monte avec le prix, puis il baisse.">Le bénéfice ne dépend donc pas du prix</button>
-  <button type="button" class="ligne" data-r="Juste : c'est pourquoi on trace toujours le nuage d'abord.">Le nuage montre une forme que $r$ ne voit pas</button>
+  <button type="button" class="ligne" data-faux="On voit bien un lien, mais il n'a pas la forme d'une droite. Quand le prix augmente, le bénéfice monte d'abord, puis il baisse.">Le bénéfice ne dépend donc pas du prix</button>
+  <button type="button" class="ligne" data-r="Juste : c'est pour cela qu'il faut toujours commencer par tracer le nuage.">Sur le nuage, on voit un lien que $r$ ne mesure pas</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · $\Cov(x,y)=12$, $\Var(x)=9$ et $\Var(y)=25$</div>
+  <div class="titre">Copie C · On donne $\Cov(x,y)=12$, $\Var(x)=9$ et $\Var(y)=25$</div>
   <button type="button" class="ligne" data-r="Juste : on prend les racines carrées des variances.">$\sigma_x=3$ et $\sigma_y=5$</button>
   <button type="button" class="ligne" data-r="Juste.">$r=\frac{12}{3\times5}=0{,}8$</button>
   <button type="button" class="ligne" data-r="Juste : la covariance et $r$ sont positifs.">Quand $x$ augmente, $y$ a tendance à augmenter</button>
-  <button type="button" class="ligne" data-faux="$r$ n'est pas une pente : il mesure l'alignement des points. La pente de la droite se calcule autrement, on le verra dans la page suivante.">Quand $x$ augmente de 1, $y$ augmente donc de 0,8 en moyenne</button>
+  <button type="button" class="ligne" data-faux="$r$ n'est pas une pente : il indique si les points sont proches d'une droite. On calcule la pente autrement : vous verrez cela dans la page suivante.">Quand $x$ augmente de 1, $y$ augmente donc de 0,8 en moyenne</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -622,7 +622,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="3 (questions 1, 2 et 7) et 4 (question 1)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Prenez votre calculatrice. Avant de calculer, dites à voix haute si le lien vous semble croissant ou décroissant.</p>
+<p>Prenez votre calculatrice. Avant de calculer, regardez les nombres. À votre avis, le lien est-il croissant ou décroissant ?</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -632,17 +632,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="memo">
 <ol>
 <li>On trace d'abord le nuage et son point moyen $(\bar x\,;\bar y)$.</li>
-<li>Covariance : $\frac1N\sum x_iy_i-\bar x\,\bar y$. Son signe donne le sens du lien. Sa valeur dépend des unités.</li>
-<li>$r=\frac{\Cov(x,y)}{\sigma_x\,\sigma_y}$ n'a pas d'unité et reste entre $-1$ et $1$.</li>
+<li>Covariance : $\frac1N\sum x_iy_i-\bar x\,\bar y$. Son signe dit si le lien est croissant ou décroissant. Sa valeur dépend des unités.</li>
+<li>$r=\frac{\Cov(x,y)}{\sigma_x\,\sigma_y}$ n'a pas d'unité. Il est toujours entre $-1$ et $1$.</li>
 <li>Plus $r$ est proche de 1 ou de $-1$, plus les points sont proches d'une droite.</li>
-<li>$r$ proche de 0 : pas de lien linéaire, mais une autre forme reste possible.</li>
+<li>Si $r$ est proche de 0, il n'y a pas de lien linéaire. Mais il peut y avoir un lien d'une autre forme, par exemple une courbe.</li>
 <li>$r$ n'est ni une pente, ni un pourcentage.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 3</b>Exercice 3, questions 1, 2 et 7, puis exercice 4, question 1 pour $r$.</div>
   <div class="carte"><b>Dans le cours</b>Parties III.2 et III.3.</div>
-  <div class="carte"><b>Notion suivante</b>Quand les points sont presque alignés, quelle droite passe au plus près, et comment s'en servir pour prévoir ?</div>
+  <div class="carte"><b>Notion suivante</b>Quand les points sont presque alignés, quelle droite passe au plus près des points ? Et comment utiliser cette droite pour faire des prévisions ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -777,7 +777,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -846,7 +846,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -931,7 +931,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1084,7 +1084,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1129,12 +1129,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1503,9 +1503,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1636,10 +1636,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2076,8 +2076,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2389,7 +2389,7 @@ const FORCE = r => { const a = Math.abs(r); return a < .05 ? "pas de lien linéa
     [["+", 45, 32], ["+", 15.4, 9], ["−", 15.4, 32], ["−", 45, 9]].forEach(([s, a, b]) => R.texte(a, b, s, {ancre: "middle", couleur: s === "+" ? "var(--op)" : "var(--pg)"}).setAttribute("style", "font-size:20px"));
     R.ajouter("text", {x: R.X(44.4), y: R.Y(6) - 8, "text-anchor": "end", class: "nom-axe", style: HALO}, "rendez-vous x"); R.ajouter("text", {x: R.X(16.6), y: R.Y(34) + 14, class: "nom-axe", style: HALO}, "ventes y");
     u.forEach((a, i) => R.point(x[i], y[i], {couleur: a * v[i] > 1e-9 ? "var(--op)" : "var(--pg)", r: 6.5})); croix(R.ajouter, R.X(30), R.Y(20), 7);
-    $("#m-r").innerHTML = avecTypo(`$r=${p4(S.r, 2)}$ : ${FORCE(r)}. ${bleu} point${bleu > 1 ? "s" : ""} bleu${bleu > 1 ? "s" : ""}, ${12 - bleu} corail. Covariance : $${p4(S.cov, 1)}$, avec des ventes en ${euros ? "euros" : "milliers d'euros"}.`);
+    $("#m-r").innerHTML = avecTypo(`$r=${p4(S.r, 2)}$ : ${FORCE(r)}. ${bleu} point${bleu > 1 ? "s" : ""} bleu${bleu > 1 ? "s" : ""}, ${12 - bleu} corail. La covariance vaut $${p4(S.cov, 1)}$, avec des ventes en ${euros ? "euros" : "milliers d'euros"}.`);
   }, {"r-r": x => fr(rond(x, 1))});
 })();
 
@@ -2402,35 +2402,35 @@ const CTX = [
   {x: "la distance $x$ (km)", y: "la durée $y$ (minutes)", u: "livraisons", A: [2, 3], B: [5, 12], e: 5},
   {x: "l'ancienneté $x$ (années)", y: "la prime $y$ (centaines d'euros)", u: "salariés", A: [1, 1.5, 2], B: [2, 6], e: 4},
   {x: "le prix $x$ (euros)", y: "le nombre $y$ d'articles vendus par jour", u: "produits", A: [-2, -1.5], B: [28, 34], e: 4},
-  {x: "le nombre $x$ d'agents au guichet", y: "l'attente $y$ (minutes)", u: "agences postales", A: [-2, -3], B: [40, 46], e: 5}];
+  {x: "le nombre $x$ d'agents au guichet", y: "le temps d'attente $y$ (minutes)", u: "agences postales", A: [-2, -3], B: [40, 46], e: 5}];
 const XR = [[1, 2, 3, 4, 5], [2, 4, 6, 8, 10], [1, 3, 4, 5, 7], [3, 5, 6, 7, 9], [4, 6, 8, 10, 12]];
 function tirR() { // cinq points, moyennes entières, 0,5 ≤ |r| ≤ 0,99 ; pente et r bien distincts
   for (;;) { const T = choisir(CTX), x = choisir(XR), a = choisir(T.A), b = alea(...T.B), y = x.map(v => Math.round(a * v + b) + alea(-T.e, T.e)); if (y.some(v => v < 2) || somme(y) % 5) continue;
     const S = regr(x, y); if (!S.vy || Math.abs(S.r) < .5 || Math.abs(S.r) > .99 || Math.abs(S.a - S.r) < .02 || S.vx === S.vy) continue; return {T, ...S}; }
 }
-const donnees = S => `On relève ${S.T.x} et ${S.T.y} pour 5 ${S.T.u}.${tabL([["$x_i$", ...S.x], ["$y_i$", ...S.y]])}`;
+const donnees = S => `Pour 5 ${S.T.u}, on a noté ${S.T.x} et ${S.T.y}.${tabL([["$x_i$", ...S.x], ["$y_i$", ...S.y]])}`;
 // Changement d'unité : étude, changement, facteur, signe plausible du lien (0 : les deux).
-const UNITES = [["Une banque étudie le revenu $x$ de ses clients, en milliers d'euros, et leur épargne $y$, en centaines d'euros.", "On écrit maintenant le revenu en euros.", 1000, 1], ["Une enseigne étudie, pour chaque client, la distance $x$ entre son domicile et le magasin, en kilomètres, et le nombre $y$ de ses visites.", "On écrit maintenant la distance en mètres.", 1000, -1],
-  ["Un garage étudie la durée $x$ de ses réparations, en heures, et le nombre $y$ de pièces changées.", "On écrit maintenant la durée en minutes.", 60, 1], ["Un magasin étudie le prix $x$ d'un produit, en euros, et la quantité $y$ vendue.", "On écrit maintenant le prix en centimes.", 100, -1]];
+const UNITES = [["Une banque étudie le revenu $x$ de ses clients, en milliers d'euros, et leur épargne $y$, en centaines d'euros.", "On écrit maintenant le revenu en euros.", 1000, 1], ["Un magasin étudie ses clients. $x$ est la distance entre la maison du client et le magasin, en kilomètres, et $y$ est le nombre de visites du client.", "On écrit maintenant la distance en mètres.", 1000, -1],
+  ["Un garage étudie ses réparations. $x$ est la durée d'une réparation, en heures, et $y$ est le nombre de pièces changées.", "On écrit maintenant la durée en minutes.", 60, 1], ["Un magasin étudie le prix $x$ d'un produit, en euros, et la quantité $y$ vendue.", "On écrit maintenant le prix en centimes.", 100, -1]];
 function tirU(signe) { for (;;) { const r = choisir([.95, .92, .9, .25, .2, .15]) * (signe || choisir([-1, 1])), sx = alea(2, 6), sy = alea(3, 12), c = rond(r * sx * sy, 4); if (sx !== sy && Math.abs(c) >= 1) return {r, sx, sy, c}; } }
 
 /* ================= Générateur ================= */
 function tirerCalcul() {
   const S = tirR(), {mx, my, sxy, sx2, sy2, cov, vx, vy, r} = S, rac = `\\sqrt{${p4(vx, 2)}}\\times\\sqrt{${p4(vy, 2)}}`;
   return {consigne: `${donnees(S)}On donne $\\sum x_iy_i=${p4(sxy)}$, $\\sum x_i^2=${p4(sx2)}$ et $\\sum y_i^2=${p4(sy2)}$. Calculez $r$.`, empile: true, depart: "r=\\frac{\\Cov(x,y)}{\\sigma_x\\,\\sigma_y}", brut: {val: r, calc: corr2(S.x, S.y)},
-    etapes: [pas("quel est le point moyen ?", [`$(${p4(mx)}\\,;${p4(my)})$`, "Oui : l'abscisse est la moyenne des $x_i$, l'ordonnée celle des $y_i$."], "Calculez les deux moyennes : somme des valeurs, divisée par 5.", [[`$(${p4(S.sx)}\\,;${p4(S.sy)})$`, "Ce sont les sommes : divisez-les par 5."], [`$(${p4(my)}\\,;${p4(mx)})$`, "Les deux coordonnées sont inversées."]], `\\bar x=${p4(mx)}\\qquad\\bar y=${p4(my)}`, "\\text{Moyennes}"),
-      pas("que vaut la covariance ?", [`$\\frac{${p4(sxy)}}5-${p4(mx)}\\times${p4(my)}=${p4(cov, 2)}$`, `Oui. Elle est ${cov > 0 ? "positive : le lien est croissant" : "négative : le lien est décroissant"}.`], "Moyenne des produits, moins produit des moyennes.", [[`$\\frac{${p4(sxy)}}5=${p4(sxy / 5, 2)}$`, "Il reste à retirer le produit des moyennes."], [`$${p4(mx)}\\times${p4(my)}-\\frac{${p4(sxy)}}5=${p4(-cov, 2)}$`, "L'ordre est inversé : le signe serait faux."]], `\\Cov(x,y)=${p4(cov, 2)}`, "\\text{Covariance}"),
-      pas("que valent les deux variances ?", [`$\\Var(x)=${p4(vx, 2)}$ et $\\Var(y)=${p4(vy, 2)}$`, "Oui."], "Moyenne des carrés, moins carré de la moyenne.", [[`$\\Var(x)=${p4(sx2 / 5, 2)}$ et $\\Var(y)=${p4(sy2 / 5, 2)}$`, "Il reste à retirer le carré de la moyenne."], [`$\\Var(x)=${p4(sx2 - mx * mx, 2)}$ et $\\Var(y)=${p4(sy2 - my * my, 2)}$`, "Il faut d'abord diviser la somme des carrés par 5."]], `\\Var(x)=${p4(vx, 2)}\\quad\\Var(y)=${p4(vy, 2)}`, "\\text{Variances}"),
-      pas("par quoi divise-t-on la covariance ?", [`par $${rac}$`, "Oui : par le produit des deux écarts-types."], "Un écart-type est la racine carrée d'une variance.", [[`par $${p4(vx, 2)}\\times${p4(vy, 2)}$`, "Ce sont les variances : il faut leurs racines carrées."], [`par $${p4(vx, 2)}$`, "C'est seulement $\\Var(x)$. On divise par les deux écarts-types, celui de $x$ et celui de $y$."]], `r=\\frac{${p4(cov, 2)}}{${rac}}`, "\\text{Corrélation}")],
-    final: {question: "Que vaut $r$, arrondi au millième ?", options: choixP(r, [[cov / (vx * vy), "On divise par les écarts-types, pas par les variances."], [-r, "Le signe de $r$ est celui de la covariance."], [cov / vx, "Vous avez divisé par $\\Var(x)$ seulement. On divise par les deux écarts-types."]], 3)}, verif: `Le lien linéaire est ${r > 0 ? "croissant" : "décroissant"}${Math.abs(r) >= .9 ? " et très fort" : Math.abs(r) >= .8 ? " et fort" : ", mais les points restent assez dispersés"}.`};
+    etapes: [pas("quel est le point moyen ?", [`$(${p4(mx)}\\,;${p4(my)})$`, "Oui : l'abscisse est la moyenne des $x_i$ et l'ordonnée est la moyenne des $y_i$."], "Calculez les deux moyennes : additionnez les 5 valeurs, puis divisez par 5.", [[`$(${p4(S.sx)}\\,;${p4(S.sy)})$`, "Ce sont les sommes. Il faut encore les diviser par 5."], [`$(${p4(my)}\\,;${p4(mx)})$`, "Vous avez inversé les deux coordonnées : la moyenne des $x_i$ est en premier."]], `\\bar x=${p4(mx)}\\qquad\\bar y=${p4(my)}`, "\\text{Moyennes}"),
+      pas("que vaut la covariance ?", [`$\\frac{${p4(sxy)}}5-${p4(mx)}\\times${p4(my)}=${p4(cov, 2)}$`, `Oui. La covariance est ${cov > 0 ? "positive : le lien est croissant" : "négative : le lien est décroissant"}.`], "Calculez la moyenne des produits, puis soustrayez le produit des moyennes.", [[`$\\frac{${p4(sxy)}}5=${p4(sxy / 5, 2)}$`, "Il faut encore soustraire le produit des moyennes."], [`$${p4(mx)}\\times${p4(my)}-\\frac{${p4(sxy)}}5=${p4(-cov, 2)}$`, "La soustraction est à l'envers, donc le signe est faux."]], `\\Cov(x,y)=${p4(cov, 2)}`, "\\text{Covariance}"),
+      pas("que valent les deux variances ?", [`$\\Var(x)=${p4(vx, 2)}$ et $\\Var(y)=${p4(vy, 2)}$`, "Oui."], "Calculez la moyenne des carrés, puis soustrayez le carré de la moyenne.", [[`$\\Var(x)=${p4(sx2 / 5, 2)}$ et $\\Var(y)=${p4(sy2 / 5, 2)}$`, "Il faut encore soustraire le carré de la moyenne."], [`$\\Var(x)=${p4(sx2 - mx * mx, 2)}$ et $\\Var(y)=${p4(sy2 - my * my, 2)}$`, "Il faut d'abord diviser la somme des carrés par 5."]], `\\Var(x)=${p4(vx, 2)}\\quad\\Var(y)=${p4(vy, 2)}`, "\\text{Variances}"),
+      pas("par quel calcul faut-il diviser la covariance ?", [`par $${rac}$`, "Oui : on divise par le produit des deux écarts-types."], "Un écart-type est la racine carrée d'une variance.", [[`par $${p4(vx, 2)}\\times${p4(vy, 2)}$`, "Ce sont les variances. Il faut prendre leurs racines carrées."], [`par $${p4(vx, 2)}$`, "C'est seulement $\\Var(x)$. Il faut diviser par l'écart-type de $x$ et par l'écart-type de $y$."]], `r=\\frac{${p4(cov, 2)}}{${rac}}`, "\\text{Corrélation}")],
+    final: {question: "Que vaut $r$, arrondi au millième ?", options: choixP(r, [[cov / (vx * vy), "Il faut diviser par les écarts-types, pas par les variances."], [-r, "$r$ a le même signe que la covariance."], [cov / vx, "Vous avez divisé par $\\Var(x)$ seulement. Il faut diviser par les deux écarts-types."]], 3)}, verif: `Le lien linéaire est ${r > 0 ? "croissant" : "décroissant"}${Math.abs(r) >= .9 ? " et très fort" : Math.abs(r) >= .8 ? " et fort" : ", mais les points sont assez loin d'une droite"}.`};
 }
 function tirerUnite() {
   const [debut, chg, k, signe] = choisir(UNITES), {r, sx, sy, c} = tirU(signe), fort = Math.abs(r) > .5, sens = t => t > 0 ? "croissant" : "décroissant", force = f => f ? "très fort" : "faible", dire = (t, f) => `$r=${p4(t)}$ : lien linéaire ${sens(t)} et ${force(f)}`;
-  return {consigne: `${debut} On trouve $\\Cov(x,y)=${p4(c)}$, $\\sigma_x=${sx}$ et $\\sigma_y=${sy}$. ${chg} Que deviennent la covariance et $r$ ?`, empile: true, depart: `\\Cov(x,y)=${p4(c)}`, brut: {val: Math.sign(r) * (fort ? 2 : 1), calc: Math.sign(c) * (Math.abs(c) > .5 * sx * sy ? 2 : 1), texte: true},
-    etapes: [pas("que valait $r$ avant le changement ?", [`$\\frac{${p4(c)}}{${sx}\\times${sy}}=${p4(r)}$`, "Oui : on divise par le produit des écarts-types."], "Covariance, divisée par le produit des écarts-types.", [[`$\\frac{${p4(c)}}{${sx}+${sy}}${eg2(c / (sx + sy))}$`, "On multiplie les écarts-types, on ne les additionne pas."], [`$\\frac{${p4(c)}}{${sx * sx}\\times${sy * sy}}${eg(c / (sx * sx * sy * sy), 4)}$`, "Ce calcul divise par les variances."]], `r=\\frac{${p4(c)}}{${sx}\\times${sy}}=${p4(r)}`, "\\text{Avant}"),
+  return {consigne: `${debut} On trouve $\\Cov(x,y)=${p4(c)}$, $\\sigma_x=${sx}$ et $\\sigma_y=${sy}$. ${chg} Quelles sont les nouvelles valeurs de la covariance et de $r$ ?`, empile: true, depart: `\\Cov(x,y)=${p4(c)}`, brut: {val: Math.sign(r) * (fort ? 2 : 1), calc: Math.sign(c) * (Math.abs(c) > .5 * sx * sy ? 2 : 1), texte: true},
+    etapes: [pas("que valait $r$ avant le changement ?", [`$\\frac{${p4(c)}}{${sx}\\times${sy}}=${p4(r)}$`, "Oui : on divise par le produit des écarts-types."], "Divisez la covariance par le produit des écarts-types.", [[`$\\frac{${p4(c)}}{${sx}+${sy}}${eg2(c / (sx + sy))}$`, "Il faut multiplier les deux écarts-types, pas les additionner."], [`$\\frac{${p4(c)}}{${sx * sx}\\times${sy * sy}}${eg(c / (sx * sx * sy * sy), 4)}$`, "Vous avez divisé par les variances. Il faut diviser par les écarts-types."]], `r=\\frac{${p4(c)}}{${sx}\\times${sy}}=${p4(r)}`, "\\text{Avant}"),
       pas("que devient la covariance ?", [`$${p4(c)}\\times${k}=${p4(c * k)}$`, `Oui : tous les $x_i$ sont multipliés par ${k}, donc la covariance aussi.`], `Toutes les valeurs de $x$ sont multipliées par ${k}.`, [[`$${p4(c)}$, sans changement`, "La covariance dépend des unités."], [`$\\frac{${p4(c)}}{${k}}${eg(c / k, 5)}$`, `Les nombres deviennent ${k} fois plus grands, pas plus petits.`]], `\\Cov(x,y)=${p4(c * k)}`, "\\text{Nouvelle covariance}"),
-      pas("que devient l'écart-type de $x$ ?", [`$${sx}\\times${k}=${sx * k}$`, "Oui : les écarts sont multipliés comme les valeurs."], "Si toutes les valeurs sont multipliées par un nombre, les écarts le sont aussi.", [[`$${sx}$, sans changement`, "Les écarts entre les valeurs ont changé."], [`$${sx}\\times${k}^2=${sx * k * k}$`, "C'est la variance qui est multipliée par le carré."]], `r=\\frac{${p4(c * k)}}{${sx * k}\\times${sy}}`, "\\text{Après}")],
-    final: {question: "Que vaut $r$ après le changement, et que signifie-t-il ?", options: [{choix: dire(r, fort), v: "ok", r: "Oui : $r$ n'a pas d'unité, il ne change pas."}, {choix: dire(r, !fort), v: "non", r: `La valeur est juste, mais ${fr(Math.abs(r))} est ${fort ? "proche de 1" : "proche de 0"}.`}, {choix: dire(-r, fort), v: "non", r: "Le signe de $r$ est celui de la covariance."}, {choix: `$r=${p4(r * k)}$ : le lien est ${k} fois plus fort`, v: "non", r: "$r$ reste toujours entre $-1$ et $1$."}]}, verif: `$\\frac{${p4(c * k)}}{${sx * k}\\times${sy}}=${p4(r)}$ : même valeur qu'avant.`};
+      pas("que devient l'écart-type de $x$ ?", [`$${sx}\\times${k}=${sx * k}$`, "Oui : les valeurs sont multipliées par ce nombre, donc les écarts aussi."], "Si toutes les valeurs sont multipliées par un nombre, les écarts le sont aussi.", [[`$${sx}$, sans changement`, "Les valeurs ont changé, donc les écarts entre les valeurs ont changé aussi."], [`$${sx}\\times${k}^2=${sx * k * k}$`, "C'est la variance qui est multipliée par le carré de ce nombre, pas l'écart-type."]], `r=\\frac{${p4(c * k)}}{${sx * k}\\times${sy}}`, "\\text{Après}")],
+    final: {question: "Que vaut $r$ après le changement ? Que peut-on dire du lien ?", options: [{choix: dire(r, fort), v: "ok", r: "Oui : $r$ n'a pas d'unité, il ne change pas."}, {choix: dire(r, !fort), v: "non", r: `La valeur est juste, mais ${fr(Math.abs(r))} est ${fort ? "proche de 1" : "proche de 0"}.`}, {choix: dire(-r, fort), v: "non", r: "$r$ a le même signe que la covariance."}, {choix: `$r=${p4(r * k)}$ : le lien est ${k} fois plus fort`, v: "non", r: "$r$ reste toujours entre $-1$ et $1$."}]}, verif: `$\\frac{${p4(c * k)}}{${sx * k}\\times${sy}}=${p4(r)}$ : c'est la même valeur qu'avant.`};
 }
 guide(() => Math.random() < .6 ? tirerCalcul() : tirerUnite(), "les exercices 3 (questions 1, 2 et 7) et 4 (question 1) de la feuille 3");
 
@@ -2441,14 +2441,14 @@ function miniNuage(r) {
   return {r: corr2(u, v), svg: `<svg class="mini" viewBox="0 0 300 172" role="img" aria-label="Nuage de dix points"><path d="M12 6V162H290"/>${P}</svg>`};
 }
 qcmP([
-  () => { const S = tirR(); return qNum({enonce: `Pour 5 ${S.T.u}, $\\sum x_iy_i=${p4(S.sxy)}$, $\\bar x=${p4(S.mx)}$ et $\\bar y=${p4(S.my)}$. Que vaut $\\Cov(x,y)$ ?`, juste: S.cov, calcul: moy(S.x.map((v, i) => (v - S.mx) * (S.y[i] - S.my))), d: 2, faux: [[S.sxy / 5, "Il reste à retirer le produit des moyennes."], [-S.cov, "L'ordre est inversé : moyenne des produits, moins produit des moyennes."], [S.sxy - S.mx * S.my, "Il faut d'abord diviser la somme par 5."]], corr: `<p>$\\frac{${p4(S.sxy)}}5-${p4(S.mx)}\\times${p4(S.my)}=${p4(S.cov, 2)}$.</p>`}); },
-  () => { const a = alea(2, 6), b = alea(3, 9), r = choisir([.5, .6, .8, .9, -.5, -.6, -.8, -.9]), c = rond(r * a * b, 4); return qNum({enonce: `On donne $\\Cov(x,y)=${p4(c)}$, $\\Var(x)=${a * a}$ et $\\Var(y)=${b * b}$. Que vaut $r$ ?`, juste: r, calcul: c / Math.sqrt(a * a * b * b), d: 3, faux: [[c / (a * a * b * b), "On divise par les écarts-types, pas par les variances."], [c / (a * a), "Vous avez divisé par $\\Var(x)$ seulement. On divise par les deux écarts-types."], [-r, "Le signe est celui de la covariance."]], corr: `<p>$\\sigma_x=${a}$ et $\\sigma_y=${b}$, donc $r=\\frac{${p4(c)}}{${a}\\times${b}}=${p4(r)}$.</p>`}); },
-  () => { const [debut, chg, k, signe] = choisir(UNITES), {c} = tirU(signe); return qNum({enonce: `${debut} On trouve $\\Cov(x,y)=${p4(c)}$. ${chg} Que vaut la nouvelle covariance ?`, juste: c * k, calcul: moy([-1, 1].map(s => s * k * s * c)), d: 5, faux: [[c, "La covariance dépend des unités. C'est $r$ qui ne change pas."], [c / k, "Les nombres deviennent plus grands, pas plus petits."], [c * k * k, "Une seule des deux variables change d'unité : on multiplie une seule fois."]], corr: `<p>Toutes les valeurs de $x$ sont multipliées par ${k}, donc la covariance aussi : $${p4(c)}\\times${k}=${p4(c * k)}$.</p>`}); },
-  () => { const S = tirR(); return qNum({enonce: `${donnees(S)}À la calculatrice, combien vaut le coefficient de corrélation $r$ ?`, juste: S.r, calcul: corr2(S.x, S.y), d: 3, faux: [[-S.r, "Regardez le sens : les $y_i$ montent-ils ou descendent-ils quand $x$ augmente ?"], [S.a, "Ce nombre est noté $a$ sur la calculatrice. Il servira dans la page suivante. Lisez la ligne $r$."], [S.r * .8, "Ce calcul utilise les écarts-types $s_x$ et $s_y$ de la calculatrice, au lieu de $\\sigma_x$ et $\\sigma_y$."]], corr: `<p>$\\Cov(x,y)=${p4(S.cov, 2)}$, $\\Var(x)=${p4(S.vx, 2)}$ et $\\Var(y)=${p4(S.vy, 2)}$. Donc $r=\\frac{${p4(S.cov, 2)}}{\\sqrt{${p4(S.vx, 2)}}\\times\\sqrt{${p4(S.vy, 2)}}}\\approx${p4(S.r, 3)}$.</p>`}); },
-  () => { const V = [.96, -.96, .04], r = choisir(V), N = miniNuage(r), R = {.96: "Ce serait un nuage qui monte, presque aligné.", "-0.96": "Ce serait un nuage qui descend, presque aligné.", .04: "Ce serait un nuage sans direction."}; return qTexte(`Quelle est la valeur la plus plausible de $r$ pour ce nuage ?${N.svg}`, `$${p4(r)}$`, [...V.filter(v => v !== r).map(v => [`$${p4(v)}$`, R[v]]), [`$${p4(r < 0 ? -1.4 : 1.4)}$`, "$r$ reste toujours entre $-1$ et $1$."]], "<p>Le sens donne le signe. L'alignement donne la distance à 0.</p>", () => Math.abs(N.r - r) < 1e-9 ? [] : ["corrélation du dessin fausse"]); },
-  () => { const [a, b] = choisir([[-.93, .71], [-.88, .62], [-.96, .8], [.94, -.67]]); return qTexte(`Deux nuages de points ont pour corrélation $r=${p4(a)}$ et $r=${p4(b)}$. Lequel est le plus proche d'une droite ?`, `celui de $r=${p4(a)}$`, [[`celui de $r=${p4(b)}$`, "On compare les distances à 0, sans tenir compte du signe."], ["les deux, à égalité", `${fr(Math.abs(a))} est plus proche de 1 que ${fr(Math.abs(b))}.`], ["on ne peut pas comparer, car les signes diffèrent", "Le signe donne le sens du lien, pas sa force."]], `<p>Sans leur signe, on compare ${fr(Math.abs(a))} et ${fr(Math.abs(b))} : le premier est plus proche de 1.</p>`, () => Math.abs(a) > Math.abs(b) ? [] : ["comparaison fausse"]); },
-  () => { const [x, y, d] = choisir([["la température d'un bureau", "la productivité", "La productivité monte avec la température, puis elle baisse."], ["l'âge d'un client", "sa dépense en voyages", "La dépense monte avec l'âge, puis elle baisse."], ["la taille d'une équipe", "son efficacité", "L'efficacité monte avec la taille, puis elle baisse."]]); return qTexte(`On étudie ${x} et ${y}. Les points dessinent nettement un U renversé, et $r=${p4(choisir([.01, .03, -.02]))}$. Que peut-on dire ?`, "il y a un lien, mais il n'est pas linéaire", [["il n'y a aucun lien entre les deux variables", "La courbe en U renversé est un lien : seul le lien <strong>linéaire</strong> est absent."], ["le calcul est faux, car on voit un lien", "Un lien en forme de U peut très bien donner un $r$ proche de 0."], ["une droite horizontale résume bien ce lien", "Une droite cacherait la hausse, puis la baisse."]], `<p>${d} $r$ ne mesure que les liens en forme de droite.</p>`); },
-  () => { const r = choisir([.9, .92, .95]), [x, y, un] = choisir([["l'ancienneté (années)", "le salaire (centaines d'euros)", "Le salaire augmente"], ["le nombre d'appels", "le nombre de contrats", "Le nombre de contrats augmente"], ["la surface (m²)", "le loyer (dizaines d'euros)", "Le loyer augmente"]]); return qTexte(`Entre ${x} et ${y}, on trouve $r=${p4(r)}$. Quelle phrase est juste ?`, "Les points sont proches d'une droite qui monte.", [[`${un} de ${fr(r)} quand l'autre variable augmente de 1.`, "Ce serait une pente. $r$ mesure l'alignement."], [`${fr(100 * r)} % des points sont exactement sur une droite.`, "$r$ n'est pas un pourcentage de points."], ["Ce nombre prouve que la première variable agit sur la seconde.", "$r$ mesure un lien. Il ne prouve pas une cause."]], `<p>$r=${p4(r)}$ est positif et proche de 1 : le lien linéaire est croissant et très fort.</p>`); },
+  () => { const S = tirR(); return qNum({enonce: `Pour 5 ${S.T.u}, on a $\\sum x_iy_i=${p4(S.sxy)}$, $\\bar x=${p4(S.mx)}$ et $\\bar y=${p4(S.my)}$. Que vaut $\\Cov(x,y)$ ?`, juste: S.cov, calcul: moy(S.x.map((v, i) => (v - S.mx) * (S.y[i] - S.my))), d: 2, faux: [[S.sxy / 5, "Il faut encore soustraire le produit des moyennes."], [-S.cov, "La soustraction est à l'envers : c'est la moyenne des produits, moins le produit des moyennes."], [S.sxy - S.mx * S.my, "Il faut d'abord diviser la somme par 5."]], corr: `<p>$\\frac{${p4(S.sxy)}}5-${p4(S.mx)}\\times${p4(S.my)}=${p4(S.cov, 2)}$.</p>`}); },
+  () => { const a = alea(2, 6), b = alea(3, 9), r = choisir([.5, .6, .8, .9, -.5, -.6, -.8, -.9]), c = rond(r * a * b, 4); return qNum({enonce: `On donne $\\Cov(x,y)=${p4(c)}$, $\\Var(x)=${a * a}$ et $\\Var(y)=${b * b}$. Que vaut $r$ ?`, juste: r, calcul: c / Math.sqrt(a * a * b * b), d: 3, faux: [[c / (a * a * b * b), "Il faut diviser par les écarts-types, pas par les variances."], [c / (a * a), "Vous avez divisé par $\\Var(x)$ seulement. Il faut diviser par les deux écarts-types."], [-r, "$r$ a le même signe que la covariance."]], corr: `<p>$\\sigma_x=${a}$ et $\\sigma_y=${b}$, donc $r=\\frac{${p4(c)}}{${a}\\times${b}}=${p4(r)}$.</p>`}); },
+  () => { const [debut, chg, k, signe] = choisir(UNITES), {c} = tirU(signe); return qNum({enonce: `${debut} On trouve $\\Cov(x,y)=${p4(c)}$. ${chg} Que vaut la nouvelle covariance ?`, juste: c * k, calcul: moy([-1, 1].map(s => s * k * s * c)), d: 5, faux: [[c, "La covariance dépend des unités. C'est $r$ qui ne change pas."], [c / k, "Les nombres deviennent plus grands, pas plus petits."], [c * k * k, "On change l'unité d'une seule variable, donc on multiplie une seule fois."]], corr: `<p>Toutes les valeurs de $x$ sont multipliées par ${k}, donc la covariance aussi : $${p4(c)}\\times${k}=${p4(c * k)}$.</p>`}); },
+  () => { const S = tirR(); return qNum({enonce: `${donnees(S)}À la calculatrice, combien vaut le coefficient de corrélation $r$ ?`, juste: S.r, calcul: corr2(S.x, S.y), d: 3, faux: [[-S.r, "Le signe est faux. Quand $x$ augmente, les $y_i$ montent-ils ou descendent-ils ?"], [S.a, "Ce nombre est noté $a$ sur la calculatrice. On l'utilisera dans la page suivante. Ici, il faut lire la ligne $r$."], [S.r * .8, "Vous avez utilisé les écarts-types $s_x$ et $s_y$ de la calculatrice. Il faut utiliser $\\sigma_x$ et $\\sigma_y$."]], corr: `<p>$\\Cov(x,y)=${p4(S.cov, 2)}$, $\\Var(x)=${p4(S.vx, 2)}$ et $\\Var(y)=${p4(S.vy, 2)}$. Donc $r=\\frac{${p4(S.cov, 2)}}{\\sqrt{${p4(S.vx, 2)}}\\times\\sqrt{${p4(S.vy, 2)}}}\\approx${p4(S.r, 3)}$.</p>`}); },
+  () => { const V = [.96, -.96, .04], r = choisir(V), N = miniNuage(r), R = {.96: "Avec cette valeur, les points montent et sont presque alignés.", "-0.96": "Avec cette valeur, les points descendent et sont presque alignés.", .04: "Avec cette valeur, les points ne vont dans aucune direction."}; return qTexte(`Regardez ce nuage de points. Quelle peut être la valeur de $r$ ?${N.svg}`, `$${p4(r)}$`, [...V.filter(v => v !== r).map(v => [`$${p4(v)}$`, R[v]]), [`$${p4(r < 0 ? -1.4 : 1.4)}$`, "$r$ reste toujours entre $-1$ et $1$."]], "<p>Si les points montent, $r$ est positif. S'ils descendent, $r$ est négatif. Plus les points sont alignés, plus $r$ est loin de 0.</p>", () => Math.abs(N.r - r) < 1e-9 ? [] : ["corrélation du dessin fausse"]); },
+  () => { const [a, b] = choisir([[-.93, .71], [-.88, .62], [-.96, .8], [.94, -.67]]); return qTexte(`On a deux nuages de points. Pour le premier, $r=${p4(a)}$. Pour le deuxième, $r=${p4(b)}$. Dans quel nuage les points sont-ils le plus proches d'une droite ?`, `dans le nuage où $r=${p4(a)}$`, [[`dans le nuage où $r=${p4(b)}$`, "Il faut comparer les deux nombres sans leur signe."], ["c'est pareil dans les deux nuages", `${fr(Math.abs(a))} est plus proche de 1 que ${fr(Math.abs(b))}.`], ["on ne peut pas comparer, car les signes sont différents", "Le signe dit si le lien est croissant ou décroissant. Il ne dit pas si le lien est fort."]], `<p>On compare les nombres sans leur signe : ${fr(Math.abs(a))} est plus proche de 1 que ${fr(Math.abs(b))}.</p>`, () => Math.abs(a) > Math.abs(b) ? [] : ["comparaison fausse"]); },
+  () => { const [x, y, d] = choisir([["la température d'un bureau", "la productivité", "Quand la température augmente, la productivité monte d'abord, puis elle baisse."], ["l'âge d'un client", "ses dépenses en voyages", "Quand l'âge augmente, les dépenses montent d'abord, puis elles baissent."], ["la taille d'une équipe", "son efficacité", "Quand la taille augmente, l'efficacité monte d'abord, puis elle baisse."]]); return qTexte(`On étudie ${x} et ${y}. Les points forment clairement un U à l'envers, et $r=${p4(choisir([.01, .03, -.02]))}$. Que peut-on dire ?`, "il y a un lien, mais il n'est pas linéaire", [["il n'y a aucun lien entre les deux variables", "Les points forment une courbe : il y a donc un lien. Mais ce n'est pas un lien <strong>linéaire</strong>."], ["le calcul est faux, car on voit un lien", "Le calcul peut être juste : avec une courbe en U, on peut trouver un $r$ proche de 0."], ["une droite horizontale résume bien ce lien", "Avec une droite horizontale, on ne voit plus que les points montent, puis descendent."]], `<p>${d} $r$ mesure seulement les liens en forme de droite.</p>`); },
+  () => { const r = choisir([.9, .92, .95]), [x, y, un] = choisir([["l'ancienneté (années)", "le salaire (centaines d'euros)", "Le salaire augmente"], ["le nombre d'appels", "le nombre de contrats", "Le nombre de contrats augmente"], ["la surface (m²)", "le loyer (dizaines d'euros)", "Le loyer augmente"]]); return qTexte(`Entre ${x} et ${y}, on trouve $r=${p4(r)}$. Quelle phrase est juste ?`, "Les points sont proches d'une droite qui monte.", [[`${un} de ${fr(r)} quand l'autre variable augmente de 1.`, "Cette phrase parle d'une pente. $r$ n'est pas une pente : il dit si les points sont alignés."], [`${fr(100 * r)} % des points sont exactement sur une droite.`, "$r$ n'est pas un pourcentage."], ["Ce nombre prouve que la première variable agit sur la seconde.", "$r$ mesure un lien. Il ne prouve pas une cause."]], `<p>$r=${p4(r)}$ est positif et proche de 1 : le lien linéaire est croissant et très fort.</p>`); },
 ]);
 
 demarrerD({N: 1500, nombres: () => { const T = regr(TOUR.x, TOUR.y), M = regr(MENU.x, MENU.y), K = regr(TOUR.x.map(v => 10 * v), TOUR.y), C = regr(MENU.x.map(v => 100 * v), MENU.y); return [

@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 12 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Reconnaître la loi&nbsp;: la synthèse</h1>
-  <p class="chapeau">Aux contrôles, l'énoncé ne dit pas toujours quelle loi utiliser. Quelques questions simples, posées dans le bon ordre, suffisent à la trouver.</p>
+  <p class="chapeau">Dans un contrôle, l'énoncé ne dit pas toujours quelle loi il faut utiliser. Pour la trouver, posez-vous quelques questions simples, dans le bon ordre.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Une même situation, deux lois</h2>
-<p>Des clients arrivent dans une agence au hasard, 12 par heure en moyenne. On note <span class="m">N</span> le nombre de clients entre 10 h et 11 h, et <span class="m">T</span> le temps entre deux clients.</p>
+<p>Des clients arrivent au hasard dans une agence. Il y a 12 clients par heure en moyenne. <span class="m">N</span> est le nombre de clients entre 10 h et 11 h. <span class="m">T</span> est le temps entre deux clients.</p>
 <div class="qcm">
   <p class="question"><span class="m">N</span> et <span class="m">T</span> suivent-ils la même loi&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="$N$ est un nombre entier que l&#x27;on &lt;strong&gt;compte&lt;/strong&gt;, $T$ est une durée que l&#x27;on &lt;strong&gt;mesure&lt;/strong&gt;."><span>Oui, puisque ce sont les mêmes clients</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $N\sim\mathcal{P}(12)\text{,}$ et $T$ a pour moyenne 5 minutes."><span>Non&nbsp;: Poisson pour <span class="m">N\text{,}</span> exponentielle pour <span class="m">T</span></span></button>
-    <button type="button" data-v="non" data-r="Il n&#x27;y a pas de nombre d&#x27;épreuves fixé, et $T$ n&#x27;a pas de valeur maximale."><span>Non&nbsp;: binomiale pour <span class="m">N\text{,}</span> uniforme pour <span class="m">T</span></span></button>
+    <button type="button" data-v="non" data-r="$N$ est un nombre entier que l&#x27;on &lt;strong&gt;compte&lt;/strong&gt;, $T$ est une durée que l&#x27;on &lt;strong&gt;mesure&lt;/strong&gt;. Les deux lois sont donc différentes."><span>Oui, car ce sont les mêmes clients</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $N\sim\mathcal{P}(12)\text{.}$ Pour $T\text{,}$ il y a un client toutes les 5 minutes en moyenne."><span>Non&nbsp;: Poisson pour <span class="m">N\text{,}</span> exponentielle pour <span class="m">T</span></span></button>
+    <button type="button" data-v="non" data-r="Pour une loi binomiale, il faut connaître le nombre d&#x27;épreuves. Pour une loi uniforme, il faut une valeur maximale. Ici, on n&#x27;a ni l&#x27;un ni l&#x27;autre."><span>Non&nbsp;: binomiale pour <span class="m">N\text{,}</span> uniforme pour <span class="m">T</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,64 +447,64 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="24">
 <div class="num">2 · L'idée</div>
-<h2>L'arbre des questions</h2>
-<p>Pensez à une situation de la feuille, et répondez. Vous pouvez revenir en arrière à tout moment.</p>
+<h2>Quelles questions faut-il se poser&nbsp;?</h2>
+<p>Prenez un exercice de la feuille et répondez aux questions. À la fin, vous trouvez la loi. Vous pouvez changer vos réponses quand vous voulez.</p>
 <div class="scene">
 <div class="decision" id="decision"></div>
 </div>
 <div class="encadre cle">
-<p><strong>On compte</strong> ou <strong>on mesure</strong>&nbsp;? C'est la première question. Ensuite, on cherche ce qui est fixé par l'énoncé&nbsp;: le nombre d'épreuves, la période, ou le succès attendu.</p>
+<p><strong>On compte</strong> ou <strong>on mesure</strong>&nbsp;? C'est la première question. Si on compte, on cherche ensuite ce que dit l'énoncé&nbsp;: connaît-on le nombre d'épreuves&nbsp;? s'arrête-t-on au premier succès&nbsp;? ou compte-t-on pendant une période&nbsp;?</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="24">
 <div class="num">3 · La méthode</div>
-<h2>Les mots qui trahissent la loi</h2>
-<div class="table-defile"><table class="loi"><thead><tr><th>Loi</th><th>Ce que dit l'énoncé</th><th>E(X)</th><th>Var(X)</th></tr></thead><tbody><tr><th><span class="m">\mathcal{B}(n,p)</span></th><td>combien de succès parmi n</td><td><span class="m">np</span></td><td><span class="m">np(1-p)</span></td></tr><tr><th><span class="m">\mathcal{G}(p)</span></th><td>jusqu'au premier succès</td><td><span class="m">\frac1p</span></td><td><span class="m">\frac{1-p}{p^2}</span></td></tr><tr><th><span class="m">\mathcal{P}(\lambda)</span></th><td>combien pendant une période</td><td><span class="m">\lambda</span></td><td><span class="m">\lambda</span></td></tr><tr><th><span class="m">\mathcal{U}[a,b]</span></th><td>instant quelconque</td><td><span class="m">\frac{a+b}{2}</span></td><td><span class="m">\frac{(b-a)^2}{12}</span></td></tr><tr><th><span class="m">\mathcal{E}(\lambda)</span></th><td>durée sans usure</td><td><span class="m">\frac1\lambda</span></td><td><span class="m">\frac{1}{\lambda^2}</span></td></tr><tr><th><span class="m">\mathcal{N}(\mu,\sigma^2)</span></th><td>autour d'une moyenne</td><td><span class="m">\mu</span></td><td><span class="m">\sigma^2</span></td></tr></tbody></table></div>
+<h2>Les mots qui aident à trouver la loi</h2>
+<div class="table-defile"><table class="loi"><thead><tr><th>Loi</th><th>Dans l'énoncé</th><th>E(X)</th><th>Var(X)</th></tr></thead><tbody><tr><th><span class="m">\mathcal{B}(n,p)</span></th><td>on compte les succès parmi n essais</td><td><span class="m">np</span></td><td><span class="m">np(1-p)</span></td></tr><tr><th><span class="m">\mathcal{G}(p)</span></th><td>on s'arrête au premier succès</td><td><span class="m">\frac1p</span></td><td><span class="m">\frac{1-p}{p^2}</span></td></tr><tr><th><span class="m">\mathcal{P}(\lambda)</span></th><td>on compte des événements pendant une période</td><td><span class="m">\lambda</span></td><td><span class="m">\lambda</span></td></tr><tr><th><span class="m">\mathcal{U}[a,b]</span></th><td>au hasard entre deux limites</td><td><span class="m">\frac{a+b}{2}</span></td><td><span class="m">\frac{(b-a)^2}{12}</span></td></tr><tr><th><span class="m">\mathcal{E}(\lambda)</span></th><td>une durée, sans usure</td><td><span class="m">\frac1\lambda</span></td><td><span class="m">\frac{1}{\lambda^2}</span></td></tr><tr><th><span class="m">\mathcal{N}(\mu,\sigma^2)</span></th><td>des valeurs proches d'une moyenne, avec un écart-type</td><td><span class="m">\mu</span></td><td><span class="m">\sigma^2</span></td></tr></tbody></table></div>
 <div class="encadre">
 <ol>
-<li>Nommer la variable&nbsp;: «&nbsp;<span class="m">X</span> est le nombre de…&nbsp;», «&nbsp;<span class="m">X</span> est la durée…&nbsp;».</li>
-<li>Suivre l'arbre&nbsp;: compter ou mesurer, puis ce qui est fixé.</li>
-<li>Justifier en une phrase (épreuves identiques et indépendantes, arrivées au hasard…).</li>
+<li>Dire ce qu'est <span class="m">X</span>&nbsp;: «&nbsp;<span class="m">X</span> est le nombre de…&nbsp;», «&nbsp;<span class="m">X</span> est la durée de…&nbsp;».</li>
+<li>Se poser les questions de la partie 2&nbsp;: est-ce qu'on compte ou est-ce qu'on mesure&nbsp;? Que dit l'énoncé&nbsp;?</li>
+<li>Expliquer son choix en une phrase (épreuves identiques et indépendantes, arrivées au hasard…).</li>
 <li>Donner les paramètres, <strong>puis</strong> calculer.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Une boutique, trois questions (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une boutique expédie 10 colis. Chacun est perdu avec la probabilité 0,05, indépendamment. <span class="m">X</span>&nbsp;: nombre de colis perdus.</p>
+<p>Une boutique envoie 10 colis. Chaque colis est perdu avec la probabilité 0,05. Les colis sont indépendants. <span class="m">X</span> est le nombre de colis perdus.</p>
 <div class="qcm">
-  <p class="question">Quelle loi&nbsp;?</p>
+  <p class="question">Quelle est la loi de cette variable&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 10 épreuves identiques et indépendantes, on compte."><span><span class="m">\mathcal{B}(10\,;0{,}05)</span></span></button>
-    <button type="button" data-v="non" data-r="On ne s&#x27;arrête pas au premier colis perdu."><span><span class="m">\mathcal{G}(0{,}05)</span></span></button>
-    <button type="button" data-v="non" data-r="Le nombre de colis est fixé."><span><span class="m">\mathcal{P}(0{,}05)</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il y a 10 épreuves identiques et indépendantes, et on compte les colis perdus."><span><span class="m">\mathcal{B}(10\,;0{,}05)</span></span></button>
+    <button type="button" data-v="non" data-r="Pour une loi géométrique, on s&#x27;arrête au premier succès. Ici, on envoie les 10 colis."><span><span class="m">\mathcal{G}(0{,}05)</span></span></button>
+    <button type="button" data-v="non" data-r="On connaît le nombre de colis (10). Ce n&#x27;est donc pas une loi de Poisson."><span><span class="m">\mathcal{P}(0{,}05)</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="md">\P(X=0)=0{,}95^{10}\approx0{,}5987</div>
 </div>
 <div class="etape">
-<p>Elle reçoit 3 réclamations par semaine en moyenne, au hasard. <span class="m">Y</span>&nbsp;: nombre de réclamations en deux semaines.</p>
+<p>La boutique reçoit en moyenne 3 réclamations par semaine. Elles arrivent au hasard. <span class="m">Y</span> est le nombre de réclamations en deux semaines.</p>
 <div class="qcm">
-  <p class="question">Quelle loi&nbsp;?</p>
+  <p class="question">Quelle est la loi de cette variable&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: des arrivées pendant une période, 6 en moyenne sur deux semaines."><span><span class="m">\mathcal{P}(6)</span></span></button>
-    <button type="button" data-v="non" data-r="La période est de deux semaines."><span><span class="m">\mathcal{P}(3)</span></span></button>
-    <button type="button" data-v="non" data-r="On compte des réclamations, on ne mesure pas une durée."><span><span class="m">\mathcal{E}(6)</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on compte des événements pendant une période. En deux semaines, il y a 6 réclamations en moyenne."><span><span class="m">\mathcal{P}(6)</span></span></button>
+    <button type="button" data-v="non" data-r="3 est la moyenne pour une semaine. Il faut la moyenne pour deux semaines."><span><span class="m">\mathcal{P}(3)</span></span></button>
+    <button type="button" data-v="non" data-r="On compte des réclamations. La loi exponentielle sert à mesurer une durée."><span><span class="m">\mathcal{E}(6)</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="md">\P(Y=0)=e^{-6}\approx0{,}0025</div>
 </div>
 <div class="etape">
-<p>Sa caisse tombe en panne tous les 200 jours en moyenne, sans usure. <span class="m">T</span>&nbsp;: temps avant la prochaine panne, en jours.</p>
+<p>La caisse de la boutique tombe en panne en moyenne tous les 200 jours, sans usure. <span class="m">T</span> est le temps avant la prochaine panne, en jours.</p>
 <div class="qcm">
-  <p class="question">Quelle loi&nbsp;?</p>
+  <p class="question">Quelle est la loi de cette variable&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: une durée sans usure, $\lambda=\frac{1}{200}\text{.}$"><span><span class="m">\mathcal{E}(0{,}005)</span></span></button>
-    <button type="button" data-v="non" data-r="200 est la moyenne&nbsp;: $\lambda$ est son inverse."><span><span class="m">\mathcal{E}(200)</span></span></button>
-    <button type="button" data-v="non" data-r="Rien ne limite la durée à 200 jours."><span><span class="m">\mathcal{U}[0,200]</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: c&#x27;est une durée sans usure, et $\lambda=\frac{1}{200}\text{.}$"><span><span class="m">\mathcal{E}(0{,}005)</span></span></button>
+    <button type="button" data-v="non" data-r="200 est la moyenne. $\lambda$ est égal à 1 divisé par 200."><span><span class="m">\mathcal{E}(200)</span></span></button>
+    <button type="button" data-v="non" data-r="200 jours est la moyenne, pas la durée maximale. La caisse peut marcher plus longtemps."><span><span class="m">\mathcal{U}[0,200]</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -516,44 +516,44 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
-  <p class="question">On goûte des chocolats un par un jusqu'au premier à la noisette. <span class="m">X</span>&nbsp;: nombre de chocolats goûtés, dans une très grande production.</p>
+  <p class="question">Dans une usine, il y a un très grand nombre de chocolats. On goûte des chocolats un par un et on s'arrête au premier chocolat à la noisette. <span class="m">X</span> est le nombre de chocolats goûtés. Quelle est la loi de <span class="m">X</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: rang du premier succès."><span>Géométrique</span></button>
-    <button type="button" data-v="non" data-r="Le nombre d&#x27;essais n&#x27;est pas fixé."><span>Binomiale</span></button>
-    <button type="button" data-v="non" data-r="Il n&#x27;y a pas de période d&#x27;observation."><span>Poisson</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $X$ est le rang du premier succès."><span>Géométrique</span></button>
+    <button type="button" data-v="non" data-r="On ne sait pas à l&#x27;avance combien de chocolats on va goûter."><span>Binomiale</span></button>
+    <button type="button" data-v="non" data-r="Pour une loi de Poisson, on compte des événements pendant une période. Ici, il n&#x27;y a pas de période."><span>Poisson</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Un technicien passe à un instant quelconque entre 8 h et 10 h. <span class="m">X</span>&nbsp;: attente en minutes à partir de 8 h.</p>
+  <p class="question">Un technicien va arriver au hasard entre 8 h et 10 h. Vous l'attendez à partir de 8 h. <span class="m">X</span> est le temps d'attente, en minutes. Quelle est la loi de <span class="m">X</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span>Uniforme sur <span class="m">[0,120]</span></span></button>
-    <button type="button" data-v="non" data-r="L&#x27;attente ne peut pas dépasser 120 minutes."><span>Exponentielle de moyenne 60</span></button>
-    <button type="button" data-v="non" data-r="Aucun instant n&#x27;est plus probable qu&#x27;un autre."><span>Normale de moyenne 60</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il arrive au hasard entre deux limites, 0 et 120 minutes."><span>Uniforme sur <span class="m">[0,120]</span></span></button>
+    <button type="button" data-v="non" data-r="Avec une loi exponentielle, l&#x27;attente n&#x27;a pas de maximum. Ici, elle est de 120 minutes au plus."><span>Exponentielle de moyenne 60</span></button>
+    <button type="button" data-v="non" data-r="Avec une loi normale, les valeurs proches de 60 seraient plus probables. Ici, le technicien peut arriver à tout moment."><span>Normale de moyenne 60</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">On prend ensemble 5 factures dans une pile de 12, dont 3 fausses. <span class="m">X</span>&nbsp;: nombre de fausses factures.</p>
+  <p class="question">Il y a 12 factures, et 3 sont fausses. On prend 5 factures en même temps. <span class="m">X</span> est le nombre de fausses factures parmi ces 5 factures. Quelle est la loi de <span class="m">X</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: tirage sans remise, les épreuves ne sont pas indépendantes."><span>Aucune de ces lois&nbsp;: on compte avec des combinaisons</span></button>
-    <button type="button" data-v="non" data-r="Sans remise, les tirages ne sont pas indépendants."><span><span class="m">\mathcal{B}(5\,;0{,}25)</span></span></button>
-    <button type="button" data-v="non" data-r="Le nombre de factures est fixé."><span><span class="m">\mathcal{G}(0{,}25)</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on ne remet pas les factures, donc les tirages ne sont pas indépendants. Il faut compter avec des combinaisons."><span>Aucune de ces lois</span></button>
+    <button type="button" data-v="non" data-r="On prend les factures sans les remettre. Les tirages ne sont donc pas indépendants."><span><span class="m">\mathcal{B}(5\,;0{,}25)</span></span></button>
+    <button type="button" data-v="non" data-r="On ne s&#x27;arrête pas à la première fausse facture&nbsp;: on prend 5 factures."><span><span class="m">\mathcal{G}(0{,}25)</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Le poids d'un pain est de 250 g en moyenne, avec un écart-type de 5 g, et les écarts sont symétriques.</p>
+  <p class="question"><span class="m">X</span> est le poids d'un pain. La moyenne est de 250 g et l'écart-type est de 5 g. La plupart des poids sont proches de la moyenne. Il y a autant de pains plus lourds que de pains plus légers. Quelle est la loi de <span class="m">X</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: des valeurs regroupées autour d&#x27;une moyenne."><span>Normale <span class="m">\mathcal{N}(250\,;5^2)</span></span></button>
-    <button type="button" data-v="non" data-r="Les valeurs proches de 250 sont plus fréquentes."><span>Uniforme sur <span class="m">[245,255]</span></span></button>
-    <button type="button" data-v="non" data-r="Le second paramètre est la variance&nbsp;: 25."><span><span class="m">\mathcal{N}(250\,;5)</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: les valeurs sont surtout proches de la moyenne, autant au-dessus qu&#x27;en dessous."><span>Normale <span class="m">\mathcal{N}(250\,;5^2)</span></span></button>
+    <button type="button" data-v="non" data-r="Avec une loi uniforme, tous les poids de l&#x27;intervalle seraient aussi probables. Ici, les poids proches de 250 g sont plus fréquents."><span>Uniforme sur <span class="m">[245,255]</span></span></button>
+    <button type="button" data-v="non" data-r="Le second nombre doit être la variance&nbsp;: $5^2=25\text{,}$ pas 5."><span><span class="m">\mathcal{N}(250\,;5)</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -568,23 +568,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · On appelle 15 personnes. Chacune répond avec la probabilité 0,4, indépendamment des autres. <span class="m">X</span>&nbsp;: nombre de réponses</div>
-  <button type="button" class="ligne" data-r="Juste.">Épreuves identiques et indépendantes</button>
-  <button type="button" class="ligne" data-faux="Le nombre d&#x27;appels est fixé et on compte les réponses&nbsp;: $\mathcal{B}(15\,;0{,}4)\text{.}$"><span class="m">X\sim\mathcal{G}(0{,}4)</span></button>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">X</span> prend les valeurs de 0 à 15</button>
+  <div class="titre">Copie A · On appelle 15 personnes. Chaque personne répond avec la probabilité 0,4. Les réponses sont indépendantes. <span class="m">X</span> est le nombre de réponses</div>
+  <button type="button" class="ligne" data-r="Juste.">Les épreuves sont identiques et indépendantes</button>
+  <button type="button" class="ligne" data-faux="On connaît le nombre d&#x27;appels (15) et on compte les réponses. C&#x27;est une loi binomiale&nbsp;: $\mathcal{B}(15\,;0{,}4)\text{.}$"><span class="m">X\sim\mathcal{G}(0{,}4)</span></button>
+  <button type="button" class="ligne" data-r="Juste."><span class="m">X</span> est un nombre entier entre 0 et 15</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · 4 pannes par mois en moyenne&nbsp;; <span class="m">X</span>&nbsp;: nombre de pannes en 3 mois</div>
+  <div class="titre">Copie B · Dans une usine, il y a en moyenne 4 pannes par mois, au hasard. <span class="m">X</span> est le nombre de pannes en 3 mois</div>
   <button type="button" class="ligne" data-r="Juste.">On compte des événements pendant une période</button>
-  <button type="button" class="ligne" data-faux="Il faut adapter la moyenne à la durée&nbsp;: $\mathcal{P}(12)\text{.}$"><span class="m">X\sim\mathcal{P}(4)</span></button>
+  <button type="button" class="ligne" data-faux="4 est la moyenne pour un mois. Pour 3 mois, la moyenne est 12&nbsp;: $X\sim\mathcal{P}(12)\text{.}$"><span class="m">X\sim\mathcal{P}(4)</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\E(X)=12</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Un bus toutes les 15 minutes, arrivée à un instant quelconque. <span class="m">X</span>&nbsp;: attente</div>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">X</span> est une durée&nbsp;: loi continue</button>
-  <button type="button" class="ligne" data-faux="Ici l&#x27;attente ne dépasse pas 15 minutes et tous les instants se valent&nbsp;: $\mathcal{U}[0,15]\text{.}$">Une durée suit toujours une loi exponentielle</button>
+  <div class="titre">Copie C · Un bus passe toutes les 15 minutes. On arrive au hasard. <span class="m">X</span> est le temps d'attente, en minutes</div>
+  <button type="button" class="ligne" data-r="Juste."><span class="m">X</span> est une durée&nbsp;: c'est une loi continue</button>
+  <button type="button" class="ligne" data-faux="Ce n&#x27;est pas toujours vrai. Ici, l&#x27;attente est entre 0 et 15 minutes, et aucune durée n&#x27;est plus probable qu&#x27;une autre. C&#x27;est une loi uniforme&nbsp;: $X\sim\mathcal{U}[0,15]\text{.}$">Une durée suit toujours une loi exponentielle</button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\E(X)=7{,}5</span> minutes</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -594,7 +594,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="24">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un énoncé au hasard&nbsp;: la famille, la loi, puis le calcul.</p>
+<p>Lisez l'énoncé. Dites si on compte ou si on mesure, trouvez la loi, puis calculez.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -603,17 +603,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Première question&nbsp;: on compte ou on mesure&nbsp;?</li>
-<li>Nombre d'épreuves fixé&nbsp;: binomiale. Jusqu'au premier succès&nbsp;: géométrique. Pendant une période&nbsp;: Poisson.</li>
-<li>Instant quelconque&nbsp;: uniforme. Durée sans usure&nbsp;: exponentielle. Autour d'une moyenne&nbsp;: normale.</li>
-<li>Prélèvement sans remise&nbsp;: combinaisons, pas de loi binomiale.</li>
-<li>Toujours justifier en une phrase, puis donner les paramètres.</li>
+<li>La première question est&nbsp;: est-ce qu'on compte ou est-ce qu'on mesure&nbsp;?</li>
+<li>Quand on compte&nbsp;: si on connaît le nombre d'épreuves, c'est une loi binomiale. Si on s'arrête au premier succès, c'est une loi géométrique. Si on compte des événements pendant une période, c'est une loi de Poisson.</li>
+<li>Quand on mesure&nbsp;: au hasard entre deux limites, c'est une loi uniforme. Pour une durée sans usure, c'est une loi exponentielle. Pour des valeurs proches d'une moyenne, c'est une loi normale.</li>
+<li>Si on prend des objets sans les remettre, ce n'est pas une loi binomiale. On compte avec des combinaisons.</li>
+<li>Il faut toujours expliquer son choix en une phrase, puis donner les paramètres.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 3</b>Exercice 24.</div>
   <div class="carte"><b>Dans le cours</b>Synthèse&nbsp;: reconnaître la loi, formulaire (IV).</div>
-  <div class="carte"><b>Ensuite</b>Refaites les QCM des notions les moins sûres.</div>
+  <div class="carte"><b>Ensuite</b>Refaites les QCM des notions que vous connaissez le moins bien.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Probabilités · Thibault Caillet</p>
 </section>
@@ -748,7 +748,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -817,7 +817,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -902,7 +902,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1055,7 +1055,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1100,12 +1100,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1474,9 +1474,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1607,10 +1607,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1989,13 +1989,13 @@ const PAGE = "pr3n12";
 /* ================= Arbre de décision ================= */
 (() => {
   const F = (t, f) => ({fin: t, f});
-  const A = {q: "Que faites-vous avec $X$ ?", r: [["Je compte (nombre entier)", {q: "Qu'est-ce qui est fixé par l'énoncé ?", r: [
-      ["Le nombre d'épreuves : je compte les succès", {q: "Les épreuves sont-elles indépendantes ?", r: [["Oui, chacune a la même probabilité $p$", F("Loi binomiale $\\mathcal{B}(n,p)$", "\\P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}")], ["Non, prélèvement sans remise dans un petit lot", F("Pas de loi binomiale : combinaisons (feuille 2)", "\\P(X=k)=\\frac{\\binom{D}{k}\\binom{N-D}{n-k}}{\\binom{N}{n}}")]]}],
-      ["Le but : je m'arrête au premier succès", F("Loi géométrique $\\mathcal{G}(p)$", "\\P(X=k)=(1-p)^{k-1}p")],
-      ["La période : je compte des événements qui arrivent au hasard", F("Loi de Poisson $\\mathcal{P}(\\lambda)$, avec $\\lambda$ adapté à la période", "\\P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!}")]]}],
-    ["Je mesure (durée, poids, montant)", {q: "Comment les valeurs se répartissent-elles ?", r: [
-      ["Toutes se valent entre deux bornes", F("Loi uniforme $\\mathcal{U}[a,b]$", "\\P(c\\le X\\le d)=\\frac{d-c}{b-a}")], ["C'est une durée sans usure, de moyenne connue", F("Loi exponentielle $\\mathcal{E}(\\lambda)$, avec $\\lambda=\\frac{1}{\\text{moyenne}}$", "\\P(X>t)=e^{-\\lambda t}")],
-      ["Elles se regroupent autour d'une moyenne, avec un écart-type", F("Loi normale $\\mathcal{N}(\\mu,\\sigma^2)$", "Z=\\frac{X-\\mu}{\\sigma}")]]}]]};
+  const A = {q: "Est-ce qu'on compte $X$ ou est-ce qu'on mesure $X$ ?", r: [["On compte : $X$ est un nombre entier", {q: "Que dit l'énoncé ?", r: [
+      ["On connaît le nombre d'épreuves et on compte les succès", {q: "Les épreuves sont-elles indépendantes ?", r: [["Oui, chacune a la même probabilité $p$", F("Loi binomiale $\\mathcal{B}(n,p)$", "\\P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}")], ["Non, on prend des objets sans les remettre", F("Ce n'est pas une loi binomiale. On compte avec des combinaisons (feuille 2).", "\\P(X=k)=\\frac{\\binom{D}{k}\\binom{N-D}{n-k}}{\\binom{N}{n}}")]]}],
+      ["On s'arrête au premier succès", F("Loi géométrique $\\mathcal{G}(p)$", "\\P(X=k)=(1-p)^{k-1}p")],
+      ["On compte des événements qui arrivent au hasard pendant une période", F("Loi de Poisson $\\mathcal{P}(\\lambda)$, avec $\\lambda$ le nombre moyen d'événements pendant cette période", "\\P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!}")]]}],
+    ["On mesure : $X$ est une durée, un poids, un montant…", {q: "Que sait-on sur les valeurs de $X$ ?", r: [
+      ["Elles sont au hasard entre deux limites, et aucune n'est plus probable", F("Loi uniforme $\\mathcal{U}[a,b]$", "\\P(c\\le X\\le d)=\\frac{d-c}{b-a}")], ["C'est une durée sans usure, et on connaît la moyenne", F("Loi exponentielle $\\mathcal{E}(\\lambda)$, avec $\\lambda=\\frac{1}{\\text{moyenne}}$", "\\P(X>t)=e^{-\\lambda t}")],
+      ["La plupart sont proches de la moyenne, et on connaît l'écart-type", F("Loi normale $\\mathcal{N}(\\mu,\\sigma^2)$", "Z=\\frac{X-\\mu}{\\sigma}")]]}]]};
   let chemin = []; const z = $("#decision");
   function dessiner() {
     z.innerHTML = ""; let n = A;
@@ -2013,33 +2013,33 @@ const PAGE = "pr3n12";
 /* ================= Générateur ================= */
 const seri = (f, n = 3000) => { let s = 0; for (let k = 1; k <= n; k++) s += f(k); return s; };
 const SIT = {
-  bin() { const n = alea(5, 12), p = choisir([.1, .2, .3]), v = 1 - (1 - p) ** n; return {t: `${n} clients entrent dans un magasin. Chacun achète avec la probabilité ${fr(p)}, indépendamment des autres. $X$ est le nombre d'acheteurs.`, loi: `$\\mathcal{B}(${n}\\,;${p4(p)})$`, fam: 0, dem: ["\\P(X\\ge1)", `1-${p4(1 - p)}^{${n}}`], v, calc: sommeDe(1, n, k => pBin(n, p, k)), faux: [[1 - v, "C'est $\\P(X=0)$."], [n * p, "C'est l'espérance."], [pBin(n, p, 1), "C'est $\\P(X=1)$."]], pour: "Nombre d'épreuves fixé, on compte les succès.", autres: [`$\\mathcal{G}(${p4(p)})$`, `$\\mathcal{P}(${p4(n * p)})$`]}; },
-  geo() { const p = choisir([.1, .2, .25]), n = alea(3, 5), v = (1 - p) ** n; return {t: `Un vendeur contacte des clients un par un jusqu'à sa première vente. Chaque client achète avec la probabilité ${fr(p)}, indépendamment des autres. $X$ est le nombre de clients contactés.`, loi: `$\\mathcal{G}(${p4(p)})$`, fam: 0, dem: [`\\P(X>${n})`, `${p4(1 - p)}^{${n}}`], v, calc: 1 - sommeDe(1, n, k => pGeo(p, k)), faux: [[1 - v, `C'est $\\P(X\\le${n})$.`], [pGeo(p, n), `C'est $\\P(X=${n})$.`], [1 / p, "C'est l'espérance."]], pour: "On s'arrête au premier succès.", autres: [`$\\mathcal{B}(${n}\\,;${p4(p)})$`, `$\\mathcal{E}(${p4(p)})$`]}; },
-  poi() { const m = choisir([1, 2, 3]), d = choisir([2, 3]), L = m * d, v = Math.exp(-L); return {t: `Un standard reçoit en moyenne ${m} ${plur(m, "plainte")} par jour, au hasard. $X$ est le nombre de plaintes en ${d} jours.`, loi: `$\\mathcal{P}(${L})$`, fam: 0, dem: ["\\P(X=0)", `e^{-${L}}`], v, calc: 1 - (() => { let p = Math.exp(-L), s = 0; for (let k = 1; k < 80; k++) { p *= L / k; s += p; } return s; })(), faux: [[Math.exp(-m), "La moyenne doit être adaptée à la durée."], [1 - v, "C'est $\\P(X\\ge1)$."], [0, "Une période sans plainte est possible."]], d: 6, pour: "On compte des événements pendant une période.", autres: [`$\\mathcal{P}(${m})$`, `$\\mathcal{E}(${L})$`]}; },
-  uni() { const L = choisir([10, 20, 30, 40]), t = L / choisir([5, 10]), v = (L - t) / L; return {t: `Une navette passe toutes les ${L} minutes. Vous arrivez à un instant quelconque. $X$ est votre attente, en minutes.`, loi: `$\\mathcal{U}[0,${L}]$`, fam: 1, dem: [`\\P(X>${t})`, `\\dfrac{${L}-${t}}{${L}}`], v, calc: 1 - simpson(() => 1 / L, 0, t), faux: [[t / L, `C'est $\\P(X\\le${t})$.`], [1 / L, "C'est la densité."], [Math.exp(-t / L), "Ce serait une loi exponentielle."]], pour: "Tous les instants se valent entre deux bornes.", autres: [`$\\mathcal{E}(${p4(1 / L)})$`, `$\\mathcal{P}(${L})$`]}; },
-  exp() { const m = choisir([5, 10, 20, 50]), t = m * choisir([.5, 2, 1]), v = Math.exp(-t / m); return {t: `Un appareil tombe en panne tous les ${m} mois en moyenne, sans usure. $X$ est la durée, en mois, avant la prochaine panne.`, loi: `$\\mathcal{E}(${p4(1 / m)})$`, fam: 1, dem: [`\\P(X>${nt(t)})`, `e^{-${p4(t / m)}}`], v, calc: 1 - simpson(x => Math.exp(-x / m) / m, 0, t, 2000), faux: [[1 - v, `C'est $\\P(X\\le${nt(t)})$.`], [t / m, "Il faut l'exponentielle."], [v / m, "C'est la densité."]], pour: "Une durée sans usure.", autres: [`$\\mathcal{E}(${m})$`, `$\\mathcal{U}[0,${m}]$`]}; },
-  nor() { const s = choisir([5, 10, 20]), m = s * alea(8, 20), z = choisir([.8, 1.2, 1.4, 1.6, 2]), x = m + z * s, P = PhiT(z); return {t: `Le poids d'un article est de ${m} g en moyenne, avec un écart-type de ${s} g ; les valeurs se regroupent symétriquement autour de la moyenne. $X$ est ce poids. On donne $\\Phi(${nt(z)})\\approx${p4(P)}$.`, loi: `$\\mathcal{N}(${m}\\,;${s}^2)$`, fam: 1, dem: [`\\P(X>${nt(x)})`, `1-\\Phi(${nt(z)})`], v: rond(1 - P), calc: rond(.5 - simpson(phiD, 0, z)), faux: [[P, `C'est $\\P(X\\le${nt(x)})$.`], [rond(2 * P - 1), "C'est l'aire entre $-z$ et $z$."], [rond(P - .5), "C'est l'aire entre la moyenne et la borne."]], pour: "Des valeurs regroupées autour d'une moyenne.", autres: [`$\\mathcal{N}(${m}\\,;${s})$`, `$\\mathcal{U}[${m - s},${m + s}]$`]}; },
+  bin() { const n = alea(5, 12), p = choisir([.1, .2, .3]), v = 1 - (1 - p) ** n; return {t: `${n} clients entrent dans un magasin. Chaque client achète avec la probabilité ${fr(p)}. Les clients sont indépendants. $X$ est le nombre de clients qui achètent.`, loi: `$\\mathcal{B}(${n}\\,;${p4(p)})$`, fam: 0, dem: ["\\P(X\\ge1)", `1-${p4(1 - p)}^{${n}}`], v, calc: sommeDe(1, n, k => pBin(n, p, k)), faux: [[1 - v, "C'est $\\P(X=0)$."], [n * p, "C'est l'espérance, pas une probabilité."], [pBin(n, p, 1), "C'est $\\P(X=1)$."]], pour: "On connaît le nombre d'épreuves et on compte les succès.", autres: [`$\\mathcal{G}(${p4(p)})$`, `$\\mathcal{P}(${p4(n * p)})$`]}; },
+  geo() { const p = choisir([.1, .2, .25]), n = alea(3, 5), v = (1 - p) ** n; return {t: `Un vendeur appelle des clients un par un. Il s'arrête à sa première vente. Chaque client achète avec la probabilité ${fr(p)}. Les clients sont indépendants. $X$ est le nombre de clients appelés.`, loi: `$\\mathcal{G}(${p4(p)})$`, fam: 0, dem: [`\\P(X>${n})`, `${p4(1 - p)}^{${n}}`], v, calc: 1 - sommeDe(1, n, k => pGeo(p, k)), faux: [[1 - v, `C'est $\\P(X\\le${n})$.`], [pGeo(p, n), `C'est $\\P(X=${n})$.`], [1 / p, "C'est l'espérance, pas une probabilité."]], pour: "On s'arrête au premier succès.", autres: [`$\\mathcal{B}(${n}\\,;${p4(p)})$`, `$\\mathcal{E}(${p4(p)})$`]}; },
+  poi() { const m = choisir([1, 2, 3]), d = choisir([2, 3]), L = m * d, v = Math.exp(-L); return {t: `Un service client reçoit en moyenne ${m} ${plur(m, "plainte")} par jour. Les plaintes arrivent au hasard. $X$ est le nombre de plaintes en ${d} jours.`, loi: `$\\mathcal{P}(${L})$`, fam: 0, dem: ["\\P(X=0)", `e^{-${L}}`], v, calc: 1 - (() => { let p = Math.exp(-L), s = 0; for (let k = 1; k < 80; k++) { p *= L / k; s += p; } return s; })(), faux: [[Math.exp(-m), `C'est le calcul avec la moyenne d'un seul jour. Il faut la moyenne pour ${d} jours.`], [1 - v, "C'est $\\P(X\\ge1)$."], [0, "Il est possible de n'avoir aucune plainte : la probabilité n'est pas égale à 0."]], d: 6, pour: "On compte des événements pendant une période.", autres: [`$\\mathcal{P}(${m})$`, `$\\mathcal{E}(${L})$`]}; },
+  uni() { const L = choisir([10, 20, 30, 40]), t = L / choisir([5, 10]), v = (L - t) / L; return {t: `Une navette passe toutes les ${L} minutes. Vous arrivez au hasard. $X$ est votre temps d'attente, en minutes.`, loi: `$\\mathcal{U}[0,${L}]$`, fam: 1, dem: [`\\P(X>${t})`, `\\dfrac{${L}-${t}}{${L}}`], v, calc: 1 - simpson(() => 1 / L, 0, t), faux: [[t / L, `C'est $\\P(X\\le${t})$.`], [1 / L, "C'est la densité, pas une probabilité."], [Math.exp(-t / L), "C'est le calcul pour une loi exponentielle. Ici, la loi est uniforme."]], pour: "On arrive au hasard : toutes les durées entre 0 et la durée maximale sont aussi probables.", autres: [`$\\mathcal{E}(${p4(1 / L)})$`, `$\\mathcal{P}(${L})$`]}; },
+  exp() { const m = choisir([5, 10, 20, 50]), t = m * choisir([.5, 2, 1]), v = Math.exp(-t / m); return {t: `Un appareil tombe en panne en moyenne tous les ${m} mois. Il n'y a pas d'usure. $X$ est la durée, en mois, avant la prochaine panne.`, loi: `$\\mathcal{E}(${p4(1 / m)})$`, fam: 1, dem: [`\\P(X>${nt(t)})`, `e^{-${p4(t / m)}}`], v, calc: 1 - simpson(x => Math.exp(-x / m) / m, 0, t, 2000), faux: [[1 - v, `C'est $\\P(X\\le${nt(t)})$.`], [t / m, "C'est seulement $\\lambda t$. Il faut calculer $e^{-\\lambda t}$."], [v / m, "C'est la densité, pas une probabilité."]], pour: "On mesure une durée sans usure.", autres: [`$\\mathcal{E}(${m})$`, `$\\mathcal{U}[0,${m}]$`]}; },
+  nor() { const s = choisir([5, 10, 20]), m = s * alea(8, 20), z = choisir([.8, 1.2, 1.4, 1.6, 2]), x = m + z * s, P = PhiT(z); return {t: `$X$ est le poids d'un article, en grammes. La moyenne est de ${m} g et l'écart-type est de ${s} g. La plupart des poids sont proches de la moyenne, avec autant de valeurs au-dessus qu'en dessous. On donne $\\Phi(${nt(z)})\\approx${p4(P)}$.`, loi: `$\\mathcal{N}(${m}\\,;${s}^2)$`, fam: 1, dem: [`\\P(X>${nt(x)})`, `1-\\Phi(${nt(z)})`], v: rond(1 - P), calc: rond(.5 - simpson(phiD, 0, z)), faux: [[P, `C'est $\\P(X\\le${nt(x)})$.`], [rond(2 * P - 1), "C'est l'aire entre $-z$ et $z$."], [rond(P - .5), `C'est l'aire entre la moyenne et ${nt(x).replace("{,}", ",")}.`]], pour: "On mesure un poids, et la plupart des valeurs sont proches de la moyenne.", autres: [`$\\mathcal{N}(${m}\\,;${s})$`, `$\\mathcal{U}[${m - s},${m + s}]$`]}; },
 };
 function tirerSyn() {
   const S = SIT[choisir(Object.keys(SIT))]();
-  return { consigne: S.t + `<br>Donnez la loi de $X$, puis calculez $${S.dem[0]}$.`, empile: true, depart: `${S.dem[0]}=\\ ?`, brut: {val: S.v, calc: S.calc},
-    etapes: [pas("$X$ se compte ou se mesure ?", S.fam ? ["on mesure : loi continue", "Oui : une durée ou un poids."] : ["on compte : loi discrète", "Oui : un nombre entier."], "$X$ prend-elle seulement des valeurs entières ?", S.fam ? [["on compte : loi discrète", "$X$ peut prendre toutes les valeurs d'un intervalle."]] : [["on mesure : loi continue", "$X$ est un nombre entier."]], `\\text{Loi ${S.fam ? "continue" : "discrète"}}`, "\\text{Famille}"),
-      pas("quelle loi, avec quels paramètres ?", [S.loi, "Oui. " + S.pour], S.pour, S.autres.map(a => [a, "Reprenez l'arbre : " + S.pour[0].toLowerCase() + S.pour.slice(1) + " Vérifiez aussi les paramètres."]), `X\\sim${S.loi.slice(1, -1)}`, "\\text{Loi}")],
+  return { consigne: S.t + `<br>Trouvez la loi de $X$, puis calculez $${S.dem[0]}$.`, empile: true, depart: `${S.dem[0]}=\\ ?`, brut: {val: S.v, calc: S.calc},
+    etapes: [pas("est-ce qu'on compte $X$ ou est-ce qu'on mesure $X$ ?", S.fam ? ["on mesure : loi continue", "Oui : $X$ est une durée ou un poids."] : ["on compte : loi discrète", "Oui : $X$ est un nombre entier."], "$X$ est-il toujours un nombre entier ?", S.fam ? [["on compte : loi discrète", "$X$ peut être un nombre à virgule : on le mesure."]] : [["on mesure : loi continue", "$X$ est un nombre entier : on le compte."]], `\\text{Loi ${S.fam ? "continue" : "discrète"}}`, "\\text{Famille}"),
+      pas("quelle est la loi de $X$, avec ses paramètres ?", [S.loi, "Oui. " + S.pour], S.pour, S.autres.map(a => [a, "Non. " + S.pour + " Vérifiez aussi les paramètres."]), `X\\sim${S.loi.slice(1, -1)}`, "\\text{Loi}")],
     final: {question: `Que vaut $${S.dem[0]}$, arrondi à $10^{-${S.d || 4}}$ ?`, options: choixP(S.v, S.faux, S.d || 4)}, verif: `$${S.dem[0]}=${S.dem[1]}${S.fam && /Phi/.test(S.dem[1]) ? "\\approx" + p4(S.v) : eg(S.v, S.d || 4)}$.` };
 }
 guide(tirerSyn, "l'exercice 24 de la feuille 3");
 
 /* ================= QCM final ================= */
 const LOIS = {bin: "binomiale", geo: "géométrique", poi: "de Poisson", uni: "uniforme", exp: "exponentielle", nor: "normale"};
-const quelle = (bonne, textes) => () => qTexte(choisir(textes) + " Quelle loi pour $X$ ?", "loi " + LOIS[bonne], melanger(Object.keys(LOIS).filter(k => k !== bonne)).slice(0, 3).map(k => ["loi " + LOIS[k], ({bin: "Il faudrait un nombre d'épreuves fixé, et compter les succès.", geo: "Il faudrait s'arrêter au premier succès.", poi: "Il faudrait compter des événements sur une période.", uni: "Il faudrait deux bornes, sans valeur préférée.", exp: "Il faudrait une durée sans usure, de moyenne connue.", nor: "Il faudrait une mesure regroupée autour d'une moyenne."})[k]]), `<p>${({bin: "Nombre d'épreuves fixé, identiques et indépendantes : on compte les succès.", geo: "On répète jusqu'au premier succès.", poi: "On compte des arrivées au hasard pendant une période.", uni: "Tous les instants se valent entre deux bornes.", exp: "Une durée sans usure, dont on connaît la moyenne.", nor: "Des valeurs regroupées symétriquement autour d'une moyenne."})[bonne]}</p>`);
+const quelle = (bonne, textes) => () => qTexte(choisir(textes) + " Quelle est la loi de $X$ ?", "loi " + LOIS[bonne], melanger(Object.keys(LOIS).filter(k => k !== bonne)).slice(0, 3).map(k => ["loi " + LOIS[k], ({bin: "Pour une loi binomiale, il faut connaître le nombre d'épreuves et compter les succès.", geo: "Pour une loi géométrique, il faut s'arrêter au premier succès.", poi: "Pour une loi de Poisson, il faut compter des événements pendant une période.", uni: "Pour une loi uniforme, il faut une valeur au hasard entre deux limites.", exp: "Pour une loi exponentielle, il faut mesurer une durée sans usure.", nor: "Pour une loi normale, il faut mesurer des valeurs proches d'une moyenne, avec un écart-type."})[k]]), `<p>${({bin: "On connaît le nombre d'épreuves. Elles sont identiques et indépendantes, et on compte les succès.", geo: "On fait des essais et on s'arrête au premier succès.", poi: "On compte des événements qui arrivent au hasard pendant une période.", uni: "La valeur est au hasard entre deux limites, et aucune n'est plus probable.", exp: "On mesure une durée sans usure, et on connaît la moyenne.", nor: "La plupart des valeurs sont proches de la moyenne, autant au-dessus qu'en dessous."})[bonne]}</p>`);
 qcmP([
-  quelle("bin", ["Un sondeur interroge 40 passants. Chacun accepte de répondre avec la probabilité 0,2, indépendamment des autres. $X$ : nombre de réponses.", "Un avion compte 150 passagers. Chacun se présente avec la probabilité 0,95, indépendamment des autres. $X$ : nombre de passagers présents."]),
-  quelle("geo", ["On teste des clés une par une, au hasard et avec remise, jusqu'à ouvrir la porte. $X$ : nombre d'essais.", "Un joueur relance un dé jusqu'à obtenir un 6. $X$ : nombre de lancers."]),
-  quelle("poi", ["Un site reçoit en moyenne 25 avis par jour, au hasard. $X$ : nombre d'avis reçus demain.", "Une autoroute compte en moyenne 2 accidents par semaine, au hasard. $X$ : nombre d'accidents le mois prochain."]),
-  quelle("exp", ["Un composant électronique ne s'use pas et dure 3 ans en moyenne. $X$ : sa durée de vie.", "Des appels arrivent au hasard, un toutes les 4 minutes en moyenne. $X$ : temps avant le prochain appel."]),
-  () => { const n = alea(20, 60), p = choisir([.1, .2, .4]); return qTexte(`${n} dossiers sont traités. Chacun contient une erreur avec la probabilité $${p4(p)}$, indépendamment des autres. $X$ est le nombre de dossiers avec erreur. Que valent $\\E(X)$ et $\\Var(X)$ ?`, `$${p4(n * p)}$ et $${p4(n * p * (1 - p))}$`, [[`$${p4(n * p)}$ et $${p4(n * p)}$`, "Ce serait vrai pour une loi de Poisson."], [`$${p4(n * p * (1 - p))}$ et $${p4(n * p)}$`, "L'ordre est inversé."], [`$${p4(1 / p)}$ et $${p4((1 - p) / p ** 2)}$`, "Ce sont les formules de la loi géométrique."]], `<p>$np=${p4(n * p)}$ et $np(1-p)=${p4(n * p * (1 - p))}$.</p>`); },
-  () => { const N = alea(10, 15), D = alea(3, 5), n = 4; return qTexte(`On prélève <strong>ensemble</strong> ${n} articles dans un carton de ${N}, dont ${D} abîmés. $X$ est le nombre d'articles abîmés prélevés. Pourquoi $X$ ne suit-elle pas une loi binomiale ?`, "les prélèvements se font sans remise, donc ne sont pas indépendants", [["le nombre d'articles prélevés n'est pas fixé à l'avance", `Il est fixé : ${n}.`], ["un article peut être ni abîmé, ni en bon état", "Il y a bien deux issues."], ["le nombre d'articles abîmés est trop petit dans ce carton", "Ce n'est pas une condition."]], "<p>Sans remise dans un petit lot, la composition change à chaque prélèvement. On compte avec des combinaisons.</p>"); },
-  () => { const m = choisir([2, 5, 10]), u = choisir([4, 5, 6]); return qTexte(`Des colis arrivent au hasard, ${60 / u} par heure en moyenne. Quelle loi pour le temps $T$ entre deux colis, en minutes ?`, `exponentielle, de moyenne ${u} minutes`, [[`exponentielle, de moyenne ${60 / u} minutes`, `${60 / u} est le nombre de colis par heure.`], [`de Poisson, de moyenne ${60 / u} colis`, "C'est la loi du nombre de colis en une heure."], [`uniforme, entre 0 et ${u} minutes`, `L'attente peut dépasser ${u} minutes.`]], `<p>${60 / u} colis en 60 minutes : un toutes les ${u} minutes en moyenne.</p>`); },
+  quelle("bin", ["On pose une question à 40 personnes dans la rue. Chaque personne accepte de répondre avec la probabilité 0,2. Les personnes sont indépendantes. $X$ est le nombre de réponses.", "150 personnes ont un billet pour un avion. Chaque personne vient à l'aéroport avec la probabilité 0,95. Les personnes sont indépendantes. $X$ est le nombre de personnes qui viennent."]),
+  quelle("geo", ["Une seule clé d'un sac ouvre la porte. On prend une clé au hasard, on l'essaie, puis on la remet dans le sac. On recommence jusqu'à ouvrir la porte. $X$ est le nombre d'essais.", "Un joueur lance un dé et s'arrête quand il fait un 6. $X$ est le nombre de lancers."]),
+  quelle("poi", ["Un site reçoit en moyenne 25 avis de clients par jour. Les avis arrivent au hasard. $X$ est le nombre d'avis reçus demain.", "Sur une autoroute, il y a en moyenne 2 accidents par semaine, au hasard. $X$ est le nombre d'accidents pendant le mois prochain."]),
+  quelle("exp", ["Une pièce électronique dure 3 ans en moyenne. Elle ne s'use pas. $X$ est la durée de vie de la pièce.", "Des appels arrivent au hasard. Il y a un appel toutes les 4 minutes en moyenne. $X$ est le temps avant le prochain appel."]),
+  () => { const n = alea(20, 60), p = choisir([.1, .2, .4]); return qTexte(`Une entreprise a ${n} dossiers. Chaque dossier contient une erreur avec la probabilité $${p4(p)}$. Les dossiers sont indépendants. $X$ est le nombre de dossiers avec une erreur. Que valent $\\E(X)$ et $\\Var(X)$ ?`, `$${p4(n * p)}$ et $${p4(n * p * (1 - p))}$`, [[`$${p4(n * p)}$ et $${p4(n * p)}$`, "L'espérance et la variance sont égales pour une loi de Poisson. Ici, c'est une loi binomiale."], [`$${p4(n * p * (1 - p))}$ et $${p4(n * p)}$`, "Les deux nombres sont à l'envers : on demande d'abord l'espérance, puis la variance."], [`$${p4(1 / p)}$ et $${p4((1 - p) / p ** 2)}$`, "Ce sont les formules de la loi géométrique. Ici, c'est une loi binomiale."]], `<p>$np=${p4(n * p)}$ et $np(1-p)=${p4(n * p * (1 - p))}$.</p>`); },
+  () => { const N = alea(10, 15), D = alea(3, 5), n = 4; return qTexte(`Dans un carton, il y a ${N} articles, et ${D} sont abîmés. On prend ${n} articles <strong>en même temps</strong>. $X$ est le nombre d'articles abîmés parmi ces ${n} articles. Pourquoi $X$ ne suit-elle pas une loi binomiale ?`, "on ne remet pas les articles, donc les tirages ne sont pas indépendants", [["on ne sait pas à l'avance combien d'articles on va prendre", `On le sait : on prend ${n} articles.`], ["un article peut être ni abîmé, ni en bon état", "Un article est abîmé ou en bon état. Il y a bien deux possibilités."], ["il n'y a pas assez d'articles abîmés dans ce carton", "Le nombre d'articles abîmés n'est pas la raison."]], "<p>Quand on prend un article sans le remettre, le contenu du carton change. Les tirages ne sont donc pas indépendants. Il faut compter avec des combinaisons.</p>"); },
+  () => { const m = choisir([2, 5, 10]), u = choisir([4, 5, 6]); return qTexte(`Des colis arrivent au hasard dans un entrepôt. Il y a ${60 / u} colis par heure en moyenne. $T$ est le temps entre deux colis, en minutes. Quelle est la loi de $T$ ?`, `exponentielle, de moyenne ${u} minutes`, [[`exponentielle, de moyenne ${60 / u} minutes`, `${60 / u} est le nombre de colis par heure, pas un temps.`], [`de Poisson, de moyenne ${60 / u} colis`, "C'est la loi du nombre de colis en une heure."], [`uniforme, entre 0 et ${u} minutes`, `${u} minutes est la moyenne, pas le maximum. Le temps peut être plus long.`]], `<p>S'il y a ${60 / u} colis en 60 minutes, il y a un colis toutes les ${u} minutes en moyenne.</p>`); },
   () => { const S = SIT[choisir(["bin", "geo", "poi", "exp"])](); return qNum({d: S.d || 4, enonce: S.t + ` Que vaut $${S.dem[0]}$ ?`, juste: S.v, calcul: S.calc, faux: S.faux, corr: `<p>${S.pour} $X\\sim${S.loi.slice(1)}, donc $${S.dem[0]}=${S.dem[1]}${eg(S.v, S.d || 4)}$.</p>`}); },
 ]);
 demarrerP();

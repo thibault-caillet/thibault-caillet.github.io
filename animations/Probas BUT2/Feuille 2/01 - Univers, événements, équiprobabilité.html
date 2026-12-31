@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 1 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>Univers, événements, équiprobabilité</h1>
-  <p class="chapeau">Une probabilité mesure la part des issues qui réalisent un événement. Encore faut-il que toutes les issues aient la même chance&nbsp;: c'est la première question à se poser.</p>
+  <p class="chapeau">Une issue est un résultat possible d'une expérience (par exemple, «&nbsp;obtenir 6&nbsp;» avec un dé). Pour trouver une probabilité, on peut compter des issues et faire une division. Mais il faut que toutes les issues aient la même chance. C'est la première chose à vérifier.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Deux dés pour une remise</h2>
-<p>Un magasin propose à ses clients de lancer deux dés. Une somme de 7 donne une remise de 5&nbsp;%, une somme de 12 donne une remise de 50&nbsp;%.</p>
+<p>Dans un magasin, les clients peuvent lancer deux dés pour gagner une remise. On additionne les deux dés. Si la somme est 7, la remise est de 5&nbsp;%. Si la somme est 12, la remise est de 50&nbsp;%.</p>
 <div class="qcm">
-  <p class="question">Ces deux sommes ont-elles la même probabilité&nbsp;?</p>
+  <p class="question">Les sommes 7 et 12 ont-elles la même probabilité&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="non" data-r="Il y a bien 11 sommes, mais elles n&#x27;ont pas toutes la même chance."><span>Oui, il y a 11 sommes possibles, de 2 à 12</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 7 s&#x27;obtient de 6 façons (1 et 6, 2 et 5…), 12 d&#x27;une seule (6 et 6)."><span>Non, 7 est plus probable</span></button>
-    <button type="button" data-v="non" data-r="12 demande un 6 sur chaque dé&nbsp;: une seule façon."><span>Non, 12 est plus probable</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il y a 6 façons d&#x27;obtenir 7 (1 et 6, 2 et 5…), mais une seule façon d&#x27;obtenir 12 (6 et 6)."><span>Non, 7 est plus probable</span></button>
+    <button type="button" data-v="non" data-r="Pour obtenir 12, il faut un 6 sur chaque dé. Il y a donc une seule façon."><span>Non, 12 est plus probable</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,14 +448,14 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="idee" data-exercices="1">
 <div class="num">2 · L'idée</div>
 <h2>Compter des cases</h2>
-<p>Chaque case est une issue&nbsp;: le premier dé en ligne, le second en colonne. Les 36 cases ont la même chance. Choisissez un événement, ou touchez des cases.</p>
+<p>Chaque case du tableau est une issue. La ligne donne le résultat du premier dé, la colonne donne le résultat du deuxième dé. Les 36 cases ont la même chance. Choisissez un événement, ou touchez des cases.</p>
 <div class="scene">
-<div class="puces" id="p-ev" role="group"><button type="button" data-k="0">Somme égale à 7</button><button type="button" data-k="1">Somme égale à 12</button><button type="button" data-k="2">Au moins un 6</button><button type="button" data-k="3">Un double</button><button type="button" data-k="4">Somme au moins 10</button><button type="button" data-k="5">Aucun 6</button></div>
+<div class="puces" id="p-ev" role="group"><button type="button" data-k="0">Somme égale à 7</button><button type="button" data-k="1">Somme égale à 12</button><button type="button" data-k="2">Au moins un 6</button><button type="button" data-k="3">Un double</button><button type="button" data-k="4">Somme égale à 10 ou plus</button><button type="button" data-k="5">Aucun 6</button></div>
 <div class="issues" id="issues" style="grid-template-columns:repeat(7,1fr)"></div>
 <div class="mesure" id="m-ev" aria-live="polite"></div>
 </div>
 <div class="encadre cle">
-<p><strong>Univers</strong> <span class="m">\Omega</span>&nbsp;: l'ensemble de toutes les issues. <strong>Événement</strong>&nbsp;: une partie de <span class="m">\Omega\text{.}</span></p>
+<p><strong>Univers</strong> <span class="m">\Omega</span>&nbsp;: l'ensemble de toutes les issues. <strong>Événement</strong>&nbsp;: un ensemble d'issues, c'est-à-dire une partie de <span class="m">\Omega\text{.}</span></p>
 <p>Si toutes les issues ont la même probabilité (<strong>équiprobabilité</strong>)&nbsp;: <div class="md">\P(A)=\frac{|A|}{|\Omega|}=\frac{\text{cas favorables}}{\text{cas possibles}}</div></p>
 </div>
 <div class="encadre">
@@ -471,19 +471,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="encadre">
 <ol>
 <li>Décrire <span class="m">\Omega</span> et vérifier que les issues sont équiprobables («&nbsp;au hasard&nbsp;», «&nbsp;dé équilibré&nbsp;»).</li>
-<li>Lister ou compter les cas favorables.</li>
+<li>Compter les cas favorables, c'est-à-dire les issues qu'on cherche.</li>
 <li>Diviser par <span class="m">|\Omega|</span> et simplifier.</li>
-<li>«&nbsp;Au moins un&nbsp;»&nbsp;: passer par le contraire, «&nbsp;aucun&nbsp;».</li>
+<li>Pour «&nbsp;au moins un&nbsp;», calculer d'abord la probabilité du contraire, «&nbsp;aucun&nbsp;».</li>
 </ol>
 </div>
 <h3>Exemple 1 · Un numéro au hasard (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>On tire au hasard un numéro de 1 à 20. On note <span class="m">A</span> «&nbsp;le numéro est un multiple de 4&nbsp;» et <span class="m">B</span> «&nbsp;le numéro est supérieur ou égal à 15&nbsp;».</p>
+<p>On tire au hasard un numéro de 1 à 20. On note <span class="m">A</span> l'événement «&nbsp;le numéro est un multiple de 4&nbsp;» et <span class="m">B</span> l'événement «&nbsp;le numéro est supérieur ou égal à 15&nbsp;».</p>
 <div class="qcm">
-  <p class="question">Combien l'univers a-t-il d'issues&nbsp;?</p>
+  <p class="question">Combien y a-t-il d'issues dans l'univers&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui, équiprobables car le tirage est fait au hasard."><span>20</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Ces 20 issues ont la même probabilité, car on tire au hasard."><span>20</span></button>
     <button type="button" data-v="non" data-r="$A$ et $B$ sont deux événements, pas des issues."><span>2</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -498,19 +498,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
   <p class="question">Que vaut <span class="m">\P(A\cap B)</span>&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: 16 et 20 sont dans les deux ensembles."><span><span class="m">\frac{2}{20}=0{,}1</span></span></button>
-    <button type="button" data-v="non" data-r="Ce produit n&#x27;est valable que pour des événements indépendants (notion 4). Ici, on compte."><span><span class="m">0{,}25\times0{,}3=0{,}075</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est «&nbsp;et&nbsp;», pas «&nbsp;ou&nbsp;»."><span><span class="m">0{,}25+0{,}3=0{,}55</span></span></button>
+    <button type="button" data-v="non" data-r="On peut multiplier seulement si les événements sont indépendants (notion 4). Ici, on compte les numéros communs."><span><span class="m">0{,}25\times0{,}3=0{,}075</span></span></button>
+    <button type="button" data-v="non" data-r="On cherche $A$ «&nbsp;et&nbsp;» $B$, pas $A$ «&nbsp;ou&nbsp;» $B\text{.}$ Il ne faut pas additionner."><span><span class="m">0{,}25+0{,}3=0{,}55</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>«&nbsp;<span class="m">A</span> ou <span class="m">B</span>&nbsp;»&nbsp;:</p>
+<p>On calcule maintenant la probabilité de «&nbsp;<span class="m">A</span> ou <span class="m">B</span>&nbsp;»&nbsp;:</p>
 <div class="md">\P(A\cup B)=0{,}25+0{,}3-0{,}1=0{,}45</div>
-<p>Contrôle&nbsp;: <span class="m">A\cup B</span> contient 9 numéros, et <span class="m">\frac{9}{20}=0{,}45\text{.}</span></p>
+<p>On vérifie en comptant&nbsp;: <span class="m">A\cup B</span> contient 9 numéros, et <span class="m">\frac{9}{20}=0{,}45\text{.}</span></p>
 </div>
 <div class="etape">
-<p>«&nbsp;Ni <span class="m">A\text{,}</span> ni <span class="m">B</span>&nbsp;»&nbsp;: le contraire de «&nbsp;<span class="m">A</span> ou <span class="m">B</span>&nbsp;».</p>
+<p>L'événement «&nbsp;ni <span class="m">A\text{,}</span> ni <span class="m">B</span>&nbsp;» est le contraire de «&nbsp;<span class="m">A</span> ou <span class="m">B</span>&nbsp;». Sa probabilité est&nbsp;:</p>
 <div class="md">1-0{,}45=0{,}55</div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
@@ -518,23 +518,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h3>Exemple 2 · Des données en pourcentage (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Dans une clientèle, 55&nbsp;% des clients commandent en ligne <span class="m">\text{(}L\text{),}</span> 40&nbsp;% en magasin <span class="m">\text{(}M\text{)}</span> et 15&nbsp;% font les deux. On choisit un client au hasard.</p>
+<p>Une entreprise vend en ligne et en magasin. 55&nbsp;% de ses clients achètent en ligne <span class="m">\text{(}L\text{),}</span> 40&nbsp;% achètent en magasin <span class="m">\text{(}M\text{)}</span> et 15&nbsp;% font les deux. On choisit un client au hasard.</p>
 <div class="saisie" data-reponse="0.8" data-ok="Exact&nbsp;: $0{,}55+0{,}40-0{,}15=0{,}80\text{.}$" data-non="Les 15&nbsp;% qui font les deux sont comptés deux fois." data-aide="$0{,}55+0{,}40-0{,}15\text{.}$">
-  <p class="question">Probabilité qu'il commande en ligne ou en magasin&nbsp;?</p>
+  <p class="question">Quelle est la probabilité que ce client achète en ligne ou en magasin&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\P(L\cup M)=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.2" data-ok="Exact&nbsp;: $1-0{,}80=0{,}20\text{.}$" data-non="C&#x27;est le contraire de «&nbsp;en ligne ou en magasin&nbsp;»." data-aide="$1-0{,}80\text{.}$">
-  <p class="question">Probabilité qu'il ne fasse ni l'un ni l'autre&nbsp;?</p>
+<div class="saisie" data-reponse="0.2" data-ok="Exact&nbsp;: $1-0{,}80=0{,}20\text{.}$" data-non="Cherchez le contraire de «&nbsp;en ligne ou en magasin&nbsp;»." data-aide="$1-0{,}80\text{.}$">
+  <p class="question">Quelle est la probabilité que ce client n'achète ni en ligne ni en magasin&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.4" data-ok="Exact&nbsp;: $0{,}55-0{,}15=0{,}40\text{.}$" data-non="Retirez ceux qui font les deux." data-aide="$0{,}55-0{,}15\text{.}$">
-  <p class="question">Probabilité qu'il commande <strong>seulement</strong> en ligne&nbsp;?</p>
+<div class="saisie" data-reponse="0.4" data-ok="Exact&nbsp;: $0{,}55-0{,}15=0{,}40\text{.}$" data-non="Partez des clients qui achètent en ligne et retirez ceux qui font les deux." data-aide="$0{,}55-0{,}15\text{.}$">
+  <p class="question">Quelle est la probabilité que ce client achète <strong>seulement</strong> en ligne&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -549,24 +549,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Deux dés&nbsp;: probabilité d'obtenir une somme égale à 4</div>
+  <div class="titre">Copie A · On lance deux dés. Quelle est la probabilité d'obtenir une somme égale à 4&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">|\Omega|=6\times6=36</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: trois cases.">Cas favorables&nbsp;: <span class="m">(1,3)\text{,}</span> <span class="m">(2,2)\text{,}</span> <span class="m">(3,1)</span></button>
-  <button type="button" class="ligne" data-faux="Les 11 sommes ne sont pas équiprobables. On compte les cases&nbsp;: $\frac{3}{36}=\frac{1}{12}\text{.}$">11 sommes possibles, donc <span class="m">\P=\frac{1}{11}</span></button>
+  <button type="button" class="ligne" data-faux="Les 11 sommes n&#x27;ont pas toutes la même probabilité. On compte les cases du tableau&nbsp;: $\frac{3}{36}=\frac{1}{12}\text{.}$">Il y a 11 sommes possibles, donc <span class="m">\P=\frac{1}{11}</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · <span class="m">\P(A)=0{,}6\text{,}</span> <span class="m">\P(B)=0{,}5\text{,}</span> <span class="m">\P(A\cap B)=0{,}3</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(\overline{A})=0{,}4</span></button>
-  <button type="button" class="ligne" data-faux="Une probabilité ne dépasse jamais 1. $0{,}6+0{,}5-0{,}3=0{,}8\text{.}$"><span class="m">\P(A\cup B)=0{,}6+0{,}5=1{,}1</span></button>
+  <button type="button" class="ligne" data-faux="Une probabilité n&#x27;est jamais plus grande que 1. Il faut retirer l&#x27;intersection&nbsp;: $0{,}6+0{,}5-0{,}3=0{,}8\text{.}$"><span class="m">\P(A\cup B)=0{,}6+0{,}5=1{,}1</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(\overline{B})=0{,}5</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Trois pièces équilibrées&nbsp;: probabilité d'obtenir au moins un pile</div>
+  <div class="titre">Copie C · On lance trois pièces équilibrées. Quelle est la probabilité d'obtenir au moins un pile&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">|\Omega|=2^3=8</span></button>
-  <button type="button" class="ligne" data-r="Juste.">Contraire&nbsp;: «&nbsp;trois faces&nbsp;», une seule issue</button>
-  <button type="button" class="ligne" data-faux="C&#x27;est la probabilité du contraire. On cherche $1-\frac{1}{8}=\frac{7}{8}\text{.}$"><span class="m">\P=\frac{1}{8}</span></button>
+  <button type="button" class="ligne" data-r="Juste.">Le contraire est «&nbsp;obtenir trois fois face&nbsp;»&nbsp;: il y a une seule issue</button>
+  <button type="button" class="ligne" data-faux="C&#x27;est la probabilité du contraire. La bonne réponse est $1-\frac{1}{8}=\frac{7}{8}\text{.}$"><span class="m">\P=\frac{1}{8}</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -575,7 +575,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="1 à 4">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un numéro tiré au hasard, deux événements&nbsp;: comptez, puis combinez.</p>
+<p>On tire un numéro au hasard et on étudie deux événements. Comptez d'abord les numéros, puis calculez la probabilité demandée.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -584,8 +584,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Équiprobabilité&nbsp;: à justifier («&nbsp;au hasard&nbsp;», «&nbsp;équilibré&nbsp;»), puis cas favorables sur cas possibles.</li>
-<li>Les valeurs d'une somme de deux dés ne sont pas équiprobables&nbsp;: on compte les 36 couples.</li>
+<li>Équiprobabilité&nbsp;: toutes les issues ont la même probabilité. Il faut le justifier («&nbsp;au hasard&nbsp;», «&nbsp;équilibré&nbsp;»). Ensuite, on divise le nombre de cas favorables par le nombre de cas possibles.</li>
+<li>Quand on additionne deux dés, les sommes n'ont pas toutes la même probabilité. On compte donc avec les 36 couples.</li>
 <li><span class="m">\P(\overline{A})=1-\P(A)</span>&nbsp;; «&nbsp;au moins un&nbsp;» est le contraire de «&nbsp;aucun&nbsp;».</li>
 <li><span class="m">\P(A\cup B)=\P(A)+\P(B)-\P(A\cap B)\text{.}</span></li>
 <li>Une probabilité est toujours entre 0 et 1.</li>
@@ -729,7 +729,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -798,7 +798,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -883,7 +883,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1036,7 +1036,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1081,12 +1081,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1455,9 +1455,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1588,10 +1588,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1969,7 +1969,7 @@ function demarrerP({N = 2500, controle = () => [], autres = () => []} = {}) {
 const PAGE = "pr2n1";
 /* ================= Animation : les 36 cases ================= */
 (() => {
-  const EV = [[(a, b) => a + b === 7, "la somme vaut 7"], [(a, b) => a + b === 12, "la somme vaut 12"], [(a, b) => a === 6 || b === 6, "au moins un 6"], [(a, b) => a === b, "un double"], [(a, b) => a + b >= 10, "la somme vaut au moins 10"], [(a, b) => a < 6 && b < 6, "aucun 6"]];
+  const EV = [[(a, b) => a + b === 7, "la somme est égale à 7"], [(a, b) => a + b === 12, "la somme est égale à 12"], [(a, b) => a === 6 || b === 6, "au moins un 6"], [(a, b) => a === b, "un double"], [(a, b) => a + b >= 10, "la somme est égale à 10 ou plus"], [(a, b) => a < 6 && b < 6, "aucun 6"]];
   let on = new Set(), nom = 0; const z = $("#issues");
   const choisirEv = i => { nom = i; on = new Set(); for (let a = 1; a < 7; a++) for (let b = 1; b < 7; b++) if (EV[i][0](a, b)) on.add(a + "" + b); dessiner(); };
   function dessiner() {
@@ -1978,7 +1978,7 @@ const PAGE = "pr2n1";
     z.innerHTML = h; $$("[data-c]", z).forEach(c => c.addEventListener("click", () => { const k = c.dataset.c; on.has(k) ? on.delete(k) : on.add(k); nom = -1; dessiner(); }));
     $$("#p-ev button").forEach((b, i) => b.classList.toggle("choisi", i === nom));
     const n = on.size, f = dfr(n, 36);
-    $("#m-ev").innerHTML = (nom < 0 ? "Votre événement" : "Événement « " + EV[nom][1] + " »") + `&nbsp;: ${n} ${plur(n, "case")} sur 36.` + tex(`\\P=\\dfrac{${n}}{36}${f !== `\\dfrac{${n}}{36}` ? "=" + f : ""}${n % 36 ? eg(n / 36) : ""}`, true) + (nom === 5 ? "C'est le contraire de «&nbsp;au moins un 6&nbsp;»&nbsp;: les deux nombres de cases font 36." : "");
+    $("#m-ev").innerHTML = (nom < 0 ? "Votre événement" : "Événement « " + EV[nom][1] + " »") + `&nbsp;: ${n} ${plur(n, "case")} sur 36.` + tex(`\\P=\\dfrac{${n}}{36}${f !== `\\dfrac{${n}}{36}` ? "=" + f : ""}${n % 36 ? eg(n / 36) : ""}`, true) + (nom === 5 ? "C'est le contraire de «&nbsp;au moins un 6&nbsp;»&nbsp;: en additionnant les cases des deux événements, on trouve 36." : "");
   }
   $$("#p-ev button").forEach((b, i) => b.addEventListener("click", () => choisirEv(i)));
   choisirEv(0);
@@ -1994,24 +1994,24 @@ function deuxEv() {
 }
 function tirerEv() {
   const D = deuxEv(), {N, A, B, I} = D, U = A + B - I, aucun = Math.random() < .5, val = aucun ? (N - U) / N : U / N, q = v => p4(v / N);
-  const e = [pas("combien de numéros réalisent $A$ ?", [`${A}`, `Oui : $\\P(A)=\\frac{${A}}{${N}}=${q(A)}$.`], `Divisez ${N} par ${D.a} et gardez la partie entière.`, [[`${A + 1}`, `$${D.a}\\times${A + 1}=${D.a * (A + 1)}$ dépasse ${N}.`], [`${D.a}`, `Il faut compter les multiples de ${D.a}, pas donner ${D.a}.`]], `\\P(A)=\\dfrac{${A}}{${N}}=${q(A)}`, "\\text{Compter }A"),
-    pas("combien réalisent $B$, et combien $A$ et $B$ à la fois ?", [`${B} et ${I}`, "Oui."], D.sup ? `$B$ : de ${D.s + 1} à ${N}. Puis cherchez les multiples de ${D.a} parmi eux.` : `$B$ : de 1 à ${D.s}. Puis cherchez les multiples de ${D.a} parmi eux.`, [[`${D.sup ? B + 1 : B - 1} et ${I}`, D.sup ? `« Strictement supérieur » : ${D.s} n'est pas compté.` : `« Inférieur ou égal » : ${D.s} est compté.`], [`${B} et ${I + 1}`, `Listez les multiples de ${D.a} qui réalisent $B$.`]], `\\P(B)=${q(B)}\\qquad\\P(A\\cap B)=${q(I)}`, "\\text{Compter }B\\text{ et }A\\cap B"),
-    pas("comment obtenir $\\P(A\\cup B)$ ?", [`$${q(A)}+${q(B)}-${q(I)}$`, "Oui : on retire ce qui est compté deux fois."], "Formule de l'union.", [[`$${q(A)}+${q(B)}$`, "Les numéros communs sont comptés deux fois."], [`$${q(A)}\\times${q(B)}$`, "Un produit ne donne pas une union."]], `\\P(A\\cup B)=${q(U)}`, "\\text{Union}")];
-  return { consigne: `On tire au hasard un numéro de 1 à ${N}. $A$ : ${D.tA}. $B$ : ${D.tB}.<br>Probabilité de « ${aucun ? "ni $A$, ni $B$" : "$A$ ou $B$"} » ?`, empile: true, depart: aucun ? "\\P(\\overline{A}\\cap\\overline{B})=\\ ?" : "\\P(A\\cup B)=\\ ?", etapes: aucun ? e : e.slice(0, 2).concat({...e[2], ligne: `\\P(A\\cup B)=${q(A)}+${q(B)}-${q(I)}`}), brut: {val, calc: D.O.filter(x => aucun ? !D.fA(x) && !D.fB(x) : D.fA(x) || D.fB(x)).length / N},
-    question: aucun ? "Et la probabilité de « ni $A$, ni $B$ » ?" : "Quel est le résultat ?", reponse: val, aideFinale: aucun ? `$1-${q(U)}$ : c'est le contraire de « $A$ ou $B$ ».` : "Additionnez, puis retirez l'intersection.", verif: `Contrôle : ${aucun ? N - U : U} numéros sur ${N}.` };
+  const e = [pas("combien de numéros sont dans $A$ ?", [`${A}`, `Oui : $\\P(A)=\\frac{${A}}{${N}}=${q(A)}$.`], `Divisez ${N} par ${D.a} et gardez seulement le nombre avant la virgule.`, [[`${A + 1}`, `$${D.a}\\times${A + 1}=${D.a * (A + 1)}$ : c'est plus grand que ${N}.`], [`${D.a}`, `Il faut compter combien il y a de multiples de ${D.a}.`]], `\\P(A)=\\dfrac{${A}}{${N}}=${q(A)}`, "\\text{Compter }A"),
+    pas("combien de numéros sont dans $B$ ? Combien sont dans $A$ et dans $B$ à la fois ?", [`${B} et ${I}`, "Oui."], D.sup ? `$B$ contient les numéros de ${D.s + 1} à ${N}. Cherchez ensuite les multiples de ${D.a} parmi ces numéros.` : `$B$ contient les numéros de 1 à ${D.s}. Cherchez ensuite les multiples de ${D.a} parmi ces numéros.`, [[`${D.sup ? B + 1 : B - 1} et ${I}`, D.sup ? `« Strictement supérieur » : on ne compte pas ${D.s}.` : `« Inférieur ou égal » : on compte aussi ${D.s}.`], [`${B} et ${I + 1}`, `Écrivez la liste des multiples de ${D.a} qui sont dans $B$.`]], `\\P(B)=${q(B)}\\qquad\\P(A\\cap B)=${q(I)}`, "\\text{Compter }B\\text{ et }A\\cap B"),
+    pas("comment calculer $\\P(A\\cup B)$ ?", [`$${q(A)}+${q(B)}-${q(I)}$`, "Oui : on retire ce qui est compté deux fois."], "Utilisez la formule de l'union.", [[`$${q(A)}+${q(B)}$`, "Les numéros communs sont comptés deux fois."], [`$${q(A)}\\times${q(B)}$`, "Pour « ou », on ne multiplie pas : on additionne, puis on retire l'intersection."]], `\\P(A\\cup B)=${q(U)}`, "\\text{Union}")];
+  return { consigne: `On tire au hasard un numéro de 1 à ${N}. $A$ : « ${D.tA} ». $B$ : « ${D.tB} ».<br>Quelle est la probabilité de « ${aucun ? "ni $A$, ni $B$" : "$A$ ou $B$"} » ?`, empile: true, depart: aucun ? "\\P(\\overline{A}\\cap\\overline{B})=\\ ?" : "\\P(A\\cup B)=\\ ?", etapes: aucun ? e : e.slice(0, 2).concat({...e[2], ligne: `\\P(A\\cup B)=${q(A)}+${q(B)}-${q(I)}`}), brut: {val, calc: D.O.filter(x => aucun ? !D.fA(x) && !D.fB(x) : D.fA(x) || D.fB(x)).length / N},
+    question: aucun ? "Quelle est la probabilité de « ni $A$, ni $B$ » ?" : "Quelle est la probabilité de « $A$ ou $B$ » ?", reponse: val, aideFinale: aucun ? `$1-${q(U)}$ : c'est le contraire de « $A$ ou $B$ ».` : "Additionnez, puis retirez l'intersection.", verif: `On peut vérifier en comptant : il y a ${aucun ? N - U : U} numéros sur ${N}.` };
 }
 guide(tirerEv, "les exercices 1 à 4 de la feuille 2");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const s = alea(4, 10), n = 6 - Math.abs(s - 7); return qNum({enonce: `On lance deux dés équilibrés. Probabilité que la somme soit égale à ${s} ?`, juste: n / 36, calcul: listesDe(suiteN(1, 6), 2).filter(([a, b]) => a + b === s).length / 36, faux: [[1 / 11, "Les 11 sommes ne sont pas équiprobables."], [(n + 1) / 36, "Recomptez les cases."], [n / 12, "Il y a 36 couples possibles, pas 12."]], corr: `<p>${n} ${plur(n, "couple")} sur 36 : $\\frac{${n}}{36}${eg(n / 36)}$.</p>`}); },
-  () => { const D = deuxEv(); return qNum({enonce: `On tire au hasard un numéro de 1 à ${D.N}. Probabilité que ${D.tA.replace(" est ", " soit ")} ?`, juste: D.A / D.N, calcul: D.O.filter(D.fA).length / D.N, faux: [[D.a / D.N, `Il faut compter les multiples de ${D.a}.`], [(D.A + 1) / D.N, "Un numéro de trop."], [1 - D.A / D.N, "C'est la probabilité du contraire."]], corr: `<p>${D.A} multiples de ${D.a} : $\\frac{${D.A}}{${D.N}}=${p4(D.A / D.N)}$.</p>`}); },
-  () => { const i = alea(5, 20), a = i + alea(15, 35), b = i + alea(10, 25); return qNum({enonce: `$\\P(A)=${p4(a / 100)}$, $\\P(B)=${p4(b / 100)}$ et $\\P(A\\cap B)=${p4(i / 100)}$. Que vaut $\\P(A\\cup B)$ ?`, juste: (a + b - i) / 100, calcul: ((a - i) + (b - i) + i) / 100, faux: [[(a + b) / 100, "Il faut retirer l'intersection."], [(a + b + i) / 100, "L'intersection se retire."], [a * b / 1e4, "Un produit ne donne pas une union."]], corr: `<p>$${p4(a / 100)}+${p4(b / 100)}-${p4(i / 100)}=${p4((a + b - i) / 100)}$.</p>`}); },
-  () => { const n = alea(2, 4); return qNum({enonce: `On lance ${n} fois une pièce équilibrée. Probabilité d'obtenir <strong>au moins une</strong> fois pile ?`, juste: 1 - .5 ** n, calcul: listesDe([0, 1], n).filter(L => L.includes(1)).length / 2 ** n, faux: [[.5 ** n, "C'est la probabilité de n'obtenir que des faces."], [n / 2 ** n, "C'est la probabilité d'obtenir exactement un pile."], [.5, "Ce serait vrai pour un seul lancer."]], corr: `<p>Contraire : aucun pile, $\\frac{1}{${2 ** n}}$. Donc $1-\\frac{1}{${2 ** n}}=${p4(1 - .5 ** n)}$.</p>`}); },
-  () => qTexte("Quelle est la bonne façon de décrire l'univers pour deux dés, afin d'utiliser l'équiprobabilité ?", "les 36 couples (premier dé, second dé)", [["les 11 sommes possibles, de 2 à 12", "Elles n'ont pas la même probabilité."], ["les 6 faces d'un dé", "Il y a deux dés."], ["les 21 paires de faces, sans ordre", "Un double s'obtient d'une seule façon, une paire comme 1 et 2 de deux façons."]], "<p>Chaque couple a pour probabilité $\\frac{1}{36}$.</p>"),
-  () => { const p = alea(5, 45) / 100; return qNum({enonce: `Un colis arrive en retard avec une probabilité de $${p4(p)}$. Probabilité qu'il n'arrive pas en retard ?`, juste: 1 - p, calcul: (100 - Math.round(100 * p)) / 100, faux: [[p, "C'est la probabilité du retard."], [1 + p, "Une probabilité ne dépasse pas 1."], [1 - p / 2, "On retire toute la probabilité de l'événement."]], corr: `<p>$1-${p4(p)}=${p4(1 - p)}$.</p>`}); },
-  () => { const r = alea(3, 9), v = alea(4, 9), b = alea(3, 8), T = r + v + b; return qNum({enonce: `Une urne contient ${r} boules rouges, ${v} vertes et ${b} bleues. On en tire une au hasard. Probabilité qu'elle soit rouge ou bleue ?`, juste: (r + b) / T, calcul: 1 - v / T, faux: [[r * b / T ** 2, "On additionne : la boule est rouge ou bleue."], [v / T, "C'est la probabilité d'obtenir une verte."], [2 / 3, "Les trois couleurs n'ont pas le même nombre de boules."]], corr: `<p>$\\frac{${r}+${b}}{${T}}${eg((r + b) / T)}$.</p>`}); },
-  () => qTexte("$A$ et $B$ sont <strong>incompatibles</strong>. Quelle égalité est vraie ?", "$\\P(A\\cup B)=\\P(A)+\\P(B)$", [["$\\P(A\\cap B)=\\P(A)\\times\\P(B)$", "C'est la définition de l'indépendance, pas de l'incompatibilité."], ["$\\P(A)=1-\\P(B)$", "Il faudrait que l'un des deux se réalise toujours."], ["$\\P(A\\cup B)=1$", "Il peut arriver que ni $A$ ni $B$ ne se réalise."]], "<p>Incompatibles : $A\\cap B=\\emptyset$, donc rien n'est compté deux fois.</p>"),
+  () => { const s = alea(4, 10), n = 6 - Math.abs(s - 7); return qNum({enonce: `On lance deux dés équilibrés. Quelle est la probabilité que la somme soit égale à ${s} ?`, juste: n / 36, calcul: listesDe(suiteN(1, 6), 2).filter(([a, b]) => a + b === s).length / 36, faux: [[1 / 11, "Les 11 sommes n'ont pas toutes la même probabilité."], [(n + 1) / 36, "Vous avez compté un couple de trop."], [n / 12, "Il y a 36 couples possibles, pas 12."]], corr: `<p>${n} ${plur(n, "couple")} sur 36 : $\\frac{${n}}{36}${eg(n / 36)}$.</p>`}); },
+  () => { const D = deuxEv(); return qNum({enonce: `On tire au hasard un numéro de 1 à ${D.N}. Quelle est la probabilité que ${D.tA.replace(" est ", " soit ")} ?`, juste: D.A / D.N, calcul: D.O.filter(D.fA).length / D.N, faux: [[D.a / D.N, `Il faut compter les multiples de ${D.a}.`], [(D.A + 1) / D.N, "Vous avez compté un numéro de trop."], [1 - D.A / D.N, "C'est la probabilité du contraire."]], corr: `<p>${D.A} multiples de ${D.a} : $\\frac{${D.A}}{${D.N}}=${p4(D.A / D.N)}$.</p>`}); },
+  () => { const i = alea(5, 20), a = i + alea(15, 35), b = i + alea(10, 25); return qNum({enonce: `$\\P(A)=${p4(a / 100)}$, $\\P(B)=${p4(b / 100)}$ et $\\P(A\\cap B)=${p4(i / 100)}$. Que vaut $\\P(A\\cup B)$ ?`, juste: (a + b - i) / 100, calcul: ((a - i) + (b - i) + i) / 100, faux: [[(a + b) / 100, "Il faut retirer l'intersection."], [(a + b + i) / 100, "Il faut retirer l'intersection, pas l'ajouter."], [a * b / 1e4, "Pour « ou », on ne multiplie pas : on additionne, puis on retire l'intersection."]], corr: `<p>$${p4(a / 100)}+${p4(b / 100)}-${p4(i / 100)}=${p4((a + b - i) / 100)}$.</p>`}); },
+  () => { const n = alea(2, 4); return qNum({enonce: `On lance ${n} fois une pièce équilibrée. Quelle est la probabilité d'obtenir <strong>au moins une</strong> fois pile ?`, juste: 1 - .5 ** n, calcul: listesDe([0, 1], n).filter(L => L.includes(1)).length / 2 ** n, faux: [[.5 ** n, "C'est la probabilité d'obtenir face à tous les lancers."], [n / 2 ** n, "C'est la probabilité d'obtenir exactement un pile."], [.5, "Ce serait vrai si on lançait la pièce une seule fois."]], corr: `<p>Le contraire est « aucun pile » : sa probabilité est $\\frac{1}{${2 ** n}}$. Donc la réponse est $1-\\frac{1}{${2 ** n}}=${p4(1 - .5 ** n)}$.</p>`}); },
+  () => qTexte("On lance deux dés. Quelles issues faut-il choisir pour qu'elles aient toutes la même probabilité ?", "les 36 couples (premier dé, second dé)", [["les 11 sommes possibles, de 2 à 12", "Elles n'ont pas la même probabilité."], ["les 6 faces d'un dé", "On lance deux dés, pas un seul."], ["les 21 paires de faces, sans ordre", "Elles n'ont pas la même probabilité : il y a une façon d'obtenir 1 et 1, mais deux façons d'obtenir 1 et 2."]], "<p>Chaque couple a pour probabilité $\\frac{1}{36}$.</p>"),
+  () => { const p = alea(5, 45) / 100; return qNum({enonce: `La probabilité qu'un colis arrive en retard est $${p4(p)}$. Quelle est la probabilité que le colis n'arrive pas en retard ?`, juste: 1 - p, calcul: (100 - Math.round(100 * p)) / 100, faux: [[p, "C'est la probabilité du retard."], [1 + p, "Une probabilité ne peut pas être plus grande que 1."], [1 - p / 2, "Il faut retirer toute la probabilité du retard, pas la moitié."]], corr: `<p>$1-${p4(p)}=${p4(1 - p)}$.</p>`}); },
+  () => { const r = alea(3, 9), v = alea(4, 9), b = alea(3, 8), T = r + v + b; return qNum({enonce: `Une urne contient ${r} boules rouges, ${v} vertes et ${b} bleues. On tire une boule au hasard. Quelle est la probabilité que la boule soit rouge ou bleue ?`, juste: (r + b) / T, calcul: 1 - v / T, faux: [[r * b / T ** 2, "La boule est rouge « ou » bleue : il faut additionner, pas multiplier."], [v / T, "C'est la probabilité d'obtenir une boule verte."], [2 / 3, "Il faut compter les boules, pas les couleurs."]], corr: `<p>$\\frac{${r}+${b}}{${T}}${eg((r + b) / T)}$.</p>`}); },
+  () => qTexte("$A$ et $B$ sont <strong>incompatibles</strong>. Quelle égalité est vraie ?", "$\\P(A\\cup B)=\\P(A)+\\P(B)$", [["$\\P(A\\cap B)=\\P(A)\\times\\P(B)$", "C'est la définition de l'indépendance, pas de l'incompatibilité."], ["$\\P(A)=1-\\P(B)$", "Ce serait vrai si l'un des deux événements arrivait toujours."], ["$\\P(A\\cup B)=1$", "Il est possible que ni $A$ ni $B$ n'arrive."]], "<p>« Incompatibles » veut dire que $A$ et $B$ ne peuvent pas arriver en même temps : $A\\cap B=\\emptyset$. On ne compte donc rien deux fois.</p>"),
 ]);
 demarrerP();
 </script>

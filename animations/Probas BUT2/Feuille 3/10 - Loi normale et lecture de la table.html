@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 10 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Loi normale&nbsp;: centrer, réduire, lire la table</h1>
-  <p class="chapeau">Beaucoup de grandeurs se regroupent autour d'une moyenne, avec des écarts symétriques&nbsp;: poids, durées, chiffres d'affaires. Une seule table suffit pour toutes ces lois, à condition de changer d'unité.</p>
+  <p class="chapeau">Pour beaucoup de nombres (un poids, une durée…), la plupart des valeurs sont proches de la moyenne. Il y a autant de valeurs au-dessus qu'en dessous. C'est la loi normale. On calcule toutes les probabilités avec une seule table.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Des paquets trop légers</h2>
-<p>Une machine remplit des paquets de café. Le poids suit une loi normale de moyenne 250 g et d'écart-type 4 g.</p>
+<p>Une machine remplit des paquets de café. Le poids d'un paquet suit une loi normale. La moyenne est de 250 g et l'écart-type est de 4 g.</p>
 <div class="qcm">
-  <p class="question">Quelle part des paquets pèse moins de 246 g&nbsp;?</p>
+  <p class="question">Quel est le pourcentage de paquets qui pèsent moins de 246 g&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="La moitié des paquets pèse moins de 250 g. 246 g est un écart-type plus bas."><span>50&nbsp;%</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: environ 68&nbsp;% des paquets sont à moins d&#x27;un écart-type de la moyenne, et il en reste 16&nbsp;% de chaque côté."><span>Environ 16&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est la part à plus de &lt;strong&gt;deux&lt;/strong&gt; écarts-types sous la moyenne (moins de 242 g)."><span>Environ 2&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="50&nbsp;% des paquets pèsent moins de 250 g (la moyenne). Moins de 246 g, c&#x27;est plus rare."><span>50&nbsp;%</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: environ 68&nbsp;% des paquets pèsent entre 246 g et 254 g (un écart-type de chaque côté). Il reste 32&nbsp;%, donc 16&nbsp;% de chaque côté."><span>Environ 16&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est le pourcentage de paquets qui pèsent moins de 242 g (&lt;strong&gt;deux&lt;/strong&gt; écarts-types sous la moyenne). Ici, 246 g est seulement un écart-type sous la moyenne."><span>Environ 2&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,7 +448,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="idee" data-exercices="20 (questions 1 à 3)">
 <div class="num">2 · L'idée</div>
 <h2>Compter en écarts-types</h2>
-<p>Déplacez <span class="m">x\text{,}</span> puis changez <span class="m">\mu</span> et <span class="m">\sigma\text{.}</span> L'aire jaune ne dépend que de <span class="m">z</span>&nbsp;: le nombre d'écarts-types entre <span class="m">x</span> et la moyenne.</p>
+<p><span class="m">\mu</span> est la moyenne et <span class="m">\sigma</span> est l'écart-type. L'aire jaune est la probabilité d'avoir <span class="m">x</span> ou moins. Déplacez <span class="m">x\text{,}</span> puis changez <span class="m">\mu</span> et <span class="m">\sigma\text{.}</span> Regardez <span class="m">z</span>&nbsp;: c'est le nombre d'écarts-types entre <span class="m">x</span> et la moyenne. Pour calculer l'aire, il suffit de connaître <span class="m">z\text{.}</span></p>
 <div class="scene">
 <svg class="graphe" id="g-nor" role="img" aria-label="Densité normale et aire à gauche de x"></svg>
 <div class="mesure" id="m-nor" aria-live="polite"></div>
@@ -457,9 +457,9 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-s"><span class="m">\sigma</span></label><input id="r-s" type="range" min="2" max="16" step="1" value="4"><b id="v-r-s"></b></div>
 </div>
 <div class="encadre cle">
-<p><span class="m">X\sim\mathcal{N}(\mu,\sigma^2)</span>&nbsp;: le second paramètre est la <strong>variance</strong>.</p>
-<p><strong>Centrer et réduire</strong>&nbsp;: <div class="md">Z=\frac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)</div></p>
-<p>La table donne <span class="m">\Phi(z)=\P(Z\le z)</span> pour <span class="m">z\ge0\text{.}</span></p>
+<p><span class="m">X\sim\mathcal{N}(\mu,\sigma^2)</span>&nbsp;: attention, le second nombre est la <strong>variance</strong>, pas l'écart-type.</p>
+<p><strong>Centrer et réduire</strong>, c'est soustraire la moyenne puis diviser par l'écart-type&nbsp;: <div class="md">Z=\frac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)</div></p>
+<p>Dans la table, on trouve <span class="m">\Phi(z)=\P(Z\le z)\text{,}</span> l'aire à gauche de <span class="m">z\text{,}</span> pour <span class="m">z\ge0\text{.}</span></p>
 </div>
 <div class="encadre">
 <p><strong>Trois règles pour tout calculer</strong></p>
@@ -467,7 +467,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="md">\Phi(-z)=1-\Phi(z)</div>
 <div class="md">\P(a\le Z\le b)=\Phi(b)-\Phi(a)</div>
 </div>
-<p>Pour lire <span class="m">\Phi(z)</span>&nbsp;: la ligne donne les dixièmes, la colonne les centièmes. Essayez.</p>
+<p>Voici comment lire <span class="m">\Phi(z)</span> dans la table. Pour 1,37&nbsp;: prenez la ligne 1,3 et la colonne 0,07. Essayez avec le curseur.</p>
 <div class="scene">
 <div class="curseur"><label for="r-z"><span class="m">z</span></label><input id="r-z" type="range" min="0" max="2.99" step="0.01" value="1.37"><b id="v-r-z"></b></div>
 <div class="mesure" id="m-tab" aria-live="polite"></div>
@@ -477,51 +477,51 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="methode" data-exercices="21 et 22 (questions 1 à 4)">
 <div class="num">3 · La méthode</div>
-<h2>Un dessin, une ligne, une lecture</h2>
+<h2>Dessiner, calculer z, lire la table</h2>
 <div class="encadre">
 <ol>
-<li>Dessiner la cloche, placer <span class="m">\mu</span> et la borne, colorier l'aire cherchée.</li>
-<li>Calculer <span class="m">z=\frac{x-\mu}{\sigma}\text{,}</span> arrondi au centième.</li>
-<li>Écrire la probabilité avec <span class="m">\Phi</span> de nombres positifs.</li>
-<li>Lire la table et contrôler avec le dessin&nbsp;: plus ou moins de 0,5&nbsp;?</li>
+<li>Dessiner la courbe en cloche. Placer <span class="m">\mu</span> et la valeur de l'énoncé. Colorier l'aire cherchée.</li>
+<li>Calculer <span class="m">z=\frac{x-\mu}{\sigma}\text{.}</span> Arrondir à deux chiffres après la virgule.</li>
+<li>Écrire la probabilité avec <span class="m">\Phi\text{.}</span> Dans la table, <span class="m">z</span> est toujours positif. Si <span class="m">z</span> est négatif, utiliser <span class="m">\Phi(-z)=1-\Phi(z)\text{.}</span></li>
+<li>Lire la table. Puis vérifier avec le dessin&nbsp;: la probabilité doit-elle être plus grande ou plus petite que 0,5&nbsp;?</li>
 </ol>
 </div>
 <div data-phi></div>
 <h3>Exemple 1 · La durée d'un appel (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>La durée d'un appel, en secondes, suit <span class="m">\mathcal{N}(170\,;8^2)\text{.}</span> Probabilité qu'il dure au plus 184 secondes&nbsp;?</p>
+<p><span class="m">X</span> est la durée d'un appel, en secondes. <span class="m">X</span> suit la loi <span class="m">\mathcal{N}(170\,;8^2)\text{.}</span> Quelle est la probabilité que l'appel dure au plus 184 secondes&nbsp;?</p>
 <div class="qcm">
   <p class="question">Que vaut <span class="m">z</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span><span class="m">\frac{184-170}{8}=1{,}75</span></span></button>
-    <button type="button" data-v="non" data-r="On divise par l&#x27;écart-type 8, pas par la variance 64."><span><span class="m">\frac{184-170}{8^2}\approx0{,}22</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: 184 est à 1,75 écart-type au-dessus de la moyenne."><span><span class="m">\frac{184-170}{8}=1{,}75</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut diviser par l&#x27;écart-type (8), pas par la variance (64)."><span><span class="m">\frac{184-170}{8^2}\approx0{,}22</span></span></button>
     <button type="button" data-v="non" data-r="Il faut encore diviser par l&#x27;écart-type."><span><span class="m">184-170=14</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Ligne 1,7, colonne 0,05&nbsp;:</p>
+<p>Dans la table, on lit la ligne 1,7 et la colonne 0,05&nbsp;:</p>
 <div class="md">\P(X\le184)=\Phi(1{,}75)\approx0{,}9599</div>
 </div>
 <div class="etape">
-<p>Plus de 174 secondes, soit <span class="m">z=0{,}5</span>&nbsp;:</p>
+<p>On cherche maintenant la probabilité que l'appel dure plus de 174 secondes. On calcule <span class="m">z=\frac{174-170}{8}=0{,}5\text{.}</span> Donc&nbsp;:</p>
 <div class="md">\begin{aligned}\P(X&gt;174)&amp;=1-\Phi(0{,}5)\\&amp;\approx1-0{,}6915=0{,}3085\end{aligned}</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Au plus 162 secondes&nbsp;: <span class="m">z=-1\text{.}</span> Comment lire la table&nbsp;?</p>
+  <p class="question">On cherche la probabilité que l'appel dure au plus 162 secondes. On trouve <span class="m">z=-1\text{.}</span> Comment utiliser la table&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: l&#x27;aire à gauche de $-1$ est égale à l&#x27;aire à droite de 1."><span><span class="m">\Phi(-1)=1-\Phi(1)\approx0{,}1587</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: la courbe est symétrique. L&#x27;aire à gauche de $-1$ est égale à l&#x27;aire à droite de 1."><span><span class="m">\Phi(-1)=1-\Phi(1)\approx0{,}1587</span></span></button>
     <button type="button" data-v="non" data-r="Une probabilité n&#x27;est jamais négative."><span><span class="m">\Phi(-1)=-\Phi(1)</span></span></button>
-    <button type="button" data-v="non" data-r="162 est sous la moyenne&nbsp;: la probabilité doit être inférieure à 0,5."><span><span class="m">\Phi(-1)=\Phi(1)\approx0{,}8413</span></span></button>
+    <button type="button" data-v="non" data-r="162 est plus petit que la moyenne. La probabilité doit donc être plus petite que 0,5."><span><span class="m">\Phi(-1)=\Phi(1)\approx0{,}8413</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Entre 162 et 184 secondes&nbsp;:</p>
+<p>On calcule la probabilité que l'appel dure entre 162 et 184 secondes&nbsp;:</p>
 <div class="md">\begin{gathered}\P(162\le X\le184)\\=\Phi(1{,}75)-\Phi(-1)\end{gathered}</div>
 <div class="md">\approx0{,}9599-0{,}1587=0{,}8012</div>
 </div>
@@ -530,36 +530,36 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h3>Exemple 2 · Un trajet (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un trajet dure, en minutes, <span class="m">X\sim\mathcal{N}(50\,;4^2)\text{.}</span></p>
-<div class="saisie" data-reponse="0.9878" data-ok="Exact&nbsp;: $z=2{,}25$ et $\Phi(2{,}25)\approx0{,}9878\text{.}$" data-non="$z=\frac{59-50}{4}=2{,}25$&nbsp;: ligne 2,2, colonne 0,05." data-aide="$\Phi(2{,}25)\text{,}$ ligne 2,2, colonne 0,05.">
-  <p class="question">Probabilité de mettre au plus 59 minutes&nbsp;? (4 décimales)</p>
+<p><span class="m">X</span> est la durée d'un trajet, en minutes. On sait que <span class="m">X\sim\mathcal{N}(50\,;4^2)\text{.}</span></p>
+<div class="saisie" data-reponse="0.9878" data-ok="Exact&nbsp;: $z=2{,}25$ et $\Phi(2{,}25)\approx0{,}9878\text{.}$" data-non="Calculez $z=\frac{59-50}{4}=2{,}25\text{.}$ Puis lisez la ligne 2,2 et la colonne 0,05 de la table." data-aide="C&#x27;est $\Phi(2{,}25)\text{.}$ Lisez la ligne 2,2 et la colonne 0,05 de la table.">
+  <p class="question">Quelle est la probabilité que le trajet dure au plus 59 minutes&nbsp;? (4 décimales)</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.2266" data-ok="Exact&nbsp;: $1-\Phi(0{,}75)\approx0{,}2266\text{.}$" data-non="«&nbsp;Plus de&nbsp;»&nbsp;: $1-\Phi(z)$ avec $z=0{,}75\text{.}$" data-aide="$1-0{,}7734\text{.}$">
-  <p class="question">Probabilité de mettre plus de 53 minutes&nbsp;? (4 décimales)</p>
+<div class="saisie" data-reponse="0.2266" data-ok="Exact&nbsp;: $1-\Phi(0{,}75)\approx0{,}2266\text{.}$" data-non="On demande «&nbsp;plus de 53 minutes&nbsp;»&nbsp;: calculez $1-\Phi(z)$ avec $z=0{,}75\text{.}$" data-aide="$1-0{,}7734\text{.}$">
+  <p class="question">Quelle est la probabilité que le trajet dure plus de 53 minutes&nbsp;? (4 décimales)</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.8664" data-ok="Exact&nbsp;: $2\Phi(1{,}5)-1\approx0{,}8664\text{.}$" data-non="$z=-1{,}5$ et $z=1{,}5$&nbsp;: $\Phi(1{,}5)-(1-\Phi(1{,}5))\text{.}$" data-aide="$2\times0{,}9332-1\text{.}$">
-  <p class="question">Probabilité d'être entre 44 et 56 minutes&nbsp;? (4 décimales)</p>
+<div class="saisie" data-reponse="0.8664" data-ok="Exact&nbsp;: $2\Phi(1{,}5)-1\approx0{,}8664\text{.}$" data-non="On trouve $z=-1{,}5$ pour 44 et $z=1{,}5$ pour 56. Calculez $\Phi(1{,}5)-(1-\Phi(1{,}5))\text{.}$" data-aide="$2\times0{,}9332-1\text{.}$">
+  <p class="question">Quelle est la probabilité que le trajet dure entre 44 et 56 minutes&nbsp;? (4 décimales)</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Des repères à connaître</h3>
+<h3>Trois pourcentages à connaître</h3>
 <ul>
-<li>Environ 68&nbsp;% des valeurs entre <span class="m">\mu-\sigma</span> et <span class="m">\mu+\sigma\text{.}</span></li>
-<li>Environ 95&nbsp;% entre <span class="m">\mu-2\sigma</span> et <span class="m">\mu+2\sigma\text{.}</span></li>
-<li>Environ 99,7&nbsp;% entre <span class="m">\mu-3\sigma</span> et <span class="m">\mu+3\sigma\text{.}</span></li>
+<li>Environ 68&nbsp;% des valeurs sont entre <span class="m">\mu-\sigma</span> et <span class="m">\mu+\sigma\text{.}</span></li>
+<li>Environ 95&nbsp;% des valeurs sont entre <span class="m">\mu-2\sigma</span> et <span class="m">\mu+2\sigma\text{.}</span></li>
+<li>Environ 99,7&nbsp;% des valeurs sont entre <span class="m">\mu-3\sigma</span> et <span class="m">\mu+3\sigma\text{.}</span></li>
 </ul>
-<p>Et si le résultat est <span class="m">R=aX+b</span> avec <span class="m">X\sim\mathcal{N}(\mu,\sigma^2)\text{,}</span> alors <span class="m">R</span> suit aussi une loi normale, d'espérance <span class="m">a\mu+b</span> et d'écart-type <span class="m">|a|\,\sigma\text{.}</span></p>
+<p>Parfois, on calcule un autre nombre avec <span class="m">X\text{,}</span> par exemple un bénéfice <span class="m">R=aX+b\text{.}</span> Si <span class="m">X\sim\mathcal{N}(\mu,\sigma^2)\text{,}</span> alors <span class="m">R</span> suit aussi une loi normale. Son espérance est <span class="m">a\mu+b\text{.}</span> Son écart-type est <span class="m">|a|\,\sigma\text{.}</span></p>
 </section>
 
 <section class="bloc" id="pieges" data-exercices="20 et 21">
@@ -570,22 +570,22 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="copie">
   <div class="titre">Copie A · <span class="m">X\sim\mathcal{N}(100\,;25)\text{,}</span> on cherche <span class="m">\P(X\le110)</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\mu=100</span></button>
-  <button type="button" class="ligne" data-faux="25 est la variance&nbsp;: $\sigma=5$ et $z=2\text{.}$ $\Phi(2)\approx0{,}9772\text{.}$"><span class="m">z=\frac{110-100}{25}=0{,}4</span></button>
-  <button type="button" class="ligne" data-r="Juste, un bon contrôle.">110 est au-dessus de la moyenne&nbsp;: la réponse dépassera 0,5</button>
+  <button type="button" class="ligne" data-faux="25 est la variance. L&#x27;écart-type est donc $\sigma=\sqrt{25}=5\text{,}$ et $z=\frac{110-100}{5}=2\text{.}$ On trouve $\Phi(2)\approx0{,}9772\text{.}$"><span class="m">z=\frac{110-100}{25}=0{,}4</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: c&#x27;est une bonne façon de vérifier.">110 est plus grand que la moyenne, donc la probabilité est plus grande que 0,5</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · <span class="m">Z\sim\mathcal{N}(0,1)</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(Z\le1{,}2)\approx0{,}8849</span></button>
-  <button type="button" class="ligne" data-faux="$\P(Z&gt;1{,}2)=1-0{,}8849=0{,}1151\text{.}$ La symétrie donne $\P(Z&gt;1{,}2)=\P(Z&lt;-1{,}2)\text{.}$"><span class="m">\P(Z&gt;1{,}2)\approx0{,}8849</span> aussi, par symétrie</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: loi continue."><span class="m">\P(Z=1{,}2)=0</span></button>
+  <button type="button" class="ligne" data-faux="$\P(Z&gt;1{,}2)=1-0{,}8849=0{,}1151\text{.}$ Avec la symétrie, on peut dire que $\P(Z&gt;1{,}2)=\P(Z&lt;-1{,}2)\text{.}$"><span class="m">\P(Z&gt;1{,}2)\approx0{,}8849</span> aussi, par symétrie</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: pour une loi continue, la probabilité d&#x27;une seule valeur est 0."><span class="m">\P(Z=1{,}2)=0</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · <span class="m">\P(-1\le Z\le2)</span></div>
+  <div class="titre">Copie C · On cherche <span class="m">\P(-1\le Z\le2)</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\Phi(2)\approx0{,}9772</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\Phi(-1)\approx1-0{,}8413=0{,}1587</span></button>
-  <button type="button" class="ligne" data-faux="On &lt;strong&gt;retire&lt;/strong&gt; l&#x27;aire à gauche de $-1$&nbsp;: $0{,}9772-0{,}1587=0{,}8185\text{.}$ Une probabilité ne dépasse pas 1."><span class="m">0{,}9772+0{,}1587=1{,}1359</span></button>
+  <button type="button" class="ligne" data-faux="Une probabilité n&#x27;est jamais plus grande que 1. Il faut &lt;strong&gt;soustraire&lt;/strong&gt; l&#x27;aire à gauche de $-1$&nbsp;: $0{,}9772-0{,}1587=0{,}8185\text{.}$"><span class="m">0{,}9772+0{,}1587=1{,}1359</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -594,7 +594,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="20, 21 et 22">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Dessinez la cloche au brouillon, puis calculez <span class="m">z\text{.}</span> La table est ici.</p>
+<p>Dessinez la cloche au brouillon, puis calculez <span class="m">z\text{.}</span> Vous pouvez utiliser la table ci-dessous.</p>
 <div data-phi></div>
 <div class="scene exo" id="exo"></div>
 </section>
@@ -604,11 +604,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">z=\frac{x-\mu}{\sigma}</span>&nbsp;: nombre d'écarts-types entre <span class="m">x</span> et la moyenne.</li>
-<li><span class="m">\mathcal{N}(\mu,\sigma^2)</span>&nbsp;: le second paramètre est la variance.</li>
-<li>«&nbsp;Plus de&nbsp;»&nbsp;: <span class="m">1-\Phi(z)\text{.}</span> Valeur négative&nbsp;: <span class="m">\Phi(-z)=1-\Phi(z)\text{.}</span></li>
-<li>«&nbsp;Entre&nbsp;»&nbsp;: <span class="m">\Phi(b)-\Phi(a)\text{.}</span></li>
-<li>Contrôle&nbsp;: au-dessus ou au-dessous de 0,5&nbsp;?</li>
+<li><span class="m">z=\frac{x-\mu}{\sigma}</span>&nbsp;: c'est le nombre d'écarts-types entre <span class="m">x</span> et la moyenne.</li>
+<li><span class="m">\mathcal{N}(\mu,\sigma^2)</span>&nbsp;: le second nombre est la variance.</li>
+<li>Pour «&nbsp;plus de&nbsp;», on calcule <span class="m">1-\Phi(z)\text{.}</span> Pour un nombre négatif, on utilise <span class="m">\Phi(-z)=1-\Phi(z)\text{.}</span></li>
+<li>Pour «&nbsp;entre&nbsp;», on calcule <span class="m">\Phi(b)-\Phi(a)\text{.}</span></li>
+<li>À la fin, on vérifie avec le dessin&nbsp;: la probabilité doit-elle être plus grande ou plus petite que 0,5&nbsp;?</li>
 </ol>
 </div>
 <div class="suite">
@@ -749,7 +749,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -818,7 +818,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -903,7 +903,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1056,7 +1056,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1101,12 +1101,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1475,9 +1475,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1608,10 +1608,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1994,7 +1994,7 @@ const PAGE = "pr3n10";
     const x = +rx.value, m = +rm.value, s = +rs.value, z = (x - m) / s; $("#v-r-x").textContent = x; $("#v-r-m").textContent = m; $("#v-r-s").textContent = s;
     aireD($("#g-nor"), t => phiD((t - m) / s) / s, {xmin: 200, xmax: 300, ymax: Math.max(.05, .5 / s), a: 200, b: x, pasX: 20, nomX: "", marques: [[m, "μ"]]});
     const zz = rond(z, 2), P = Math.abs(zz) < 2.995 ? (zz >= 0 ? PhiT(zz) : rond(1 - PhiT(-zz))) : null;
-    $("#m-nor").innerHTML = tex(`z=\\dfrac{${x}-${m}}{${s}}${eg(z, 2)}`, true) + avecMaths(P === null ? (z > 0 ? "3 écarts-types ou plus au-dessus de la moyenne : l'aire est presque égale à 1." : "3 écarts-types ou plus sous la moyenne : l'aire est presque nulle.") : `$\\P(X\\le${x})=\\Phi(${nt(zz)})${zz ? "\\approx" : "="}${p4(P)}$.`);
+    $("#m-nor").innerHTML = tex(`z=\\dfrac{${x}-${m}}{${s}}${eg(z, 2)}`, true) + avecMaths(P === null ? (z > 0 ? "$x$ est à 3 écarts-types ou plus au-dessus de la moyenne : l'aire est presque égale à 1." : "$x$ est à 3 écarts-types ou plus sous la moyenne : l'aire est presque égale à 0.") : `$\\P(X\\le${x})=\\Phi(${nt(zz)})${zz ? "\\approx" : "="}${p4(P)}$.`);
   }
   [rx, rm, rs].forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
   const rz = $("#r-z"), t = $("#t-phi");
@@ -2007,37 +2007,37 @@ const PAGE = "pr3n10";
 })();
 
 /* ================= Générateur ================= */
-const NOR = [["Le poids $X$ d'un sac", "grammes"], ["La durée $X$ d'une livraison", "minutes"], ["Le chiffre d'affaires $X$ d'une boutique", "euros par heure"], ["La consommation $X$ d'une flotte de véhicules", "litres par semaine"]];
+const NOR = [["$X$ est le poids d'un sac", "grammes"], ["$X$ est la durée d'un appel", "secondes"], ["$X$ est le chiffre d'affaires d'une boutique en une heure", "euros"], ["$X$ est la quantité d'essence utilisée par une entreprise en une semaine", "litres"]];
 const ZN = [.25, .5, .6, .75, .8, 1.2, 1.25, 1.4, 1.6, 1.75, 1.8, 2, 2.2, 2.25, 2.4];
 const PhiI = z => Math.round((.5 + simpson(phiD, 0, z)) * 1e4) / 1e4; // recalcul par intégration
 function norm() { for (;;) { const s = choisir([4, 5, 8, 10, 20, 40]), m = s * alea(10, 25), z = choisir(ZN), w = choisir(ZN); if (Number.isInteger(rond(s * z, 6)) && Number.isInteger(rond(s * w, 6))) return {s, m, z, w, x: m + rond(s * z, 6), y: m - rond(s * w, 6), S: choisir(NOR)}; } }
 function tirerNor() {
-  const {s, m, z, w, x, y, S} = norm(), type = alea(0, 3), P = PhiT(z), R = PhiT(w), C = `${S[0]}, en ${S[1]}, suit $\\mathcal{N}(${m}\\,;${s}^2)$.<br>`, calcZ = (v, r) => pas(`que vaut $z$ pour ${v} ?`, [`$${nt(r)}$`, "Oui."], `$z=\\frac{${v}-${m}}{${s}}$.`, [[`$${p4((v - m) / s ** 2)}$`, `On divise par l'écart-type ${s}, pas par la variance.`], [`$${nt(v - m)}$`, "Il reste à diviser par l'écart-type."], [`$${nt(-r)}$`, r > 0 ? `${v} est au-dessus de la moyenne : $z$ est positif.` : `${v} est sous la moyenne : $z$ est négatif.`]], `z=\\dfrac{${v}-${m}}{${s}}=${nt(r)}`, "\\text{Centrer, réduire}");
+  const {s, m, z, w, x, y, S} = norm(), type = alea(0, 3), P = PhiT(z), R = PhiT(w), C = `${S[0]}, en ${S[1]}. $X$ suit la loi $\\mathcal{N}(${m}\\,;${s}^2)$.<br>`, calcZ = (v, r) => pas(`que vaut $z$ pour ${v} ?`, [`$${nt(r)}$`, "Oui."], `Calculez $z=\\frac{${v}-${m}}{${s}}$.`, [[`$${p4((v - m) / s ** 2)}$`, `Il faut diviser par l'écart-type (${s}), pas par la variance.`], [`$${nt(v - m)}$`, `Il faut encore diviser par l'écart-type (${s}).`], [`$${nt(-r)}$`, r > 0 ? `${v} est plus grand que la moyenne : $z$ doit être positif.` : `${v} est plus petit que la moyenne : $z$ doit être négatif.`]], `z=\\dfrac{${v}-${m}}{${s}}=${nt(r)}`, "\\text{Centrer, réduire}");
   const A = v => "\\approx" + p4(v);
-  if (type === 0) return { consigne: C + `Calculez $\\P(X\\le${x})$. (Table ci-dessus.)`, empile: true, depart: `\\P(X\\le${x})=\\ ?`, brut: {val: P, calc: PhiI(z)}, etapes: [calcZ(x, z), pas("quelle lecture ?", [`$\\Phi(${nt(z)})$`, "Oui : l'aire à gauche."], "$\\Phi(z)=\\P(Z\\le z)$.", [[`$1-\\Phi(${nt(z)})$`, `C'est $\\P(X>${x})$.`], [`$2\\Phi(${nt(z)})-1$`, "C'est l'aire entre $-z$ et $z$."]], `\\P(X\\le${x})=\\Phi(${nt(z)})`, "\\text{Aire à gauche}")],
-    question: "Quelle valeur lisez-vous ? (4 décimales)", inconnue: `\\Phi(${nt(z)})`, reponse: P, aideFinale: `Ligne ${(Math.floor(z * 10 + 1e-9) / 10).toFixed(1).replace(".", ",")}, colonne 0,0${Math.round(z * 100) % 10}.`, verif: `$\\Phi(${nt(z)})${A(P)}$ : au-dessus de 0,5, comme prévu.` };
-  if (type === 1) return { consigne: C + `Calculez $\\P(X>${x})$. (Table ci-dessus.)`, empile: true, depart: `\\P(X>${x})=\\ ?`, brut: {val: rond(1 - P), calc: rond(1 - PhiI(z))}, etapes: [calcZ(x, z), pas("comment utiliser la table ?", [`$1-\\Phi(${nt(z)})$`, "Oui : la table donne l'aire à gauche, on veut l'aire à droite."], "L'aire totale vaut 1.", [[`$\\Phi(${nt(z)})$`, `C'est $\\P(X\\le${x})$.`], [`$-\\Phi(${nt(z)})$`, "Une probabilité n'est jamais négative."]], `\\P(X>${x})=1-\\Phi(${nt(z)})`, "\\text{Aire à droite}")],
-    question: "Quel est le résultat ? (4 décimales)", inconnue: `\\P(X>${x})`, reponse: rond(1 - P), aideFinale: `$\\Phi(${nt(z)})${A(P)}$.`, verif: `$1-${p4(P)}=${p4(1 - P)}$ : en dessous de 0,5, comme prévu.` };
-  if (type === 2) return { consigne: C + `Calculez $\\P(X\\le${y})$. (Table ci-dessus.)`, empile: true, depart: `\\P(X\\le${y})=\\ ?`, brut: {val: rond(1 - R), calc: rond(1 - PhiI(w))}, etapes: [calcZ(y, -w), pas("la table ne donne que les $z$ positifs. Que faire ?", [`$\\Phi(-${nt(w)})=1-\\Phi(${nt(w)})$`, "Oui, par symétrie."], "Dessinez l'aire à gauche d'une valeur négative.", [[`$\\Phi(-${nt(w)})=\\Phi(${nt(w)})$`, "L'aire doit être inférieure à 0,5."], [`$\\Phi(-${nt(w)})=-\\Phi(${nt(w)})$`, "Une probabilité n'est jamais négative."]], `\\P(X\\le${y})=1-\\Phi(${nt(w)})`, "\\text{Symétrie}")],
-    question: "Quel est le résultat ? (4 décimales)", inconnue: `\\P(X\\le${y})`, reponse: rond(1 - R), aideFinale: `$\\Phi(${nt(w)})${A(R)}$.`, verif: `$1-${p4(R)}=${p4(1 - R)}$ : en dessous de 0,5, car ${y} est sous la moyenne.` };
+  if (type === 0) return { consigne: C + `Calculez $\\P(X\\le${x})$. Utilisez la table ci-dessus.`, empile: true, depart: `\\P(X\\le${x})=\\ ?`, brut: {val: P, calc: PhiI(z)}, etapes: [calcZ(x, z), pas("que faut-il lire dans la table ?", [`$\\Phi(${nt(z)})$`, "Oui : dans la table, on lit l'aire à gauche."], "$\\Phi(z)=\\P(Z\\le z)$ : c'est l'aire à gauche de $z$.", [[`$1-\\Phi(${nt(z)})$`, `C'est $\\P(X>${x})$.`], [`$2\\Phi(${nt(z)})-1$`, "C'est l'aire entre $-z$ et $z$."]], `\\P(X\\le${x})=\\Phi(${nt(z)})`, "\\text{Aire à gauche}")],
+    question: "Quelle valeur lisez-vous dans la table ? (4 décimales)", inconnue: `\\Phi(${nt(z)})`, reponse: P, aideFinale: `Dans la table, lisez la ligne ${(Math.floor(z * 10 + 1e-9) / 10).toFixed(1).replace(".", ",")} et la colonne 0,0${Math.round(z * 100) % 10}.`, verif: `$\\Phi(${nt(z)})${A(P)}$. C'est plus grand que 0,5 : c'est normal, car ${x} est plus grand que la moyenne.` };
+  if (type === 1) return { consigne: C + `Calculez $\\P(X>${x})$. Utilisez la table ci-dessus.`, empile: true, depart: `\\P(X>${x})=\\ ?`, brut: {val: rond(1 - P), calc: rond(1 - PhiI(z))}, etapes: [calcZ(x, z), pas("comment utiliser la table ?", [`$1-\\Phi(${nt(z)})$`, "Oui : dans la table, on lit l'aire à gauche, et on veut l'aire à droite."], "L'aire totale est égale à 1. On veut l'aire à droite.", [[`$\\Phi(${nt(z)})$`, `C'est $\\P(X\\le${x})$.`], [`$-\\Phi(${nt(z)})$`, "Une probabilité n'est jamais négative."]], `\\P(X>${x})=1-\\Phi(${nt(z)})`, "\\text{Aire à droite}")],
+    question: "Quel est le résultat ? (4 décimales)", inconnue: `\\P(X>${x})`, reponse: rond(1 - P), aideFinale: `$\\Phi(${nt(z)})${A(P)}$.`, verif: `$1-${p4(P)}=${p4(1 - P)}$. C'est plus petit que 0,5 : c'est normal, car ${x} est plus grand que la moyenne.` };
+  if (type === 2) return { consigne: C + `Calculez $\\P(X\\le${y})$. Utilisez la table ci-dessus.`, empile: true, depart: `\\P(X\\le${y})=\\ ?`, brut: {val: rond(1 - R), calc: rond(1 - PhiI(w))}, etapes: [calcZ(y, -w), pas("dans la table, il y a seulement des $z$ positifs. Que faut-il faire ?", [`$\\Phi(-${nt(w)})=1-\\Phi(${nt(w)})$`, "Oui : la courbe est symétrique."], "Dessinez la courbe et coloriez l'aire à gauche d'un nombre négatif. Cette aire est plus petite que 0,5.", [[`$\\Phi(-${nt(w)})=\\Phi(${nt(w)})$`, "L'aire à gauche d'un nombre négatif doit être plus petite que 0,5."], [`$\\Phi(-${nt(w)})=-\\Phi(${nt(w)})$`, "Une probabilité n'est jamais négative."]], `\\P(X\\le${y})=1-\\Phi(${nt(w)})`, "\\text{Symétrie}")],
+    question: "Quel est le résultat ? (4 décimales)", inconnue: `\\P(X\\le${y})`, reponse: rond(1 - R), aideFinale: `$\\Phi(${nt(w)})${A(R)}$.`, verif: `$1-${p4(R)}=${p4(1 - R)}$. C'est plus petit que 0,5 : c'est normal, car ${y} est plus petit que la moyenne.` };
   const v = rond(P + R - 1);
-  return { consigne: C + `Calculez $\\P(${y}\\le X\\le${x})$. (Table ci-dessus.)`, empile: true, depart: `\\P(${y}\\le X\\le${x})=\\ ?`, brut: {val: v, calc: rond(PhiI(z) + PhiI(w) - 1)}, etapes: [pas("quelles sont les deux valeurs de $z$ ?", [`$${nt(-w)}$ et $${nt(z)}$`, "Oui."], `$\\frac{${y}-${m}}{${s}}$ et $\\frac{${x}-${m}}{${s}}$.`, [[`$${nt(w)}$ et $${nt(z)}$${w === z ? ", deux fois la même" : ""}`, `${y} est sous la moyenne : le premier $z$ est négatif.`], [`$${nt(y - m)}$ et $${nt(x - m)}$`, "Il reste à diviser par l'écart-type."]], `z_1=${nt(-w)}\\qquad z_2=${nt(z)}`, "\\text{Centrer, réduire}"),
-      pas("comment écrire l'aire ?", [`$\\Phi(${nt(z)})-\\Phi(-${nt(w)})$`, "Oui."], "Aire à gauche de la grande borne, moins aire à gauche de la petite.", [[`$\\Phi(${nt(z)})+\\Phi(-${nt(w)})$`, "On retire l'aire à gauche de la petite borne."], [`$\\Phi(-${nt(w)})-\\Phi(${nt(z)})$`, "Cet ordre donne un nombre négatif."]], `\\Phi(${nt(z)})-\\bigl(1-\\Phi(${nt(w)})\\bigr)`, "\\text{Différence}")],
+  return { consigne: C + `Calculez $\\P(${y}\\le X\\le${x})$. Utilisez la table ci-dessus.`, empile: true, depart: `\\P(${y}\\le X\\le${x})=\\ ?`, brut: {val: v, calc: rond(PhiI(z) + PhiI(w) - 1)}, etapes: [pas("quelles sont les deux valeurs de $z$ ?", [`$${nt(-w)}$ et $${nt(z)}$`, "Oui."], `Calculez $\\frac{${y}-${m}}{${s}}$ et $\\frac{${x}-${m}}{${s}}$.`, [[`$${nt(w)}$ et $${nt(z)}$${w === z ? ", deux fois la même" : ""}`, `${y} est plus petit que la moyenne : le premier $z$ doit être négatif.`], [`$${nt(y - m)}$ et $${nt(x - m)}$`, `Il faut encore diviser par l'écart-type (${s}).`]], `z_1=${nt(-w)}\\qquad z_2=${nt(z)}`, "\\text{Centrer, réduire}"),
+      pas("comment écrire l'aire avec $\\Phi$ ?", [`$\\Phi(${nt(z)})-\\Phi(-${nt(w)})$`, "Oui."], "Prenez l'aire à gauche de la grande valeur. Enlevez l'aire à gauche de la petite valeur.", [[`$\\Phi(${nt(z)})+\\Phi(-${nt(w)})$`, "Il faut soustraire l'aire à gauche de la petite valeur, pas l'additionner."], [`$\\Phi(-${nt(w)})-\\Phi(${nt(z)})$`, "La soustraction est à l'envers : le résultat serait négatif."]], `\\Phi(${nt(z)})-\\bigl(1-\\Phi(${nt(w)})\\bigr)`, "\\text{Différence}")],
     question: "Quel est le résultat ? (4 décimales)", inconnue: `\\P(${y}\\le X\\le${x})`, reponse: v, aideFinale: `$${p4(P)}-(1-${p4(R)})$.`, verif: `$${p4(P)}-${p4(1 - R)}=${p4(v)}$.` };
 }
 guide(tirerNor, "les exercices 20, 21 et 22 de la feuille 3");
 
 /* ================= QCM final ================= */
-const donne = (...zs) => " On donne " + [...new Set(zs)].map(z => `$\\Phi(${nt(z)})\\approx${p4(PhiT(z))}$`).join(" et ") + ".";
+const donne = (...zs) => " On sait que " + [...new Set(zs)].map(z => `$\\Phi(${nt(z)})\\approx${p4(PhiT(z))}$`).join(" et ") + ".";
 qcmP([
-  () => { const {s, m, z, x} = norm(); return qNum({enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Quelle valeur de $z$ correspond à $x=${x}$ ?`, juste: z, calcul: (x - m) / s, faux: [[(x - m) / s ** 2, "On divise par l'écart-type, pas par la variance."], [x - m, "Il reste à diviser par l'écart-type."], [-z, "$x$ est au-dessus de la moyenne."]], corr: `<p>$\\dfrac{${x}-${m}}{${s}}=${nt(z)}$.</p>`}); },
-  () => { const {s, m, z, x} = norm(), P = PhiT(z); return qNum({enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Que vaut $\\P(X>${x})$, à $10^{-4}$ près ?` + donne(z), juste: rond(1 - P), calcul: rond(1 - PhiI(z)), faux: [[P, `C'est $\\P(X\\le${x})$.`], [rond(2 * P - 1), "C'est l'aire entre $-z$ et $z$."], [rond((1 - P) / 2), "La table donne directement l'aire à gauche."]], corr: `<p>$z=${nt(z)}$ et $1-${p4(P)}=${p4(1 - P)}$.</p>`}); },
-  () => { const {s, m, w, y} = norm(), R = PhiT(w); return qNum({enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Que vaut $\\P(X\\le${y})$, à $10^{-4}$ près ?` + donne(w), juste: rond(1 - R), calcul: rond(1 - PhiI(w)), faux: [[R, `${y} est sous la moyenne : la probabilité est inférieure à 0,5.`], [rond(R - .5), "C'est l'aire entre la borne et la moyenne."], [rond(2 * (1 - R)), "Un seul côté est demandé."]], corr: `<p>$z=${nt(-w)}$ et $\\Phi(${nt(-w)})=1-${p4(R)}=${p4(1 - R)}$.</p>`}); },
-  () => { const {s, m, z, w, x, y} = norm(), P = PhiT(z), R = PhiT(w); return qNum({enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Que vaut $\\P(${y}\\le X\\le${x})$, à $10^{-4}$ près ?` + donne(z, w), juste: rond(P + R - 1), calcul: rond(PhiI(z) + PhiI(w) - 1), faux: [[rond(P + 1 - R), "On retire l'aire à gauche de la petite borne."], [rond(Math.abs(P - R)), "La première borne correspond à un $z$ négatif."], [P, `C'est $\\P(X\\le${x})$.`]], corr: `<p>$${p4(P)}-(1-${p4(R)})=${p4(P + R - 1)}$.</p>`}); },
-  () => { const v = choisir([[16, 4], [25, 5], [36, 6], [100, 10], [400, 20]]); return qNum({enonce: `$X\\sim\\mathcal{N}(80\\,;${v[0]})$. Quel est l'écart-type de $X$ ?`, juste: v[1], calcul: Math.sqrt(v[0]), faux: [[v[0], "C'est la variance : le second paramètre."], [80, "C'est la moyenne."], [v[0] / 2, "On prend la racine carrée, pas la moitié."]], corr: `<p>$\\sigma=\\sqrt{${v[0]}}=${v[1]}$.</p>`}); },
-  () => { const z = choisir([1, 1.5, 1.96, 2.33]), P = PhiT(z); return qNum({enonce: `$Z\\sim\\mathcal{N}(0,1)$. Que vaut $\\P(-${nt(z)}\\le Z\\le${nt(z)})$, à $10^{-4}$ près ?` + donne(z), juste: rond(2 * P - 1), calcul: rond(2 * (PhiI(z) - .5)), faux: [[P, "Il faut aussi retirer l'aire à gauche de $-z$."], [rond(1 - P), "C'est l'aire d'une seule queue."], [rond(2 * (1 - P)), "C'est l'aire des deux queues : le contraire."]], corr: `<p>$2\\times${p4(P)}-1=${p4(2 * P - 1)}$.</p>`}); },
-  () => { const m = choisir([60, 100, 150]), s = choisir([5, 10]); return qTexte(`Une durée suit $\\mathcal{N}(${m}\\,;${s}^2)$. Dans quel intervalle se trouvent environ 95 % des valeurs ?`, `entre ${m - 2 * s} et ${m + 2 * s}`, [[`entre ${m - s} et ${m + s}`, "Un écart-type de chaque côté : environ 68 %."], [`entre ${m - 3 * s} et ${m + 3 * s}`, "Trois écarts-types de chaque côté : environ 99,7 %."], [`entre 0 et ${m + s}`, "Les valeurs sont réparties des deux côtés de la moyenne."]], "<p>Deux écarts-types de chaque côté de la moyenne.</p>"); },
-  () => { const a = choisir([.4, .5, .6]), m = choisir([1000, 2000]), s = choisir([100, 200]), b = 300; return qTexte(`Le chiffre d'affaires suit $\\mathcal{N}(${m}\\,;${s}^2)$ et le résultat est $R=${nt(a)}X-${b}$. Quelle est la loi de $R$ ?`, `normale, de moyenne ${a * m - b} et d'écart-type ${a * s}`, [[`normale, de moyenne ${a * m - b} et d'écart-type ${s}`, "Le coefficient change aussi l'écart-type."], [`normale, de moyenne ${a * m - b} et d'écart-type ${Math.abs(a * s - b)}`, "La constante ne change pas l'écart-type."], [`normale, de moyenne ${a * m} et d'écart-type ${a * s}`, "La constante compte dans la moyenne."]], `<p>$\\E(R)=${nt(a)}\\times${m}-${b}=${a * m - b}$ et $\\sigma(R)=${nt(a)}\\times${s}=${a * s}$.</p>`); },
+  () => { const {s, m, z, x} = norm(); return qNum({enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Quelle valeur de $z$ correspond à $x=${x}$ ?`, juste: z, calcul: (x - m) / s, faux: [[(x - m) / s ** 2, `Il faut diviser par l'écart-type (${s}), pas par la variance.`], [x - m, `Il faut encore diviser par l'écart-type (${s}).`], [-z, `${x} est plus grand que la moyenne : $z$ doit être positif.`]], corr: `<p>$\\dfrac{${x}-${m}}{${s}}=${nt(z)}$.</p>`}); },
+  () => { const {s, m, z, x} = norm(), P = PhiT(z); return qNum({enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Que vaut $\\P(X>${x})$, à $10^{-4}$ près ?` + donne(z), juste: rond(1 - P), calcul: rond(1 - PhiI(z)), faux: [[P, `C'est $\\P(X\\le${x})$.`], [rond(2 * P - 1), "C'est l'aire entre $-z$ et $z$."], [rond((1 - P) / 2), "Il ne faut pas diviser par 2. L'aire à droite est $1-\\Phi(z)$."]], corr: `<p>$z=${nt(z)}$ et $1-${p4(P)}=${p4(1 - P)}$.</p>`}); },
+  () => { const {s, m, w, y} = norm(), R = PhiT(w); return qNum({enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Que vaut $\\P(X\\le${y})$, à $10^{-4}$ près ?` + donne(w), juste: rond(1 - R), calcul: rond(1 - PhiI(w)), faux: [[R, `${y} est plus petit que la moyenne : la probabilité doit être plus petite que 0,5.`], [rond(R - .5), `C'est l'aire entre ${y} et la moyenne.`], [rond(2 * (1 - R)), "On demande seulement l'aire à gauche. Il ne faut pas multiplier par 2."]], corr: `<p>$z=${nt(-w)}$ et $\\Phi(${nt(-w)})=1-${p4(R)}=${p4(1 - R)}$.</p>`}); },
+  () => { const {s, m, z, w, x, y} = norm(), P = PhiT(z), R = PhiT(w); return qNum({enonce: `$X\\sim\\mathcal{N}(${m}\\,;${s}^2)$. Que vaut $\\P(${y}\\le X\\le${x})$, à $10^{-4}$ près ?` + donne(z, w), juste: rond(P + R - 1), calcul: rond(PhiI(z) + PhiI(w) - 1), faux: [[rond(P + 1 - R), `Il faut soustraire l'aire à gauche de ${y}, pas l'additionner.`], [rond(Math.abs(P - R)), `${y} est plus petit que la moyenne : son $z$ est négatif.`], [P, `C'est $\\P(X\\le${x})$.`]], corr: `<p>$${p4(P)}-(1-${p4(R)})=${p4(P + R - 1)}$.</p>`}); },
+  () => { const v = choisir([[16, 4], [25, 5], [36, 6], [100, 10], [400, 20]]); return qNum({enonce: `$X\\sim\\mathcal{N}(80\\,;${v[0]})$. Quel est l'écart-type de $X$ ?`, juste: v[1], calcul: Math.sqrt(v[0]), faux: [[v[0], "C'est la variance. Pour avoir l'écart-type, il faut prendre la racine carrée."], [80, "C'est la moyenne."], [v[0] / 2, "Il faut prendre la racine carrée de la variance, pas la moitié."]], corr: `<p>$\\sigma=\\sqrt{${v[0]}}=${v[1]}$.</p>`}); },
+  () => { const z = choisir([1, 1.5, 1.96, 2.33]), P = PhiT(z); return qNum({enonce: `$Z\\sim\\mathcal{N}(0,1)$. Que vaut $\\P(-${nt(z)}\\le Z\\le${nt(z)})$, à $10^{-4}$ près ?` + donne(z), juste: rond(2 * P - 1), calcul: rond(2 * (PhiI(z) - .5)), faux: [[P, `C'est l'aire à gauche de ${fr(z)}. Il faut aussi enlever l'aire à gauche de $-${nt(z)}$.`], [rond(1 - P), `C'est l'aire à droite de ${fr(z)}.`], [rond(2 * (1 - P)), "C'est la probabilité du contraire : l'aire des deux côtés, à l'extérieur."]], corr: `<p>$2\\times${p4(P)}-1=${p4(2 * P - 1)}$.</p>`}); },
+  () => { const m = choisir([60, 100, 150]), s = choisir([5, 10]); return qTexte(`Une durée suit la loi $\\mathcal{N}(${m}\\,;${s}^2)$. Dans quel intervalle trouve-t-on environ 95 % des valeurs ?`, `entre ${m - 2 * s} et ${m + 2 * s}`, [[`entre ${m - s} et ${m + s}`, "C'est un écart-type de chaque côté. On y trouve environ 68 % des valeurs."], [`entre ${m - 3 * s} et ${m + 3 * s}`, "C'est trois écarts-types de chaque côté. On y trouve environ 99,7 % des valeurs."], [`entre 0 et ${m + s}`, "L'intervalle doit être symétrique : la moyenne doit être au milieu."]], "<p>Il faut prendre deux écarts-types de chaque côté de la moyenne.</p>"); },
+  () => { const a = choisir([.4, .5, .6]), m = choisir([1000, 2000]), s = choisir([100, 200]), b = 300; return qTexte(`$X$ est le chiffre d'affaires d'un magasin. $X$ suit la loi $\\mathcal{N}(${m}\\,;${s}^2)$. Le bénéfice est $R=${nt(a)}X-${b}$. Quelle est la loi de $R$ ?`, `normale, de moyenne ${a * m - b} et d'écart-type ${a * s}`, [[`normale, de moyenne ${a * m - b} et d'écart-type ${s}`, `Il faut aussi multiplier l'écart-type par ${fr(a)}.`], [`normale, de moyenne ${a * m - b} et d'écart-type ${Math.abs(a * s - b)}`, `Soustraire ${b} ne change pas l'écart-type.`], [`normale, de moyenne ${a * m} et d'écart-type ${a * s}`, `Pour la moyenne, il faut aussi soustraire ${b}.`]], `<p>$\\E(R)=${nt(a)}\\times${m}-${b}=${a * m - b}$ et $\\sigma(R)=${nt(a)}\\times${s}=${a * s}$.</p>`); },
 ]);
 demarrerP();
 </script>

@@ -387,20 +387,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 3 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Sommes de termes&nbsp;: arithmétiques et géométriques</h1>
-  <p class="chapeau">Additionner des versements, des loyers, des intérêts&nbsp;: c'est additionner des termes consécutifs d'une suite. Deux formules suffisent, à condition de répondre d'abord à trois questions&nbsp;: <strong>premier terme, nombre de termes, dernier terme ou raison</strong>.</p>
+  <p class="chapeau">Combien paie-t-on en tout pour douze loyers&nbsp;? Pour le savoir, on additionne les termes d'une suite. Il y a une formule pour les suites arithmétiques et une autre pour les suites géométriques. Avant d'utiliser la formule, il faut trouver trois choses&nbsp;: <strong>le nombre de termes, le premier terme, et le dernier terme ou la raison</strong>.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="4">
   <div class="num">1 · La situation</div>
-  <h2>Une épargne qui grossit de 10&nbsp;€ par mois</h2>
-  <p>Une auto-entrepreneuse met de côté 100&nbsp;€ le premier mois, puis 10&nbsp;€ de plus chaque mois&nbsp;: 110&nbsp;€, 120&nbsp;€, … pendant 12 mois. Le dernier versement est de 210&nbsp;€.</p>
+  <h2>Mettre 10&nbsp;€ de plus chaque mois</h2>
+  <p>Une auto-entrepreneuse met de l'argent de côté pendant 12 mois. Le premier mois, elle met 100&nbsp;€. Ensuite, elle met chaque mois 10&nbsp;€ de plus que le mois d'avant&nbsp;: 110&nbsp;€, puis 120&nbsp;€, etc. Le dernier mois, elle met 210&nbsp;€.</p>
   <div class="qcm">
     <p class="question">Combien a-t-elle mis de côté en tout&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="Ce serait 12 versements de 100 € : on oublie les hausses."><span>1&nbsp;200&nbsp;€</span></button>
-      <button type="button" data-v="non" data-r="$\dfrac{11\times(100+210)}{2}=1\,705$ : il y a <strong>12</strong> versements, pas 11 (de 100 à 210 par pas de 10)."><span>1&nbsp;705&nbsp;€</span></button>
-      <button type="button" data-v="ok" data-r="Oui : 12 versements, en moyenne $\dfrac{100+210}{2}=155$ € : $12\times155=1\,860$ €. C'est la formule de la somme arithmétique."><span>1&nbsp;860&nbsp;€</span></button>
+      <button type="button" data-v="non" data-r="C'est le total si elle met 100 € chaque mois pendant 12 mois. Mais elle met 10 € de plus chaque mois."><span>1&nbsp;200&nbsp;€</span></button>
+      <button type="button" data-v="non" data-r="$\dfrac{11\times(100+210)}{2}=1\,705$ : vous avez compté 11 mois, mais il y a <strong>12</strong> mois."><span>1&nbsp;705&nbsp;€</span></button>
+      <button type="button" data-v="ok" data-r="Oui. Elle met en moyenne $\dfrac{100+210}{2}=155$ € par mois, pendant 12 mois : $12\times155=1\,860$ €. C'est la formule pour la somme d'une suite arithmétique."><span>1&nbsp;860&nbsp;€</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -410,7 +410,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee" data-exercices="4 et 5">
   <div class="num">2 · L'idée</div>
   <h2>Écrire la somme à l'envers</h2>
-  <p>Chaque barre est un versement (arithmétique&nbsp;: 100, 110, 120…). Posez par-dessus les mêmes versements <strong>dans l'ordre inverse</strong>&nbsp;: chaque colonne vaut alors <em>premier + dernier</em>.</p>
+  <p>Chaque barre montre l'argent mis de côté un mois&nbsp;: 100, 110, 120… Cliquez sur le bouton pour ajouter au-dessus les mêmes nombres, mais <strong>dans l'ordre inverse</strong>. Toutes les colonnes sont alors égales à <em>premier + dernier</em>.</p>
   <div class="scene">
     <div class="curseur"><label for="r-n">Nombre de termes</label><input id="r-n" type="range" min="3" max="12" step="1" value="6"><b id="v-n"></b></div>
     <div class="gauss seul" id="gauss" aria-hidden="true"></div>
@@ -418,31 +418,31 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-gauss" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Somme arithmétique.</strong> En additionnant la somme et la même somme à l'envers, on obtient autant de colonnes égales que de termes (nb = nombre de termes)&nbsp;:</p>
+    <p><strong>Somme arithmétique.</strong> On a compté la somme deux fois&nbsp;: une fois à l'endroit, une fois à l'envers. Il faut donc diviser par 2. On note nb le nombre de termes&nbsp;:</p>
     <div class="md">S=\dfrac{\text{nb}\times(\text{premier}+\text{dernier})}{2}</div>
   </div>
 
   <h3>Et pour une suite géométrique&nbsp;?</h3>
-  <p>Écrire à l'envers ne marche plus (les colonnes ne sont pas égales). L'astuce&nbsp;: multiplier la somme par la raison et soustraire.</p>
+  <p>On ne peut plus écrire la somme à l'envers, car les colonnes ne sont pas égales. On utilise une autre astuce&nbsp;: on multiplie la somme par la raison, puis on fait une soustraction.</p>
   <div class="scene etapes">
     <div class="etape">
       <div class="md">S=4+8+16+32+64</div>
-      <p>Cinq termes&nbsp;: premier terme 4, raison 2.</p>
+      <p>Il y a cinq termes. Le premier terme est 4 et la raison est 2.</p>
     </div>
     <div class="etape">
       <div class="md">\begin{aligned} 2S&=\phantom{4+{}}8+16+32+64+128 \\ S&=4+8+16+32+64 \end{aligned}</div>
-      <p>On multiplie chaque terme par la raison&nbsp;: tout se décale d'un cran.</p>
+      <p>On multiplie chaque terme par la raison, 2. On retrouve presque les mêmes nombres, décalés d'une place.</p>
     </div>
     <div class="etape">
       <div class="md">\begin{aligned} 2S&=\cancel{8}+\cancel{16}+\cancel{32}+\cancel{64}+128 \\ S&=4+\cancel{8}+\cancel{16}+\cancel{32}+\cancel{64} \\ 2S-S&=128-4 \\ S&=124 \end{aligned}</div>
-      <p>Presque tout s'annule&nbsp;: il ne reste que le terme <em>après</em> le dernier et le premier. Avec <span class="m">u_0</span> et <span class="m">q</span>, le même calcul donne <span class="m">(q-1)S=u_0\,(q^n-1)</span>.</p>
+      <p>Dans la soustraction, presque tous les termes disparaissent. Il reste seulement 128 (le terme qui vient <em>après</em> le dernier) et 4 (le premier terme). Pour une suite de premier terme <span class="m">u_0</span> et de raison <span class="m">q</span>, avec <span class="m">n</span> termes, le même calcul donne <span class="m">(q-1)S=u_0\,(q^n-1)</span>.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
   <div class="encadre cle">
     <p><strong>Somme géométrique</strong> (raison <span class="m">q\neq1</span>, nb = nombre de termes)&nbsp;:</p>
     <div class="md">\begin{aligned} S&=\text{premier}\times\dfrac{1-q^{\,\text{nb}}}{1-q} \\ &=\text{premier}\times\dfrac{q^{\,\text{nb}}-1}{q-1} \end{aligned}</div>
-    <p>Les deux écritures sont égales (on multiplie en haut et en bas par <span class="m">-1</span>)&nbsp;; la seconde évite les signes moins quand <span class="m">q&gt;1</span>. Si <span class="m">q=1</span>, tous les termes sont égaux&nbsp;: <span class="m">S=\text{nombre de termes}\times\text{premier}</span>.</p>
+    <p>Ces deux formules donnent le même résultat (on a multiplié en haut et en bas par <span class="m">-1</span>). Quand <span class="m">q&gt;1</span>, la deuxième est plus simple, car il n'y a pas de nombres négatifs. Si <span class="m">q=1</span>, tous les termes sont égaux et on calcule <span class="m">S=\text{nombre de termes}\times\text{premier}</span>.</p>
   </div>
 </section>
 
@@ -452,23 +452,23 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>Trois questions avant la formule</h2>
   <div class="encadre">
     <ol>
-      <li><strong>Nombre de termes</strong>&nbsp;: de <span class="m">u_p</span> à <span class="m">u_m</span>, il y a <span class="m">m-p+1</span> termes (et non <span class="m">m-p</span>).</li>
-      <li><strong>Premier terme</strong>&nbsp;: celui où la somme commence, <span class="m">u_p</span>, pas forcément <span class="m">u_0</span>.</li>
-      <li><strong>Dernier terme</strong> (arithmétique) ou <strong>raison</strong> (géométrique).</li>
+      <li><strong>Combien y a-t-il de termes&nbsp;?</strong> De <span class="m">u_p</span> à <span class="m">u_m</span>, il y a <span class="m">m-p+1</span> termes (et pas <span class="m">m-p</span>).</li>
+      <li><strong>Quel est le premier terme&nbsp;?</strong> C'est <span class="m">u_p</span>, le terme où la somme commence. Ce n'est pas toujours <span class="m">u_0</span>.</li>
+      <li><strong>Quel est le dernier terme</strong> (suite arithmétique) ou <strong>quelle est la raison</strong> (suite géométrique)&nbsp;?</li>
     </ol>
-    <p>Puis la formule. Contrôle possible&nbsp;: additionner à la main les premiers termes.</p>
+    <p>Ensuite, on utilise la formule. S'il y a peu de termes, on peut vérifier en les additionnant un par un.</p>
   </div>
 
   <h3>Exemple 1 · Arithmétique (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>On pose <span class="m">u_n=5+3n</span>. Calculer <span class="m">S=\displaystyle\sum_{k=2}^{11}u_k=u_2+u_3+\dots+u_{11}</span>.</p>
+      <p>On donne la suite <span class="m">u_n=5+3n</span>. On veut calculer la somme des termes de <span class="m">u_2</span> à <span class="m">u_{11}</span>&nbsp;: <span class="m">S=\displaystyle\sum_{k=2}^{11}u_k=u_2+u_3+\dots+u_{11}</span>.</p>
       <div class="qcm">
-        <p class="question">Combien de termes&nbsp;?</p>
+        <p class="question">Combien y a-t-il de termes dans cette somme&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="$11-2=9$ compte les <em>pas</em> entre $u_2$ et $u_{11}$. Les termes sont un de plus."><span>9</span></button>
+          <button type="button" data-v="non" data-r="$11-2=9$, c'est le nombre de <em>pas</em> entre $u_2$ et $u_{11}$. Il y a toujours un terme de plus que de pas."><span>9</span></button>
           <button type="button" data-v="ok" data-r="Oui : $11-2+1=10$ termes ($u_2$, $u_3$, …, $u_{11}$)."><span>10</span></button>
-          <button type="button" data-v="non" data-r="On commence à $u_2$, pas à $u_0$."><span>12</span></button>
+          <button type="button" data-v="non" data-r="La somme commence à $u_2$, pas à $u_0$."><span>12</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -477,7 +477,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <div class="md">\begin{gathered} \text{premier : } u_2=5+3\times2=11 \\ \text{dernier : } u_{11}=5+3\times11=38 \end{gathered}</div>
     </div>
     <div class="etape">
-      <div class="saisie" data-reponse="245" data-ok="Exact : $S=\dfrac{10\times(11+38)}{2}=\dfrac{490}{2}=245$." data-non="Nombre de termes × (premier + dernier), le tout divisé par 2." data-aide="$\dfrac{10\times49}{2}$.">
+      <div class="saisie" data-reponse="245" data-ok="Exact : $S=\dfrac{10\times(11+38)}{2}=\dfrac{490}{2}=245$." data-non="Calculez : nombre de termes × (premier + dernier). Puis divisez par 2." data-aide="$\dfrac{10\times49}{2}$.">
         <p class="question">Que vaut <span class="m">S</span>&nbsp;?</p>
         <div class="champ"><label for="ex1" class="sr">Valeur de S</label><span class="m">S=</span><input id="ex1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
@@ -489,9 +489,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Géométrique (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>On pose <span class="m">v_n=3\times2^n</span>. Calculer <span class="m">\displaystyle\sum_{k=0}^{6}v_k</span>.</p>
+      <p>On donne la suite <span class="m">v_n=3\times2^n</span>. On veut calculer <span class="m">\displaystyle\sum_{k=0}^{6}v_k</span>, la somme des termes de <span class="m">v_0</span> à <span class="m">v_6</span>.</p>
       <div class="md">\begin{gathered} \text{premier : } v_0=3 \qquad q=2 \\ 6-0+1=7\text{ termes} \end{gathered}</div>
-      <div class="saisie" data-reponse="381" data-ok="Exact : $3\times\dfrac{2^7-1}{2-1}=3\times127=381$. Contrôle : $3+6+12+24+48+96+192=381$ ✓." data-non="Premier × $\dfrac{q^{\text{nb}}-1}{q-1}$, avec 7 termes." data-aide="$2^7=128$.">
+      <div class="saisie" data-reponse="381" data-ok="Exact : $3\times\dfrac{2^7-1}{2-1}=3\times127=381$. Vérification : $3+6+12+24+48+96+192=381$ ✓." data-non="Calculez : premier terme × $\dfrac{q^{\text{nb}}-1}{q-1}$, avec 7 termes." data-aide="$2^7=128$.">
         <p class="question">Que vaut la somme&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Valeur de la somme</label><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
@@ -499,11 +499,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Et <span class="m">\displaystyle\sum_{k=3}^{6}v_k=v_3+v_4+v_5+v_6</span>&nbsp;: quel premier terme&nbsp;?</p>
+        <p class="question">Maintenant, on veut calculer <span class="m">\displaystyle\sum_{k=3}^{6}v_k=v_3+v_4+v_5+v_6</span>. Quel est le premier terme de cette somme&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="non" data-r="La somme commence à $v_3$, pas à $v_0$."><span class="m">v_0=3</span></button>
-          <button type="button" data-v="ok" data-r="Oui : $v_3=3\times2^3=24$. Avec $6-3+1=4$ termes : $24\times\dfrac{2^4-1}{2-1}=24\times15=360$. Contrôle : $381-(3+6+12)=360$ ✓."><span class="m">v_3=24</span></button>
-          <button type="button" data-v="non" data-r="$v_3=3\times2^3=3\times8$."><span class="m">v_3=18</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $v_3=3\times2^3=24$. Avec $6-3+1=4$ termes : $24\times\dfrac{2^4-1}{2-1}=24\times15=360$. Vérification : $381-(3+6+12)=360$ ✓."><span class="m">v_3=24</span></button>
+          <button type="button" data-v="non" data-r="Il faut calculer une puissance : $v_3=3\times2^3=3\times8$, pas $3\times2\times3$."><span class="m">v_3=18</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -519,24 +519,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · <span class="m">u_n=2+5n</span>, calculer <span class="m">\sum_{k=3}^{12}u_k</span></div>
-      <button type="button" class="ligne" data-faux="De $u_3$ à $u_{12}$ : $12-3+1=10$ termes. Puis $S=\dfrac{10\times79}{2}=395$."><span>nombre de termes&nbsp;: <span class="m">12-3=9</span></span></button>
+      <div class="titre">Copie A · On donne <span class="m">u_n=2+5n</span>. On calcule <span class="m">\sum_{k=3}^{12}u_k</span></div>
+      <button type="button" class="ligne" data-faux="De $u_3$ à $u_{12}$, il y a $12-3+1=10$ termes. On trouve alors $S=\dfrac{10\times79}{2}=395$."><span>nombre de termes&nbsp;: <span class="m">12-3=9</span></span></button>
       <button type="button" class="ligne" data-r="Juste : $2+15=17$ et $2+60=62$."><span class="m">u_3=17,\quad u_{12}=62</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle des lignes précédentes. L&#x27;erreur est avant… une somme d&#x27;entiers qui n&#x27;est pas entière doit alerter."><span class="m">S=\dfrac{9\times(17+62)}{2}=355{,}5</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut. On pouvait la voir : quand on additionne des nombres entiers, le résultat est toujours entier."><span class="m">S=\dfrac{9\times(17+62)}{2}=355{,}5</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · <span class="m">v_n=5\times3^n</span>, calculer <span class="m">\sum_{k=2}^{5}v_k</span></div>
+      <div class="titre">Copie B · On donne <span class="m">v_n=5\times3^n</span>. On calcule <span class="m">\sum_{k=2}^{5}v_k</span></div>
       <button type="button" class="ligne" data-r="Juste."><span>nombre de termes&nbsp;: <span class="m">5-2+1=4</span></span></button>
-      <button type="button" class="ligne" data-faux="La somme commence à $v_2=5\times3^2=45$, pas à $v_0$. Puis $S=45\times\dfrac{3^4-1}{3-1}=45\times40=1\,800$."><span>premier terme&nbsp;: <span class="m">5</span></span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">S=5\times\dfrac{3^4-1}{3-1}=200</span></button>
+      <button type="button" class="ligne" data-faux="La somme commence à $v_2=5\times3^2=45$, pas à $v_0$. On trouve alors $S=45\times\dfrac{3^4-1}{3-1}=45\times40=1\,800$."><span>premier terme&nbsp;: <span class="m">5</span></span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">S=5\times\dfrac{3^4-1}{3-1}=200</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · Calculer <span class="m">1+2+4+\dots+2^9</span></div>
-      <button type="button" class="ligne" data-r="Juste : de $2^0$ à $2^9$, il y a 10 termes."><span>premier 1, raison 2, <span class="m">10</span> termes</span></button>
+      <div class="titre">Copie C · On calcule <span class="m">1+2+4+\dots+2^9</span></div>
+      <button type="button" class="ligne" data-r="Juste : de $2^0$ à $2^9$, il y a 10 termes."><span>le premier terme est 1, la raison est 2, il y a <span class="m">10</span> termes</span></button>
       <button type="button" class="ligne" data-r="Juste : c'est la formule du cours."><span class="m">S=1\times\dfrac{1-2^{10}}{1-2}</span></button>
-      <button type="button" class="ligne" data-faux="Moins divisé par moins donne plus : $\dfrac{-1\,023}{-1}=1\,023$. Une somme de nombres positifs ne peut pas être négative."><span class="m">=\dfrac{-1\,023}{-1}=-1\,023</span></button>
+      <button type="button" class="ligne" data-faux="Quand on divise un nombre négatif par un nombre négatif, le résultat est positif : $\dfrac{-1\,023}{-1}=1\,023$. Une somme de nombres positifs ne peut pas être négative."><span class="m">=\dfrac{-1\,023}{-1}=-1\,023</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -546,7 +546,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="4 et 5">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Des sommes tirées au hasard&nbsp;: répondez aux trois questions, choisissez la formule, puis calculez. Calculatrice autorisée.</p>
+  <p>On vous donne une somme au hasard. Répondez aux trois questions, choisissez la formule, puis calculez. Vous pouvez utiliser une calculatrice.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -556,17 +556,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>De <span class="m">u_p</span> à <span class="m">u_m</span>&nbsp;: <span class="m">m-p+1</span> termes.</li>
-      <li>Arithmétique&nbsp;: <span class="m">S=\dfrac{\text{nb}\times(\text{premier}+\text{dernier})}{2}</span>, où nb est le nombre de termes.</li>
-      <li>Géométrique (<span class="m">q\neq1</span>)&nbsp;: <span class="m">S=\text{premier}\times\dfrac{q^{\,\text{nb}}-1}{q-1}</span>&nbsp;; si <span class="m">q=1</span>, <span class="m">S=\text{nb}\times\text{premier}</span>.</li>
-      <li>Le premier terme est celui où la somme commence, pas forcément <span class="m">u_0</span>.</li>
-      <li>Contrôles&nbsp;: signe et ordre de grandeur, ou addition à la main des premiers termes.</li>
+      <li>De <span class="m">u_p</span> à <span class="m">u_m</span>, il y a <span class="m">m-p+1</span> termes.</li>
+      <li>Suite arithmétique&nbsp;: <span class="m">S=\dfrac{\text{nb}\times(\text{premier}+\text{dernier})}{2}</span>, où nb est le nombre de termes.</li>
+      <li>Suite géométrique (<span class="m">q\neq1</span>)&nbsp;: <span class="m">S=\text{premier}\times\dfrac{q^{\,\text{nb}}-1}{q-1}</span>. Si <span class="m">q=1</span>, <span class="m">S=\text{nb}\times\text{premier}</span>.</li>
+      <li>Le premier terme est le terme où la somme commence. Ce n'est pas toujours <span class="m">u_0</span>.</li>
+      <li>Vérifiez toujours votre résultat. Le signe est-il possible&nbsp;? Le nombre est-il beaucoup trop grand ou trop petit&nbsp;?</li>
     </ol>
   </div>
   <div class="suite">
     <div class="carte"><b>Sur la feuille 1</b>Exercices 4 et 5 (partie II).</div>
     <div class="carte"><b>Dans le cours</b>Sommes des termes d'une suite arithmétique, géométrique (II.1, II.2).</div>
-    <div class="carte"><b>Notion suivante</b>Seuils&nbsp;: atteindre, atteindre au moins, dépasser.</div>
+    <div class="carte"><b>Notion suivante</b>Les seuils&nbsp;: à partir de quand dépasse-t-on une valeur&nbsp;?</div>
   </div>
   <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques financières · Thibault Caillet</p>
 </section>
@@ -702,7 +702,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -771,7 +771,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -856,7 +856,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1009,7 +1009,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1054,12 +1054,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1428,9 +1428,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1561,10 +1561,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1657,10 +1657,10 @@ const uniq3 = (L, bon) => L.filter((x, i) => x.choix !== bon && L.findIndex(y =>
     zone.style.gridTemplateColumns = `repeat(${n},minmax(0,1fr))`;
     zone.innerHTML = u.map((v, i) => `<div class="col"><span class="som">${tot}</span><div class="haut" style="height:${H * u[n - 1 - i] / tot}px">${u[n - 1 - i]}</div><div class="bas" style="height:${H * v / tot}px">${v}</div></div>`).join("");
     zone.classList.toggle("seul", !envers);
-    b.textContent = envers ? "Retirer la somme à l'envers" : "Ajouter la somme à l'envers";
+    b.textContent = envers ? "Enlever la somme à l'envers" : "Ajouter la somme à l'envers";
     const S = n * tot / 2;
     mes.innerHTML = !envers ? `<i>S</i> = ${u.length <= 6 ? u.join(" + ") : u.slice(0, 3).join(" + ") + " + … + " + u[n - 1]} : ${n} termes, de ${u[0]} à ${u[n - 1]}.`
-      : `${n} colonnes de ${u[0]} + ${u[n - 1]} = ${tot}&nbsp;: 2<i>S</i> = ${n} × ${tot} = ${fr(n * tot)}, donc <strong><i>S</i> = ${fr(S)}</strong>. <span class="doux">(Vérification à la main&nbsp;: ${fr(u.reduce((a, c) => a + c, 0))}.)</span>`;
+      : `Il y a ${n} colonnes, et chaque colonne est égale à ${u[0]} + ${u[n - 1]} = ${tot}. Donc 2<i>S</i> = ${n} × ${tot} = ${fr(n * tot)} et <strong><i>S</i> = ${fr(S)}</strong>. <span class="doux">(Si on additionne un par un, on trouve aussi ${fr(u.reduce((a, c) => a + c, 0))}.)</span>`;
   }
   r.addEventListener("input", dessiner);
   b.addEventListener("click", () => { envers = !envers; dessiner(); });
@@ -1673,24 +1673,24 @@ function tirerArS() {
   let a, r, p, nb, m, f, pr, de;
   do { a = alea(-5, 30); r = nonNul(-4, 9); p = alea(0, 5); nb = alea(4, 15); m = p + nb - 1; f = n => a + r * n; pr = f(p); de = f(m); } while (pr + de === 0);
   const S = somme3(f, p, m);
-  const autreP = p > 0 ? {choix: `$u_0=${nt(a)}$`, r: `La somme commence à $u_{${p}}$, pas à $u_0$.`} : {choix: `$u_1=${nt(f(1))}$`, r: "La somme commence à $u_0$."};
-  return { consigne: `On pose $u_n=${lin3(a, r)}$. Calculez $${sigma3(p, m)}=u_{${p}}+\\dots+u_{${m}}$.`, depart: `S=${sigma3(p, m)}`, empile: true, brut: {type: "ar", f, p, m, S},
+  const autreP = p > 0 ? {choix: `$u_0=${nt(a)}$`, r: `La somme commence à $u_{${p}}$, pas à $u_0$.`} : {choix: `$u_1=${nt(f(1))}$`, r: "La somme commence à $u_0$, pas à $u_1$."};
+  return { consigne: `On donne la suite $u_n=${lin3(a, r)}$. Calculez la somme $${sigma3(p, m)}=u_{${p}}+\\dots+u_{${m}}$.`, depart: `S=${sigma3(p, m)}`, empile: true, brut: {type: "ar", f, p, m, S},
     etapes: [
-      { question: "combien de termes&nbsp;?", choix: `$${nb}$`, ok: `Oui : $${m}-${p}+1=${nb}$.`, indice: `De $u_{${p}}$ à $u_{${m}}$ : dernier indice − premier indice + 1.`,
-        faux: [{choix: `$${nb - 1}$`, v: "non", r: `$${m}-${p}$ compte les pas ; il y a un terme de plus.`}, {choix: `$${nb + 1}$`, v: "non", r: `$${m}-${p}+1=${nb}$.`}],
+      { question: "combien y a-t-il de termes&nbsp;?", choix: `$${nb}$`, ok: `Oui : $${m}-${p}+1=${nb}$.`, indice: `La somme va de $u_{${p}}$ à $u_{${m}}$. Calculez : dernier indice − premier indice + 1.`,
+        faux: [{choix: `$${nb - 1}$`, v: "non", r: `$${m}-${p}$, c'est le nombre de pas. Il y a un terme de plus.`}, {choix: `$${nb + 1}$`, v: "non", r: `Il y a seulement $${m}-${p}+1=${nb}$ termes.`}],
         ligne: `\\text{nombre de termes : }${m}-${p}+1=${nb}`, note: "\\text{Question 1}" },
-      { question: "quel est le premier terme&nbsp;?", choix: `$u_{${p}}=${nt(pr)}$`, ok: "Oui : c'est là que la somme commence.", indice: `La somme commence à l'indice ${p}.`,
-        faux: [{...autreP, v: "non"}, {choix: `$u_{${p}}=${nt(a + p)}$`, v: "non", r: `$u_{${p}}=${nt(a)}${sg(r)}\\times${p}$ : on multiplie $r$ par l'indice.`}].filter(x => x.choix !== `$u_{${p}}=${nt(pr)}$`),
+      { question: "quel est le premier terme&nbsp;?", choix: `$u_{${p}}=${nt(pr)}$`, ok: "Oui : la somme commence à ce terme.", indice: `La somme commence à l'indice ${p}.`,
+        faux: [{...autreP, v: "non"}, {choix: `$u_{${p}}=${nt(a + p)}$`, v: "non", r: `$u_{${p}}=${nt(a)}${sg(r)}\\times${p}$ : il faut multiplier la raison par l'indice.`}].filter(x => x.choix !== `$u_{${p}}=${nt(pr)}$`),
         ligne: `\\text{premier : }u_{${p}}=${nt(pr)}`, note: "\\text{Question 2}" },
       { question: "quel est le dernier terme&nbsp;?", choix: `$u_{${m}}=${nt(de)}$`, ok: "Oui.", indice: `Remplacez $n$ par ${m}.`,
-        faux: uniq3([{choix: `$u_{${m + 1}}=${nt(f(m + 1))}$`, v: "non", r: `La somme s'arrête à $u_{${m}}$.`}, {choix: `$u_{${nb}}=${nt(f(nb))}$`, v: "non", r: `Le dernier indice est ${m}, pas le nombre de termes.`}, {choix: `$u_{${m - 1}}=${nt(f(m - 1))}$`, v: "non", r: `La somme va jusqu'à $u_{${m}}$ inclus.`}], `$u_{${m}}=${nt(de)}$`),
+        faux: uniq3([{choix: `$u_{${m + 1}}=${nt(f(m + 1))}$`, v: "non", r: `La somme s'arrête à $u_{${m}}$, pas au terme d'après.`}, {choix: `$u_{${nb}}=${nt(f(nb))}$`, v: "non", r: `Vous avez pris le nombre de termes, ${nb}. Le dernier indice est ${m}.`}, {choix: `$u_{${m - 1}}=${nt(f(m - 1))}$`, v: "non", r: `La somme va jusqu'à $u_{${m}}$, et il faut compter $u_{${m}}$ aussi.`}], `$u_{${m}}=${nt(de)}$`),
         ligne: `\\text{dernier : }u_{${m}}=${nt(de)}`, note: "\\text{Question 3}" },
-      { question: "quelle formule&nbsp;?", choix: `$S=\\dfrac{${nb}\\times(${nt(pr)}+${nt(de, true)})}{2}$`, ok: "Oui : nombre de termes × (premier + dernier) ÷ 2.", indice: "Pensez à la somme écrite à l'envers.",
-        faux: [{choix: `$S=${nb}\\times(${nt(pr)}+${nt(de, true)})$`, v: "non", r: "Il manque la division par 2 : on a compté deux fois la somme."}, {choix: `$S=\\dfrac{${nb - 1}\\times(${nt(pr)}+${nt(de, true)})}{2}$`, v: "non", r: `Il y a ${nb} termes.`}],
+      { question: "quelle formule faut-il utiliser&nbsp;?", choix: `$S=\\dfrac{${nb}\\times(${nt(pr)}+${nt(de, true)})}{2}$`, ok: "Oui : nombre de termes × (premier + dernier) ÷ 2.", indice: "C'est la formule de l'animation, avec la somme écrite à l'envers : nombre de termes × (premier + dernier) ÷ 2.",
+        faux: [{choix: `$S=${nb}\\times(${nt(pr)}+${nt(de, true)})$`, v: "non", r: "Il faut encore diviser par 2, car ici on compte la somme deux fois."}, {choix: `$S=\\dfrac{${nb - 1}\\times(${nt(pr)}+${nt(de, true)})}{2}$`, v: "non", r: `Vous avez utilisé ${nb - 1} termes, mais il y a ${nb} termes.`}],
         ligne: `S=\\dfrac{${nb}\\times(${nt(pr)}+${nt(de, true)})}{2}`, note: "\\text{Formule}" }],
     question: "Dernière étape : calculez $S$.", inconnue: "S", reponse: S,
-    retourFaux: v => egaux(v, nb * (pr + de)) ? "Divisez par 2." : egaux(v, (nb - 1) * (pr + de) / 2) ? `${nb} termes.` : "Ce n'est pas la bonne valeur.",
-    aideFinale: `$\\dfrac{${nb}\\times${nt(pr + de, true)}}{2}$.`, verif: `$S=${nt(S)}$. Contrôle : la moyenne des termes, $\\frac{${nt(pr)}+${nt(de, true)}}{2}$, fois ${nb}.` };
+    retourFaux: v => egaux(v, nb * (pr + de)) ? "Il faut encore diviser par 2." : egaux(v, (nb - 1) * (pr + de) / 2) ? `Il y a ${nb} termes, pas ${nb - 1}.` : "Ce n'est pas la bonne valeur.",
+    aideFinale: `$\\dfrac{${nb}\\times${nt(pr + de, true)}}{2}$.`, verif: `$S=${nt(S)}$. Pour vérifier : on multiplie la moyenne des termes, $\\frac{${nt(pr)}+${nt(de, true)}}{2}$, par ${nb}.` };
 }
 const CAS_S = [[2, 10], [3, 7], [1.5, 4], [.5, 6], [1.1, 4], [1.05, 3], [1.2, 4], [4, 5]];
 function tirerGeS() {
@@ -1699,24 +1699,24 @@ function tirerGeS() {
     const pr = arrondi(f(p)), S = somme3(f, p, m);
     if (decimales3(pr) > 3 || decimales3(S) > 3 || decimales3(arrondi(q ** nb)) > 8) continue;
     const grand = q > 1, fo = (pr_, e) => grand ? `S=${nt(pr_)}\\times\\dfrac{${nt(q)}^{${e}}-1}{${nt(q)}-1}` : `S=${nt(pr_)}\\times\\dfrac{1-${nt(q)}^{${e}}}{1-${nt(q)}}`;
-    const autreP = p > 0 ? {choix: `$v_0=${nt(a)}$`, r: `La somme commence à $v_{${p}}$.`} : {choix: `$v_1=${nt(arrondi(f(1)))}$`, r: "La somme commence à $v_0$."};
-    return { consigne: `On pose $v_n=${nt(a)}\\times${nt(q)}^n$. Calculez $${sigma3(p, m, "v")}$.`, depart: `S=${sigma3(p, m, "v")}`, empile: true, brut: {type: "ge", f, p, m, S, q, a},
+    const autreP = p > 0 ? {choix: `$v_0=${nt(a)}$`, r: `La somme commence à $v_{${p}}$, pas à $v_0$.`} : {choix: `$v_1=${nt(arrondi(f(1)))}$`, r: "La somme commence à $v_0$, pas à $v_1$."};
+    return { consigne: `On donne la suite $v_n=${nt(a)}\\times${nt(q)}^n$. Calculez la somme $${sigma3(p, m, "v")}$.`, depart: `S=${sigma3(p, m, "v")}`, empile: true, brut: {type: "ge", f, p, m, S, q, a},
       etapes: [
-        { question: "combien de termes&nbsp;?", choix: `$${nb}$`, ok: `Oui : $${m}-${p}+1=${nb}$.`, indice: "Dernier indice − premier indice + 1.",
-          faux: [{choix: `$${nb - 1}$`, v: "non", r: `$${m}-${p}$ compte les pas ; il y a un terme de plus.`}, {choix: `$${nb + 1}$`, v: "non", r: `$${m}-${p}+1=${nb}$.`}],
+        { question: "combien y a-t-il de termes&nbsp;?", choix: `$${nb}$`, ok: `Oui : $${m}-${p}+1=${nb}$.`, indice: "Calculez : dernier indice − premier indice + 1.",
+          faux: [{choix: `$${nb - 1}$`, v: "non", r: `$${m}-${p}$, c'est le nombre de pas. Il y a un terme de plus.`}, {choix: `$${nb + 1}$`, v: "non", r: `Il y a seulement $${m}-${p}+1=${nb}$ termes.`}],
           ligne: `\\text{nombre de termes : }${m}-${p}+1=${nb}`, note: "\\text{Question 1}" },
         { question: "quel est le premier terme&nbsp;?", choix: `$v_{${p}}=${nt(pr)}$`, ok: "Oui.", indice: `Remplacez $n$ par ${p}.`,
           faux: [{...autreP, v: "non"}, {choix: `$v_{${p}}=${nt(arrondi(a * q * p))}$`, v: "non", r: `$${nt(q)}^{${p}}$ est une puissance, pas $${nt(q)}\\times${p}$.`}].filter(x => x.choix !== `$v_{${p}}=${nt(pr)}$`),
           ligne: `\\text{premier : }v_{${p}}=${nt(pr)}`, note: "\\text{Question 2}" },
         { question: "quelle est la raison&nbsp;?", choix: `$q=${nt(q)}$`, ok: "Oui : on multiplie par $" + nt(q) + "$ d'un terme au suivant.", indice: "Par quoi multiplie-t-on pour passer d'un terme au suivant ?",
-          faux: uniq3([{choix: `$q=${nt(a)}$`, v: "non", r: `$${nt(a)}$ est le premier terme $v_0$.`}, {choix: `$q=${nt(arrondi(q - 1))}$`, v: "non", r: `$${nt(arrondi(q - 1))}$ serait le taux d'évolution ; la raison est le coefficient $${nt(q)}$.`}, {choix: `$q=${nt(arrondi(q * a))}$`, v: "non", r: `$${nt(arrondi(q * a))}=v_1$ est un terme, pas la raison.`}], `$q=${nt(q)}$`),
+          faux: uniq3([{choix: `$q=${nt(a)}$`, v: "non", r: `$${nt(a)}$ est le premier terme $v_0$.`}, {choix: `$q=${nt(arrondi(q - 1))}$`, v: "non", r: `$${nt(arrondi(q - 1))}$ est le taux d'évolution. La raison est le nombre par lequel on multiplie : $${nt(q)}$.`}, {choix: `$q=${nt(arrondi(q * a))}$`, v: "non", r: `C'est un terme de la suite, $v_1=${nt(arrondi(q * a))}$, pas la raison.`}], `$q=${nt(q)}$`),
           ligne: `\\text{raison : }q=${nt(q)}`, note: "\\text{Question 3}" },
-        { question: "quelle formule&nbsp;?", choix: `$${fo(pr, nb)}$`, ok: "Oui : premier × (formule avec le nombre de termes en exposant).", indice: "L'exposant est le nombre de termes.",
+        { question: "quelle formule faut-il utiliser&nbsp;?", choix: `$${fo(pr, nb)}$`, ok: "Oui : on commence par le premier terme, et l'exposant est le nombre de termes.", indice: "Utilisez la formule des suites géométriques. L'exposant est le nombre de termes.",
           faux: [{choix: `$${fo(pr, nb - 1)}$`, v: "non", r: `L'exposant est le nombre de termes, ${nb}.`}, ...(p > 0 ? [{choix: `$${fo(a, nb)}$`, v: "non", r: `Le premier terme est $v_{${p}}$, pas $v_0$.`}] : [{choix: `$${fo(pr, nb + 1)}$`, v: "non", r: `L'exposant est le nombre de termes, ${nb}.`}])],
           ligne: fo(pr, nb), note: "\\text{Formule}" }],
       question: "Dernière étape : calculez $S$ (valeur exacte).", inconnue: "S", reponse: S,
-      retourFaux: v => egaux(v, somme3(f, p, m - 1)) || egaux(v, somme3(f, p, m + 1)) ? "Vérifiez l'exposant : c'est le nombre de termes." : egaux(v, somme3(f, 0, m)) && p > 0 ? `Vous avez commencé à $v_0$ ; la somme commence à $v_{${p}}$.` : "Ce n'est pas la bonne valeur.",
-      aideFinale: `Calculatrice : <code>${String(pr)}*(${String(q)}^${nb}-1)/(${String(q)}-1)</code>.`, verif: `$S=${milliers(nt(S))}$. Contrôle : $${Array.from({length: Math.min(nb, 3)}, (_, i) => nt(arrondi(f(p + i)))).join("+")}${nb > 3 ? "+\\dots" : ""}$.` };
+      retourFaux: v => egaux(v, somme3(f, p, m - 1)) || egaux(v, somme3(f, p, m + 1)) ? "Vérifiez l'exposant : c'est le nombre de termes." : egaux(v, somme3(f, 0, m)) && p > 0 ? `Vous avez commencé à $v_0$, mais la somme commence à $v_{${p}}$.` : "Ce n'est pas la bonne valeur.",
+      aideFinale: `Tapez sur la calculatrice : <code>${String(pr)}*(${String(q)}^${nb}-1)/(${String(q)}-1)</code>.`, verif: `$S=${milliers(nt(S))}$. Pour vérifier, on additionne les termes un par un : $${Array.from({length: Math.min(nb, 3)}, (_, i) => nt(arrondi(f(p + i)))).join("+")}${nb > 3 ? "+\\dots" : ""}$.` };
   }
 }
 const tirerExo = () => Math.random() < .5 ? tirerArS() : tirerGeS();
@@ -1725,39 +1725,39 @@ exerciceGuide($("#exo"), {tirer: tirerExo, cle: PAGE, suite: "les exercices 4 et
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const p = alea(1, 8), m = p + alea(4, 20), nb = m - p + 1;
-    return qValeur({enonce: `Combien de termes compte la somme $u_{${p}}+u_{${p + 1}}+\\dots+u_{${m}}$&nbsp;?`, juste: nb, calcul: m - p + 1,
-      faux: [{v: m - p, r: "C'est le nombre de pas ; il y a un terme de plus."}, {v: m + 1, r: `La somme commence à $u_{${p}}$, pas à $u_0$.`}, {v: m, r: `De $u_{${p}}$ à $u_{${m}}$ : $${m}-${p}+1$.`}],
-      corr: `<p>$${m}-${p}+1=${nb}$ termes.</p>`}); },
+    return qValeur({enonce: `Combien y a-t-il de termes dans la somme $u_{${p}}+u_{${p + 1}}+\\dots+u_{${m}}$&nbsp;?`, juste: nb, calcul: m - p + 1,
+      faux: [{v: m - p, r: "C'est le nombre de pas. Il y a un terme de plus."}, {v: m + 1, r: `La somme commence à $u_{${p}}$, pas à $u_0$.`}, {v: m, r: `De $u_{${p}}$ à $u_{${m}}$, il y a $${m}-${p}+1$ termes.`}],
+      corr: `<p>Il y a $${m}-${p}+1=${nb}$ termes.</p>`}); },
   () => { const a = alea(1, 20), r = alea(2, 9), m = alea(8, 25), f = n => a + r * n, S = somme3(f, 0, m);
-    return qValeur({enonce: `On pose $u_n=${a}+${r}n$. Que vaut $\\displaystyle\\sum_{k=0}^{${m}}u_k$&nbsp;?`, juste: S, calcul: (m + 1) * (f(0) + f(m)) / 2,
-      faux: [{v: m * (f(0) + f(m)) / 2, r: `De $u_0$ à $u_{${m}}$ : ${m + 1} termes.`}, {v: (m + 1) * (f(0) + f(m)), r: "Il manque la division par 2."}, {v: (m + 1) * (f(0) + f(m + 1)) / 2, r: `Le dernier terme est $u_{${m}}$.`}],
-      corr: `<p>${m + 1} termes, de $u_0=${a}$ à $u_{${m}}=${f(m)}$ : $S=\\dfrac{${m + 1}\\times(${a}+${f(m)})}{2}=${milliers(nt(S))}$.</p>`}); },
+    return qValeur({enonce: `On donne la suite $u_n=${a}+${r}n$. Que vaut la somme $\\displaystyle\\sum_{k=0}^{${m}}u_k$&nbsp;?`, juste: S, calcul: (m + 1) * (f(0) + f(m)) / 2,
+      faux: [{v: m * (f(0) + f(m)) / 2, r: `De $u_0$ à $u_{${m}}$, il y a ${m + 1} termes, pas ${m}.`}, {v: (m + 1) * (f(0) + f(m)), r: "Il faut encore diviser par 2."}, {v: (m + 1) * (f(0) + f(m + 1)) / 2, r: `Le dernier terme est $u_{${m}}$, pas $u_{${m + 1}}$.`}],
+      corr: `<p>Il y a ${m + 1} termes, de $u_0=${a}$ à $u_{${m}}=${f(m)}$. Donc $S=\\dfrac{${m + 1}\\times(${a}+${f(m)})}{2}=${milliers(nt(S))}$.</p>`}); },
   () => { const [q, nb] = choisir([[2, 8], [2, 10], [3, 5], [3, 6], [2, 6], [4, 4]]), a = choisir([1, 2, 3, 5]), S = a * (q ** nb - 1) / (q - 1);
-    return qValeur({enonce: `On pose $v_n=${a}\\times${q}^n$. Que vaut $\\displaystyle\\sum_{k=0}^{${nb - 1}}v_k$&nbsp;?`, juste: S, calcul: somme3(n => a * q ** n, 0, nb - 1),
-      faux: [{v: a * (q ** (nb - 1) - 1) / (q - 1), r: `L'exposant est le nombre de termes : ${nb}.`}, {v: a * (q ** nb - 1) / q, r: `On divise par $q-1=${q - 1}$, pas par $q$.`}, {v: a * q ** nb, r: "C'est le terme qui suit le dernier, pas la somme."}],
-      corr: `<p>Premier terme ${a}, raison ${q}, ${nb} termes : $S=${a}\\times\\dfrac{${q}^{${nb}}-1}{${q}-1}=${milliers(nt(S))}$.</p>`}); },
+    return qValeur({enonce: `On donne la suite $v_n=${a}\\times${q}^n$. Que vaut la somme $\\displaystyle\\sum_{k=0}^{${nb - 1}}v_k$&nbsp;?`, juste: S, calcul: somme3(n => a * q ** n, 0, nb - 1),
+      faux: [{v: a * (q ** (nb - 1) - 1) / (q - 1), r: `L'exposant est le nombre de termes : il y en a ${nb}.`}, {v: a * (q ** nb - 1) / q, r: `Il faut diviser par $q-1=${q - 1}$, pas par $q$.`}, {v: a * q ** nb, r: "C'est un seul terme (celui qui vient après le dernier), pas la somme."}],
+      corr: `<p>Le premier terme est ${a}, la raison est ${q} et il y a ${nb} termes. Donc $S=${a}\\times\\dfrac{${q}^{${nb}}-1}{${q}-1}=${milliers(nt(S))}$.</p>`}); },
   () => { const p = alea(2, 5), m = p + alea(3, 8), nb = m - p + 1, q = choisir([2, 3, "1{,}05", "1{,}1"]);
-    return { enonce: `Pour $v_n=v_0\\times q^n$ avec $q=${q}$, quelle formule donne $v_{${p}}+\\dots+v_{${m}}$&nbsp;?`,
-      choix: [{t: `$v_{${p}}\\times\\dfrac{q^{${nb}}-1}{q-1}$`, ok: true}, {t: `$v_0\\times\\dfrac{q^{${nb}}-1}{q-1}$`, r: `Le premier terme de cette somme est $v_{${p}}$.`},
-        {t: `$v_{${p}}\\times\\dfrac{q^{${nb - 1}}-1}{q-1}$`, r: `${nb} termes : l'exposant est ${nb}.`}, {t: `$v_{${p}}\\times\\dfrac{q^{${m}}-1}{q-1}$`, r: `L'exposant est le nombre de termes, pas le dernier indice.`}],
-      corr: `<p>Premier terme $v_{${p}}$, $${m}-${p}+1=${nb}$ termes, raison $q$.</p>` }; },
+    return { enonce: `On donne la suite $v_n=v_0\\times q^n$, avec $q=${q}$. Avec quelle formule calcule-t-on la somme $v_{${p}}+\\dots+v_{${m}}$&nbsp;?`,
+      choix: [{t: `$v_{${p}}\\times\\dfrac{q^{${nb}}-1}{q-1}$`, ok: true}, {t: `$v_0\\times\\dfrac{q^{${nb}}-1}{q-1}$`, r: `Le premier terme de cette somme est $v_{${p}}$, pas $v_0$.`},
+        {t: `$v_{${p}}\\times\\dfrac{q^{${nb - 1}}-1}{q-1}$`, r: `Il y a ${nb} termes, donc l'exposant est ${nb}.`}, {t: `$v_{${p}}\\times\\dfrac{q^{${m}}-1}{q-1}$`, r: `L'exposant est le nombre de termes, pas le dernier indice.`}],
+      corr: `<p>Le premier terme est $v_{${p}}$, il y a $${m}-${p}+1=${nb}$ termes et la raison est $q$.</p>` }; },
   () => { const a = alea(1, 10), r = alea(2, 9), m = alea(8, 15), f = n => a + r * n, d = f(m + 1) - f(0) + 0;
     const s1 = somme3(f, 1, m + 1), s0 = somme3(f, 0, m);
-    return qValeur({enonce: `On pose $u_n=${a}+${r}n$. Que vaut $\\displaystyle\\sum_{k=1}^{${m + 1}}u_k-\\sum_{k=0}^{${m}}u_k$&nbsp;?`, juste: d, calcul: s1 - s0,
-      faux: [{v: 0, r: "Même nombre de termes, mais pas les mêmes termes."}, {v: r, r: "Ce n'est pas un seul pas : tous les termes communs s'annulent."}, {v: f(m + 1), r: `Il faut aussi retirer $u_0=${a}$.`}],
-      corr: `<p>Les termes $u_1$ à $u_{${m}}$ s'annulent : il reste $u_{${m + 1}}-u_0=${f(m + 1)}-${a}=${d}$.</p>`}); },
+    return qValeur({enonce: `On donne la suite $u_n=${a}+${r}n$. Que vaut $\\displaystyle\\sum_{k=1}^{${m + 1}}u_k-\\sum_{k=0}^{${m}}u_k$&nbsp;?`, juste: d, calcul: s1 - s0,
+      faux: [{v: 0, r: "Les deux sommes ont le même nombre de termes, mais ce ne sont pas les mêmes termes."}, {v: r, r: `Vous avez calculé la différence entre deux termes qui se suivent. Ici, il reste le dernier terme $u_{${m + 1}}$ moins le premier terme $u_0$.`}, {v: f(m + 1), r: `Il faut aussi soustraire $u_0=${a}$.`}],
+      corr: `<p>Les termes de $u_1$ à $u_{${m}}$ sont dans les deux sommes : ils disparaissent dans la soustraction. Il reste $u_{${m + 1}}-u_0=${f(m + 1)}-${a}=${d}$.</p>`}); },
   () => { const q = choisir([2, 3, 1.1, 1.5]), a = choisir([2, 5, 10, 100]), p = alea(2, 4), v = arrondi(a * q ** p);
-    return qValeur({enonce: `On pose $v_n=${a}\\times${nt(q)}^n$. Quel est le premier terme de la somme $v_{${p}}+v_{${p + 1}}+\\dots+v_{${p + 5}}$&nbsp;?`, juste: v, calcul: a * Math.pow(q, p),
-      faux: [{v: a, r: `$${a}=v_0$, mais la somme commence à $v_{${p}}$.`}, {v: arrondi(a * q * p), r: "Une puissance, pas un produit par l'indice."}, {v: arrondi(a * q ** (p + 5)), r: "C'est le dernier terme."}],
+    return qValeur({enonce: `On donne la suite $v_n=${a}\\times${nt(q)}^n$. Quel est le premier terme de la somme $v_{${p}}+v_{${p + 1}}+\\dots+v_{${p + 5}}$&nbsp;?`, juste: v, calcul: a * Math.pow(q, p),
+      faux: [{v: a, r: `C'est $v_0$, mais la somme commence à $v_{${p}}$.`}, {v: arrondi(a * q * p), r: `Il faut calculer une puissance, $${nt(q)}^{${p}}$. Il ne faut pas multiplier par ${p}.`}, {v: arrondi(a * q ** (p + 5)), r: "C'est le dernier terme de la somme, pas le premier."}],
       corr: `<p>$v_{${p}}=${a}\\times${nt(q)}^{${p}}${nbTeX(v).startsWith("\\approx") ? "" : "="}${nbTeX(v)}$.</p>`}); },
   () => { const v1 = choisir([20, 30, 50, 80, 100]), h = choisir([2, 5, 10]), n = choisir([10, 12, 18, 24]), dern = v1 + (n - 1) * h, S = n * (v1 + dern) / 2;
-    return qValeur({enonce: `On verse ${v1}&nbsp;€ le premier mois, puis ${h}&nbsp;€ de plus chaque mois, pendant ${n} mois. Quel total a-t-on versé&nbsp;?`, juste: S, calcul: somme3(k => v1 + h * k, 0, n - 1), unite: "&nbsp;€",
-      faux: [{v: n * (v1 + v1 + n * h) / 2, r: `Le dernier versement est $${v1}+${n - 1}\\times${h}=${dern}$ : ${n - 1} hausses seulement.`}, {v: n * v1, r: "On a oublié les hausses."}, {v: n * (v1 + dern), r: "Il manque la division par 2."}],
-      corr: `<p>Dernier versement : $${v1}+${n - 1}\\times${h}=${dern}$. Total : $\\dfrac{${n}\\times(${v1}+${dern})}{2}=${milliers(nt(S))}$ €.</p>`}); },
+    return qValeur({enonce: `On met de l'argent de côté pendant ${n} mois : ${v1}&nbsp;€ le premier mois, puis chaque mois ${h}&nbsp;€ de plus que le mois d'avant. Combien a-t-on mis de côté en tout&nbsp;?`, juste: S, calcul: somme3(k => v1 + h * k, 0, n - 1), unite: "&nbsp;€",
+      faux: [{v: n * (v1 + v1 + n * h) / 2, r: `Il y a seulement ${n - 1} hausses. Le dernier mois, on met donc $${v1}+${n - 1}\\times${h}=${dern}$ €.`}, {v: n * v1, r: `Vous avez oublié les ${h} € de plus chaque mois.`}, {v: n * (v1 + dern), r: "Il faut encore diviser par 2."}],
+      corr: `<p>Le dernier mois, on met $${v1}+${n - 1}\\times${h}=${dern}$ €. Au total, on a mis $\\dfrac{${n}\\times(${v1}+${dern})}{2}=${milliers(nt(S))}$ €.</p>`}); },
   () => { const a = choisir([50, 120, 300, 750]), nb = alea(5, 15);
     return { enonce: `Une suite géométrique a pour raison $q=1$ et pour premier terme $${a}$. Que vaut la somme de ses ${nb} premiers termes&nbsp;?`,
-      choix: [{t: `$${milliers(nt(nb * a))}$`, ok: true}, {t: "On ne peut pas la calculer (division par 0)", r: "La formule avec $1-q$ ne s'applique pas, mais tous les termes valent " + a + "."}, {t: `$${a}$`, r: "C'est un seul terme."}, {t: "$0$", r: "Les termes valent tous " + a + "."}],
-      corr: `<p>Avec $q=1$, tous les termes valent ${a} : $S=${nb}\\times${a}=${milliers(nt(nb * a))}$. La formule avec $q-1$ au dénominateur ne s'utilise pas.</p>` }; },
+      choix: [{t: `$${milliers(nt(nb * a))}$`, ok: true}, {t: "On ne peut pas la calculer (division par 0)", r: "On ne peut pas utiliser la formule avec $1-q$. Mais tous les termes sont égaux à " + a + " : on peut donc calculer la somme."}, {t: `$${a}$`, r: "C'est un seul terme, pas la somme."}, {t: "$0$", r: "Les termes ne sont pas égaux à 0. Ils sont tous égaux à " + a + "."}],
+      corr: `<p>Avec $q=1$, tous les termes sont égaux à ${a}. Donc $S=${nb}\\times${a}=${milliers(nt(nb * a))}$. On ne peut pas utiliser la formule avec $q-1$ en bas, car on diviserait par 0.</p>` }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

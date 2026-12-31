@@ -427,18 +427,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 4 · environ 14 minutes, plus les exercices et le QCM</div>
   <h1>Moyenne, médiane et quartiles</h1>
-  <p class="chapeau">La moyenne dépend de toutes les valeurs. La médiane et les quartiles dépendent des places dans la liste rangée. Une seule valeur extrême suffit à les séparer.</p>
+  <p class="chapeau">Pour calculer la moyenne, on utilise toutes les valeurs. Pour trouver la médiane et les quartiles, on range les valeurs et on regarde leur place dans la liste. Une seule valeur très grande peut beaucoup changer la moyenne, mais pas la médiane.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Un temps moyen qui surprend</h2>
-<p>Un garage note la durée de ses 9 dernières réparations, en minutes : 12, 18, 25, 30, 34, 41, 45, 52 et 220. Il annonce une durée moyenne de 53 minutes. Le calcul est juste.</p>
+<h2>Une durée moyenne surprenante</h2>
+<p>Un garage note la durée de ses 9 dernières réparations, en minutes : 12, 18, 25, 30, 34, 41, 45, 52 et 220. Il calcule la durée moyenne et trouve 53 minutes. Le calcul est juste.</p>
 <div class="qcm">
   <p class="question">Combien de réparations ont duré plus longtemps que la moyenne ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : seulement celle de 220 minutes. À elle seule, elle tire la moyenne vers le haut."><span>une seule</span></button>
-    <button type="button" data-v="non" data-r="C'est la médiane qui coupe la liste en deux moitiés, pas la moyenne."><span>à peu près la moitié</span></button>
+    <button type="button" data-v="ok" data-r="Oui : seulement la réparation de 220 minutes. Cette valeur très grande fait beaucoup augmenter la moyenne."><span>une seule</span></button>
+    <button type="button" data-v="non" data-r="C'est la médiane qui coupe la liste en deux moitiés, pas la moyenne. Comparez chaque durée à 53."><span>à peu près la moitié</span></button>
     <button type="button" data-v="non" data-r="Comparez chaque durée à 53 : 41, 45 et 52 sont plus petits."><span>quatre : 41, 45, 52 et 220</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -447,24 +447,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Une valeur bouge, la moyenne suit</h2>
-<p>Huit durées sont fixes (points bleus). Déplacez la neuvième (point creux) et observez les deux repères.</p>
+<h2>Quand une valeur change, la moyenne change</h2>
+<p>Huit durées ne changent pas (les points bleus). Changez la neuvième durée (le point creux). Regardez comment la moyenne et la médiane changent.</p>
 <div class="scene">
 <svg class="graphe" id="g-axe" role="img" aria-label="Neuf durées sur un axe, avec la moyenne en jaune et la médiane en trait plein"></svg>
 <div class="mesure" id="m-axe" aria-live="polite"></div>
 <div class="curseur"><label for="r-x">Neuvième durée</label><input id="r-x" type="range" min="4" max="220" step="9" value="220"><b id="v-r-x"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">La réparation la plus longue passe de 220 à 310 minutes. Que devient la moyenne des 9 durées ?</p>
+  <p class="question">La réparation la plus longue dure finalement 310 minutes, et non 220 minutes. Que devient la moyenne des 9 durées ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : le total augmente de 90 minutes, partagées entre 9 réparations. $\frac{90}9=10$."><span>elle augmente de 10 minutes</span></button>
+    <button type="button" data-v="ok" data-r="Oui : le total augmente de 90 minutes. On partage ces 90 minutes entre les 9 réparations. $\frac{90}9=10$."><span>elle augmente de 10 minutes</span></button>
     <button type="button" data-v="non" data-r="C'est le <strong>total</strong> qui augmente de 90 minutes. Il faut le partager entre les 9 réparations."><span>elle augmente de 90 minutes</span></button>
-    <button type="button" data-v="non" data-r="C'est la <strong>médiane</strong> qui ne bouge pas. Le total change, donc la moyenne aussi."><span>elle ne change pas</span></button>
+    <button type="button" data-v="non" data-r="C'est la <strong>médiane</strong> qui ne change pas. Le total change, donc la moyenne aussi."><span>elle ne change pas</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
-<h3>Médiane et quartiles : une question de place</h3>
-<p>On range les valeurs, on calcule un <strong>rang</strong> (une place dans la file), puis on lit la <strong>valeur</strong> à cette place. Changez le nombre de valeurs et l'indicateur.</p>
+<h3>Médiane et quartiles : chercher la bonne place</h3>
+<p>On range les valeurs, on calcule un <strong>rang</strong> (une place dans la liste), puis on lit la <strong>valeur</strong> à cette place. Changez le nombre de valeurs, puis choisissez la médiane, le premier quartile ou le troisième quartile.</p>
 <div class="scene">
 <div class="puces" id="p-ind"><button type="button">médiane</button><button type="button">premier quartile</button><button type="button">troisième quartile</button></div>
 <svg class="graphe" id="g-rang" role="img" aria-label="File de valeurs rangées, avec leur rang au-dessus"></svg>
@@ -472,10 +472,10 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-N">Nombre N</label><input id="r-N" type="range" min="5" max="12" step="1" value="9"><b id="v-r-N"></b></div>
 </div>
 <div class="encadre cle">
-<p><strong>Moyenne.</strong> C'est le total partagé en parts égales :</p>
+<p><strong>Moyenne.</strong> On calcule le total des valeurs, puis on divise par $N$ :</p>
 <div class="md">\bar x=\frac{n_1x_1+n_2x_2+\dots+n_mx_m}N</div>
-<p><strong>Médiane.</strong> Elle partage la série rangée en deux. Si $N$ est impair, $M$ est la valeur de rang $\frac{N+1}2$. Si $N$ est pair, $M$ est la moyenne des valeurs de rangs $\frac N2$ et $\frac N2+1$.</p>
-<p><strong>Quartiles.</strong> $Q_1$ est la valeur de rang $\frac N4$ et $Q_3$ celle de rang $\frac{3N}4$. Si le résultat n'est pas entier, on prend l'entier <strong>au-dessus</strong>.</p>
+<p><strong>Médiane.</strong> C'est la valeur du milieu : elle coupe la série rangée en deux. Si $N$ est impair, $M$ est la valeur de rang $\frac{N+1}2$. Si $N$ est pair, $M$ est la moyenne des valeurs de rangs $\frac N2$ et $\frac N2+1$.</p>
+<p><strong>Quartiles.</strong> $Q_1$ est la valeur de rang $\frac N4$ et $Q_3$ est la valeur de rang $\frac{3N}4$. Si le résultat n'est pas entier, on prend l'entier <strong>au-dessus</strong>.</p>
 </div>
 </section>
 
@@ -484,22 +484,22 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>Ranger, chercher le rang, lire la valeur</h2>
 <div class="encadre">
 <ol>
-<li>Ranger les valeurs dans l'ordre croissant. Dans un tableau, elles le sont déjà : calculer les effectifs cumulés.</li>
-<li>Calculer le rang : milieu de la file pour $M$, $\frac N4$ pour $Q_1$, $\frac{3N}4$ pour $Q_3$.</li>
-<li>Lire la valeur à ce rang. Dans un tableau, c'est la première valeur dont l'effectif cumulé atteint le rang.</li>
-<li>Si une seule valeur change, ne pas refaire la somme : la moyenne varie de $\frac{\text{changement}}N$.</li>
+<li>Ranger les valeurs dans l'ordre croissant. Dans un tableau, les valeurs sont déjà rangées : calculer les effectifs cumulés.</li>
+<li>Calculer le rang : le milieu de la liste pour $M$, $\frac N4$ pour $Q_1$ et $\frac{3N}4$ pour $Q_3$.</li>
+<li>Lire la valeur à ce rang. Dans un tableau, c'est la première valeur dont l'effectif cumulé atteint le rang (il est supérieur ou égal au rang).</li>
+<li>Si une seule valeur change, il n'est pas nécessaire de refaire la somme. La moyenne augmente (ou baisse) de $\frac{\text{changement}}N$.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les loyers de dix studios (guidé)</h3>
-<p>Une agence immobilière relève dix loyers mensuels, en euros : 620, 540, 710, 480, 590, 1450, 560, 650, 530, 600.</p>
+<p>Une agence immobilière loue dix studios. Voici les loyers par mois, en euros : 620, 540, 710, 480, 590, 1450, 560, 650, 530, 600.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
-  <p class="question">On cherche la médiane. Que faire d'abord ?</p>
+  <p class="question">On cherche la médiane. Que faut-il faire d'abord ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : le milieu d'une liste en désordre ne veut rien dire."><span>ranger les loyers du plus petit au plus grand</span></button>
     <button type="button" data-v="non" data-r="La liste n'est pas rangée : 590 et 1450 ne sont pas au milieu des loyers."><span>prendre les deux loyers écrits au milieu : 590 et 1450</span></button>
-    <button type="button" data-v="non" data-r="La somme sert pour la moyenne, pas pour la médiane."><span>additionner les dix loyers, puis diviser par deux</span></button>
+    <button type="button" data-v="non" data-r="On calcule la somme pour trouver la moyenne, pas pour la médiane."><span>additionner les dix loyers, puis diviser par deux</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -507,11 +507,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="etape">
 <p>Liste rangée : 480, 530, 540, 560, 590, 600, 620, 650, 710, 1450.</p>
 <div class="qcm">
-  <p class="question">Que vaut la médiane ?</p>
+  <p class="question">Quelle est la médiane des loyers ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : $N=10$ est pair. On prend la moyenne des valeurs de rangs 5 et 6."><span>$\frac{590+600}2=595$ euros</span></button>
-    <button type="button" data-v="non" data-r="5,5 est au milieu des <strong>rangs</strong>. Il faut lire les loyers placés aux rangs 5 et 6."><span>$\frac{5+6}2=5{,}5$ euros</span></button>
-    <button type="button" data-v="non" data-r="590 est au rang 5. Il y a 4 loyers avant et 5 après : ce n'est pas encore le milieu."><span>590 euros</span></button>
+    <button type="button" data-v="non" data-r="5,5 est un <strong>rang</strong>, pas un loyer. Il faut lire les loyers aux rangs 5 et 6."><span>$\frac{5+6}2=5{,}5$ euros</span></button>
+    <button type="button" data-v="non" data-r="590 est au rang 5. Il y a 4 loyers avant et 5 loyers après : ce n'est pas exactement le milieu."><span>590 euros</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -520,23 +520,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Quel est le rang du premier quartile ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : 2,5 n'est pas entier, on prend 3. Donc $Q_1=540$ euros."><span>$\frac{10}4=2{,}5$, donc le rang 3</span></button>
+    <button type="button" data-v="ok" data-r="Oui : 2,5 n'est pas un nombre entier, donc on prend le rang 3. On lit $Q_1=540$ euros."><span>$\frac{10}4=2{,}5$, donc le rang 3</span></button>
     <button type="button" data-v="non" data-r="Au rang 2, on a seulement 2 loyers sur 10, soit 20 %. Il en faut au moins 25 %."><span>$\frac{10}4=2{,}5$, donc le rang 2</span></button>
-    <button type="button" data-v="non" data-r="Les quartiles sont des valeurs de la série : on arrondit le rang au-dessus."><span>entre les rangs 2 et 3, soit 535 euros</span></button>
+    <button type="button" data-v="non" data-r="Un quartile est toujours une valeur de la liste. Il faut arrondir le rang au-dessus et lire la valeur."><span>entre les rangs 2 et 3, soit 535 euros</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>De même, $\frac{3\times10}4=7{,}5$ : le rang est 8, donc $Q_3=650$ euros. La moitié centrale des loyers est comprise entre 540 et 650 euros.</p>
-<p>La somme des loyers est 6730 euros, donc $\bar x=\frac{6730}{10}=673$ euros. Le loyer de 1450 euros tire la moyenne vers le haut : 8 studios sur 10 coûtent moins que la moyenne.</p>
+<p>Pour $Q_3$, on calcule $\frac{3\times10}4=7{,}5$. Le rang est 8, donc $Q_3=650$ euros. Au moins la moitié des loyers sont entre 540 et 650 euros.</p>
+<p>La somme des loyers est 6730 euros, donc la moyenne est $\bar x=\frac{6730}{10}=673$ euros. Le loyer de 1450 euros fait beaucoup augmenter la moyenne : 8 studios sur 10 coûtent moins que la moyenne.</p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Le loyer de 1450 euros passe à 1550 euros. Que deviennent la moyenne et la médiane ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : la moyenne augmente de $\frac{100}{10}=10$ euros. L'ordre ne change pas, donc la médiane non plus."><span>moyenne 683 euros, médiane 595 euros</span></button>
-    <button type="button" data-v="non" data-r="Les 100 euros s'ajoutent au total. Il faut les partager entre les 10 studios."><span>moyenne 773 euros, médiane 595 euros</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la moyenne augmente de $\frac{100}{10}=10$ euros. L'ordre des loyers ne change pas, donc la médiane ne change pas."><span>moyenne 683 euros, médiane 595 euros</span></button>
+    <button type="button" data-v="non" data-r="C'est le total qui augmente de 100 euros. Il faut partager ces 100 euros entre les 10 studios."><span>moyenne 773 euros, médiane 595 euros</span></button>
     <button type="button" data-v="non" data-r="Les loyers des rangs 5 et 6 n'ont pas changé : la médiane reste 595 euros."><span>moyenne 683 euros, médiane 605 euros</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -545,40 +545,40 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Les emplacements d'un camping (à vous)</h3>
-<p>Un camping relève le nombre de personnes sur ses 60 emplacements.</p>
+<p>Un camping a 60 emplacements (des places pour une tente ou une caravane). Il note le nombre de personnes sur chaque emplacement.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="table-defile"><table class="loi"><tbody><tr><th>Personnes $x_i$</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>Effectif $n_i$</th><td>6</td><td>18</td><td>12</td><td>15</td><td>6</td><td>3</td></tr></tbody></table></div>
-<div class="saisie" data-reponse="36" data-ok="Exact : $6+18+12=36$. Les cumulés sont 6, 24, 36, 51, 57 et 60." data-non="Additionnez les effectifs des valeurs 1, 2 et 3." data-aide="$6+18=24$, puis on ajoute 12.">
+<div class="saisie" data-reponse="36" data-ok="Exact : $6+18+12=36$. Les effectifs cumulés sont 6, 24, 36, 51, 57 et 60." data-non="Additionnez les effectifs des valeurs 1, 2 et 3." data-aide="$6+18=24$, puis on ajoute 12.">
   <p class="question">Quel est l'effectif cumulé de la valeur 3 ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="3" data-ok="Exact : $N=60$ est pair, on lit les rangs 30 et 31. Les cumulés passent de 24 à 36 pour la valeur 3 : ces deux emplacements ont 3 personnes." data-non="Cherchez les rangs 30 et 31 dans les effectifs cumulés 6, 24, 36, 51, 57, 60." data-aide="Les rangs 25 à 36 correspondent tous à la même valeur. Laquelle ?">
+<div class="saisie" data-reponse="3" data-ok="Exact : $N=60$ est pair, donc on lit les valeurs aux rangs 30 et 31. L'effectif cumulé passe de 24 à 36 pour la valeur 3 : aux rangs 25 à 36, on lit 3. Les deux valeurs du milieu sont donc 3." data-non="Il faut les valeurs aux rangs 30 et 31. Regardez les effectifs cumulés : 6, 24, 36, 51, 57, 60." data-aide="Aux rangs 25 à 36, la valeur est toujours la même. Quelle est cette valeur ?">
   <p class="question">Quelle est la médiane, en nombre de personnes ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="4" data-ok="Exact : $\frac{3\times60}4=45$. Le premier cumulé qui atteint 45 est 51, pour la valeur 4." data-non="Calculez le rang $\frac{3\times60}4$, puis lisez la valeur à ce rang." data-aide="Le rang est 45. Les cumulés sont 6, 24, 36, 51, 57 et 60.">
+<div class="saisie" data-reponse="4" data-ok="Exact : $\frac{3\times60}4=45$. Le premier effectif cumulé supérieur ou égal à 45 est 51, pour la valeur 4." data-non="Calculez le rang $\frac{3\times60}4$, puis lisez la valeur à ce rang." data-aide="Le rang est 45. Les effectifs cumulés sont 6, 24, 36, 51, 57 et 60.">
   <p class="question">Quel est le troisième quartile, en nombre de personnes ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="3.1" data-ok="Exact : le total est $6\times1+18\times2+12\times3+15\times4+6\times5+3\times6=186$, et $\frac{186}{60}=3{,}1$." data-non="Multipliez chaque valeur par son effectif, additionnez, puis divisez par 60." data-aide="Il y a 186 personnes au total.">
+<div class="saisie" data-reponse="3.1" data-ok="Exact : le total est $6\times1+18\times2+12\times3+15\times4+6\times5+3\times6=186$, et $\frac{186}{60}=3{,}1$." data-non="Multipliez chaque valeur par son effectif, additionnez, puis divisez par 60." data-aide="Il y a 186 personnes en tout dans le camping.">
   <p class="question">Quel est le nombre moyen de personnes par emplacement ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="3.2" data-ok="Exact : 6 personnes de plus pour 60 emplacements, donc $3{,}1+\frac6{60}=3{,}2$. La médiane, elle, reste 3." data-non="Combien de personnes y a-t-il en plus ? Partagez-les entre les 60 emplacements." data-aide="La moyenne augmente de $\frac6{60}=0{,}1$.">
-  <p class="question">Un emplacement de 6 personnes en accueille finalement 12. Quelle est la nouvelle moyenne ?</p>
+<div class="saisie" data-reponse="3.2" data-ok="Exact : il y a 6 personnes de plus pour 60 emplacements, donc $3{,}1+\frac6{60}=3{,}2$. La médiane ne change pas : elle reste égale à 3." data-non="Combien de personnes y a-t-il en plus ? Divisez ce nombre par 60." data-aide="La moyenne augmente de $\frac6{60}=0{,}1$.">
+  <p class="question">Sur un emplacement avec 6 personnes, il y a finalement 12 personnes. Quelle est la nouvelle moyenne ?</p>
   <div class="champ"><label for="s5" class="sr">Réponse</label><input id="s5" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -593,25 +593,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Attente de 7 clients, en minutes : 9, 4, 12, 6, 25, 7, 14</div>
+  <div class="titre">Copie A · Voici le temps d'attente de 7 clients, en minutes : 9, 4, 12, 6, 25, 7, 14</div>
   <button type="button" class="ligne" data-r="Juste.">Moyenne : $\frac{77}7=11$ minutes</button>
   <button type="button" class="ligne" data-r="Juste : 7 est impair.">Rang de la médiane : $\frac{7+1}2=4$</button>
-  <button type="button" class="ligne" data-faux="La liste n'est pas rangée. Une fois rangée (4, 6, 7, 9, 12, 14, 25), la quatrième valeur est 9 : $M=9$ minutes.">La quatrième valeur écrite est 6, donc $M=6$ minutes</button>
-  <button type="button" class="ligne" data-r="Juste : 1,75 n'est pas entier, on prend 2.">Rang de $Q_1$ : $\frac74=1{,}75$, donc le rang 2</button>
+  <button type="button" class="ligne" data-faux="La liste n'est pas rangée. La liste rangée est 4, 6, 7, 9, 12, 14, 25. La quatrième valeur est 9, donc $M=9$ minutes.">La quatrième valeur de la liste est 6, donc $M=6$ minutes</button>
+  <button type="button" class="ligne" data-r="Juste : 1,75 n'est pas un nombre entier, donc on prend 2.">Rang de $Q_1$ : $\frac74=1{,}75$, donc le rang 2</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Paniers de 11 clients, rangés, en euros : 15, 18, 22, 25, 30, 34, 38, 45, 52, 60, 75</div>
+  <div class="titre">Copie B · Voici les dépenses de 11 clients, en euros. Elles sont déjà rangées : 15, 18, 22, 25, 30, 34, 38, 45, 52, 60, 75</div>
   <button type="button" class="ligne" data-r="Juste.">Rang de la médiane : $\frac{11+1}2=6$</button>
-  <button type="button" class="ligne" data-faux="6 est le <strong>rang</strong>, pas la valeur. Le panier placé au rang 6 vaut 34 euros : $M=34$ euros.">La médiane est donc de 6 euros</button>
+  <button type="button" class="ligne" data-faux="6 est le <strong>rang</strong>, pas la valeur. La dépense au rang 6 est 34 euros, donc $M=34$ euros.">La médiane est donc 6 euros</button>
   <button type="button" class="ligne" data-r="Juste.">Rang de $Q_3$ : $\frac{3\times11}4=8{,}25$, donc le rang 9 et $Q_3=52$ euros</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Durée de 10 appels, rangées, en minutes : 2, 3, 4, 5, 6, 8, 9, 10, 12, 15</div>
-  <button type="button" class="ligne" data-faux="On arrondit toujours le rang au-dessus : c'est le rang 3, donc $Q_1=4$ minutes. Au rang 2, on n'a que 20 % des appels.">$\frac{10}4=2{,}5$, donc le rang 2 et $Q_1=3$ minutes</button>
+  <div class="titre">Copie C · Voici la durée de 10 appels, en minutes. Les durées sont déjà rangées : 2, 3, 4, 5, 6, 8, 9, 10, 12, 15</div>
+  <button type="button" class="ligne" data-faux="On arrondit toujours le rang au-dessus : c'est le rang 3, donc $Q_1=4$ minutes. Au rang 2, on a seulement 20 % des appels, et il faut au moins 25 %.">$\frac{10}4=2{,}5$, donc le rang 2 et $Q_1=3$ minutes</button>
   <button type="button" class="ligne" data-r="Juste.">$\frac{3\times10}4=7{,}5$, donc le rang 8 et $Q_3=10$ minutes</button>
-  <button type="button" class="ligne" data-r="Juste : 10 est pair, on lit les rangs 5 et 6.">$M=\frac{6+8}2=7$ minutes</button>
+  <button type="button" class="ligne" data-r="Juste : 10 est pair, donc on fait la moyenne des valeurs aux rangs 5 et 6.">$M=\frac{6+8}2=7$ minutes</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -620,7 +620,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="4 et 8 (question 2)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Trois types d'exercices sont tirés au hasard : une liste, un tableau d'effectifs, ou une seule valeur qui change.</p>
+<p>Il y a trois sortes d'exercices : une liste de valeurs, un tableau d'effectifs, ou une seule valeur qui change.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -629,17 +629,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>La moyenne est le total divisé par $N$. Une valeur extrême la déplace.</li>
-<li>La médiane coupe la série <strong>rangée</strong> en deux. Une valeur extrême ne la déplace pas.</li>
+<li>La moyenne est le total divisé par $N$. Une valeur extrême change beaucoup la moyenne.</li>
+<li>La médiane coupe la série <strong>rangée</strong> en deux. Une valeur extrême ne change pas la médiane, ou très peu.</li>
 <li>Rang de $Q_1$ : $\frac N4$. Rang de $Q_3$ : $\frac{3N}4$. On arrondit au-dessus.</li>
-<li>Le rang est une place. La médiane et les quartiles sont les valeurs lues à cette place.</li>
-<li>Si une seule valeur change, la moyenne varie du changement divisé par $N$.</li>
+<li>Le rang est une place dans la liste. La médiane et les quartiles sont les valeurs à cette place.</li>
+<li>Si une seule valeur change, la moyenne augmente (ou baisse) de ce changement divisé par $N$.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 1</b>Exercices 4 et 8 (question 2).</div>
   <div class="carte"><b>Dans le cours</b>Partie I.4.</div>
-  <div class="carte"><b>Notion suivante</b>Deux groupes, deux moyennes : celle de l'ensemble est-elle au milieu ?</div>
+  <div class="carte"><b>Notion suivante</b>Quand on réunit deux groupes, la nouvelle moyenne est-elle au milieu des deux moyennes ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -774,7 +774,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -843,7 +843,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -928,7 +928,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1081,7 +1081,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1126,12 +1126,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1500,9 +1500,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1633,10 +1633,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2073,8 +2073,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2370,8 +2370,8 @@ curseursS(["r-x"], x => {
   const dir = x > 150; add("text", {x: X(x) + (dir ? -12 : 12), y: 79, "text-anchor": dir ? "end" : "start", class: "etiquette", fill: "var(--op)", style: HALO}, x);
   add("text", {x: X(M) - 3, y: 17, class: "etiquette", fill: "var(--texte)", style: HALO}, `médiane${NBSP}: ${M}`); add("text", {x: X(m) + 6, y: 48, class: "etiquette", fill: "var(--inc)", style: HALO}, `moyenne${NBSP}: ${fr(m)}`);
   const plus = L.filter(v => v > m).length;
-  $("#m-axe").innerHTML = avecTypo(`Moyenne : $\\frac{${somme(REPAR)}+${x}}9=\\frac{${S}}9=${n2(m)}$ minutes. Médiane : la cinquième des 9 durées rangées, soit ${M} minutes. ${plus === 1 ? "Une seule réparation dépasse" : `${plus} réparations dépassent`} la moyenne.<br>` +
-    (x >= 40 ? "Déplacez encore : quand la durée augmente de 9 minutes, la moyenne augmente de $\\frac99=1$ minute. La médiane ne bouge pas." : x === 31 ? "La neuvième durée est maintenant elle-même au milieu de la file." : "La neuvième durée est passée dans la moitié basse : la médiane a reculé d'une place."));
+  $("#m-axe").innerHTML = avecTypo(`Moyenne : $\\frac{${somme(REPAR)}+${x}}9=\\frac{${S}}9=${n2(m)}$ minutes. Médiane : on range les 9 durées et on lit la cinquième, soit ${M} minutes. ${plus === 1 ? "Une seule réparation a duré" : `${plus} réparations ont duré`} plus longtemps que la moyenne.<br>` +
+    (x >= 40 ? "Changez encore la durée : quand elle augmente de 9 minutes, la moyenne augmente de $\\frac99=1$ minute. La médiane ne change pas." : x === 31 ? "La neuvième durée est maintenant au milieu de la liste rangée : c'est elle, la médiane." : "La neuvième durée est maintenant plus petite que la médiane. La valeur du milieu est donc la valeur juste avant : la médiane a baissé."));
 });
 
 /* ================= Animation 2 : la file ================= */
@@ -2384,50 +2384,50 @@ curseursS(["r-x"], x => {
     L.forEach((v, i) => { const on = r.includes(i + 1), x = p * (i + .5); add("text", {x, y: 34, "text-anchor": "middle", class: "graduation", style: on ? "fill:var(--inc);font-weight:700" : ""}, i + 1);
       add("rect", {x: x - c / 2, y: 44, width: c, height: 46, rx: 3, fill: on ? "var(--inc-fond)" : "var(--carte)", stroke: on ? "var(--inc)" : "var(--trait)", "stroke-width": on ? 3 : 1.5}); add("text", {x, y: 73, "text-anchor": "middle", class: "etiquette", fill: "var(--texte)", style: "font-size:17px"}, v); });
     const u = (ind === 1 ? 1 : 3) * N / 4, k = r[0];
-    $("#m-rang").innerHTML = avecTypo(ind === 0 ? (N % 2 ? `$N=${N}$ est impair. Rang : $\\frac{${N}+1}2=${k}$. On lit $M=${L[k - 1]}$. Il y a ${k - 1} valeurs avant et ${k - 1} après.` : `$N=${N}$ est pair : on lit les rangs ${k} et ${k + 1}. $M=\\frac{${L[k - 1]}+${L[k]}}2=${n2(med(L))}$.`)
-      : `$\\frac{${ind === 1 ? "" : "3\\times"}${N}}4=${n2(u)}$${Number.isInteger(u) ? " est entier" : ` n'est pas entier, on arrondit au-dessus`} : rang ${k}. On lit $Q_${ind === 1 ? 1 : 3}=${L[k - 1]}$. ${k} valeurs sur ${N} sont inférieures ou égales à ${L[k - 1]}, soit ${pc(k / N)}.`);
+    $("#m-rang").innerHTML = avecTypo(ind === 0 ? (N % 2 ? `$N=${N}$ est impair. Le rang de la médiane est $\\frac{${N}+1}2=${k}$. On lit $M=${L[k - 1]}$. Il y a ${k - 1} valeurs avant et ${k - 1} valeurs après.` : `$N=${N}$ est pair : on fait la moyenne des valeurs aux rangs ${k} et ${k + 1}. $M=\\frac{${L[k - 1]}+${L[k]}}2=${n2(med(L))}$.`)
+      : `$\\frac{${ind === 1 ? "" : "3\\times"}${N}}4=${n2(u)}$${Number.isInteger(u) ? " est entier" : ` n'est pas entier, on arrondit au-dessus`}. Le rang est donc ${k}. On lit $Q_${ind === 1 ? 1 : 3}=${L[k - 1]}$. ${k} valeurs sur ${N} sont inférieures ou égales à ${L[k - 1]}, soit ${pc(k / N)}.`);
   });
 })();
 
 /* ================= Générateur ================= */
-const SER = [["durées d'intervention", "minutes", [5, 10, 15, 20, 30]], ["prix de repas", "€", [8, 10, 12, 15, 20]], ["distances de livraison", "km", [2, 4, 5, 8, 10]], ["âges de véhicules", "ans", [2, 3, 4, 5, 6]], ["délais de réponse", "heures", [2, 3, 4, 6, 8]]];
+const SER = [["durées de réparation", "minutes", [5, 10, 15, 20, 30]], ["prix de repas", "€", [8, 10, 12, 15, 20]], ["distances de livraison", "km", [2, 4, 5, 8, 10]], ["âges de véhicules", "ans", [2, 3, 4, 5, 6]], ["délais de réponse", "heures", [2, 3, 4, 6, 8]]];
 const CHG = [["la prime", "vendeurs", "€", 200, 400, 10], ["la distance parcourue", "chauffeurs", "km", 150, 300, 10], ["le montant d'achat", "clients", "€", 30, 80, 1], ["le temps de trajet", "salariés", "min", 20, 45, 1]];
 function tirSerie(N) { let L; do { L = Array.from({length: N}, () => alea(4, 28)); } while (new Set(L).size < N || L.every((v, i) => !i || v >= L[i - 1])); return L; } // valeurs différentes, liste non rangée
 function tirerRang() {
   const table = Math.random() < .5, q = alea(1, 3), [nom, u, x] = choisir(SER); let L, n;
   if (table) { do { n = x.map(() => alea(2, 9)); L = deplie(x, n); } while (q === 2 && L.length % 2 === 0 && L[L.length / 2 - 1] !== L[L.length / 2]); } else L = tirSerie(alea(6, 11));
   const N = L.length, T = trie(L), nm = ["", "$Q_1$", "la médiane", "$Q_3$"][q], nT = ["", "Q_1", "M", "Q_3"][q], pair = q === 2 && N % 2 === 0, r = q === 2 ? (pair ? N / 2 : (N + 1) / 2) : rangQ(N, q), val = q === 2 ? med(T) : T[r - 1], rb = q * N / 4, bas = Math.floor(rb), C = table ? cumul(n) : null, lire = i => T[Math.min(N, Math.max(1, i)) - 1];
-  const bon = pair ? `les rangs ${r} et ${r + 1}` : `le rang ${r}`, rf = q === 2 ? [[pair ? `le rang ${r} seulement` : `les rangs ${bas} et ${bas + 1}`, pair ? "$N$ est pair : il y a deux valeurs centrales." : "$N$ est impair : une seule valeur est au milieu."], [`le rang ${N}`, "C'est la dernière place."]]
-    : [[`le rang ${rangQ(N, 4 - q)}`, "C'est le rang de l'autre quartile."], [Number.isInteger(rb) ? `le rang ${r + 1}` : `le rang ${bas}`, Number.isInteger(rb) ? "Le quotient est entier : on le garde." : "On arrondit à l'entier au-dessus."]];
-  return {consigne: (table ? `On relève ${N} ${nom}, en ${u}.${tabL([["Valeur", ...x], ["Effectif", ...n]])}` : `Voici ${N} ${nom}, en ${u} : ${L.join(", ")}. `) + `Déterminez ${nm}.`, empile: true, depart: `N=${N}`, brut: {val, calc: q === 2 ? medBis(L) : quartBis(L, q)},
-    etapes: [table ? pas("que faire d'abord ?", ["calculer les effectifs cumulés", `Oui : ils indiquent les rangs de chaque valeur. Le dernier vaut ${N}.`], "Il faut savoir quels rangs occupe chaque valeur.", [["ranger les effectifs du plus petit au plus grand", "On range les valeurs, pas les effectifs. Elles sont déjà rangées."], ["chercher le milieu des cinq valeurs du tableau", "Les cinq valeurs n'ont pas le même effectif."]], `N_i:\\ ${C.join("\\,;\\ ")}`, "\\text{Cumuls}")
-      : pas("que faire d'abord ?", ["ranger les valeurs dans l'ordre croissant", "Oui."], "Un rang n'a de sens que dans une liste rangée.", [["prendre la valeur au milieu de la liste donnée", "La liste n'est pas rangée."], ["additionner toutes les valeurs de la liste", "C'est le début du calcul de la moyenne."]], N < 9 ? T.join("\\,;\\ ") : `\\begin{gathered}${T.slice(0, 6).join("\\,;\\ ")}\\,;\\\\${T.slice(6).join("\\,;\\ ")}\\end{gathered}`, "\\text{Ordre}"),
-      pas("quel rang faut-il lire ?", [bon, q === 2 ? (pair ? `Oui : $\\frac{${N}}2=${r}$, et le suivant.` : `Oui : $\\frac{${N}+1}2=${r}$.`) : `Oui : $\\frac{${q === 3 ? "3\\times" : ""}${N}}4=${n2(rb)}$${Number.isInteger(rb) ? "" : `, arrondi à ${r}`}.`], q === 2 ? "La médiane est au milieu de la file." : `On calcule $\\frac{${q === 3 ? "3N" : "N"}}4$, arrondi au-dessus.`, rf, pair ? `\\text{rangs }${r}\\text{ et }${r + 1}` : `\\text{rang }${r}`, "\\text{Rang}"),
-      ...(table ? [pas("comment lire la valeur dans le tableau ?", [`c'est la première valeur dont le cumulé atteint ${pair ? r + 1 : r}`, "Oui."], "Chaque effectif cumulé donne le dernier rang occupé par la valeur.", [[`c'est la valeur dont l'effectif est le plus proche de ${pair ? r + 1 : r}`, "On compare le rang aux effectifs <strong>cumulés</strong>."], ["c'est l'effectif cumulé juste au-dessus du rang", "Un effectif cumulé compte des observations. On cherche une valeur."]], `N_i\\geq${pair ? r + 1 : r}`, "\\text{Lecture}")] : [])],
-    final: {question: `Que vaut ${nm} ?`, options: choixP(val, [[r, "C'est le rang, pas la valeur."], ...(table || q !== 2 ? [] : [[pair ? (L[r - 1] + L[r]) / 2 : L[r - 1], "La liste n'est pas rangée."]]), ...(table ? [[C[x.indexOf(val)], "C'est un effectif cumulé."]] : []), [lire(r + (pair ? 2 : 1)), "Vous avez lu une place trop loin."], [lire(r - 1), "Vous avez lu une place trop tôt."], [T[0], "C'est le minimum."], [T[N - 1], "C'est le maximum."]], 2, " " + u)}, verif: `$${nT}=${n2(val)}$ ${u}.`};
+  const bon = pair ? `les rangs ${r} et ${r + 1}` : `le rang ${r}`, rf = q === 2 ? [[pair ? `le rang ${r} seulement` : `les rangs ${bas} et ${bas + 1}`, pair ? "$N$ est pair : il y a deux valeurs au milieu." : "$N$ est impair : il y a une seule valeur au milieu."], [`le rang ${N}`, "C'est la dernière place de la liste, pas le milieu."]]
+    : [[`le rang ${rangQ(N, 4 - q)}`, "C'est le rang de l'autre quartile."], [Number.isInteger(rb) ? `le rang ${r + 1}` : `le rang ${bas}`, Number.isInteger(rb) ? "Le résultat de la division est entier : on garde ce nombre." : "Il faut arrondir à l'entier au-dessus."]];
+  return {consigne: (table ? `On a noté ${N} ${nom}, en ${u}.${tabL([["Valeur", ...x], ["Effectif", ...n]])}` : `Voici ${N} ${nom}, en ${u} : ${L.join(", ")}. `) + `Trouvez ${nm}.`, empile: true, depart: `N=${N}`, brut: {val, calc: q === 2 ? medBis(L) : quartBis(L, q)},
+    etapes: [table ? pas("que faut-il faire d'abord ?", ["calculer les effectifs cumulés", `Oui : avec les effectifs cumulés, on connaît les rangs de chaque valeur. Le dernier est ${N}.`], "Il faut savoir à quels rangs se trouve chaque valeur.", [["ranger les effectifs du plus petit au plus grand", "On range les valeurs, pas les effectifs. Ici, les valeurs sont déjà rangées."], ["chercher le milieu des cinq valeurs du tableau", "Il faut tenir compte des effectifs : certaines valeurs reviennent plus souvent que d'autres."]], `N_i:\\ ${C.join("\\,;\\ ")}`, "\\text{Cumuls}")
+      : pas("que faut-il faire d'abord ?", ["ranger les valeurs dans l'ordre croissant", "Oui."], "Le rang est la place dans la liste rangée.", [["prendre la valeur au milieu de la liste donnée", "La liste n'est pas rangée."], ["additionner toutes les valeurs de la liste", "C'est le début du calcul de la moyenne."]], N < 9 ? T.join("\\,;\\ ") : `\\begin{gathered}${T.slice(0, 6).join("\\,;\\ ")}\\,;\\\\${T.slice(6).join("\\,;\\ ")}\\end{gathered}`, "\\text{Ordre}"),
+      pas("quel rang faut-il lire ?", [bon, q === 2 ? (pair ? `Oui : $\\frac{${N}}2=${r}$, et le rang suivant.` : `Oui : $\\frac{${N}+1}2=${r}$.`) : `Oui : $\\frac{${q === 3 ? "3\\times" : ""}${N}}4=${n2(rb)}$${Number.isInteger(rb) ? "" : `, arrondi à ${r}`}.`], q === 2 ? "La médiane est au milieu de la liste rangée." : `On calcule $\\frac{${q === 3 ? "3N" : "N"}}4$, arrondi au-dessus.`, rf, pair ? `\\text{rangs }${r}\\text{ et }${r + 1}` : `\\text{rang }${r}`, "\\text{Rang}"),
+      ...(table ? [pas("comment lire la valeur dans le tableau ?", [`c'est la première valeur dont l'effectif cumulé atteint ${pair ? r + 1 : r}`, "Oui."], "L'effectif cumulé d'une valeur est le dernier rang où on trouve cette valeur.", [[`c'est la valeur dont l'effectif est le plus proche de ${pair ? r + 1 : r}`, "Il faut comparer le rang aux effectifs <strong>cumulés</strong>."], ["c'est l'effectif cumulé juste au-dessus du rang", "Un effectif cumulé est un nombre d'observations. On cherche une valeur."]], `N_i\\geq${pair ? r + 1 : r}`, "\\text{Lecture}")] : [])],
+    final: {question: `Quelle est la valeur de ${nm} ?`, options: choixP(val, [[r, "C'est le rang, pas la valeur."], ...(table || q !== 2 ? [] : [[pair ? (L[r - 1] + L[r]) / 2 : L[r - 1], "La liste n'est pas rangée."]]), ...(table ? [[C[x.indexOf(val)], "C'est un effectif cumulé, pas une valeur."]] : []), [lire(r + (pair ? 2 : 1)), "Vous avez lu une place trop loin."], [lire(r - 1), "Vous avez lu une place trop tôt."], [T[0], "C'est la plus petite valeur."], [T[N - 1], "C'est la plus grande valeur."]], 2, " " + u)}, verif: `$${nT}=${n2(val)}$ ${u}.`};
 }
 function tirerChg() {
   const [quoi, qui, u, a, b, s] = choisir(CHG), N = choisir([5, 8, 10, 12, 20, 25]), k = alea(2, 9) * (s === 10 ? 2 : .5), d = N * k, m = a + s * alea(0, (b - a) / s), M = m - s * alea(1, 3), x = Math.round(m * 1.6 / s) * s, y = x + d, un = " " + u;
   if (!Number.isInteger(d) || d > x) return tirerChg();
-  return {consigne: `On relève ${quoi} de ${N} ${qui} : la moyenne est ${m} ${u} et la médiane ${M} ${u}. La plus grande valeur passe de ${x} à ${y} ${u}. Quelle est la nouvelle moyenne ?`, empile: true, depart: `N=${N}\\qquad\\bar x=${m}`, brut: {val: m + k, calc: (N * m - x + y) / N},
-    etapes: [pas("de combien le total change-t-il ?", [`de $${y}-${x}=${d}$${un}`, "Oui : les autres valeurs n'ont pas changé."], "Une seule valeur a changé.", [[`de ${y}${un}`, "C'est la nouvelle valeur. L'ancienne était déjà dans le total."], ["on ne peut pas le savoir sans la liste", "Seule la plus grande valeur change : il suffit de connaître son augmentation."]], `\\text{total : }+${d}`, "\\text{Total}"),
-      pas("de combien la moyenne change-t-elle ?", [`de $\\frac{${d}}{${N}}=${n2(k)}$${un}`, `Oui : on partage entre les ${N} ${qui}.`], "La moyenne partage le total en parts égales.", [[`de ${d}${un}`, "C'est la variation du total."], [`de $\\frac{${d}}2=${n2(d / 2)}$${un}`, `On divise par ${N}, le nombre de valeurs.`]], `\\bar x:\\ +${n2(k)}`, "\\text{Moyenne}"),
-      pas("et la médiane ?", [`elle reste égale à ${M}${un}`, "Oui : la plus grande valeur garde la dernière place."], "L'ordre des valeurs a-t-il changé ?", [[`elle augmente aussi de $${n2(k)}$${un}`, "La valeur du milieu n'a pas changé."], ["elle devient égale à la moyenne", "Rien ne rapproche la médiane de la moyenne."]], `M=${M}`, "\\text{Médiane}")],
-    final: {question: "Quelle est la nouvelle moyenne ?", options: choixP(m + k, [[m + d, "Vous avez ajouté la variation du total."], [m, "C'est l'ancienne moyenne."], [m + d / 2, `On divise par ${N}, pas par 2.`], [M + k, "Vous êtes parti de la médiane."]], 2, un)}, verif: `$${m}+${n2(k)}=${n2(m + k)}$.`};
+  return {consigne: `On note ${quoi} de ${N} ${qui}. La moyenne est ${m} ${u} et la médiane est ${M} ${u}. La plus grande valeur passe de ${x} à ${y} ${u}. Quelle est la nouvelle moyenne ?`, empile: true, depart: `N=${N}\\qquad\\bar x=${m}`, brut: {val: m + k, calc: (N * m - x + y) / N},
+    etapes: [pas("de combien le total augmente-t-il ?", [`de $${y}-${x}=${d}$${un}`, "Oui : les autres valeurs n'ont pas changé."], "Une seule valeur a changé.", [[`de ${y}${un}`, "C'est la nouvelle valeur. L'ancienne était déjà dans le total."], ["on ne peut pas le savoir sans la liste", "On peut le savoir : une seule valeur change, et on connaît son augmentation."]], `\\text{total : }+${d}`, "\\text{Total}"),
+      pas("de combien la moyenne augmente-t-elle ?", [`de $\\frac{${d}}{${N}}=${n2(k)}$${un}`, `Oui : on partage l'augmentation entre les ${N} ${qui}.`], "La moyenne est le total divisé par le nombre de valeurs.", [[`de ${d}${un}`, "C'est l'augmentation du total."], [`de $\\frac{${d}}2=${n2(d / 2)}$${un}`, `Il faut diviser par ${N}, le nombre de valeurs.`]], `\\bar x:\\ +${n2(k)}`, "\\text{Moyenne}"),
+      pas("que devient la médiane ?", [`elle reste égale à ${M}${un}`, "Oui : la valeur qui change reste à la dernière place. Le milieu ne change pas."], "L'ordre des valeurs a-t-il changé ?", [[`elle augmente aussi de $${n2(k)}$${un}`, "La valeur du milieu n'a pas changé."], ["elle devient égale à la moyenne", "La valeur du milieu n'a pas changé, donc la médiane ne change pas."]], `M=${M}`, "\\text{Médiane}")],
+    final: {question: "Quelle est la nouvelle moyenne ?", options: choixP(m + k, [[m + d, "Vous avez ajouté l'augmentation du total. Il faut ajouter l'augmentation de la moyenne."], [m, "C'est l'ancienne moyenne."], [m + d / 2, `Il faut diviser par ${N}, pas par 2.`], [M + k, "Vous avez utilisé la médiane. Il faut partir de l'ancienne moyenne."]], 2, un)}, verif: `$${m}+${n2(k)}=${n2(m + k)}$.`};
 }
 guide(() => Math.random() < .7 ? tirerRang() : tirerChg(), "les exercices 4 et 8 de la feuille 1");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const L = tirSerie(choisir([5, 7])), T = trie(L), i = (L.length - 1) / 2, m = T[i]; return qNum({enonce: `Quelle est la médiane de la série ${L.join(", ")} ?`, juste: m, calcul: medBis(L), d: 1, faux: [[L[i], "La liste n'est pas rangée."], [i + 1, "C'est le rang, pas la valeur."], [moy(L), "C'est la moyenne."], [T[i + 1], "Vous avez lu une place trop loin."]], corr: `<p>Série rangée : ${T.join(", ")}. Au rang ${i + 1}, on lit ${m}.</p>`}); },
-  () => { const N = choisir([18, 22, 30, 35, 42, 50, 61]), q = choisir([1, 3]), r = rangQ(N, q), v = q * N / 4; return qNum({enonce: `Une série rangée compte ${N} valeurs. Quel est le rang de $Q_${q}$ ?`, juste: r, calcul: suiteN(1, N).find(k => 4 * k >= q * N), d: 2, faux: [[r - 1, "On arrondit à l'entier au-dessus."], [v, "Un rang est un nombre entier."], [rangQ(N, 4 - q), "C'est le rang de l'autre quartile."]], corr: `<p>$\\frac{${q === 3 ? "3\\times" : ""}${N}}4=${n2(v)}$, arrondi au-dessus : ${r}.</p>`}); },
-  () => { const T = trie(tirSerie(choisir([9, 10, 11]))), N = T.length, q = choisir([1, 3]), r = rangQ(N, q); return qNum({enonce: `Série rangée : ${T.join(", ")}. Que vaut $Q_${q}$ ?`, juste: T[r - 1], calcul: quartBis(T, q), d: 2, faux: [[T[r - 2], "On arrondit le rang au-dessus, pas au-dessous."], [r, "C'est le rang, pas la valeur."], [T[rangQ(N, 4 - q) - 1], "C'est l'autre quartile."], [T[r], "Vous avez lu une place trop loin."]], corr: `<p>$\\frac{${q === 3 ? "3\\times" : ""}${N}}4=${n2(q * N / 4)}$, donc le rang ${r}. On lit ${T[r - 1]}.</p>`}); },
-  () => { const x = [1, 2, 3, 4, 5], n = x.map(() => alea(2, 9)); if (somme(n) % 2 === 0) n[2]++; const S = serie1(x, n), r = (S.N + 1) / 2, i = S.med - 1; return qNum({enonce: `${tabL([["$x_i$", ...x], ["$N_i$", ...S.cum]])}La deuxième ligne donne les effectifs cumulés. Quelle est la médiane ?`, juste: S.med, calcul: medBis(S.T), d: 2, faux: [[r, "C'est le rang."], [S.cum[i], "C'est un effectif cumulé."], [S.med === 5 ? 4 : S.med + 1, "Prenez la première valeur dont le cumulé atteint le rang."], [S.med - 1, "Le cumulé de cette valeur n'atteint pas le rang."]], corr: `<p>$N=${S.N}$, donc le rang est ${r}. Le premier cumulé qui l'atteint est ${S.cum[i]}, pour la valeur ${S.med}.</p>`}); },
-  () => { const [quoi, qui, u, a, b, s] = choisir(CHG), N = choisir([5, 8, 10, 20]), k = alea(2, 9), m = a + s * alea(0, (b - a) / s), x = Math.round(m * 1.6 / s) * s; return qNum({enonce: `On relève ${quoi} de ${N} ${qui}. La moyenne est ${m} ${u}. La plus grande valeur passe de ${x} à ${x + N * k} ${u}. Quelle est la nouvelle moyenne ?`, juste: m + k, calcul: (N * m - x + (x + N * k)) / N, d: 0, unite: " " + u, faux: [[m + N * k, "C'est le total qui augmente ainsi."], [m, "Le total a changé, donc la moyenne aussi."], [m + N * k / 2, `On partage l'augmentation entre les ${N} valeurs.`]].filter(f => Number.isInteger(f[0])), corr: `<p>Le total augmente de ${N * k} ${u}, donc la moyenne de $\\frac{${N * k}}{${N}}=${k}$ ${u} : $${m}+${k}=${m + k}$.</p>`}); },
-  () => { const a = alea(20, 30), b = choisir([300, 500, 900]); return qTexte(`Neuf commandes valent toutes entre ${a} et ${a + 15} €. La plus chère est remplacée par une commande de ${b} €. Que se passe-t-il ?`, "la moyenne augmente beaucoup, la médiane ne change pas", [["la moyenne et la médiane augmentent toutes les deux beaucoup", "La valeur placée au milieu reste la même."], ["la médiane augmente beaucoup, la moyenne ne change pas", "C'est l'inverse : la moyenne dépend de toutes les valeurs."], ["ni la moyenne ni la médiane ne changent", "Le total augmente, donc la moyenne aussi."]], "<p>La plus grande valeur garde la dernière place : le milieu ne bouge pas. Le total, lui, augmente.</p>"); },
-  () => { const v = alea(15, 40), q = choisir([1, 3]), p = 25 * q; return qTexte(`${q === 1 ? "Le premier" : "Le troisième"} quartile des temps d'attente est de ${v} minutes. Que peut-on dire ?`, `au moins ${p} % des clients attendent ${v} minutes ou moins`, [q === 1 ? [`au moins 75 % des clients attendent ${v} minutes ou moins`, "C'est ainsi que se lit $Q_3$, pas $Q_1$."] : [`au moins 75 % des clients attendent plus de ${v} minutes`, "Les trois quarts sont au-dessous, pas au-dessus."], [`le client de rang ${v} attend ${p} minutes`, `${v} est une valeur en minutes, pas un rang.`], [`${p} clients attendent exactement ${v} minutes`, `${p} est un pourcentage, et il concerne toutes les attentes jusqu'à ${v} minutes.`]], `<p>Au moins ${p} % des valeurs sont inférieures ou égales à $Q_${q}$.</p>`); },
-  () => { if (Math.random() < .5) { const m = alea(35, 45), y = m + alea(12, 25); return qTexte(`Dans un magasin, le panier médian est de ${m} € et le panier moyen de ${y} €. Comment l'expliquer ?`, "quelques paniers très élevés tirent la moyenne vers le haut", [["la moitié des clients dépense plus que le panier moyen", "La moitié dépense au moins le panier <strong>médian</strong>."], ["une erreur, car la moyenne et la médiane sont toujours égales", "Elles sont souvent différentes."], ["quelques paniers très faibles tirent la médiane vers le bas", "Les valeurs extrêmes déplacent la moyenne, pas la médiane."]], "<p>Une moyenne nettement supérieure à la médiane signale quelques valeurs très grandes.</p>"); }
-    const N = choisir([20, 40, 50]), m = alea(30, 60); return qTexte(`Une association reçoit ${N} dons. La moyenne est de ${m} € et la médiane de ${m - alea(5, 15)} €. Que faut-il utiliser pour retrouver le montant total des dons ?`, `la moyenne : $${N}\\times${m}=${N * m}$ €`, [["la médiane, car elle n'est pas sensible aux valeurs extrêmes", "Pour un total, il faut justement compter toutes les valeurs."], ["la médiane, en la multipliant par deux", "La médiane sépare la liste en deux, elle ne donne pas le total."], ["aucune des deux : il faut la liste complète", "La moyenne est le total divisé par l'effectif : on peut revenir en arrière."]], "<p>Total = effectif × moyenne. La médiane ne permet pas de le retrouver.</p>", () => m * N === N * m ? [] : ["total faux"]); },
+  () => { const L = tirSerie(choisir([5, 7])), T = trie(L), i = (L.length - 1) / 2, m = T[i]; return qNum({enonce: `Quelle est la médiane de la série ${L.join(", ")} ?`, juste: m, calcul: medBis(L), d: 1, faux: [[L[i], "La liste n'est pas rangée."], [i + 1, "C'est le rang, pas la valeur."], [moy(L), "C'est la moyenne."], [T[i + 1], "Vous avez lu une place trop loin."]], corr: `<p>La série rangée est ${T.join(", ")}. Au rang ${i + 1}, on lit ${m}.</p>`}); },
+  () => { const N = choisir([18, 22, 30, 35, 42, 50, 61]), q = choisir([1, 3]), r = rangQ(N, q), v = q * N / 4; return qNum({enonce: `Une série rangée a ${N} valeurs. Quel est le rang de $Q_${q}$ ?`, juste: r, calcul: suiteN(1, N).find(k => 4 * k >= q * N), d: 2, faux: [[r - 1, "Il faut arrondir à l'entier au-dessus."], [v, "Un rang est un nombre entier : il faut arrondir au-dessus."], [rangQ(N, 4 - q), "C'est le rang de l'autre quartile."]], corr: `<p>$\\frac{${q === 3 ? "3\\times" : ""}${N}}4=${n2(v)}$, arrondi au-dessus : ${r}.</p>`}); },
+  () => { const T = trie(tirSerie(choisir([9, 10, 11]))), N = T.length, q = choisir([1, 3]), r = rangQ(N, q); return qNum({enonce: `Voici une série rangée : ${T.join(", ")}. Quelle est la valeur de $Q_${q}$ ?`, juste: T[r - 1], calcul: quartBis(T, q), d: 2, faux: [[T[r - 2], "Il faut arrondir le rang au-dessus, pas au-dessous."], [r, "C'est le rang, pas la valeur."], [T[rangQ(N, 4 - q) - 1], "C'est l'autre quartile."], [T[r], "Vous avez lu une place trop loin."]], corr: `<p>$\\frac{${q === 3 ? "3\\times" : ""}${N}}4=${n2(q * N / 4)}$, donc le rang ${r}. On lit ${T[r - 1]}.</p>`}); },
+  () => { const x = [1, 2, 3, 4, 5], n = x.map(() => alea(2, 9)); if (somme(n) % 2 === 0) n[2]++; const S = serie1(x, n), r = (S.N + 1) / 2, i = S.med - 1; return qNum({enonce: `${tabL([["$x_i$", ...x], ["$N_i$", ...S.cum]])}Sur la deuxième ligne, il y a les effectifs cumulés. Quelle est la médiane ?`, juste: S.med, calcul: medBis(S.T), d: 2, faux: [[r, "C'est le rang, pas la valeur."], [S.cum[i], "C'est un effectif cumulé, pas une valeur."], [S.med === 5 ? 4 : S.med + 1, "Prenez la première valeur dont l'effectif cumulé atteint le rang."], [S.med - 1, "L'effectif cumulé de cette valeur est plus petit que le rang."]], corr: `<p>$N=${S.N}$, donc le rang est ${r}. Le premier effectif cumulé qui atteint ce rang est ${S.cum[i]}, pour la valeur ${S.med}.</p>`}); },
+  () => { const [quoi, qui, u, a, b, s] = choisir(CHG), N = choisir([5, 8, 10, 20]), k = alea(2, 9), m = a + s * alea(0, (b - a) / s), x = Math.round(m * 1.6 / s) * s; return qNum({enonce: `On note ${quoi} de ${N} ${qui}. La moyenne est ${m} ${u}. La plus grande valeur passe de ${x} à ${x + N * k} ${u}. Quelle est la nouvelle moyenne ?`, juste: m + k, calcul: (N * m - x + (x + N * k)) / N, d: 0, unite: " " + u, faux: [[m + N * k, "C'est le total qui augmente de ce nombre, pas la moyenne."], [m, "Le total a changé, donc la moyenne aussi."], [m + N * k / 2, `Il faut partager l'augmentation entre les ${N} valeurs.`]].filter(f => Number.isInteger(f[0])), corr: `<p>Le total augmente de ${N * k} ${u}, donc la moyenne augmente de $\\frac{${N * k}}{${N}}=${k}$ ${u} : $${m}+${k}=${m + k}$.</p>`}); },
+  () => { const a = alea(20, 30), b = choisir([300, 500, 900]); return qTexte(`Une boutique a reçu neuf commandes, entre ${a} et ${a + 15} €. On remplace la commande la plus chère par une commande de ${b} €. Qu'est-ce qui change ?`, "la moyenne augmente beaucoup, la médiane ne change pas", [["la moyenne et la médiane augmentent toutes les deux beaucoup", "La valeur du milieu reste la même, donc la médiane ne change pas."], ["la médiane augmente beaucoup, la moyenne ne change pas", "C'est l'inverse : la moyenne dépend de toutes les valeurs."], ["ni la moyenne ni la médiane ne changent", "Le total augmente, donc la moyenne aussi."]], "<p>La commande qui change reste à la dernière place : la valeur du milieu est la même. Mais le total augmente, donc la moyenne augmente.</p>"); },
+  () => { const v = alea(15, 40), q = choisir([1, 3]), p = 25 * q; return qTexte(`${q === 1 ? "Le premier" : "Le troisième"} quartile des temps d'attente des clients est ${v} minutes. Quelle phrase est juste ?`, `au moins ${p} % des clients attendent ${v} minutes ou moins`, [q === 1 ? [`au moins 75 % des clients attendent ${v} minutes ou moins`, "Cette phrase est pour $Q_3$, pas pour $Q_1$."] : [`au moins 75 % des clients attendent plus de ${v} minutes`, "Les trois quarts des clients attendent moins longtemps ou autant, pas plus longtemps."], [`le client de rang ${v} attend ${p} minutes`, `${v} est une valeur en minutes, pas un rang.`], [`${p} clients attendent exactement ${v} minutes`, `${p} est un pourcentage, pas un nombre de clients. Et il faut compter toutes les attentes de ${v} minutes ou moins.`]], `<p>Au moins ${p} % des valeurs sont inférieures ou égales à $Q_${q}$.</p>`); },
+  () => { if (Math.random() < .5) { const m = alea(35, 45), y = m + alea(12, 25); return qTexte(`Dans un magasin, la dépense médiane des clients est ${m} € et la dépense moyenne est ${y} €. Comment peut-on expliquer cette différence ?`, "quelques clients ont dépensé beaucoup, ce qui augmente la moyenne", [["la moitié des clients dépense plus que la dépense moyenne", "La moitié des clients dépense au moins la dépense <strong>médiane</strong>, pas la dépense moyenne."], ["une erreur, car la moyenne et la médiane sont toujours égales", "Ce n'est pas une erreur : la moyenne et la médiane sont souvent différentes."], ["quelques clients ont dépensé très peu, ce qui baisse la médiane", "Les valeurs extrêmes changent la moyenne, pas la médiane."]], "<p>Quand la moyenne est bien plus grande que la médiane, c'est souvent à cause de quelques valeurs très grandes.</p>"); }
+    const N = choisir([20, 40, 50]), m = alea(30, 60); return qTexte(`Une association reçoit ${N} dons. La moyenne des dons est ${m} € et la médiane est ${m - alea(5, 15)} €. On veut calculer le montant total des dons. Que faut-il utiliser ?`, `la moyenne : $${N}\\times${m}=${N * m}$ €`, [["la médiane, car elle ne dépend pas des valeurs extrêmes", "Pour un total, il faut compter toutes les valeurs, même les valeurs extrêmes."], ["la médiane, en la multipliant par deux", "La médiane coupe la liste en deux. Avec la médiane, on ne peut pas calculer le total."], ["aucune des deux : il faut la liste complète", "La moyenne est le total divisé par l'effectif. On peut donc retrouver le total avec une multiplication."]], "<p>Total = effectif × moyenne. Avec la médiane, on ne peut pas retrouver le total.</p>", () => m * N === N * m ? [] : ["total faux"]); },
 ]);
 
 demarrerD({nombres: () => { const L = [...REPAR, 220], Y = [620, 540, 710, 480, 590, 1450, 560, 650, 530, 600], C = serie1([1, 2, 3, 4, 5, 6], [6, 18, 12, 15, 6, 3]), A = [9, 4, 12, 6, 25, 7, 14], B = [15, 18, 22, 25, 30, 34, 38, 45, 52, 60, 75], D = [2, 3, 4, 5, 6, 8, 9, 10, 12, 15];

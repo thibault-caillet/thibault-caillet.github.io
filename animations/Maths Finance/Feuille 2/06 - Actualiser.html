@@ -375,20 +375,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 6 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Actualiser&nbsp;: la valeur aujourd'hui d'une somme future</h1>
-  <p class="chapeau">Capitaliser, c'est faire voyager une somme vers le futur&nbsp;: on <strong>multiplie</strong> par le coefficient. Actualiser, c'est le voyage inverse, vers aujourd'hui&nbsp;: on <strong>divise</strong>. Pour comparer deux sommes, on les ramène toujours à la même date.</p>
+  <p class="chapeau">Capitaliser, c'est calculer combien vaudra plus tard une somme placée aujourd'hui&nbsp;: on <strong>multiplie</strong> par le coefficient. Actualiser, c'est le contraire&nbsp;: on calcule combien vaut aujourd'hui une somme qu'on recevra plus tard. On <strong>divise</strong> par le coefficient. Pour comparer deux sommes, on calcule toujours leur valeur à la même date.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="10">
   <div class="num">1 · La situation</div>
   <h2>1&nbsp;000&nbsp;€ maintenant ou 1&nbsp;100&nbsp;€ dans 2 ans&nbsp;?</h2>
-  <p>Un client propose de vous payer 1&nbsp;000&nbsp;€ aujourd'hui ou 1&nbsp;100&nbsp;€ dans deux ans. Vous pouvez placer votre argent à 4&nbsp;% par an, intérêts composés.</p>
+  <p>Un client propose de vous payer 1&nbsp;000&nbsp;€ aujourd'hui ou 1&nbsp;100&nbsp;€ dans deux ans. Vous pouvez placer votre argent à 4&nbsp;% par an, à intérêts composés.</p>
   <div class="qcm">
-    <p class="question">Que choisir&nbsp;?</p>
+    <p class="question">Quelle proposition est la meilleure pour vous&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="Placés deux ans, 1 000 € deviennent $1\,000\times1{,}04^2=1\,081{,}60$ € : moins que 1 100 €."><span>1&nbsp;000&nbsp;€ aujourd'hui</span></button>
-      <button type="button" data-v="ok" data-r="Oui : ramenés à aujourd'hui, 1 100 € dans deux ans valent $\dfrac{1\,100}{1{,}04^2}\approx1\,017{,}01$ €, plus que 1 000 €. Même conclusion à la date 2 : $1\,081{,}60<1\,100$."><span>1&nbsp;100&nbsp;€ dans 2 ans</span></button>
-      <button type="button" data-v="non" data-r="Elles ne sont pas équivalentes : comparez-les à la même date."><span>C'est équivalent</span></button>
+      <button type="button" data-v="non" data-r="Si vous placez 1 000 € pendant deux ans, vous aurez $1\,000\times1{,}04^2=1\,081{,}60$ €. C'est moins que 1 100 €."><span>1&nbsp;000&nbsp;€ aujourd'hui</span></button>
+      <button type="button" data-v="ok" data-r="Oui : 1 100 € reçus dans deux ans valent aujourd'hui $\dfrac{1\,100}{1{,}04^2}\approx1\,017{,}01$ €. C'est plus que 1 000 €. On peut aussi comparer dans 2 ans : $1\,081{,}60<1\,100$."><span>1&nbsp;100&nbsp;€ dans 2 ans</span></button>
+      <button type="button" data-v="non" data-r="Les deux sommes n'ont pas la même valeur. Calculez leur valeur à la même date pour les comparer."><span>Les deux se valent</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -398,17 +398,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee" data-exercices="10">
   <div class="num">2 · L'idée</div>
   <h2>Une somme n'a pas la même valeur à toutes les dates</h2>
-  <p>On doit recevoir 5&nbsp;000&nbsp;€ à la date 4. Au taux de 5&nbsp;% par an (composés), quelle est leur valeur à une autre date&nbsp;? Déplacez la date d'évaluation.</p>
+  <p>On va recevoir 5&nbsp;000&nbsp;€ dans 4 ans (à la date 4). Le taux est de 5&nbsp;% par an, à intérêts composés. Combien vaut cette somme à une autre date&nbsp;? Changez la date avec le curseur.</p>
   <div class="scene">
-    <div class="curseur"><label for="r-d">Date d'évaluation</label><input id="r-d" type="range" min="0" max="8" step="1" value="0"><b id="v-d"></b></div>
+    <div class="curseur"><label for="r-d">Date choisie</label><input id="r-d" type="range" min="0" max="8" step="1" value="0"><b id="v-d"></b></div>
     <svg class="graphe" id="g-act" role="img" aria-label="Valeur de 5 000 euros de la date 4 selon la date d'évaluation"></svg>
     <div class="md" id="f-act" data-manuel></div>
     <p class="mesure" id="m-act" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Actualiser</strong> une somme <span class="m">C</span> disponible dans <span class="m">n</span> périodes&nbsp;: c'est la somme <span class="m">C_0</span> qu'il faudrait placer aujourd'hui pour obtenir <span class="m">C</span>.</p>
+    <p>On va recevoir une somme <span class="m">C</span> dans <span class="m">n</span> périodes. <strong>Actualiser</strong> cette somme, c'est calculer sa <strong>valeur actuelle</strong> <span class="m">C_0</span>. C'est la somme qu'il faut placer aujourd'hui pour avoir <span class="m">C</span> plus tard.</p>
     <div class="md">\begin{gathered} \text{composés :} \\ C_0=\dfrac{C}{(1+\tau)^n}=C\,(1+\tau)^{-n} \\[6pt] \text{simples :} \\ C_0=\dfrac{C}{1+\tau d} \end{gathered}</div>
-    <p>On a seulement inversé les formules de capitalisation. Avec un taux positif, la valeur actuelle est plus petite que la valeur future.</p>
+    <p>Ce sont les formules de capitalisation, où on a isolé <span class="m">C_0</span>. Si le taux est positif, la valeur actuelle est plus petite que la somme qu'on recevra.</p>
   </div>
 </section>
 
@@ -418,29 +418,29 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>Écrire la capitalisation, puis isoler <span class="m">C_0</span></h2>
   <div class="encadre">
     <ol>
-      <li>Repérer le modèle (simple ou composé) et la durée dans l'unité du taux.</li>
+      <li>Regarder si les intérêts sont simples ou composés, et mettre la durée dans l'unité du taux.</li>
       <li>Écrire l'équation de capitalisation&nbsp;: <span class="m">C_0(1+\tau)^n=C</span> ou <span class="m">C_0(1+\tau d)=C</span>.</li>
-      <li>Diviser les deux membres par le coefficient. Contrôler en recapitalisant.</li>
+      <li>Diviser les deux membres par le coefficient. Pour vérifier, multiplier <span class="m">C_0</span> par le coefficient&nbsp;: on doit retrouver <span class="m">C</span>.</li>
     </ol>
   </div>
 
   <h3>Exemple 1 · Intérêts composés (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Quelle somme placer aujourd'hui à 5&nbsp;% par an (composés) pour disposer de 8&nbsp;000&nbsp;€ dans 3 ans&nbsp;?</p>
+      <p>Quelle somme faut-il placer aujourd'hui à 5&nbsp;% par an, à intérêts composés, pour avoir 8&nbsp;000&nbsp;€ dans 3 ans&nbsp;?</p>
       <div class="qcm">
-        <p class="question">Quelle équation&nbsp;?</p>
+        <p class="question">Quelle équation faut-il écrire&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : la somme cherchée, capitalisée 3 ans, doit donner 8 000 €."><span class="m">C_0\times1{,}05^3=8\,000</span></button>
-          <button type="button" data-v="non" data-r="Ce serait la valeur de 8 000 € placés aujourd'hui pendant 3 ans."><span class="m">C_0=8\,000\times1{,}05^3</span></button>
-          <button type="button" data-v="non" data-r="L'énoncé annonce des intérêts composés."><span class="m">C_0(1+3\times0{,}05)=8\,000</span></button>
+          <button type="button" data-v="ok" data-r="Oui : on place la somme cherchée pendant 3 ans, et on doit obtenir 8 000 €."><span class="m">C_0\times1{,}05^3=8\,000</span></button>
+          <button type="button" data-v="non" data-r="Ce calcul donne le capital obtenu quand on place 8 000 € pendant 3 ans."><span class="m">C_0=8\,000\times1{,}05^3</span></button>
+          <button type="button" data-v="non" data-r="C'est la formule des intérêts simples. Dans l'énoncé, les intérêts sont composés."><span class="m">C_0(1+3\times0{,}05)=8\,000</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">\begin{aligned} & C_0\times1{,}05^3=8\,000 \\ \underset{\fct{z/1{,}05^3}}{\iff}{}& C_0=\dfrac{8\,000}{1{,}157625}\approx6\,910{,}70 \end{aligned}</div>
-      <p>Contrôle&nbsp;: <span class="m">6\,910{,}70\times1{,}05^3\approx8\,000</span> ✓ (au centime près).</p>
+      <p>Vérification&nbsp;: <span class="m">6\,910{,}70\times1{,}05^3\approx8\,000</span> ✓ (au centime près).</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -448,9 +448,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Intérêts simples (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Quelle somme placer aujourd'hui à intérêts simples, au taux annuel de 4&nbsp;%, pour obtenir 2&nbsp;472&nbsp;€ dans 9 mois&nbsp;? (<span class="m">d=0{,}75</span>, donc <span class="m">1+\tau d=1{,}03</span>.)</p>
-      <div class="saisie" data-reponse="2400" data-ok="Exact : $C_0=\dfrac{2\,472}{1{,}03}=2\,400$ €. Contrôle : $2\,400\times0{,}04\times0{,}75=72$ € d'intérêts ✓." data-non="On divise les deux membres de $C_0\times1{,}03=2\,472$ par $1{,}03$." data-aide="$2\,472\div1{,}03$.">
-        <p class="question">Valeur actuelle, en euros&nbsp;?</p>
+      <p>Quelle somme faut-il placer aujourd'hui à intérêts simples, au taux annuel de 4&nbsp;%, pour avoir 2&nbsp;472&nbsp;€ dans 9 mois&nbsp;? 9 mois font <span class="m">d=0{,}75</span> année, donc le coefficient est <span class="m">1+\tau d=1{,}03</span>.</p>
+      <div class="saisie" data-reponse="2400" data-ok="Exact : $C_0=\dfrac{2\,472}{1{,}03}=2\,400$ €. Vérification : $2\,400\times0{,}04\times0{,}75=72$ € d'intérêts ✓." data-non="On divise les deux membres de $C_0\times1{,}03=2\,472$ par $1{,}03$." data-aide="$2\,472\div1{,}03$.">
+        <p class="question">Quelle est la valeur actuelle, en euros&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Valeur actuelle</label><span class="m">C_0=</span><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -461,13 +461,13 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 3 · Payer maintenant ou plus tard (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Un fournisseur accepte 4&nbsp;400&nbsp;€ aujourd'hui ou 5&nbsp;000&nbsp;€ dans 3 ans. L'entreprise place son argent à 4&nbsp;% par an (composés).</p>
+      <p>Une entreprise doit payer un fournisseur. Elle peut payer 4&nbsp;400&nbsp;€ aujourd'hui ou 5&nbsp;000&nbsp;€ dans 3 ans. Elle peut placer son argent à 4&nbsp;% par an, à intérêts composés.</p>
       <div class="qcm">
-        <p class="question">Que vaut aujourd'hui la dette de 5&nbsp;000&nbsp;€ à 3 ans, et que choisir&nbsp;?</p>
+        <p class="question">Combien valent aujourd'hui les 5&nbsp;000&nbsp;€ à payer dans 3 ans&nbsp;? Que doit choisir l'entreprise&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : $\dfrac{5\,000}{1{,}04^3}\approx4\,444{,}98$ € &gt; 4 400 €. Payer 4 400 € aujourd'hui coûte moins cher (en valeur d'aujourd'hui)."><span>≈&nbsp;4&nbsp;444,98&nbsp;€&nbsp;: payer 4&nbsp;400&nbsp;€ aujourd'hui</span></button>
-          <button type="button" data-v="non" data-r="$\dfrac{5\,000}{1{,}04^3}\approx4\,444{,}98$ € : c'est plus que 4 400 €."><span>≈&nbsp;4&nbsp;444,98&nbsp;€&nbsp;: payer 5&nbsp;000&nbsp;€ dans 3 ans</span></button>
-          <button type="button" data-v="non" data-r="$5\,000\times(1-3\times0{,}04)=4\,400$ : ce calcul retire des intérêts calculés sur la somme future, ce n'est pas une actualisation composée."><span>4&nbsp;400&nbsp;€&nbsp;: c'est équivalent</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $\dfrac{5\,000}{1{,}04^3}\approx4\,444{,}98$ € &gt; 4 400 €. Si on compare les deux sommes à la date d'aujourd'hui, payer 4 400 € coûte moins cher."><span>≈&nbsp;4&nbsp;444,98&nbsp;€&nbsp;: payer 4&nbsp;400&nbsp;€ aujourd'hui</span></button>
+          <button type="button" data-v="non" data-r="$\dfrac{5\,000}{1{,}04^3}\approx4\,444{,}98$ €, c'est plus que 4 400 €. Payer dans 3 ans coûte donc plus cher."><span>≈&nbsp;4&nbsp;444,98&nbsp;€&nbsp;: payer 5&nbsp;000&nbsp;€ dans 3 ans</span></button>
+          <button type="button" data-v="non" data-r="$5\,000\times(1-3\times0{,}04)=4\,400$ : on a retiré 4 % de 5 000 € pour chaque année. Pour actualiser à intérêts composés, il faut diviser par $1{,}04^3$."><span>4&nbsp;400&nbsp;€&nbsp;: les deux se valent</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -476,7 +476,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div data-rappel-equation>
-    <p>Dans <span class="m">C_0\times1{,}05^3=8\,000</span>, l'inconnue est multipliée par <span class="m">1{,}05^3</span>&nbsp;: on divise les deux membres par ce nombre. On ne «&nbsp;passe&nbsp;» pas l'exposant de l'autre côté.</p>
+    <p>Dans <span class="m">C_0\times1{,}05^3=8\,000</span>, l'inconnue <span class="m">C_0</span> est multipliée par <span class="m">1{,}05^3</span>. On divise donc les deux membres par ce nombre. On ne prend pas de racine, car la puissance n'est pas sur l'inconnue.</p>
   </div>
 </section>
 
@@ -487,24 +487,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · Valeur actuelle de 6&nbsp;000&nbsp;€ disponibles dans 4 ans, à 3&nbsp;% composés</div>
+      <div class="titre">Copie A · On recevra 6&nbsp;000&nbsp;€ dans 4 ans. On cherche la valeur actuelle, à intérêts composés, à 3&nbsp;% par an.</div>
       <button type="button" class="ligne" data-r="Juste.">on actualise sur 4 ans</button>
-      <button type="button" class="ligne" data-faux="Actualiser, c'est diviser par $1{,}03^4$, pas multiplier par $0{,}97^4$ : $C_0=\dfrac{6\,000}{1{,}03^4}\approx5\,330{,}92$ €. Contrôle : $5\,330{,}92\times1{,}03^4\approx6\,000$."><span class="m">C_0=6\,000\times0{,}97^4</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant : recapitalisé, ce montant ne redonne pas 6 000 €."><span class="m">\approx5\,311{,}76</span></button>
+      <button type="button" class="ligne" data-faux="Actualiser, c'est diviser par $1{,}03^4$, pas multiplier par $0{,}97^4$ : $C_0=\dfrac{6\,000}{1{,}03^4}\approx5\,330{,}92$ €. Vérification : $5\,330{,}92\times1{,}03^4\approx6\,000$."><span class="m">C_0=6\,000\times0{,}97^4</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut. Si on place cette somme pendant 4 ans, on n&#x27;obtient pas 6 000 €."><span class="m">\approx5\,311{,}76</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · Somme à placer à intérêts simples, 6&nbsp;% par an, pour avoir 3&nbsp;090&nbsp;€ dans 6 mois</div>
+      <div class="titre">Copie B · Quelle somme faut-il placer à intérêts simples, à 6&nbsp;% par an, pour avoir 3&nbsp;090&nbsp;€ dans 6 mois&nbsp;?</div>
       <button type="button" class="ligne" data-r="Juste.">intérêts simples, <span class="m">d=0{,}5</span></button>
       <button type="button" class="ligne" data-r="Juste : $1+0{,}06\times0{,}5=1{,}03$."><span class="m">C_0\times1{,}03=3\,090</span></button>
-      <button type="button" class="ligne" data-faux="On divise par $1{,}03$ : $C_0=\dfrac{3\,090}{1{,}03}=3\,000$ €. Multiplier par $0{,}97$ ne défait pas une multiplication par $1{,}03$."><span class="m">C_0=3\,090\times0{,}97=2\,997{,}30</span></button>
+      <button type="button" class="ligne" data-faux="On divise par $1{,}03$ : $C_0=\dfrac{3\,090}{1{,}03}=3\,000$ €. L'inverse de « multiplier par $1{,}03$ », ce n'est pas « multiplier par $0{,}97$ »."><span class="m">C_0=3\,090\times0{,}97=2\,997{,}30</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · Valeur actuelle de 10&nbsp;000&nbsp;€ disponibles dans 5 ans, à 2&nbsp;% composés</div>
-      <button type="button" class="ligne" data-faux="C'est une capitalisation (vers le futur). Pour ramener à aujourd'hui, on divise : $C_0=\dfrac{10\,000}{1{,}02^5}\approx9\,057{,}31$ €."><span class="m">C_0=10\,000\times1{,}02^5</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">\approx11\,040{,}81</span></button>
-      <button type="button" class="ligne" data-r="Cohérent avec la ligne précédente… mais une valeur actuelle plus grande que la somme future, avec un taux positif, doit alerter.">la valeur actuelle dépasse 10&nbsp;000&nbsp;€</button>
+      <div class="titre">Copie C · On recevra 10&nbsp;000&nbsp;€ dans 5 ans. On cherche la valeur actuelle, à intérêts composés, à 2&nbsp;% par an.</div>
+      <button type="button" class="ligne" data-faux="Ici, on a capitalisé : c'est la valeur dans le futur. Pour trouver la valeur aujourd'hui, on divise : $C_0=\dfrac{10\,000}{1{,}02^5}\approx9\,057{,}31$ €."><span class="m">C_0=10\,000\times1{,}02^5</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\approx11\,040{,}81</span></button>
+      <button type="button" class="ligne" data-r="Cette phrase part d&#x27;une ligne fausse. L&#x27;erreur est plus haut. Avec un taux positif, la valeur actuelle est toujours plus petite que la somme qu&#x27;on recevra.">donc la valeur actuelle est plus grande que 10&nbsp;000&nbsp;€</button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -514,7 +514,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="10">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Trouver la somme à placer aujourd'hui, à intérêts simples ou composés. Calculatrice nécessaire.</p>
+  <p>Il faut trouver la somme à placer aujourd'hui, à intérêts simples ou composés. Prenez une calculatrice.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -524,11 +524,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Capitaliser&nbsp;: multiplier par le coefficient. Actualiser&nbsp;: diviser par le même coefficient.</li>
-      <li>Composés&nbsp;: <span class="m">C_0=\dfrac{C}{(1+\tau)^n}</span>. Simples&nbsp;: <span class="m">C_0=\dfrac{C}{1+\tau d}</span>.</li>
-      <li>On ne retire pas un pourcentage&nbsp;: <span class="m">\times(1-\tau)</span> ne défait pas <span class="m">\times(1+\tau)</span>.</li>
-      <li>Comparer deux sommes&nbsp;: les ramener à la <strong>même date</strong>.</li>
-      <li>Contrôle&nbsp;: recapitaliser le résultat.</li>
+      <li>Pour capitaliser, on multiplie par le coefficient. Pour actualiser, on divise par le même coefficient.</li>
+      <li>Intérêts composés&nbsp;: <span class="m">C_0=\dfrac{C}{(1+\tau)^n}</span>. Intérêts simples&nbsp;: <span class="m">C_0=\dfrac{C}{1+\tau d}</span>.</li>
+      <li>Pour actualiser, on ne retire pas un pourcentage&nbsp;: multiplier par <span class="m">1-\tau</span>, ce n'est pas l'inverse de multiplier par <span class="m">1+\tau</span>.</li>
+      <li>Pour comparer deux sommes, on calcule leur valeur à la <strong>même date</strong>.</li>
+      <li>Pour vérifier, on capitalise le résultat&nbsp;: on doit retrouver la somme de départ.</li>
     </ol>
   </div>
   <div class="suite">
@@ -670,7 +670,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -739,7 +739,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -824,7 +824,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -977,7 +977,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1022,12 +1022,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1396,9 +1396,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1529,10 +1529,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1710,7 +1710,7 @@ const c6 = v => Math.round(v * 100);
     for (let k = 0; k <= 8; k++) R.point(k, V(k), {couleur: k === 4 ? "var(--inc)" : "var(--op)", r: k === 4 ? 7 : 3.5});
     R.lecture(d, v, "var(--ok)"); R.point(d, v, {couleur: "var(--ok)", r: 7});
     $("#f-act").innerHTML = tex(n === 0 ? "5\\,000" : (n > 0 ? `5\\,000\\times1{,}05${n === 1 ? "" : `^{${n}}`}` : `\\dfrac{5\\,000}{1{,}05${n === -1 ? "" : `^{${-n}}`}}`) + centimes(egTeX(v)), true);
-    $("#m-act").innerHTML = n === 0 ? "À la date 4, la somme vaut exactement 5&nbsp;000&nbsp;€." : n > 0 ? `<strong>Capitaliser</strong> ${n} an${n > 1 ? "s" : ""} vers le futur&nbsp;: on multiplie par 1,05 chaque année.` : `<strong>Actualiser</strong> ${-n} an${-n > 1 ? "s" : ""} vers le passé&nbsp;: on divise par 1,05 chaque année. À la date 0, c'est la somme à placer aujourd'hui.`;
+    $("#m-act").innerHTML = n === 0 ? "À la date 4, la somme vaut exactement 5&nbsp;000&nbsp;€." : n > 0 ? `On <strong>capitalise</strong> pendant ${n} an${n > 1 ? "s" : ""}, vers le futur&nbsp;: on multiplie par 1,05 chaque année.` : `On <strong>actualise</strong> de ${-n} an${-n > 1 ? "s" : ""}, vers le passé&nbsp;: on divise par 1,05 chaque année. La date 0, c'est aujourd'hui&nbsp;: sa valeur est la somme à placer aujourd'hui.`;
   }
   r.addEventListener("input", dessiner); addEventListener("resize", dessiner);
   dessiner();
@@ -1721,27 +1721,27 @@ function tirerActu() {
   const compose = Math.random() < .6, C = choisir([2000, 3000, 5000, 6000, 8000, 10000, 12000, 15000]);
   if (compose) {
     const t = choisir([.02, .025, .03, .04, .045, .05, .06]), n = alea(2, 10), q = arrondi(1 + t), C0 = C / q ** n;
-    const fv = [[C * q ** n, "C'est une capitalisation : on va vers le futur."], [C * (1 - t) ** n, "Multiplier par $" + nt(arrondi(1 - t)) + "$ ne défait pas une multiplication par $" + nt(q) + "$."], [C / (1 + n * t), "C'est l'actualisation à intérêts simples."]].filter(([v]) => c6(v) !== c6(C0));
-    return { consigne: `Quelle somme placer aujourd'hui à ${fr(t * 100)}&nbsp;% par an (intérêts composés) pour disposer de ${fr(C)}&nbsp;€ dans ${n} ans&nbsp;?`, depart: `C_0\\times${nt(q)}^{${n}}=${e6(C)}`, brut: {C, t, n, compose, C0},
-      etapes: [{ question: "pour isoler $C_0$&nbsp;?", choix: `$\\fct{z/${nt(q)}^{${n}}}$`, ok: "Oui : on divise les deux membres par le coefficient.", indice: `$C_0$ est multiplié par $${nt(q)}^{${n}}$.`,
-        faux: [{choix: `$\\fct{z\\times${nt(q)}^{${n}}}$`, v: "non", r: "On s'éloigne de $C_0$ : on divise."}, {choix: `$\\fct{z^{1/${n}}}$`, v: "non", r: "L'inconnue n'est pas sous la puissance : c'est $C_0$ qui est multiplié."}],
+    const fv = [[C * q ** n, "Vous avez capitalisé : c'est une valeur dans le futur. Il faut diviser."], [C * (1 - t) ** n, "Il faut diviser par $" + nt(q) + "$. Ce n'est pas la même chose que multiplier par $" + nt(arrondi(1 - t)) + "$."], [C / (1 + n * t), "C'est le résultat en intérêts simples."]].filter(([v]) => c6(v) !== c6(C0));
+    return { consigne: `Quelle somme faut-il placer aujourd'hui à ${fr(t * 100)}&nbsp;% par an, à intérêts composés, pour avoir ${fr(C)}&nbsp;€ dans ${n} ans&nbsp;?`, depart: `C_0\\times${nt(q)}^{${n}}=${e6(C)}`, brut: {C, t, n, compose, C0},
+      etapes: [{ question: "que faire pour isoler $C_0$&nbsp;?", choix: `$\\fct{z/${nt(q)}^{${n}}}$`, ok: "Oui : on divise les deux membres par le coefficient.", indice: `$C_0$ est multiplié par $${nt(q)}^{${n}}$.`,
+        faux: [{choix: `$\\fct{z\\times${nt(q)}^{${n}}}$`, v: "non", r: "$C_0$ est multiplié par un nombre. Pour l'isoler, on divise."}, {choix: `$\\fct{z^{1/${n}}}$`, v: "non", r: "La puissance n'est pas sur l'inconnue $C_0$. On ne prend donc pas de racine : on divise."}],
         ligne: `C_0=\\dfrac{${e6(C)}}{${nt(q)}^{${n}}}`, note: `\\fct{z/${nt(q)}^{${n}}}` }],
-      final: {question: "Dernière étape&nbsp;: la valeur actuelle (au centime)&nbsp;?", options: [{choix: eur6(C0), v: "ok", r: "Oui."}, ...fv.slice(0, 3).map(([v, r]) => ({choix: eur6(v), v: "non", r}))]},
-      verif: `$C_0=\\frac{${e6(C)}}{${nt(q)}^{${n}}}${centimes(egTeX(C0))}$ €. Contrôle : recapitalisé ${n} ans, il redonne ${fr(C)} €.` };
+      final: {question: "Dernière étape&nbsp;: quelle est la valeur actuelle (au centime)&nbsp;?", options: [{choix: eur6(C0), v: "ok", r: "Oui."}, ...fv.slice(0, 3).map(([v, r]) => ({choix: eur6(v), v: "non", r}))]},
+      verif: `$C_0=\\frac{${e6(C)}}{${nt(q)}^{${n}}}${centimes(egTeX(C0))}$ €. Vérification : si on place cette somme pendant ${n} ans, on retrouve ${fr(C)} €.` };
   }
   for (;;) {
     const t = choisir([.03, .04, .05, .06, .08]), m = choisir([3, 4, 6, 8, 9, 10, 15, 18]), d = m / 12, k = arrondi(1 + t * d);
     if (String(k).length > 7) continue;
-    const C0 = C / k, fv = [[C * (1 - t * d), "Retirer les intérêts calculés sur la somme future, c'est l'escompte commercial (notion 7), pas l'actualisation."], [C / (1 + t * m), "La durée doit être en années."], [C / (1 + t) ** d, "C'est le modèle composé."]].filter(([v]) => c6(v) !== c6(C0));
-    return { consigne: `Quelle somme placer aujourd'hui à intérêts <strong>simples</strong>, au taux annuel de ${fr(t * 100)}&nbsp;%, pour obtenir ${fr(C)}&nbsp;€ dans ${m} mois&nbsp;?`, depart: `C_0\\,(1+\\tau d)=${e6(C)}`, brut: {C, t, d, compose: false, C0},
+    const C0 = C / k, fv = [[C * (1 - t * d), "Vous avez calculé les intérêts sur la somme finale, puis vous les avez retirés. C'est l'escompte commercial (notion 7), pas l'actualisation."], [C / (1 + t * m), "La durée doit être en années."], [C / (1 + t) ** d, "C'est le résultat en intérêts composés."]].filter(([v]) => c6(v) !== c6(C0));
+    return { consigne: `Quelle somme faut-il placer aujourd'hui à intérêts <strong>simples</strong>, au taux annuel de ${fr(t * 100)}&nbsp;%, pour avoir ${fr(C)}&nbsp;€ dans ${m} mois&nbsp;?`, depart: `C_0\\,(1+\\tau d)=${e6(C)}`, brut: {C, t, d, compose: false, C0},
       etapes: [
-        { question: "coefficient $1+\\tau d$&nbsp;?", choix: `$1+${nt(t)}\\times\\dfrac{${m}}{12}=${nt(k)}$`, ok: "Oui.", indice: "Durée en années : $\\frac{" + m + "}{12}$.",
-          faux: [{choix: `$1+${nt(t)}\\times${m}=${nt(arrondi(1 + t * m))}$`, v: "non", r: "Le taux est annuel : la durée doit être en années."}, {choix: `$1-${nt(t)}\\times\\dfrac{${m}}{12}=${nt(arrondi(1 - t * d))}$`, v: "non", r: "La capitalisation ajoute des intérêts : $1+\\tau d$."}],
+        { question: "combien vaut le coefficient $1+\\tau d$&nbsp;?", choix: `$1+${nt(t)}\\times\\dfrac{${m}}{12}=${nt(k)}$`, ok: "Oui.", indice: "Il faut la durée en années : $\\frac{" + m + "}{12}$.",
+          faux: [{choix: `$1+${nt(t)}\\times${m}=${nt(arrondi(1 + t * m))}$`, v: "non", r: "Le taux est annuel : la durée doit être en années."}, {choix: `$1-${nt(t)}\\times\\dfrac{${m}}{12}=${nt(arrondi(1 - t * d))}$`, v: "non", r: "Quand on place de l'argent, on gagne des intérêts : c'est $1+\\tau d$."}],
           ligne: `C_0\\times${nt(k)}=${e6(C)}`, note: "\\text{Coefficient}" },
-        { question: "pour isoler $C_0$&nbsp;?", choix: `$\\fct{z/${nt(k)}}$`, ok: "Oui.", indice: "$C_0$ est multiplié par le coefficient.",
-          faux: [{choix: `$\\fct{z\\times${nt(arrondi(2 - k))}}$`, v: "non", r: "Multiplier par $" + nt(arrondi(2 - k)) + "$ ne défait pas une multiplication par $" + nt(k) + "$."}, {choix: `$\\fct{z-${nt(k)}}$`, v: "non", r: "Le coefficient multiplie : on divise."}],
+        { question: "que faire pour isoler $C_0$&nbsp;?", choix: `$\\fct{z/${nt(k)}}$`, ok: "Oui.", indice: "$C_0$ est multiplié par le coefficient.",
+          faux: [{choix: `$\\fct{z\\times${nt(arrondi(2 - k))}}$`, v: "non", r: "Il faut diviser par $" + nt(k) + "$. Ce n'est pas la même chose que multiplier par $" + nt(arrondi(2 - k)) + "$."}, {choix: `$\\fct{z-${nt(k)}}$`, v: "non", r: "C'est une multiplication : pour la défaire, on divise."}],
           ligne: `C_0=\\dfrac{${e6(C)}}{${nt(k)}}`, note: `\\fct{z/${nt(k)}}` }],
-      final: {question: "Dernière étape&nbsp;: la valeur actuelle (au centime)&nbsp;?", options: [{choix: eur6(C0), v: "ok", r: "Oui."}, ...fv.slice(0, 3).map(([v, r]) => ({choix: eur6(v), v: "non", r}))]},
+      final: {question: "Dernière étape&nbsp;: quelle est la valeur actuelle (au centime)&nbsp;?", options: [{choix: eur6(C0), v: "ok", r: "Oui."}, ...fv.slice(0, 3).map(([v, r]) => ({choix: eur6(v), v: "non", r}))]},
       verif: `$C_0=\\frac{${e6(C)}}{${nt(k)}}${centimes(egTeX(C0))}$ €.` };
   }
 }
@@ -1750,31 +1750,31 @@ exerciceGuide($("#exo"), {tirer: tirerActu, cle: PAGE, suite: "l'exercice 10 de 
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const C = choisir([5000, 8000, 10000]), t = choisir([.03, .04, .05]), n = alea(3, 8), v = C / (1 + t) ** n;
-    return qValeur({enonce: `Valeur actuelle de ${fr(C)}&nbsp;€ disponibles dans ${n} ans, à ${fr(t * 100)}&nbsp;% par an (composés)&nbsp;?`, juste: v, calcul: C * Math.pow(1 + t, -n), unite: "&nbsp;€",
-      faux: [{v: C * (1 + t) ** n, r: "C'est une capitalisation."}, {v: C * (1 - t) ** n, r: "Diviser par $1+\\tau$, ce n'est pas multiplier par $1-\\tau$."}, {v: C / (1 + n * t), r: "C'est le modèle simple."}],
+    return qValeur({enonce: `On recevra ${fr(C)}&nbsp;€ dans ${n} ans. Quelle est la valeur actuelle de cette somme, à intérêts composés, à ${fr(t * 100)}&nbsp;% par an&nbsp;?`, juste: v, calcul: C * Math.pow(1 + t, -n), unite: "&nbsp;€",
+      faux: [{v: C * (1 + t) ** n, r: "Vous avez capitalisé. Pour actualiser, on divise."}, {v: C * (1 - t) ** n, r: "Diviser par $1+\\tau$, ce n'est pas multiplier par $1-\\tau$."}, {v: C / (1 + n * t), r: "C'est le résultat en intérêts simples."}],
       corr: `<p>$\\frac{${e6(C)}}{${nt(1 + t)}^{${n}}}${centimes(egTeX(v))}$ €.</p>`}); },
   () => { const C = choisir([2060, 3090, 5150]), t = .06, v = C / 1.03;
-    return qValeur({enonce: `Somme à placer aujourd'hui à intérêts simples, 6&nbsp;% par an, pour obtenir ${fr(C)}&nbsp;€ dans 6 mois&nbsp;?`, juste: v, calcul: C / (1 + t * .5), unite: "&nbsp;€",
-      faux: [{v: C * .97, r: "On divise par $1{,}03$."}, {v: C / 1.36, r: "La durée doit être en années : $d=0{,}5$."}, {v: C / Math.sqrt(1.06), r: "C'est le modèle composé."}],
+    return qValeur({enonce: `Quelle somme faut-il placer aujourd'hui à intérêts simples, à 6&nbsp;% par an, pour avoir ${fr(C)}&nbsp;€ dans 6 mois&nbsp;?`, juste: v, calcul: C / (1 + t * .5), unite: "&nbsp;€",
+      faux: [{v: C * .97, r: "Il faut diviser par $1{,}03$, pas multiplier par $0{,}97$."}, {v: C / 1.36, r: "La durée doit être en années : $d=0{,}5$."}, {v: C / Math.sqrt(1.06), r: "C'est le résultat en intérêts composés."}],
       corr: `<p>$1+0{,}06\\times0{,}5=1{,}03$, donc $C_0=\\frac{${e6(C)}}{1{,}03}=${e6(v)}$ €.</p>`}); },
-  () => ({ enonce: "Actualiser une somme, c'est&nbsp;:", choix: [{t: "calculer sa valeur à une date antérieure, en divisant par le coefficient", ok: true}, {t: "calculer sa valeur future, en multipliant par le coefficient", r: "C'est capitaliser."}, {t: "lui retirer un pourcentage", r: "Diviser par $1+\\tau$ n'est pas retirer $\\tau$."}],
-    corr: "<p>Actualiser est l'opération inverse de capitaliser.</p>" }),
+  () => ({ enonce: "Actualiser une somme, c'est&nbsp;:", choix: [{t: "calculer sa valeur à une date plus tôt, en divisant par le coefficient", ok: true}, {t: "calculer sa valeur à une date plus tard, en multipliant par le coefficient", r: "C'est capitaliser."}, {t: "lui retirer un pourcentage", r: "On divise par $1+\\tau$. Ce n'est pas la même chose que retirer un pourcentage $\\tau$."}],
+    corr: "<p>Actualiser, c'est le contraire de capitaliser.</p>" }),
   () => { const P = choisir([4500, 4600, 4700]), F = 5000, t = choisir([.03, .04]), n = 3, v = F / (1 + t) ** n, mieux = P < v ? "payer " + fr(P) + " € aujourd'hui" : "payer 5 000 € dans 3 ans";
-    return { enonce: `Payer ${fr(P)}&nbsp;€ aujourd'hui ou 5&nbsp;000&nbsp;€ dans 3 ans&nbsp;? Taux de placement&nbsp;: ${fr(t * 100)}&nbsp;% par an (composés). Le moins cher est de&nbsp;:`,
-      choix: [{t: mieux, ok: true}, {t: P < v ? "payer 5 000 € dans 3 ans" : "payer " + fr(P) + " € aujourd'hui", r: `Valeur actuelle de la dette future : $${centimes(nbTeX(v))}$ €.`}, {t: "c'est équivalent", r: `Valeur actuelle de la dette future : $${centimes(nbTeX(v))}$ €, et non ${fr(P)} €.`}],
-      corr: `<p>$\\frac{5\\,000}{${nt(1 + t)}^3}${centimes(egTeX(v))}$ € à comparer à ${fr(P)} €.</p>`, controle: () => Math.abs(P - v) < 5 ? ["trop proche"] : [] }; },
+    return { enonce: `Une entreprise peut payer ${fr(P)}&nbsp;€ aujourd'hui ou 5&nbsp;000&nbsp;€ dans 3 ans. Elle peut placer son argent à ${fr(t * 100)}&nbsp;% par an, à intérêts composés. Quel choix est le moins cher&nbsp;?`,
+      choix: [{t: mieux, ok: true}, {t: P < v ? "payer 5 000 € dans 3 ans" : "payer " + fr(P) + " € aujourd'hui", r: `Les 5 000 € à payer dans 3 ans valent aujourd'hui $${centimes(nbTeX(v))}$ €. Comparez avec ${fr(P)} €.`}, {t: "les deux coûtent pareil", r: `Les 5 000 € à payer dans 3 ans valent aujourd'hui $${centimes(nbTeX(v))}$ €, pas ${fr(P)} €.`}],
+      corr: `<p>$\\frac{5\\,000}{${nt(1 + t)}^3}${centimes(egTeX(v))}$ €. On compare ce résultat avec ${fr(P)} €.</p>`, controle: () => Math.abs(P - v) < 5 ? ["trop proche"] : [] }; },
   () => { const C = choisir([1000, 4000]), t = choisir([.02, .05]), n = alea(2, 6);
-    return { enonce: `Valeur actuelle de ${fr(C)}&nbsp;€ à ${n} ans, au taux composé $\\tau=${nt(t)}$&nbsp;:`, choix: [{t: `$${e6(C)}\\times${nt(1 + t)}^{-${n}}$`, ok: true}, {t: `$${e6(C)}\\times${nt(1 + t)}^{${n}}$`, r: "Capitalisation."}, {t: `$${e6(C)}\\times${nt(1 - t)}^{${n}}$`, r: "$(1-\\tau)\\neq\\frac{1}{1+\\tau}$."}, {t: `$\\dfrac{${e6(C)}}{1+${n}\\times${nt(t)}}$`, r: "Modèle simple."}],
+    return { enonce: `On recevra ${fr(C)}&nbsp;€ dans ${n} ans. Le taux annuel est $\\tau=${nt(t)}$, à intérêts composés. Quel calcul donne la valeur actuelle&nbsp;?`, choix: [{t: `$${e6(C)}\\times${nt(1 + t)}^{-${n}}$`, ok: true}, {t: `$${e6(C)}\\times${nt(1 + t)}^{${n}}$`, r: "Avec ce calcul, on capitalise. Pour actualiser, on divise."}, {t: `$${e6(C)}\\times${nt(1 - t)}^{${n}}$`, r: "Multiplier par $1-\\tau$, ce n'est pas diviser par $1+\\tau$."}, {t: `$\\dfrac{${e6(C)}}{1+${n}\\times${nt(t)}}$`, r: "C'est la formule des intérêts simples."}],
       corr: `<p>$C\\,(1+\\tau)^{-n}=\\frac{C}{(1+\\tau)^n}$.</p>` }; },
-  () => ({ enonce: "Avec un taux positif, la valeur actuelle d'une somme future est&nbsp;:", choix: [{t: "plus petite que cette somme", ok: true}, {t: "plus grande que cette somme", r: "On divise par un coefficient plus grand que 1."}, {t: "égale à cette somme", r: "Seulement avec un taux nul ou une durée nulle."}],
+  () => ({ enonce: "On recevra une somme plus tard. Si le taux est positif, la valeur actuelle de cette somme est&nbsp;:", choix: [{t: "plus petite que cette somme", ok: true}, {t: "plus grande que cette somme", r: "On divise par un coefficient plus grand que 1."}, {t: "égale à cette somme", r: "C'est vrai seulement si le taux ou la durée est égal à zéro."}],
     corr: "<p>On divise par $(1+\\tau)^n>1$.</p>" }),
   () => { const C = choisir([6000, 9000]), t = choisir([.04, .05]), a = 2, b = 5, v = C / (1 + t) ** (b - a);
-    return qValeur({enonce: `Une somme de ${fr(C)}&nbsp;€ est due à la date ${b} (en années). Quelle est sa valeur à la date ${a}, à intérêts composés au taux annuel de ${fr(t * 100)}&nbsp;%&nbsp;?`, juste: v, calcul: C * Math.pow(1 + t, a - b), unite: "&nbsp;€",
-      faux: [{v: C / (1 + t) ** b, r: "On actualise de la date " + b + " à la date " + a + " : " + (b - a) + " ans."}, {v: C * (1 + t) ** (b - a), r: "Vers le passé : on divise."}, {v: C / (1 + t) ** a, r: (b - a) + " ans séparent les deux dates."}],
+    return qValeur({enonce: `On doit payer ${fr(C)}&nbsp;€ dans ${b} ans. Quelle est la valeur de cette somme à la date ${a} (dans ${a} ans), à intérêts composés, au taux annuel de ${fr(t * 100)}&nbsp;%&nbsp;?`, juste: v, calcul: C * Math.pow(1 + t, a - b), unite: "&nbsp;€",
+      faux: [{v: C / (1 + t) ** b, r: "De la date " + b + " à la date " + a + ", il y a " + (b - a) + " ans. On actualise donc sur " + (b - a) + " ans."}, {v: C * (1 + t) ** (b - a), r: "On cherche une valeur à une date plus tôt : on divise."}, {v: C / (1 + t) ** a, r: "Il y a " + (b - a) + " ans entre les deux dates."}],
       corr: `<p>$\\frac{${e6(C)}}{${nt(1 + t)}^{${b - a}}}${centimes(egTeX(v))}$ €.</p>`}); },
   () => { const t = choisir([.03, .04]), n = alea(3, 6);
-    return { enonce: `On a calculé la valeur actuelle $C_0$ d'une somme disponible dans ${n} ans, au taux de ${fr(t * 100)}&nbsp;% (composés). Comment contrôler le résultat&nbsp;?`, choix: [{t: `Vérifier que $C_0\\times${nt(1 + t)}^{${n}}$ redonne la somme future`, ok: true}, {t: `Vérifier que $C_0\\times${nt(1 - t)}^{${n}}$ redonne la somme future`, r: "On recapitalise avec $1+\\tau$."}, {t: "Vérifier que $C_0$ est plus grand que la somme future", r: "Il doit être plus petit."}],
-      corr: "<p>On recapitalise : le résultat doit redonner la somme future.</p>" }; },
+    return { enonce: `On recevra une somme dans ${n} ans. On a calculé sa valeur actuelle $C_0$, à intérêts composés, au taux de ${fr(t * 100)}&nbsp;% par an. Comment vérifier le résultat&nbsp;?`, choix: [{t: `Vérifier que $C_0\\times${nt(1 + t)}^{${n}}$ est égal à la somme qu'on recevra`, ok: true}, {t: `Vérifier que $C_0\\times${nt(1 - t)}^{${n}}$ est égal à la somme qu'on recevra`, r: "Il faut multiplier par $1+\\tau$, pas par $1-\\tau$."}, {t: "Vérifier que $C_0$ est plus grand que la somme qu'on recevra", r: "La valeur actuelle $C_0$ doit être plus petite."}],
+      corr: "<p>On capitalise $C_0$ : on doit retrouver la somme qu'on recevra.</p>" }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

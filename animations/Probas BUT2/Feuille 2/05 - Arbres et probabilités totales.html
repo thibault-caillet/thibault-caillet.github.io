@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 5 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Arbres et formule des probabilités totales</h1>
-  <p class="chapeau">Une population est découpée en groupes, et chaque groupe a son propre taux. Quel est le taux global&nbsp;? L'arbre donne la réponse, avec deux règles seulement.</p>
+  <p class="chapeau">Souvent, on connaît un pourcentage pour chaque groupe (par exemple, le pourcentage de dossiers refusés dans chaque agence). On cherche le pourcentage total, tous groupes confondus. Pour le trouver, on dessine un arbre et on utilise deux règles.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Deux agences</h2>
-<p>Une banque a deux agences. L'agence du centre gère 80&nbsp;% des dossiers, avec 5&nbsp;% de dossiers refusés. L'agence de la gare gère les 20&nbsp;% restants, avec 15&nbsp;% de refus.</p>
+<p>Une banque a deux agences. L'agence du centre s'occupe de 80&nbsp;% des dossiers. Elle refuse 5&nbsp;% de ses dossiers. L'agence de la gare s'occupe des autres dossiers (20&nbsp;%). Elle refuse 15&nbsp;% de ses dossiers.</p>
 <div class="qcm">
-  <p class="question">Quel est le taux de refus global&nbsp;?</p>
+  <p class="question">Au total, quel est le pourcentage de dossiers refusés par la banque&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="L&#x27;agence du centre gère quatre fois plus de dossiers&nbsp;: elle pèse davantage."><span>10&nbsp;%, la moyenne de 5&nbsp;% et 15&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="L&#x27;agence du centre a quatre fois plus de dossiers. Son taux doit donc compter plus que l&#x27;autre dans le calcul."><span>10&nbsp;%, la moyenne de 5&nbsp;% et 15&nbsp;%</span></button>
     <button type="button" data-v="ok" data-r="Oui&nbsp;: $0{,}8\times0{,}05+0{,}2\times0{,}15=0{,}04+0{,}03=0{,}07\text{.}$"><span>7&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="Ces pourcentages portent sur deux groupes différents&nbsp;: on ne les additionne pas."><span>20&nbsp;%, la somme de 5&nbsp;% et 15&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="Ce sont les pourcentages de deux groupes différents. On ne peut pas les additionner."><span>20&nbsp;%, la somme de 5&nbsp;% et 15&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,9 +448,9 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="idee" data-exercices="11 (questions 1 à 3)">
 <div class="num">2 · L'idée</div>
 <h2>Construire l'arbre</h2>
-<p><span class="m">A</span>&nbsp;: le dossier vient du centre. <span class="m">R</span>&nbsp;: il est refusé. Avancez étape par étape, puis changez les valeurs.</p>
+<p>On note <span class="m">A</span> l'événement «&nbsp;le dossier vient de l'agence du centre&nbsp;» et <span class="m">R</span> l'événement «&nbsp;le dossier est refusé&nbsp;». Avancez étape par étape, puis changez les valeurs.</p>
 <div class="scene">
-<div class="puces" id="p-niv" role="group"><button type="button" data-k="0">1. L'agence</button><button type="button" data-k="1">2. Le refus, sachant l'agence</button><button type="button" data-k="2">3. Multiplier</button><button type="button" data-k="3">4. Additionner</button></div>
+<div class="puces" id="p-niv" role="group"><button type="button" data-k="0">1. L'agence</button><button type="button" data-k="1">2. Le refus dans chaque agence</button><button type="button" data-k="2">3. Multiplier</button><button type="button" data-k="3">4. Additionner</button></div>
 <svg class="graphe" id="g-arbre" role="img" aria-label="Arbre de probabilités à deux niveaux"></svg>
 <div class="mesure" id="m-arbre" aria-live="polite"></div>
 <div class="curseur"><label for="r-p"><span class="m">\P(A)</span></label><input id="r-p" type="range" min="0.1" max="0.9" step="0.05" value="0.8"><b id="v-r-p"></b></div>
@@ -460,7 +460,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="encadre cle">
 <p><strong>Formule des probabilités totales</strong>&nbsp;:</p>
 <div class="md">\begin{aligned}\P(R)={}&amp;\P(A)\,\P(R\mid A)\\&amp;+\P(\overline{A})\,\P(R\mid\overline{A})\end{aligned}</div>
-<p>Avec trois groupes ou plus&nbsp;: un terme par groupe. C'est une moyenne des taux, <strong>pondérée</strong> par la taille des groupes.</p>
+<p>S'il y a trois groupes ou plus, on ajoute une multiplication pour chaque groupe. Le résultat est une moyenne <strong>pondérée</strong> des taux&nbsp;: les grands groupes comptent plus que les petits.</p>
 </div>
 </section>
 
@@ -469,28 +469,28 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>Quatre règles pour l'arbre</h2>
 <div class="encadre">
 <ol>
-<li>Premières branches&nbsp;: les groupes. Secondes branches&nbsp;: les probabilités <strong>conditionnelles</strong> («&nbsp;5&nbsp;% <strong>des</strong> dossiers du centre&nbsp;»).</li>
-<li>Les branches qui partent d'un même point ont pour somme 1.</li>
+<li>Sur les premières branches, on écrit la part de chaque groupe. Sur les deuxièmes branches, on écrit les probabilités <strong>conditionnelles</strong> («&nbsp;5&nbsp;% <strong>des</strong> dossiers du centre&nbsp;»).</li>
+<li>Quand on additionne les branches qui partent du même point, on trouve toujours 1.</li>
 <li>Le long d'un chemin&nbsp;: on <strong>multiplie</strong>.</li>
-<li>Entre les chemins qui mènent à l'événement&nbsp;: on <strong>additionne</strong>.</li>
+<li>Si plusieurs chemins mènent à l'événement&nbsp;: on <strong>additionne</strong> leurs probabilités.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Une campagne d'appels (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une entreprise appelle ses clients. 30&nbsp;% sont des professionnels, dont 40&nbsp;% acceptent l'offre. Parmi les particuliers, 10&nbsp;% l'acceptent. On note <span class="m">P</span> «&nbsp;professionnel&nbsp;» et <span class="m">V</span> «&nbsp;accepte&nbsp;».</p>
+<p>Une entreprise appelle ses clients pour proposer une offre. 30&nbsp;% des clients sont des professionnels, les autres sont des particuliers. Parmi les professionnels, 40&nbsp;% acceptent l'offre. Parmi les particuliers, 10&nbsp;% acceptent l'offre. On note <span class="m">P</span> l'événement «&nbsp;le client est un professionnel&nbsp;» et <span class="m">V</span> l'événement «&nbsp;le client accepte l'offre&nbsp;».</p>
 <div class="qcm">
   <p class="question">Que vaut <span class="m">\P(V\mid\overline{P})</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 10&nbsp;% &lt;strong&gt;des&lt;/strong&gt; particuliers."><span>0,1</span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est $\P(\overline{P})\text{,}$ la part de particuliers."><span>0,7</span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est la probabilité qu&#x27;un particulier refuse."><span>0,9</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: 10&nbsp;% &lt;strong&gt;des&lt;/strong&gt; particuliers acceptent l&#x27;offre."><span>0,1</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est $\P(\overline{P})\text{,}$ la part des particuliers parmi les clients."><span>0,7</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la probabilité qu&#x27;un particulier refuse l&#x27;offre."><span>0,9</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Voici l'arbre complété.</p>
+<p>Voici l'arbre complet.</p>
 <svg class="graphe" id="g-ex1" role="img" aria-label="Arbre de l&#x27;exemple 1"></svg>
 </div>
 <div class="etape">
@@ -498,33 +498,33 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="md">\begin{aligned}\P(V)&amp;=0{,}3\times0{,}4+0{,}7\times0{,}1\\&amp;=0{,}12+0{,}07=0{,}19\end{aligned}</div>
 </div>
 <div class="etape">
-<p>19&nbsp;% des clients appelés acceptent l'offre. Ce résultat est bien compris entre 10&nbsp;% et 40&nbsp;%, et plus proche de 10&nbsp;% car les particuliers sont plus nombreux.</p>
+<p>19&nbsp;% des clients appelés acceptent l'offre. Ce résultat est bien entre 10&nbsp;% et 40&nbsp;%. Il est plus proche de 10&nbsp;%, car il y a plus de particuliers que de professionnels.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Trois entrepôts (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Trois entrepôts expédient 50&nbsp;%, 30&nbsp;% et 20&nbsp;% des colis. Leurs taux d'erreur sont de 2&nbsp;%, 4&nbsp;% et 5&nbsp;%.</p>
-<div class="saisie" data-reponse="0.012" data-ok="Exact&nbsp;: $0{,}3\times0{,}04=0{,}012\text{.}$" data-non="Multipliez le long du chemin." data-aide="$0{,}3\times0{,}04\text{.}$">
-  <p class="question">Probabilité qu'un colis vienne du deuxième entrepôt <strong>et</strong> comporte une erreur&nbsp;?</p>
+<p>Une entreprise a trois entrepôts. Le premier envoie 50&nbsp;% des colis, le deuxième 30&nbsp;% et le troisième 20&nbsp;%. Il y a une erreur dans 2&nbsp;% des colis du premier entrepôt, 4&nbsp;% des colis du deuxième et 5&nbsp;% des colis du troisième. On choisit un colis au hasard.</p>
+<div class="saisie" data-reponse="0.012" data-ok="Exact&nbsp;: $0{,}3\times0{,}04=0{,}012\text{.}$" data-non="Suivez le chemin «&nbsp;deuxième entrepôt, puis erreur&nbsp;» et multipliez les probabilités." data-aide="$0{,}3\times0{,}04\text{.}$">
+  <p class="question">Quelle est la probabilité que le colis vienne du deuxième entrepôt <strong>et</strong> qu'il y ait une erreur&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.032" data-ok="Exact&nbsp;: $0{,}01+0{,}012+0{,}01=0{,}032\text{,}$ soit 3,2&nbsp;%." data-non="Trois chemins à additionner." data-aide="$0{,}5\times0{,}02+0{,}3\times0{,}04+0{,}2\times0{,}05\text{.}$">
-  <p class="question">Probabilité qu'un colis comporte une erreur&nbsp;?</p>
+<div class="saisie" data-reponse="0.032" data-ok="Exact&nbsp;: $0{,}01+0{,}012+0{,}01=0{,}032\text{,}$ soit 3,2&nbsp;%." data-non="Il y a un chemin pour chaque entrepôt. Additionnez les probabilités des trois chemins." data-aide="$0{,}5\times0{,}02+0{,}3\times0{,}04+0{,}2\times0{,}05\text{.}$">
+  <p class="question">Quelle est la probabilité qu'il y ait une erreur dans le colis&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Si le premier entrepôt expédiait 100&nbsp;% des colis, le taux d'erreur serait de&nbsp;:</p>
+  <p class="question">Imaginez que le premier entrepôt envoie 100&nbsp;% des colis. Quel serait alors le pourcentage de colis avec une erreur&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: on retrouve son propre taux."><span>2&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="Ce taux dépend de la répartition entre les entrepôts."><span>3,2&nbsp;%</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: tous les colis viendraient du premier entrepôt, donc on retrouve son taux d&#x27;erreur."><span>2&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="3,2&nbsp;%, c&#x27;est le résultat avec les trois entrepôts. Ici, il y a un seul entrepôt."><span>3,2&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -539,24 +539,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · 60&nbsp;% des ventes en ligne&nbsp;; retours&nbsp;: 20&nbsp;% en ligne, 5&nbsp;% en magasin</div>
+  <div class="titre">Copie A · Une marque fait 60&nbsp;% de ses ventes en ligne, le reste en magasin. Les clients retournent 20&nbsp;% des achats en ligne et 5&nbsp;% des achats en magasin. Quel est le taux de retour total&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste.">Magasin&nbsp;: <span class="m">1-0{,}6=0{,}4</span></button>
-  <button type="button" class="ligne" data-r="Juste.">En ligne et retourné&nbsp;: <span class="m">0{,}6\times0{,}2=0{,}12</span></button>
-  <button type="button" class="ligne" data-faux="Il faut pondérer&nbsp;: $0{,}12+0{,}4\times0{,}05=0{,}14\text{.}$">Taux de retour&nbsp;: <span class="m">0{,}2+0{,}05=0{,}25</span></button>
+  <button type="button" class="ligne" data-r="Juste.">Achat en ligne et retourné&nbsp;: <span class="m">0{,}6\times0{,}2=0{,}12</span></button>
+  <button type="button" class="ligne" data-faux="Il faut multiplier chaque taux par la part du groupe&nbsp;: $0{,}12+0{,}4\times0{,}05=0{,}14\text{.}$">Taux de retour&nbsp;: <span class="m">0{,}2+0{,}05=0{,}25</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · 25&nbsp;% de nouveaux clients, dont 8&nbsp;% d'impayés&nbsp;; 2&nbsp;% d'impayés chez les anciens</div>
-  <button type="button" class="ligne" data-faux="Sur une branche, on écrit la probabilité conditionnelle&nbsp;: 0,08. Le produit $0{,}25\times0{,}08=0{,}02$ se calcule au bout du chemin.">Branche «&nbsp;impayé&nbsp;» après «&nbsp;nouveau&nbsp;»&nbsp;: 0,02</button>
+  <div class="titre">Copie B · Une entreprise a 25&nbsp;% de nouveaux clients. Parmi eux, 8&nbsp;% ne paient pas leur facture (impayé). Parmi les anciens clients, 2&nbsp;% ne paient pas. On remplit l'arbre.</div>
+  <button type="button" class="ligne" data-faux="Sur cette branche, on écrit la probabilité conditionnelle&nbsp;: 0,08. Le produit $0{,}25\times0{,}08=0{,}02$ s&#x27;écrit au bout du chemin, pas sur la branche.">Branche «&nbsp;impayé&nbsp;» après «&nbsp;nouveau&nbsp;»&nbsp;: 0,02</button>
   <button type="button" class="ligne" data-r="Juste.">Branche «&nbsp;ancien&nbsp;»&nbsp;: 0,75</button>
   <button type="button" class="ligne" data-r="Juste.">Branche «&nbsp;impayé&nbsp;» après «&nbsp;ancien&nbsp;»&nbsp;: 0,02</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Mêmes données</div>
+  <div class="titre">Copie C · Avec les mêmes données, quelle est la probabilité d'un impayé&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste.">Nouveau et impayé&nbsp;: <span class="m">0{,}25\times0{,}08=0{,}02</span></button>
   <button type="button" class="ligne" data-r="Juste.">Ancien et impayé&nbsp;: <span class="m">0{,}75\times0{,}02=0{,}015</span></button>
-  <button type="button" class="ligne" data-faux="Entre deux chemins, on additionne&nbsp;: $0{,}035\text{.}$">Impayé&nbsp;: <span class="m">0{,}02\times0{,}015=0{,}0003</span></button>
+  <button type="button" class="ligne" data-faux="Deux chemins mènent à un impayé, donc on additionne. On trouve $0{,}035\text{.}$">Impayé&nbsp;: <span class="m">0{,}02\times0{,}015=0{,}0003</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -565,7 +565,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="11 à 16 (premières questions)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Deux ou trois groupes, un taux par groupe&nbsp;: dessinez l'arbre au brouillon.</p>
+<p>Il y a deux ou trois groupes, avec un taux pour chaque groupe. Dessinez l'arbre au brouillon.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -574,10 +574,10 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Premières branches&nbsp;: les groupes. Secondes branches&nbsp;: des probabilités conditionnelles.</li>
-<li>Somme des branches issues d'un même point&nbsp;: 1.</li>
-<li>Le long d'un chemin, on multiplie&nbsp;; entre les chemins, on additionne.</li>
-<li>Le résultat est toujours compris entre le plus petit et le plus grand des taux.</li>
+<li>Sur les premières branches, on écrit la part de chaque groupe. Sur les deuxièmes branches, on écrit des probabilités conditionnelles.</li>
+<li>La somme des branches qui partent du même point est égale à 1.</li>
+<li>Le long d'un chemin, on multiplie. Si plusieurs chemins mènent à l'événement, on additionne.</li>
+<li>Le résultat est toujours entre le plus petit taux et le plus grand taux.</li>
 </ol>
 </div>
 <div class="suite">
@@ -718,7 +718,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -787,7 +787,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -872,7 +872,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1025,7 +1025,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1070,12 +1070,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1444,9 +1444,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1577,10 +1577,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1963,8 +1963,8 @@ const PAGE = "pr2n5";
     const [p, a, b] = rs.map(r => +r.value); rs.forEach(r => { $("#v-" + r.id).textContent = fr(+r.value); });
     arbreP($("#g-arbre"), {causes: [{nom: "A", p, q: a}, {nom: "!A", p: 1 - p, q: b}], effet: "R", niveau: Math.min(niv + 1, 3), fort: (i, j) => niv === 3 && j === 0});
     $$("#p-niv button").forEach((x, i) => x.classList.toggle("choisi", i === niv));
-    $("#m-arbre").innerHTML = avecMaths([`Les groupes d'abord : $\\P(A)=${p4(p)}$, donc $\\P(\\overline{A})=1-${p4(p)}=${p4(1 - p)}$.`, `Le taux de refus de chaque agence se place sur la seconde branche : $\\P(R\\mid A)=${p4(a)}$ et $\\P(R\\mid\\overline{A})=${p4(b)}$. À chaque fois, l'autre branche complète à 1.`,
-      `Au bout de chaque chemin, le produit : $\\P(A\\cap R)=${p4(p)}\\times${p4(a)}=${p4(p * a)}$. Les quatre produits ont pour somme 1.`, `Deux chemins mènent à $R$ : $\\P(R)=${p4(p * a)}+${p4((1 - p) * b)}=${p4(p * a + (1 - p) * b)}$.`][niv]);
+    $("#m-arbre").innerHTML = avecMaths([`On commence par les groupes : $\\P(A)=${p4(p)}$, donc $\\P(\\overline{A})=1-${p4(p)}=${p4(1 - p)}$.`, `On écrit le taux de refus de chaque agence sur les deuxièmes branches : $\\P(R\\mid A)=${p4(a)}$ et $\\P(R\\mid\\overline{A})=${p4(b)}$. Pour trouver l'autre branche, on calcule 1 moins ce taux.`,
+      `Au bout de chaque chemin, on écrit le produit : $\\P(A\\cap R)=${p4(p)}\\times${p4(a)}=${p4(p * a)}$. Si on additionne les quatre produits, on trouve 1.`, `Deux chemins mènent à $R$ : $\\P(R)=${p4(p * a)}+${p4((1 - p) * b)}=${p4(p * a + (1 - p) * b)}$.`][niv]);
   }
   $$("#p-niv button").forEach((x, i) => x.addEventListener("click", () => { niv = i; dessiner(); })); rs.forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
 })();
@@ -1972,7 +1972,7 @@ const ex1 = () => arbreP($("#g-ex1"), {causes: [{nom: "P", p: .3, q: .4}, {nom: 
 $("#g-ex1").closest(".etapes").addEventListener("click", () => setTimeout(ex1, 0)); redessiner(ex1);
 
 /* ================= Générateur ================= */
-const CTX = [["usines", "produit", "sont défectueux", "les produits", "de produits défectueux"], ["entrepôts", "colis", "arrivent en retard", "les colis", "de colis en retard"], ["agences", "dossier", "sont refusés", "les dossiers", "de dossiers refusés"], ["magasins", "vente", "sont suivies d'un retour", "les ventes", "de ventes suivies d'un retour"]];
+const CTX = [["usines", "de l'usine", "sont défectueux", "produits", "de produits défectueux", "un produit", "le produit est défectueux"], ["entrepôts", "de l'entrepôt", "arrivent en retard", "colis", "de colis en retard", "un colis", "le colis arrive en retard"], ["agences", "de l'agence", "sont refusés", "dossiers", "de dossiers refusés", "un dossier", "le dossier est refusé"], ["magasins", "du magasin", "sont annulées", "ventes", "de ventes annulées", "une vente", "la vente est annulée"]];
 const NOMC = ["A", "B", "C"];
 function causes(n) {
   const P = n === 2 ? (x => [x, 1 - x])(alea(5, 15) / 20) : choisir([[.5, .3, .2], [.4, .35, .25], [.6, .25, .15], [.45, .3, .25], [.5, .4, .1]]);
@@ -1980,30 +1980,30 @@ function causes(n) {
   return P.map((p, i) => ({nom: NOMC[i], p: rond(p), q: q[i]}));
 }
 const listeP = L => L.length === 2 ? L.join(" et ") : L.slice(0, -1).join(", ") + " et " + L[L.length - 1];
-const enonceC = (K, S) => `${K.length === 2 ? "Deux" : "Trois"} ${S[0]}, ${listeP(K.map(c => c.nom))}, traitent respectivement ${listeP(K.map(c => fr(c.p * 100) + " %"))} de l'activité. ${S[3][0].toUpperCase() + S[3].slice(1)} qui en viennent ${S[2]} dans ${listeP(K.map(c => fr(c.q * 100) + " %"))} des cas.`;
+const enonceC = (K, S) => `Une entreprise a ${K.length === 2 ? "deux" : "trois"} ${S[0]} : ${listeP(K.map(c => c.nom))}. ${listeP(K.map((c, i) => fr(c.p * 100) + " % " + (i ? "" : "des " + S[3] + " viennent ") + S[1] + " " + c.nom))}. ${K.map(c => "Parmi les " + S[3] + " " + S[1] + " " + c.nom + ", " + fr(c.q * 100) + " % " + S[2] + ".").join(" ")}`;
 const totC = K => rond(K.reduce((s, c) => s + c.p * c.q, 0), 9);
 const simuC = K => K.reduce((s, c) => s + Math.round(c.p * 1e4) * Math.round(c.q * 100), 0) / 1e6; // effectifs sur un million
 function tirerArbre() {
   const n = alea(2, 3), K = causes(n), S = choisir(CTX), T = totC(K), k = alea(0, n - 1), c = K[k], prod = K.map(x => `${p4(x.p)}\\times${p4(x.q)}`);
-  return { consigne: enonceC(K, S) + `<br>On note $D$ l'événement « ${S[2]} ». Calculez $\\P(D)$.`, empile: true, depart: "\\P(D)=\\ ?", brut: {val: T, calc: simuC(K)},
-    etapes: [pas(`que vaut $\\P(D\\mid ${c.nom})$ ?`, [`$${p4(c.q)}$`, `Oui : c'est le taux propre à $${c.nom}$, à placer sur la seconde branche.`], `Le taux <strong>parmi</strong> ce qui vient de $${c.nom}$.`, [[`$${p4(c.p)}$`, `C'est $\\P(${c.nom})$, la part de $${c.nom}$ dans l'activité.`], [`$${p4(c.p * c.q)}$`, `C'est $\\P(${c.nom}\\cap D)$, le produit au bout du chemin.`]], `\\P(D\\mid ${c.nom})=${p4(c.q)}`, "\\text{Seconde branche}"),
-      pas(`et $\\P(${c.nom}\\cap D)$ ?`, [`$${p4(c.p)}\\times${p4(c.q)}=${p4(c.p * c.q, 6)}$`, "Oui : on multiplie le long du chemin."], "Un chemin : un produit.", [[`$${p4(c.p)}+${p4(c.q)}=${p4(c.p + c.q)}$`, "Le long d'un chemin, on multiplie."], [`$${p4(c.q)}$`, "Il faut tenir compte de la part de ce groupe."]], `\\P(${c.nom}\\cap D)=${p4(c.p * c.q, 6)}`, "\\text{Un chemin}"),
-      pas("comment obtenir $\\P(D)$ ?", [`en additionnant les ${n} chemins qui mènent à $D$`, "Oui : probabilités totales."], "Combien de chemins mènent à $D$ ?", [["en additionnant les taux des groupes", "Chaque taux doit être pondéré par la taille du groupe."], ["en multipliant les chemins entre eux", "Entre les chemins, on additionne."]], n === 2 ? `\\P(D)=${prod.join("+")}` : `\\begin{aligned}\\P(D)={}&${prod[0]}+${prod[1]}\\\\&+${prod[2]}\\end{aligned}`, "\\text{Additionner les chemins}")],
-    question: "Que vaut $\\P(D)$ ? (valeur exacte)", inconnue: "\\P(D)", reponse: T, retourFaux: v => egaux(v, K.reduce((s, x) => s + x.q, 0) / n) ? "C'est la moyenne simple des taux : les groupes n'ont pas la même taille." : "Reprenez la somme des chemins.", aideFinale: `$${K.map(x => p4(x.p * x.q, 6)).join("+")}$.`, verif: `Soit ${fr(T * 100)} %, entre le plus petit et le plus grand des taux.` };
+  return { consigne: enonceC(K, S) + `<br>On choisit ${S[5]} au hasard. On note $D$ l'événement « ${S[6]} ». Calculez $\\P(D)$.`, empile: true, depart: "\\P(D)=\\ ?", brut: {val: T, calc: simuC(K)},
+    etapes: [pas(`que vaut $\\P(D\\mid ${c.nom})$ ?`, [`$${p4(c.q)}$`, `Oui : c'est le taux pour $${c.nom}$. On l'écrit sur la deuxième branche.`], `Cherchez le taux <strong>parmi</strong> les ${S[3]} qui viennent de $${c.nom}$.`, [[`$${p4(c.p)}$`, `C'est $\\P(${c.nom})$, la part des ${S[3]} qui viennent de $${c.nom}$.`], [`$${p4(c.p * c.q)}$`, `C'est $\\P(${c.nom}\\cap D)$, le produit au bout du chemin.`]], `\\P(D\\mid ${c.nom})=${p4(c.q)}`, "\\text{Seconde branche}"),
+      pas(`que vaut $\\P(${c.nom}\\cap D)$ ?`, [`$${p4(c.p)}\\times${p4(c.q)}=${p4(c.p * c.q, 6)}$`, "Oui : on multiplie le long du chemin."], "C'est la probabilité d'un seul chemin de l'arbre : quel calcul fait-on le long d'un chemin ?", [[`$${p4(c.p)}+${p4(c.q)}=${p4(c.p + c.q)}$`, "Le long d'un chemin, on multiplie, on n'additionne pas."], [`$${p4(c.q)}$`, "Il faut aussi multiplier par la part de ce groupe."]], `\\P(${c.nom}\\cap D)=${p4(c.p * c.q, 6)}`, "\\text{Un chemin}"),
+      pas("comment calculer $\\P(D)$ ?", [`en additionnant les ${n} chemins qui mènent à $D$`, "Oui : c'est la formule des probabilités totales."], "Combien de chemins mènent à $D$ ?", [["en additionnant les taux des groupes", "Il faut d'abord multiplier chaque taux par la part du groupe."], ["en multipliant les chemins entre eux", "Le long d'un chemin, on multiplie. Mais entre plusieurs chemins, on additionne."]], n === 2 ? `\\P(D)=${prod.join("+")}` : `\\begin{aligned}\\P(D)={}&${prod[0]}+${prod[1]}\\\\&+${prod[2]}\\end{aligned}`, "\\text{Additionner les chemins}")],
+    question: "Que vaut $\\P(D)$ ? (Donnez la valeur exacte, sans arrondir.)", inconnue: "\\P(D)", reponse: T, retourFaux: v => egaux(v, K.reduce((s, x) => s + x.q, 0) / n) ? "Vous avez calculé la moyenne simple des taux. Mais les groupes n'ont pas la même taille." : "Il y a une erreur : additionnez les probabilités de tous les chemins.", aideFinale: `$${K.map(x => p4(x.p * x.q, 6)).join("+")}$.`, verif: `Cela fait ${fr(T * 100)} %. Ce résultat est bien entre le plus petit et le plus grand des taux.` };
 }
 guide(tirerArbre, "les exercices 11 à 16 (premières questions) de la feuille 2");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const K = causes(2), S = choisir(CTX), T = totC(K); return qNum({enonce: enonceC(K, S) + ` Quelle est la proportion totale ${S[4]} ?`, juste: T, calcul: simuC(K), faux: [[(K[0].q + K[1].q) / 2, "La moyenne simple oublie la taille des groupes."], [K[0].q + K[1].q, "Les taux portent sur des groupes différents."], [K[0].p * K[0].q, "Il manque le second chemin."]], corr: `<p>$${K.map(c => `${p4(c.p)}\\times${p4(c.q)}`).join("+")}=${p4(T)}$.</p>`}); },
+  () => { const K = causes(2), S = choisir(CTX), T = totC(K); return qNum({enonce: enonceC(K, S) + ` Quelle est la proportion totale ${S[4]} ?`, juste: T, calcul: simuC(K), faux: [[(K[0].q + K[1].q) / 2, "C'est la moyenne simple. Mais les deux groupes n'ont pas la même taille."], [K[0].q + K[1].q, "On ne peut pas additionner les taux de deux groupes différents."], [K[0].p * K[0].q, "Il faut ajouter le deuxième chemin."]], corr: `<p>$${K.map(c => `${p4(c.p)}\\times${p4(c.q)}`).join("+")}=${p4(T)}$.</p>`}); },
   () => { let K, T; do { K = causes(3); T = totC(K); } while (Math.abs(T - (K[0].q + K[1].q + K[2].q) / 3) < .01); // sinon la moyenne simple donne presque la bonne réponse
-    return qNum({d: 5, enonce: `$\\P(A)=${p4(K[0].p)}$, $\\P(B)=${p4(K[1].p)}$, $\\P(C)=${p4(K[2].p)}$ (partition) ; $\\P(D\\mid A)=${p4(K[0].q)}$, $\\P(D\\mid B)=${p4(K[1].q)}$, $\\P(D\\mid C)=${p4(K[2].q)}$. Que vaut $\\P(D)$ ?`, juste: T, calcul: simuC(K), faux: [[K.reduce((s, c) => s + c.q, 0), "Il faut pondérer chaque taux."], [rond(K.reduce((s, c) => s + c.q, 0) / 3, 5), "La moyenne simple oublie la taille des groupes."], [K[0].p * K[0].q + K[1].p * K[1].q, "Il manque un chemin."]], corr: `<p>$${K.map(c => p4(c.p * c.q, 6)).join("+")}=${p4(T, 6)}$.</p>`}); },
-  () => { const p = choisir([.2, .3, .6]), q = choisir([.05, .15, .4]); return qNum({enonce: `$\\P(A)=${p4(p)}$ et $\\P(D\\mid A)=${p4(q)}$. Que vaut $\\P(A\\cap\\overline{D})$ ?`, juste: p * (1 - q), calcul: p - p * q, faux: [[p * q, "C'est $\\P(A\\cap D)$."], [1 - q, "C'est $\\P(\\overline{D}\\mid A)$, sur la branche."], [1 - p * q, "C'est le contraire de $A\\cap D$, pas ce chemin."]], corr: `<p>$${p4(p)}\\times${p4(1 - q)}=${p4(p * (1 - q))}$.</p>`}); },
-  () => { const q = choisir([.05, .12, .3]); return qNum({enonce: `Sur un arbre, la branche de $A$ vers $D$ porte $${p4(q)}$. Que porte la branche de $A$ vers $\\overline{D}$ ?`, juste: 1 - q, calcul: 1 - q, faux: [[q, "Les deux branches issues de $A$ ont pour somme 1."], [1 - q / 2, "Les deux branches issues de $A$ ont pour somme 1."], [0, "Un dossier de $A$ peut ne pas être dans $D$."]], corr: `<p>$1-${p4(q)}=${p4(1 - q)}$.</p>`}); },
-  () => { const a = alea(2, 6), b = alea(10, 18); return qTexte(`Deux ateliers ont des taux de défaut de ${a} % et ${b} %. Le taux global peut-il être de ${b + alea(2, 5)} % ?`, `non, il est forcément entre ${a} % et ${b} %`, [["oui, si le second atelier produit beaucoup plus", `Au maximum, on atteint ${b} %.`], ["oui, si les deux taux s'additionnent", "On ne peut pas additionner des taux de groupes différents."], ["non, il est toujours égal à la moyenne des deux", "Ce n'est vrai que si les ateliers produisent autant."]], "<p>C'est une moyenne pondérée des deux taux.</p>"); },
-  () => { const x = alea(10, 30); return qTexte(`« ${x} % des clients de l'agence $A$ sont mécontents ($M$). » Où placer ${fr(x / 100)} sur l'arbre ?`, "sur la branche qui va de $A$ vers $M$", [["sur la branche qui mène à $A$", "Cette branche porte la part de l'agence $A$."], ["au bout du chemin $A$ puis $M$", "Au bout du chemin, on trouve le produit $\\P(A\\cap M)$."], ["sur la branche qui va de $\\overline{A}$ vers $M$", "Elle concerne les clients des autres agences."]], `<p>$\\P(M\\mid A)=${p4(x / 100)}$ : seconde branche, après $A$.</p>`); },
-  () => { const p = choisir([.25, .4, .6]), a = choisir([.1, .2]), b = choisir([.3, .5]); return qNum({enonce: `$\\P(A)=${p4(p)}$, $\\P(D\\mid A)=${p4(a)}$ et $\\P(D\\mid\\overline{A})=${p4(b)}$. Que vaut $\\P(\\overline{D})$ ?`, juste: 1 - (p * a + (1 - p) * b), calcul: p * (1 - a) + (1 - p) * (1 - b), faux: [[p * a + (1 - p) * b, "C'est $\\P(D)$."], [(1 - a) * (1 - b), "Ces deux branches ne se suivent pas."], [1 - a - b, "Il faut pondérer chaque taux."]], corr: `<p>$${p4(p)}\\times${p4(1 - a)}+${p4(1 - p)}\\times${p4(1 - b)}=${p4(1 - (p * a + (1 - p) * b))}$.</p>`}); },
-  () => { const a = choisir([.02, .04]), b = choisir([.08, .1]), p = choisir([.25, .5, .75]), T = rond(p * a + (1 - p) * b, 6); return qNum({enonce: `Le taux d'erreur est de $${p4(a)}$ au service $A$ et de $${p4(b)}$ au service $B$. Le taux global est de $${p4(T)}$. Quelle part des dossiers passe par $A$ ?`, juste: p, calcul: (b - T) / (b - a), faux: [[1 - p, "C'est la part de $B$."], [rond(T / (a + b), 2), "Posez $x$ la part de $A$, et $1-x$ celle de $B$."], [rond(a / (a + b), 2), "Le taux global doit servir dans le calcul."]], corr: `<p>$${p4(a)}x+${p4(b)}(1-x)=${p4(T)}$, donc $x=${p4(p)}$.</p>`}); },
+    return qNum({d: 5, enonce: `$\\P(A)=${p4(K[0].p)}$, $\\P(B)=${p4(K[1].p)}$, $\\P(C)=${p4(K[2].p)}$ : chaque élément est dans un seul de ces trois groupes (c'est une partition). On sait aussi que $\\P(D\\mid A)=${p4(K[0].q)}$, $\\P(D\\mid B)=${p4(K[1].q)}$, $\\P(D\\mid C)=${p4(K[2].q)}$. Que vaut $\\P(D)$ ?`, juste: T, calcul: simuC(K), faux: [[K.reduce((s, c) => s + c.q, 0), "Il faut multiplier chaque taux par la part du groupe avant d'additionner."], [rond(K.reduce((s, c) => s + c.q, 0) / 3, 5), "C'est la moyenne simple. Mais les groupes n'ont pas la même taille."], [K[0].p * K[0].q + K[1].p * K[1].q, "Il faut aussi ajouter le chemin qui passe par $C$."]], corr: `<p>$${K.map(c => p4(c.p * c.q, 6)).join("+")}=${p4(T, 6)}$.</p>`}); },
+  () => { const p = choisir([.2, .3, .6]), q = choisir([.05, .15, .4]); return qNum({enonce: `$\\P(A)=${p4(p)}$ et $\\P(D\\mid A)=${p4(q)}$. Que vaut $\\P(A\\cap\\overline{D})$ ?`, juste: p * (1 - q), calcul: p - p * q, faux: [[p * q, "C'est $\\P(A\\cap D)$."], [1 - q, "C'est $\\P(\\overline{D}\\mid A)$, le nombre écrit sur la deuxième branche. Il faut encore multiplier par $\\P(A)$."], [1 - p * q, "C'est la probabilité du contraire de $A\\cap D$. On cherche un seul chemin : $A$ puis $\\overline{D}$."]], corr: `<p>$${p4(p)}\\times${p4(1 - q)}=${p4(p * (1 - q))}$.</p>`}); },
+  () => { const q = choisir([.05, .12, .3]); return qNum({enonce: `Sur un arbre, on a écrit $${p4(q)}$ sur la branche qui va de $A$ vers $D$. Que faut-il écrire sur la branche qui va de $A$ vers $\\overline{D}$ ?`, juste: 1 - q, calcul: 1 - q, faux: [[q, "La somme des deux branches qui partent de $A$ doit être égale à 1."], [1 - q / 2, "La somme des deux branches qui partent de $A$ doit être égale à 1."], [0, "Si on est dans $A$, on n'est pas toujours dans $D$. La probabilité n'est pas égale à 0."]], corr: `<p>$1-${p4(q)}=${p4(1 - q)}$.</p>`}); },
+  () => { const a = alea(2, 6), b = alea(10, 18); return qTexte(`Une usine a deux ateliers. Dans le premier, ${a} % des produits ont un défaut. Dans le deuxième, ${b} % des produits ont un défaut. Pour toute l'usine, est-ce possible d'avoir ${b + alea(2, 5)} % de produits avec un défaut ?`, `non, c'est forcément entre ${a} % et ${b} %`, [["oui, si le deuxième atelier fabrique beaucoup plus de produits", `Même dans ce cas, on ne peut pas avoir plus de ${b} %.`], ["oui, si les deux taux s'additionnent", "On ne peut pas additionner des taux de groupes différents."], ["non, c'est toujours la moyenne des deux pourcentages", "C'est vrai seulement si les deux ateliers fabriquent le même nombre de produits."]], "<p>Le taux de l'usine est une moyenne pondérée des deux taux. Il est donc toujours entre les deux.</p>"); },
+  () => { const x = alea(10, 30); return qTexte(`« ${x} % des clients de l'agence $A$ sont mécontents ($M$). » Où faut-il écrire ${fr(x / 100)} sur l'arbre ?`, "sur la branche qui va de $A$ vers $M$", [["sur la branche qui mène à $A$", "Sur cette branche, on écrit la part des clients de l'agence $A$."], ["au bout du chemin $A$ puis $M$", "Au bout du chemin, on écrit le produit $\\P(A\\cap M)$."], ["sur la branche qui va de $\\overline{A}$ vers $M$", "Cette branche concerne les clients des autres agences."]], `<p>$\\P(M\\mid A)=${p4(x / 100)}$ : on l'écrit sur la deuxième branche, après $A$.</p>`); },
+  () => { const p = choisir([.25, .4, .6]), a = choisir([.1, .2]), b = choisir([.3, .5]); return qNum({enonce: `$\\P(A)=${p4(p)}$, $\\P(D\\mid A)=${p4(a)}$ et $\\P(D\\mid\\overline{A})=${p4(b)}$. Que vaut $\\P(\\overline{D})$ ?`, juste: 1 - (p * a + (1 - p) * b), calcul: p * (1 - a) + (1 - p) * (1 - b), faux: [[p * a + (1 - p) * b, "C'est $\\P(D)$."], [(1 - a) * (1 - b), "On ne peut pas multiplier ces deux nombres : ils ne sont pas sur le même chemin."], [1 - a - b, "Il faut multiplier chaque taux par la part du groupe."]], corr: `<p>$${p4(p)}\\times${p4(1 - a)}+${p4(1 - p)}\\times${p4(1 - b)}=${p4(1 - (p * a + (1 - p) * b))}$.</p>`}); },
+  () => { const a = choisir([.02, .04]), b = choisir([.08, .1]), p = choisir([.25, .5, .75]), T = rond(p * a + (1 - p) * b, 6); return qNum({enonce: `Une entreprise a deux services, $A$ et $B$. Le taux d'erreur est $${p4(a)}$ pour les dossiers du service $A$ et $${p4(b)}$ pour ceux du service $B$. Pour tous les dossiers ensemble, le taux d'erreur est $${p4(T)}$. Quelle est la part des dossiers du service $A$ ?`, juste: p, calcul: (b - T) / (b - a), faux: [[1 - p, "C'est la part des dossiers du service $B$."], [rond(T / (a + b), 2), "On note $x$ la part de $A$. La part de $B$ est $1-x$. Écrivez une équation avec le taux total."], [rond(a / (a + b), 2), "Il faut aussi utiliser le taux d'erreur de tous les dossiers."]], corr: `<p>On note $x$ la part de $A$ : $${p4(a)}x+${p4(b)}(1-x)=${p4(T)}$, donc $x=${p4(p)}$.</p>`}); },
 ]);
 demarrerP();
 </script>

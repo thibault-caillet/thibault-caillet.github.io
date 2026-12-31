@@ -427,18 +427,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 7 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>La loi géométrique&nbsp;: attendre le premier succès</h1>
-  <p class="chapeau">On recommence jusqu'à réussir&nbsp;: appeler des clients jusqu'à la première vente, tester des pièces jusqu'au premier défaut. La question devient&nbsp;: à quel essai&nbsp;?</p>
+  <p class="chapeau">On fait des essais et on s'arrête au premier succès. Par exemple, un vendeur appelle des clients jusqu'à sa première vente. On se demande combien d'essais il faut faire.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Le premier abonné</h2>
-<p>Un visiteur sur 10 s'abonne à une lettre d'information, indépendamment des autres.</p>
+<p>Sur un site, un visiteur sur 10 s'abonne à la newsletter. Les visiteurs sont indépendants.</p>
 <div class="qcm">
   <p class="question">Quelle est la probabilité d'avoir au moins un abonné parmi les 10 premiers visiteurs&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="«&nbsp;Un sur 10&nbsp;» est une moyenne&nbsp;: dix visiteurs peuvent tous refuser."><span>100&nbsp;%</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $1-0{,}9^{10}\approx0{,}6513\text{.}$ Dans plus d&#x27;un cas sur trois, il faut attendre plus de 10 visiteurs."><span>Environ 65&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="«&nbsp;Un sur 10&nbsp;» est une moyenne. Il est possible que les 10 premiers visiteurs ne s&#x27;abonnent pas."><span>100&nbsp;%</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $1-0{,}9^{10}\approx0{,}6513\text{.}$ Il y a donc environ 35&nbsp;% de chances que personne ne s&#x27;abonne parmi les 10 premiers."><span>Environ 65&nbsp;%</span></button>
     <button type="button" data-v="non" data-r="C&#x27;est la probabilité pour un seul visiteur."><span>10&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="17">
 <div class="num">2 · L'idée</div>
-<h2>Échec, échec, succès</h2>
-<p>Lancez des séries d'essais jusqu'au premier succès. Le graphique donne la probabilité de chaque rang&nbsp;; en jaune, les rangs jusqu'à <span class="m">n\text{.}</span></p>
+<h2>On s'arrête au premier succès</h2>
+<p>Touchez le bouton&nbsp;: la page fait des essais jusqu'au premier succès (S). E veut dire échec. Le <strong>rang</strong> du premier succès est le numéro de cet essai. Le graphique montre la probabilité de chaque rang. En jaune, on voit les rangs de 1 à <span class="m">n\text{.}</span></p>
 <div class="scene">
 <div class="cases" id="essais" style="min-height:62px"></div><div class="boutons"><button type="button" class="principal" id="b-essai">Nouvelle série</button></div>
 <svg class="graphe" id="g-geo" role="img" aria-label="Loi géométrique"></svg>
@@ -457,106 +457,106 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-n"><span class="m">n</span></label><input id="r-n" type="range" min="1" max="12" step="1" value="3"><b id="v-r-n"></b></div>
 </div>
 <div class="encadre cle">
-<p><span class="m">X\sim\mathcal{G}(p)</span>&nbsp;: rang du <strong>premier</strong> succès, dans une suite d'épreuves identiques et indépendantes. <span class="m">X</span> prend les valeurs 1, 2, 3…</p>
+<p><span class="m">X\sim\mathcal{G}(p)</span>&nbsp;: on répète des épreuves (des essais) identiques et indépendantes. <span class="m">X</span> est le rang du <strong>premier</strong> succès. <span class="m">X</span> peut être égal à 1, 2, 3… <span class="m">p</span> est la probabilité de succès à chaque essai.</p>
 <div class="md">\P(X=k)=(1-p)^{k-1}\,p</div>
 <div class="md">\P(X&gt;n)=(1-p)^n</div>
 <div class="md">\E(X)=\frac{1}{p}\qquad\Var(X)=\frac{1-p}{p^2}</div>
 </div>
 <div class="encadre">
-<p><strong>Sans mémoire</strong>&nbsp;: après <span class="m">m</span> échecs, tout recommence comme au début.</p>
+<p><strong>Sans mémoire</strong>&nbsp;: si on a déjà eu <span class="m">m</span> échecs, cela ne change rien pour la suite. C'est comme si on recommençait au début.</p>
 <div class="md">\begin{gathered}\P(X&gt;m+n\mid X&gt;m)\\=\P(X&gt;n)\end{gathered}</div>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="17 et 25 (question 1)">
 <div class="num">3 · La méthode</div>
-<h2>Penser aux échecs</h2>
+<h2>Compter les échecs</h2>
 <div class="encadre">
 <ol>
-<li>Reconnaître&nbsp;: on répète <strong>jusqu'au</strong> premier succès.</li>
-<li>«&nbsp;Au <span class="m">k</span>-ième essai&nbsp;»&nbsp;: <span class="m">k-1</span> échecs, puis un succès.</li>
-<li>«&nbsp;Plus de <span class="m">n</span> essais&nbsp;»&nbsp;: <span class="m">n</span> échecs, soit <span class="m">(1-p)^n\text{.}</span></li>
-<li>«&nbsp;Au plus <span class="m">n</span> essais&nbsp;»&nbsp;: <span class="m">1-(1-p)^n\text{.}</span></li>
+<li>Reconnaître la loi&nbsp;: on fait des essais <strong>jusqu'au</strong> premier succès.</li>
+<li>Pour «&nbsp;premier succès à l'essai numéro <span class="m">k</span>&nbsp;», il faut <span class="m">k-1</span> échecs, puis un succès.</li>
+<li>Pour «&nbsp;plus de <span class="m">n</span> essais&nbsp;», il faut <span class="m">n</span> échecs au début. La probabilité est <span class="m">(1-p)^n\text{.}</span></li>
+<li>Pour «&nbsp;au plus <span class="m">n</span> essais&nbsp;», on prend le contraire&nbsp;: <span class="m">1-(1-p)^n\text{.}</span></li>
 </ol>
 </div>
-<h3>Exemple 1 · Tester des candidats (guidé)</h3>
+<h3>Exemple 1 · Trouver un bon candidat (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un recruteur reçoit des candidats l'un après l'autre. Chacun convient avec la probabilité 0,3, indépendamment des autres. <span class="m">X</span> est le rang du premier candidat qui convient.</p>
+<p>Un recruteur reçoit des candidats l'un après l'autre. Il s'arrête quand il trouve un bon candidat. Chaque candidat est bon avec la probabilité 0,3. Les candidats sont indépendants. <span class="m">X</span> est le rang du premier bon candidat.</p>
 <div class="qcm">
   <p class="question">Que vaut <span class="m">\P(X=3)</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: deux échecs, puis un succès."><span><span class="m">0{,}7^2\times0{,}3=0{,}147</span></span></button>
-    <button type="button" data-v="non" data-r="L&#x27;ordre est imposé&nbsp;: le succès vient en dernier. Il n&#x27;y a qu&#x27;une seule liste."><span><span class="m">3\times0{,}7^2\times0{,}3=0{,}441</span></span></button>
-    <button type="button" data-v="non" data-r="Avant le troisième essai, il n&#x27;y a que deux échecs."><span><span class="m">0{,}7^3\times0{,}3=0{,}1029</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: les deux premiers candidats sont refusés, puis le troisième est bon."><span><span class="m">0{,}7^2\times0{,}3=0{,}147</span></span></button>
+    <button type="button" data-v="non" data-r="Le succès est forcément en dernier (E, E, S). Il y a une seule liste possible&nbsp;: il ne faut pas multiplier par 3."><span><span class="m">3\times0{,}7^2\times0{,}3=0{,}441</span></span></button>
+    <button type="button" data-v="non" data-r="Avant le troisième candidat, il y a seulement deux échecs, pas trois."><span><span class="m">0{,}7^3\times0{,}3=0{,}1029</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Trouver en trois entretiens au plus&nbsp;: le contraire est «&nbsp;trois échecs&nbsp;».</p>
+<p>On cherche la probabilité de trouver un bon candidat en trois entretiens au plus. Le contraire est «&nbsp;les trois premiers candidats sont refusés&nbsp;».</p>
 <div class="md">\P(X\le3)=1-0{,}7^3=0{,}657</div>
 </div>
 <div class="etape">
-<p>En moyenne&nbsp;:</p>
+<p>On calcule maintenant l'espérance&nbsp;:</p>
 <div class="md">\E(X)=\frac{1}{0{,}3}\approx3{,}33</div>
-<p>Il faut un peu plus de 3 entretiens en moyenne.</p>
+<p>En moyenne, il faut un peu plus de 3 entretiens pour trouver un bon candidat.</p>
 </div>
 <div class="etape">
-<p>Déjà 4 candidats refusés. Probabilité de devoir en voir encore plus de 3&nbsp;?</p>
+<p>Le recruteur a déjà refusé 4 candidats. Quelle est la probabilité qu'il doive encore voir plus de 3 candidats&nbsp;?</p>
 <div class="md">\begin{aligned}\P(X&gt;7\mid X&gt;4)&amp;=\P(X&gt;3)\\&amp;=0{,}7^3=0{,}343\end{aligned}</div>
-<p>Les échecs passés ne rapprochent pas du succès.</p>
+<p>Les 4 premiers refus ne changent rien pour la suite&nbsp;: la loi est sans mémoire.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Des connexions (à vous)</h3>
+<h3>Exemple 2 · Se connecter à un site (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une connexion réussit avec la probabilité 0,6 à chaque tentative, indépendamment.</p>
-<div class="saisie" data-reponse="0.24" data-ok="Exact&nbsp;: $0{,}4\times0{,}6=0{,}24\text{.}$" data-non="Un échec, puis un succès." data-aide="$0{,}4\times0{,}6\text{.}$">
-  <p class="question">Probabilité de réussir à la deuxième tentative&nbsp;?</p>
+<p>Un site marche mal. À chaque essai, on arrive à se connecter avec la probabilité 0,6. Les essais sont indépendants. On s'arrête quand on est connecté.</p>
+<div class="saisie" data-reponse="0.24" data-ok="Exact&nbsp;: $0{,}4\times0{,}6=0{,}24\text{.}$" data-non="Il faut un échec au premier essai, puis un succès au deuxième." data-aide="$0{,}4\times0{,}6\text{.}$">
+  <p class="question">Quelle est la probabilité de se connecter au deuxième essai&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\P(X=2)=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.16" data-ok="Exact&nbsp;: $0{,}4^2=0{,}16\text{.}$" data-non="Deux échecs." data-aide="$0{,}4^2\text{.}$">
-  <p class="question">Probabilité d'avoir besoin de plus de 2 tentatives&nbsp;?</p>
+<div class="saisie" data-reponse="0.16" data-ok="Exact&nbsp;: $0{,}4^2=0{,}16\text{.}$" data-non="Il faut deux échecs&nbsp;: un au premier essai et un au deuxième." data-aide="$0{,}4^2\text{.}$">
+  <p class="question">Quelle est la probabilité d'avoir besoin de plus de 2 essais&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">\P(X&gt;2)=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.936" data-ok="Exact&nbsp;: $1-0{,}4^3=0{,}936\text{.}$" data-non="Contraire de «&nbsp;trois échecs&nbsp;»." data-aide="$1-0{,}064\text{.}$">
-  <p class="question">Probabilité de réussir en 3 tentatives au plus&nbsp;?</p>
+<div class="saisie" data-reponse="0.936" data-ok="Exact&nbsp;: $1-0{,}4^3=0{,}936\text{.}$" data-non="Le contraire est «&nbsp;trois échecs&nbsp;». Calculez 1 moins la probabilité du contraire." data-aide="$1-0{,}064\text{.}$">
+  <p class="question">Quelle est la probabilité de se connecter en 3 essais au plus&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><span class="m">\P(X\le3)=</span><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Combien d'essais prévoir&nbsp;?</h3>
-<p>Combien d'entretiens faut-il prévoir pour trouver un candidat avec une probabilité d'au moins 0,95&nbsp;? On reprend <span class="m">p=0{,}3\text{.}</span></p>
+<h3>Combien d'essais faut-il prévoir&nbsp;?</h3>
+<p>On reprend le recruteur de l'exemple 1, avec <span class="m">p=0{,}3\text{.}</span> Il veut trouver un bon candidat avec une probabilité d'au moins 0,95. Combien d'entretiens doit-il prévoir&nbsp;? On cherche <span class="m">n</span> pour que <span class="m">\P(X\le n)\ge0{,}95</span>&nbsp;:</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="md">1-0{,}7^n\ge0{,}95</div>
 <div class="md">0{,}7^n\le0{,}05</div>
 </div>
 <div class="etape">
-<p>On prend le logarithme&nbsp;:</p>
+<p>On prend le logarithme des deux côtés&nbsp;:</p>
 <div class="md">n\ln(0{,}7)\le\ln(0{,}05)</div>
 <div class="qcm">
-  <p class="question">On divise par <span class="m">\ln(0{,}7)\text{.}</span> Que se passe-t-il&nbsp;?</p>
+  <p class="question">On divise les deux côtés par <span class="m">\ln(0{,}7)\text{.}</span> Que devient le signe <span class="m">\le</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span>Le sens change, car <span class="m">\ln(0{,}7)</span> est négatif</span></button>
-    <button type="button" data-v="non" data-r="$\ln(0{,}7)\approx-0{,}357$ est négatif&nbsp;: diviser par un nombre négatif change le sens."><span>Le sens ne change pas</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $\ln(0{,}7)\approx-0{,}357\text{.}$ Quand on divise par un nombre négatif, le signe $\le$ devient $\ge\text{.}$"><span>Il change de sens</span></button>
+    <button type="button" data-v="non" data-r="$\ln(0{,}7)\approx-0{,}357$ est négatif. Quand on divise par un nombre négatif, le signe change de sens."><span>Il ne change pas</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">n\ge\frac{\ln(0{,}05)}{\ln(0{,}7)}\approx8{,}4</div>
-<p>Il faut prévoir 9 entretiens. Contrôle&nbsp;: <span class="m">1-0{,}7^8\approx0{,}9424</span> et <span class="m">1-0{,}7^9\approx0{,}9596\text{.}</span></p>
+<p>Il faut prévoir 9 entretiens. On peut vérifier avec 8 et 9 entretiens&nbsp;: <span class="m">1-0{,}7^8\approx0{,}9424</span> et <span class="m">1-0{,}7^9\approx0{,}9596\text{.}</span></p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -570,22 +570,22 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="copie">
   <div class="titre">Copie A · <span class="m">X\sim\mathcal{G}(0{,}2)</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X=1)=0{,}2</span></button>
-  <button type="button" class="ligne" data-faux="Au quatrième essai, il y a trois échecs avant&nbsp;: $0{,}8^3\times0{,}2=0{,}1024\text{.}$"><span class="m">\P(X=4)=0{,}8^4\times0{,}2</span></button>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">\E(X)=5</span></button>
+  <button type="button" class="ligne" data-faux="Si le premier succès est au quatrième essai, il y a trois échecs avant, pas quatre&nbsp;: $0{,}8^3\times0{,}2=0{,}1024\text{.}$"><span class="m">\P(X=4)=0{,}8^4\times0{,}2</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $\frac{1}{0{,}2}=5\text{.}$"><span class="m">\E(X)=5</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Même loi</div>
+  <div class="titre">Copie B · Avec la même loi</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X&gt;2)=0{,}8^2=0{,}64</span></button>
-  <button type="button" class="ligne" data-faux="$\P(X\le2)=1-0{,}64=0{,}36\text{.}$ On ne peut pas additionner deux fois 0,2&nbsp;: le second essai n&#x27;a lieu que si le premier échoue."><span class="m">\P(X\le2)=2\times0{,}2=0{,}4</span></button>
+  <button type="button" class="ligne" data-faux="Il ne faut pas additionner deux fois 0,2, car on fait le deuxième essai seulement si le premier est un échec. Il faut calculer $\P(X\le2)=1-0{,}64=0{,}36\text{.}$"><span class="m">\P(X\le2)=2\times0{,}2=0{,}4</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X=2)=0{,}8\times0{,}2=0{,}16</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Un vendeur vient d'essuyer 10 refus <span class="m">\text{(}p=0{,}2\text{)}</span></div>
-  <button type="button" class="ligne" data-faux="Les appels sont indépendants&nbsp;: la probabilité reste 0,2.">Le prochain appel a donc plus de chances d'aboutir</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: tout recommence comme au début.">Il lui faudra encore 5 appels en moyenne</button>
-  <button type="button" class="ligne" data-r="Juste.">Dix refus de suite ont une probabilité de <span class="m">0{,}8^{10}\approx0{,}1074</span></button>
+  <div class="titre">Copie C · Un vendeur appelle des clients. À chaque appel, la probabilité de vendre est <span class="m">p=0{,}2\text{.}</span> Il vient d'avoir 10 refus</div>
+  <button type="button" class="ligne" data-faux="Les appels sont indépendants. La probabilité de vendre est toujours 0,2.">Il a donc plus de chances de vendre au prochain appel</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: les 10 refus ne changent rien, et $\frac{1}{0{,}2}=5\text{.}$">Il faut encore 5 appels en moyenne pour faire une vente</button>
+  <button type="button" class="ligne" data-r="Juste.">La probabilité d'avoir dix refus de suite est <span class="m">0{,}8^{10}\approx0{,}1074</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -594,7 +594,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="17">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Compter les échecs, puis conclure.</p>
+<p>Demandez-vous combien d'échecs il faut. Puis calculez la probabilité.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -603,11 +603,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">\mathcal{G}(p)</span>&nbsp;: rang du premier succès, à partir de 1.</li>
+<li><span class="m">\mathcal{G}(p)</span>&nbsp;: <span class="m">X</span> est le rang du premier succès (1, 2, 3…).</li>
 <li><span class="m">\P(X=k)=(1-p)^{k-1}p</span>&nbsp;: <span class="m">k-1</span> échecs, puis un succès.</li>
 <li><span class="m">\P(X&gt;n)=(1-p)^n</span> et <span class="m">\P(X\le n)=1-(1-p)^n\text{.}</span></li>
 <li><span class="m">\E(X)=\frac1p\text{.}</span></li>
-<li>Sans mémoire&nbsp;: les échecs passés ne changent rien.</li>
+<li>La loi est sans mémoire&nbsp;: les échecs déjà passés ne changent rien pour la suite.</li>
 </ol>
 </div>
 <div class="suite">
@@ -748,7 +748,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -817,7 +817,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -902,7 +902,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1055,7 +1055,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1100,12 +1100,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1474,9 +1474,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1607,10 +1607,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1996,24 +1996,24 @@ const PAGE = "pr3n7";
     $("#essais").innerHTML = L.map(ok => ok === null ? '<span class="signe">…</span>' : `<span class="case ${ok ? "cherche" : "non"}">${ok ? "S" : "E"}</span>`).join("");
     const x = suiteN(1, 15); barresP($("#g-geo"), {x, p: x.map(k => pGeo(p, k)), coul: i => i < n ? "inc" : "op", nomX: "rang du premier succès"});
     const moy = vus.reduce((a, b) => a + b, 0) / vus.length;
-    $("#m-geo").innerHTML = avecMaths(`Premier succès au rang ${S.length}. $\\P(X\\le${n})=1-${p4(1 - p)}^{${n}}${eg(1 - (1 - p) ** n)}$. Rang moyen : $\\frac{1}{${p4(p)}}${eg(1 / p, 2)}$` + (vus.length > 1 ? `, et ${exactA(moy, 2) ? "" : "environ "}${fr(rond(moy, 2), 2)} sur vos ${vus.length} séries.` : "."));
+    $("#m-geo").innerHTML = avecMaths(`Le premier succès est à l'essai numéro ${S.length}. $\\P(X\\le${n})=1-${p4(1 - p)}^{${n}}${eg(1 - (1 - p) ** n)}$. L'espérance est $\\frac{1}{${p4(p)}}${eg(1 / p, 2)}$.` + (vus.length > 1 ? ` Vous avez fait ${vus.length} séries. Le rang moyen de vos séries est ${exactA(moy, 2) ? "" : "environ "}${fr(rond(moy, 2), 2)}.` : ""));
   }
   $("#b-essai").addEventListener("click", () => { serie(); dessiner(); }); rp.addEventListener("input", () => { vus = []; serie(); dessiner(); }); rn.addEventListener("input", dessiner); serie(); redessiner(dessiner);
 })();
 
 /* ================= Générateur ================= */
-const GEO = [["Un démarcheur sonne à des portes. Chaque porte s'ouvre", "la première porte qui s'ouvre", "porte"], ["On contrôle des pièces l'une après l'autre. Chaque pièce est défectueuse", "la première pièce défectueuse", "pièce"], ["Un joueur achète des tickets. Chaque ticket gagne", "le premier ticket gagnant", "ticket"], ["Une entreprise répond à des appels d'offres. Chaque réponse est retenue", "la première réponse retenue", "réponse"]];
+const GEO = [["Un vendeur appelle des clients l'un après l'autre. Chaque client achète", "le premier client qui achète", "client"], ["On contrôle des pièces l'une après l'autre. Chaque pièce est défectueuse", "la première pièce défectueuse", "pièce"], ["Un joueur achète des tickets l'un après l'autre. Chaque ticket est gagnant", "le premier ticket gagnant", "ticket"], ["Une entreprise envoie des devis l'un après l'autre. Chaque devis est accepté", "le premier devis accepté", "devis"]];
 const geoS = (p, f) => { let q = 1, s = 0; for (let k = 1; k < 4000; k++) { if (f(k)) s += q * p; q *= 1 - p; } return s; }; // somme de la série
 function tirerGeo() {
-  const [c, le, mot] = choisir(GEO), p = choisir(mot === "pièce" ? [.1, .15, .2] : [.1, .15, .2, .25, .4, .5]), q = rond(1 - p), k = alea(2, 6), type = alea(0, 3), m = alea(2, 5), C = `${c} avec la probabilité ${fr(p)}, indépendamment des autres. $X$ est le rang de ${le}.<br>`.replace("de le ", "du ");
-  const T = [["exactement", `\\P(X=${k})`, q ** (k - 1) * p, j => j === k, `${k - 1} ${plur(k - 1, "échec")}, puis un succès`, `${p4(q)}^{${k - 1}}\\times${p4(p)}`, [[`$${p4(q)}^{${k}}\\times${p4(p)}$`, `Avant le rang ${k}, il n'y a que ${k - 1} ${plur(k - 1, "échec")}.`], [`$${k}\\times${p4(q)}^{${k - 1}}\\times${p4(p)}$`, "Le succès est forcément en dernier : une seule liste."]], [[q ** k * p, "Il y a un échec de trop."], [k * q ** (k - 1) * p, "Une seule liste possible."], [q ** k, `C'est $\\P(X>${k})$.`]]],
-    ["plus", `\\P(X>${k})`, q ** k, j => j > k, `${k} échecs`, `${p4(q)}^{${k}}`, [[`$1-${p4(q)}^{${k}}$`, `C'est $\\P(X\\le${k})$.`], [`$${p4(q)}^{${k}}\\times${p4(p)}$`, "On ne demande pas que l'essai suivant réussisse."]], [[1 - q ** k, "C'est le contraire."], [q ** k * p, `C'est $\\P(X=${k + 1})$.`], [q ** (k - 1), `Il faut ${k} échecs.`]]],
-    ["auplus", `\\P(X\\le${k})`, 1 - q ** k, j => j <= k, `le contraire de « ${k} échecs »`, `1-${p4(q)}^{${k}}`, [[`$${k}\\times${p4(p)}$`, "Ces probabilités ne s'additionnent pas."], [`$${p4(q)}^{${k}}$`, `C'est $\\P(X>${k})$.`]], [[q ** k, "C'est le contraire."], [k * p, "On ne peut pas additionner."], [1 - p ** k, "Il faut la probabilité d'échec."]]],
-    ["memoire", `\\P(X>${m + k}\\mid X>${m})`, q ** k, null, `sans mémoire : il reste ${k} échecs à obtenir`, `${p4(q)}^{${k}}`, [[`$${p4(q)}^{${m + k}}$`, `C'est $\\P(X>${m + k})$, sans utiliser l'information.`], [`$${p4(q)}^{${m}}$`, `Les ${m} premiers échecs sont déjà connus.`]], [[q ** (m + k), "Il faut utiliser l'information donnée."], [1 - q ** k, "C'est le contraire."], [q ** m, `Les ${m} premiers échecs sont déjà acquis.`]]]][type];
+  const [c, le, mot] = choisir(GEO), p = choisir(mot === "pièce" ? [.1, .15, .2] : [.1, .15, .2, .25, .4, .5]), q = rond(1 - p), k = alea(2, 6), type = alea(0, 3), m = alea(2, 5), C = `${c} avec la probabilité ${fr(p)}. Les essais sont indépendants. $X$ est le rang de ${le}.<br>`.replace("de le ", "du ");
+  const T = [["exactement", `\\P(X=${k})`, q ** (k - 1) * p, j => j === k, `${k - 1} ${plur(k - 1, "échec")}, puis un succès`, `${p4(q)}^{${k - 1}}\\times${p4(p)}`, [[`$${p4(q)}^{${k}}\\times${p4(p)}$`, `Avant l'essai numéro ${k}, il y a seulement ${k - 1} ${plur(k - 1, "échec")}.`], [`$${k}\\times${p4(q)}^{${k - 1}}\\times${p4(p)}$`, `Le succès est forcément en dernier. Il y a une seule liste possible : il ne faut pas multiplier par ${k}.`]], [[q ** k * p, `On a compté un échec de trop. Il faut ${k - 1} ${plur(k - 1, "échec")}.`], [k * q ** (k - 1) * p, `Il y a une seule liste possible : il ne faut pas multiplier par ${k}.`], [q ** k, `C'est $\\P(X>${k})$.`]]],
+    ["plus", `\\P(X>${k})`, q ** k, j => j > k, `${k} échecs`, `${p4(q)}^{${k}}`, [[`$1-${p4(q)}^{${k}}$`, `C'est $\\P(X\\le${k})$.`], [`$${p4(q)}^{${k}}\\times${p4(p)}$`, `On sait seulement qu'il y a ${k} échecs. L'essai suivant peut être un succès ou un échec.`]], [[1 - q ** k, "C'est la probabilité du contraire."], [q ** k * p, `C'est $\\P(X=${k + 1})$.`], [q ** (k - 1), `Il manque un échec. Il faut ${k} échecs.`]]],
+    ["auplus", `\\P(X\\le${k})`, 1 - q ** k, j => j <= k, `le contraire de « ${k} échecs »`, `1-${p4(q)}^{${k}}`, [[`$${k}\\times${p4(p)}$`, "Il ne faut pas additionner les probabilités des essais. Pensez au contraire."], [`$${p4(q)}^{${k}}$`, `C'est $\\P(X>${k})$.`]], [[q ** k, "C'est la probabilité du contraire."], [k * p, "Il ne faut pas additionner les probabilités des essais."], [1 - p ** k, "Il faut utiliser la probabilité d'un échec, pas celle d'un succès."]]],
+    ["memoire", `\\P(X>${m + k}\\mid X>${m})`, q ** k, null, `encore ${k} échecs`, `${p4(q)}^{${k}}`, [[`$${p4(q)}^{${m + k}}$`, `C'est $\\P(X>${m + k})$. On n'a pas utilisé l'information $X>${m}$.`], [`$${p4(q)}^{${m}}$`, `On sait déjà que les ${m} premiers essais sont des échecs. Il faut compter les échecs suivants.`]], [[q ** (m + k), `On n'a pas utilisé l'information $X>${m}$.`], [1 - q ** k, "C'est la probabilité du contraire."], [q ** m, `On sait déjà que les ${m} premiers essais sont des échecs. Il faut compter les échecs suivants.`]]]][type];
   const calc = type === 3 ? geoS(p, j => j > m + k) / geoS(p, j => j > m) : geoS(p, T[3]);
-  return { consigne: C + (type === 3 ? `Les ${m} premiers essais ont échoué. ` : "") + `Calculez $${T[1]}$.`, empile: true, depart: `${T[1]}=\\ ?`, brut: {val: T[2], calc},
-    etapes: [pas("quelle est la loi de $X$ ?", [`$\\mathcal{G}(${p4(p)})$`, "Oui : rang du premier succès."], "On recommence jusqu'au premier succès.", [[`$\\mathcal{G}(${p4(q)})$`, "Le paramètre est la probabilité de succès."], [`$\\mathcal{B}(${k}\\,;${p4(p)})$`, "Le nombre d'essais n'est pas fixé."]], `X\\sim\\mathcal{G}(${p4(p)})`, "\\text{Loi}"),
-      pas("comment traduire la question ?", [`${T[4]} : $${T[5]}$`, "Oui."], "Comptez les échecs nécessaires.", T[6], `${T[1]}=${T[5]}`, "\\text{Échecs}")],
+  return { consigne: C + (type === 3 ? `Les ${m} premiers essais sont des échecs. ` : "") + `Calculez $${T[1]}$.`, empile: true, depart: `${T[1]}=\\ ?`, brut: {val: T[2], calc},
+    etapes: [pas("quelle est la loi de $X$ ?", [`$\\mathcal{G}(${p4(p)})$`, "Oui : $X$ est le rang du premier succès."], "On fait des essais jusqu'au premier succès. Comment s'appelle cette loi ?", [[`$\\mathcal{G}(${p4(q)})$`, "C'est la probabilité d'un échec. Il faut écrire la probabilité d'un succès."], [`$\\mathcal{B}(${k}\\,;${p4(p)})$`, "Pour une loi binomiale, il faut connaître le nombre d'essais à l'avance. Ici, on ne le connaît pas."]], `X\\sim\\mathcal{G}(${p4(p)})`, "\\text{Loi}"),
+      pas("comment calculer cette probabilité ?", [`${T[4]} : $${T[5]}$`, type === 3 ? `Oui : la loi est sans mémoire. Les ${m} premiers échecs ne changent rien.` : "Oui."], "Combien d'échecs faut-il ?", T[6], `${T[1]}=${T[5]}`, "\\text{Échecs}")],
     final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(T[2], T[7])}, verif: `$${T[5]}${eg(T[2])}$.` };
 }
 guide(tirerGeo, "l'exercice 17 de la feuille 3");
@@ -2021,14 +2021,14 @@ guide(tirerGeo, "l'exercice 17 de la feuille 3");
 /* ================= QCM final ================= */
 const pg = () => choisir([.1, .2, .25, .3, .4]);
 qcmP([
-  () => { const p = pg(), k = alea(2, 5), v = pGeo(p, k); return qNum({enonce: `$X\\sim\\mathcal{G}(${p4(p)})$. Que vaut $\\P(X=${k})$ ?`, juste: v, calcul: geoS(p, j => j === k), faux: [[(1 - p) ** k * p, "Un échec de trop."], [k * v, "Le succès est forcément en dernier."], [(1 - p) ** k, `C'est $\\P(X>${k})$.`]], corr: `<p>$${p4(1 - p)}^{${k - 1}}\\times${p4(p)}${eg(v)}$.</p>`}); },
-  () => { const p = pg(), n = alea(3, 7), v = 1 - (1 - p) ** n; return qNum({enonce: `$X\\sim\\mathcal{G}(${p4(p)})$. Que vaut $\\P(X\\le${n})$ ?`, juste: v, calcul: geoS(p, j => j <= n), faux: [[1 - v, `C'est $\\P(X>${n})$.`], [n * p, "On ne peut pas additionner."], [pGeo(p, n), `C'est $\\P(X=${n})$.`]], corr: `<p>$1-${p4(1 - p)}^{${n}}${eg(v)}$.</p>`}); },
-  () => { const p = choisir([.05, .1, .2, .25, .5]); return qNum({enonce: `Chaque appel aboutit avec la probabilité $${p4(p)}$. Nombre moyen d'appels jusqu'au premier qui aboutit ?`, juste: 1 / p, calcul: geoS(p, () => true) / p, faux: [[100 * p, "L'espérance est l'inverse de la probabilité : on divise 1 par $p$."], [1 / p - 1, "C'est le nombre moyen d'échecs avant le succès."], [1 / (1 - p), "C'est l'inverse de la probabilité d'échec : il faut celle du succès."]], corr: `<p>$\\E(X)=\\frac{1}{${p4(p)}}=${p4(1 / p)}$.</p>`}); },
+  () => { const p = pg(), k = alea(2, 5), v = pGeo(p, k); return qNum({enonce: `$X\\sim\\mathcal{G}(${p4(p)})$. Que vaut $\\P(X=${k})$ ?`, juste: v, calcul: geoS(p, j => j === k), faux: [[(1 - p) ** k * p, `On a compté un échec de trop. Il faut ${k - 1} ${plur(k - 1, "échec")}, puis un succès.`], [k * v, `Le succès est forcément en dernier : il ne faut pas multiplier par ${k}.`], [(1 - p) ** k, `C'est $\\P(X>${k})$.`]], corr: `<p>$${p4(1 - p)}^{${k - 1}}\\times${p4(p)}${eg(v)}$.</p>`}); },
+  () => { const p = pg(), n = alea(3, 7), v = 1 - (1 - p) ** n; return qNum({enonce: `$X\\sim\\mathcal{G}(${p4(p)})$. Que vaut $\\P(X\\le${n})$ ?`, juste: v, calcul: geoS(p, j => j <= n), faux: [[1 - v, `C'est $\\P(X>${n})$.`], [n * p, "Il ne faut pas additionner les probabilités des essais."], [pGeo(p, n), `C'est $\\P(X=${n})$.`]], corr: `<p>$1-${p4(1 - p)}^{${n}}${eg(v)}$.</p>`}); },
+  () => { const p = choisir([.05, .1, .2, .25, .5]); return qNum({enonce: `Un vendeur appelle des clients. À chaque appel, la probabilité de vendre est $${p4(p)}$. Les appels sont indépendants. En moyenne, combien d'appels faut-il pour avoir la première vente ?`, juste: 1 / p, calcul: geoS(p, () => true) / p, faux: [[100 * p, "Il faut diviser 1 par $p$ : $\\E(X)=\\frac1p$."], [1 / p - 1, "C'est le nombre moyen d'échecs avant le succès."], [1 / (1 - p), "On a divisé 1 par la probabilité d'un échec. Il faut diviser par la probabilité d'un succès."]], corr: `<p>$\\E(X)=\\frac{1}{${p4(p)}}=${p4(1 / p)}$.</p>`}); },
   () => { const p = pg(), n = alea(2, 5); return qNum({enonce: `$X\\sim\\mathcal{G}(${p4(p)})$. Que vaut $\\P(X>${n})$ ?`, juste: (1 - p) ** n, calcul: geoS(p, j => j > n), faux: [[1 - (1 - p) ** n, `C'est $\\P(X\\le${n})$.`], [(1 - p) ** n * p, `C'est $\\P(X=${n + 1})$.`], [p ** n, `Il faut ${n} échecs, pas ${n} succès.`]], corr: `<p>$${p4(1 - p)}^{${n}}${eg((1 - p) ** n)}$.</p>`}); },
-  () => { const p = pg(), m = alea(4, 8), n = alea(2, 3); return qNum({enonce: `$X\\sim\\mathcal{G}(${p4(p)})$. Que vaut $\\P(X>${m + n}\\mid X>${m})$ ?`, juste: (1 - p) ** n, calcul: geoS(p, j => j > m + n) / geoS(p, j => j > m), faux: [[(1 - p) ** (m + n), "Il faut utiliser l'information donnée."], [(1 - p) ** m, `Les ${m} premiers échecs sont déjà connus.`], [1 - (1 - p) ** n, "C'est le contraire."]], corr: `<p>Sans mémoire : $\\P(X>${n})=${p4(1 - p)}^{${n}}${eg((1 - p) ** n)}$.</p>`}); },
-  () => qTexte("Quelle situation relève de la loi géométrique ?", "tester des codes promo un par un jusqu'au premier qui fonctionne", [["tester 10 codes promo et compter ceux qui fonctionnent", "Nombre d'essais fixé : loi binomiale."], ["compter les codes promo utilisés pendant une journée", "Des arrivées pendant une période : loi de Poisson."], ["mesurer la durée d'utilisation d'un code promo", "Une durée se modélise par une loi continue."]], "<p>On répète jusqu'au premier succès, et on note le rang.</p>"),
-  () => { const p = choisir([.2, .25, .5]); return qNum({enonce: `$X\\sim\\mathcal{G}(${p4(p)})$. Que vaut $\\Var(X)$ ?`, juste: (1 - p) / p ** 2, calcul: (() => { let q = 1, s = 0; for (let k = 1; k < 4000; k++) { s += q * p * (k - 1 / p) ** 2; q *= 1 - p; } return s; })(), faux: [[1 / p, "C'est l'espérance."], [p * (1 - p), "C'est la variance d'une épreuve de Bernoulli."], [1 / p ** 2, "Il manque le facteur $1-p$."]], corr: `<p>$\\dfrac{${p4(1 - p)}}{${p4(p)}^2}${eg((1 - p) / p ** 2)}$.</p>`}); },
-  () => { const p = pg(); return qTexte(`Un vendeur ($p=${p4(p)}$ à chaque appel) vient d'essuyer 8 refus. Probabilité que le prochain appel réussisse ?`, `$${p4(p)}$, comme pour le premier appel`, [["plus que $" + p4(p) + "$, car le succès finit par arriver", "Les appels sont indépendants : les refus passés ne comptent pas."], ["moins que $" + p4(p) + "$, car le vendeur est en mauvaise série", "Les appels sont indépendants."], [`$${p4(1 - p)}^{8}\\times${p4(p)}$, car il y a 8 échecs avant`, "Les 8 refus sont déjà connus."]], "<p>Épreuves indépendantes : pas de mémoire.</p>"); },
+  () => { const p = pg(), m = alea(4, 8), n = alea(2, 3); return qNum({enonce: `$X\\sim\\mathcal{G}(${p4(p)})$. Que vaut $\\P(X>${m + n}\\mid X>${m})$ ?`, juste: (1 - p) ** n, calcul: geoS(p, j => j > m + n) / geoS(p, j => j > m), faux: [[(1 - p) ** (m + n), `On n'a pas utilisé l'information $X>${m}$.`], [(1 - p) ** m, `On sait déjà que les ${m} premiers essais sont des échecs. Il faut compter les échecs suivants.`], [1 - (1 - p) ** n, "C'est la probabilité du contraire."]], corr: `<p>La loi est sans mémoire. Il faut donc calculer $\\P(X>${n})=${p4(1 - p)}^{${n}}${eg((1 - p) ** n)}$.</p>`}); },
+  () => qTexte("Dans quelle situation peut-on utiliser la loi géométrique ?", "essayer des codes promo un par un jusqu'au premier qui marche", [["essayer 10 codes promo et compter les codes qui marchent", "On connaît le nombre d'essais (10) : c'est une loi binomiale."], ["compter les codes promo utilisés pendant une journée", "On compte des événements pendant une période : c'est une loi de Poisson."], ["mesurer pendant combien de temps un code promo est valable", "On mesure une durée : il faut une loi continue."]], "<p>On fait des essais jusqu'au premier succès, et on note le rang de ce succès.</p>"),
+  () => { const p = choisir([.2, .25, .5]); return qNum({enonce: `$X\\sim\\mathcal{G}(${p4(p)})$. Que vaut $\\Var(X)$ ?`, juste: (1 - p) / p ** 2, calcul: (() => { let q = 1, s = 0; for (let k = 1; k < 4000; k++) { s += q * p * (k - 1 / p) ** 2; q *= 1 - p; } return s; })(), faux: [[1 / p, "C'est l'espérance."], [p * (1 - p), "C'est la variance pour un seul essai. Il faut la formule de la loi géométrique."], [1 / p ** 2, "On a oublié de multiplier par $1-p$."]], corr: `<p>$\\dfrac{${p4(1 - p)}}{${p4(p)}^2}${eg((1 - p) / p ** 2)}$.</p>`}); },
+  () => { const p = pg(); return qTexte(`Un vendeur appelle des clients. Les appels sont indépendants. À chaque appel, la probabilité de vendre est $${p4(p)}$. Il vient d'avoir 8 refus. Quelle est la probabilité de vendre au prochain appel ?`, `$${p4(p)}$, comme au premier appel`, [["plus que $" + p4(p) + "$, car il va bien finir par vendre", "Les appels sont indépendants : les refus déjà passés ne changent rien."], ["moins que $" + p4(p) + "$, car il n'a pas de chance", "Les appels sont indépendants : les refus déjà passés ne changent rien."], [`$${p4(1 - p)}^{8}\\times${p4(p)}$, car il y a 8 échecs avant`, "On sait déjà qu'il y a eu 8 refus. On demande seulement la probabilité pour le prochain appel."]], "<p>Les appels sont indépendants : la probabilité de vendre est la même à chaque appel.</p>"); },
 ]);
 demarrerP();
 </script>

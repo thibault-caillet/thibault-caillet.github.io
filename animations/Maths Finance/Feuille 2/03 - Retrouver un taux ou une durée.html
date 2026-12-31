@@ -376,20 +376,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 3 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Retrouver un taux ou une durée</h1>
-  <p class="chapeau">Dans <span class="m">C=C_0(1+\tau)^d</span>, l'inconnue n'est pas toujours <span class="m">C</span>. Si c'est le <strong>taux</strong>, on défait la puissance par une <strong>racine</strong>&nbsp;; si c'est la <strong>durée</strong>, on fait descendre l'exposant avec le <strong>logarithme</strong>.</p>
+  <p class="chapeau">Dans <span class="m">C=C_0(1+\tau)^d</span>, on ne cherche pas toujours <span class="m">C</span>. Si on cherche le <strong>taux</strong>, on enlève la puissance avec une <strong>racine</strong>. Si on cherche la <strong>durée</strong>, on fait descendre l'exposant avec le <strong>logarithme</strong>.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="5">
   <div class="num">1 · La situation</div>
   <h2>+25&nbsp;% en 5 ans</h2>
-  <p>Un placement à intérêts composés a transformé 8&nbsp;000&nbsp;€ en 10&nbsp;000&nbsp;€ en 5 ans.</p>
+  <p>On a placé 8&nbsp;000&nbsp;€ à intérêts composés. Après 5 ans, le capital est de 10&nbsp;000&nbsp;€.</p>
   <div class="qcm">
     <p class="question">Quel était le taux annuel&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="$25\,\%\div5=5\,\%$ serait le taux en intérêts <strong>simples</strong>. En composés, $1{,}05^5\approx1{,}276$ : on dépasserait 10 000 €."><span>5&nbsp;%</span></button>
-      <button type="button" data-v="ok" data-r="Oui : $(1+\tau)^5=\dfrac{10\,000}{8\,000}=1{,}25$, donc $\tau=1{,}25^{1/5}-1\approx4{,}56\,\%$. Moins que 5 % : les intérêts produisent eux-mêmes des intérêts."><span>≈&nbsp;4,56&nbsp;%</span></button>
-      <button type="button" data-v="non" data-r="25 % est la hausse totale sur 5 ans, pas par an."><span>25&nbsp;%</span></button>
+      <button type="button" data-v="non" data-r="$25\,\%\div5=5\,\%$, c'est le taux en intérêts <strong>simples</strong>. En intérêts composés, à 5 %, on aurait plus de 10 000 €, car $1{,}05^5\approx1{,}276$."><span>5&nbsp;%</span></button>
+      <button type="button" data-v="ok" data-r="Oui : $(1+\tau)^5=\dfrac{10\,000}{8\,000}=1{,}25$, donc $\tau=1{,}25^{1/5}-1\approx4{,}56\,\%$. C'est moins que 5 %, car les intérêts rapportent aussi des intérêts."><span>≈&nbsp;4,56&nbsp;%</span></button>
+      <button type="button" data-v="non" data-r="25 %, c'est la hausse totale sur 5 ans. On cherche le taux pour un an."><span>25&nbsp;%</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -398,8 +398,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="6">
   <div class="num">2 · L'idée</div>
-  <h2>Quand la courbe croise l'objectif</h2>
-  <p>On place 5&nbsp;000&nbsp;€. La courbe donne le capital pour une durée réelle <span class="m">d</span> (modèle <span class="m">C_0(1+\tau)^d</span>), les points les échéances annuelles. Déplacez l'objectif&nbsp;: la durée réelle tombe entre deux échéances.</p>
+  <h2>Quand arrive-t-on à la somme voulue&nbsp;?</h2>
+  <p>On place 5&nbsp;000&nbsp;€. La courbe montre le capital <span class="m">C_0(1+\tau)^d</span> après une durée <span class="m">d</span>. Cette durée peut être un nombre à virgule. Les points montrent le capital à la fin de chaque année&nbsp;: ce sont les échéances annuelles. Dans un exercice, «&nbsp;à quelle première échéance&nbsp;?&nbsp;» veut dire «&nbsp;après combien d'années entières&nbsp;?&nbsp;». L'objectif est la somme qu'on veut atteindre. Changez l'objectif&nbsp;: le plus souvent, on l'atteint entre deux points.</p>
   <div class="scene">
     <div class="reglages">
       <div class="curseur"><label for="r-t">Taux</label><input id="r-t" type="range" min="1" max="8" step="0.5" value="3"><b id="v-t"></b></div>
@@ -409,9 +409,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-d" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Deux inconnues, deux outils</strong> (avec <span class="m">k=C/C_0</span>)&nbsp;:</p>
+    <p><strong>L'outil dépend de ce qu'on cherche</strong> (on note <span class="m">k=C/C_0</span>)&nbsp;:</p>
     <div class="md">\begin{gathered} \text{le taux :} \\ (1+\tau)^n=k\iff\tau=k^{1/n}-1 \\[6pt] \text{la durée :} \\ (1+\tau)^d=k\iff d=\dfrac{\ln k}{\ln(1+\tau)} \end{gathered}</div>
-    <p>Pour des échéances entières, on prend le <strong>premier entier</strong> au-delà de <span class="m">d</span>, et on vérifie (notion 4 de la feuille 1).</p>
+    <p>Si on veut un nombre entier d'années, on prend le <strong>premier entier</strong> plus grand que <span class="m">d</span> (ou égal à <span class="m">d</span>), puis on vérifie (notion 4 de la feuille 1).</p>
   </div>
 </section>
 
@@ -423,29 +423,29 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <ol>
       <li>Diviser par <span class="m">C_0</span>&nbsp;: <span class="m">(1+\tau)^n=\dfrac{C}{C_0}</span>.</li>
       <li><strong>Taux inconnu</strong>&nbsp;: appliquer <span class="m">z\mapsto z^{1/n}</span> (racine <span class="m">n</span>-ième), puis retirer 1. Calculatrice&nbsp;: <code>(C/C0)^(1/n)-1</code>.</li>
-      <li><strong>Durée inconnue</strong>&nbsp;: appliquer <span class="m">\ln</span>, puis diviser par <span class="m">\ln(1+\tau)</span>, positif si <span class="m">\tau&gt;0</span>.</li>
-      <li>Contrôler en recalculant <span class="m">C_0(1+\tau)^n</span>.</li>
+      <li><strong>Durée inconnue</strong>&nbsp;: appliquer <span class="m">\ln</span>, puis diviser par <span class="m">\ln(1+\tau)</span>. Ce nombre est positif si <span class="m">\tau&gt;0</span>.</li>
+      <li>Pour vérifier, recalculer <span class="m">C_0(1+\tau)^n</span>.</li>
     </ol>
   </div>
 
   <h3>Exemple 1 · Un taux (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>À intérêts composés, 1&nbsp;200&nbsp;€ deviennent 1&nbsp;500&nbsp;€ en 4 ans. Taux annuel&nbsp;?</p>
+      <p>À intérêts composés, 1&nbsp;200&nbsp;€ deviennent 1&nbsp;500&nbsp;€ en 4 ans. Quel est le taux annuel&nbsp;?</p>
       <div class="md">\begin{aligned} & 1\,200\,(1+\tau)^4=1\,500 \\ \underset{\fct{z/1\,200}}{\iff}{}& (1+\tau)^4=1{,}25 \end{aligned}</div>
       <div class="qcm">
-        <p class="question">Et maintenant&nbsp;?</p>
+        <p class="question">Quelle opération faut-il faire maintenant&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="Une puissance 4 ne se défait pas en divisant par 4."><span class="m">\fct{z/4}</span></button>
-          <button type="button" data-v="ok" data-r="Oui : la racine quatrième défait la puissance 4 ($1+\tau>0$)."><span class="m">\fct{z^{1/4}}</span></button>
-          <button type="button" data-v="non" data-r="Le 1 est dans la parenthèse élevée à la puissance : on défait d'abord la puissance."><span class="m">\fct{z-1}</span></button>
+          <button type="button" data-v="non" data-r="Pour enlever une puissance 4, on ne divise pas par 4."><span class="m">\fct{z/4}</span></button>
+          <button type="button" data-v="ok" data-r="Oui : la racine quatrième enlève la puissance 4 (on a le droit car $1+\tau>0$)."><span class="m">\fct{z^{1/4}}</span></button>
+          <button type="button" data-v="non" data-r="Le 1 est dans la parenthèse, et la puissance est sur toute la parenthèse. On enlève d'abord la puissance."><span class="m">\fct{z-1}</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">\begin{aligned} & 1+\tau=1{,}25^{1/4}\approx1{,}0574 \\ \underset{\fct{z-1}}{\iff}{}& \tau\approx0{,}0574=5{,}74\,\% \end{aligned}</div>
-      <p>Contrôle&nbsp;: <span class="m">1\,200\times1{,}25^{(1/4)\times4}=1\,200\times1{,}25=1\,500</span> ✓ (avec la valeur exacte).</p>
+      <p>Vérification&nbsp;: <span class="m">1\,200\times1{,}25^{(1/4)\times4}=1\,200\times1{,}25=1\,500</span> ✓ (sans arrondir le taux).</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -453,10 +453,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Une durée (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>3&nbsp;000&nbsp;€ à intérêts composés, 4,5&nbsp;% par an. Quand dispose-t-on d'au moins 4&nbsp;000&nbsp;€&nbsp;?</p>
+      <p>On place 3&nbsp;000&nbsp;€ à intérêts composés, à 4,5&nbsp;% par an. Quand aura-t-on au moins 4&nbsp;000&nbsp;€&nbsp;?</p>
       <div class="md">\begin{aligned} & 3\,000\times1{,}045^d\geq4\,000 \\ \underset{\fct{z/3\,000}}{\iff}{}& 1{,}045^d\geq\tfrac{4}{3} \\ \underset{\fct{\ln z}}{\iff}{}& d\ln1{,}045\geq\ln\tfrac43 \\ \iff{}& d\geq\dfrac{\ln(4/3)}{\ln1{,}045}\approx6{,}54 \end{aligned}</div>
-      <div class="saisie" data-reponse="7" data-ok="Exact : la durée réelle est d'environ 6,54 ans ; à la première échéance entière, 7 ans. $C_6\approx3\,906{,}78<4\,000$ et $C_7\approx4\,082{,}59\geq4\,000$ ✓." data-non="Le premier entier supérieur ou égal à 6,54." data-aide="Ce n'est pas 6 : $C_6<4\,000$.">
-        <p class="question">Première échéance annuelle (en années)&nbsp;?</p>
+      <div class="saisie" data-reponse="7" data-ok="Exact : la durée calculée est d'environ 6,54 ans. Il faut donc attendre 7 ans. Vérification : $C_6\approx3\,906{,}78<4\,000$ et $C_7\approx4\,082{,}59\geq4\,000$ ✓." data-non="Cherchez le premier entier plus grand que 6,54." data-aide="Ce n'est pas 6, car après 6 ans on n'a pas encore 4 000 € : $C_6<4\,000$.">
+        <p class="question">Combien d'années entières faut-il attendre&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Nombre d'années</label><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;ans</span><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -467,12 +467,12 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 3 · Taux composé ou taux simple (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>2&nbsp;000&nbsp;€ deviennent 2&nbsp;100&nbsp;€ en 6 mois. Taux mensuel&nbsp;: en intérêts simples, <span class="m">\frac{0{,}05}{6}\approx0{,}8333\,\%</span>&nbsp;; en composés, <span class="m">1{,}05^{1/6}-1\approx0{,}8165\,\%</span>.</p>
+      <p>2&nbsp;000&nbsp;€ deviennent 2&nbsp;100&nbsp;€ en 6 mois. On calcule le taux mensuel de deux façons. En intérêts simples, il est de <span class="m">\frac{0{,}05}{6}\approx0{,}8333\,\%</span>. En intérêts composés, il est de <span class="m">1{,}05^{1/6}-1\approx0{,}8165\,\%</span>.</p>
       <div class="qcm">
         <p class="question">Pourquoi le taux composé est-il plus petit&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : à partir du deuxième mois, les intérêts déjà acquis rapportent aussi. Il faut donc un taux un peu plus faible pour arriver au même capital."><span>Les intérêts produisent eux-mêmes des intérêts</span></button>
-          <button type="button" data-v="non" data-r="Ce n'est pas une question d'arrondi : 0,8333 et 0,8165 diffèrent bien."><span>À cause des arrondis</span></button>
+          <button type="button" data-v="ok" data-r="Oui : à partir du deuxième mois, les intérêts déjà gagnés rapportent aussi. Il faut donc un taux un peu plus faible pour arriver au même capital."><span>Les intérêts rapportent aussi des intérêts</span></button>
+          <button type="button" data-v="non" data-r="Ce n'est pas à cause des arrondis : 0,8333 et 0,8165 sont vraiment différents."><span>À cause des arrondis</span></button>
           <button type="button" data-v="non" data-r="Le capital initial et le capital final sont les mêmes dans les deux calculs."><span>Le capital final est différent</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -482,7 +482,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div data-rappel-equation>
-    <p>Dans <span class="m">1\,200(1+\tau)^4=1\,500</span>, on défait les opérations dans l'ordre inverse&nbsp;: la multiplication par 1&nbsp;200 (diviser les deux membres), la puissance 4 (racine quatrième des deux membres), le «&nbsp;+1&nbsp;» (retirer 1 des deux côtés).</p>
+    <p>Dans <span class="m">1\,200(1+\tau)^4=1\,500</span>, on défait les opérations en commençant par la dernière. D'abord, on divise les deux membres par 1&nbsp;200. Ensuite, on prend la racine quatrième des deux membres, pour enlever la puissance 4. Enfin, on retire 1 des deux côtés.</p>
   </div>
 </section>
 
@@ -493,24 +493,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · 5&nbsp;000&nbsp;€ deviennent 6&nbsp;000&nbsp;€ en 4 ans (composés)&nbsp;: taux annuel</div>
+      <div class="titre">Copie A · À intérêts composés, 5&nbsp;000&nbsp;€ deviennent 6&nbsp;000&nbsp;€ en 4 ans. On cherche le taux annuel.</div>
       <button type="button" class="ligne" data-r="Juste : $6\,000/5\,000=1{,}2$."><span class="m">(1+\tau)^4=1{,}2</span></button>
-      <button type="button" class="ligne" data-faux="Une puissance 4 se défait par une racine quatrième : $1+\tau=1{,}2^{1/4}\approx1{,}0466$, soit $\tau\approx4{,}66\,\%$."><span class="m">1+\tau=\dfrac{1{,}2}{4}=0{,}3</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant : un taux de −70 % pour un capital qui augmente doit alerter."><span class="m">\tau=-0{,}7</span></button>
+      <button type="button" class="ligne" data-faux="Pour enlever une puissance 4, on prend la racine quatrième : $1+\tau=1{,}2^{1/4}\approx1{,}0466$, soit $\tau\approx4{,}66\,\%$."><span class="m">1+\tau=\dfrac{1{,}2}{4}=0{,}3</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut. Un taux de −70 % est impossible ici, car le capital augmente."><span class="m">\tau=-0{,}7</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · 1&nbsp;500&nbsp;€ à 6&nbsp;% par an (composés)&nbsp;: durée pour atteindre 2&nbsp;000&nbsp;€</div>
+      <div class="titre">Copie B · On place 1&nbsp;500&nbsp;€ à 6&nbsp;% par an, à intérêts composés. On cherche la durée pour avoir 2&nbsp;000&nbsp;€.</div>
       <button type="button" class="ligne" data-r="Juste : on divise par 1 500."><span class="m">1{,}06^d=\tfrac43</span></button>
       <button type="button" class="ligne" data-r="Juste : le logarithme fait descendre l'exposant."><span class="m">d\ln1{,}06=\ln\tfrac43</span></button>
       <button type="button" class="ligne" data-faux="On divise par $\ln1{,}06$, pas par $1{,}06$ : $d=\dfrac{\ln(4/3)}{\ln1{,}06}\approx4{,}94$ ans."><span class="m">d=\dfrac{\ln(4/3)}{1{,}06}\approx0{,}27</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · 2&nbsp;500&nbsp;€ à 3&nbsp;% par an (composés)&nbsp;: première échéance où l'on a au moins 3&nbsp;500&nbsp;€</div>
-      <button type="button" class="ligne" data-faux="Une puissance $d$ ne se défait pas en divisant par la base : on applique $\ln$. $d\geq\dfrac{\ln1{,}4}{\ln1{,}03}\approx11{,}38$, donc 12 ans."><span class="m">1{,}03^d\geq1{,}4\iff d\geq\dfrac{1{,}4}{1{,}03}</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">\approx1{,}36</span></button>
-      <button type="button" class="ligne" data-r="Cohérent avec la ligne précédente… mais gagner 40 % en 2 ans à 3 % par an doit alerter.">donc 2 ans</button>
+      <div class="titre">Copie C · On place 2&nbsp;500&nbsp;€ à 3&nbsp;% par an, à intérêts composés. Après combien d'années entières a-t-on au moins 3&nbsp;500&nbsp;€&nbsp;?</div>
+      <button type="button" class="ligne" data-faux="Pour faire descendre l'exposant $d$, on ne divise pas par la base : on applique $\ln$. $d\geq\dfrac{\ln1{,}4}{\ln1{,}03}\approx11{,}38$, donc 12 ans."><span class="m">1{,}03^d\geq1{,}4\iff d\geq\dfrac{1{,}4}{1{,}03}</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\approx1{,}36</span></button>
+      <button type="button" class="ligne" data-r="L&#x27;arrondi est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut. Gagner 40 % en 2 ans à 3 % par an, c&#x27;est impossible.">donc 2 ans</button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -520,7 +520,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="5 et 6">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Retrouver un taux composé (à 0,01&nbsp;% près) ou la première échéance qui atteint un objectif. Calculatrice nécessaire.</p>
+  <p>Tous les placements sont à intérêts composés. Il faut trouver un taux (à 0,01&nbsp;% près), ou le nombre d'années entières pour atteindre une somme. Prenez une calculatrice.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -531,10 +531,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="memo">
     <ol>
       <li>Toujours commencer par diviser par <span class="m">C_0</span>&nbsp;: <span class="m">(1+\tau)^n=\dfrac{C}{C_0}</span>.</li>
-      <li>Taux&nbsp;: <span class="m">\tau=\Big(\dfrac{C}{C_0}\Big)^{1/n}-1</span>, une racine, jamais une division par <span class="m">n</span>.</li>
+      <li>Taux&nbsp;: <span class="m">\tau=\Big(\dfrac{C}{C_0}\Big)^{1/n}-1</span>. On prend une racine, on ne divise jamais par <span class="m">n</span>.</li>
       <li>Durée&nbsp;: <span class="m">d=\dfrac{\ln(C/C_0)}{\ln(1+\tau)}</span>&nbsp;; on divise par <span class="m">\ln(1+\tau)</span>, pas par <span class="m">1+\tau</span>.</li>
-      <li>Échéances entières&nbsp;: le premier entier au-delà de <span class="m">d</span>, vérifié à cet indice et au précédent.</li>
-      <li>Pour un même résultat, le taux composé est plus petit que le taux simple (sur plus d'une période).</li>
+      <li>Pour un nombre entier d'années, on prend le premier entier plus grand que <span class="m">d</span> (ou égal à <span class="m">d</span>). On vérifie que l'objectif est atteint cette année-là, et pas l'année d'avant.</li>
+      <li>Pour arriver au même capital en plusieurs périodes, le taux composé est plus petit que le taux simple.</li>
     </ol>
   </div>
   <div class="suite">
@@ -676,7 +676,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -745,7 +745,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -830,7 +830,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -983,7 +983,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1028,12 +1028,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1402,9 +1402,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1535,10 +1535,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1717,8 +1717,8 @@ const eg3 = (v, k = 2) => (Math.abs(v - Math.round(v * 10 ** k) / 10 ** k) < 1e-
     R.segment(0, C, 16, C, {couleur: "var(--inc)", epaisseur: 2, tirets: "none"});
     for (let k = 0; k <= 16; k++) R.point(k, f(k), {couleur: k >= n ? "var(--ok)" : "var(--op)", r: k === n ? 7 : 4});
     if (d <= 16) R.segment(d, 4500, d, C, {couleur: "var(--inc)"});
-    $("#m-d").innerHTML = d > 16 ? "Objectif hors du graphique&nbsp;: augmentez le taux." :
-      `Durée réelle&nbsp;: <i>d</i> = ln(${fr(C / C0, 4)}) / ln(${fr(1 + t, 3)}) ${Number.isInteger(arrondi(d * 100)) ? "=" : "≈"} <strong>${fr(d, 2)} an${d < 2 ? "" : "s"}</strong>. Première échéance annuelle&nbsp;: <strong>${n} an${n > 1 ? "s" : ""}</strong> (<i>C</i><sub>${n - 1}</sub> ${egMontant(f(n - 1))}&nbsp;€, <i>C</i><sub>${n}</sub> ${egMontant(f(n))}&nbsp;€).`;
+    $("#m-d").innerHTML = d > 16 ? "L'objectif est atteint après la fin du graphique&nbsp;: augmentez le taux." :
+      `Durée exacte&nbsp;: <i>d</i> = ln(${fr(C / C0, 4)}) / ln(${fr(1 + t, 3)}) ${Number.isInteger(arrondi(d * 100)) ? "=" : "≈"} <strong>${fr(d, 2)} an${d < 2 ? "" : "s"}</strong>. Nombre entier d'années à attendre&nbsp;: <strong>${n} an${n > 1 ? "s" : ""}</strong> (<i>C</i><sub>${n - 1}</sub> ${egMontant(f(n - 1))}&nbsp;€, <i>C</i><sub>${n}</sub> ${egMontant(f(n))}&nbsp;€).`;
   }
   rt.addEventListener("input", dessiner); rc.addEventListener("input", dessiner); addEventListener("resize", dessiner);
   dessiner();
@@ -1729,39 +1729,39 @@ function tirerTaux3() {
   const mensuel = Math.random() < .3, q = mensuel ? choisir([1.002, 1.004, 1.005, 1.008, 1.01]) : choisir([1.015, 1.02, 1.025, 1.03, 1.035, 1.04, 1.045, 1.05, 1.06, 1.07]);
   const n = mensuel ? choisir([6, 9, 12, 18, 24]) : alea(2, 10), C0 = choisir([1000, 1500, 2000, 2500, 4000, 5000, 8000, 10000]), C = Math.round(C0 * q ** n * 100) / 100, u = mensuel ? "mois" : "ans";
   const k = C / C0, kT = `\\dfrac{${e3(C)}}{${e3(C0)}}`;
-  return { consigne: `À intérêts composés, ${fr(C0)}&nbsp;€ deviennent ${montant(C)}&nbsp;€ en ${n} ${u}. Taux ${mensuel ? "mensuel" : "annuel"} (à 0,01&nbsp;% près)&nbsp;?`, depart: `${e3(C0)}\\,(1+\\tau)^{${n}}=${e3(C)}`, brut: {type: "t", q, n, C0, C},
+  return { consigne: `À intérêts composés, ${fr(C0)}&nbsp;€ deviennent ${montant(C)}&nbsp;€ en ${n} ${u}. Quel est le taux ${mensuel ? "mensuel" : "annuel"} (à 0,01&nbsp;% près)&nbsp;?`, depart: `${e3(C0)}\\,(1+\\tau)^{${n}}=${e3(C)}`, brut: {type: "t", q, n, C0, C},
     etapes: [
-      { question: "première opération&nbsp;?", choix: `$\\fct{z/${e3(C0)}}$`, ok: "Oui : on isole la puissance.", indice: `Isolez $(1+\\tau)^{${n}}$.`,
-        faux: [{choix: `$\\fct{z^{1/${n}}}$`, v: "non", r: `La puissance est multipliée par $${e3(C0)}$ : divisez d'abord.`}, {choix: `$\\fct{z-${e3(C0)}}$`, v: "non", r: "On divise."}],
+      { question: "quelle est la première opération&nbsp;?", choix: `$\\fct{z/${e3(C0)}}$`, ok: "Oui : on isole la puissance.", indice: `Isolez $(1+\\tau)^{${n}}$.`,
+        faux: [{choix: `$\\fct{z^{1/${n}}}$`, v: "non", r: `La puissance est multipliée par $${e3(C0)}$ : divisez d'abord.`}, {choix: `$\\fct{z-${e3(C0)}}$`, v: "non", r: "C'est une multiplication : pour la défaire, on divise."}],
         ligne: `(1+\\tau)^{${n}}=${kT}`, note: `\\fct{z/${e3(C0)}}` },
-      { question: "puis&nbsp;?", choix: `$\\fct{z^{1/${n}}}$`, ok: `Oui : la racine ${n === 2 ? "carrée" : n + "-ième"} défait la puissance ${n}.`, indice: `Quelle fonction défait $z\\mapsto z^{${n}}$ ?`,
-        faux: [{choix: `$\\fct{z/${n}}$`, v: "non", r: "Une puissance ne se défait pas par une division."}, {choix: "$\\fct{\\ln z}$", v: "bof", r: "Possible, mais il faudrait ensuite repasser par l'exponentielle : la racine est directe."}],
+      { question: "que fait-on ensuite&nbsp;?", choix: `$\\fct{z^{1/${n}}}$`, ok: `Oui : la racine ${n === 2 ? "carrée" : n + "-ième"} enlève la puissance ${n}.`, indice: `Quelle opération est l'inverse de $z\\mapsto z^{${n}}$ ?`,
+        faux: [{choix: `$\\fct{z/${n}}$`, v: "non", r: "Pour enlever une puissance, on ne divise pas."}, {choix: "$\\fct{\\ln z}$", v: "bof", r: "C'est possible, mais il faudrait ensuite utiliser l'exponentielle. Avec la racine, c'est plus rapide."}],
         ligne: `1+\\tau=\\Big(${kT}\\Big)^{1/${n}}${eg3(k ** (1 / n), 5)}`, note: `\\fct{z^{1/${n}}}` },
-      { question: "enfin&nbsp;?", choix: "$\\fct{z-1}$", ok: "Oui.", indice: "Il reste le « 1+ ».", faux: [{choix: "$\\fct{z+1}$", v: "non", r: "On retire 1."}, {choix: "$\\fct{z/1}$", v: "non", r: "Le 1 est ajouté : on le retire."}],
+      { question: "quelle est la dernière opération&nbsp;?", choix: "$\\fct{z-1}$", ok: "Oui.", indice: "Il reste le « 1+ » à enlever.", faux: [{choix: "$\\fct{z+1}$", v: "non", r: "Pour enlever « 1+ », on retire 1."}, {choix: "$\\fct{z/1}$", v: "non", r: "Le 1 est ajouté : on le retire."}],
         ligne: `\\tau${eg3(k ** (1 / n) - 1, 5)}`, note: "\\fct{z-1}" }],
-    question: "Dernière étape : le taux en %, arrondi à 0,01 % (par exemple 3,25).", reponse: arrondi((q - 1) * 100),
-    retourFaux: v => Math.abs(v - (k - 1) / n * 100) < .006 ? "C'est le taux simple : en composés, on prend une racine." : Math.abs(v - (q - 1)) < 1e-6 ? "C'est l'écriture décimale : multipliez par 100." : Math.abs(v - (k - 1) * 100) < .006 ? `C'est la hausse totale sur ${n} ${u}.` : "Ce n'est pas le bon taux.",
-    aideFinale: `Calculatrice : <code>(${C}/${C0})^(1/${n})-1</code>, puis ×100.`, verif: `$\\tau${eg3((k ** (1 / n) - 1) * 100)}\\,\\%$. Contrôle : $${e3(C0)}\\times${nt(q)}^{${n}}${centimes(egTeX(C0 * q ** n))}$ ✓.` };
+    question: "Dernière étape : quel est le taux en %, arrondi à 0,01 % (par exemple 3,25)&nbsp;?", reponse: arrondi((q - 1) * 100),
+    retourFaux: v => Math.abs(v - (k - 1) / n * 100) < .006 ? "C'est le taux en intérêts simples. En intérêts composés, on prend une racine." : Math.abs(v - (q - 1)) < 1e-6 ? "C'est l'écriture décimale : multipliez par 100." : Math.abs(v - (k - 1) * 100) < .006 ? `C'est la hausse totale sur ${n} ${u}.` : "Ce n'est pas le bon taux.",
+    aideFinale: `Calculatrice : <code>(${C}/${C0})^(1/${n})-1</code>, puis ×100.`, verif: `$\\tau${eg3((k ** (1 / n) - 1) * 100)}\\,\\%$. Vérification : $${e3(C0)}\\times${nt(q)}^{${n}}${centimes(egTeX(C0 * q ** n))}$ ✓.` };
 }
 function tirerDuree3() {
   for (;;) {
     const q = choisir([1.02, 1.025, 1.03, 1.04, 1.05, 1.06, 1.08]), K = choisir([1.2, 1.25, 1.3, 1.4, 1.5, 2]), C0 = choisir([1000, 2000, 2500, 4000, 5000, 10000]), C = arrondi(C0 * K), d = Math.log(K) / Math.log(q);
     if (d - Math.floor(d) < .05 || Math.ceil(d) - d < .05) continue;
     const n = Math.ceil(d);
-    return { consigne: `${fr(C0)}&nbsp;€ à intérêts composés, ${pc3(q - 1)}&nbsp;% par an. Première échéance annuelle où l'on dispose d'au moins ${fr(C)}&nbsp;€&nbsp;?`, depart: `${e3(C0)}\\times${nt(q)}^d\\geq${e3(C)}`, brut: {type: "d", q, C0, C, n},
+    return { consigne: `On place ${fr(C0)}&nbsp;€ à intérêts composés, à ${pc3(q - 1)}&nbsp;% par an. Après combien d'années entières a-t-on au moins ${fr(C)}&nbsp;€&nbsp;?`, depart: `${e3(C0)}\\times${nt(q)}^d\\geq${e3(C)}`, brut: {type: "d", q, C0, C, n},
       etapes: [
-        { question: "première opération&nbsp;?", choix: `$\\fct{z/${e3(C0)}}$`, ok: "Oui.", indice: "Isolez la puissance.",
-          faux: [{choix: `$\\fct{z-${e3(C0)}}$`, v: "non", r: `$${e3(C0)}$ multiplie : on divise.`}, {choix: "$\\fct{\\ln z}$", v: "bof", r: "Possible, mais il faudrait développer le logarithme d'un produit : divisez d'abord."}],
+        { question: "quelle est la première opération&nbsp;?", choix: `$\\fct{z/${e3(C0)}}$`, ok: "Oui.", indice: "Isolez la puissance.",
+          faux: [{choix: `$\\fct{z-${e3(C0)}}$`, v: "non", r: `$${e3(C0)}$ multiplie : on divise.`}, {choix: "$\\fct{\\ln z}$", v: "bof", r: "C'est possible, mais il faudrait calculer le logarithme d'un produit. C'est plus simple de diviser d'abord."}],
           ligne: `${nt(q)}^d\\geq${nt(K)}`, note: `\\fct{z/${e3(C0)}}` },
-        { question: "pour faire descendre l'exposant&nbsp;?", choix: "$\\fct{\\ln z}$", ok: "Oui : $\\ln$ est croissante, le sens est conservé.", indice: "Quelle fonction fait descendre un exposant ?",
-          faux: [{choix: `$\\fct{z^{1/d}}$`, v: "non", r: "L'inconnue est l'exposant lui-même : c'est le logarithme qui le fait descendre."}, {choix: `$\\fct{z/${nt(q)}}$`, v: "non", r: "Diviser par la base ne fait pas descendre l'exposant."}],
+        { question: "que faire pour que l'exposant descende&nbsp;?", choix: "$\\fct{\\ln z}$", ok: "Oui : la fonction $\\ln$ est croissante, donc le sens de l'inégalité ne change pas.", indice: "Quelle fonction fait descendre un exposant ?",
+          faux: [{choix: `$\\fct{z^{1/d}}$`, v: "non", r: "L'inconnue $d$ est en exposant. Pour la faire descendre, il faut un logarithme."}, {choix: `$\\fct{z/${nt(q)}}$`, v: "non", r: "Quand on divise par la base, l'exposant ne descend pas."}],
           ligne: `d\\ln${nt(q)}\\geq\\ln${nt(K)}`, note: "\\fct{\\ln z}" },
-        { question: "puis&nbsp;?", choix: `$\\fct{z/\\ln${nt(q)}}$, sens conservé`, ok: `Oui : $\\ln${nt(q)}>0$.`, indice: `$${nt(q)}>1$ : le signe de $\\ln${nt(q)}$ ?`,
-          faux: [{choix: `$\\fct{z/\\ln${nt(q)}}$, sens inversé`, v: "non", r: `$${nt(q)}>1$, donc $\\ln${nt(q)}>0$ : le sens est conservé.`}, {choix: `$\\fct{z/${nt(q)}}$`, v: "non", r: "On divise par $\\ln" + nt(q) + "$, pas par $" + nt(q) + "$."}],
+        { question: "que fait-on ensuite&nbsp;?", choix: `$\\fct{z/\\ln${nt(q)}}$, sens conservé`, ok: `Oui : $\\ln${nt(q)}>0$.`, indice: `$${nt(q)}>1$, donc quel est le signe de $\\ln${nt(q)}$ ?`,
+          faux: [{choix: `$\\fct{z/\\ln${nt(q)}}$, sens inversé`, v: "non", r: `$${nt(q)}>1$, donc $\\ln${nt(q)}>0$ : le sens de l'inégalité ne change pas.`}, {choix: `$\\fct{z/${nt(q)}}$`, v: "non", r: "On divise par $\\ln" + nt(q) + "$, pas par $" + nt(q) + "$."}],
           ligne: `d\\geq\\dfrac{\\ln${nt(K)}}{\\ln${nt(q)}}\\approx${ap3(d)}`, note: `\\fct{z/\\ln${nt(q)}}` }],
-      question: "Dernière étape : la première échéance, en années (un entier).", reponse: n,
-      retourFaux: v => v === n - 1 ? `$${n - 1}<${ap3(d)}$ : à cette échéance, $C${centimes(egTeX(C0 * q ** (n - 1)))}$ € seulement.` : !Number.isInteger(v) ? "Une échéance annuelle est un nombre entier d'années." : "Ce n'est pas la bonne échéance.",
-      aideFinale: `Le premier entier supérieur ou égal à $${ap3(d)}$.`, verif: `$C_{${n - 1}}${centimes(egTeX(C0 * q ** (n - 1)))}<${e3(C)}$ et $C_{${n}}${centimes(egTeX(C0 * q ** n))}\\geq${e3(C)}$ ✓.` };
+      question: "Dernière étape : combien d'années entières faut-il attendre&nbsp;?", reponse: n,
+      retourFaux: v => v === n - 1 ? `$${n - 1}<${ap3(d)}$ : à la fin de cette année, on a seulement $C${centimes(egTeX(C0 * q ** (n - 1)))}$ €.` : !Number.isInteger(v) ? "Il faut un nombre entier d'années." : "Ce n'est pas le bon nombre d'années.",
+      aideFinale: `Prenez le premier entier supérieur ou égal à $${ap3(d)}$.`, verif: `$C_{${n - 1}}${centimes(egTeX(C0 * q ** (n - 1)))}<${e3(C)}$ et $C_{${n}}${centimes(egTeX(C0 * q ** n))}\\geq${e3(C)}$ ✓.` };
   }
 }
 const tirerExo = () => Math.random() < .5 ? tirerTaux3() : tirerDuree3();
@@ -1771,33 +1771,33 @@ exerciceGuide($("#exo"), {tirer: tirerExo, cle: PAGE, suite: "les exercices 5 et
 const pcQ = o => { const q = qValeur(o); q.choix.forEach((c, i) => { c.t = `$${ap3(i === 0 ? o.juste : o.faux[i - 1].v)}\\,\\%$`; }); return q; };
 const QCM = [
   () => { const C0 = choisir([2000, 5000, 8000]), k = choisir([1.1, 1.2, 1.25, 1.3, 1.5]), n = alea(3, 8), t = (k ** (1 / n) - 1) * 100;
-    return pcQ({enonce: `À intérêts composés, ${fr(C0)}&nbsp;€ deviennent ${fr(C0 * k)}&nbsp;€ en ${n} ans. Taux annuel (à 0,01&nbsp;% près)&nbsp;?`, juste: t, calcul: (Math.pow(C0 * k / C0, 1 / n) - 1) * 100,
-      faux: [{v: (k - 1) / n * 100, r: "C'est le taux simple : en composés, on prend une racine."}, {v: (k ** (1 / (n - 1)) - 1) * 100, r: `Il y a ${n} périodes, pas ${n - 1}.`}, {v: (k - 1) * 100, r: `C'est la hausse totale sur ${n} ans.`}],
+    return pcQ({enonce: `À intérêts composés, ${fr(C0)}&nbsp;€ deviennent ${fr(C0 * k)}&nbsp;€ en ${n} ans. Quel est le taux annuel (à 0,01&nbsp;% près)&nbsp;?`, juste: t, calcul: (Math.pow(C0 * k / C0, 1 / n) - 1) * 100,
+      faux: [{v: (k - 1) / n * 100, r: "C'est le taux en intérêts simples. En intérêts composés, on prend une racine."}, {v: (k ** (1 / (n - 1)) - 1) * 100, r: `Il y a ${n} périodes, pas ${n - 1}.`}, {v: (k - 1) * 100, r: `C'est la hausse totale sur ${n} ans.`}],
       corr: `<p>$(1+\\tau)^{${n}}=${nt(k)}$, donc $\\tau=${nt(k)}^{1/${n}}-1\\approx${ap3(t)}\\,\\%$.</p>`}); },
   () => { const k = choisir([1.04, 1.05, 1.06, 1.08]), n = choisir([4, 6, 12]);
-    return { enonce: `Sur ${n} mois, un capital augmente de ${pc3(k - 1)}&nbsp;%. Comparez le taux mensuel simple et le taux mensuel composé qui donnent ce résultat.`, choix: [{t: "Le taux composé est plus petit", ok: true}, {t: "Le taux composé est plus grand", r: "Les intérêts composés rapportent davantage : il faut un taux plus petit pour le même résultat."}, {t: "Ils sont égaux", r: `$\\frac{${nt(arrondi(k - 1))}}{${n}}${eg3((k - 1) / n * 100, 4)}\\,\\%$ contre $${nt(k)}^{1/${n}}-1\\approx${ap3((k ** (1 / n) - 1) * 100, 4)}\\,\\%$.`}],
-      corr: `<p>Simple : $${eg3((k - 1) / n * 100, 4).replace("=", "")}\\,\\%$ ; composé : $\\approx${ap3((k ** (1 / n) - 1) * 100, 4)}\\,\\%$. Les intérêts sur intérêts permettent un taux plus faible.</p>` }; },
+    return { enonce: `Sur ${n} mois, un capital augmente de ${pc3(k - 1)}&nbsp;%. On calcule le taux mensuel qui donne ce résultat en intérêts simples (taux simple) et en intérêts composés (taux composé). Lequel est le plus petit&nbsp;?`, choix: [{t: "Le taux composé est plus petit", ok: true}, {t: "Le taux composé est plus grand", r: "Les intérêts composés rapportent plus. Un taux plus petit suffit donc pour avoir le même résultat."}, {t: "Ils sont égaux", r: `$\\frac{${nt(arrondi(k - 1))}}{${n}}${eg3((k - 1) / n * 100, 4)}\\,\\%$ en intérêts simples, et $${nt(k)}^{1/${n}}-1\\approx${ap3((k ** (1 / n) - 1) * 100, 4)}\\,\\%$ en intérêts composés.`}],
+      corr: `<p>Simple : $${eg3((k - 1) / n * 100, 4).replace("=", "")}\\,\\%$ ; composé : $\\approx${ap3((k ** (1 / n) - 1) * 100, 4)}\\,\\%$. Grâce aux intérêts sur intérêts, un taux plus petit suffit.</p>` }; },
   () => { const q = choisir([1.02, 1.03, 1.04, 1.05]), K = choisir([1.2, 1.5, 2]), d = Math.log(K) / Math.log(q);
-    return qValeur({enonce: `Résolvez $${nt(q)}^d=${nt(K)}$ (durée réelle, en années).`, juste: d, calcul: Math.log(K) / Math.log(q),
+    return qValeur({enonce: `Résolvez $${nt(q)}^d=${nt(K)}$ (la durée $d$ est en années et peut être un nombre à virgule).`, juste: d, calcul: Math.log(K) / Math.log(q),
       faux: [{v: Math.log(K) / q, r: `On divise par $\\ln${nt(q)}$, pas par $${nt(q)}$.`}, {v: K / q, r: "Il faut un logarithme pour faire descendre l'exposant."}, {v: Math.log(K / q), r: "$\\frac{\\ln a}{\\ln b}\\neq\\ln\\frac ab$."}],
       corr: `<p>$d\\ln${nt(q)}=\\ln${nt(K)}$, donc $d=\\frac{\\ln${nt(K)}}{\\ln${nt(q)}}\\approx${ap3(d)}$.</p>`}); },
   () => { let q, K, d; do { q = choisir([1.02, 1.03, 1.04, 1.05, 1.06]); K = choisir([1.3, 1.4, 1.5, 1.8]); d = Math.log(K) / Math.log(q); } while (d % 1 < .05 || d % 1 > .95);
     const C0 = choisir([1000, 2000, 5000]), n = Math.ceil(d);
-    return qValeur({enonce: `${fr(C0)}&nbsp;€ à ${pc3(q - 1)}&nbsp;% par an, composés. Première échéance annuelle avec au moins ${fr(C0 * K)}&nbsp;€&nbsp;?`, juste: n, calcul: n, unite: "&nbsp;ans",
-      faux: [{v: Math.floor(d), r: `$d\\approx${ap3(d)}$ : à ${Math.floor(d)} ans, l'objectif n'est pas encore atteint.`}, {v: Math.ceil((K - 1) / (q - 1)), r: "C'est le calcul en intérêts simples."}, {v: n + 1, r: `À ${n} ans, c'est déjà atteint.`}],
-      corr: `<p>$d\\geq\\frac{\\ln${nt(K)}}{\\ln${nt(q)}}\\approx${ap3(d)}$ : première échéance ${n} ans.</p>`,
+    return qValeur({enonce: `On place ${fr(C0)}&nbsp;€ à ${pc3(q - 1)}&nbsp;% par an, à intérêts composés. Après combien d'années entières a-t-on au moins ${fr(C0 * K)}&nbsp;€&nbsp;?`, juste: n, calcul: n, unite: "&nbsp;ans",
+      faux: [{v: Math.floor(d), r: `$d\\approx${ap3(d)}$ : à ${Math.floor(d)} ans, on n'a pas encore cette somme.`}, {v: Math.ceil((K - 1) / (q - 1)), r: "C'est le calcul en intérêts simples."}, {v: n + 1, r: `Après ${n} ans, l'objectif est déjà atteint.`}],
+      corr: `<p>$d\\geq\\frac{\\ln${nt(K)}}{\\ln${nt(q)}}\\approx${ap3(d)}$. Il faut donc attendre ${n} ans.</p>`,
       controle: () => C0 * q ** n >= C0 * K && C0 * q ** (n - 1) < C0 * K ? [] : ["faux"]}); },
-  () => ({ enonce: "Pour isoler $\\tau$ dans $C_0(1+\\tau)^n=C$, quel est l'ordre des opérations&nbsp;?", choix: [{t: "$\\fct{z/C_0}$, puis $\\fct{z^{1/n}}$, puis $\\fct{z-1}$", ok: true}, {t: "$\\fct{z-1}$, puis $\\fct{z/C_0}$, puis $\\fct{z^{1/n}}$", r: "Le 1 est à l'intérieur de la puissance : on le retire en dernier."}, {t: "$\\fct{z/C_0}$, puis $\\fct{z/n}$, puis $\\fct{z-1}$", r: "Une puissance se défait par une racine."}],
-    corr: "<p>On défait dans l'ordre inverse : multiplication par $C_0$, puissance $n$, puis le « +1 ».</p>" }),
-  () => ({ enonce: "La durée réelle solution de $C_0(1+\\tau)^d=C$ est&nbsp;:", choix: [{t: "$d=\\dfrac{\\ln(C/C_0)}{\\ln(1+\\tau)}$", ok: true}, {t: "$d=\\dfrac{\\ln(C/C_0)}{1+\\tau}$", r: "On divise par $\\ln(1+\\tau)$."}, {t: "$d=\\ln\\Big(\\dfrac{C/C_0}{1+\\tau}\\Big)$", r: "$\\frac{\\ln a}{\\ln b}\\neq\\ln\\frac ab$."}, {t: "$d=\\dfrac{C/C_0-1}{\\tau}$", r: "C'est la durée en intérêts simples."}],
+  () => ({ enonce: "Pour isoler $\\tau$ dans $C_0(1+\\tau)^n=C$, quel est l'ordre des opérations&nbsp;?", choix: [{t: "$\\fct{z/C_0}$, puis $\\fct{z^{1/n}}$, puis $\\fct{z-1}$", ok: true}, {t: "$\\fct{z-1}$, puis $\\fct{z/C_0}$, puis $\\fct{z^{1/n}}$", r: "Le 1 est à l'intérieur de la puissance : on le retire en dernier."}, {t: "$\\fct{z/C_0}$, puis $\\fct{z/n}$, puis $\\fct{z-1}$", r: "Pour enlever une puissance, on prend une racine."}],
+    corr: "<p>On commence par défaire la dernière opération : d'abord la multiplication par $C_0$, ensuite la puissance $n$, enfin le « +1 ».</p>" }),
+  () => ({ enonce: "On cherche la durée $d$ pour que $C_0(1+\\tau)^d=C$. Quelle est la bonne formule&nbsp;?", choix: [{t: "$d=\\dfrac{\\ln(C/C_0)}{\\ln(1+\\tau)}$", ok: true}, {t: "$d=\\dfrac{\\ln(C/C_0)}{1+\\tau}$", r: "On divise par $\\ln(1+\\tau)$."}, {t: "$d=\\ln\\Big(\\dfrac{C/C_0}{1+\\tau}\\Big)$", r: "$\\frac{\\ln a}{\\ln b}\\neq\\ln\\frac ab$."}, {t: "$d=\\dfrac{C/C_0-1}{\\tau}$", r: "C'est la durée en intérêts simples."}],
     corr: "<p>$\\ln$ fait descendre l'exposant : $d\\ln(1+\\tau)=\\ln(C/C_0)$.</p>" }),
   () => { const C0 = choisir([1000, 4000]), q = choisir([1.004, 1.005, 1.01]), n = choisir([12, 18, 24]), C = Math.round(C0 * q ** n * 100) / 100;
-    return pcQ({enonce: `${fr(C0)}&nbsp;€ deviennent ${montant(C)}&nbsp;€ en ${n} mois, à intérêts composés. Taux <strong>mensuel</strong> (à 0,01&nbsp;% près)&nbsp;?`, juste: (Math.pow(C / C0, 1 / n) - 1) * 100, calcul: Math.exp(Math.log(C / C0) / n) * 100 - 100,
-      faux: [{v: (C / C0 - 1) / n * 100, r: "C'est le taux simple."}, {v: ((C / C0) ** (12 / n) - 1) * 100, r: "C'est un taux annuel."}, {v: (C / C0 - 1) * 100, r: "C'est la hausse totale."}],
+    return pcQ({enonce: `${fr(C0)}&nbsp;€ deviennent ${montant(C)}&nbsp;€ en ${n} mois, à intérêts composés. Quel est le taux <strong>mensuel</strong> (à 0,01&nbsp;% près)&nbsp;?`, juste: (Math.pow(C / C0, 1 / n) - 1) * 100, calcul: Math.exp(Math.log(C / C0) / n) * 100 - 100,
+      faux: [{v: (C / C0 - 1) / n * 100, r: "C'est le taux en intérêts simples."}, {v: ((C / C0) ** (12 / n) - 1) * 100, r: "C'est un taux annuel."}, {v: (C / C0 - 1) * 100, r: "C'est la hausse totale."}],
       corr: `<p>$\\tau=\\Big(\\frac{${e3(C)}}{${e3(C0)}}\\Big)^{1/${n}}-1\\approx${nt(arrondi((q - 1) * 100))}\\,\\%$ par mois.</p>`}); },
   () => { const d = alea(4, 14) + choisir([.12, .37, .58, .83]), n = Math.ceil(d);
-    return { enonce: `On a trouvé $d\\approx${nt(d)}$ ans pour atteindre un objectif. Pour vérifier la première échéance annuelle, on calcule&nbsp;:`, choix: [{t: `$C_{${n - 1}}$ et $C_{${n}}$`, ok: true}, {t: `$C_{${nt(d)}}$ seulement`, r: "On vérifie aux échéances entières."}, {t: `$C_{${n}}$ et $C_{${n + 1}}$`, r: `Il faut montrer que ${n - 1} ans ne suffisent pas.`}],
-      corr: `<p>$C_{${n - 1}}$ doit être sous l'objectif et $C_{${n}}$ au-dessus.</p>` }; },
+    return { enonce: `Pour atteindre une somme, on a trouvé $d\\approx${nt(d)}$ ans. On répond donc ${n} ans. Que faut-il calculer pour vérifier&nbsp;?`, choix: [{t: `$C_{${n - 1}}$ et $C_{${n}}$`, ok: true}, {t: `$C_{${nt(d)}}$ seulement`, r: "On vérifie avec des nombres entiers d'années."}, {t: `$C_{${n}}$ et $C_{${n + 1}}$`, r: `Il faut montrer que ${n - 1} ans ne suffisent pas.`}],
+      corr: `<p>$C_{${n - 1}}$ doit être plus petit que la somme voulue. $C_{${n}}$ doit être plus grand, ou égal.</p>` }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

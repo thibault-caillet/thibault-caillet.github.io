@@ -377,20 +377,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 5 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Comparer des placements&nbsp;: capital, intérêts, rendement</h1>
-  <p class="chapeau">«&nbsp;Le meilleur placement&nbsp;» dépend de la question posée&nbsp;: le plus gros <strong>capital final</strong>, le plus d'<strong>intérêts</strong> en euros, ou le meilleur <strong>rendement</strong> (les intérêts rapportés à la mise). Et les intérêts composés ne gagnent pas toujours&nbsp;: sur moins d'une période, les simples rapportent plus.</p>
+  <p class="chapeau">Quel est le meilleur placement&nbsp;? Il y a trois façons de comparer&nbsp;: le <strong>capital final</strong>, les <strong>intérêts</strong> en euros, ou le <strong>rendement</strong>, c'est-à-dire les intérêts divisés par la somme placée. Attention&nbsp;: les intérêts composés ne rapportent pas toujours plus. Pendant moins d'une période, les intérêts simples rapportent plus.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="9">
   <div class="num">1 · La situation</div>
   <h2>Petit placement, grand placement</h2>
-  <p>En un an, le placement A transforme 1&nbsp;000&nbsp;€ en 1&nbsp;080&nbsp;€&nbsp;; le placement B transforme 5&nbsp;000&nbsp;€ en 5&nbsp;250&nbsp;€.</p>
+  <p>On compare deux placements d'un an. Avec le placement A, on place 1&nbsp;000&nbsp;€ et on récupère 1&nbsp;080&nbsp;€. Avec le placement B, on place 5&nbsp;000&nbsp;€ et on récupère 5&nbsp;250&nbsp;€.</p>
   <div class="qcm">
-    <p class="question">Lequel a le meilleur rendement&nbsp;?</p>
+    <p class="question">Quel placement a le meilleur rendement&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="ok" data-r="Oui : A rapporte $\dfrac{80}{1\,000}=8\,\%$, B rapporte $\dfrac{250}{5\,000}=5\,\%$. B donne plus d'intérêts en euros (250 contre 80), parce qu'il part d'une mise plus grosse."><span>A</span></button>
-      <button type="button" data-v="non" data-r="B donne plus d'euros d'intérêts (250 €), mais pour une mise cinq fois plus grosse : $\dfrac{250}{5\,000}=5\,\%$, contre $\dfrac{80}{1\,000}=8\,\%$ pour A."><span>B</span></button>
-      <button type="button" data-v="non" data-r="Calculez les intérêts divisés par la mise : 8 % et 5 %."><span>Ils sont égaux</span></button>
+      <button type="button" data-v="ok" data-r="Oui : A rapporte $\dfrac{80}{1\,000}=8\,\%$ et B rapporte $\dfrac{250}{5\,000}=5\,\%$. Avec B, on gagne plus d'euros (250 € au lieu de 80 €), mais on a placé une somme plus grande."><span>A</span></button>
+      <button type="button" data-v="non" data-r="Avec B, on gagne plus d'euros (250 €), mais on a placé cinq fois plus d'argent. Le rendement de B est $\dfrac{250}{5\,000}=5\,\%$. Le rendement de A est $\dfrac{80}{1\,000}=8\,\%$."><span>B</span></button>
+      <button type="button" data-v="non" data-r="Divisez les intérêts par la somme placée : on trouve 8 % pour A et 5 % pour B."><span>Ils sont égaux</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -399,45 +399,45 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="9">
   <div class="num">2 · L'idée</div>
-  <h2>Simple ou composé&nbsp;: tout dépend de la durée</h2>
-  <p>On place 1&nbsp;000&nbsp;€. La droite est le modèle simple <span class="m">C_0(1+\tau d)</span>, la courbe le modèle composé <span class="m">C_0(1+\tau)^d</span> (durée réelle). Le taux est volontairement grand pour bien voir l'écart.</p>
+  <h2>Intérêts simples ou composés&nbsp;: cela dépend de la durée</h2>
+  <p>On place 1&nbsp;000&nbsp;€. La droite montre le capital en intérêts simples&nbsp;: <span class="m">C_0(1+\tau d)</span>. La courbe montre le capital en intérêts composés&nbsp;: <span class="m">C_0(1+\tau)^d</span>. La durée <span class="m">d</span> est en années et peut être un nombre à virgule. On a choisi un taux très grand pour bien voir la différence.</p>
   <div class="scene">
     <div class="reglages">
       <div class="curseur"><label for="r-t">Taux annuel</label><input id="r-t" type="range" min="5" max="40" step="5" value="30"><b id="v-t"></b></div>
       <div class="curseur"><label for="r-m">Durée</label><input id="r-m" type="range" min="1" max="36" step="1" value="6"><b id="v-m"></b></div>
     </div>
-    <p class="legende"><span><i style="background:var(--op)"></i>simple</span><span><i style="background:var(--inc)"></i>composé</span></p>
+    <p class="legende"><span><i style="background:var(--op)"></i>intérêts simples</span><span><i style="background:var(--inc)"></i>intérêts composés</span></p>
     <svg class="graphe" id="g-cmp" role="img" aria-label="Capital en intérêts simples et composés selon la durée"></svg>
     <p class="mesure" id="m-cmp" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Pour un taux positif</strong>&nbsp;: sur moins d'une période (<span class="m">0&lt;d&lt;1</span>), le simple donne plus&nbsp;; à <span class="m">d=1</span>, les deux sont égaux&nbsp;; au-delà, le composé donne plus. Par exemple <span class="m">\sqrt{1+\tau}&lt;1+\frac{\tau}{2}</span>.</p>
-    <p><strong>Trois grandeurs à ne pas confondre</strong>&nbsp;: capital final <span class="m">C_f</span>&nbsp;; intérêts <span class="m">C_f-C_0</span>&nbsp;; rendement <span class="m">\dfrac{C_f-C_0}{C_0}</span>, en %.</p>
+    <p><strong>Pour un taux positif</strong>&nbsp;: pendant moins d'une période (<span class="m">0&lt;d&lt;1</span>), les intérêts simples rapportent plus. Après une période exactement (<span class="m">d=1</span>), on gagne la même chose. Après plus d'une période, les intérêts composés rapportent plus. Par exemple, pour une demi-période, <span class="m">\sqrt{1+\tau}&lt;1+\frac{\tau}{2}</span>.</p>
+    <p><strong>Ne confondez pas ces trois résultats.</strong> Le capital final est <span class="m">C_f</span>. Les intérêts sont <span class="m">C_f-C_0</span>, en euros. Le rendement est <span class="m">\dfrac{C_f-C_0}{C_0}</span>, en %.</p>
   </div>
 </section>
 
 <!-- =============== 3. MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="9">
   <div class="num">3 · La méthode</div>
-  <h2>Choisir le critère, comparer à la même date</h2>
+  <h2>Calculer ce qu'on demande, sur la même durée</h2>
   <div class="encadre">
     <ol>
-      <li>Calculer chaque capital final avec <strong>son</strong> modèle (simple ou composé) et sa durée dans l'unité du taux.</li>
+      <li>Calculer le capital final de chaque placement. Attention à la formule (intérêts simples ou composés) et à la durée (dans l'unité du taux).</li>
       <li>Calculer ce que la question demande&nbsp;: <span class="m">C_f</span>, <span class="m">C_f-C_0</span> ou <span class="m">\dfrac{C_f-C_0}{C_0}</span>.</li>
-      <li>Comparer des grandeurs de même nature, sur la même durée. Un capital final plus gros ne veut pas dire un meilleur rendement.</li>
+      <li>Comparer le même résultat pour chaque placement, sur la même durée. Un placement peut avoir le plus grand capital final sans avoir le meilleur rendement.</li>
     </ol>
   </div>
 
-  <h3>Exemple 1 · Six mois, deux modèles (guidé)</h3>
+  <h3>Exemple 1 · Six mois, deux calculs (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>1&nbsp;000&nbsp;€ à 8&nbsp;% par an pendant 6 mois, soit <span class="m">d=0{,}5</span>.</p>
+      <p>On place 1&nbsp;000&nbsp;€ à 8&nbsp;% par an pendant 6 mois, donc <span class="m">d=0{,}5</span> année. On calcule le capital final en intérêts simples, puis en intérêts composés.</p>
       <div class="md">\begin{gathered} \text{simple :} \\ 1\,000\,(1+0{,}08\times0{,}5)=1\,040 \\[4pt] \text{composé :} \\ 1\,000\times1{,}08^{0{,}5}\approx1\,039{,}23 \end{gathered}</div>
       <div class="qcm">
-        <p class="question">Pourquoi le simple donne-t-il plus ici&nbsp;?</p>
+        <p class="question">Pourquoi gagne-t-on plus ici avec les intérêts simples&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : sur une fraction de période, $(1+\tau)^d<1+\tau d$. Les intérêts composés ne prennent l'avantage qu'au-delà d'une période."><span>La durée est inférieure à une période</span></button>
-          <button type="button" data-v="non" data-r="Ce n'est pas un arrondi : 1 040 et 1 039,23 diffèrent de 77 centimes."><span>À cause des arrondis</span></button>
+          <button type="button" data-v="ok" data-r="Oui : pendant moins d'une période, $(1+\tau)^d<1+\tau d$. Les intérêts composés rapportent plus seulement après une période complète."><span>La durée est plus courte qu'une période</span></button>
+          <button type="button" data-v="non" data-r="Ce n'est pas à cause des arrondis : entre 1 040 et 1 039,23, il y a 77 centimes de différence."><span>À cause des arrondis</span></button>
           <button type="button" data-v="non" data-r="Les intérêts composés ne donnent pas toujours plus : cela dépend de la durée."><span>C'est une erreur de calcul</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -449,9 +449,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Un rendement (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Un placement transforme 2&nbsp;400&nbsp;€ en 2&nbsp;508&nbsp;€.</p>
-      <div class="saisie" data-reponse="4.5" data-ok="Exact : intérêts $2\,508-2\,400=108$ €, rendement $\dfrac{108}{2\,400}=0{,}045=4{,}5\,\%$." data-non="Rendement = intérêts ÷ capital placé, en %." data-aide="$\dfrac{108}{2\,400}$.">
-        <p class="question">Rendement, en %&nbsp;?</p>
+      <p>On place 2&nbsp;400&nbsp;€ et on récupère 2&nbsp;508&nbsp;€.</p>
+      <div class="saisie" data-reponse="4.5" data-ok="Exact : les intérêts sont $2\,508-2\,400=108$ €. Le rendement est $\dfrac{108}{2\,400}=0{,}045=4{,}5\,\%$." data-non="Rendement = intérêts ÷ somme placée. Donnez le résultat en %." data-aide="$\dfrac{108}{2\,400}$.">
+        <p class="question">Quel est le rendement, en %&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Rendement en pourcentage</label><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;%</span><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -463,15 +463,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="scene etapes">
     <div class="etape">
       <div class="table-defile"><table class="donnees">
-        <thead><tr><th>Placement</th><th>Mise</th><th>Capital final</th><th>Intérêts</th><th>Rendement</th></tr></thead>
+        <thead><tr><th>Placement</th><th>Somme placée</th><th>Capital final</th><th>Intérêts</th><th>Rendement</th></tr></thead>
         <tbody><tr><td>C</td><td>3&nbsp;000&nbsp;€</td><td>3&nbsp;120&nbsp;€</td><td>120&nbsp;€</td><td>4&nbsp;%</td></tr><tr><td>D</td><td>10&nbsp;000&nbsp;€</td><td>10&nbsp;300&nbsp;€</td><td>300&nbsp;€</td><td>3&nbsp;%</td></tr></tbody>
       </table></div>
       <div class="qcm">
         <p class="question">Quelle phrase est juste&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="D a le plus gros capital final et le plus d'intérêts, mais son rendement (3 %) est plus faible."><span>D est meilleur sur les trois critères</span></button>
-          <button type="button" data-v="ok" data-r="Oui : chaque euro placé en C rapporte 4 centimes, contre 3 en D. D rapporte plus d'euros parce qu'il part d'une mise plus grosse."><span>D rapporte plus d'intérêts, C a le meilleur rendement</span></button>
-          <button type="button" data-v="non" data-r="D rapporte 300 € d'intérêts, C 120 €."><span>C rapporte plus d'intérêts</span></button>
+          <button type="button" data-v="non" data-r="D a le plus grand capital final et le plus d'intérêts, mais son rendement (3 %) est plus petit que celui de C."><span>D est le meilleur pour le capital final, les intérêts et le rendement</span></button>
+          <button type="button" data-v="ok" data-r="Oui : chaque euro placé rapporte 4 centimes avec C, et seulement 3 centimes avec D. Avec D, on gagne plus d'euros, car on a placé une somme plus grande."><span>D rapporte plus d'intérêts, C a le meilleur rendement</span></button>
+          <button type="button" data-v="non" data-r="C'est faux : D rapporte 300 € d'intérêts et C rapporte 120 €."><span>C rapporte plus d'intérêts</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -487,22 +487,22 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · Rendement d'un placement de 1&nbsp;600&nbsp;€ devenu 1&nbsp;672&nbsp;€</div>
+      <div class="titre">Copie A · On place 1&nbsp;600&nbsp;€ et on récupère 1&nbsp;672&nbsp;€. On cherche le rendement.</div>
       <button type="button" class="ligne" data-r="Juste.">intérêts&nbsp;: <span class="m">1\,672-1\,600=72</span>&nbsp;€</button>
-      <button type="button" class="ligne" data-faux="Le rendement rapporte les <strong>intérêts</strong> à la mise : $\dfrac{72}{1\,600}=4{,}5\,\%$. $\dfrac{1\,672}{1\,600}=1{,}045$ est le coefficient."><span>rendement&nbsp;: <span class="m">\dfrac{1\,672}{1\,600}=104{,}5\,\%</span></span></button>
-      <button type="button" class="ligne" data-r="Cohérent avec la ligne précédente… mais 72 € gagnés sur 1 600 € ne doublent pas la mise : l&#x27;erreur est avant.">le placement a plus que doublé</button>
+      <button type="button" class="ligne" data-faux="Pour le rendement, on divise les <strong>intérêts</strong> par la somme placée : $\dfrac{72}{1\,600}=4{,}5\,\%$. Le nombre $\dfrac{1\,672}{1\,600}=1{,}045$ est le coefficient multiplicateur."><span>rendement&nbsp;: <span class="m">\dfrac{1\,672}{1\,600}=104{,}5\,\%</span></span></button>
+      <button type="button" class="ligne" data-r="Cette phrase part d&#x27;une ligne fausse. L&#x27;erreur est plus haut. Avec 72 € gagnés sur 1 600 €, la somme n&#x27;a pas doublé.">donc la somme placée a plus que doublé</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · 2&nbsp;000&nbsp;€ à 5&nbsp;% par an pendant 6 mois&nbsp;: quel modèle rapporte le plus&nbsp;?</div>
-      <button type="button" class="ligne" data-r="Juste.">simple&nbsp;: <span class="m">2\,000\,(1+0{,}05\times0{,}5)=2\,050</span></button>
-      <button type="button" class="ligne" data-r="Juste.">composé&nbsp;: <span class="m">2\,000\times1{,}05^{0{,}5}\approx2\,049{,}39</span></button>
-      <button type="button" class="ligne" data-faux="Les calculs disent le contraire : $2\,050>2\,049{,}39$. Sur moins d'une période, le simple donne plus.">donc le composé rapporte plus</button>
+      <div class="titre">Copie B · On place 2&nbsp;000&nbsp;€ à 5&nbsp;% par an pendant 6 mois. Gagne-t-on plus avec les intérêts simples ou composés&nbsp;?</div>
+      <button type="button" class="ligne" data-r="Juste.">intérêts simples&nbsp;: <span class="m">2\,000\,(1+0{,}05\times0{,}5)=2\,050</span></button>
+      <button type="button" class="ligne" data-r="Juste.">intérêts composés&nbsp;: <span class="m">2\,000\times1{,}05^{0{,}5}\approx2\,049{,}39</span></button>
+      <button type="button" class="ligne" data-faux="Les calculs montrent le contraire : $2\,050>2\,049{,}39$. Pendant moins d'une période, les intérêts simples rapportent plus.">donc les intérêts composés rapportent plus</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · Quel placement a le meilleur rendement&nbsp;: E (10&nbsp;000&nbsp;€ → 10&nbsp;200&nbsp;€) ou F (3&nbsp;000&nbsp;€ → 3&nbsp;150&nbsp;€)&nbsp;?</div>
-      <button type="button" class="ligne" data-faux="Le capital final ne mesure pas le rendement : E part d'une mise plus grosse. Les lignes suivantes montrent que F a le meilleur rendement.">E a le plus gros capital final, donc le meilleur rendement</button>
+      <div class="titre">Copie C · Avec E, 10&nbsp;000&nbsp;€ deviennent 10&nbsp;200&nbsp;€. Avec F, 3&nbsp;000&nbsp;€ deviennent 3&nbsp;150&nbsp;€. Quel placement a le meilleur rendement&nbsp;?</div>
+      <button type="button" class="ligne" data-faux="Le capital final de E est plus grand seulement parce qu'on a placé plus d'argent. Les lignes suivantes montrent que F a le meilleur rendement.">E a le plus grand capital final, donc le meilleur rendement</button>
       <button type="button" class="ligne" data-r="Juste : $\dfrac{200}{10\,000}$.">rendement de E&nbsp;: 2&nbsp;%</button>
       <button type="button" class="ligne" data-r="Juste : $\dfrac{150}{3\,000}$.">rendement de F&nbsp;: 5&nbsp;%</button>
       <p class="retour" aria-live="polite"></p>
@@ -514,7 +514,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="9">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Un placement sur une durée en mois, à intérêts simples ou composés&nbsp;: capital final, intérêts, rendement. Calculatrice nécessaire.</p>
+  <p>On place une somme pendant quelques mois, à intérêts simples ou composés. Il faut calculer le capital final, puis le rendement. Prenez une calculatrice.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -524,16 +524,16 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Capital final <span class="m">C_f</span>, intérêts <span class="m">C_f-C_0</span>, rendement <span class="m">\dfrac{C_f-C_0}{C_0}</span>&nbsp;: trois critères différents.</li>
-      <li>Un plus gros capital final ne veut pas dire un meilleur rendement.</li>
-      <li>Simple ou composé&nbsp;: <span class="m">d&lt;1</span> le simple donne plus&nbsp;; <span class="m">d=1</span> égalité&nbsp;; <span class="m">d&gt;1</span> le composé donne plus.</li>
-      <li>On compare des valeurs à la même date et sur la même durée.</li>
+      <li>On peut comparer le capital final <span class="m">C_f</span>, les intérêts <span class="m">C_f-C_0</span> ou le rendement <span class="m">\dfrac{C_f-C_0}{C_0}</span>. Ce n'est pas la même chose.</li>
+      <li>Un placement peut avoir le plus grand capital final sans avoir le meilleur rendement.</li>
+      <li>Si <span class="m">d&lt;1</span>, les intérêts simples rapportent plus. Si <span class="m">d=1</span>, on gagne la même chose. Si <span class="m">d&gt;1</span>, les intérêts composés rapportent plus.</li>
+      <li>On compare toujours des placements à la même date et sur la même durée.</li>
     </ol>
   </div>
   <div class="suite">
     <div class="carte"><b>Sur la feuille 2</b>Exercice 9 (partie III).</div>
     <div class="carte"><b>Dans le cours</b>Méthode «&nbsp;Comparer des valeurs à une même date&nbsp;» et remarque «&nbsp;Les intérêts composés ne donnent pas toujours plus&nbsp;» (III.3).</div>
-    <div class="carte"><b>Notion suivante</b>Actualiser&nbsp;: la valeur aujourd'hui d'une somme future.</div>
+    <div class="carte"><b>Notion suivante</b>Actualiser&nbsp;: combien vaut aujourd'hui une somme qu'on recevra plus tard.</div>
   </div>
   <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques financières · Thibault Caillet</p>
 </section>
@@ -669,7 +669,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -738,7 +738,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -823,7 +823,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -976,7 +976,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1021,12 +1021,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1395,9 +1395,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1528,10 +1528,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1710,8 +1710,8 @@ const pct5 = (v, k = 4) => `$${Math.abs(Math.round(v * 100 * 10 ** k) / 10 ** k 
     R.segment(1, 1000, 1, S(1), {couleur: "var(--doux)"});
     R.point(d, S(d), {couleur: "var(--op)"}); R.point(d, K(d), {couleur: "var(--inc)"});
     const s = S(d), k = K(d), ecart = s - k;
-    $("#m-cmp").innerHTML = `<i>d</i> = ${m}/12 ${Number.isInteger(arrondi(d * 1000)) ? "=" : "≈"} ${fr(d, 3)} an${d < 2 ? "" : "s"}. Simple&nbsp;: ${montant(s)}&nbsp;€&nbsp;; composé&nbsp;: ${montant(k)}&nbsp;€. ` +
-      (Math.abs(ecart) < .005 ? "<strong>Égalité</strong> (une période exactement)." : ecart > 0 ? `<strong>Le simple donne plus</strong> (${montant(ecart)}&nbsp;€ d'écart)&nbsp;: moins d'une période.` : `<strong>Le composé donne plus</strong> (${montant(-ecart)}&nbsp;€ d'écart)&nbsp;: plus d'une période.`);
+    $("#m-cmp").innerHTML = `<i>d</i> = ${m}/12 ${Number.isInteger(arrondi(d * 1000)) ? "=" : "≈"} ${fr(d, 3)} an${d < 2 ? "" : "s"}. Intérêts simples&nbsp;: on a ${montant(s)}&nbsp;€. Intérêts composés&nbsp;: on a ${montant(k)}&nbsp;€. ` +
+      (Math.abs(ecart) < .005 ? "<strong>On gagne la même chose</strong>, car la durée est exactement une période." : ecart > 0 ? `<strong>Les intérêts simples rapportent plus</strong> (${montant(ecart)}&nbsp;€ de différence), car la durée est plus courte qu'une période.` : `<strong>Les intérêts composés rapportent plus</strong> (${montant(-ecart)}&nbsp;€ de différence), car la durée est plus longue qu'une période.`);
   }
   rt.addEventListener("input", dessiner); rm.addEventListener("input", dessiner); addEventListener("resize", dessiner);
   dessiner();
@@ -1722,46 +1722,46 @@ function tirerRendement() {
   const C0 = choisir([1000, 1500, 2000, 2500, 4000, 5000, 8000]), t = choisir([.02, .03, .04, .05, .06, .08]), m = choisir([3, 6, 9, 18, 24, 30, 36]), d = m / 12, simple = Math.random() < .5;
   const Cs = C0 * (1 + t * d), Cc = C0 * (1 + t) ** d, Cf = simple ? Cs : Cc, r = Cf / C0 - 1, rAutre = (simple ? Cc : Cs) / C0 - 1;
   const fS = `C_f=${e5(C0)}\\,(1+${nt(t)}\\times${nt(d)})`, fC = `C_f=${e5(C0)}\\times${nt(1 + t)}^{${nt(d)}}`;
-  return { consigne: `On place ${fr(C0)}&nbsp;€ à intérêts <strong>${simple ? "simples" : "composés"}</strong>, au taux annuel de ${fr(t * 100)}&nbsp;%, pendant ${m} mois. Rendement du placement&nbsp;?`, depart: `C_0=${e5(C0)}`, empile: true, brut: {C0, t, d, simple, Cf, r},
+  return { consigne: `On place ${fr(C0)}&nbsp;€ à intérêts <strong>${simple ? "simples" : "composés"}</strong>, au taux annuel de ${fr(t * 100)}&nbsp;%, pendant ${m} mois. Quel est le rendement du placement&nbsp;?`, depart: `C_0=${e5(C0)}`, empile: true, brut: {C0, t, d, simple, Cf, r},
     etapes: [
-      { question: "durée dans l'unité du taux&nbsp;?", choix: `$d=\\dfrac{${m}}{12}=${nt(d)}$`, ok: "Oui.", indice: "Taux annuel : la durée en années.",
-        faux: [{choix: `$d=${m}$`, v: "non", r: "Le taux est annuel."}, {choix: `$d=\\dfrac{12}{${m}}$`, v: "non", r: `C'est l'inverse : $\\frac{${m}}{12}$.`}], ligne: `d=${nt(d)}`, note: "\\text{Durée}" },
-      { question: "capital final&nbsp;?", choix: `$${simple ? fS : fC}$`, ok: "Oui : c'est le modèle annoncé.", indice: simple ? "Intérêts simples : $C_0(1+\\tau d)$." : "Intérêts composés : $C_0(1+\\tau)^d$.",
-        faux: [{choix: `$${simple ? fC : fS}$`, v: "non", r: simple ? "C'est le modèle composé ; l'énoncé annonce des intérêts simples." : "C'est le modèle simple ; l'énoncé annonce des intérêts composés."}], ligne: `${simple ? fS : fC}${centimes(egTeX(Cf))}`, note: "\\text{Capital final}" },
-      { question: "le rendement est&nbsp;:", choix: "$\\dfrac{C_f-C_0}{C_0}$", ok: "Oui : les intérêts rapportés à la mise.", indice: "Combien rapporte chaque euro placé ?",
+      { question: "quelle durée $d$ faut-il utiliser&nbsp;?", choix: `$d=\\dfrac{${m}}{12}=${nt(d)}$`, ok: "Oui.", indice: "Le taux est annuel : convertissez la durée en années.",
+        faux: [{choix: `$d=${m}$`, v: "non", r: "Le taux est annuel : la durée doit être en années."}, {choix: `$d=\\dfrac{12}{${m}}$`, v: "non", r: `C'est l'inverse : $\\frac{${m}}{12}$.`}], ligne: `d=${nt(d)}`, note: "\\text{Durée}" },
+      { question: "quel calcul donne le capital final&nbsp;?", choix: `$${simple ? fS : fC}$`, ok: "Oui : c'est la bonne formule pour ces intérêts.", indice: simple ? "Intérêts simples : $C_0(1+\\tau d)$." : "Intérêts composés : $C_0(1+\\tau)^d$.",
+        faux: [{choix: `$${simple ? fC : fS}$`, v: "non", r: simple ? "C'est la formule des intérêts composés. Dans l'énoncé, les intérêts sont simples." : "C'est la formule des intérêts simples. Dans l'énoncé, les intérêts sont composés."}], ligne: `${simple ? fS : fC}${centimes(egTeX(Cf))}`, note: "\\text{Capital final}" },
+      { question: "quel calcul donne le rendement&nbsp;?", choix: "$\\dfrac{C_f-C_0}{C_0}$", ok: "Oui : on divise les intérêts par la somme placée.", indice: "Combien rapporte chaque euro placé ?",
         faux: [{choix: "$\\dfrac{C_f}{C_0}$", v: "non", r: "C'est le coefficient multiplicateur : retirez 1."}, {choix: "$C_f-C_0$", v: "non", r: "Ce sont les intérêts en euros, pas le rendement."}], ligne: `\\dfrac{C_f-C_0}{C_0}`, note: "\\text{Rendement}" }],
-    final: {question: "Dernière étape&nbsp;: le rendement sur la durée du placement&nbsp;?", options: [{choix: pct5(r), v: "ok", r: "Oui."}, {choix: pct5(rAutre), v: "non", r: "C'est le résultat de l'autre modèle."}, {choix: pct5(1 + r, 2), v: "non", r: "C'est le coefficient, pas le rendement."}]},
-    verif: `Intérêts : $${centimes(nbTeX(Cf - C0))}$ €, rendement $${pct5(r).slice(1, -1)}$ sur ${m} mois${m < 12 ? ` (le modèle ${simple ? "composé donnerait moins" : "simple donnerait plus"} : durée inférieure à un an)` : ""}.` };
+    final: {question: "Dernière étape&nbsp;: quel est le rendement sur toute la durée du placement&nbsp;?", options: [{choix: pct5(r), v: "ok", r: "Oui."}, {choix: pct5(rAutre), v: "non", r: simple ? "C'est le résultat en intérêts composés." : "C'est le résultat en intérêts simples."}, {choix: pct5(1 + r, 2), v: "non", r: "C'est le coefficient multiplicateur, pas le rendement."}]},
+    verif: `Intérêts : $${centimes(nbTeX(Cf - C0))}$ €. Rendement : $${pct5(r).slice(1, -1)}$ sur ${m} mois.${m < 12 ? ` Avec des intérêts ${simple ? "composés, on gagnerait moins" : "simples, on gagnerait plus"}, car la durée est plus courte qu'un an.` : ""}` };
 }
 exerciceGuide($("#exo"), {tirer: tirerRendement, cle: PAGE, suite: "l'exercice 9 de la feuille 2"});
 
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const C0 = choisir([1200, 2000, 2500, 4000]), r = choisir([.02, .025, .03, .04, .05, .06]), Cf = C0 * (1 + r);
-    return { enonce: `${fr(C0)}&nbsp;€ deviennent ${montant(Cf)}&nbsp;€. Rendement&nbsp;?`, choix: [{t: pct5(r, 2), ok: true}, {t: pct5(1 + r, 2), r: "C'est le coefficient."}, {t: `$${e5(Cf - C0)}\\,\\%$`, r: "Ce sont les intérêts en euros."}, {t: pct5((Cf - C0) / Cf, 2), r: "On divise par la mise $C_0$, pas par $C_f$."}],
+    return { enonce: `On place ${fr(C0)}&nbsp;€ et on récupère ${montant(Cf)}&nbsp;€. Quel est le rendement&nbsp;?`, choix: [{t: pct5(r, 2), ok: true}, {t: pct5(1 + r, 2), r: "C'est le coefficient multiplicateur."}, {t: `$${e5(Cf - C0)}\\,\\%$`, r: "Ce sont les intérêts en euros."}, {t: pct5((Cf - C0) / Cf, 2), r: "On divise par la somme placée $C_0$, pas par $C_f$."}],
       corr: `<p>$\\frac{${e5(Cf - C0)}}{${e5(C0)}}=${nt(r)}=${pc5(r, 2)}\\,\\%$.</p>` }; },
   () => { const t = choisir([.04, .05, .06, .08]), m = choisir([3, 6, 9]);
-    return { enonce: `Même capital, même taux annuel de ${fr(t * 100)}&nbsp;%, durée ${m} mois. Quel modèle donne le plus gros capital final&nbsp;?`, choix: [{t: "les intérêts simples", ok: true}, {t: "les intérêts composés", r: "Sur moins d'une période, $(1+\\tau)^d<1+\\tau d$."}, {t: "les deux donnent la même chose", r: "Seulement pour une durée d'exactement une période."}],
+    return { enonce: `On place une somme au taux annuel de ${fr(t * 100)}&nbsp;% pendant ${m} mois. Avec quels intérêts a-t-on le plus grand capital final&nbsp;?`, choix: [{t: "les intérêts simples", ok: true}, {t: "les intérêts composés", r: "Pendant moins d'une période, $(1+\\tau)^d<1+\\tau d$."}, {t: "les deux donnent la même chose", r: "C'est vrai seulement si la durée est exactement une période."}],
       corr: `<p>$d=${nt(arrondi(m / 12))}<1$ : $${nt(1 + t)}^{${nt(arrondi(m / 12))}}\\approx${nt(Math.round((1 + t) ** (m / 12) * 1e5) / 1e5)}<1+${nt(t)}\\times${nt(arrondi(m / 12))}=${nt(arrondi(1 + t * m / 12))}$.</p>` }; },
   () => { const n = alea(2, 10);
-    return { enonce: `Même capital, même taux annuel positif, durée ${n} ans. Quel modèle donne le plus gros capital final&nbsp;?`, choix: [{t: "les intérêts composés", ok: true}, {t: "les intérêts simples", r: "Au-delà d'une période, les intérêts sur intérêts s'ajoutent."}, {t: "les deux donnent la même chose", r: "Seulement pour $d=1$."}],
+    return { enonce: `On place une somme pendant ${n} ans, à un taux annuel positif. Avec quels intérêts a-t-on le plus grand capital final&nbsp;?`, choix: [{t: "les intérêts composés", ok: true}, {t: "les intérêts simples", r: "Après plus d'une période, il y a en plus les intérêts sur intérêts."}, {t: "les deux donnent la même chose", r: "C'est vrai seulement pour $d=1$."}],
       corr: "<p>Pour $d>1$ : $(1+\\tau)^d>1+\\tau d$.</p>" }; },
   () => { const C0 = choisir([1000, 2000, 3000]), t = choisir([.04, .05, .06]), v = C0 * Math.sqrt(1 + t);
-    return qValeur({enonce: `${fr(C0)}&nbsp;€ à intérêts composés, ${fr(t * 100)}&nbsp;% par an, pendant 6 mois (modèle $C_0(1+\\tau)^d$). Capital final&nbsp;?`, juste: v, calcul: C0 * Math.pow(1 + t, .5), unite: "&nbsp;€",
-      faux: [{v: C0 * (1 + t / 2), r: "C'est le modèle simple."}, {v: C0 * (1 + t) ** 6, r: "Avec un taux annuel, $d=\\frac{6}{12}$."}, {v: C0 * (1 + t), r: "C'est le capital après un an."}],
+    return qValeur({enonce: `On place ${fr(C0)}&nbsp;€ à intérêts composés, à ${fr(t * 100)}&nbsp;% par an, pendant 6 mois (formule $C_0(1+\\tau)^d$). Quel est le capital final&nbsp;?`, juste: v, calcul: C0 * Math.pow(1 + t, .5), unite: "&nbsp;€",
+      faux: [{v: C0 * (1 + t / 2), r: "C'est le résultat en intérêts simples."}, {v: C0 * (1 + t) ** 6, r: "Le taux est annuel, donc il faut $d=\\frac{6}{12}$."}, {v: C0 * (1 + t), r: "C'est le capital après un an."}],
       corr: `<p>$${e5(C0)}\\times${nt(1 + t)}^{0{,}5}${centimes(egTeX(v))}$ €.</p>`}); },
   () => { const [a, ra] = choisir([[2000, .05], [3000, .04], [1500, .06]]), [b, rb] = choisir([[10000, .02], [12000, .025], [8000, .03]]);
-    return { enonce: `Placement A&nbsp;: ${fr(a)}&nbsp;€ → ${fr(a * (1 + ra))}&nbsp;€. Placement B&nbsp;: ${fr(b)}&nbsp;€ → ${fr(b * (1 + rb))}&nbsp;€. Quel placement a le meilleur rendement&nbsp;?`, choix: [{t: "A", ok: true}, {t: "B", r: `B : $${pc5(rb, 2)}\\,\\%$ ; A : $${pc5(ra, 2)}\\,\\%$.`}, {t: "On ne peut pas comparer des mises différentes", r: "Le rendement sert justement à comparer des mises différentes."}],
+    return { enonce: `Avec le placement A, ${fr(a)}&nbsp;€ deviennent ${fr(a * (1 + ra))}&nbsp;€. Avec le placement B, ${fr(b)}&nbsp;€ deviennent ${fr(b * (1 + rb))}&nbsp;€. Quel placement a le meilleur rendement&nbsp;?`, choix: [{t: "A", ok: true}, {t: "B", r: `B : $${pc5(rb, 2)}\\,\\%$ ; A : $${pc5(ra, 2)}\\,\\%$.`}, {t: "On ne peut pas comparer, car les sommes placées sont différentes", r: "Avec le rendement, on peut comparer même si les sommes placées sont différentes."}],
       corr: `<p>A : $\\frac{${e5(a * ra)}}{${e5(a)}}=${pc5(ra, 2)}\\,\\%$ ; B : $\\frac{${e5(b * rb)}}{${e5(b)}}=${pc5(rb, 2)}\\,\\%$.</p>`, controle: () => ra > rb && b * rb > a * ra ? [] : ["données"] }; },
   () => { const [a, ra] = choisir([[2000, .05], [3000, .04]]), [b, rb] = choisir([[10000, .02], [12000, .025]]);
-    return { enonce: `Placement A&nbsp;: ${fr(a)}&nbsp;€ → ${fr(a * (1 + ra))}&nbsp;€. Placement B&nbsp;: ${fr(b)}&nbsp;€ → ${fr(b * (1 + rb))}&nbsp;€. Lequel rapporte le plus d'intérêts en euros&nbsp;?`, choix: [{t: "B", ok: true}, {t: "A", r: `A : ${fr(a * ra)} € ; B : ${fr(b * rb)} €.`}, {t: "Ils rapportent autant", r: `A : ${fr(a * ra)} € ; B : ${fr(b * rb)} €.`}],
-      corr: `<p>Intérêts : A ${fr(a * ra)} €, B ${fr(b * rb)} €. B rapporte plus d'euros, A a le meilleur rendement.</p>` }; },
+    return { enonce: `Avec le placement A, ${fr(a)}&nbsp;€ deviennent ${fr(a * (1 + ra))}&nbsp;€. Avec le placement B, ${fr(b)}&nbsp;€ deviennent ${fr(b * (1 + rb))}&nbsp;€. Quel placement rapporte le plus d'intérêts en euros&nbsp;?`, choix: [{t: "B", ok: true}, {t: "A", r: `A : ${fr(a * ra)} € ; B : ${fr(b * rb)} €.`}, {t: "Ils rapportent autant", r: `A : ${fr(a * ra)} € ; B : ${fr(b * rb)} €.`}],
+      corr: `<p>Le placement A rapporte ${fr(a * ra)} € d'intérêts et le placement B rapporte ${fr(b * rb)} €. B rapporte plus d'euros, mais A a le meilleur rendement.</p>` }; },
   () => { const C0 = choisir([1000, 5000]), t = choisir([.04, .06, .1]), e = C0 * (1 + t / 2 - Math.sqrt(1 + t));
-    return qValeur({enonce: `${fr(C0)}&nbsp;€ à ${fr(t * 100)}&nbsp;% par an pendant 6 mois. Écart entre le capital en intérêts simples et en intérêts composés&nbsp;?`, juste: e, calcul: C0 * (1 + t * .5) - C0 * Math.pow(1 + t, .5), unite: "&nbsp;€",
-      faux: [{v: 0, r: "Les deux modèles ne coïncident qu'à une période exactement."}, {v: C0 * t / 2, r: "Ce sont les intérêts simples, pas l'écart."}, {v: -e, r: "Le simple donne plus : l'écart simple − composé est positif."}],
+    return qValeur({enonce: `On place ${fr(C0)}&nbsp;€ à ${fr(t * 100)}&nbsp;% par an pendant 6 mois. Combien d'euros gagne-t-on en plus avec les intérêts simples qu'avec les intérêts composés&nbsp;?`, juste: e, calcul: C0 * (1 + t * .5) - C0 * Math.pow(1 + t, .5), unite: "&nbsp;€",
+      faux: [{v: 0, r: "On gagne la même chose seulement si la durée est exactement une période."}, {v: C0 * t / 2, r: "Ce sont les intérêts simples. Il faut encore retirer les intérêts composés."}, {v: -e, r: "On gagne plus avec les intérêts simples, donc la différence est positive."}],
       corr: `<p>$${e5(C0)}\\,(1+${nt(t / 2)})-${e5(C0)}\\sqrt{${nt(1 + t)}}${centimes(egTeX(e))}$ €.</p>`}); },
-  () => ({ enonce: "Le rendement d'un placement est&nbsp;:", choix: [{t: "$\\dfrac{C_f-C_0}{C_0}$", ok: true}, {t: "$\\dfrac{C_f}{C_0}$", r: "C'est le coefficient multiplicateur."}, {t: "$C_f-C_0$", r: "Ce sont les intérêts en euros."}, {t: "$\\dfrac{C_f-C_0}{C_f}$", r: "On rapporte les intérêts à la mise."}],
-    corr: "<p>Les intérêts rapportés au capital placé.</p>" }),
+  () => ({ enonce: "Le rendement d'un placement est&nbsp;:", choix: [{t: "$\\dfrac{C_f-C_0}{C_0}$", ok: true}, {t: "$\\dfrac{C_f}{C_0}$", r: "C'est le coefficient multiplicateur."}, {t: "$C_f-C_0$", r: "Ce sont les intérêts en euros."}, {t: "$\\dfrac{C_f-C_0}{C_f}$", r: "On divise les intérêts par la somme placée $C_0$, pas par $C_f$."}],
+    corr: "<p>Le rendement, ce sont les intérêts divisés par la somme placée.</p>" }),
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

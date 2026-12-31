@@ -384,20 +384,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 7 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>L'escompte commercial</h1>
-  <p class="chapeau">Une entreprise qui attend le paiement d'une facture peut la céder à sa banque avant l'échéance. La banque lui verse tout de suite le montant de la facture, <strong>moins des intérêts calculés sur ce montant</strong>&nbsp;: c'est l'escompte. Une formule, <span class="m">V=N(1-\tau d)</span>, et deux pièges&nbsp;: la durée en jours et le calcul inverse.</p>
+  <p class="chapeau">Un client doit payer une facture à une entreprise, mais seulement dans quelques mois. L'entreprise ne veut pas attendre. Elle peut donner cette facture à sa banque et recevoir l'argent tout de suite. La banque garde une partie de l'argent&nbsp;: ce sont <strong>des intérêts calculés sur le montant de la facture</strong>. C'est l'escompte. La formule est <span class="m">V=N(1-\tau d)</span>.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="11">
   <div class="num">1 · La situation</div>
   <h2>Une facture payable dans 3 mois</h2>
-  <p>Une PME a envoyé une facture de 12&nbsp;000&nbsp;€, payable dans 3 mois. Elle a besoin de trésorerie&nbsp;: sa banque lui escompte la facture au taux annuel de 8&nbsp;%.</p>
+  <p>Une PME a envoyé une facture de 12&nbsp;000&nbsp;€. Son client la paiera dans 3 mois. La PME a besoin d'argent tout de suite. Sa banque escompte la facture au taux annuel de 8&nbsp;%.</p>
   <div class="qcm">
     <p class="question">Combien la PME reçoit-elle aujourd'hui&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="$12\,000\times0{,}92$ retire les intérêts d'une année entière : la durée est de 3 mois, $d=\frac{3}{12}$."><span>11&nbsp;040&nbsp;€</span></button>
-      <button type="button" data-v="ok" data-r="Oui : l'escompte vaut $12\,000\times0{,}08\times\dfrac{3}{12}=240$ €, la PME reçoit $12\,000-240=11\,760$ €."><span>11&nbsp;760&nbsp;€</span></button>
-      <button type="button" data-v="non" data-r="$\dfrac{12\,000}{1{,}02}$ est une actualisation à intérêts simples. L'escompte commercial calcule les intérêts sur le montant de la facture : $12\,000\times(1-0{,}02)$."><span>≈&nbsp;11&nbsp;764,71&nbsp;€</span></button>
+      <button type="button" data-v="non" data-r="Avec $12\,000\times0{,}92$, on retire les intérêts d'une année entière. Ici, la durée est de 3 mois, donc $d=\frac{3}{12}$."><span>11&nbsp;040&nbsp;€</span></button>
+      <button type="button" data-v="ok" data-r="Oui : l'escompte est de $12\,000\times0{,}08\times\dfrac{3}{12}=240$ €. La PME reçoit $12\,000-240=11\,760$ €."><span>11&nbsp;760&nbsp;€</span></button>
+      <button type="button" data-v="non" data-r="$\dfrac{12\,000}{1{,}02}$, c'est une actualisation à intérêts simples. Avec l'escompte commercial, on calcule les intérêts sur le montant de la facture : $12\,000\times(1-0{,}02)$."><span>≈&nbsp;11&nbsp;764,71&nbsp;€</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -406,8 +406,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="11 et 12">
   <div class="num">2 · L'idée</div>
-  <h2>La banque se paie sur le montant de la facture</h2>
-  <p>La barre est le <strong>nominal</strong> <span class="m">N=10\,000</span>&nbsp;€, payable à l'échéance. La banque en retire l'<strong>escompte</strong> <span class="m">E=N\tau d</span> et verse le reste, <span class="m">V</span>, aujourd'hui.</p>
+  <h2>Les intérêts sont calculés sur le montant de la facture</h2>
+  <p>La barre entière montre le <strong>nominal</strong> <span class="m">N=10\,000</span>&nbsp;€&nbsp;: c'est le montant de la facture. Le client paiera cette somme à l'échéance, c'est-à-dire à la date prévue. La banque garde l'<strong>escompte</strong> <span class="m">E=N\tau d</span>. Elle verse le reste, <span class="m">V</span>, aujourd'hui.</p>
   <div class="scene">
     <div class="reglages">
       <div class="curseur"><label for="r-j">Durée</label><input id="r-j" type="range" min="15" max="180" step="15" value="90"><b id="v-j"></b></div>
@@ -418,9 +418,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-esc" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Escompte commercial</strong>&nbsp;: nominal <span class="m">N</span>, taux annuel <span class="m">\tau</span>, durée <span class="m">d</span> en années (<span class="m">d=\frac{\text{jours}}{360}</span>).</p>
+    <p><strong>Escompte commercial.</strong> On note <span class="m">N</span> le nominal, <span class="m">\tau</span> le taux annuel et <span class="m">d</span> la durée en années (<span class="m">d=\frac{\text{jours}}{360}</span>). L'escompte <span class="m">E</span> et la somme reçue <span class="m">V</span> sont&nbsp;:</p>
     <div class="md">\begin{gathered} E=N\,\tau\,d \\ V=N-E=N\,(1-\tau d) \end{gathered}</div>
-    <p>Avec une commission fixe <span class="m">f</span>&nbsp;: net reçu <span class="m">=N(1-\tau d)-f</span>. À ne pas confondre avec l'actualisation simple <span class="m">\frac{N}{1+\tau d}</span>, qui calcule les intérêts sur la somme versée&nbsp;: elle donne un peu plus.</p>
+    <p>Parfois, la banque demande aussi une commission fixe <span class="m">f</span> (des frais). L'entreprise reçoit alors un montant net <span class="m">=N(1-\tau d)-f</span>. Ne confondez pas l'escompte avec l'actualisation à intérêts simples <span class="m">\frac{N}{1+\tau d}</span>. Avec l'actualisation, on calcule les intérêts sur la somme versée, et on trouve un peu plus.</p>
   </div>
 </section>
 
@@ -430,30 +430,30 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>Durée, escompte, valeur reçue</h2>
   <div class="encadre">
     <ol>
-      <li>Durée en années&nbsp;: <span class="m">d=\frac{\text{jours}}{360}</span> ou <span class="m">\frac{\text{mois}}{12}</span>.</li>
-      <li>Escompte <span class="m">E=N\tau d</span>, puis <span class="m">V=N-E</span>&nbsp;; retirer la commission s'il y en a une.</li>
-      <li><strong>Calcul inverse</strong> (nominal inconnu)&nbsp;: <span class="m">V=N(1-\tau d)</span>, donc on <strong>divise</strong> <span class="m">V</span> par <span class="m">1-\tau d</span>.</li>
-      <li>Rendement de la banque sur la durée&nbsp;: <span class="m">\dfrac{N-\text{net versé}}{\text{net versé}}</span>.</li>
+      <li>Calculer la durée en années&nbsp;: <span class="m">d=\frac{\text{jours}}{360}</span> ou <span class="m">\frac{\text{mois}}{12}</span>.</li>
+      <li>Calculer l'escompte <span class="m">E=N\tau d</span>, puis la somme reçue <span class="m">V=N-E</span>. S'il y a une commission, la retirer aussi.</li>
+      <li><strong>Si on cherche le nominal</strong> <span class="m">N</span>&nbsp;: on a <span class="m">V=N(1-\tau d)</span>, donc on <strong>divise</strong> <span class="m">V</span> par <span class="m">1-\tau d</span>.</li>
+      <li>Rendement de la banque, c'est-à-dire ce qu'elle gagne divisé par ce qu'elle verse&nbsp;: <span class="m">\dfrac{N-\text{net versé}}{\text{net versé}}</span>.</li>
     </ol>
   </div>
 
   <h3>Exemple 1 · Calcul direct (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Une créance de 6&nbsp;000&nbsp;€ à 60 jours est escomptée au taux annuel de 9&nbsp;%.</p>
+      <p>Une entreprise a une créance de 6&nbsp;000&nbsp;€&nbsp;: un client lui doit cette somme. Il la paiera dans 60 jours. La banque escompte cette créance au taux annuel de 9&nbsp;%.</p>
       <div class="qcm">
-        <p class="question">Quelle durée <span class="m">d</span>&nbsp;?</p>
+        <p class="question">Quelle durée <span class="m">d</span> faut-il utiliser&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="Le taux est annuel : 60 serait 60 années."><span class="m">d=60</span></button>
-          <button type="button" data-v="ok" data-r="Oui : année commerciale de 360 jours, $d=\dfrac{60}{360}=\dfrac16$."><span class="m">d=\dfrac{60}{360}=\dfrac16</span></button>
-          <button type="button" data-v="non" data-r="Convention : année commerciale de 360 jours."><span class="m">d=\dfrac{60}{365}</span></button>
+          <button type="button" data-v="non" data-r="Le taux est annuel, donc $d=60$ voudrait dire 60 années."><span class="m">d=60</span></button>
+          <button type="button" data-v="ok" data-r="Oui : on compte 360 jours dans une année (année commerciale), donc $d=\dfrac{60}{360}=\dfrac16$."><span class="m">d=\dfrac{60}{360}=\dfrac16</span></button>
+          <button type="button" data-v="non" data-r="Dans cette feuille, on compte 360 jours dans une année (année commerciale)."><span class="m">d=\dfrac{60}{365}</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">\begin{gathered} E=6\,000\times0{,}09\times\tfrac16=90 \\ V=6\,000-90=5\,910 \end{gathered}</div>
-      <p>La banque verse 5&nbsp;910&nbsp;€ aujourd'hui et encaissera 6&nbsp;000&nbsp;€ dans 60 jours.</p>
+      <p>La banque verse 5&nbsp;910&nbsp;€ aujourd'hui. Elle recevra 6&nbsp;000&nbsp;€ dans 60 jours.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -461,10 +461,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Retrouver le nominal (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Après escompte à 90 jours, au taux annuel de 8&nbsp;%, une PME reçoit 4&nbsp;900&nbsp;€. Quel est le montant de la créance&nbsp;?</p>
+      <p>Une PME a une créance payable dans 90 jours. La banque l'escompte au taux annuel de 8&nbsp;%, et la PME reçoit 4&nbsp;900&nbsp;€. Quel est le montant de la créance (le nominal)&nbsp;?</p>
       <div class="md">\begin{aligned} & N\,(1-0{,}08\times0{,}25)=4\,900 \\ \iff{}& 0{,}98\,N=4\,900 \end{aligned}</div>
-      <div class="saisie" data-reponse="5000" data-ok="Exact : $N=\dfrac{4\,900}{0{,}98}=5\,000$ €. Contrôle : escompte $5\,000\times0{,}02=100$ €, reçu $4\,900$ € ✓." data-non="On divise les deux membres par $0{,}98$ : l'escompte porte sur le nominal, inconnu." data-aide="$4\,900\div0{,}98$.">
-        <p class="question">Nominal <span class="m">N</span>, en euros&nbsp;?</p>
+      <div class="saisie" data-reponse="5000" data-ok="Exact : $N=\dfrac{4\,900}{0{,}98}=5\,000$ €. Vérification : l'escompte est de $5\,000\times0{,}02=100$ €, donc la PME reçoit $4\,900$ € ✓." data-non="$N$ est multiplié par $0{,}98$. Pour trouver $N$, on divise les deux membres par $0{,}98$." data-aide="$4\,900\div0{,}98$.">
+        <p class="question">Quel est le nominal <span class="m">N</span>, en euros&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Nominal</label><span class="m">N=</span><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -475,19 +475,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 3 · Avec une commission (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Une créance de 10&nbsp;000&nbsp;€ à 72 jours est escomptée au taux annuel de 5&nbsp;%, avec une commission fixe de 15&nbsp;€. Durée&nbsp;: <span class="m">d=\frac{72}{360}=0{,}2</span>.</p>
-      <div class="saisie" data-reponse="9885" data-ok="Exact : $E=10\,000\times0{,}05\times0{,}2=100$ €, puis net $=10\,000-100-15=9\,885$ €." data-non="Retirez l'escompte <strong>et</strong> la commission du nominal." data-aide="$E=100$ €.">
-        <p class="question">Montant net reçu, en euros&nbsp;?</p>
+      <p>Une créance de 10&nbsp;000&nbsp;€ est payable dans 72 jours. La banque l'escompte au taux annuel de 5&nbsp;%, avec une commission fixe de 15&nbsp;€. La durée est <span class="m">d=\frac{72}{360}=0{,}2</span>.</p>
+      <div class="saisie" data-reponse="9885" data-ok="Exact : $E=10\,000\times0{,}05\times0{,}2=100$ €, puis le montant net est $10\,000-100-15=9\,885$ €." data-non="Il faut retirer l'escompte <strong>et</strong> la commission du nominal." data-aide="L'escompte est $E=100$ €. Retirez aussi les 15 € de commission.">
+        <p class="question">Quel montant net l'entreprise reçoit-elle, en euros&nbsp;?</p>
         <div class="champ"><label for="ex3" class="sr">Montant net</label><input id="ex3" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Pour une créance de 8&nbsp;000&nbsp;€ à 6 mois, à 6&nbsp;%&nbsp;: l'escompte donne <span class="m">8\,000\times0{,}97=7\,760</span>&nbsp;€, l'actualisation simple <span class="m">\frac{8\,000}{1{,}03}\approx7\,766{,}99</span>&nbsp;€. Pourquoi l'escompte donne-t-il moins&nbsp;?</p>
+        <p class="question">Une créance de 8&nbsp;000&nbsp;€ est payable dans 6 mois. Le taux annuel est de 6&nbsp;%. Avec l'escompte, on reçoit <span class="m">8\,000\times0{,}97=7\,760</span>&nbsp;€. Avec l'actualisation à intérêts simples, on trouve <span class="m">\frac{8\,000}{1{,}03}\approx7\,766{,}99</span>&nbsp;€. Pourquoi reçoit-on moins avec l'escompte&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : l'escompte retient 240 € (6 % sur 6 mois de 8 000 €). L'actualisation cherche la somme qui, avec ses propres intérêts, donne 8 000 € : ces intérêts portent sur environ 7 767 €, soit environ 233 €."><span>Les intérêts sont calculés sur 8&nbsp;000&nbsp;€, pas sur la somme versée</span></button>
-          <button type="button" data-v="non" data-r="Le taux et la durée sont les mêmes dans les deux calculs."><span>Le taux est plus élevé</span></button>
+          <button type="button" data-v="ok" data-r="Oui : avec l'escompte, on calcule les intérêts sur 8 000 €. À 6 % par an pendant 6 mois, cela fait 240 €. Avec l'actualisation, on calcule les intérêts sur la somme versée, environ 7 767 €. Cela fait environ 233 €."><span>Les intérêts sont calculés sur 8&nbsp;000&nbsp;€, pas sur la somme versée</span></button>
+          <button type="button" data-v="non" data-r="Le taux et la durée sont les mêmes dans les deux calculs."><span>Le taux est plus grand avec l'escompte</span></button>
           <button type="button" data-v="non" data-r="Il n'y a pas de commission dans cet exemple."><span>À cause d'une commission</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -497,7 +497,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div data-rappel-equation>
-    <p>Dans <span class="m">0{,}98\,N=4\,900</span>, le nominal est <strong>multiplié</strong> par 0,98&nbsp;: on divise les deux membres par 0,98. Multiplier 4&nbsp;900 par 1,02 ne défait pas la multiplication par 0,98.</p>
+    <p>Dans <span class="m">0{,}98\,N=4\,900</span>, le nominal est <strong>multiplié</strong> par 0,98&nbsp;: on divise les deux membres par 0,98. Si on multiplie 4&nbsp;900 par 1,02, on ne retrouve pas <span class="m">N</span>.</p>
   </div>
 </section>
 
@@ -508,24 +508,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · Escompte à 120 jours, 6&nbsp;% par an&nbsp;: la PME reçoit 7&nbsp;840&nbsp;€. Nominal&nbsp;?</div>
+      <div class="titre">Copie A · Une créance payable dans 120 jours est escomptée à 6&nbsp;% par an. La PME reçoit 7&nbsp;840&nbsp;€. Quel est le nominal&nbsp;?</div>
       <button type="button" class="ligne" data-r="Juste : $0{,}06\times\frac{120}{360}=0{,}02$."><span class="m">1-0{,}06\times\tfrac{120}{360}=0{,}98</span></button>
-      <button type="button" class="ligne" data-faux="$7\,840=0{,}98\,N$ : on divise, $N=\dfrac{7\,840}{0{,}98}=8\,000$ €. Ajouter 2 % à 7 840 € calcule l'escompte sur la somme reçue, pas sur le nominal."><span class="m">N=7\,840\times1{,}02=7\,996{,}80</span></button>
-      <button type="button" class="ligne" data-r="Ce contrôle est juste… et il ne redonne pas 7 840 € : l&#x27;erreur est avant.">contrôle&nbsp;: <span class="m">7\,996{,}80\times0{,}98\approx7\,836{,}86</span></button>
+      <button type="button" class="ligne" data-faux="$7\,840=0{,}98\,N$ : on divise, $N=\dfrac{7\,840}{0{,}98}=8\,000$ €. Si on ajoute 2 % à 7 840 €, on calcule l'escompte sur la somme reçue. Mais il faut le calculer sur le nominal."><span class="m">N=7\,840\times1{,}02=7\,996{,}80</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette vérification est juste. On devrait retrouver 7 840 €, mais on ne les retrouve pas. L&#x27;erreur est plus haut.">vérification&nbsp;: <span class="m">7\,996{,}80\times0{,}98\approx7\,836{,}86</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · Créance de 15&nbsp;000&nbsp;€ à 45 jours, escomptée à 6&nbsp;% par an</div>
+      <div class="titre">Copie B · Une créance de 15&nbsp;000&nbsp;€ est payable dans 45 jours. Elle est escomptée à 6&nbsp;% par an.</div>
       <button type="button" class="ligne" data-faux="Le taux est annuel : $d=\dfrac{45}{360}=0{,}125$. $E=15\,000\times0{,}06\times0{,}125=112{,}50$ €, $V=14\,887{,}50$ €."><span class="m">E=15\,000\times0{,}06\times45</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">=40\,500</span></button>
-      <button type="button" class="ligne" data-r="Cohérent avec les lignes précédentes… une valeur reçue négative doit alerter."><span class="m">V=15\,000-40\,500&lt;0</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">=40\,500</span></button>
+      <button type="button" class="ligne" data-r="Cette ligne part d&#x27;une ligne fausse. L&#x27;erreur est plus haut. L&#x27;entreprise ne peut pas recevoir une somme négative."><span class="m">V=15\,000-40\,500&lt;0</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · 3&nbsp;000&nbsp;€ à 60 jours, 6&nbsp;% par an, commission de 25&nbsp;€&nbsp;: montant net</div>
+      <div class="titre">Copie C · Une créance de 3&nbsp;000&nbsp;€ est payable dans 60 jours. Elle est escomptée à 6&nbsp;% par an, avec une commission de 25&nbsp;€. On cherche le montant net.</div>
       <button type="button" class="ligne" data-r="Juste : $3\,000\times0{,}06\times\frac{60}{360}=30$."><span class="m">E=30</span></button>
       <button type="button" class="ligne" data-r="Juste."><span class="m">V=3\,000-30=2\,970</span></button>
-      <button type="button" class="ligne" data-faux="La commission est payée à la banque : on la <strong>retire</strong>, net $=2\,970-25=2\,945$ €."><span>net&nbsp;: <span class="m">2\,970+25=2\,995</span></span></button>
+      <button type="button" class="ligne" data-faux="L'entreprise paie la commission à la banque, donc on la <strong>retire</strong>. Le montant net est $2\,970-25=2\,945$ €."><span>montant net&nbsp;: <span class="m">2\,970+25=2\,995</span></span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -535,7 +535,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="11, 12 et 13">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Valeur reçue, net avec commission, ou nominal retrouvé. Les résultats tombent au centime près&nbsp;: tapez-les exactement.</p>
+  <p>Il faut calculer la somme reçue, le montant net avec une commission, ou le nominal. N'arrondissez pas&nbsp;: tapez le résultat exact, avec les centimes s'il y en a.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -545,11 +545,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Escompte <span class="m">E=N\tau d</span>, calculé sur le <strong>nominal</strong>&nbsp;; valeur reçue <span class="m">V=N(1-\tau d)</span>.</li>
-      <li><span class="m">d</span> en années&nbsp;: jours/360, mois/12.</li>
-      <li>Commission&nbsp;: elle se <strong>retire</strong> encore de <span class="m">V</span>.</li>
-      <li>Nominal inconnu&nbsp;: <span class="m">N=\dfrac{V}{1-\tau d}</span>, une division.</li>
-      <li>Escompte ≠ actualisation simple&nbsp;: l'escompte donne un peu moins.</li>
+      <li>L'escompte est <span class="m">E=N\tau d</span>. On le calcule sur le <strong>nominal</strong>. La somme reçue est <span class="m">V=N(1-\tau d)</span>.</li>
+      <li>La durée <span class="m">d</span> est en années&nbsp;: jours/360 ou mois/12.</li>
+      <li>S'il y a une commission, on la <strong>retire</strong> aussi de <span class="m">V</span>.</li>
+      <li>Pour trouver le nominal, on divise&nbsp;: <span class="m">N=\dfrac{V}{1-\tau d}</span>.</li>
+      <li>L'escompte n'est pas l'actualisation à intérêts simples. Avec l'escompte, on reçoit un peu moins.</li>
     </ol>
   </div>
   <div class="suite">
@@ -691,7 +691,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -760,7 +760,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -845,7 +845,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -998,7 +998,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1043,12 +1043,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1417,9 +1417,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1550,10 +1550,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1642,7 +1642,7 @@ const dec7 = v => { const s = String(arrondi(v)); return s.includes(".") ? s.spl
     $(".v", $("#creance")).style.width = (100 - pe) + "%"; $(".v", $("#creance")).textContent = "V " + egMontant(V) + " €";
     $(".e", $("#creance")).style.width = pe + "%"; $(".e", $("#creance")).textContent = pe < 28 ? "E" : "E " + egMontant(E) + " €";
     $("#f-esc").innerHTML = tex(`E=10\\,000\\times${nt(t)}\\times\\dfrac{${j}}{360}${centimes(egTeX(E))}`, true);
-    $("#m-esc").innerHTML = `La PME reçoit <strong>${montant(V)}&nbsp;€</strong> aujourd'hui (part d'escompte grossie ${z} fois sur la barre). L'actualisation simple donnerait ${montant(Va)}&nbsp;€, soit ${montant(Va - V)}&nbsp;€ de plus.`;
+    $("#m-esc").innerHTML = `La PME reçoit <strong>${montant(V)}&nbsp;€</strong> aujourd'hui. (Sur la barre, l'escompte est dessiné ${z} fois plus grand, pour bien le voir.) Avec l'actualisation à intérêts simples, on trouve ${montant(Va)}&nbsp;€, donc ${montant(Va - V)}&nbsp;€ de plus.`;
   }
   rj.addEventListener("input", dessiner); rt.addEventListener("input", dessiner);
   dessiner();
@@ -1654,8 +1654,8 @@ function duree7() {
   const m = choisir([2, 3, 4, 5, 6, 9]); return {txt: `${m} mois`, n: m, base: 12};
 }
 function etapeD7(D) {
-  return { question: "quelle durée $d$ (en années)&nbsp;?", choix: `$d=\\dfrac{${D.n}}{${D.base}}$`, ok: "Oui.", indice: "Taux annuel : durée en années.",
-    faux: [{choix: `$d=${D.n}$`, v: "non", r: "Avec un taux annuel, la durée doit être en années."}, D.base === 360 ? {choix: `$d=\\dfrac{${D.n}}{365}$`, v: "non", r: "Convention : année commerciale de 360 jours."} : {choix: `$d=\\dfrac{12}{${D.n}}$`, v: "non", r: "C'est l'inverse."}],
+  return { question: "quelle durée $d$ faut-il utiliser (en années)&nbsp;?", choix: `$d=\\dfrac{${D.n}}{${D.base}}$`, ok: "Oui.", indice: "Le taux est annuel : convertissez la durée en années.",
+    faux: [{choix: `$d=${D.n}$`, v: "non", r: "Avec un taux annuel, la durée doit être en années."}, D.base === 360 ? {choix: `$d=\\dfrac{${D.n}}{365}$`, v: "non", r: "Dans cette feuille, on compte 360 jours dans une année (année commerciale)."} : {choix: `$d=\\dfrac{12}{${D.n}}$`, v: "non", r: "C'est l'inverse : on divise le nombre de mois par 12."}],
     ligne: `d=\\dfrac{${D.n}}{${D.base}}=${fracTeX(D.n, D.base)}`, note: "\\text{Durée}" };
 }
 function tirerEsc() {
@@ -1666,29 +1666,29 @@ function tirerEsc() {
     if (type === "N") {
       const N = choisir([2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000]), V = arrondi(N * k);
       if (dec7(V) > 2) continue;
-      return { consigne: `Après escompte à ${D.txt}, au taux annuel de ${fr(t * 100)}&nbsp;%, une entreprise reçoit ${montant(V)}&nbsp;€. Quel est le nominal de la créance&nbsp;?`, depart: `N\\,(1-\\tau d)=${e7(V)}`, empile: true, brut: {type, N, t, d, rep: N},
+      return { consigne: `Une créance est payable dans ${D.txt}. La banque l'escompte au taux annuel de ${fr(t * 100)}&nbsp;%, et l'entreprise reçoit ${montant(V)}&nbsp;€. Quel est le nominal de la créance&nbsp;?`, depart: `N\\,(1-\\tau d)=${e7(V)}`, empile: true, brut: {type, N, t, d, rep: N},
         etapes: [etapeD7(D),
-          { question: "quel coefficient&nbsp;?", choix: `$1-\\tau d=${nt(k)}$`, ok: "Oui.", indice: "$1-\\tau d$.",
-            faux: [{choix: `$1+\\tau d=${nt(arrondi(1 + t * d))}$`, v: "non", r: "L'escompte se retire : $1-\\tau d$."}, {choix: `$\\tau d=${nt(arrondi(t * d))}$`, v: "non", r: "C'est la part retenue ; il reste $1-\\tau d$."}], ligne: `${nt(k)}\\,N=${e7(V)}`, note: "\\text{Équation}" },
-          { question: "pour isoler $N$&nbsp;?", choix: `$\\fct{z/${nt(k)}}$`, ok: "Oui : le nominal est multiplié par " + fr(k) + ".", indice: "$N$ est multiplié : on divise.",
-            faux: [{choix: `$\\fct{z\\times${nt(arrondi(2 - k))}}$`, v: "non", r: "Multiplier par $" + nt(arrondi(2 - k)) + "$ ne défait pas une multiplication par $" + nt(k) + "$ : l'escompte porte sur le nominal."}, {choix: `$\\fct{z+${nt(arrondi(1 - k))}}$`, v: "non", r: "$" + nt(k) + "$ multiplie $N$ : on divise."}],
+          { question: "par quel coefficient le nominal est-il multiplié&nbsp;?", choix: `$1-\\tau d=${nt(k)}$`, ok: "Oui.", indice: "Calculez $1-\\tau d$.",
+            faux: [{choix: `$1+\\tau d=${nt(arrondi(1 + t * d))}$`, v: "non", r: "On retire l'escompte : c'est $1-\\tau d$."}, {choix: `$\\tau d=${nt(arrondi(t * d))}$`, v: "non", r: "C'est la part gardée par la banque. L'entreprise reçoit $1-\\tau d$."}], ligne: `${nt(k)}\\,N=${e7(V)}`, note: "\\text{Équation}" },
+          { question: "que faire pour isoler $N$&nbsp;?", choix: `$\\fct{z/${nt(k)}}$`, ok: "Oui : le nominal est multiplié par " + fr(k) + ".", indice: "$N$ est multiplié par un nombre. Pour l'isoler, on divise.",
+            faux: [{choix: `$\\fct{z\\times${nt(arrondi(2 - k))}}$`, v: "non", r: "Il faut diviser par $" + nt(k) + "$. Ce n'est pas la même chose que multiplier par $" + nt(arrondi(2 - k)) + "$."}, {choix: `$\\fct{z+${nt(arrondi(1 - k))}}$`, v: "non", r: "$" + nt(k) + "$ multiplie $N$ : on divise."}],
             ligne: `N=\\dfrac{${e7(V)}}{${nt(k)}}`, note: `\\fct{z/${nt(k)}}` }],
-        question: "Dernière étape : le nominal, en euros.", inconnue: "N", reponse: N,
-        retourFaux: v => egaux(v, arrondi(V * (2 - k))) ? "Ajouter le pourcentage à la somme reçue ne redonne pas le nominal : divisez par $" + nt(k) + "$." : "Ce n'est pas le bon nominal.",
-        aideFinale: `$N=${e7(V)}\\div${nt(k)}$.`, verif: `Contrôle : $${e7(N)}\\times${nt(k)}=${e7(V)}$ ✓.` };
+        question: "Dernière étape : quel est le nominal, en euros&nbsp;?", inconnue: "N", reponse: N,
+        retourFaux: v => egaux(v, arrondi(V * (2 - k))) ? "Vous avez ajouté le pourcentage à la somme reçue. On ne retrouve pas le nominal comme ça : divisez par $" + nt(k) + "$." : "Ce n'est pas le bon nominal.",
+        aideFinale: `$N=${e7(V)}\\div${nt(k)}$.`, verif: `Vérification : $${e7(N)}\\times${nt(k)}=${e7(V)}$ ✓.` };
     }
     const N = choisir([2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000]), E = arrondi(N * t * d), f = type === "net" ? choisir([10, 15, 20, 25, 30]) : 0, net = arrondi(N - E - f);
     if (dec7(E) > 2) continue;
     const et = [etapeD7(D),
-      { question: "escompte&nbsp;?", choix: `$E=${e7(N)}\\times${nt(t)}\\times${fracTeX(D.n, D.base)}$`, ok: "Oui : calculé sur le nominal.", indice: "$E=N\\,\\tau\\,d$.",
-        faux: [{choix: `$E=${e7(N)}\\times${nt(t)}$`, v: "non", r: "Ce serait une année entière."}, {choix: `$E=${e7(N)}\\times${nt(arrondi(1 - t))}\\times${fracTeX(D.n, D.base)}$`, v: "non", r: "L'escompte vaut $N\\tau d$ : avec le taux $" + nt(t) + "$."}],
+      { question: "quel calcul donne l'escompte&nbsp;?", choix: `$E=${e7(N)}\\times${nt(t)}\\times${fracTeX(D.n, D.base)}$`, ok: "Oui : on calcule l'escompte sur le nominal.", indice: "$E=N\\,\\tau\\,d$.",
+        faux: [{choix: `$E=${e7(N)}\\times${nt(t)}$`, v: "non", r: "C'est l'escompte pour une année entière."}, {choix: `$E=${e7(N)}\\times${nt(arrondi(1 - t))}\\times${fracTeX(D.n, D.base)}$`, v: "non", r: "L'escompte est $N\\tau d$ : on utilise le taux $" + nt(t) + "$."}],
         ligne: `E=${e7(N)}\\times${nt(t)}\\times${fracTeX(D.n, D.base)}=${e7(E)}`, note: "\\text{Escompte}" }];
-    if (f) et.push({ question: `et la commission de ${f}&nbsp;€&nbsp;?`, choix: "on la retire aussi", ok: "Oui : elle est payée à la banque.", indice: "Qui paie la commission ?",
-      faux: [{choix: "on l'ajoute", v: "non", r: "La commission rémunère la banque : elle diminue ce que reçoit l'entreprise."}, {choix: "on l'ignore", v: "non", r: "Elle est retenue par la banque."}], ligne: `\\text{net}=${e7(N)}-${e7(E)}-${f}`, note: "\\text{Commission}" });
-    return { consigne: `Une créance de ${fr(N)}&nbsp;€ payable dans ${D.txt} est escomptée au taux annuel de ${fr(t * 100)}&nbsp;%${f ? `, avec une commission fixe de ${f}&nbsp;€` : ""}. ${f ? "Montant net reçu" : "Somme reçue"}&nbsp;?`, depart: `V=N-E`, empile: true, brut: {type, N, t, d, f, rep: net},
-      etapes: et, question: `Dernière étape : ${f ? "le montant net" : "la somme reçue"}, en euros.`, inconnue: f ? "\\text{net}" : "V", reponse: net,
-      retourFaux: v => egaux(v, E) ? "C'est l'escompte : retirez-le du nominal." : f && egaux(v, N - E + f) ? "La commission se retire." : f && egaux(v, N - E) ? "N'oubliez pas la commission." : egaux(v, N / (1 + t * d)) ? "C'est l'actualisation simple, pas l'escompte." : "Ce n'est pas le bon montant.",
-      aideFinale: `$${e7(N)}-${e7(E)}${f ? "-" + f : ""}$.`, verif: `${f ? "Net" : "$V$"} $=${e7(net)}$ €.` };
+    if (f) et.push({ question: `que fait-on avec la commission de ${f}&nbsp;€&nbsp;?`, choix: "on la retire aussi", ok: "Oui : l'entreprise la paie à la banque.", indice: "Qui paie la commission ?",
+      faux: [{choix: "on l'ajoute", v: "non", r: "L'entreprise paie la commission à la banque. Elle reçoit donc moins."}, {choix: "on l'ignore", v: "non", r: "La banque garde cette commission. L'entreprise reçoit donc moins."}], ligne: `\\text{net}=${e7(N)}-${e7(E)}-${f}`, note: "\\text{Commission}" });
+    return { consigne: `Une créance de ${fr(N)}&nbsp;€ payable dans ${D.txt} est escomptée au taux annuel de ${fr(t * 100)}&nbsp;%${f ? `, avec une commission fixe de ${f}&nbsp;€` : ""}. ${f ? "Quel montant net l'entreprise reçoit-elle" : "Quelle somme l'entreprise reçoit-elle"}&nbsp;?`, depart: `V=N-E`, empile: true, brut: {type, N, t, d, f, rep: net},
+      etapes: et, question: `Dernière étape : ${f ? "quel est le montant net" : "quelle est la somme reçue"}, en euros&nbsp;?`, inconnue: f ? "\\text{net}" : "V", reponse: net,
+      retourFaux: v => egaux(v, E) ? "C'est l'escompte : retirez-le du nominal." : f && egaux(v, N - E + f) ? "Il faut retirer la commission, pas l'ajouter." : f && egaux(v, N - E) ? "N'oubliez pas la commission." : egaux(v, N / (1 + t * d)) ? "C'est l'actualisation à intérêts simples, pas l'escompte." : "Ce n'est pas le bon montant.",
+      aideFinale: `$${e7(N)}-${e7(E)}${f ? "-" + f : ""}$.`, verif: `${f ? "Montant net :" : "Somme reçue :"} $${e7(net)}$ €.` };
   }
 }
 exerciceGuide($("#exo"), {tirer: tirerEsc, cle: PAGE, suite: "les exercices 11 à 13 de la feuille 2"});
@@ -1696,30 +1696,30 @@ exerciceGuide($("#exo"), {tirer: tirerEsc, cle: PAGE, suite: "les exercices 11 �
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const N = choisir([6000, 9000, 12000]), t = choisir([.04, .06, .08]), m = choisir([2, 3, 4]), V = N * (1 - t * m / 12);
-    return qValeur({enonce: `Créance de ${fr(N)}&nbsp;€ à ${m} mois, escomptée à ${fr(t * 100)}&nbsp;% par an. Somme reçue&nbsp;?`, juste: V, calcul: N - N * t * m / 12, unite: "&nbsp;€",
-      faux: [{v: N * (1 - t), r: "Durée : $\\frac{" + m + "}{12}$ d'année."}, {v: N / (1 + t * m / 12), r: "C'est l'actualisation simple."}, {v: N * t * m / 12, r: "C'est l'escompte, pas la somme reçue."}],
+    return qValeur({enonce: `Une créance de ${fr(N)}&nbsp;€ est payable dans ${m} mois. Elle est escomptée à ${fr(t * 100)}&nbsp;% par an. Quelle somme l'entreprise reçoit-elle&nbsp;?`, juste: V, calcul: N - N * t * m / 12, unite: "&nbsp;€",
+      faux: [{v: N * (1 - t), r: "La durée est de $\\frac{" + m + "}{12}$ d'année, pas d'une année entière."}, {v: N / (1 + t * m / 12), r: "C'est l'actualisation à intérêts simples."}, {v: N * t * m / 12, r: "C'est l'escompte, pas la somme reçue."}],
       corr: `<p>$${e7(N)}\\,(1-${nt(t)}\\times\\frac{${m}}{12})${centimes(egTeX(V))}$ €.</p>`}); },
   () => { const N = choisir([7200, 9000, 18000]), t = choisir([.05, .06]), j = choisir([30, 45, 60, 90]), E = N * t * j / 360;
-    return qValeur({enonce: `Escompte d'une créance de ${fr(N)}&nbsp;€ à ${j} jours, au taux annuel de ${fr(t * 100)}&nbsp;% (année commerciale de 360 jours)&nbsp;?`, juste: E, calcul: N * t * (j / 360), unite: "&nbsp;€",
-      faux: [{v: N * t * j / 365, r: "Année commerciale : 360 jours."}, {v: N * t * j, r: "La durée doit être en années."}, {v: N * t, r: "Une année entière."}],
+    return qValeur({enonce: `Une créance de ${fr(N)}&nbsp;€ est payable dans ${j} jours. Elle est escomptée au taux annuel de ${fr(t * 100)}&nbsp;% (année commerciale de 360 jours). Combien vaut l'escompte&nbsp;?`, juste: E, calcul: N * t * (j / 360), unite: "&nbsp;€",
+      faux: [{v: N * t * j / 365, r: "Dans une année commerciale, on compte 360 jours."}, {v: N * t * j, r: "La durée doit être en années."}, {v: N * t, r: "C'est l'escompte pour une année entière."}],
       corr: `<p>$E=${e7(N)}\\times${nt(t)}\\times\\frac{${j}}{360}${centimes(egTeX(E))}$ €.</p>`}); },
   () => { const N = choisir([4000, 5000, 8000]), t = .06, j = 60, f = choisir([15, 20, 30]), net = N * (1 - t / 6) - f;
-    return qValeur({enonce: `Créance de ${fr(N)}&nbsp;€ escomptée à 60 jours, taux annuel 6&nbsp;% (année commerciale de 360 jours), commission ${f}&nbsp;€. Net reçu&nbsp;?`, juste: net, calcul: N - N * t * j / 360 - f, unite: "&nbsp;€",
-      faux: [{v: N * (1 - t / 6) + f, r: "La commission se retire."}, {v: N * (1 - t / 6), r: "N'oubliez pas la commission."}, {v: N * (1 - t) - f, r: "Durée : $\\frac{60}{360}$."}],
-      corr: `<p>$E=${e7(N * t / 6)}$, net $=${e7(N)}-${e7(N * t / 6)}-${f}=${nbTeX(net)}$ €.</p>`}); },
+    return qValeur({enonce: `Une créance de ${fr(N)}&nbsp;€ est payable dans 60 jours. Elle est escomptée au taux annuel de 6&nbsp;% (année commerciale de 360 jours), avec une commission de ${f}&nbsp;€. Quel montant net l'entreprise reçoit-elle&nbsp;?`, juste: net, calcul: N - N * t * j / 360 - f, unite: "&nbsp;€",
+      faux: [{v: N * (1 - t / 6) + f, r: "Il faut retirer la commission, pas l'ajouter."}, {v: N * (1 - t / 6), r: "N'oubliez pas la commission."}, {v: N * (1 - t) - f, r: "La durée est de $\\frac{60}{360}$ d'année, pas d'une année entière."}],
+      corr: `<p>$E=${e7(N * t / 6)}$ €. Le montant net est $${e7(N)}-${e7(N * t / 6)}-${f}=${nbTeX(net)}$ €.</p>`}); },
   () => { const N = choisir([5000, 6000, 10000]), k = choisir([[.98, 90, .08], [.99, 60, .06], [.97, 180, .06]]), V = N * k[0];
-    return qValeur({enonce: `Après escompte à ${k[1]} jours au taux annuel de ${fr(k[2] * 100)}&nbsp;% (année commerciale de 360 jours), une entreprise reçoit ${fr(V)}&nbsp;€. Nominal&nbsp;?`, juste: N, calcul: V / (1 - k[2] * k[1] / 360), unite: "&nbsp;€",
-      faux: [{v: V * (2 - k[0]), r: "On divise par $" + nt(k[0]) + "$ : l'escompte porte sur le nominal."}, {v: V * k[0], r: "On divise."}, {v: V + k[2] * V, r: "La durée n'est pas d'un an, et l'escompte porte sur le nominal."}],
+    return qValeur({enonce: `Une créance est payable dans ${k[1]} jours. Elle est escomptée au taux annuel de ${fr(k[2] * 100)}&nbsp;% (année commerciale de 360 jours). L'entreprise reçoit ${fr(V)}&nbsp;€. Quel est le nominal&nbsp;?`, juste: N, calcul: V / (1 - k[2] * k[1] / 360), unite: "&nbsp;€",
+      faux: [{v: V * (2 - k[0]), r: "Il faut diviser par $" + nt(k[0]) + "$, car l'escompte est calculé sur le nominal."}, {v: V * k[0], r: "C'est le nominal qui est multiplié par ce coefficient. Pour le retrouver, on divise."}, {v: V + k[2] * V, r: "La durée n'est pas d'un an. En plus, l'escompte est calculé sur le nominal, pas sur la somme reçue."}],
       corr: `<p>$${nt(k[0])}\\,N=${e7(V)}$, donc $N=\\frac{${e7(V)}}{${nt(k[0])}}=${e7(N)}$ €.</p>`}); },
-  () => ({ enonce: "Pour une même créance, même taux, même durée, comparé à l'actualisation simple, l'escompte commercial donne&nbsp;:", choix: [{t: "une somme reçue un peu plus petite", ok: true}, {t: "une somme reçue un peu plus grande", r: "Les intérêts portent sur le nominal, plus grand que la somme versée."}, {t: "exactement la même somme", r: "$N(1-\\tau d)<\\frac{N}{1+\\tau d}$ pour $\\tau d>0$."}],
+  () => ({ enonce: "Pour la même créance, on compare l'escompte commercial et l'actualisation à intérêts simples (même taux, même durée). Avec l'escompte, on reçoit&nbsp;:", choix: [{t: "une somme un peu plus petite", ok: true}, {t: "une somme un peu plus grande", r: "Avec l'escompte, on calcule les intérêts sur le nominal. Il est plus grand que la somme versée, donc la banque garde plus."}, {t: "exactement la même somme", r: "$N(1-\\tau d)<\\frac{N}{1+\\tau d}$ pour $\\tau d>0$."}],
     corr: "<p>$\\frac{N}{1+\\tau d}-N(1-\\tau d)=\\frac{N(\\tau d)^2}{1+\\tau d}>0$.</p>" }),
   () => { const N = choisir([2000, 4000]), net = N * .98 - 20, r = (N - net) / net;
-    return { enonce: `La banque verse ${fr(net)}&nbsp;€ aujourd'hui et encaissera ${fr(N)}&nbsp;€ à l'échéance (dans 90 jours). Son rendement sur ces 90 jours (à 0,01&nbsp;% près)&nbsp;?`, choix: [{t: `$${nt(Math.round(r * 1e4) / 100)}\\,\\%$`, ok: true}, {t: `$${((N - net) / N * 100).toFixed(2).replace(".", "{,}")}\\,\\%$`, r: "On rapporte le gain à la somme <strong>versée</strong>."}, {t: `$${(N - net).toFixed(2).replace(".", "{,}")}\\,\\%$`, r: "C'est le gain en euros."}],
+    return { enonce: `La banque verse ${fr(net)}&nbsp;€ aujourd'hui. Elle recevra ${fr(N)}&nbsp;€ dans 90 jours. Quel est son rendement sur ces 90 jours (à 0,01&nbsp;% près)&nbsp;?`, choix: [{t: `$${nt(Math.round(r * 1e4) / 100)}\\,\\%$`, ok: true}, {t: `$${((N - net) / N * 100).toFixed(2).replace(".", "{,}")}\\,\\%$`, r: "On divise le gain par la somme <strong>versée</strong>, pas par le nominal."}, {t: `$${(N - net).toFixed(2).replace(".", "{,}")}\\,\\%$`, r: "C'est le gain en euros."}],
       corr: `<p>$\\frac{${e7(N)}-${e7(net)}}{${e7(net)}}\\approx${nt(Math.round(r * 1e4) / 100)}\\,\\%$ sur 90 jours (pas sur un an).</p>` }; },
-  () => ({ enonce: "Dans l'escompte commercial, les intérêts retenus sont calculés sur&nbsp;:", choix: [{t: "le nominal de la créance", ok: true}, {t: "la somme versée à l'entreprise", r: "C'est le cas de l'actualisation simple."}, {t: "la commission", r: "La commission est un montant fixe à part."}],
-    corr: "<p>$E=N\\tau d$ : sur le nominal $N$, payable à l'échéance.</p>" }),
+  () => ({ enonce: "Avec l'escompte commercial, la banque calcule les intérêts sur&nbsp;:", choix: [{t: "le nominal de la créance", ok: true}, {t: "la somme versée à l'entreprise", r: "C'est le cas avec l'actualisation à intérêts simples."}, {t: "la commission", r: "La commission est un montant fixe. On la retire à la fin."}],
+    corr: "<p>$E=N\\tau d$ : on calcule les intérêts sur le nominal $N$, le montant de la créance.</p>" }),
   () => { const j = choisir([45, 72, 90, 120, 144]);
-    return { enonce: `Escompte au taux annuel d'une créance à ${j} jours, en année commerciale&nbsp;: quelle durée $d$ utiliser&nbsp;?`, choix: [{t: `$\\dfrac{${j}}{360}$`, ok: true}, {t: `$\\dfrac{${j}}{365}$`, r: "Convention : année commerciale de 360 jours."}, {t: `$${j}$`, r: "La durée doit être en années."}, {t: `$\\dfrac{${j}}{12}$`, r: "12 compte les mois, pas les jours."}],
+    return { enonce: `Une créance est payable dans ${j} jours. Elle est escomptée à un taux annuel (année commerciale). Quelle durée $d$ faut-il utiliser&nbsp;?`, choix: [{t: `$\\dfrac{${j}}{360}$`, ok: true}, {t: `$\\dfrac{${j}}{365}$`, r: "Dans une année commerciale, on compte 360 jours."}, {t: `$${j}$`, r: "La durée doit être en années."}, {t: `$\\dfrac{${j}}{12}$`, r: "On divise par 12 quand la durée est en mois, pas en jours."}],
       corr: `<p>$d=\\frac{${j}}{360}=${fracTeX(j, 360)}$.</p>` }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});

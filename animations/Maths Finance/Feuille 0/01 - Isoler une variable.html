@@ -411,19 +411,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 0 · Notion 1 · environ 14 minutes, plus les exercices et le QCM</div>
   <h1>Isoler une variable dans une formule</h1>
-  <p class="chapeau">Toutes les formules de mathématiques financières se lisent dans plusieurs sens&nbsp;: on cherche tantôt le capital, tantôt le taux, tantôt la durée. Une seule méthode suffit&nbsp;: <strong>défaire les opérations, une par une</strong>.</p>
+  <p class="chapeau">Dans une formule de mathématiques financières, on ne cherche pas toujours la même chose&nbsp;: parfois le capital, parfois le taux, parfois la durée. La méthode est toujours la même&nbsp;: <strong>défaire les opérations, une par une</strong>. Défaire une opération, c'est faire l'opération inverse.</p>
 </div>
 
 <!-- =============== 1. LA SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="7">
 <div class="num">1 · La situation</div>
-<h2>Un budget, plusieurs mois</h2>
-<p>Un atelier dépense chaque mois <span class="m">C=F+vq</span> euros&nbsp;: des coûts fixes <span class="m">F=1\,200</span>&nbsp;€, plus <span class="m">v=8</span>&nbsp;€ par pièce, pour <span class="m">q</span> pièces. Le budget <span class="m">C</span> change tous les mois, et l'on veut savoir combien de pièces produire.</p><div class="qcm">
+<h2>Un budget qui change chaque mois</h2>
+<p>Un atelier fabrique <span class="m">q</span> pièces par mois. Il paie des coûts fixes de <span class="m">F=1\,200</span>&nbsp;€ par mois, plus <span class="m">v=8</span>&nbsp;€ pour chaque pièce. Il dépense donc au total <span class="m">C=F+vq</span> euros. Chaque mois, le budget <span class="m">C</span> change. On veut savoir combien de pièces l'atelier peut fabriquer avec ce budget.</p><div class="qcm">
   <p class="question">Quelle formule donne directement <span class="m">q</span>&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="non" data-r="Avec $C=5\,000$, on trouverait $625-1\,200=-575$ pièces. Seul $C$ a été divisé par $v$, pas $F$."><span><span class="m">q=\dfrac{C}{v}-F</span></span></button>
-    <button type="button" data-v="ok" data-r="Oui. Avec $C=5\,000$ : $\dfrac{3\,800}{8}=475$ pièces. La formule sert ensuite pour tous les mois."><span><span class="m">q=\dfrac{C-F}{v}</span></span></button>
-    <button type="button" data-v="non" data-r="Avec $C=5\,000$, on trouverait $5\,000-150=4\,850$ pièces, soit bien plus que le budget."><span><span class="m">q=C-\dfrac{F}{v}</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec $C=5\,000$ : $\dfrac{3\,800}{8}=475$ pièces. On peut ensuite utiliser cette formule tous les mois."><span><span class="m">q=\dfrac{C-F}{v}</span></span></button>
+    <button type="button" data-v="non" data-r="Avec $C=5\,000$, on trouverait $5\,000-150=4\,850$ pièces. C'est beaucoup trop pour ce budget."><span><span class="m">q=C-\dfrac{F}{v}</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -432,8 +432,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="7">
 <div class="num">2 · L'idée</div>
-<h2>Défaire le dernier geste en premier</h2>
-<p>Une formule se construit à partir d'une lettre, opération après opération. Pour retrouver cette lettre, on fait le chemin <strong>à l'envers</strong>. Choisissez une formule et la lettre à isoler, puis avancez.</p>
+<h2>On commence par défaire la dernière opération</h2>
+<p>Dans une formule, on part d'une lettre et on fait plusieurs opérations, l'une après l'autre. Pour retrouver cette lettre, on fait le chemin <strong>à l'envers</strong>. Choisissez une formule et une lettre à isoler, puis cliquez sur «&nbsp;Défaire une opération&nbsp;».</p>
 <div class="scene">
   <div class="boutons" id="b-form" role="group" aria-label="Formule"></div>
   <div class="boutons" id="b-let" role="group" aria-label="Lettre à isoler"></div>
@@ -444,15 +444,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p class="mesure" id="m-iso" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p>Les autres lettres se traitent comme des <strong>nombres connus</strong>. On applique la même opération à chaque membre <strong>tout entier</strong>, en commençant par défaire la <strong>dernière</strong> opération subie par la lettre cherchée.</p>
-</div><h3>Où se trouve la lettre cherchée&nbsp;?</h3><div class="table-defile"><table class="donnees serre"><thead><tr><th>La lettre est…</th><th>Geste</th></tr></thead><tbody>
+<p>On fait comme si les autres lettres étaient des <strong>nombres connus</strong>. On commence par défaire la <strong>dernière</strong> opération faite sur la lettre cherchée. On fait toujours la même opération sur les deux membres <strong>tout entiers</strong>.</p>
+</div><h3>Où se trouve la lettre cherchée&nbsp;?</h3><div class="table-defile"><table class="donnees serre"><thead><tr><th>La lettre est…</th><th>Que faire&nbsp;?</th></tr></thead><tbody>
 <tr><td>dans une somme&nbsp;: <span class="m">x+a</span></td><td>soustraire <span class="m">a</span></td></tr>
 <tr><td>dans un produit&nbsp;: <span class="m">ax</span></td><td>diviser par <span class="m">a</span> (<span class="m">a\neq0</span>)</td></tr>
-<tr><td>retranchée&nbsp;: <span class="m">a-x</span></td><td><span class="m">z\mapsto a-z</span>&nbsp;: on trouve <span class="m">x=a-(\ldots)</span></td></tr>
+<tr><td>après un signe moins&nbsp;: <span class="m">a-x</span></td><td><span class="m">z\mapsto a-z</span>&nbsp;: on trouve <span class="m">x=a-(\ldots)</span></td></tr>
 <tr><td>au dénominateur&nbsp;: <span class="m">\dfrac{a}{x}</span></td><td>multiplier par <span class="m">x</span> (<span class="m">x\neq0</span>)</td></tr>
 <tr><td>dans la base&nbsp;: <span class="m">x^n</span>, avec <span class="m">x&gt;0</span></td><td>puissance <span class="m">\dfrac1n</span> (racine <span class="m">n</span>-ième)</td></tr>
 <tr><td>en exposant&nbsp;: <span class="m">a^x</span></td><td>logarithme</td></tr>
-<tr><td>à plusieurs endroits</td><td>regrouper, puis factoriser</td></tr>
+<tr><td>à plusieurs endroits</td><td>mettre tous ses termes du même côté, puis factoriser</td></tr>
 </tbody></table></div>
 </section>
 
@@ -462,20 +462,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>Repérer, défaire, contrôler</h2>
 <div class="encadre">
   <ol>
-    <li>Repérer la lettre cherchée. Est-elle présente une seule fois&nbsp;? Sinon, la regrouper d'abord dans un même membre et factoriser.</li>
-    <li>Lister ce qu'elle subit, dans l'ordre des priorités.</li>
-    <li>Défaire ces opérations en partant de la <strong>dernière</strong>, sur les deux membres entiers. Avant de diviser par une lettre, vérifier qu'elle n'est pas nulle.</li>
-    <li>Contrôler avec des nombres simples dans la formule de départ.</li>
+    <li>Regarder où est la lettre cherchée. Si elle apparaît plusieurs fois, mettre d'abord tous les termes qui la contiennent du même côté, puis factoriser.</li>
+    <li>Écrire la liste des opérations faites sur cette lettre, dans l'ordre des priorités.</li>
+    <li>Défaire ces opérations en partant de la <strong>dernière</strong>, sur les deux membres entiers. Avant de diviser par une lettre, vérifier qu'elle n'est pas égale à zéro.</li>
+    <li>Vérifier le résultat en mettant des nombres simples dans la formule de départ.</li>
   </ol>
 
 </div><h3>Exemple 1 · Isoler <span class="m">t</span> dans <span class="m">V=N(1-td)</span> (guidé)</h3><div class="scene etapes">
 <div class="etape">
-<p><span class="m">V</span>, <span class="m">N</span> et <span class="m">d</span> sont connus, <span class="m">N</span> et <span class="m">d</span> non nuls.</p><div class="qcm">
-  <p class="question">Que subit <span class="m">t</span>, dans l'ordre&nbsp;?</p>
+<p><span class="m">V</span>, <span class="m">N</span> et <span class="m">d</span> sont connus, et <span class="m">N</span> et <span class="m">d</span> ne sont pas égaux à zéro.</p><div class="qcm">
+  <p class="question">Quelles opérations fait-on sur <span class="m">t</span>, et dans quel ordre&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="non" data-r="On calcule d'abord ce qui est dans la parenthèse."><span><span class="m">\times N</span>, puis <span class="m">\times d</span>, puis <span class="m">1-(\ldots)</span></span></button>
-    <button type="button" data-v="ok" data-r="Oui. Le facteur $N$ porte sur toute la parenthèse : c'est la dernière opération."><span><span class="m">\times d</span>, puis <span class="m">1-(\ldots)</span>, puis <span class="m">\times N</span></span></button>
-    <button type="button" data-v="non" data-r="Le produit $td$ passe avant la soustraction."><span><span class="m">1-(\ldots)</span>, puis <span class="m">\times d</span>, puis <span class="m">\times N</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. $N$ multiplie toute la parenthèse : c'est la dernière opération."><span><span class="m">\times d</span>, puis <span class="m">1-(\ldots)</span>, puis <span class="m">\times N</span></span></button>
+    <button type="button" data-v="non" data-r="On calcule le produit $td$ avant la soustraction."><span><span class="m">1-(\ldots)</span>, puis <span class="m">\times d</span>, puis <span class="m">\times N</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -484,8 +484,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>On défait donc d'abord la multiplication par <span class="m">N</span>&nbsp;:</p><div class="md">\begin{aligned} V&=N(1-td) \\ \dfrac{V}{N}&=1-td \\ td&=1-\dfrac{V}{N} \\ t&=\dfrac{1-\frac{V}{N}}{d} \end{aligned}</div>
 </div>
 <div class="etape">
-<p>On peut écrire le résultat autrement, en multipliant en haut et en bas par <span class="m">N</span>&nbsp;: <span class="m">t=\dfrac{N-V}{Nd}</span>.</p><div class="saisie" data-reponse="0.1" data-ok="Exact : $\dfrac{50}{500}=0{,}1$. Et $2\,000(1-0{,}1\times0{,}25)=1\,950$ ✓." data-non="Remplacez les lettres dans la formule obtenue." data-aide="$\dfrac{2\,000-1\,950}{2\,000\times0{,}25}$.">
-  <p class="question">Contrôle&nbsp;: <span class="m">N=2\,000</span>, <span class="m">V=1\,950</span>, <span class="m">d=0{,}25</span>. Que vaut <span class="m">t</span>&nbsp;?</p>
+<p>On peut écrire le résultat autrement. On multiplie le numérateur et le dénominateur par <span class="m">N</span>&nbsp;: <span class="m">t=\dfrac{N-V}{Nd}</span>.</p><div class="saisie" data-reponse="0.1" data-ok="Exact : $\dfrac{50}{500}=0{,}1$. Et $2\,000(1-0{,}1\times0{,}25)=1\,950$ ✓." data-non="Remplacez les lettres dans la formule obtenue." data-aide="$\dfrac{2\,000-1\,950}{2\,000\times0{,}25}$.">
+  <p class="question">Vérification avec des nombres&nbsp;: <span class="m">N=2\,000</span>, <span class="m">V=1\,950</span>, <span class="m">d=0{,}25</span>. Que vaut <span class="m">t</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">t=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -493,11 +493,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div><h3>Exemple 2 · La lettre au dénominateur (guidé)</h3><div class="scene etapes">
 <div class="etape">
-<p>Prix de vente <span class="m">P=\dfrac{C}{1-m}</span>, avec un coût <span class="m">C</span> et un taux de marque <span class="m">m</span> (<span class="m">m\neq1</span>). On cherche <span class="m">m</span>.</p><div class="qcm">
-  <p class="question">Premier geste&nbsp;?</p>
+<p>Un produit coûte <span class="m">C</span>. Son prix de vente est <span class="m">P=\dfrac{C}{1-m}</span>, où <span class="m">m</span> est le taux de marque, c'est-à-dire la part de la marge dans le prix de vente (<span class="m">m\neq1</span>). On cherche <span class="m">m</span>.</p><div class="qcm">
+  <p class="question">Quelle opération faut-il faire en premier&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on sort l'expression du dénominateur, qui n'est pas nul."><span>multiplier les deux membres par <span class="m">1-m</span></span></button>
-    <button type="button" data-v="non" data-r="Le 1 est enfermé au dénominateur : on ne peut pas encore l'atteindre."><span>soustraire 1 aux deux membres</span></button>
+    <button type="button" data-v="ok" data-r="Oui : l'expression $1-m$ n'est plus au dénominateur. On a le droit car elle n'est pas égale à zéro."><span>multiplier les deux membres par <span class="m">1-m</span></span></button>
+    <button type="button" data-v="non" data-r="Le 1 est au dénominateur : on ne peut pas encore l'enlever."><span>soustraire 1 aux deux membres</span></button>
     <button type="button" data-v="non" data-r="Ce n'est pas faux, mais $m$ reste au dénominateur : $\dfrac{P}{C}=\dfrac{1}{1-m}$."><span>diviser les deux membres par <span class="m">C</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -505,7 +505,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="md">\begin{aligned} P(1-m)&=C \\ 1-m&=\dfrac{C}{P} \\ m&=1-\dfrac{C}{P} \end{aligned}</div><div class="saisie" data-reponse="0.25" data-ok="Exact : $1-\dfrac{60}{80}=0{,}25$, soit 25 %. Et $\dfrac{60}{0{,}75}=80$ ✓." data-non="Remplacez $C$ par 60 et $P$ par 80." data-aide="$\dfrac{60}{80}=0{,}75$.">
-  <p class="question">Contrôle&nbsp;: coût 60&nbsp;€, prix 80&nbsp;€. Taux de marque (en décimal)&nbsp;?</p>
+  <p class="question">Un produit coûte 60&nbsp;€ et on le vend 80&nbsp;€. Quel est le taux de marque (en écriture décimale)&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">m=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -513,19 +513,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div><h3>Exemple 3 · La lettre à deux endroits (à vous)</h3><div class="scene etapes">
 <div class="etape">
-<p>Seuil de rentabilité&nbsp;: la recette <span class="m">pq</span> égale le coût <span class="m">F+vq</span>, avec <span class="m">p\neq v</span>. On cherche <span class="m">q</span> dans <span class="m">pq=F+vq</span>.</p><div class="qcm">
-  <p class="question">Que faire d'abord&nbsp;?</p>
+<p>Au seuil de rentabilité, la recette <span class="m">pq</span> est égale au coût <span class="m">F+vq</span>, avec <span class="m">p\neq v</span>. On cherche <span class="m">q</span> dans <span class="m">pq=F+vq</span>.</p><div class="qcm">
+  <p class="question">Que faut-il faire en premier&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="On obtient $q=\dfrac{F+vq}{p}$ : $q$ apparaît encore à droite, il n'est pas isolé."><span>diviser les deux membres par <span class="m">p</span></span></button>
-    <button type="button" data-v="non" data-r="$q$ passerait au dénominateur, et il faudrait $q\neq0$."><span>diviser les deux membres par <span class="m">q</span></span></button>
-    <button type="button" data-v="ok" data-r="Oui : tous les termes en $q$ se retrouvent du même côté."><span>soustraire <span class="m">vq</span> aux deux membres</span></button>
+    <button type="button" data-v="non" data-r="On obtient $q=\dfrac{F+vq}{p}$ : il y a encore $q$ à droite, donc $q$ n'est pas isolé."><span>diviser les deux membres par <span class="m">p</span></span></button>
+    <button type="button" data-v="non" data-r="On obtient $q$ au dénominateur, ce qui n'aide pas. En plus, il faudrait $q\neq0$."><span>diviser les deux membres par <span class="m">q</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui : tous les termes avec $q$ sont alors du même côté."><span>soustraire <span class="m">vq</span> aux deux membres</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">\begin{aligned} pq-vq&=F \\ q(p-v)&=F \\ q&=\dfrac{F}{p-v} \end{aligned}</div><div class="saisie" data-reponse="250" data-ok="Exact : $\dfrac{3\,000}{12}=250$. Recette $5\,000$, coût $3\,000+2\,000=5\,000$ ✓." data-non="Remplacez dans la formule obtenue." data-aide="$\dfrac{3\,000}{20-8}$.">
-  <p class="question">Avec <span class="m">F=3\,000</span>, <span class="m">p=20</span> et <span class="m">v=8</span>&nbsp;?</p>
+  <p class="question">Que vaut <span class="m">q</span> si <span class="m">F=3\,000</span>, <span class="m">p=20</span> et <span class="m">v=8</span>&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><span class="m">q=</span><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -533,19 +533,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div><h3>Exemple 4 · Base ou exposant&nbsp;? (à vous)</h3><div class="scene etapes">
 <div class="etape">
-<p>Une machine achetée <span class="m">P</span> perd chaque année une part <span class="m">r</span> de sa valeur&nbsp;: <span class="m">V=P(1-r)^n</span>, avec <span class="m">0&lt;r&lt;1</span>. Dans les deux cas, on commence par diviser par <span class="m">P</span>&nbsp;:</p><div class="md">\dfrac{V}{P}=(1-r)^n</div><div class="qcm">
-  <p class="question">Pour isoler <span class="m">n</span>, on applique ensuite&nbsp;:</p>
+<p>Une entreprise achète une machine au prix <span class="m">P</span>. Chaque année, la machine perd une part <span class="m">r</span> de sa valeur. Après <span class="m">n</span> années, sa valeur est <span class="m">V=P(1-r)^n</span>, avec <span class="m">0&lt;r&lt;1</span>. Pour isoler <span class="m">n</span> ou <span class="m">r</span>, on commence par diviser par <span class="m">P</span>&nbsp;:</p><div class="md">\dfrac{V}{P}=(1-r)^n</div><div class="qcm">
+  <p class="question">Pour isoler <span class="m">n</span>, que faut-il appliquer ensuite&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="C'est le bon geste pour isoler $r$, qui est dans la base. Ici, $n$ est l'inconnue."><span>la puissance <span class="m">\dfrac1n</span></span></button>
+    <button type="button" data-v="non" data-r="C'est la bonne opération pour isoler $r$, qui est dans la base. Ici, on cherche $n$, qui est en exposant."><span>la puissance <span class="m">\dfrac1n</span></span></button>
     <button type="button" data-v="ok" data-r="Oui : $\ln\left((1-r)^n\right)=n\ln(1-r)$. L'exposant descend."><span>le logarithme</span></button>
-    <button type="button" data-v="non" data-r="Une puissance ne se défait pas par une division."><span>une division par <span class="m">1-r</span></span></button>
+    <button type="button" data-v="non" data-r="Pour défaire une puissance, on ne divise pas."><span>une division par <span class="m">1-r</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="md">\begin{gathered} \ln\!\left(\dfrac{V}{P}\right)=n\ln(1-r) \\ n=\dfrac{\ln\left(\frac{V}{P}\right)}{\ln(1-r)} \end{gathered}</div><p>La division est permise&nbsp;: <span class="m">1-r\neq1</span>, donc <span class="m">\ln(1-r)\neq0</span>.</p><div class="saisie" data-reponse="3" data-ok="Exact : $\dfrac{\ln(0{,}512)}{\ln(0{,}8)}=3$ ans, car $0{,}8^3=0{,}512$ ✓." data-non="Calculez d'abord $\dfrac{V}{P}$." data-aide="&lt;code&gt;ln(0.512)/ln(0.8)&lt;/code&gt;.">
-  <p class="question">Avec <span class="m">P=20\,000</span>, <span class="m">V=10\,240</span> et <span class="m">r=0{,}2</span>&nbsp;?</p>
+<div class="md">\begin{gathered} \ln\!\left(\dfrac{V}{P}\right)=n\ln(1-r) \\ n=\dfrac{\ln\left(\frac{V}{P}\right)}{\ln(1-r)} \end{gathered}</div><p>On a le droit de diviser, car <span class="m">1-r\neq1</span>, donc <span class="m">\ln(1-r)\neq0</span>.</p><div class="saisie" data-reponse="3" data-ok="Exact : $\dfrac{\ln(0{,}512)}{\ln(0{,}8)}=3$ ans, car $0{,}8^3=0{,}512$ ✓." data-non="Calculez d'abord $\dfrac{V}{P}$." data-aide="&lt;code&gt;ln(0.512)/ln(0.8)&lt;/code&gt;.">
+  <p class="question">Que vaut <span class="m">n</span> si <span class="m">P=20\,000</span>, <span class="m">V=10\,240</span> et <span class="m">r=0{,}2</span>&nbsp;?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><span class="m">n=</span><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -555,7 +555,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<div data-rappel-equation><p>Une fraction compliquée reste <strong>un seul nombre</strong> si la lettre cherchée n'y figure pas. Dans <span class="m">V=a\times\dfrac{1-(1+t)^{-n}}{t}</span>, pour isoler <span class="m">a</span>, on divise par toute la fraction&nbsp;: <span class="m">a=\dfrac{Vt}{1-(1+t)^{-n}}</span>.</p></div>
+<div data-rappel-equation><p>Si la lettre cherchée n'est pas dans une fraction, on traite toute la fraction comme <strong>un seul nombre</strong>, même si elle est compliquée. Dans <span class="m">V=a\times\dfrac{1-(1+t)^{-n}}{t}</span>, pour isoler <span class="m">a</span>, on divise par toute la fraction&nbsp;: <span class="m">a=\dfrac{Vt}{1-(1+t)^{-n}}</span>.</p></div>
 </section>
 
 <!-- =============== 4. ERREURS FRÉQUENTES =============== -->
@@ -566,16 +566,16 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="copies">
 <div class="copie">
   <div class="titre">Copie A · Isoler <span class="m">v</span> dans <span class="m">C=F+vq</span> (<span class="m">q\neq0</span>)</div>
-  <button type="button" class="ligne" data-r="Juste : on a retranché $F$ aux deux membres."><span class="m">C-F=vq</span></button>
+  <button type="button" class="ligne" data-r="Juste : on a soustrait $F$ aux deux membres."><span class="m">C-F=vq</span></button>
   <button type="button" class="ligne" data-faux="On divise &lt;strong&gt;tout&lt;/strong&gt; le membre : $v=\dfrac{C-F}{q}$."><span class="m">v=C-\dfrac{F}{q}</span></button>
-  <button type="button" class="ligne" data-r="Juste : $20+3\times10=50$. La formule de la copie donnerait 48.">contrôle&nbsp;: <span class="m">C=50</span>, <span class="m">F=20</span>, <span class="m">q=10</span> doit donner <span class="m">v=3</span></button>
+  <button type="button" class="ligne" data-r="Juste : $20+3\times10=50$. Avec la formule de la copie, on trouverait 48.">contrôle&nbsp;: <span class="m">C=50</span>, <span class="m">F=20</span>, <span class="m">q=10</span> doit donner <span class="m">v=3</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · Isoler <span class="m">r</span> dans <span class="m">V=P(1-r)</span> (<span class="m">P\neq0</span>)</div>
   <button type="button" class="ligne" data-faux="$P$ multiplie toute la parenthèse. Il vaut mieux diviser d'abord : $\dfrac{V}{P}=1-r$, puis $r=1-\dfrac{V}{P}$."><span class="m">V=P-r</span></button>
-  <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L'erreur est avant."><span class="m">r=P-V</span></button>
-  <button type="button" class="ligne" data-r="Juste, et cela montre le problème : la formule de la copie donnerait $r=20$.">contrôle&nbsp;: <span class="m">P=100</span> et <span class="m">r=0{,}2</span> donnent <span class="m">V=80</span></button>
+  <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d'une ligne fausse. L'erreur est plus haut."><span class="m">r=P-V</span></button>
+  <button type="button" class="ligne" data-r="Juste. Cette vérification montre qu'il y a une erreur : avec la formule de la copie, on trouverait $r=20$.">contrôle&nbsp;: <span class="m">P=100</span> et <span class="m">r=0{,}2</span> donnent <span class="m">V=80</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
@@ -592,7 +592,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="7, 8, 16, 17 (questions 2 à 4) et 18">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une formule, une lettre à isoler. Les autres lettres sont des nombres connus, tels que les calculs sont possibles.</p>
+<p>Isolez la lettre demandée dans chaque formule. Les autres lettres sont des nombres connus. On suppose que tous les calculs sont possibles.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -602,11 +602,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
   <ol>
-    <li>Les autres lettres se traitent comme des nombres connus.</li>
-    <li>On défait d'abord la <strong>dernière</strong> opération subie par la lettre cherchée.</li>
-    <li>Chaque opération porte sur <strong>tout</strong> le membre.</li>
-    <li>Dans la base&nbsp;: racine. En exposant&nbsp;: logarithme. Au dénominateur&nbsp;: multiplier.</li>
-    <li>Lettre à plusieurs endroits&nbsp;: regrouper, factoriser, diviser.</li>
+    <li>On fait comme si les autres lettres étaient des nombres connus.</li>
+    <li>On défait d'abord la <strong>dernière</strong> opération faite sur la lettre cherchée.</li>
+    <li>On fait chaque opération sur <strong>tout</strong> le membre.</li>
+    <li>Si la lettre est dans la base, on prend une racine. Si elle est en exposant, on prend le logarithme. Si elle est au dénominateur, on multiplie.</li>
+    <li>Si la lettre est à plusieurs endroits, on met ses termes du même côté, on factorise, puis on divise.</li>
   </ol>
 </div>
 <div class="suite">
@@ -748,7 +748,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -817,7 +817,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -902,7 +902,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1055,7 +1055,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1100,12 +1100,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1474,9 +1474,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1607,10 +1607,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1939,7 +1939,7 @@ const FORMULES = [
     N: {ops: ["\\times(1-td)"], inv: ["\\div(1-td)"], lignes: ["\\dfrac{V}{1-td}=N"], cond: "$1-td\\neq0$"} } },
   { f: "V=P(1-r)^n", nom: "perte de valeur", val: {P: 20000, r: .2, n: 3, V: 10240}, L: {
     r: {ops: ["1-\\ldots", "(\\ldots)^n", "\\times P"], inv: ["\\div P", "(\\ldots)^{1/n}", "1-\\ldots"], lignes: ["\\dfrac{V}{P}=(1-r)^n", "\\left(\\dfrac{V}{P}\\right)^{1/n}=1-r", "1-\\left(\\dfrac{V}{P}\\right)^{1/n}=r"], cond: "$V>0$, $P>0$ et $0<r<1$"},
-    n: {ops: ["(1-r)^{\\ldots}", "\\times P"], inv: ["\\div P", "\\ln", "\\div\\ln(1-r)"], lignes: ["\\dfrac{V}{P}=(1-r)^n", "\\ln\\left(\\dfrac{V}{P}\\right)=n\\ln(1-r)", "\\dfrac{\\ln\\left(\\frac{V}{P}\\right)}{\\ln(1-r)}=n"], cond: "$V>0$, $P>0$ et $0<r<1$", note: "L'exposant se défait en deux gestes&nbsp;: le logarithme, puis une division."},
+    n: {ops: ["(1-r)^{\\ldots}", "\\times P"], inv: ["\\div P", "\\ln", "\\div\\ln(1-r)"], lignes: ["\\dfrac{V}{P}=(1-r)^n", "\\ln\\left(\\dfrac{V}{P}\\right)=n\\ln(1-r)", "\\dfrac{\\ln\\left(\\frac{V}{P}\\right)}{\\ln(1-r)}=n"], cond: "$V>0$, $P>0$ et $0<r<1$", note: "Pour isoler un exposant, il faut deux opérations&nbsp;: le logarithme, puis une division."},
     P: {ops: ["\\times(1-r)^n"], inv: ["\\div(1-r)^n"], lignes: ["\\dfrac{V}{(1-r)^n}=P"], cond: "$r\\neq1$"} } },
 ];
 (() => {
@@ -1955,7 +1955,7 @@ const FORMULES = [
     $("#ch-retour").innerHTML = `<span class="lg">Défaire&nbsp;:</span>` + [boite(Y), ...D.inv.map((o, i) => i < k ? boite(o, "io" + (i === k - 1 ? " neuf" : "")) : boite("?", "att")), boite(x, k === n ? "ix" : "att")].join(fl);
     $("#l-iso").innerHTML = [F.f, ...D.lignes.slice(0, k)].map((l, i, T) => `<div class="${i === T.length - 1 ? "der" : ""}">${tex(l)}</div>`).join("");
     $("#b-moins").disabled = k === 0; $("#b-plus").disabled = k === n;
-    $("#m-iso").innerHTML = avecMaths(k === 0 ? `Formule&nbsp;: ${F.nom}. Quelle est la dernière opération subie par $${x}$&nbsp;? C'est la première à défaire.` : k < n ? `Geste ${k} sur ${n}, appliqué aux deux membres.` : `$${x}$ est isolé${D.cond ? ` (avec ${D.cond})` : ""}. ${D.note || "Les gestes sont faits dans l'ordre inverse de la construction."}`);
+    $("#m-iso").innerHTML = avecMaths(k === 0 ? `Formule&nbsp;: ${F.nom}. Quelle est la dernière opération faite sur $${x}$&nbsp;? C'est celle qu'il faut défaire en premier.` : k < n ? `Étape ${k} sur ${n}. On a fait la même opération sur les deux membres.` : `$${x}$ est isolé${D.cond ? ` (avec ${D.cond})` : ""}. ${D.note || "On a défait les opérations en commençant par la dernière."}`);
   }
   $("#b-plus").addEventListener("click", () => { k++; dessiner(); }); $("#b-moins").addEventListener("click", () => { k--; dessiner(); });
   dessiner();
@@ -1964,24 +1964,24 @@ const FORMULES = [
 /* ================= Générateur ================= */
 // Y : membre de gauche ; x : lettre cherchée ; a, b, c : lettres connues ; n : entier.
 const MODELES = [
-  { f: "Y=a+bx", ok: ["-a", "/b"], R: "\\dfrac{Y-a}{b}", FX: [["\\dfrac{Y}{b}-a", "$a$ doit être divisé lui aussi."], ["Y-\\dfrac{a}{b}", "$Y$ doit être divisé lui aussi."], ["\\dfrac{Y+a}{b}", "On retranche $a$, on ne l'ajoute pas."]],
-    E: [["z-a", "Y-a=bx", "$x$ est multiplié par $b$, puis on ajoute $a$ : on défait d'abord l'addition.", [["z/b", "Possible seulement si l'on divise aussi $a$. Le plus simple est de défaire la dernière opération, l'addition."], ["z+a", "Ajouter $a$ ne défait pas une addition."]]], ["z/b", "\\dfrac{Y-a}{b}=x", "$b$ multiplie $x$ : on divise.", [["z-b", "$b$ multiplie $x$ : on ne le soustrait pas."], ["bz", "On multiplierait encore par $b$."]]]] },
-  { f: "Y=a(b+x)", R: "\\dfrac{Y}{a}-b", FX: [["\\dfrac{Y-b}{a}", "$b$ est dans la parenthèse : on divise par $a$ avant de le retrancher."], ["Y-ab", "Il manque la division par $a$."], ["\\dfrac{Y}{a}+b", "On retranche $b$."]],
-    E: [["z/a", "\\dfrac{Y}{a}=b+x", "$a$ multiplie toute la parenthèse : c'est la dernière opération.", [["z-b", "$b$ est enfermé dans la parenthèse."], ["z-a", "$a$ est un facteur, pas un terme."]]], ["z-b", "\\dfrac{Y}{a}-b=x", "Il reste une addition à défaire.", [["z/b", "$b$ est ajouté : on le soustrait."], ["z+b", "Ajouter ne défait pas une addition."]]]] },
+  { f: "Y=a+bx", ok: ["-a", "/b"], R: "\\dfrac{Y-a}{b}", FX: [["\\dfrac{Y}{b}-a", "$a$ doit être divisé lui aussi."], ["Y-\\dfrac{a}{b}", "$Y$ doit être divisé lui aussi."], ["\\dfrac{Y+a}{b}", "On soustrait $a$, on ne l'ajoute pas."]],
+    E: [["z-a", "Y-a=bx", "$x$ est multiplié par $b$, puis on ajoute $a$ : on défait d'abord l'addition.", [["z/b", "C'est possible, mais il faut alors diviser aussi $a$. Le plus simple est de défaire d'abord la dernière opération, l'addition."], ["z+a", "Pour défaire une addition, il faut soustraire $a$, pas ajouter $a$."]]], ["z/b", "\\dfrac{Y-a}{b}=x", "$b$ multiplie $x$ : on divise.", [["z-b", "$b$ multiplie $x$ : on ne le soustrait pas."], ["bz", "Avec cette opération, on multiplie encore par $b$."]]]] },
+  { f: "Y=a(b+x)", R: "\\dfrac{Y}{a}-b", FX: [["\\dfrac{Y-b}{a}", "$b$ est dans la parenthèse : on divise par $a$ avant de soustraire $b$."], ["Y-ab", "Il manque la division par $a$."], ["\\dfrac{Y}{a}+b", "On soustrait $b$, on ne l'ajoute pas."]],
+    E: [["z/a", "\\dfrac{Y}{a}=b+x", "$a$ multiplie toute la parenthèse : c'est la dernière opération.", [["z-b", "$b$ est dans la parenthèse : il faut d'abord enlever $a$, qui multiplie la parenthèse."], ["z-a", "$a$ multiplie la parenthèse : il faut diviser, pas soustraire."]]], ["z-b", "\\dfrac{Y}{a}-b=x", "Il reste une addition à défaire.", [["z/b", "$b$ est ajouté : on le soustrait."], ["z+b", "Pour défaire une addition, il faut soustraire, pas ajouter."]]]] },
   { f: "Y=a(1-bx)", R: "\\dfrac{1-\\frac{Y}{a}}{b}", FX: [["\\dfrac{\\frac{Y}{a}-1}{b}", "Le signe est inversé : $bx=1-\\frac{Y}{a}$."], ["1-\\dfrac{Y}{ab}", "On divise tout le membre par $b$, y compris le 1."], ["\\dfrac{a-Y}{b}", "Il manque la division par $a$."]],
-    E: [["z/a", "\\dfrac{Y}{a}=1-bx", "$a$ multiplie toute la parenthèse.", [["z-1", "Le 1 est enfermé dans la parenthèse."], ["z/b", "$b$ ne multiplie que $x$ : ce n'est pas la dernière opération."]]], ["1-z", "1-\\dfrac{Y}{a}=bx", "« Retrancher de 1 » se défait par la même opération.", [["z+1", "Il s'agit de $1-(\\ldots)$, pas de $(\\ldots)-1$."], ["z/b", "Le 1 est encore là : on le traite d'abord."]]], ["z/b", "\\dfrac{1-\\frac{Y}{a}}{b}=x", "$b$ multiplie $x$ : on divise.", [["z-b", "$b$ est un facteur."], ["bz", "On multiplierait encore par $b$."]]]] },
-  { f: "Y=\\dfrac{a}{b+x}", R: "\\dfrac{a}{Y}-b", FX: [["\\dfrac{a-b}{Y}", "On divise par $Y$ avant de retrancher $b$."], ["aY-b", "On divise $a$ par $Y$, on ne multiplie pas."], ["\\dfrac{Y}{a}-b", "La fraction est inversée."]],
-    E: [["(b+x)z", "Y(b+x)=a", "$x$ est au dénominateur : on multiplie les deux membres par tout le dénominateur, non nul.", [["z-b", "$b$ est enfermé au dénominateur."], ["z/a", "$x$ resterait au dénominateur."]]], ["z/Y", "b+x=\\dfrac{a}{Y}", "$Y$ multiplie toute la parenthèse.", [["z-Y", "$Y$ est un facteur."], ["z-b", "$b$ est encore dans la parenthèse multipliée par $Y$."]]], ["z-b", "x=\\dfrac{a}{Y}-b", "Il reste une addition à défaire.", [["z/b", "$b$ est ajouté : on le soustrait."], ["z+b", "Ajouter ne défait pas une addition."]]]] },
-  { f: "Y=a(1+x)^n", R: "\\left(\\dfrac{Y}{a}\\right)^{1/n}-1", FX: [["\\dfrac{Y}{na}-1", "Une racine $n$-ième n'est pas une division par $n$."], ["\\left(\\dfrac{Y}{a}-1\\right)^{1/n}", "On prend la racine avant de retrancher 1."], ["\\left(\\dfrac{Y}{a}\\right)^{n}-1", "On défait la puissance $n$ par la puissance $\\frac1n$."]],
-    E: [["z/a", "\\dfrac{Y}{a}=(1+x)^n", "La puissance passe avant le produit : le facteur $a$ est la dernière opération.", [["z^{1/n}", "Pas encore : $a$ multiplie la puissance."], ["z-1", "Le 1 est enfermé dans la parenthèse."]]], ["z^{1/n}", "\\left(\\dfrac{Y}{a}\\right)^{1/n}=1+x", "$x$ est dans la base : racine $n$-ième.", [["z/n", "Une puissance ne se défait pas par une division."], ["z-1", "La puissance porte sur toute la parenthèse : on la défait d'abord."]]], ["z-1", "\\left(\\dfrac{Y}{a}\\right)^{1/n}-1=x", "Il reste une addition à défaire.", [["z+1", "Ajouter ne défait pas une addition."], ["1-z", "Le signe serait inversé."]]]] },
-  { f: "Y=ab^x", expo: true, R: "\\dfrac{\\ln\\left(\\frac{Y}{a}\\right)}{\\ln(b)}", FX: [["\\dfrac{Y}{ab}", "L'exposant se défait par un logarithme."], ["\\ln\\left(\\dfrac{Y}{ab}\\right)", "On divise deux logarithmes ; ce n'est pas le logarithme d'un quotient."], ["\\dfrac{\\ln(Y)}{a\\ln(b)}", "On divise par $a$ <strong>avant</strong> de prendre le logarithme."]],
-    E: [["z/a", "\\dfrac{Y}{a}=b^x", "La puissance passe avant le produit : on isole d'abord $b^x$.", [["z/b", "$b$ est la base de la puissance, pas un facteur."], ["z^{1/x}", "$x$ est inconnu, et $a$ multiplie encore la puissance."]]], ["\\ln(z)", "\\ln\\left(\\dfrac{Y}{a}\\right)=x\\ln(b)", "L'inconnue est en exposant.", [["z/b", "Une puissance ne se défait pas par une division."], ["\\sqrt{z}", "Une racine défait une base, pas un exposant."]]], ["z/\\ln(b)", "\\dfrac{\\ln\\left(\\frac{Y}{a}\\right)}{\\ln(b)}=x", "$\\ln(b)$ est un nombre qui multiplie $x$.", [["z-\\ln(b)", "$\\ln(b)$ multiplie $x$ : on divise."], ["e^z", "On reviendrait à la ligne précédente."]]]] },
-  { f: "ax=b+cx", deux: true, R: "\\dfrac{b}{a-c}", FX: [["\\dfrac{b}{a+c}", "En regroupant, $cx$ est retranché : le facteur est $a-c$."], ["b-(a-c)", "$a-c$ multiplie $x$ : on divise."], ["\\dfrac{b}{a}-c", "Il faut factoriser par $x$ avant de diviser."]],
-    E: [["z-cx", "ax-cx=b", "$x$ est présent deux fois : on regroupe ses termes du même côté.", [["z/a", "$x$ resterait des deux côtés."], ["z-b", "Les termes en $x$ restent des deux côtés."]]], ["!factoriser par $x$", "x(a-c)=b", "$x$ est un facteur commun.", [["z/x", "On perdrait l'inconnue dans un dénominateur."], ["z/a", "$a$ ne multiplie qu'un seul des deux termes."]]], ["z/(a-c)", "x=\\dfrac{b}{a-c}", "$a-c$ est un nombre connu, non nul, qui multiplie $x$.", [["z-(a-c)", "$a-c$ est un facteur, pas un terme."], ["z/(ac)", "Le facteur est $a-c$."]]]] },
+    E: [["z/a", "\\dfrac{Y}{a}=1-bx", "$a$ multiplie toute la parenthèse.", [["z-1", "Le 1 est dans la parenthèse : on ne peut pas encore l'enlever."], ["z/b", "$b$ multiplie seulement $x$ : ce n'est pas la dernière opération."]]], ["1-z", "1-\\dfrac{Y}{a}=bx", "On a calculé 1 moins un nombre. Pour défaire cette opération, on refait la même : 1 moins le résultat.", [["z+1", "On a $1-(\\ldots)$, pas $(\\ldots)-1$."], ["z/b", "Il y a encore le 1 : il faut l'enlever d'abord."]]], ["z/b", "\\dfrac{1-\\frac{Y}{a}}{b}=x", "$b$ multiplie $x$ : on divise.", [["z-b", "$b$ multiplie : il faut diviser, pas soustraire."], ["bz", "Avec cette opération, on multiplie encore par $b$."]]]] },
+  { f: "Y=\\dfrac{a}{b+x}", R: "\\dfrac{a}{Y}-b", FX: [["\\dfrac{a-b}{Y}", "On divise par $Y$ avant de soustraire $b$."], ["aY-b", "On divise $a$ par $Y$, on ne multiplie pas."], ["\\dfrac{Y}{a}-b", "La fraction est inversée."]],
+    E: [["(b+x)z", "Y(b+x)=a", "$x$ est au dénominateur : on multiplie les deux membres par tout le dénominateur, qui n'est pas égal à zéro.", [["z-b", "$b$ est au dénominateur : on ne peut pas encore l'enlever."], ["z/a", "Avec cette opération, $x$ reste au dénominateur."]]], ["z/Y", "b+x=\\dfrac{a}{Y}", "$Y$ multiplie toute la parenthèse.", [["z-Y", "$Y$ multiplie : il faut diviser, pas soustraire."], ["z-b", "$b$ est encore dans la parenthèse multipliée par $Y$."]]], ["z-b", "x=\\dfrac{a}{Y}-b", "Il reste une addition à défaire.", [["z/b", "$b$ est ajouté : on le soustrait."], ["z+b", "Pour défaire une addition, il faut soustraire, pas ajouter."]]]] },
+  { f: "Y=a(1+x)^n", R: "\\left(\\dfrac{Y}{a}\\right)^{1/n}-1", FX: [["\\dfrac{Y}{na}-1", "Une racine $n$-ième n'est pas une division par $n$."], ["\\left(\\dfrac{Y}{a}-1\\right)^{1/n}", "On prend la racine avant de soustraire 1."], ["\\left(\\dfrac{Y}{a}\\right)^{n}-1", "Pour défaire la puissance $n$, on utilise la puissance $\\frac1n$."]],
+    E: [["z/a", "\\dfrac{Y}{a}=(1+x)^n", "On calcule la puissance avant le produit : multiplier par $a$ est donc la dernière opération.", [["z^{1/n}", "Pas encore : $a$ multiplie la puissance."], ["z-1", "Le 1 est dans la parenthèse : on ne peut pas encore l'enlever."]]], ["z^{1/n}", "\\left(\\dfrac{Y}{a}\\right)^{1/n}=1+x", "$x$ est dans la base : on prend la racine $n$-ième.", [["z/n", "Pour défaire une puissance, on ne divise pas."], ["z-1", "Toute la parenthèse est à la puissance $n$ : il faut d'abord défaire la puissance."]]], ["z-1", "\\left(\\dfrac{Y}{a}\\right)^{1/n}-1=x", "Il reste une addition à défaire.", [["z+1", "Pour défaire une addition, il faut soustraire, pas ajouter."], ["1-z", "Avec cette opération, le signe est faux."]]]] },
+  { f: "Y=ab^x", expo: true, R: "\\dfrac{\\ln\\left(\\frac{Y}{a}\\right)}{\\ln(b)}", FX: [["\\dfrac{Y}{ab}", "Pour isoler un exposant, il faut utiliser le logarithme."], ["\\ln\\left(\\dfrac{Y}{ab}\\right)", "Il faut diviser deux logarithmes. Ce n'est pas pareil que le logarithme d'une fraction."], ["\\dfrac{\\ln(Y)}{a\\ln(b)}", "On divise par $a$ <strong>avant</strong> de prendre le logarithme."]],
+    E: [["z/a", "\\dfrac{Y}{a}=b^x", "On calcule la puissance avant le produit : il faut donc d'abord isoler $b^x$.", [["z/b", "$b$ est la base de la puissance, pas un facteur."], ["z^{1/x}", "$x$ est inconnu, et $a$ multiplie encore la puissance."]]], ["\\ln(z)", "\\ln\\left(\\dfrac{Y}{a}\\right)=x\\ln(b)", "L'inconnue est en exposant.", [["z/b", "Pour défaire une puissance, on ne divise pas."], ["\\sqrt{z}", "On utilise une racine quand l'inconnue est dans la base, pas en exposant."]]], ["z/\\ln(b)", "\\dfrac{\\ln\\left(\\frac{Y}{a}\\right)}{\\ln(b)}=x", "$\\ln(b)$ est un nombre qui multiplie $x$.", [["z-\\ln(b)", "$\\ln(b)$ multiplie $x$ : on divise."], ["e^z", "Avec cette opération, on revient à la ligne précédente."]]]] },
+  { f: "ax=b+cx", deux: true, R: "\\dfrac{b}{a-c}", FX: [["\\dfrac{b}{a+c}", "On soustrait $cx$ des deux côtés : on doit donc trouver $a-c$, pas $a+c$."], ["b-(a-c)", "$a-c$ multiplie $x$ : on divise."], ["\\dfrac{b}{a}-c", "Il faut factoriser par $x$ avant de diviser."]],
+    E: [["z-cx", "ax-cx=b", "Il y a $x$ des deux côtés : on met tous les termes avec $x$ du même côté.", [["z/a", "Avec cette opération, il reste $x$ des deux côtés."], ["z-b", "Il reste encore des termes avec $x$ des deux côtés."]]], ["!factoriser par $x$", "x(a-c)=b", "$x$ est un facteur commun.", [["z/x", "Avec cette opération, l'inconnue passe au dénominateur."], ["z/a", "$a$ multiplie un seul des deux termes."]]], ["z/(a-c)", "x=\\dfrac{b}{a-c}", "$a-c$ est un nombre connu qui multiplie $x$. Il n'est pas égal à zéro.", [["z-(a-c)", "$a-c$ multiplie : il faut diviser, pas soustraire."], ["z/(ac)", "Le facteur est $a-c$."]]]] },
   { f: "Y=a+bx+cx", R: "\\dfrac{Y-a}{b+c}", FX: [["\\dfrac{Y-a}{bc}", "$bx+cx=x(b+c)$, pas $bcx$."], ["\\dfrac{Y-a}{b}-c", "Il faut factoriser par $x$ avant de diviser."], ["\\dfrac{Y}{b+c}-a", "$a$ doit être divisé lui aussi."]],
-    E: [["z-a", "Y-a=bx+cx", "On isole d'abord les termes qui contiennent $x$.", [["z/b", "$b$ ne multiplie qu'un seul terme."], ["z-bx", "$x$ passerait des deux côtés."]]], ["!factoriser par $x$", "Y-a=x(b+c)", "$x$ est un facteur commun.", [["z/b", "$b$ ne multiplie qu'un seul des deux termes."], ["z-cx", "On cherche à regrouper les termes en $x$, pas à les séparer."]]], ["z/(b+c)", "\\dfrac{Y-a}{b+c}=x", "$b+c$ est un nombre connu qui multiplie $x$.", [["z-(b+c)", "$b+c$ est un facteur, pas un terme."], ["z/(bc)", "Le facteur est $b+c$."]]]] },
-  { f: "Y=\\dfrac{x-a}{b}", R: "bY+a", FX: [["b(Y+a)", "On multiplie par $b$ avant d'ajouter $a$ : $a$ n'est pas multiplié."], ["\\dfrac{Y}{b}+a", "La division par $b$ se défait par une multiplication."], ["bY-a", "On ajoute $a$."]],
-    E: [["bz", "bY=x-a", "La barre de fraction regroupe $x-a$ : la division par $b$ est la dernière opération.", [["z+a", "$a$ est encore au numérateur d'une fraction : on défait d'abord la division."], ["z/b", "On diviserait une deuxième fois."]]], ["z+a", "bY+a=x", "Il reste une soustraction à défaire.", [["z-a", "On retrancherait $a$ une deuxième fois."], ["az", "$a$ est retranché, ce n'est pas un facteur."]]]] },
+    E: [["z-a", "Y-a=bx+cx", "On isole d'abord les termes qui contiennent $x$.", [["z/b", "$b$ multiplie un seul terme."], ["z-bx", "Avec cette opération, il y a $x$ des deux côtés."]]], ["!factoriser par $x$", "Y-a=x(b+c)", "$x$ est un facteur commun.", [["z/b", "$b$ multiplie un seul des deux termes."], ["z-cx", "Il faut garder tous les termes avec $x$ du même côté."]]], ["z/(b+c)", "\\dfrac{Y-a}{b+c}=x", "$b+c$ est un nombre connu qui multiplie $x$.", [["z-(b+c)", "$b+c$ multiplie : il faut diviser, pas soustraire."], ["z/(bc)", "Le facteur est $b+c$."]]]] },
+  { f: "Y=\\dfrac{x-a}{b}", R: "bY+a", FX: [["b(Y+a)", "On multiplie par $b$ avant d'ajouter $a$ : $a$ n'est pas multiplié."], ["\\dfrac{Y}{b}+a", "Pour défaire la division par $b$, il faut multiplier par $b$."], ["bY-a", "On ajoute $a$."]],
+    E: [["bz", "bY=x-a", "On calcule d'abord $x-a$, puis on divise par $b$ : la division est la dernière opération.", [["z+a", "$a$ est au numérateur d'une fraction : il faut d'abord défaire la division."], ["z/b", "Avec cette opération, on divise une deuxième fois."]]], ["z+a", "bY+a=x", "Il reste une soustraction à défaire.", [["z-a", "Avec cette opération, on soustrait $a$ une deuxième fois."], ["az", "On a soustrait $a$ : il faut donc ajouter $a$, pas multiplier."]]]] },
 ];
 const CMD = /(\\[a-zA-Z]+)|([a-zA-Z])/g; // les commandes TeX ne sont pas renommées
 function tirerIso() {
@@ -1997,9 +1997,9 @@ function tirerIso() {
   const opt = (t, w, m) => ({choix: `$${S.x}=${r(t)}$`, v: w, r: m && rh(m)});
   return { consigne: `Isolez $${S.x}$ dans la formule ci-dessous. Les autres lettres sont des nombres connus.`, depart: r(M.f), empile: true,
     brut: {val: evaluerTeX(r(M.R), val), calc: v.x, texte: true, val0: val, faux: M.FX.map(f => r(f[0])), lignes: [r(M.f), ...M.E.map(e => r(e[1]))]},
-    etapes: M.E.map(([g, l, ok, faux], i) => ({ question: i === 0 ? `quel geste d'abord, pour isoler $${S.x}$&nbsp;?` : "et maintenant&nbsp;?", choix: fct(g), ok: "Oui. " + rh(ok), indice: rh(ok), faux: faux.map(([h, m]) => ({choix: fct(h), v: "non", r: rh(m)})), ligne: r(l), note: g.startsWith("!") ? "\\text{factoriser}" : `\\fct{${r(g)}}` })),
+    etapes: M.E.map(([g, l, ok, faux], i) => ({ question: i === 0 ? `que faut-il faire en premier pour isoler $${S.x}$&nbsp;?` : "et maintenant&nbsp;?", choix: fct(g), ok: "Oui. " + rh(ok), indice: rh(ok), faux: faux.map(([h, m]) => ({choix: fct(h), v: "non", r: rh(m)})), ligne: r(l), note: g.startsWith("!") ? "\\text{factoriser}" : `\\fct{${r(g)}}` })),
     final: {question: "Bilan&nbsp;: quelle est la bonne formule&nbsp;?", options: [opt(M.R, "ok", "Oui."), ...M.FX.map(f => opt(f[0], "non", f[1]))]},
-    verif: `Pensez au contrôle : choisissez des nombres simples et testez la formule.` };
+    verif: `Pensez à vérifier : choisissez des nombres simples et testez la formule.` };
 }
 exerciceGuide($("#exo"), {tirer: tirerIso, cle: PAGE, suite: "les exercices 7 et 8 de la feuille 0"});
 
@@ -2012,26 +2012,26 @@ function qIso({enonce, juste, faux, corr, vals, x}) {
 const QCM = [
   () => { const [T, F, k, h] = choisir([["T", "F", "k", "h"], ["S", "A", "c", "m"], ["D", "B", "p", "u"]]);
     return qIso({x: h, vals: {[T]: 26, [F]: 5, [k]: 3, [h]: 7}, enonce: `Isoler $${h}$ dans $${T}=${F}+${k}${h}$ ($${k}\\neq0$).`, juste: `\\dfrac{${T}-${F}}{${k}}`,
-      faux: [[`\\dfrac{${T}}{${k}}-${F}`, `$${F}$ doit être divisé lui aussi.`], [`${T}-\\dfrac{${F}}{${k}}`, `$${T}$ doit être divisé lui aussi.`], [`\\dfrac{${T}+${F}}{${k}}`, `On retranche $${F}$.`]], corr: `<p>On retranche $${F}$, puis on divise tout le membre par $${k}$.</p>`}); },
+      faux: [[`\\dfrac{${T}}{${k}}-${F}`, `$${F}$ doit être divisé lui aussi.`], [`${T}-\\dfrac{${F}}{${k}}`, `$${T}$ doit être divisé lui aussi.`], [`\\dfrac{${T}+${F}}{${k}}`, `On soustrait $${F}$, on ne l'ajoute pas.`]], corr: `<p>On soustrait $${F}$, puis on divise tout le membre par $${k}$.</p>`}); },
   () => { const [V, P, h] = choisir([["V", "P", "h"], ["T", "H", "t"], ["B", "A", "u"]]);
     return qIso({x: h, vals: {[P]: 50, [h]: .2, [V]: 60}, enonce: `Isoler $${h}$ dans $${V}=${P}(1+${h})$ ($${P}\\neq0$).`, juste: `\\dfrac{${V}}{${P}}-1`,
-      faux: [[`\\dfrac{${V}-1}{${P}}`, "Le 1 est dans la parenthèse : on divise d'abord."], [`${V}-${P}`, `$${P}$ est un facteur : il manque une division.`], [`\\dfrac{${P}}{${V}}-1`, "La fraction est inversée."]], corr: `<p>On divise par $${P}$, puis on retranche 1. Autre écriture : $\\frac{${V}-${P}}{${P}}$.</p>`}); },
+      faux: [[`\\dfrac{${V}-1}{${P}}`, "Le 1 est dans la parenthèse : on divise d'abord."], [`${V}-${P}`, `$${P}$ multiplie la parenthèse : il faut diviser, pas soustraire.`], [`\\dfrac{${P}}{${V}}-1`, "La fraction est inversée."]], corr: `<p>On divise par $${P}$, puis on soustrait 1. On peut aussi écrire : $\\frac{${V}-${P}}{${P}}$.</p>`}); },
   () => { const [K, D, w] = choisir([["K", "D", "w"], ["R", "S", "h"], ["M", "G", "k"]]);
-    return qIso({x: w, vals: {[K]: 4, [D]: 12, [w]: 3}, enonce: `Isoler $${w}$ dans $${K}=\\dfrac{${D}}{${w}}$ (nombres non nuls).`, juste: `\\dfrac{${D}}{${K}}`,
-      faux: [[`\\dfrac{${K}}{${D}}`, "La fraction est inversée."], [`${D}${K}`, `De $${K}${w}=${D}$, on tire $${w}$ en divisant.`], [`${D}-${K}`, "Une division ne se défait pas par une soustraction."]], corr: `<p>On multiplie par $${w}$ : $${K}${w}=${D}$, puis on divise par $${K}$.</p>`}); },
+    return qIso({x: w, vals: {[K]: 4, [D]: 12, [w]: 3}, enonce: `Isoler $${w}$ dans $${K}=\\dfrac{${D}}{${w}}$ (les nombres ne sont pas égaux à zéro).`, juste: `\\dfrac{${D}}{${K}}`,
+      faux: [[`\\dfrac{${K}}{${D}}`, "La fraction est inversée."], [`${D}${K}`, `On a $${K}${w}=${D}$. Pour trouver $${w}$, il faut diviser.`], [`${D}-${K}`, "Pour défaire une division, on ne soustrait pas."]], corr: `<p>On multiplie par $${w}$ : $${K}${w}=${D}$, puis on divise par $${K}$.</p>`}); },
   () => { const n = alea(3, 7), [V, A] = choisir([["V", "A"], ["K", "C"], ["B", "D"]]);
     return qIso({x: "q", vals: {q: 1.2, [A]: 5, [V]: 5 * 1.2 ** n}, enonce: `Isoler $q$ dans $${V}=${A}q^{${n}}$, avec des nombres strictement positifs.`, juste: `\\left(\\dfrac{${V}}{${A}}\\right)^{1/${n}}`,
-      faux: [[`\\dfrac{${V}}{${n}${A}}`, "Une racine n'est pas une division."], [`\\dfrac{\\ln(${V}/${A})}{${n}}`, "Le logarithme sert quand l'inconnue est en exposant."], [`\\left(\\dfrac{${V}}{${A}}\\right)^{${n}}`, `On défait la puissance ${n} par la puissance $\\frac1{${n}}$.`]], corr: `<p>$q^{${n}}=\\frac{${V}}{${A}}$ : $q$ est dans la base, on prend la racine ${n}-ième.</p>`}); },
+      faux: [[`\\dfrac{${V}}{${n}${A}}`, "Prendre une racine, ce n'est pas diviser."], [`\\dfrac{\\ln(${V}/${A})}{${n}}`, "Le logarithme sert quand l'inconnue est en exposant."], [`\\left(\\dfrac{${V}}{${A}}\\right)^{${n}}`, `Pour défaire la puissance ${n}, on utilise la puissance $\\frac1{${n}}$.`]], corr: `<p>$q^{${n}}=\\frac{${V}}{${A}}$ : $q$ est dans la base, on prend la racine ${n}-ième.</p>`}); },
   () => { const [V, A, x] = choisir([["V", "A", "n"], ["K", "C", "d"], ["B", "D", "x"]]);
     return qIso({x, vals: {[x]: 4, [A]: 5, q: 1.2, [V]: 5 * 1.2 ** 4}, enonce: `Isoler $${x}$ dans $${V}=${A}q^{${x}}$, avec $q>1$ et des nombres strictement positifs.`, juste: `\\dfrac{\\ln(${V}/${A})}{\\ln(q)}`,
-      faux: [[`\\dfrac{\\ln(${V})}{${A}\\ln(q)}`, `On divise par $${A}$ avant de prendre le logarithme.`], [`\\ln\\left(\\dfrac{${V}}{${A}q}\\right)`, "Un quotient de logarithmes n'est pas le logarithme d'un quotient."], [`\\dfrac{${V}}{${A}q}`, "L'inconnue est en exposant : il faut un logarithme."]], corr: `<p>$q^{${x}}=\\frac{${V}}{${A}}$, puis $${x}\\ln(q)=\\ln\\left(\\frac{${V}}{${A}}\\right)$.</p>`}); },
+      faux: [[`\\dfrac{\\ln(${V})}{${A}\\ln(q)}`, `On divise par $${A}$ avant de prendre le logarithme.`], [`\\ln\\left(\\dfrac{${V}}{${A}q}\\right)`, "Diviser deux logarithmes, ce n'est pas pareil que prendre le logarithme d'une fraction."], [`\\dfrac{${V}}{${A}q}`, "L'inconnue est en exposant : il faut un logarithme."]], corr: `<p>$q^{${x}}=\\frac{${V}}{${A}}$, puis $${x}\\ln(q)=\\ln\\left(\\frac{${V}}{${A}}\\right)$.</p>`}); },
   () => { const [p, c, D, x] = choisir([["p", "c", "D", "x"], ["m", "k", "S", "y"], ["r", "s", "G", "u"]]);
     return qIso({x, vals: {[p]: 9, [c]: 4, [D]: 30, [x]: 6}, enonce: `Isoler $${x}$ dans $${p}${x}=${D}+${c}${x}$ ($${p}\\neq ${c}$).`, juste: `\\dfrac{${D}}{${p}-${c}}`,
-      faux: [[`\\dfrac{${D}}{${p}+${c}}`, `On retranche $${c}${x}$ : le facteur est $${p}-${c}$.`], [`${D}-(${p}-${c})`, `$${p}-${c}$ multiplie $${x}$ : on divise.`], [`\\dfrac{${D}}{${p}}-${c}`, "Il faut regrouper et factoriser avant de diviser."]], corr: `<p>$${p}${x}-${c}${x}=${D}$, donc $${x}(${p}-${c})=${D}$.</p>`}); },
+      faux: [[`\\dfrac{${D}}{${p}+${c}}`, `On soustrait $${c}${x}$ des deux côtés : on doit donc trouver $${p}-${c}$.`], [`${D}-(${p}-${c})`, `$${p}-${c}$ multiplie $${x}$ : on divise.`], [`\\dfrac{${D}}{${p}}-${c}`, "Il faut regrouper et factoriser avant de diviser."]], corr: `<p>$${p}${x}-${c}${x}=${D}$, donc $${x}(${p}-${c})=${D}$.</p>`}); },
   () => { const [V, N, x, d] = choisir([["V", "N", "t", "d"], ["R", "M", "u", "k"]]);
-    return { enonce: `Pour isoler $${x}$ dans $${V}=${N}(1-${x}${d})$, quelle opération défait-on en premier&nbsp;?`, choix: [{t: `la multiplication par $${N}$`, ok: true}, {t: `la multiplication par $${d}$`, r: "C'est la première opération subie, donc la dernière à défaire."}, {t: "le « 1 − … »", r: "Il est enfermé dans la parenthèse."}], corr: `<p>$${x}$ subit $\\times{}${d}$, puis $1-(\\ldots)$, puis $\\times{}${N}$ : on défait d'abord $\\times{}${N}$.</p>` }; },
+    return { enonce: `Pour isoler $${x}$ dans $${V}=${N}(1-${x}${d})$, quelle opération faut-il défaire en premier&nbsp;?`, choix: [{t: `la multiplication par $${N}$`, ok: true}, {t: `la multiplication par $${d}$`, r: "C'est la première opération faite sur la lettre, donc c'est la dernière à défaire."}, {t: "le « 1 − … »", r: "Il est dans la parenthèse : on ne peut pas encore l'enlever."}], corr: `<p>Sur $${x}$, on fait $\\times{}${d}$, puis $1-(\\ldots)$, puis $\\times{}${N}$ : on défait d'abord $\\times{}${N}$.</p>` }; },
   () => { const F = 100 * alea(5, 15), v = alea(3, 9), q = 10 * alea(12, 40), C = F + v * q;
-    return qValeur({enonce: `Un coût vaut $C=F+vq$. Avec $C=${C}$, $F=${F}$ et $v=${v}$, que vaut $q$&nbsp;?`, juste: q, calcul: (C - F) / v, faux: [{v: arrondi(C / v - F), r: "$F$ doit être divisé lui aussi."}, {v: arrondi(C - F / v), r: "$C$ doit être divisé lui aussi."}, {v: C - F, r: "Il reste à diviser par $v$."}], corr: `<p>$q=\\frac{C-F}{v}=\\frac{${C - F}}{${v}}=${q}$.</p>`}); },
+    return qValeur({enonce: `Un coût est donné par la formule $C=F+vq$. Avec $C=${C}$, $F=${F}$ et $v=${v}$, que vaut $q$&nbsp;?`, juste: q, calcul: (C - F) / v, faux: [{v: arrondi(C / v - F), r: "$F$ doit être divisé lui aussi."}, {v: arrondi(C - F / v), r: "$C$ doit être divisé lui aussi."}, {v: C - F, r: "Il reste à diviser par $v$."}], corr: `<p>$q=\\frac{C-F}{v}=\\frac{${C - F}}{${v}}=${q}$.</p>`}); },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 4 · Notion 1 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Test de Student</h1>
-  <p class="chapeau">Le délai moyen a-t-il vraiment baissé&nbsp;? La démarche est celle du test sur une proportion. Deux choses changent&nbsp;: l'erreur-type et la loi de référence.</p>
+  <p class="chapeau">Une durée moyenne a-t-elle vraiment changé&nbsp;? Pour répondre, on suit les mêmes étapes que pour le test sur une proportion. Deux choses changent&nbsp;: le calcul de l'erreur-type et la loi de référence.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Seize commandes</h2>
-<p>Un entrepôt prévoit 20 minutes en moyenne pour préparer une commande. Sur 16 commandes, la moyenne est de 21,5 minutes, avec un écart-type corrigé <span class="m">s=4</span> minutes.</p>
+<p>Dans un entrepôt, il faut normalement 20 minutes en moyenne pour préparer une commande. On mesure le temps de préparation de 16 commandes. La moyenne est de 21,5 minutes et l'écart-type corrigé est <span class="m">s=4</span> minutes.</p>
 <div class="qcm">
-  <p class="question">À quoi faut-il comparer l'écart de 1,5 minute&nbsp;?</p>
+  <p class="question">Il y a un écart de 1,5 minute avec les 20 minutes prévues. À quoi faut-il comparer cet écart&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. L'écart vaut 1,5 erreur-type."><span>à l'erreur-type de la moyenne&nbsp;: <span class="m">\frac4{\sqrt{16}}=1</span> minute</span></button>
-    <button type="button" data-v="non" data-r="4 minutes décrit la dispersion d'une commande. Une moyenne de 16 commandes varie moins."><span>à l'écart-type des commandes&nbsp;: 4 minutes</span></button>
-    <button type="button" data-v="non" data-r="On cherche si l'écart est grand par rapport aux fluctuations habituelles."><span>à la moyenne&nbsp;: 21,5 minutes</span></button>
+    <button type="button" data-v="ok" data-r="Oui. L'écart est égal à 1,5 fois l'erreur-type."><span>à l'erreur-type de la moyenne&nbsp;: <span class="m">\frac4{\sqrt{16}}=1</span> minute</span></button>
+    <button type="button" data-v="non" data-r="Cet écart-type de 4 minutes mesure les différences entre les commandes. La moyenne de 16 commandes varie moins."><span>à l'écart-type des commandes&nbsp;: 4 minutes</span></button>
+    <button type="button" data-v="non" data-r="Non. On veut savoir si l'écart est plus grand que les variations habituelles d'une moyenne. C'est l'erreur-type qui mesure ces variations."><span>à la moyenne&nbsp;: 21,5 minutes</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,53 +447,53 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Même raisonnement, autre courbe</h2>
-<p>On teste <span class="m">H_0:\mu=20</span> contre <span class="m">H_1:\mu\neq20\text{,}</span> avec 9 livraisons et <span class="m">s=6</span> minutes. La courbe est celle de Student à 8 degrés de liberté. Déplacez la moyenne observée.</p>
+<h2>La même méthode, avec une autre courbe</h2>
+<p>On teste <span class="m">H_0:\mu=20</span> contre <span class="m">H_1:\mu\neq20\text{.}</span> On a mesuré la durée de 9 livraisons et on a trouvé <span class="m">s=6</span> minutes. La courbe est celle de la loi de Student à 8 degrés de liberté. Avec le curseur, changez la moyenne observée.</p>
 <div class="scene">
 <svg class="graphe" id="g-t" role="img" aria-label="Loi de Student et région de rejet"></svg>
 <div class="mesure" id="m-t" aria-live="polite"></div>
 <div class="curseur"><label for="r-xb">Moyenne observée</label><input id="r-xb" type="range" min="12" max="28" step="0.5" value="23"><b id="v-r-xb"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Pourquoi la borne est-elle 2,306 et non 1,96&nbsp;?</p>
+  <p class="question">Pourquoi la borne est-elle 2,306, et pas 1,96 comme avec la loi normale&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. La loi de Student tient compte de cette incertitude."><span>parce que <span class="m">\sigma</span> est inconnu&nbsp;: on l'estime avec 9 valeurs seulement</span></button>
-    <button type="button" data-v="non" data-r="Le seuil est toujours de 5&nbsp;%."><span>parce que le seuil est différent</span></button>
-    <button type="button" data-v="non" data-r="La borne ne dépend pas de la moyenne observée."><span>parce que la moyenne est élevée</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Cette estimation n'est pas exacte. La loi de Student en tient compte&nbsp;: la borne est plus grande."><span>parce qu'on ne connaît pas <span class="m">\sigma</span>&nbsp;: on l'estime avec 9 valeurs seulement</span></button>
+    <button type="button" data-v="non" data-r="Non, le seuil est de 5&nbsp;% dans les deux cas."><span>parce que le seuil est différent</span></button>
+    <button type="button" data-v="non" data-r="La borne ne dépend pas de la moyenne observée."><span>parce que la moyenne observée est grande</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
 <div class="md">t_{\text{obs}}=\frac{\bar x-\mu_0}{s/\sqrt n}</div>
-<p>Loi de référence&nbsp;: Student à <span class="m">\nu=n-1</span> degrés de liberté.</p>
-<p>Condition&nbsp;: observations indépendantes et population normale. Un grand échantillon sans valeur extrême convient aussi.</p>
+<p>La loi de référence est la loi de Student à <span class="m">\nu=n-1</span> degrés de liberté.</p>
+<p>Pour faire ce test, il faut des observations indépendantes et une population qui suit une loi normale. On peut aussi faire le test avec un grand échantillon sans valeur extrême.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="1 et 2">
 <div class="num">3 · La méthode</div>
-<h2>Le plan à suivre</h2>
+<h2>Les étapes du test</h2>
 <div class="encadre">
 <ol>
-<li>Hypothèses sur <span class="m">\mu\text{,}</span> sens du test, seuil.</li>
-<li>Vérifier que <span class="m">\sigma</span> est inconnu et que la condition est remplie. Calculer <span class="m">\nu=n-1\text{.}</span></li>
-<li>Calculer <span class="m">\bar x</span> et <span class="m">s</span> si les données sont brutes, puis <span class="m">t_{\text{obs}}\text{.}</span></li>
+<li>Écrire les hypothèses sur <span class="m">\mu\text{,}</span> le sens du test et le seuil.</li>
+<li>Vérifier que <span class="m">\sigma</span> est inconnu et qu'on a le droit de faire le test. Calculer <span class="m">\nu=n-1\text{.}</span></li>
+<li>Calculer <span class="m">\bar x</span> et <span class="m">s</span> si l'énoncé ne les donne pas. Puis calculer <span class="m">t_{\text{obs}}\text{.}</span></li>
 <li>Écrire la région de rejet avec la valeur critique de Student.</li>
-<li>Comparer, décider, conclure avec l'unité.</li>
+<li>Comparer <span class="m">t_{\text{obs}}</span> à la valeur critique et donner la décision. Puis conclure par une phrase, avec l'unité.</li>
 </ol>
 </div>
-<h3>Exemple 1 · Les seize commandes (guidé)</h3>
+<h3>Exemple 1 · Les 16 commandes de l'entrepôt (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p><span class="m">H_0:\mu=20</span> contre <span class="m">H_1:\mu\neq20\text{,}</span> au seuil de 5&nbsp;%. Les durées sont supposées normales.</p>
+<p>On teste <span class="m">H_0:\mu=20</span> contre <span class="m">H_1:\mu\neq20\text{,}</span> au seuil de 5&nbsp;%. On suppose que les durées suivent une loi normale.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Combien de degrés de liberté&nbsp;?</p>
+  <p class="question">Combien y a-t-il de degrés de liberté&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: $16-1\text{.}$"><span>15</span></button>
-    <button type="button" data-v="non" data-r="$\nu=n-1\text{.}$"><span>16</span></button>
-    <button type="button" data-v="non" data-r="4 est l'écart-type."><span>4</span></button>
+    <button type="button" data-v="non" data-r="16 est le nombre de commandes. Il faut retirer 1&nbsp;: $\nu=n-1\text{.}$"><span>16</span></button>
+    <button type="button" data-v="non" data-r="4 est l'écart-type $s\text{,}$ pas le nombre de degrés de liberté."><span>4</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -506,19 +506,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="qcm">
   <p class="question">Quelle est la conclusion&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. On ne rejette pas $H_0\text{.}$"><span><span class="m">|1{,}5|&lt;2{,}131</span>&nbsp;: les données ne mettent pas en évidence une différence avec 20 minutes</span></button>
-    <button type="button" data-v="non" data-r="Ne pas rejeter n'est pas prouver."><span><span class="m">|1{,}5|&lt;2{,}131</span>&nbsp;: la durée moyenne est de 20 minutes</span></button>
-    <button type="button" data-v="non" data-r="On ne compare pas la statistique au seuil."><span><span class="m">1{,}5&gt;0{,}05</span>&nbsp;: on rejette <span class="m">H_0</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. On ne rejette pas $H_0\text{.}$"><span><span class="m">|1{,}5|&lt;2{,}131</span>&nbsp;: les données ne montrent pas de différence significative avec 20 minutes</span></button>
+    <button type="button" data-v="non" data-r="On ne rejette pas $H_0\text{,}$ mais cela ne prouve pas que $H_0$ est vraie."><span><span class="m">|1{,}5|&lt;2{,}131</span>&nbsp;: la durée moyenne est exactement de 20 minutes</span></button>
+    <button type="button" data-v="non" data-r="Il ne faut pas comparer la statistique au seuil. Il faut la comparer à la valeur critique."><span><span class="m">1{,}5&gt;0{,}05</span>&nbsp;: on rejette <span class="m">H_0</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · À partir des données (à vous)</h3>
+<h3>Exemple 2 · Calculer la moyenne et l'écart-type, puis tester (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Cinq dossiers ont duré 14, 15, 16, 17 et 18 jours. Le délai moyen est-il <strong>inférieur</strong> à 18 jours&nbsp;? Les durées sont supposées normales.</p>
+<p>Une assurance a traité cinq dossiers, tirés au hasard, en 14, 15, 16, 17 et 18 jours. Le délai moyen de traitement est-il <strong>inférieur</strong> à 18 jours&nbsp;? On suppose que les durées suivent une loi normale.</p>
 <div class="saisie" data-reponse="16" data-ok="Exact." data-non="Somme divisée par 5." data-aide="$\frac{80}5\text{.}$">
   <p class="question">Que vaut <span class="m">\bar x</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
@@ -526,8 +526,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="2.5" data-ok="Exact&nbsp;: on divise par $n-1=4\text{.}$ Donc $s\approx1{,}581$ jour." data-non="Écart-type &lt;strong&gt;corrigé&lt;/strong&gt;&nbsp;: on divise par $n-1\text{.}$" data-aide="$\frac{10}4\text{.}$">
-  <p class="question">La somme des carrés des écarts à la moyenne vaut 10. Que vaut <span class="m">s^2</span>&nbsp;?</p>
+<div class="saisie" data-reponse="2.5" data-ok="Exact&nbsp;: on divise par $n-1=4\text{.}$ Donc $s\approx1{,}581$ jour." data-non="Il faut l'écart-type &lt;strong&gt;corrigé&lt;/strong&gt;&nbsp;: divisez par $n-1\text{,}$ pas par $n\text{.}$" data-aide="$\frac{10}4\text{.}$">
+  <p class="question">On a calculé la somme des carrés des écarts à la moyenne. On trouve 10. Que vaut <span class="m">s^2</span>&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -542,11 +542,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Avec <span class="m">t_{0{,}95\,;\,4}=2{,}132\text{,}</span> que conclure au seuil de 5&nbsp;%&nbsp;?</p>
+  <p class="question">Avec <span class="m">t_{0{,}95\,;\,4}=2{,}132\text{,}</span> quelle est la conclusion au seuil de 5&nbsp;%&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: test à gauche, on rejette $H_0\text{.}$"><span><span class="m">-2{,}83\leq-2{,}132</span>&nbsp;: le délai moyen est inférieur à 18 jours</span></button>
-    <button type="button" data-v="non" data-r="Le test est à gauche&nbsp;: la borne est $-2{,}132\text{.}$"><span><span class="m">-2{,}83&lt;2{,}132</span>&nbsp;: on ne rejette pas <span class="m">H_0</span></span></button>
-    <button type="button" data-v="non" data-r="Le test porte sur la moyenne, pas sur chaque dossier."><span><span class="m">-2{,}83\leq-2{,}132</span>&nbsp;: tous les dossiers durent moins de 18 jours</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Le test est à gauche et la statistique est dans la région de rejet&nbsp;: on rejette $H_0\text{.}$"><span><span class="m">-2{,}83\leq-2{,}132</span>&nbsp;: le délai moyen est inférieur à 18 jours</span></button>
+    <button type="button" data-v="non" data-r="Le test est à gauche&nbsp;: il faut comparer avec $-2{,}132\text{,}$ pas avec $2{,}132\text{.}$"><span><span class="m">-2{,}83&lt;2{,}132</span>&nbsp;: on ne rejette pas <span class="m">H_0</span></span></button>
+    <button type="button" data-v="non" data-r="Le test parle de la moyenne, pas de chaque dossier."><span><span class="m">-2{,}83\leq-2{,}132</span>&nbsp;: tous les dossiers durent moins de 18 jours</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -561,24 +561,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · <span class="m">n=25\text{,}</span> <span class="m">\bar x=52\text{,}</span> <span class="m">s=5\text{,}</span> <span class="m">\mu_0=50</span></div>
+  <div class="titre">Copie A · On fait un test avec <span class="m">n=25\text{,}</span> <span class="m">\bar x=52\text{,}</span> <span class="m">s=5</span> et <span class="m">\mu_0=50</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\nu=24</span></button>
-  <button type="button" class="ligne" data-faux="Il manque $\sqrt n$&nbsp;: $\frac{52-50}{5/5}=2\text{.}$"><span class="m">t_{\text{obs}}=\frac{52-50}5=0{,}4</span></button>
-  <button type="button" class="ligne" data-r="Juste.">La loi de référence est Student</button>
+  <button type="button" class="ligne" data-faux="Il manque $\sqrt n\text{.}$ Le bon calcul est&nbsp;: $\frac{52-50}{5/5}=2\text{.}$"><span class="m">t_{\text{obs}}=\frac{52-50}5=0{,}4</span></button>
+  <button type="button" class="ligne" data-r="Juste.">La loi de référence est la loi de Student</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Cinq valeurs, somme des carrés des écarts&nbsp;: 20</div>
-  <button type="button" class="ligne" data-faux="Écart-type corrigé&nbsp;: $s^2=\frac{20}4=5\text{.}$"><span class="m">s^2=\frac{20}5=4</span></button>
+  <div class="titre">Copie B · On a cinq valeurs. La somme des carrés des écarts à la moyenne est 20</div>
+  <button type="button" class="ligne" data-faux="Pour l'écart-type corrigé, il faut diviser par $n-1\text{,}$ donc par 4&nbsp;: $s^2=\frac{20}4=5\text{.}$"><span class="m">s^2=\frac{20}5=4</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\nu=4</span></button>
-  <button type="button" class="ligne" data-r="Juste, car $n=5\text{.}$">L'erreur-type utilise <span class="m">\sqrt5</span></button>
+  <button type="button" class="ligne" data-r="Juste, car $n=5\text{.}$">Dans l'erreur-type, on divise par <span class="m">\sqrt5</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · <span class="m">H_1:\mu&lt;30\text{,}</span> <span class="m">t_{\text{obs}}=-1{,}2\text{,}</span> borne donnée&nbsp;: 1,833</div>
-  <button type="button" class="ligne" data-r="Juste.">On rejette si <span class="m">t_{\text{obs}}\leq-1{,}833</span></button>
+  <div class="titre">Copie C · On teste <span class="m">H_1:\mu&lt;30\text{.}</span> On trouve <span class="m">t_{\text{obs}}=-1{,}2\text{.}</span> La table donne 1,833</div>
+  <button type="button" class="ligne" data-r="Juste.">On rejette <span class="m">H_0</span> si <span class="m">t_{\text{obs}}\leq-1{,}833</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $-1{,}2&gt;-1{,}833\text{.}$">On ne rejette pas <span class="m">H_0</span></button>
-  <button type="button" class="ligne" data-faux="Rien ne le prouve. Les données ne permettent pas d'établir qu'elle est inférieure à 30.">La moyenne est donc d'au moins 30</button>
+  <button type="button" class="ligne" data-faux="On ne l'a pas prouvé. On peut seulement écrire&nbsp;: les données ne permettent pas de dire que la moyenne est inférieure à 30.">Donc on a prouvé que la moyenne est supérieure ou égale à 30</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -587,7 +587,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="1 et 2">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un test complet sur une moyenne. L'écart-type est toujours estimé sur l'échantillon.</p>
+<p>Faites un test complet sur une moyenne, étape par étape. Ici, l'écart-type est toujours calculé sur l'échantillon.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -598,9 +598,9 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <ol>
 <li><span class="m">t_{\text{obs}}=\frac{\bar x-\mu_0}{s/\sqrt n}\text{,}</span> avec <span class="m">s</span> calculé en divisant par <span class="m">n-1\text{.}</span></li>
 <li>Loi de Student à <span class="m">\nu=n-1</span> degrés de liberté.</li>
-<li>La valeur critique dépend de <span class="m">\nu\text{,}</span> du seuil et du sens.</li>
-<li>Condition à petit effectif&nbsp;: population normale.</li>
-<li>La conclusion porte sur la moyenne, pas sur chaque individu.</li>
+<li>La valeur critique dépend de <span class="m">\nu\text{,}</span> du seuil et du sens du test.</li>
+<li>Avec un petit échantillon, il faut une population qui suit une loi normale.</li>
+<li>La conclusion parle de la moyenne, pas de chaque individu.</li>
 </ol>
 </div>
 <div class="suite">
@@ -741,7 +741,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -810,7 +810,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -895,7 +895,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1048,7 +1048,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1093,12 +1093,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1467,9 +1467,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1600,10 +1600,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2040,8 +2040,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2128,9 +2128,9 @@ function demarrerS({N = 2500, controle = () => [], autres = () => []} = {}) {
 const PAGE = "st4n1";
 /* ================= Tests sur une moyenne : tirage commun ================= */
 const MT = [
-  {s: "d", m: [20, 30, 45], t: m => `Un service veut établir que la durée moyenne de ses entretiens dépasse ${m} minutes.`, o: "entretiens", u: "minutes", c: m => `la durée moyenne des entretiens dépasse ${m} minutes`},
-  {s: "g", m: [12, 18, 25], t: m => `Un atelier veut établir que son temps moyen de montage est inférieur à ${m} minutes.`, o: "montages", u: "minutes", c: m => `le temps moyen de montage est inférieur à ${m} minutes`},
-  {s: "b", m: [35, 50, 60], t: m => `La dépense moyenne par client était de ${m} €. A-t-elle changé ?`, o: "clients", u: "euros", c: m => `la dépense moyenne n'est plus de ${m} €`}];
+  {s: "d", m: [20, 30, 45], t: m => `Un service veut montrer que ses entretiens durent en moyenne plus de ${m} minutes.`, o: "entretiens", u: "minutes", c: m => `les entretiens durent en moyenne plus de ${m} minutes`},
+  {s: "g", m: [12, 18, 25], t: m => `Un atelier monte des meubles. Il veut montrer que le montage dure en moyenne moins de ${m} minutes.`, o: "montages", u: "minutes", c: m => `le montage dure en moyenne moins de ${m} minutes`},
+  {s: "b", m: [35, 50, 60], t: m => `Avant, un client dépensait ${m} € en moyenne. La dépense moyenne a-t-elle changé ?`, o: "clients", u: "euros", c: m => `la dépense moyenne n'est plus de ${m} €`}];
 const QT = {.95: "0{,}95", .975: "0{,}975", .99: "0{,}99", .995: "0{,}995"};
 function tirT({T = choisir(MT), connu = false, al = choisir([.05, .05, .01])} = {}) {
   for (;;) {
@@ -2140,7 +2140,7 @@ function tirT({T = choisir(MT), connu = false, al = choisir([.05, .05, .01])} = 
     return {T, s0: T.s, m, n, r, s, se, nu, al, A: Math.round(al * 100), q, z, tc, c, x, w, connu, rej: rejette(w, c, T.s), pv: connu ? pvN(w, T.s) : pvT(w, nu, T.s), nom: connu ? "\\zobs" : "\\tobs"};
   }
 }
-const OUI = c => `les données mettent en évidence que ${c}`, NON = c => `les données ne permettent pas d'établir que ${c}`;
+const OUI = c => `les données montrent que ${c}`, NON = c => `les données ne permettent pas de dire que ${c}`;
 const ligneM = (v, s) => `${H0T("\\mu", v, s)}\\quad ${H1T("\\mu", v, s)}`;
 
 /* ================= Animation : la moyenne observée ================= */
@@ -2152,24 +2152,24 @@ curseursS(["r-xb"], x => {
 /* ================= Générateur ================= */
 function tirerSt() {
   const S = tirT(), {T, s0, m, n, r, s, se, nu, A, q, c, x, w, rej, pv, al} = S, o = {d: "g", g: "d", b: "d"}[s0], cr = compTeX(rond(w, 3), c, s0);
-  return {consigne: `${T.t(m)} Sur ${n} ${T.o}, $\\bar x=${p4(x)}$ et $s=${s}$ (en ${T.u}). La population est normale. Seuil : ${A} %. On donne $t_{${QT[q]}\\,;\\,${nu}}=${n3(c)}$.`, empile: true, depart: `n=${n}\\qquad\\bar x=${p4(x)}\\qquad s=${s}`, brut: {val: rond(w, 8), calc: rond(r * (x - m) / s, 8), texte: true, rej, pv, alpha: al},
-    etapes: [pas("quelles sont les hypothèses ?", [hyp("\\mu", m, s0), "Oui."], "$H_1$ est ce que l'on cherche à mettre en évidence.", [[hyp("\\mu", m, o), "Relisez la question."], [hyp("\\mu", m, s0 === "b" ? "g" : "b"), s0 === "b" ? "La question n'indique pas de sens." : "La question indique un sens."]], ligneM(m, s0), "\\text{Hypothèses}"),
-      pas("quelle est la loi de référence ?", [`Student à ${nu} degrés de liberté`, "Oui : $\\sigma$ est inconnu."], "$\\sigma$ est-il connu ? Et $\\nu=n-1$.", [[`Student à ${n} degrés de liberté`, "$\\nu=n-1$."], ["la loi normale centrée réduite", "$\\sigma$ est inconnu : on l'estime par $s$."]], `\\nu=${n}-1=${nu}`, "\\text{Loi}"),
-      pas("que vaut la statistique de test ?", [`$\\tobs${eg3(w)}$`, "Oui."], "Observé moins référence, divisé par $s/\\sqrt n$.", [[`$\\tobs${eg3((x - m) / s)}$`, "Il manque $\\sqrt n$ dans l'erreur-type."], [`$\\tobs${eg3(-w)}$`, "Observé <strong>moins</strong> référence."], [`$\\tobs${eg3((x - m) * n / s)}$`, "On divise par $s/\\sqrt n$, pas par $s/n$."]], `\\tobs=\\frac{${p4(x)}-${m}}{${s}/${r}}${eg3(w)}`, "\\text{Statistique}")],
-    final: {question: `On rejette si $${regleTeX("\\tobs", c, s0)}$. Que faut-il conclure au seuil de ${A} % ?`, options: finalTest(rej, OUI(T.c(m)), NON(T.c(m)), cr)}, verif: `L'écart observé est de $${p4(x - m, 1)}$ ${uniteV(T.u, rond(x - m, 1))}.`};
+  return {consigne: `${T.t(m)} Sur ${n} ${T.o}, on trouve $\\bar x=${p4(x)}$ et $s=${s}$ (en ${T.u}). On suppose que la population suit une loi normale. On fait le test au seuil de ${A} %. On donne $t_{${QT[q]}\\,;\\,${nu}}=${n3(c)}$.`, empile: true, depart: `n=${n}\\qquad\\bar x=${p4(x)}\\qquad s=${s}`, brut: {val: rond(w, 8), calc: rond(r * (x - m) / s, 8), texte: true, rej, pv, alpha: al},
+    etapes: [pas("quelles sont les hypothèses ?", [hyp("\\mu", m, s0), "Oui."], "$H_1$ est ce qu'on veut montrer.", [[hyp("\\mu", m, o), "Ce n'est pas le bon signe : relisez la question."], [hyp("\\mu", m, s0 === "b" ? "g" : "b"), s0 === "b" ? "La question ne dit pas si la moyenne est plus grande ou plus petite : il faut $\\neq$." : "La question donne un seul côté : il faut $<$ ou $>$."]], ligneM(m, s0), "\\text{Hypothèses}"),
+      pas("quelle est la loi de référence ?", [`la loi de Student à ${nu} degrés de liberté`, "Oui : on ne connaît pas $\\sigma$."], "Demandez-vous si on connaît $\\sigma$. Le nombre de degrés de liberté est $\\nu=n-1$.", [[`la loi de Student à ${n} degrés de liberté`, "Il faut retirer 1 : $\\nu=n-1$."], ["la loi normale centrée réduite", "On ne connaît pas $\\sigma$ : on l'estime par $s$."]], `\\nu=${n}-1=${nu}`, "\\text{Loi}"),
+      pas("que vaut la statistique de test ?", [`$\\tobs${eg3(w)}$`, "Oui."], "Calculez la moyenne observée moins la référence, puis divisez par $s/\\sqrt n$.", [[`$\\tobs${eg3((x - m) / s)}$`, "Vous avez oublié $\\sqrt n$ dans l'erreur-type."], [`$\\tobs${eg3(-w)}$`, "Il y a une erreur de signe : il faut calculer la moyenne observée <strong>moins</strong> la référence."], [`$\\tobs${eg3((x - m) * n / s)}$`, "Il faut diviser par $s/\\sqrt n$, pas par $s/n$."]], `\\tobs=\\frac{${p4(x)}-${m}}{${s}/${r}}${eg3(w)}`, "\\text{Statistique}")],
+    final: {question: `On rejette $H_0$ si $${regleTeX("\\tobs", c, s0)}$. Quelle est la conclusion au seuil de ${A} % ?`, options: finalTest(rej, OUI(T.c(m)), NON(T.c(m)), cr)}, verif: `L'écart observé est de $${p4(x - m, 1)}$ ${uniteV(T.u, rond(x - m, 1))}.`};
 }
 guide(tirerSt, "les exercices 1 et 2 de la feuille 4");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const n = alea(5, 40); return qNum({enonce: `Un test de Student porte sur ${n} observations. Combien de degrés de liberté ?`, juste: n - 1, calcul: n + 1 - 2, faux: [[n, "$\\nu=n-1$."], [n + 1, "On retire 1."], [n - 2, "Un seul paramètre est estimé."]], corr: `<p>$\\nu=${n}-1=${n - 1}$.</p>`}); },
-  () => { const {m, n, r, s, x, w} = tirT(); return qNum({enonce: `$n=${n}$, $\\bar x=${p4(x)}$, $s=${s}$ et $\\mu_0=${m}$. Que vaut $\\tobs$ ?`, juste: w, calcul: Math.sqrt(n) * (x - m) / s, d: 2, faux: [[(x - m) / s, "Il manque $\\sqrt n$."], [-w, "Observé moins référence."], [(x - m) * n / s, "On divise par $s/\\sqrt n$."]], corr: `<p>$\\frac{${p4(x)}-${m}}{${s}/${r}}${eg(w, 2)}$.</p>`}); },
-  () => { const n = choisir([5, 6, 9, 11]), v = alea(2, 9), S = v * (n - 1); return qNum({enonce: `Sur ${n} valeurs, la somme des carrés des écarts à la moyenne vaut ${S}. Que vaut $s^2$ ?`, juste: v, calcul: S / (n - 1), d: 2, faux: [[S / n, "Il faut diviser par $n-1$."], [Math.sqrt(v), "C'est $s$."], [S, "Il reste à diviser."]], corr: `<p>$s^2=\\frac{${S}}{${n - 1}}=${v}$.</p>`}); },
-  () => { const nu = choisir([4, 8, 15, 24]), b = Math.random() < .5; return qTexte(`Test de Student ${b ? "bilatéral" : "unilatéral à droite"} au seuil de 5 %, avec $\\nu=${nu}$. Quelle valeur critique utiliser ?`, `$t_{${b ? "0{,}975" : "0{,}95"}\\,;\\,${nu}}=${n3(tq(b ? .975 : .95, nu))}$`, [[`$t_{${b ? "0{,}95" : "0{,}975"}\\,;\\,${nu}}=${n3(tq(b ? .95 : .975, nu))}$`, b ? "En bilatéral, il reste 2,5 % de chaque côté." : "Les 5 % sont tous du même côté."], [b ? "$z_{0{,}975}=1{,}96$" : "$z_{0{,}95}=1{,}645$", "$\\sigma$ est inconnu : il faut la loi de Student."], ["$0{,}05$", "C'est le seuil, pas une borne."]], "<p>0,975 pour deux côtés, 0,95 pour un seul.</p>"); },
-  () => { const S = tirT(), {T, m, w, c, s0, rej, A, pv, al} = S; return qTexte(`${T.t(m)} On trouve $\\tobs${eg3(w)}$, avec une valeur critique de ${fr(c, 3)}. Que conclure au seuil de ${A} % ?`, rej ? OUI(T.c(m)) : NON(T.c(m)), [[rej ? NON(T.c(m)) : OUI(T.c(m)), `$${compTeX(rond(w, 3), c, s0)}$.`], ["les données prouvent $H_0$", "Un test ne prouve jamais $H_0$."], [`toutes les observations confirment que ${T.c(m)}`, "Le test porte sur la moyenne."]], `<p>Rejet si $${regleTeX("\\tobs", c, s0)}$. Ici, $${compTeX(rond(w, 3), c, s0)}$.</p>`, () => rej === (pv <= al) ? [] : ["décision fausse"]); },
-  () => { const s = choisir([4, 6, 8]), [n1, n2] = choisir([[4, 16], [9, 36], [25, 100]]); return qTexte(`Avec le même écart observé et $s=${s}$, on passe de ${n1} à ${n2} observations. Que devient $\\tobs$ ?`, "elle est multipliée par 2", [["elle est multipliée par 4", "L'erreur-type dépend de $\\sqrt n$."], ["elle ne change pas", "L'erreur-type diminue."], ["elle est divisée par 2", "L'erreur-type est divisée par 2, donc la statistique augmente."]], "<p>$n$ est multiplié par 4, donc $\\sqrt n$ par 2.</p>", () => Math.abs(Math.sqrt(n2 / n1) - 2) < 1e-9 ? [] : ["rapport faux"]); },
-  () => qTexte("Six durées sont très asymétriques, avec une valeur énorme. Peut-on faire un test de Student ?", "non : à petit effectif, il suppose une population normale", [["oui : Student est fait pour les petits échantillons", "Seulement si la population est normale."], ["oui, avec $\\nu=5$", "Les degrés de liberté ne règlent pas ce problème."], ["non : il faut connaître $\\sigma$", "Student sert justement quand $\\sigma$ est inconnu."]], "<p>La condition de normalité n'est pas crédible ici.</p>"),
-  () => { const m = choisir([10, 12, 15]); return qTexte(`On rejette $H_0:\\mu=${m}$ jours, avec $\\bar x=${m + 2}$. Laquelle de ces phrases est juste ?`, `le délai moyen est différent de ${m} jours`, [[`chaque dossier dure plus de ${m} jours`, "Le test porte sur la moyenne."], [`le délai moyen vaut exactement ${m + 2} jours`, "C'est une estimation."], [`le délai moyen vaut ${m} jours`, "On vient de rejeter cette hypothèse."]], "<p>Le test écarte la référence, sans donner la vraie valeur.</p>"); },
+  () => { const n = alea(5, 40); return qNum({enonce: `On fait un test de Student avec ${n} observations. Combien y a-t-il de degrés de liberté ?`, juste: n - 1, calcul: n + 1 - 2, faux: [[n, "C'est le nombre d'observations. Il faut retirer 1 : $\\nu=n-1$."], [n + 1, "Il faut retirer 1, pas ajouter 1."], [n - 2, "Il faut retirer 1, pas 2 : $\\nu=n-1$."]], corr: `<p>$\\nu=${n}-1=${n - 1}$.</p>`}); },
+  () => { const {m, n, r, s, x, w} = tirT(); return qNum({enonce: `On fait un test de Student avec $n=${n}$, $\\bar x=${p4(x)}$, $s=${s}$ et $\\mu_0=${m}$. Que vaut $\\tobs$ ?`, juste: w, calcul: Math.sqrt(n) * (x - m) / s, d: 2, faux: [[(x - m) / s, "Vous avez oublié $\\sqrt n$."], [-w, "Il y a une erreur de signe : il faut calculer la moyenne observée moins la référence."], [(x - m) * n / s, "Il faut diviser par $s/\\sqrt n$, pas par $s/n$."]], corr: `<p>$\\frac{${p4(x)}-${m}}{${s}/${r}}${eg(w, 2)}$.</p>`}); },
+  () => { const n = choisir([5, 6, 9, 11]), v = alea(2, 9), S = v * (n - 1); return qNum({enonce: `On a ${n} valeurs. La somme des carrés des écarts à la moyenne est ${S}. Que vaut $s^2$ ?`, juste: v, calcul: S / (n - 1), d: 2, faux: [[S / n, "Il faut diviser par $n-1$, pas par $n$."], [Math.sqrt(v), "C'est $s$. On demande $s^2$."], [S, "C'est la somme. Il faut encore la diviser par $n-1$."]], corr: `<p>$s^2=\\frac{${S}}{${n - 1}}=${v}$.</p>`}); },
+  () => { const nu = choisir([4, 8, 15, 24]), b = Math.random() < .5; return qTexte(`On fait un test de Student ${b ? "bilatéral" : "unilatéral à droite"} au seuil de 5 %, avec $\\nu=${nu}$. Quelle valeur critique faut-il utiliser ?`, `$t_{${b ? "0{,}975" : "0{,}95"}\\,;\\,${nu}}=${n3(tq(b ? .975 : .95, nu))}$`, [[`$t_{${b ? "0{,}95" : "0{,}975"}\\,;\\,${nu}}=${n3(tq(b ? .95 : .975, nu))}$`, b ? "Le test est bilatéral : il faut 2,5 % de chaque côté." : "Le test est unilatéral : les 5 % sont tous du même côté."], [b ? "$z_{0{,}975}=1{,}96$" : "$z_{0{,}95}=1{,}645$", "C'est la loi normale. Pour un test de Student, il faut la loi de Student."], ["$0{,}05$", "C'est le seuil, pas la valeur critique."]], "<p>Au seuil de 5 %, on lit la colonne 0,975 pour un test bilatéral et la colonne 0,95 pour un test unilatéral.</p>"); },
+  () => { const S = tirT(), {T, m, w, c, s0, rej, A, pv, al} = S; return qTexte(`${T.t(m)} On trouve $\\tobs${eg3(w)}$. La table donne ${fr(c, 3)}. Quelle est la conclusion au seuil de ${A} % ?`, rej ? OUI(T.c(m)) : NON(T.c(m)), [[rej ? NON(T.c(m)) : OUI(T.c(m)), `Comparez encore les deux nombres : $${compTeX(rond(w, 3), c, s0)}$.`], ["les données prouvent que $H_0$ est vraie", "Un test ne prouve jamais que $H_0$ est vraie."], [`chaque observation prouve que ${T.c(m)}`, "Une seule observation ne prouve rien. Le test utilise la moyenne de toutes les observations."]], `<p>On rejette $H_0$ si $${regleTeX("\\tobs", c, s0)}$. Ici, $${compTeX(rond(w, 3), c, s0)}$.</p>`, () => rej === (pv <= al) ? [] : ["décision fausse"]); },
+  () => { const s = choisir([4, 6, 8]), [n1, n2] = choisir([[4, 16], [9, 36], [25, 100]]); return qTexte(`On passe de ${n1} à ${n2} observations. L'écart observé ne change pas et $s$ est toujours égal à ${s}. Que devient $\\tobs$ ?`, "elle est multipliée par 2", [["elle est multipliée par 4", "C'est $n$ qui est multiplié par 4. Mais dans l'erreur-type, on divise par $\\sqrt n$."], ["elle ne change pas", "L'erreur-type diminue, donc la statistique change."], ["elle est divisée par 2", "L'erreur-type est divisée par 2, donc la statistique augmente."]], "<p>$n$ est multiplié par 4, donc $\\sqrt n$ est multiplié par 2. La statistique est aussi multipliée par 2.</p>", () => Math.abs(Math.sqrt(n2 / n1) - 2) < 1e-9 ? [] : ["rapport faux"]); },
+  () => qTexte("On a mesuré six durées. Cinq durées sont courtes et une est énorme. Peut-on faire un test de Student ?", "non : avec un petit échantillon, il faut une population normale", [["oui : Student est fait pour les petits échantillons", "Oui, mais seulement si la population suit une loi normale."], ["oui, avec $\\nu=5$", "$\\nu=5$ est juste, mais la population ne suit sans doute pas une loi normale. On ne peut pas faire le test."], ["non : il faut connaître $\\sigma$", "C'est le contraire : on utilise la loi de Student quand on ne connaît pas $\\sigma$."]], "<p>Avec une valeur énorme, on ne peut pas croire que les durées suivent une loi normale.</p>"),
+  () => { const m = choisir([10, 12, 15]); return qTexte(`Au seuil de 5 %, on rejette $H_0:\\mu=${m}$. Le délai moyen observé est $\\bar x=${m + 2}$ jours. Quelle phrase est juste ?`, `au seuil de 5 %, le délai moyen est différent de ${m} jours`, [[`chaque dossier dure plus de ${m} jours`, "Le test parle de la moyenne, pas de chaque dossier."], [`le délai moyen est exactement de ${m + 2} jours`, "C'est la moyenne observée, une estimation. Ce n'est pas la valeur exacte."], [`au seuil de 5 %, le délai moyen est de ${m} jours`, "C'est le contraire : on a rejeté cette hypothèse."]], "<p>Le test permet de rejeter la valeur de référence. Il ne donne pas la vraie valeur.</p>"); },
 ]);
 demarrerS({N: 1500});
 </script>

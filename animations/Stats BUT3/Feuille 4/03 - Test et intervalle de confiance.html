@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 4 · Notion 3 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>Test et intervalle de confiance</h1>
-  <p class="chapeau">Un intervalle de confiance donne toutes les valeurs plausibles de la moyenne. Un test demande si une valeur précise est plausible. C'est presque la même question.</p>
+  <p class="chapeau">Un intervalle de confiance donne toutes les valeurs plausibles de la moyenne. Avec un test, on se demande si une valeur précise est plausible. Sur cette page, vous allez voir qu'un intervalle de confiance permet souvent de répondre sans faire le test.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Une réponse déjà écrite</h2>
-<p>L'intervalle de confiance à 95&nbsp;% du panier moyen est <span class="m">[42\,;\,48]</span> euros. Le directeur demande&nbsp;: «&nbsp;Le panier moyen diffère-t-il de 50&nbsp;€&nbsp;?&nbsp;»</p>
+<h2>La réponse est déjà dans l'intervalle</h2>
+<p>Un magasin veut connaître son panier moyen, c'est-à-dire la dépense moyenne d'un client. L'intervalle de confiance à 95&nbsp;% est <span class="m">[42\,;\,48]</span> euros. Le directeur demande&nbsp;: «&nbsp;Le panier moyen est-il différent de 50&nbsp;€&nbsp;?&nbsp;»</p>
 <div class="qcm">
-  <p class="question">Peut-on répondre sans nouveau calcul&nbsp;?</p>
+  <p class="question">Peut-on répondre au directeur sans faire un nouveau calcul&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. C'est exactement la décision du test bilatéral."><span>oui&nbsp;: 50 est en dehors de l'intervalle, la différence est significative au seuil de 5&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="Le test bilatéral donnerait la même réponse."><span>non&nbsp;: il faut refaire un test</span></button>
-    <button type="button" data-v="non" data-r="50 n'est pas dans l'intervalle."><span>oui&nbsp;: 50 est proche de 48, il n'y a pas de différence</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec un test bilatéral, on trouve exactement la même décision."><span>oui&nbsp;: 50 est en dehors de l'intervalle, la différence est significative au seuil de 5&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="Le test n'est pas nécessaire&nbsp;: un test bilatéral donne la même réponse que l'intervalle."><span>non&nbsp;: il faut faire un test</span></button>
+    <button type="button" data-v="non" data-r="50 est proche de 48, mais 50 n'est pas dans l'intervalle. La différence est donc significative."><span>oui&nbsp;: 50 est proche de 48, il n'y a pas de différence</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Dedans ou dehors</h2>
-<p>Sur 16 produits, <span class="m">\bar x=50</span> et <span class="m">s=8\text{.}</span> L'intervalle à 95&nbsp;% est fixe. Déplacez la valeur de référence <span class="m">\mu_0</span> et comparez les deux méthodes.</p>
+<h2>La référence est-elle dans l'intervalle&nbsp;?</h2>
+<p>On mesure 16 produits et on trouve <span class="m">\bar x=50</span> et <span class="m">s=8\text{.}</span> L'intervalle à 95&nbsp;% ne change pas. Avec le curseur, changez la valeur de référence <span class="m">\mu_0\text{.}</span> Regardez si l'intervalle et le test donnent la même décision.</p>
 <div class="scene">
 <svg class="graphe" id="g-ic" role="img" aria-label="Intervalle et valeur de référence"></svg>
 <div class="mesure" id="m-ic" aria-live="polite"></div>
@@ -457,92 +457,92 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="qcm">
   <p class="question">Que se passe-t-il quand <span class="m">\mu_0</span> sort de l'intervalle&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les deux conditions sont la même inégalité."><span>au même moment, le test bilatéral rejette <span class="m">H_0</span></span></button>
-    <button type="button" data-v="non" data-r="La sortie et le rejet arrivent en même temps."><span>le test rejette un peu plus tard</span></button>
-    <button type="button" data-v="non" data-r="Il ne dépend que des données."><span>l'intervalle se déplace</span></button>
+    <button type="button" data-v="ok" data-r="Oui. L'intervalle et le test bilatéral donnent toujours la même décision."><span>au même moment, le test bilatéral rejette <span class="m">H_0</span></span></button>
+    <button type="button" data-v="non" data-r="Non. Dès que $\mu_0$ est en dehors de l'intervalle, le test rejette $H_0\text{.}$"><span>le test rejette un peu plus tard</span></button>
+    <button type="button" data-v="non" data-r="Non. L'intervalle est calculé avec les données de l'échantillon. Il ne dépend pas de $\mu_0\text{.}$"><span>l'intervalle se déplace</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><span class="m">\mu_0</span> <strong>dehors</strong>&nbsp;: on rejette <span class="m">H_0:\mu=\mu_0</span> au seuil de 5&nbsp;%.</p>
-<p><span class="m">\mu_0</span> <strong>dedans</strong>&nbsp;: on ne rejette pas.</p>
-<p>Conditions&nbsp;: test <strong>bilatéral</strong>, même méthode, et seuil égal à <span class="m">1-</span> niveau de confiance.</p>
+<p>Si <span class="m">\mu_0</span> est <strong>en dehors</strong> de l'intervalle à 95&nbsp;%, on rejette <span class="m">H_0:\mu=\mu_0</span> au seuil de 5&nbsp;%.</p>
+<p>Si <span class="m">\mu_0</span> est <strong>dans</strong> l'intervalle, on ne rejette pas <span class="m">H_0\text{.}</span></p>
+<p>Attention, il y a trois conditions. Le test est <strong>bilatéral</strong>. On utilise la même loi et la même erreur-type pour le test et pour l'intervalle. Le seuil est égal à <span class="m">1-</span> niveau de confiance.</p>
 </div>
 <div class="encadre attention">
-<p>Pour une <strong>proportion</strong>, le test utilise <span class="m">p_0</span> et l'intervalle utilise <span class="m">\hat p\text{.}</span> La correspondance n'est alors qu'approchée.</p>
+<p>Pour une <strong>proportion</strong>, on calcule l'erreur-type avec <span class="m">p_0</span> dans le test et avec <span class="m">\hat p</span> dans l'intervalle. Les deux décisions sont presque toujours les mêmes, mais pas toujours.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="3">
 <div class="num">3 · La méthode</div>
-<h2>Lire la décision</h2>
+<h2>Trouver la décision avec l'intervalle</h2>
 <div class="encadre">
 <ol>
 <li>Le test est-il bilatéral&nbsp;? Le niveau de confiance correspond-il au seuil (95&nbsp;% et 5&nbsp;%, 99&nbsp;% et 1&nbsp;%)&nbsp;?</li>
-<li>Construire l'intervalle, ou relever celui de l'énoncé.</li>
-<li>Situer <span class="m">\mu_0</span>&nbsp;: dedans ou dehors&nbsp;?</li>
+<li>Calculer l'intervalle, ou prendre celui de l'énoncé.</li>
+<li>Regarder si <span class="m">\mu_0</span> est dans l'intervalle ou en dehors.</li>
 <li>Conclure par une phrase.</li>
 </ol>
 </div>
-<h3>Exemple 1 · Trois questions, un intervalle (guidé)</h3>
+<h3>Exemple 1 · Trois questions avec le même intervalle (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>L'intervalle de confiance à 95&nbsp;% d'une durée moyenne est <span class="m">[11{,}2\,;\,13{,}6]</span> jours.</p>
+<p>Une entreprise étudie la durée moyenne de ses livraisons. L'intervalle de confiance à 95&nbsp;% de cette moyenne est <span class="m">[11{,}2\,;\,13{,}6]</span> jours.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">La durée moyenne diffère-t-elle de 11 jours, au seuil de 5&nbsp;%&nbsp;?</p>
+  <p class="question">Au seuil de 5&nbsp;%, la durée moyenne est-elle différente de 11 jours&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui, on rejette $H_0:\mu=11\text{.}$"><span>oui&nbsp;: 11 est en dehors</span></button>
-    <button type="button" data-v="non" data-r="Proche, mais dehors."><span>non&nbsp;: 11 est proche de 11,2</span></button>
-    <button type="button" data-v="non" data-r="L'intervalle suffit pour un test bilatéral."><span>on ne peut pas savoir</span></button>
+    <button type="button" data-v="ok" data-r="Oui, on rejette $H_0:\mu=11\text{.}$"><span>oui&nbsp;: 11 est en dehors de l'intervalle</span></button>
+    <button type="button" data-v="non" data-r="11 est proche de 11,2, mais 11 est en dehors de l'intervalle. On rejette donc $H_0\text{.}$"><span>non&nbsp;: 11 est proche de 11,2</span></button>
+    <button type="button" data-v="non" data-r="Si, on peut répondre. Pour un test bilatéral, l'intervalle suffit."><span>on ne peut pas savoir</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Diffère-t-elle de 12 jours&nbsp;?</p>
+  <p class="question">Au seuil de 5&nbsp;%, la durée moyenne est-elle différente de 12 jours&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui, on ne rejette pas $H_0:\mu=12\text{.}$"><span>on ne peut pas l'affirmer&nbsp;: 12 est dans l'intervalle</span></button>
-    <button type="button" data-v="non" data-r="Toutes les valeurs de l'intervalle sont plausibles."><span>oui&nbsp;: 12 n'est pas le centre</span></button>
-    <button type="button" data-v="non" data-r="12 est plausible, comme 11,5 ou 13."><span>non&nbsp;: elle vaut 12 jours</span></button>
+    <button type="button" data-v="non" data-r="Ce n'est pas le centre qui compte. Toutes les valeurs de l'intervalle sont plausibles, donc 12 aussi."><span>oui&nbsp;: 12 n'est pas le centre de l'intervalle</span></button>
+    <button type="button" data-v="non" data-r="On ne l'a pas prouvé. 12 est une valeur plausible, mais 11,5 et 13 aussi."><span>non&nbsp;: elle est exactement de 12 jours</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Et au seuil de 1&nbsp;%, pour 11 jours&nbsp;?</p>
+  <p class="question">Maintenant, on choisit le seuil de 1&nbsp;%. La durée moyenne est-elle différente de 11 jours&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. On ne peut pas conclure avec celui à 95&nbsp;%."><span>il faut l'intervalle à 99&nbsp;%, qui est plus large</span></button>
-    <button type="button" data-v="non" data-r="L'intervalle à 99&nbsp;% est plus large&nbsp;: il contient peut-être 11."><span>on rejette aussi</span></button>
-    <button type="button" data-v="non" data-r="On ne le sait pas sans l'intervalle à 99&nbsp;%."><span>on ne rejette pas</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec l'intervalle à 95&nbsp;%, on ne peut pas conclure au seuil de 1&nbsp;%."><span>on ne sait pas&nbsp;: il faut l'intervalle à 99&nbsp;%, qui est plus large</span></button>
+    <button type="button" data-v="non" data-r="On ne peut pas le savoir. L'intervalle à 99&nbsp;% est plus large&nbsp;: il contient peut-être 11."><span>oui&nbsp;: on rejette aussi au seuil de 1&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="On ne peut pas le savoir sans l'intervalle à 99&nbsp;%."><span>non&nbsp;: on ne rejette pas au seuil de 1&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Les deux méthodes (à vous)</h3>
+<h3>Exemple 2 · Faire le test, puis l'intervalle (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p><span class="m">n=25\text{,}</span> <span class="m">\bar x=80\text{,}</span> <span class="m">s=10\text{,}</span> population normale, <span class="m">t_{0{,}975\,;\,24}=2{,}064\text{.}</span> On teste <span class="m">\mu_0=75</span> au seuil de 5&nbsp;%.</p>
-<div class="saisie" data-reponse="2" data-ok="Exact." data-non="$\frac s{\sqrt n}\text{.}$" data-aide="$\frac{10}5\text{.}$">
+<p>On a <span class="m">n=25\text{,}</span> <span class="m">\bar x=80</span> et <span class="m">s=10\text{.}</span> La population suit une loi normale. On donne <span class="m">t_{0{,}975\,;\,24}=2{,}064\text{.}</span> La moyenne de la population est-elle différente de la référence <span class="m">\mu_0=75</span>&nbsp;? On fait un test bilatéral au seuil de 5&nbsp;%.</p>
+<div class="saisie" data-reponse="2" data-ok="Exact." data-non="L'erreur-type est $\frac s{\sqrt n}\text{.}$" data-aide="$\frac{10}5\text{.}$">
   <p class="question">Que vaut l'erreur-type&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="2.5" data-ok="Exact&nbsp;: $2{,}5\geq2{,}064\text{,}$ on rejette $H_0\text{.}$" data-non="Observé moins référence, divisé par l'erreur-type." data-aide="$\frac{80-75}2\text{.}$">
+<div class="saisie" data-reponse="2.5" data-ok="Exact&nbsp;: $2{,}5\geq2{,}064\text{,}$ on rejette $H_0\text{.}$" data-non="Calculez la moyenne observée moins la référence. Puis divisez par l'erreur-type." data-aide="$\frac{80-75}2\text{.}$">
   <p class="question">Que vaut <span class="m">t_{\text{obs}}</span>&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="75.872" data-ok="Exact&nbsp;: $80-2{,}064\times2\text{.}$ 75 est en dehors&nbsp;: même décision." data-non="Moyenne moins quantile fois erreur-type." data-aide="$80-4{,}128\text{.}$">
+<div class="saisie" data-reponse="75.872" data-ok="Exact&nbsp;: $80-2{,}064\times2\text{.}$ 75 est en dehors de l'intervalle, donc on trouve la même décision qu'avec le test." data-non="Multipliez 2,064 par l'erreur-type. Puis retirez le résultat à la moyenne observée." data-aide="$80-4{,}128\text{.}$">
   <p class="question">Que vaut la borne inférieure de l'intervalle à 95&nbsp;%&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -558,23 +558,23 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · IC à 95&nbsp;%&nbsp;: <span class="m">[18\,;\,22]</span>&nbsp;; <span class="m">H_1:\mu&gt;17\text{,}</span> seuil 5&nbsp;%</div>
+  <div class="titre">Copie A · L'intervalle de confiance (IC) à 95&nbsp;% est <span class="m">[18\,;\,22]\text{.}</span> On teste <span class="m">H_1:\mu&gt;17</span> au seuil de 5&nbsp;%</div>
   <button type="button" class="ligne" data-r="Juste.">17 est en dehors de l'intervalle</button>
-  <button type="button" class="ligne" data-faux="Ce test est unilatéral. Il correspond à une borne de confiance d'un seul côté.">L'intervalle bilatéral à 95&nbsp;% est exactement ce test</button>
-  <button type="button" class="ligne" data-r="Juste.">Le test unilatéral utilise <span class="m">t_{0{,}95}</span></button>
+  <button type="button" class="ligne" data-faux="Non, car ce test est unilatéral. Il faut utiliser un intervalle avec une borne d'un seul côté.">L'intervalle à 95&nbsp;% et ce test donnent toujours la même décision</button>
+  <button type="button" class="ligne" data-r="Juste.">Pour ce test unilatéral, la valeur critique est <span class="m">t_{0{,}95}</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · IC à 95&nbsp;%&nbsp;: <span class="m">[3\,;\,9]</span></div>
+  <div class="titre">Copie B · L'IC à 95&nbsp;% est <span class="m">[3\,;\,9]</span></div>
   <button type="button" class="ligne" data-r="Juste.">On rejette <span class="m">\mu=2</span> au seuil de 5&nbsp;%</button>
-  <button type="button" class="ligne" data-r="Juste.">On ne rejette pas <span class="m">\mu=8</span></button>
-  <button type="button" class="ligne" data-faux="6 est l'estimation. Toutes les valeurs de l'intervalle sont plausibles.">La moyenne vaut 6, car c'est le centre</button>
+  <button type="button" class="ligne" data-r="Juste.">On ne rejette pas <span class="m">\mu=8</span> au seuil de 5&nbsp;%</button>
+  <button type="button" class="ligne" data-faux="6 est seulement une estimation. Toutes les valeurs de l'intervalle sont plausibles.">La vraie moyenne est exactement 6, car c'est le centre de l'intervalle</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · IC à 99&nbsp;%&nbsp;: <span class="m">[40\,;\,50]</span>&nbsp;; test bilatéral de <span class="m">\mu=51</span></div>
-  <button type="button" class="ligne" data-r="Juste.">Au seuil de 1&nbsp;%, on rejette</button>
-  <button type="button" class="ligne" data-faux="L'intervalle à 95&nbsp;% est plus étroit&nbsp;: 51 en est aussi exclu. On rejette également.">Au seuil de 5&nbsp;%, on ne peut rien dire</button>
+  <div class="titre">Copie C · L'IC à 99&nbsp;% est <span class="m">[40\,;\,50]\text{.}</span> On fait un test bilatéral de <span class="m">H_0:\mu=51</span></div>
+  <button type="button" class="ligne" data-r="Juste.">Au seuil de 1&nbsp;%, on rejette <span class="m">H_0</span></button>
+  <button type="button" class="ligne" data-faux="Si, on peut conclure. L'intervalle à 95&nbsp;% est plus petit que l'intervalle à 99&nbsp;%, donc 51 est aussi en dehors. On rejette $H_0\text{.}$">Au seuil de 5&nbsp;%, on ne peut rien dire</button>
   <button type="button" class="ligne" data-r="Juste.">Un IC à 99&nbsp;% est plus large qu'un IC à 95&nbsp;%</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -584,7 +584,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="3">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Construisez l'intervalle, puis lisez la décision du test.</p>
+<p>Calculez l'intervalle de confiance. Puis utilisez l'intervalle pour donner la décision du test.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -593,11 +593,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Test bilatéral à 5&nbsp;%&nbsp;: on rejette <span class="m">\mu_0</span> si elle est hors de l'intervalle à 95&nbsp;%.</li>
-<li>Seuil de 1&nbsp;%&nbsp;: intervalle à 99&nbsp;%.</li>
-<li>L'intervalle dit plus que le test&nbsp;: il donne toutes les valeurs plausibles.</li>
-<li>Test unilatéral&nbsp;: utiliser une borne de confiance d'un seul côté.</li>
-<li>Pour une proportion, la correspondance n'est qu'approchée.</li>
+<li>Pour un test bilatéral au seuil de 5&nbsp;%, on rejette <span class="m">H_0:\mu=\mu_0</span> si <span class="m">\mu_0</span> est en dehors de l'intervalle à 95&nbsp;%.</li>
+<li>Pour un seuil de 1&nbsp;%, il faut l'intervalle à 99&nbsp;%.</li>
+<li>L'intervalle donne plus d'informations que le test&nbsp;: il donne toutes les valeurs plausibles.</li>
+<li>Pour un test unilatéral, il faut utiliser un intervalle avec une borne d'un seul côté.</li>
+<li>Pour une proportion, le test et l'intervalle peuvent parfois donner deux décisions différentes.</li>
 </ol>
 </div>
 <div class="suite">
@@ -738,7 +738,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -807,7 +807,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -892,7 +892,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1045,7 +1045,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1090,12 +1090,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1464,9 +1464,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1597,10 +1597,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2037,8 +2037,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2125,9 +2125,9 @@ function demarrerS({N = 2500, controle = () => [], autres = () => []} = {}) {
 const PAGE = "st4n3";
 /* ================= Tests sur une moyenne : tirage commun ================= */
 const MT = [
-  {s: "d", m: [20, 30, 45], t: m => `Un service veut établir que la durée moyenne de ses entretiens dépasse ${m} minutes.`, o: "entretiens", u: "minutes", c: m => `la durée moyenne des entretiens dépasse ${m} minutes`},
-  {s: "g", m: [12, 18, 25], t: m => `Un atelier veut établir que son temps moyen de montage est inférieur à ${m} minutes.`, o: "montages", u: "minutes", c: m => `le temps moyen de montage est inférieur à ${m} minutes`},
-  {s: "b", m: [35, 50, 60], t: m => `La dépense moyenne par client était de ${m} €. A-t-elle changé ?`, o: "clients", u: "euros", c: m => `la dépense moyenne n'est plus de ${m} €`}];
+  {s: "d", m: [20, 30, 45], t: m => `Un service veut montrer que ses entretiens durent en moyenne plus de ${m} minutes.`, o: "entretiens", u: "minutes", c: m => `les entretiens durent en moyenne plus de ${m} minutes`},
+  {s: "g", m: [12, 18, 25], t: m => `Un atelier monte des meubles. Il veut montrer que le montage dure en moyenne moins de ${m} minutes.`, o: "montages", u: "minutes", c: m => `le montage dure en moyenne moins de ${m} minutes`},
+  {s: "b", m: [35, 50, 60], t: m => `Avant, un client dépensait ${m} € en moyenne. La dépense moyenne a-t-elle changé ?`, o: "clients", u: "euros", c: m => `la dépense moyenne n'est plus de ${m} €`}];
 const QT = {.95: "0{,}95", .975: "0{,}975", .99: "0{,}99", .995: "0{,}995"};
 function tirT({T = choisir(MT), connu = false, al = choisir([.05, .05, .01])} = {}) {
   for (;;) {
@@ -2137,36 +2137,36 @@ function tirT({T = choisir(MT), connu = false, al = choisir([.05, .05, .01])} = 
     return {T, s0: T.s, m, n, r, s, se, nu, al, A: Math.round(al * 100), q, z, tc, c, x, w, connu, rej: rejette(w, c, T.s), pv: connu ? pvN(w, T.s) : pvT(w, nu, T.s), nom: connu ? "\\zobs" : "\\tobs"};
   }
 }
-const OUI = c => `les données mettent en évidence que ${c}`, NON = c => `les données ne permettent pas d'établir que ${c}`;
+const OUI = c => `les données montrent que ${c}`, NON = c => `les données ne permettent pas de dire que ${c}`;
 const ligneM = (v, s) => `${H0T("\\mu", v, s)}\\quad ${H1T("\\mu", v, s)}`;
 
 /* ================= Animation : référence et intervalle ================= */
 curseursS(["r-m0"], m => {
   const c = tq(.975, 15), g = 2 * c, t = (50 - m) / 2, d = Math.abs(t) >= c; icS($("#g-ic"), {min: 41, max: 59, pas: 2, L: [{a: 50 - g, b: 50 + g, m: 50, nom: "IC à 95 %"}], ref: {v: m, nom: `μ₀ = ${fr(m)}`}, haut: 56});
-  $("#m-ic").innerHTML = avecTypo(`Intervalle : $${icT(50 - g, 50 + g, 2)}$. ${fr(m)} est <strong>${d ? "dehors" : "dedans"}</strong>. Test : $\\tobs=\\frac{50-${p4(m)}}2=${p4(t)}$ et $|\\tobs|${d ? "\\geq" : "<"}2{,}131$, donc ${d ? "<strong>on rejette $H_0$</strong>" : "on ne rejette pas $H_0$"}.`);
+  $("#m-ic").innerHTML = avecTypo(`L'intervalle est $${icT(50 - g, 50 + g, 2)}$. ${fr(m)} est <strong>${d ? "en dehors" : "dans l'intervalle"}</strong>. Avec le test : $\\tobs=\\frac{50-${p4(m)}}2=${p4(t)}$ et $|\\tobs|${d ? "\\geq" : "<"}2{,}131$, donc ${d ? "<strong>on rejette $H_0$</strong>" : "on ne rejette pas $H_0$"}.`);
 });
 
 /* ================= Générateur ================= */
 function tirerTI() {
   const S = tirT({T: MT[2]}), {T, m, n, r, s, se, nu, al, A, q, c, x, w, rej, pv} = S, g = c * se, a = x - g, b = x + g, niv = 100 - A, D = rej ? "en dehors" : "à l'intérieur";
-  return {consigne: `${T.t(m)} Sur ${n} clients, $\\bar x=${p4(x)}$ et $s=${s}$ euros. La population est normale. On donne $t_{${QT[q]}\\,;\\,${nu}}=${n3(c)}$. Répondez avec un intervalle à ${niv} %.`, empile: true, depart: `n=${n}\\qquad\\bar x=${p4(x)}\\qquad s=${s}`, brut: {val: a, calc: x - Math.sqrt(c * c * s * s / n), texte: true, rej: m <= a || m >= b, pv, alpha: al},
-    etapes: [pas("à quel seuil cet intervalle correspond-il ?", [`${A} %, pour un test bilatéral`, "Oui."], "Seuil = 100 % moins le niveau de confiance.", [[`${niv} %, pour un test bilatéral`, "C'est le niveau de confiance."], [`${A} %, pour un test unilatéral`, "L'intervalle laisse de la place des deux côtés."]], `\\alpha=1-${p4(1 - al)}=${p4(al)}`, "\\text{Seuil}"),
-      pas("quelle est la marge d'erreur ?", [`$${n3(c)}\\times\\frac{${s}}{${r}}${eg3(g)}$`, "Oui."], "Quantile fois erreur-type.", [[`$${n3(c)}\\times${s}${eg3(c * s)}$`, "On multiplie par l'erreur-type, pas par l'écart-type."], [`$\\frac{${s}}{${r}}${eg3(se)}$`, "Il manque le quantile."]], `m${eg3(g)}`, "\\text{Marge}"),
-      pas(`l'intervalle est $${icT(a, b, 2)}$. Où se trouve ${fr(m)} ?`, [D, "Oui."], "Comparez la référence aux deux bornes.", [[rej ? "à l'intérieur" : "en dehors", "Comparez la référence aux deux bornes."], ["au centre", `Le centre est $\\bar x=${p4(x)}$.`]], icT(a, b, 2), "\\text{Intervalle}")],
-    final: {question: `Que conclure au seuil de ${A} % ?`, options: finalTest(rej, OUI(T.c(m)), NON(T.c(m)), `${m}\\ ${rej ? "\\text{est hors de l'intervalle}" : "\\text{est dans l'intervalle}"}`)}, verif: `Le test donne la même décision : $|\\tobs|${eg3(Math.abs(w))}$, à comparer à ${fr(c, 3)}.`};
+  return {consigne: `${T.t(m)} Sur ${n} clients, on trouve $\\bar x=${p4(x)}$ et $s=${s}$ euros. On suppose que la population suit une loi normale. On donne $t_{${QT[q]}\\,;\\,${nu}}=${n3(c)}$. Pour répondre, calculez un intervalle de confiance à ${niv} %.`, empile: true, depart: `n=${n}\\qquad\\bar x=${p4(x)}\\qquad s=${s}`, brut: {val: a, calc: x - Math.sqrt(c * c * s * s / n), texte: true, rej: m <= a || m >= b, pv, alpha: al},
+    etapes: [pas("avec cet intervalle, quel test peut-on faire ?", [`un test bilatéral au seuil de ${A} %`, "Oui."], "Le seuil est égal à 100 % moins le niveau de confiance.", [[`un test bilatéral au seuil de ${niv} %`, "C'est le niveau de confiance, pas le seuil."], [`un test unilatéral au seuil de ${A} %`, "L'intervalle a une borne de chaque côté : il faut un test bilatéral."]], `\\alpha=1-${p4(1 - al)}=${p4(al)}`, "\\text{Seuil}"),
+      pas("quelle est la marge d'erreur ?", [`$${n3(c)}\\times\\frac{${s}}{${r}}${eg3(g)}$`, "Oui."], "Multipliez la valeur de la table par l'erreur-type.", [[`$${n3(c)}\\times${s}${eg3(c * s)}$`, "Il faut multiplier par l'erreur-type, pas par l'écart-type."], [`$\\frac{${s}}{${r}}${eg3(se)}$`, "C'est l'erreur-type. Il faut encore la multiplier par la valeur de la table."]], `m${eg3(g)}`, "\\text{Marge}"),
+      pas(`l'intervalle est $${icT(a, b, 2)}$. Où se trouve ${fr(m)} ?`, [D, "Oui."], "Comparez la valeur de référence aux deux bornes de l'intervalle.", [[rej ? "à l'intérieur" : "en dehors", "Comparez la valeur de référence aux deux bornes de l'intervalle."], ["au centre", `Le centre de l'intervalle est $\\bar x=${p4(x)}$.`]], icT(a, b, 2), "\\text{Intervalle}")],
+    final: {question: `Quelle est la conclusion au seuil de ${A} % ?`, options: finalTest(rej, OUI(T.c(m)), NON(T.c(m)), `${m}\\ ${rej ? "\\text{est hors de l'intervalle}" : "\\text{est dans l'intervalle}"}`)}, verif: `Avec le test, on trouve la même décision : on compare $|\\tobs|${eg3(Math.abs(w))}$ à ${fr(c, 3)}.`};
 }
 guide(tirerTI, "les exercices 2 et 3 de la feuille 4");
 
 /* ================= QCM final ================= */
 qcmP([
   () => { const a = alea(20, 60), b = a + alea(4, 9), d = Math.random() < .5, m = d ? choisir([a - 2, b + 2]) : a + 1; return qTexte(`L'intervalle de confiance à 95 % de $\\mu$ est $[${a}\\,;\\,${b}]$. Que décide le test bilatéral de $H_0:\\mu=${m}$ au seuil de 5 % ?`, d ? "on rejette $H_0$" : "on ne rejette pas $H_0$", [[d ? "on ne rejette pas $H_0$" : "on rejette $H_0$", `${m} est ${d ? "en dehors de" : "dans"} l'intervalle.`], ["on ne peut pas savoir sans $\\tobs$", "L'intervalle suffit pour un test bilatéral."], ["$H_0$ est prouvée", "Un test ne prouve jamais $H_0$."]], `<p>${m} est ${d ? "en dehors de" : "dans"} l'intervalle.</p>`, () => (m < a || m > b) === d ? [] : ["position fausse"]); },
-  () => { const [c, s] = choisir([[95, 5], [99, 1], [90, 10]]); return qTexte(`Quel intervalle correspond à un test bilatéral au seuil de ${s} % ?`, `l'intervalle à ${c} %`, [95, 99, 90].filter(x => x !== c).map(x => [`l'intervalle à ${x} %`, "Niveau de confiance = 100 % moins le seuil."]).concat([[`l'intervalle à ${s} %`, "C'est le seuil, pas le niveau de confiance."]]), `<p>$100-${s}=${c}$ %.</p>`); },
-  () => { const a = alea(10, 30), b = a + 6; return qTexte(`L'intervalle à 95 % est $[${a}\\,;\\,${b}]$. Parmi ces références, laquelle conduit à rejeter $H_0$ au seuil de 5 % ?`, `${b + 1}`, [[`${a + 1}`, "Cette valeur est dans l'intervalle."], [`${a + 3}`, "C'est le centre : l'estimation elle-même."], [`${b - 1}`, "Cette valeur est dans l'intervalle."]], "<p>On rejette les valeurs situées hors de l'intervalle.</p>"); },
-  () => { const {n, r, s, se, nu, x} = tirT(), c = tq(.975, nu), g = c * se; return qIC({enonce: `$n=${n}$, $\\bar x=${p4(x)}$, $s=${s}$ et $t_{0{,}975\\,;\\,${nu}}=${n3(c)}$. Quel est l'intervalle à 95 % de $\\mu$ ?`, juste: [x - g, x + g], calcul: [x - c * Math.sqrt(s * s / n), x + c * Math.sqrt(s * s / n)], d: 2, faux: [[x - se, x + se, "Il manque le quantile."], [x - c * s, x + c * s, "Il manque $\\sqrt n$."], [x - 1.96 * se, x + 1.96 * se, "$\\sigma$ est inconnu : il faut Student."]], corr: `<p>Marge : $${n3(c)}\\times\\frac{${s}}{${r}}${eg(g, 2)}$.</p>`}); },
-  () => { const m = alea(20, 40); return qTexte(`$H_1:\\mu>${m}$, au seuil de 5 %. Peut-on lire la décision sur l'intervalle bilatéral à 95 % ?`, "non : ce test est unilatéral", [["oui, comme pour tout test", "La correspondance vaut pour un test bilatéral."], ["oui, si l'intervalle est centré", "Il est toujours centré sur $\\bar x$."], ["non : il faut l'intervalle à 99 %", "Le problème vient du sens du test."]], "<p>Il faudrait une borne de confiance d'un seul côté.</p>"); },
-  () => { const a = alea(30, 50), b = a + 5; return qTexte(`Un test bilatéral à 5 % ne rejette pas $H_0:\\mu=${a + 1}$. L'intervalle à 95 % est $[${a}\\,;\\,${b}]$. Que peut-on dire ?`, `${a + 1} est une valeur plausible parmi d'autres`, [[`la moyenne est égale à ${a + 1}`, "Les autres valeurs de l'intervalle sont aussi plausibles."], [`${a + 4} est exclue`, "Elle est aussi dans l'intervalle."], [`la moyenne ne peut pas être ${a + 1}`, "Elle est dans l'intervalle."]], "<p>L'intervalle montre pourquoi ne pas rejeter n'est pas prouver.</p>"); },
-  () => { const a = alea(10, 40), b = a + alea(4, 8); return qTexte(`L'intervalle à 99 % est $[${a}\\,;\\,${b}]$. La valeur ${b + 1} est-elle rejetée par le test bilatéral au seuil de 5 % ?`, "oui : l'intervalle à 95 % est plus étroit que celui à 99 %", [["on ne peut pas savoir : il faut l'intervalle à 95 %", `L'intervalle à 95 % est contenu dans celui à 99 % : ${b + 1} en est exclu.`], ["non : l'intervalle à 95 % est plus large que celui à 99 %", "Moins de confiance donne un intervalle plus étroit. Une valeur rejetée à 1 % est aussi rejetée à 5 %."]], "<p>Rejeter à 1 % entraîne le rejet à 5 %.</p>"); },
-  () => qTexte("Pour une proportion, pourquoi le test et l'intervalle du cours peuvent-ils parfois se contredire ?", "ils n'utilisent pas la même erreur-type", [["le test utilise la loi de Student", "Les deux utilisent la loi normale."], ["l'intervalle est toujours faux", "Il est valable sous ses conditions."], ["ils ne peuvent jamais se contredire", "Près de la limite, cela arrive."]], "<p>Le test utilise $p_0$, l'intervalle utilise $\\hat p$.</p>"),
+  () => { const [c, s] = choisir([[95, 5], [99, 1], [90, 10]]); return qTexte(`On veut trouver la décision d'un test bilatéral au seuil de ${s} %. Quel intervalle de confiance faut-il utiliser ?`, `l'intervalle à ${c} %`, [95, 99, 90].filter(x => x !== c).map(x => [`l'intervalle à ${x} %`, "Le niveau de confiance est égal à 100 % moins le seuil."]).concat([[`l'intervalle à ${s} %`, "C'est le seuil, pas le niveau de confiance."]]), `<p>Le niveau de confiance est $100-${s}=${c}$ %.</p>`); },
+  () => { const a = alea(10, 30), b = a + 6; return qTexte(`L'intervalle de confiance à 95 % est $[${a}\\,;\\,${b}]$. On fait un test bilatéral au seuil de 5 %. Avec quelle valeur de référence rejette-t-on $H_0$ ?`, `${b + 1}`, [[`${a + 1}`, "Cette valeur est dans l'intervalle, donc elle n'est pas rejetée."], [`${a + 3}`, "Cette valeur est au centre de l'intervalle, donc on ne rejette pas $H_0$."], [`${b - 1}`, "Cette valeur est dans l'intervalle, donc elle n'est pas rejetée."]], "<p>On rejette $H_0$ quand la valeur de référence est en dehors de l'intervalle.</p>"); },
+  () => { const {n, r, s, se, nu, x} = tirT(), c = tq(.975, nu), g = c * se; return qIC({enonce: `On a $n=${n}$, $\\bar x=${p4(x)}$, $s=${s}$ et $t_{0{,}975\\,;\\,${nu}}=${n3(c)}$. Quel est l'intervalle de confiance à 95 % de $\\mu$ ?`, juste: [x - g, x + g], calcul: [x - c * Math.sqrt(s * s / n), x + c * Math.sqrt(s * s / n)], d: 2, faux: [[x - se, x + se, "Vous avez oublié de multiplier l'erreur-type par la valeur de la table."], [x - c * s, x + c * s, "Vous avez oublié de diviser $s$ par $\\sqrt n$."], [x - 1.96 * se, x + 1.96 * se, "Vous avez utilisé 1,96. On ne connaît pas $\\sigma$ : il faut la valeur de la table de Student."]], corr: `<p>La marge d'erreur est $${n3(c)}\\times\\frac{${s}}{${r}}${eg(g, 2)}$.</p>`}); },
+  () => { const m = alea(20, 40); return qTexte(`On teste $H_1:\\mu>${m}$ au seuil de 5 %. On a un intervalle de confiance à 95 % avec deux bornes. Est-ce qu'il donne toujours la même décision que le test ?`, "non : ce test est unilatéral", [["oui, comme pour tous les tests", "C'est vrai seulement pour un test bilatéral."], ["oui, si $\\bar x$ est au centre de l'intervalle", "C'est toujours le cas. Le problème est le sens du test."], ["non : il faut l'intervalle à 99 %", "Le niveau de confiance n'est pas le problème. Le problème est le sens du test."]], "<p>Pour un test unilatéral, il faut utiliser un intervalle avec une borne d'un seul côté.</p>"); },
+  () => { const a = alea(30, 50), b = a + 5; return qTexte(`On fait un test bilatéral au seuil de 5 % et on ne rejette pas $H_0:\\mu=${a + 1}$. L'intervalle de confiance à 95 % est $[${a}\\,;\\,${b}]$. Que peut-on dire ?`, `${a + 1} est une valeur plausible, mais il y en a d'autres`, [[`on a prouvé que la moyenne est égale à ${a + 1}`, "Non. Les autres valeurs de l'intervalle sont aussi plausibles."], [`la moyenne ne peut pas être ${a + 4}`, "Si, c'est possible : cette valeur est aussi dans l'intervalle."], [`la moyenne ne peut pas être ${a + 1}`, "Si, c'est possible : cette valeur est dans l'intervalle."]], "<p>Toutes les valeurs de l'intervalle sont plausibles. Ne pas rejeter $H_0$ ne prouve donc pas que $H_0$ est vraie.</p>"); },
+  () => { const a = alea(10, 40), b = a + alea(4, 8); return qTexte(`L'intervalle de confiance à 99 % est $[${a}\\,;\\,${b}]$. On fait un test bilatéral de $H_0:\\mu=${b + 1}$ au seuil de 5 %. Est-ce qu'on rejette $H_0$ ?`, "oui : l'intervalle à 95 % est plus petit que l'intervalle à 99 %", [["on ne peut pas savoir : il faut l'intervalle à 95 %", `Si, on peut savoir. L'intervalle à 95 % est à l'intérieur de l'intervalle à 99 %. Donc ${b + 1} est aussi en dehors de l'intervalle à 95 %.`], ["non : l'intervalle à 95 % est plus grand que l'intervalle à 99 %", "C'est le contraire : quand le niveau de confiance est plus petit, l'intervalle est plus petit."]], "<p>Si on rejette $H_0$ au seuil de 1 %, on rejette aussi $H_0$ au seuil de 5 %.</p>"); },
+  () => qTexte("Pour une proportion, le test et l'intervalle de confiance donnent parfois deux décisions différentes. Pourquoi ?", "on ne calcule pas l'erreur-type de la même façon", [["on utilise la loi de Student pour le test", "Non. Pour une proportion, on utilise la loi normale dans les deux cas."], ["l'intervalle de confiance est toujours faux", "Non. On peut utiliser l'intervalle si les conditions sont remplies."], ["c'est une erreur de calcul : c'est impossible", "Si, c'est possible quand la valeur de référence est très proche d'une borne de l'intervalle."]], "<p>On calcule l'erreur-type avec $p_0$ dans le test et avec $\\hat p$ dans l'intervalle.</p>"),
 ]);
 demarrerS({N: 1500});
 </script>

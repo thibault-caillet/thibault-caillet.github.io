@@ -429,19 +429,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 4 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>Les pièges de la corrélation</h1>
-  <p class="chapeau">Un <span class="m">r</span> de 0,95 impressionne. Il peut pourtant venir d'un seul point, du hasard du calendrier ou d'une cause cachée. Quatre questions à se poser avant de conclure.</p>
+  <p class="chapeau">Avec <span class="m">r</span> égal à 0,95, le lien entre deux variables semble très fort. Mais cela ne prouve pas que l'une agit sur l'autre. Voici quatre questions à se poser avant de conclure.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Pompiers et dégâts</h2>
-<p>Plus il y a de pompiers sur un incendie, plus les dégâts sont élevés. La corrélation est forte.</p>
+<p>On étudie des incendies. Quand il y a beaucoup de pompiers, il y a aussi beaucoup de dégâts. La corrélation entre les deux est forte.</p>
 <div class="qcm">
   <p class="question">Faut-il envoyer moins de pompiers&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Un grand feu demande plus de pompiers et cause plus de dégâts."><span>non&nbsp;: la taille de l'incendie explique les deux</span></button>
-    <button type="button" data-v="non" data-r="Une corrélation ne dit pas qui agit sur quoi."><span>oui&nbsp;: les pompiers causent des dégâts</span></button>
-    <button type="button" data-v="non" data-r="Elle est bien réelle. C'est son interprétation qui est fausse."><span>non&nbsp;: la corrélation est fausse</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Pour un grand feu, on envoie plus de pompiers. Un grand feu fait aussi plus de dégâts."><span>non&nbsp;: c'est la taille de l'incendie qui explique les deux</span></button>
+    <button type="button" data-v="non" data-r="Une corrélation montre un lien. Elle ne dit pas quelle est la cause."><span>oui&nbsp;: ce sont les pompiers qui font les dégâts</span></button>
+    <button type="button" data-v="non" data-r="Le calcul de la corrélation est juste. C'est la conclusion «&nbsp;il faut moins de pompiers&nbsp;» qui est fausse."><span>non&nbsp;: le calcul de la corrélation est faux</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -450,7 +450,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
 <h2>Un seul point peut tout changer</h2>
-<p>Les quatre points fixes n'ont aucun lien linéaire&nbsp;: <span class="m">r=0\text{.}</span> Déplacez le cinquième point, en jaune.</p>
+<p>Quatre points ne bougent pas. Avec ces quatre points, il n'y a pas de lien linéaire&nbsp;: <span class="m">r=0\text{.}</span> Déplacez le cinquième point, en jaune, avec les curseurs. Regardez comment <span class="m">r</span> change.</p>
 <div class="scene">
 <svg class="graphe" id="g-p" role="img" aria-label="Nuage de cinq points avec un point mobile"></svg>
 <div class="mesure" id="m-p" aria-live="polite"></div>
@@ -458,20 +458,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="curseur"><label for="r-py">Ordonnée</label><input id="r-py" type="range" min="1" max="15" step="0.5" value="13"><b id="v-r-py"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Que faire devant un point très éloigné&nbsp;?</p>
+  <p class="question">Un point est très loin des autres. Que faut-il faire&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Puis on dit clairement ce que l'on a fait."><span>tracer le nuage, vérifier ce point, et calculer <span class="m">r</span> avec et sans lui</span></button>
-    <button type="button" data-v="non" data-r="C'est peut-être une vraie donnée importante."><span>le supprimer toujours</span></button>
-    <button type="button" data-v="non" data-r="Le résultat dépendrait d'un seul point."><span>ne rien dire si <span class="m">r</span> est bon</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Ensuite, on explique clairement ce qu'on a fait."><span>tracer le nuage, vérifier ce point, et calculer <span class="m">r</span> avec et sans ce point</span></button>
+    <button type="button" data-v="non" data-r="Ce point est peut-être une vraie donnée, et elle est peut-être importante."><span>toujours supprimer ce point</span></button>
+    <button type="button" data-v="non" data-r="Il faut le dire&nbsp;: la valeur de $r$ vient peut-être de ce seul point."><span>ne rien dire si <span class="m">r</span> est proche de 1</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p>Une corrélation peut avoir quatre autres explications&nbsp;:</p>
-<p>une <strong>cause commune</strong> agit sur les deux&nbsp;;</p>
+<p>Quand <span class="m">X</span> et <span class="m">Y</span> sont corrélés, <span class="m">X</span> n'est pas toujours la cause de <span class="m">Y\text{.}</span> Il y a quatre autres explications possibles&nbsp;:</p>
+<p>une <strong>cause commune</strong> agit sur les deux (la taille du feu agit sur le nombre de pompiers et sur les dégâts)&nbsp;;</p>
 <p>les deux séries <strong>augmentent avec le temps</strong>&nbsp;;</p>
 <p>la cause est <strong>à l'envers</strong>&nbsp;: c'est <span class="m">Y</span> qui agit sur <span class="m">X</span>&nbsp;;</p>
-<p>un <strong>point isolé</strong> crée la corrélation.</p>
+<p>un <strong>point isolé</strong>, très loin des autres, crée la corrélation.</p>
 </div>
 </section>
 
@@ -480,60 +480,60 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>Quatre questions avant de conclure</h2>
 <div class="encadre">
 <ol>
-<li>Le nuage a-t-il un point isolé ou une forme de courbe&nbsp;?</li>
-<li>Une troisième variable peut-elle agir sur les deux&nbsp;? Le temps&nbsp;? La taille&nbsp;? La météo&nbsp;?</li>
-<li>Le lien pourrait-il fonctionner dans l'autre sens&nbsp;?</li>
-<li>Est-ce que j'utilise la droite dans la zone des données&nbsp;?</li>
+<li>Dans le nuage, y a-t-il un point très loin des autres&nbsp;? Les points forment-ils une courbe&nbsp;?</li>
+<li>Une autre variable agit-elle sur les deux&nbsp;? Par exemple le temps qui passe, la taille ou la météo.</li>
+<li>La cause est-elle à l'envers&nbsp;? C'est peut-être <span class="m">Y</span> qui agit sur <span class="m">X\text{.}</span></li>
+<li>Est-ce que j'utilise la droite pour une valeur de <span class="m">x</span> proche des données&nbsp;?</li>
 </ol>
 </div>
 <h3>Exemple 1 · Une corrélation à expliquer (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Dans un groupe de magasins, le nombre de caméras de surveillance et le nombre de vols sont corrélés&nbsp;: <span class="m">r=0{,}88\text{.}</span></p>
+<p>Un groupe a plusieurs magasins. Les magasins qui ont beaucoup de caméras de surveillance ont aussi beaucoup de vols. On trouve <span class="m">r=0{,}88\text{.}</span></p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Les caméras provoquent-elles des vols&nbsp;?</p>
+  <p class="question">Est-ce que les caméras provoquent des vols&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Une corrélation ne donne pas la cause."><span>rien ne le montre</span></button>
-    <button type="button" data-v="non" data-r="$r$ mesure un alignement, pas une cause."><span>oui, <span class="m">r</span> est proche de 1</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Une corrélation montre un lien, pas une cause."><span>on ne peut pas le dire avec ces données</span></button>
+    <button type="button" data-v="non" data-r="$r$ dit si les points sont presque alignés. Il ne donne pas la cause."><span>oui, car <span class="m">r</span> est proche de 1</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quelle explication est la plus plausible&nbsp;?</p>
+  <p class="question">Quelle est la meilleure explication&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: la cause est à l'envers."><span>on installe plus de caméras là où il y a beaucoup de vols</span></button>
-    <button type="button" data-v="non" data-r="Rien ne l'indique dans l'énoncé."><span>un magasin isolé crée la corrélation</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: la cause est à l'envers. Ce sont les vols qui font installer des caméras."><span>on installe plus de caméras là où il y a beaucoup de vols</span></button>
+    <button type="button" data-v="non" data-r="L'énoncé ne parle pas d'un magasin très différent des autres."><span>un seul magasin, très différent des autres, crée la corrélation</span></button>
     <button type="button" data-v="non" data-r="On compare des magasins, pas des années."><span>les deux augmentent avec le temps</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Pour savoir si les caméras sont utiles, on peut en installer dans des magasins tirés au sort, puis comparer avec les autres.</p>
+<p>Comment savoir si les caméras sont utiles&nbsp;? On tire au sort quelques magasins et on y installe des caméras. Ensuite, on compare les vols dans ces magasins et dans les autres.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Trop loin des données (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Le prix d'une voiture, en milliers d'euros, est estimé par <span class="m">y=-1{,}8x+19{,}2\text{.}</span> Les données vont de 1 à 7 ans.</p>
-<div class="saisie" data-reponse="-2.4" data-ok="Exact. Un prix négatif&nbsp;: c'est absurde." data-non="Remplacez $x$ par 12." data-aide="$-1{,}8\times12+19{,}2\text{.}$">
-  <p class="question">Que donne la droite pour une voiture de 12 ans&nbsp;?</p>
+<p>On estime le prix <span class="m">y</span> d'une voiture, en milliers d'euros, avec la droite <span class="m">y=-1{,}8x+19{,}2\text{,}</span> où <span class="m">x</span> est l'âge de la voiture. Cette droite a été calculée avec des voitures de 1 à 7 ans.</p>
+<div class="saisie" data-reponse="-2.4" data-ok="Exact. On trouve un prix négatif&nbsp;: c'est impossible." data-non="Remplacez $x$ par 12." data-aide="$-1{,}8\times12+19{,}2\text{.}$">
+  <p class="question">Quel prix trouve-t-on avec la droite pour une voiture de 12 ans&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que faut-il en conclure&nbsp;?</p>
+  <p class="question">Ce prix est négatif. Que peut-on conclure&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. On a observé des voitures de 1 à 7 ans seulement."><span>la droite n'est pas utilisable à 12 ans</span></button>
-    <button type="button" data-v="non" data-r="5 ans est dans la zone des données."><span>la droite est fausse aussi à 5 ans</span></button>
-    <button type="button" data-v="non" data-r="C'est une limite du modèle, pas une réalité."><span>la voiture coûte de l'argent à son propriétaire</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Les données sont des voitures de 1 à 7 ans. Une voiture de 12 ans est trop loin de ces données."><span>on ne peut pas utiliser la droite pour 12 ans</span></button>
+    <button type="button" data-v="non" data-r="Les données vont de 1 à 7 ans. À 5 ans, on peut donc utiliser la droite."><span>la droite est fausse aussi à 5 ans</span></button>
+    <button type="button" data-v="non" data-r="Un prix de vente n'est jamais négatif. C'est la droite qui ne marche plus pour 12 ans."><span>il faut payer pour vendre sa voiture</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -548,24 +548,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Les clients avec carte dépensent plus que les autres</div>
-  <button type="button" class="ligne" data-r="Juste.">Carte et dépense sont liées</button>
-  <button type="button" class="ligne" data-faux="Les bons clients prennent peut-être plus souvent la carte. La cause est peut-être à l'envers.">La carte fait donc dépenser davantage</button>
-  <button type="button" class="ligne" data-r="Juste.">Un tirage au sort permettrait de trancher</button>
+  <div class="titre">Copie A · Les clients qui ont une carte de fidélité dépensent plus que les autres</div>
+  <button type="button" class="ligne" data-r="Juste.">Il y a un lien entre la carte et les dépenses</button>
+  <button type="button" class="ligne" data-faux="On ne peut pas le dire. La cause est peut-être à l'envers&nbsp;: les clients qui dépensent beaucoup prennent plus souvent la carte.">Les clients dépensent donc plus à cause de la carte</button>
+  <button type="button" class="ligne" data-r="Juste.">Pour savoir, on peut donner la carte à des clients tirés au sort, puis comparer</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · En dix ans, deux séries augmentent, <span class="m">r=0{,}96</span></div>
-  <button type="button" class="ligne" data-r="Juste.">Toutes les deux ont une tendance croissante</button>
-  <button type="button" class="ligne" data-faux="Deux séries qui montent sont toujours corrélées, même sans aucun lien.">L'une fait forcément augmenter l'autre</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: cela retire la tendance.">On peut comparer leurs variations d'une année à l'autre</button>
+  <div class="titre">Copie B · Deux séries augmentent pendant dix ans et <span class="m">r=0{,}96</span></div>
+  <button type="button" class="ligne" data-r="Juste.">Les deux séries ont une tendance croissante</button>
+  <button type="button" class="ligne" data-faux="Quand deux séries augmentent avec le temps, $r$ est presque toujours proche de 1, même si elles n'ont aucun lien.">L'une fait forcément augmenter l'autre</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: ainsi, on enlève l'effet de la tendance.">On peut comparer leurs variations d'une année à l'autre</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Publicité observée de 2 à 10 milliers d'euros, bon ajustement</div>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: 7 est dans la zone des données.">On peut estimer les ventes pour 7</button>
-  <button type="button" class="ligne" data-faux="50 est très loin des données. Rien ne dit que la droite continue.">On peut aussi les estimer pour 50</button>
-  <button type="button" class="ligne" data-r="Juste.">La droite résume bien les données observées</button>
+  <div class="titre">Copie C · On estime les ventes avec le budget de publicité. Les données vont de 2 à 10 milliers d'euros de publicité et les points sont presque alignés.</div>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: 7 est entre 2 et 10.">On peut estimer les ventes pour 7 milliers d'euros de publicité</button>
+  <button type="button" class="ligne" data-faux="50 est très loin des données. On ne sait pas si les ventes suivent encore la droite.">On peut aussi estimer les ventes pour 50 milliers d'euros de publicité</button>
+  <button type="button" class="ligne" data-r="Juste.">La droite résume bien les données</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -574,7 +574,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="5">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une corrélation, une conclusion trop rapide. Trouvez la meilleure explication.</p>
+<p>Un collègue voit une corrélation et il conclut trop vite. Trouvez la meilleure explication.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -584,10 +584,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="memo">
 <ol>
 <li>Corrélation ne veut pas dire cause.</li>
-<li>Chercher une cause commune, un effet du temps, une cause à l'envers.</li>
-<li>Tracer le nuage&nbsp;: un seul point peut créer une corrélation.</li>
-<li>Ne pas utiliser la droite loin des données.</li>
-<li>Pour prouver une cause&nbsp;: un essai avec tirage au sort.</li>
+<li>Il faut chercher d'autres explications&nbsp;: une cause commune, le temps qui passe, une cause à l'envers.</li>
+<li>Il faut tracer le nuage de points, car un seul point peut créer une corrélation.</li>
+<li>Il ne faut pas utiliser la droite loin des données.</li>
+<li>Pour prouver une cause, il faut faire un essai avec un tirage au sort.</li>
 </ol>
 </div>
 <div class="suite">
@@ -728,7 +728,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -797,7 +797,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -882,7 +882,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1035,7 +1035,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1080,12 +1080,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1454,9 +1454,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1587,10 +1587,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2027,8 +2027,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2147,40 +2147,40 @@ const donnees = S => `On relève ${S.T.x} $x$ (${S.T.ux}) et ${S.T.y} $y$${S.T.u
 /* ================= Situations ================= */
 const EXPL = {commune: "une cause commune agit sur les deux", temps: "les deux séries augmentent avec le temps", inverse: "la cause est à l'envers", point: "un seul point très éloigné crée la corrélation"};
 const AUTRES = {commune: ["inverse", "point"], temps: ["inverse", "point"], inverse: ["point", "temps"], point: ["temps", "inverse"]};
-const RAIS = {commune: "Aucune troisième variable n'est suggérée ici.", temps: "On ne compare pas des années.", inverse: "L'autre sens n'est pas plus plausible.", point: "Aucun point isolé n'est signalé."};
+const RAIS = {commune: "L'énoncé ne fait pas penser à une cause commune.", temps: "Ici, on ne regarde pas des données année après année.", inverse: "Dans l'autre sens, l'explication n'est pas meilleure.", point: "L'énoncé ne parle pas d'un point très éloigné des autres."};
 const SITU = [
-  ["commune", "Dans les villes, le nombre d'écoles et le nombre de restaurants sont corrélés.", "ouvrir des écoles fait ouvrir des restaurants", "Une grande ville a plus d'écoles et plus de restaurants.", 1],
-  ["commune", "Dans une entreprise, la surface du bureau et le salaire sont corrélés.", "agrandir un bureau augmente le salaire", "Le niveau de responsabilité agit sur les deux.", 1],
-  ["commune", "Mois par mois, les ventes de bonnets et les arrêts maladie sont corrélés.", "les bonnets rendent malade", "Le froid agit sur les deux.", 1],
-  ["temps", "En quinze ans, le nombre de vélos électriques et le prix du café ont augmenté tous les deux.", "les vélos électriques font monter le prix du café", "Deux séries croissantes sont toujours corrélées.", 1],
-  ["temps", "En seize ans, le nombre de sites marchands et le salaire minimum ont augmenté tous les deux.", "les sites marchands font monter le salaire minimum", "Il vaut mieux comparer les variations d'une année à l'autre.", 1],
+  ["commune", "Les villes qui ont beaucoup d'écoles ont aussi beaucoup de restaurants.", "ouvrir des écoles fait ouvrir des restaurants", "Une grande ville a plus d'écoles et plus de restaurants.", 1],
+  ["commune", "Dans une entreprise, les salariés qui ont un grand bureau ont aussi un gros salaire.", "agrandir un bureau augmente le salaire", "Les chefs ont souvent un plus grand bureau et un plus gros salaire : c'est le poste qui agit sur les deux.", 1],
+  ["commune", "Les mois où on vend beaucoup de bonnets, il y a aussi beaucoup d'arrêts maladie.", "les bonnets rendent malade", "Quand il fait froid, on achète plus de bonnets et on est plus souvent malade.", 1],
+  ["temps", "En quinze ans, le nombre de vélos électriques et le prix du café ont augmenté tous les deux.", "les vélos électriques font monter le prix du café", "Quand deux séries augmentent avec le temps, elles sont presque toujours corrélées.", 1],
+  ["temps", "En seize ans, le nombre de sites de vente en ligne et le salaire minimum ont augmenté tous les deux.", "les sites de vente en ligne font monter le salaire minimum", "Les deux augmentent avec le temps. Il vaut mieux comparer leurs variations d'une année à l'autre.", 1],
   ["inverse", "Les ateliers qui ont le plus de contrôleurs qualité ont aussi le plus de défauts.", "les contrôleurs créent des défauts", "On embauche des contrôleurs là où il y a des défauts.", 1],
-  ["inverse", "Les clients qui appellent le plus l'assistance ont le plus de pannes.", "appeler l'assistance provoque des pannes", "Ce sont les pannes qui font appeler.", 1],
-  ["inverse", "Plus un étudiant suit d'heures de soutien, plus ses notes de départ sont basses.", "le soutien fait baisser les notes", "On propose le soutien à ceux qui ont des notes basses.", -1],
-  ["point", "Sur six agences, la surface et le bénéfice sont corrélés. Sans la plus grande, $r$ vaut 0,1.", "il suffit d'agrandir une agence pour gagner plus", "Pour les cinq autres agences, il n'y a presque pas de lien.", 1],
-  ["point", "Sur huit salariés, l'ancienneté et la prime sont corrélées. Sans le plus ancien, $r$ vaut 0,2.", "chaque année d'ancienneté augmente la prime", "Le résultat dépend d'une seule personne.", 1]];
+  ["inverse", "Les clients qui appellent le plus souvent l'assistance sont ceux qui ont le plus de pannes.", "appeler l'assistance provoque des pannes", "C'est parce qu'ils ont des pannes que les clients appellent.", 1],
+  ["inverse", "Les étudiants qui suivent le plus d'heures de soutien sont ceux qui ont les notes les plus basses.", "le soutien fait baisser les notes", "On propose des heures de soutien aux étudiants qui ont déjà des notes basses.", -1],
+  ["point", "Une entreprise a six agences. Les plus grandes agences semblent faire plus de bénéfice. Mais si on enlève la plus grande agence, $r$ vaut seulement 0,1.", "il suffit d'agrandir une agence pour gagner plus", "Pour les cinq autres agences, il n'y a presque pas de lien.", 1],
+  ["point", "On étudie huit salariés. Les plus anciens semblent avoir une plus grosse prime. Mais si on enlève le salarié le plus ancien, $r$ vaut seulement 0,2.", "chaque année d'ancienneté augmente la prime", "La corrélation vient d'une seule personne.", 1]];
 const tirSit = () => { const [k, t, c, e, s] = choisir(SITU), r = s * choisir([.85, .9, .92, .95]); return {k, t, c, e, r}; };
 
 /* ================= Générateur ================= */
 function tirerPi() {
   const {k, t, c, e, r} = tirSit(), v = r * r, sens = r > 0 ? "croissant" : "décroissant";
   return {consigne: `${t} Avec toutes les données, $r=${p4(r)}$. Un collègue conclut : « ${c} ».`, empile: true, depart: `r=${p4(r)}`, brut: {val: v, calc: Math.exp(2 * Math.log(Math.abs(r))), texte: true, k},
-    etapes: [pas("comment qualifier ce lien ?", [`fort et ${sens}`, "Oui."], "Le signe donne le sens, la distance à 0 donne la force.", [[`faible et ${sens}`, `${fr(Math.abs(r))} est proche de 1.`], [`fort et ${r > 0 ? "décroissant" : "croissant"}`, "Regardez le signe de $r$."]], `\\text{Lien fort et ${sens}}`, "\\text{Force et sens}"),
-      pas("quelle part de la variance la droite explique-t-elle ?", [`$r^2${eg(v, 3)}$, soit environ ${pc(v)}`, "Oui."], "C'est $R^2=r^2$.", [[`${pc(Math.abs(r))}`, "Il faut élever $r$ au carré."], [`${pc(1 - v)}`, "C'est la part non expliquée."]], `R^2${eg(v, 3)}`, "\\text{Part expliquée}"),
-      pas(`cela prouve-t-il ${/^[aeiouyéèêh]/i.test(c) ? "qu'" : "que "}${c} ?`, ["non : une corrélation ne montre pas la cause", "Oui."], "Que mesure exactement $r$ ?", [["oui : le lien est fort", "Un lien fort n'est pas une cause."], ["non : la corrélation est trop faible", "Elle est forte. Le problème est ailleurs."]], "\\text{Corrélation}\\neq\\text{cause}", "\\text{Conclusion}")],
-    final: {question: "Quelle explication est la plus plausible ?", options: [{choix: EXPL[k], v: "ok", r: "Oui."}, ...AUTRES[k].map(a => ({choix: EXPL[a], v: "non", r: RAIS[a]}))]}, verif: e};
+    etapes: [pas("comment est ce lien ?", [`fort et ${sens}`, "Oui."], "Si $r$ est positif, le lien est croissant. Si $r$ est négatif, il est décroissant. Plus $r$ est loin de 0, plus le lien est fort.", [[`faible et ${sens}`, `Regardez le nombre sans son signe : ${fr(Math.abs(r))} est proche de 1, donc le lien est fort.`], [`fort et ${r > 0 ? "décroissant" : "croissant"}`, "Regardez le signe de $r$."]], `\\text{Lien fort et ${sens}}`, "\\text{Force et sens}"),
+      pas("quelle part de la variance la droite explique-t-elle ?", [`$r^2${eg(v, 3)}$, soit environ ${pc(v)}`, "Oui."], "Calculez $R^2=r^2$.", [[`${pc(Math.abs(r))}`, "Il faut mettre $r$ au carré."], [`${pc(1 - v)}`, "C'est la part de la variance qui n'est pas expliquée par la droite."]], `R^2${eg(v, 3)}`, "\\text{Part expliquée}"),
+      pas(`cela prouve-t-il ${/^[aeiouyéèêh]/i.test(c) ? "qu'" : "que "}${c} ?`, ["non : une corrélation ne montre pas la cause", "Oui."], "$r$ montre-t-il un lien ou une cause ?", [["oui : le lien est fort", "Même quand le lien est fort, on ne connaît pas la cause."], ["non : la corrélation est trop faible", "La corrélation est forte. Mais une corrélation, même forte, ne montre pas la cause."]], "\\text{Corrélation}\\neq\\text{cause}", "\\text{Conclusion}")],
+    final: {question: "Quelle est la meilleure explication ?", options: [{choix: EXPL[k], v: "ok", r: "Oui."}, ...AUTRES[k].map(a => ({choix: EXPL[a], v: "non", r: RAIS[a]}))]}, verif: e};
 }
 guide(tirerPi, "l'exercice 5 de la feuille 5");
 
 /* ================= QCM final ================= */
-const qSitu = kk => () => { let S; do S = tirSit(); while (!kk.includes(S.k)); return qTexte(`${S.t} Quelle explication est la plus plausible ?`, EXPL[S.k], AUTRES[S.k].map(a => [EXPL[a], RAIS[a]]), `<p>${S.e}</p>`); };
+const qSitu = kk => () => { let S; do S = tirSit(); while (!kk.includes(S.k)); return qTexte(`${S.t} Quelle est la meilleure explication ?`, EXPL[S.k], AUTRES[S.k].map(a => [EXPL[a], RAIS[a]]), `<p>${S.e}</p>`); };
 qcmP([
   qSitu(["commune"]), qSitu(["temps", "inverse"]), qSitu(["point"]),
-  () => { const a = alea(2, 5), b = alea(10, 30), M = choisir([10, 12, 15]), x = M * choisir([4, 5, 8]); return qTexte(`Les données vont de $x=2$ à $x=${M}$. La droite est $y=${a}x+${b}$. Que penser de l'estimation pour $x=${x}$ ?`, `elle n'est pas fiable : ${x} est trop loin des données`, [[`elle est fiable : il suffit de calculer ${a * x + b}`, "Le calcul est possible, mais rien ne garantit que la droite continue."], ["elle est fiable si $r$ est proche de 1", "$r$ décrit les données observées, pas la suite."], ["elle est impossible à calculer", "Le calcul est possible. C'est son sens qui pose problème."]], "<p>On n'utilise la droite que dans la zone des données, ou tout près.</p>"); },
-  () => { const b = choisir([18, 24]), a = choisir([-2, -3]), x = choisir([14, 15]); return qTexte(`Un prix, en milliers d'euros, est estimé par $y=${a}x+${b}$, avec des âges de 1 à 6 ans. Pour ${x} ans, on trouve $${a * x + b}$. Que faut-il en conclure ?`, "le modèle ne s'applique plus à cet âge", [["le calcul est faux", `$${a}\\times${x}+${b}=${a * x + b}$ : le calcul est juste.`], ["le prix est vraiment négatif", "Un prix de vente n'est pas négatif."], ["la droite est mauvaise pour tous les âges", "Elle peut être bonne de 1 à 6 ans."]], `<p>${x} ans est loin des données observées.</p>`, () => a * x + b < 0 ? [] : ["prix positif"]); },
-  () => qTexte("Comment montrer qu'une formation <strong>cause</strong> une hausse des ventes ?", "former des vendeurs tirés au sort, puis comparer avec les autres", [["former les volontaires, puis comparer avec les autres", "Les volontaires sont peut-être déjà plus motivés."], ["calculer $r$ avec plus de décimales", "La précision de $r$ ne dit rien sur la cause."], ["comparer les ventes de l'entreprise avant et après", "D'autres choses ont pu changer en même temps."]], "<p>Le tirage au sort rend les deux groupes comparables.</p>"),
-  () => { const r = choisir([.93, .95, .97]), s = choisir([.1, .15, .2]); return qTexte(`Avec tous les points, $r=${p4(r)}$. Sans l'un d'eux, $r=${p4(s)}$. Que faut-il faire ?`, "signaler que la corrélation dépend d'un seul point", [["annoncer un lien fort", "Il disparaît quand on retire un point."], ["supprimer ce point sans le dire", "On doit toujours dire ce que l'on retire."], ["faire la moyenne des deux valeurs", "Cette moyenne n'a pas de sens."]], "<p>On donne les deux résultats et on vérifie ce point.</p>"); },
-  () => qTexte("Deux séries annuelles augmentent régulièrement pendant quinze ans. Comment savoir si elles sont vraiment liées ?", "comparer leurs variations d'une année à l'autre", [["calculer $r$ sur les valeurs annuelles", "Deux séries croissantes ont presque toujours un $r$ élevé."], ["regarder si elles augmentent en même temps", "C'est déjà le cas, sans que cela prouve un lien."], ["prendre plus d'années", "La tendance commune resterait."]], "<p>Les variations ne contiennent plus la tendance.</p>"),
+  () => { const a = alea(2, 5), b = alea(10, 30), M = choisir([10, 12, 15]), x = M * choisir([4, 5, 8]); return qTexte(`On a calculé la droite $y=${a}x+${b}$ avec des données qui vont de $x=2$ à $x=${M}$. On veut faire une estimation pour $x=${x}$. Cette estimation est-elle fiable ?`, `non, ${x} est trop loin des données`, [[`oui, il suffit de calculer et on trouve ${a * x + b}`, "On peut faire le calcul. Mais on ne sait pas si les points suivent encore la droite si loin."], ["oui, si $r$ est proche de 1", "$r$ parle seulement des données qu'on a. Il ne dit rien pour des valeurs plus grandes."], ["non, on ne peut pas faire le calcul", "On peut faire le calcul. Mais le résultat n'est pas fiable."]], "<p>On utilise la droite seulement pour des valeurs de $x$ proches des données.</p>"); },
+  () => { const b = choisir([18, 24]), a = choisir([-2, -3]), x = choisir([14, 15]); return qTexte(`On estime le prix d'une machine, en milliers d'euros, avec la droite $y=${a}x+${b}$, où $x$ est son âge. Les données sont des machines de 1 à 6 ans. Pour ${x} ans, on trouve $${a * x + b}$. Que peut-on conclure ?`, "on ne peut pas utiliser la droite pour cet âge", [["le calcul est faux", `$${a}\\times${x}+${b}=${a * x + b}$ : le calcul est juste.`], ["le prix est vraiment négatif", "Un prix de vente n'est jamais négatif."], ["la droite est mauvaise pour tous les âges", "La droite est peut-être bonne de 1 à 6 ans."]], `<p>${x} ans est trop loin des données, qui vont de 1 à 6 ans.</p>`, () => a * x + b < 0 ? [] : ["prix positif"]); },
+  () => qTexte("Une entreprise forme des vendeurs. Comment montrer que la formation est la <strong>cause</strong> d'une hausse des ventes ?", "former des vendeurs tirés au sort, puis comparer avec les autres", [["former des vendeurs volontaires, puis comparer avec les autres", "Les volontaires sont peut-être plus motivés. Ils vendent peut-être déjà plus que les autres."], ["calculer $r$ avec plus de décimales", "Même très précis, $r$ ne montre pas la cause."], ["comparer les ventes de l'entreprise avant et après", "D'autres choses ont pu changer en même temps."]], "<p>Avec le tirage au sort, les deux groupes se ressemblent au départ. On peut donc les comparer.</p>"),
+  () => { const r = choisir([.93, .95, .97]), s = choisir([.1, .15, .2]); return qTexte(`Avec tous les points, $r=${p4(r)}$. Si on enlève un seul point, $r=${p4(s)}$. Que faut-il faire ?`, "dire que la corrélation vient d'un seul point", [["dire que le lien est fort", "Sans ce point, le lien n'est plus fort."], ["supprimer ce point sans le dire", "Quand on enlève une donnée, il faut toujours le dire."], ["faire la moyenne des deux valeurs", "Cette moyenne n'a pas de sens."]], "<p>On donne les deux résultats et on vérifie ce point.</p>"); },
+  () => qTexte("On suit deux séries pendant quinze ans. Les deux augmentent chaque année. Comment savoir si elles sont vraiment liées ?", "comparer leurs variations d'une année à l'autre", [["calculer $r$ avec les valeurs de chaque année", "Quand deux séries augmentent, $r$ est presque toujours proche de 1, même sans vrai lien."], ["regarder si elles augmentent en même temps", "On sait déjà qu'elles augmentent en même temps. Cela ne prouve pas qu'elles sont liées."], ["prendre plus d'années", "Avec plus d'années, les deux séries augmentent encore. Le problème reste le même."]], "<p>Avec les variations d'une année à l'autre, on enlève l'effet de la tendance.</p>"),
 ]);
 demarrerS({N: 1200, controle: (e, b) => EXPL[b.k] === e.final.options.find(o => o.v === "ok").choix ? [] : ["explication fausse"]});
 </script>

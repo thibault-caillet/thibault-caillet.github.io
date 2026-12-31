@@ -441,7 +441,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 4 · Notion 3 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Produits et quotients</h1>
-  <p class="chapeau">Une recette est un prix multiplié par une quantité. Quand le prix change, les deux facteurs bougent en même temps. La dérivée d'un produit doit en tenir compte.</p>
+  <p class="chapeau">La recette est le prix multiplié par la quantité vendue. Quand le prix change, la quantité vendue change aussi. Pour dériver un produit, il faut donc tenir compte des deux changements.</p>
 </div>
 
 <section class="bloc" id="situation">
@@ -451,9 +451,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="qcm">
   <p class="question">La dérivée d'un produit est-elle le produit des dérivées&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Un seul contre-exemple suffit. Il faut une autre formule."><span>non&nbsp;: on trouverait <span class="m">1\times1=1</span> au lieu de <span class="m">2x</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. Cet exemple suffit pour voir que cette règle est fausse. Il faut une autre formule."><span>non&nbsp;: on trouverait <span class="m">1\times1=1</span> au lieu de <span class="m">2x</span></span></button>
     <button type="button" data-v="non" data-r="Testez avec $x\times x$&nbsp;: on trouverait 1."><span>oui, comme pour la somme</span></button>
-    <button type="button" data-v="non" data-r="Justement, $x\times x$ est une puissance et la règle échoue."><span>oui, mais seulement pour les puissances</span></button>
+    <button type="button" data-v="non" data-r="$x\times x$ est une puissance, et pourtant la règle ne marche pas."><span>oui, mais seulement pour les puissances</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -462,17 +462,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
 <h2>Un rectangle qui grandit</h2>
-<p>Un rectangle a pour côtés <span class="m">u</span> et <span class="m">v\text{.}</span> Son aire est le produit <span class="m">uv\text{.}</span> Agrandissez un peu les deux côtés&nbsp;: l'aire gagne deux bandes et un petit coin.</p>
+<p>Un rectangle a pour côtés <span class="m">u</span> et <span class="m">v\text{.}</span> Son aire est le produit <span class="m">uv\text{.}</span> Agrandissez un peu les deux côtés&nbsp;: deux bandes et un petit coin s'ajoutent à l'aire.</p>
 <div class="scene">
 <svg class="graphe" id="g-rec" role="img" aria-label="Rectangle qui grandit"></svg>
 <div class="mesure" id="m-rec" aria-live="polite"></div>
 <div class="curseur"><label for="r-dx">Augmentation</label><input id="r-dx" type="range" min="0" max="20" step="1" value="12"><b id="v-r-dx"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Quand l'augmentation devient très petite, que peut-on négliger&nbsp;?</p>
+  <p class="question">Quand on agrandit très peu les côtés, quelle partie peut-on négliger (compter comme zéro)&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: il est le produit de deux quantités minuscules. Restent les deux bandes&nbsp;: $u'v$ et $uv'\text{.}$"><span>le petit coin</span></button>
-    <button type="button" data-v="non" data-r="Ce sont elles qui forment la dérivée."><span>les deux bandes</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: son aire est le produit de deux nombres minuscules. Il reste les deux bandes&nbsp;: $u'v$ et $uv'\text{.}$"><span>le petit coin</span></button>
+    <button type="button" data-v="non" data-r="Ce sont les deux bandes qui donnent la dérivée."><span>les deux bandes</span></button>
     <button type="button" data-v="non" data-r="Avec 1&nbsp;%, le coin vaut 0,01&nbsp;% de l'aire."><span>rien, tout compte</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
@@ -492,7 +492,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <li>Quelle est la dernière opération&nbsp;: un produit ou un quotient&nbsp;?</li>
 <li>Écrire <span class="m">u\text{,}</span> <span class="m">v\text{,}</span> puis <span class="m">u'</span> et <span class="m">v'</span> à part.</li>
 <li>Remplacer dans la formule, avec des parenthèses.</li>
-<li>Simplifier. Factoriser si l'on cherche un signe. Ne pas développer <span class="m">v^2\text{.}</span></li>
+<li>Simplifier. Factoriser si on a besoin du signe. Ne pas développer <span class="m">v^2\text{.}</span></li>
 </ol>
 </div>
 <h3>Exemple 1 · Un produit (guidé)</h3>
@@ -608,13 +608,13 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <li><span class="m">\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}</span>&nbsp;: l'ordre compte.</li>
 <li>Écrire <span class="m">u\text{,}</span> <span class="m">v\text{,}</span> <span class="m">u'\text{,}</span> <span class="m">v'</span> avant de remplacer.</li>
 <li>Factoriser l'exponentielle, garder <span class="m">v^2</span> sans le développer.</li>
-<li>Contrôle rapide&nbsp;: comparer avec la calculatrice en un point.</li>
+<li>Pour vérifier&nbsp;: choisir une valeur de <span class="m">x</span> et comparer avec la calculatrice.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 4</b>Exercices 5, 6 et 7.</div>
   <div class="carte"><b>Dans le cours</b>Partie V.2.1.</div>
-  <div class="carte"><b>Notion suivante</b>Dériver une fonction de fonction&nbsp;: la règle de la chaîne.</div>
+  <div class="carte"><b>Notion suivante</b>Dériver une fonction qui en contient une autre&nbsp;: la règle de la chaîne.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques pour la gestion · Thibault Caillet</p>
 </section>
@@ -749,7 +749,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -818,7 +818,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -903,7 +903,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1056,7 +1056,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1101,12 +1101,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1475,9 +1475,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1608,10 +1608,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2048,8 +2048,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2227,7 +2227,7 @@ curseursS(["r-dx"], h => {
 const ent = (a, b) => `(${aff(a, b)})`;
 const FAM = {
   pe() { const a = nonNul(1, 5), b = nonNul(-6, 7), u = aff(a, b); return {t: "p", f: `(${u})e^{x}`, u, v: "e^{x}", du: nt(a), dv: "e^{x}", l: `${nt(a)}\\times e^{x}+(${u})\\times e^{x}`, g: a + b === 0 ? `${cf(a)}xe^{x}` : `(${aff(a, a + b)})e^{x}`, faux: [[`${cf(a)}e^{x}`, "C'est le produit des dérivées."], [`(${aff(a, b - a)})e^{x}`, "Les deux termes s'ajoutent : $u'v+uv'$."], [`(${aff(a, a + b)})e^{2x}`, "$e^x$ se met en facteur une seule fois."]], fin: "factoriser par $e^x$"}; },
-  pp() { const a = alea(2, 4), b = nonNul(-5, 6), c = nonNul(-5, 6), u = aff(a, b), v = `x^2${sg(c)}`; return {t: "p", f: `(${u})(${v})`, u, v, du: nt(a), dv: "2x", l: `${a}(${v})+(${u})\\times2x`, g: poly([3 * a, 2 * b, a * c]), faux: [[`${2 * a}x`, "C'est le produit des dérivées."], [poly([-a, -2 * b, a * c]), "Les deux termes s'ajoutent."], [poly([3 * a, 2 * b, a * c + b]), "Reprenez le développement."]], fin: "développer et réduire"}; },
+  pp() { const a = alea(2, 4), b = nonNul(-5, 6), c = nonNul(-5, 6), u = aff(a, b), v = `x^2${sg(c)}`; return {t: "p", f: `(${u})(${v})`, u, v, du: nt(a), dv: "2x", l: `${a}(${v})+(${u})\\times2x`, g: poly([3 * a, 2 * b, a * c]), faux: [[`${2 * a}x`, "C'est le produit des dérivées."], [poly([-a, -2 * b, a * c]), "Les deux termes s'ajoutent."], [poly([3 * a, 2 * b, a * c + b]), "Il y a une erreur : développez de nouveau."]], fin: "développer et réduire"}; },
   pl() { const a = alea(2, 6), n = alea(2, 3), f = `${a}x^${n}\\ln(x)`; return {t: "p", f, u: `${a}x^${n}`, v: "\\ln(x)", du: poly([a * n, ...Array(n - 1).fill(0)]), dv: "\\frac{1}{x}", l: `${poly([a * n, ...Array(n - 1).fill(0)])}\\ln(x)+${a}x^${n}\\times\\frac{1}{x}`, g: `${a}x${n > 2 ? "^2" : ""}(${n}\\ln(x)+1)`, faux: [[`${a * n}x${n > 2 ? "" : "^0"}`.replace("x^0", ""), "C'est le produit des dérivées."], [`${a}x${n > 2 ? "^2" : ""}(${n}\\ln(x)-1)`, "Les deux termes s'ajoutent."], [`${a * n}x${n > 2 ? "^2" : ""}\\ln(x)`, "Il manque le second terme $uv'$."]], fin: "factoriser"}; },
   qa() { let a, b, c, d; do { a = nonNul(-4, 5); b = nonNul(-6, 6); c = alea(1, 3); d = alea(1, 6); } while (a * d - b * c === 0); const u = aff(a, b), v = aff(c, d), k = a * d - b * c; return {t: "q", f: `\\frac{${u}}{${v}}`, u, v, du: nt(a), dv: nt(c), l: `\\frac{${fois(a, `(${v})`)}-${fois(c, `(${u})`)}}{(${v})^2}`, g: k < 0 ? `-\\frac{${-k}}{(${v})^2}` : `\\frac{${k}}{(${v})^2}`, faux: [[k < 0 ? `\\frac{${-k}}{(${v})^2}` : `-\\frac{${k}}{(${v})^2}`, "L'ordre est inversé : $u'v-uv'$."], [a * d + b * c ? `\\frac{${2 * a * c}x${sg(a * d + b * c)}}{(${v})^2}` : `\\frac{${2 * a * c}x}{(${v})^2}`, "Au numérateur, on soustrait."], [k < 0 ? `-\\frac{${-k}}{${v}}` : `\\frac{${k}}{${v}}`, "Le dénominateur est $v^2$."]], fin: "simplifier le numérateur"}; },
   qe() { const a = alea(1, 5), b = nonNul(-4, 6), u = aff(a, b); return {t: "q", f: `\\frac{${u}}{e^{x}}`, u, v: "e^{x}", du: nt(a), dv: "e^{x}", l: `\\frac{${fois(a, "e^{x}")}-(${u})e^{x}}{(e^{x})^2}`, g: `\\frac{${aff(-a, a - b)}}{e^{x}}`, faux: [[`\\frac{${a}}{e^{x}}`, "On ne dérive pas le haut et le bas séparément."], [a + b ? `\\frac{${aff(a, a + b)}}{e^{x}}` : `\\frac{${cf(a)}x}{e^{x}}`, "Au numérateur, on soustrait."], [`\\frac{${aff(a, b - a)}}{e^{x}}`, "L'ordre est inversé : $u'v-uv'$."]], fin: "simplifier par $e^x$"}; }};
@@ -2235,9 +2235,9 @@ function tirerPQ() {
   const F = FAM[choisir(Object.keys(FAM))](), P = F.t === "p", faux = F.faux.filter(([g]) => !estDerivee(F.f, g));
   return {consigne: "Dérivez cette fonction (pour $x>0$).", empile: true, depart: `f(x)=${F.f}`, brut: brutD(F.f, F.g, faux),
     etapes: [pas("quelle règle faut-il ?", P ? ["le produit : $u'v+uv'$", "Oui : la dernière opération est une multiplication."] : ["le quotient : $\\frac{u'v-uv'}{v^2}$", "Oui : la dernière opération est une division."], "Quelle est la dernière opération effectuée ?", P ? [["le quotient : $\\frac{u'v-uv'}{v^2}$", "Il n'y a pas de division."], ["la somme : $u'+v'$", "Les deux morceaux sont multipliés."]] : [["le produit : $u'v+uv'$", "Les deux morceaux sont divisés."], ["le quotient des dérivées : $\\frac{u'}{v'}$", "Cette règle n'existe pas."]], `u=${F.u}\\qquad v=${F.v}`, "\\text{Règle}"),
-      pas("quelles sont les dérivées de $u$ et de $v$ ?", [`$u'=${F.du}$ et $v'=${F.dv}$`, "Oui."], "Dérivez chaque morceau séparément.", [[`$u'=${F.du}$ et $v'=${F.v === "e^{x}" ? "x\\,e^{x-1}" : F.v === "\\ln(x)" ? "\\ln(1)" : F.v}$`, "Reprenez la dérivée de $v$."], [`$u'=${F.u}$ et $v'=${F.dv}$`, "Il faut dériver $u$."]], `u'=${F.du}\\qquad v'=${F.dv}`, "\\text{Dérivées}"),
+      pas("quelles sont les dérivées de $u$ et de $v$ ?", [`$u'=${F.du}$ et $v'=${F.dv}$`, "Oui."], "Dérivez chaque morceau séparément.", [[`$u'=${F.du}$ et $v'=${F.v === "e^{x}" ? "x\\,e^{x-1}" : F.v === "\\ln(x)" ? "\\ln(1)" : F.v}$`, "Il y a une erreur dans la dérivée de $v$."], [`$u'=${F.u}$ et $v'=${F.dv}$`, "Il faut dériver $u$."]], `u'=${F.du}\\qquad v'=${F.dv}`, "\\text{Dérivées}"),
       pas("comment remplacer ?", [`$${F.l}$`, "Oui."], P ? "$u'v+uv'$." : "$\\frac{u'v-uv'}{v^2}$.", P ? [[`$${F.du === "2x" ? "2x" : F.du}\\times ${F.dv}$`, "C'est le produit des dérivées."], [`$${F.l.replace("+(", "-(").replace(/\+(\d)x/, "-$1x")}$`, "Dans un produit, les deux termes s'ajoutent."]] : [[`$\\frac{${F.du}}{${F.dv}}$`, "Le quotient des dérivées n'est pas la dérivée du quotient."], [`$${F.l.replace(/\)-/, ")+").replace(/x\}-\(/, "x}+(")}$`, "Au numérateur, on soustrait."]], `f'(x)=${F.l}`, "\\text{Formule}")],
-    final: {question: `Il reste à ${F.fin}. Que vaut $f'(x)$ ?`, options: choixD(F.g, faux)}, verif: "Contrôlez en un point avec la calculatrice."};
+    final: {question: `Il reste à ${F.fin}. Que vaut $f'(x)$ ?`, options: choixD(F.g, faux)}, verif: "Vérifiez avec la calculatrice, pour une valeur de $x$."};
 }
 guide(tirerPQ, "les exercices 5, 6 et 7 de la feuille 4");
 
@@ -2245,9 +2245,9 @@ guide(tirerPQ, "les exercices 5, 6 et 7 de la feuille 4");
 const qF = (k, txt) => () => { const F = FAM[k](), faux = F.faux.filter(([g]) => !estDerivee(F.f, g)); return qDer({enonce: `Quelle est la dérivée de $f(x)=${F.f}$${txt || ""} ?`, f: F.f, juste: F.g, faux, corr: `<p>$u=${F.u}$, $v=${F.v}$, $u'=${F.du}$, $v'=${F.dv}$.</p>$$f'(x)=${F.l}$$<p>Il reste à ${F.fin} : $f'(x)=${F.g}$.</p>`}); };
 qcmP([
   qF("pe"), qF("pp"), qF("qa", " là où elle est définie"), qF("pl", " pour $x>0$"), qF("qe"),
-  () => { const u = alea(2, 6), v = alea(2, 6), a = nonNul(-3, 4), b = nonNul(-3, 4); return qNum({enonce: `$u(1)=${u}$, $u'(1)=${a}$, $v(1)=${v}$ et $v'(1)=${b}$. Que vaut $(uv)'(1)$ ?`, juste: a * v + u * b, calcul: derN(x => (u + a * (x - 1)) * (v + b * (x - 1)), 1), faux: [[a * b, "C'est le produit des dérivées."], [a * v - u * b, "Dans un produit, on additionne."], [a * u + v * b, "Chaque dérivée multiplie l'<strong>autre</strong> fonction."]], corr: `<p>$${nt(a)}\\times${v}+${u}\\times${par(b)}=${nt(a * v + u * b)}$.</p>`}); },
-  () => { const p = alea(5, 20), D = 10 * alea(5, 20), d = -alea(2, 8), v = D + p * d; return qNum({enonce: `La recette est $R(p)=p\\times D(p)$. À $p=${p}$ €, $D(p)=${D}$ et $D'(p)=${d}$. Que vaut $R'(p)$ ?`, juste: v, calcul: D - p * -d, faux: [[d, "C'est le produit des dérivées : $1\\times D'(p)$."], [D - p * d, "On additionne $u'v$ et $uv'$ : $D'(p)$ est négatif."], [p * D, "C'est la recette, pas sa dérivée."]], corr: `<p>$R'(p)=1\\times D(p)+p\\times D'(p)=${D}+${p}\\times(${d})=${v}$.</p>`}); },
-  () => { const a = alea(10, 60), b = alea(2, 9), f = `\\frac{${a}t}{t+${b}}`; return qDer({enonce: `Une part de marché suit $S(t)=${f}$, avec $t\\geq0$. Quelle est sa dérivée ?`, f, v: "t", juste: `\\frac{${a * b}}{(t+${b})^2}`, faux: [[`${a}`, "On ne dérive pas le haut et le bas séparément."], [`-\\frac{${a * b}}{(t+${b})^2}`, "L'ordre est inversé."], [`\\frac{${2 * a}t+${a * b}}{(t+${b})^2}`, "Au numérateur, on soustrait."]], corr: `<p>$\\frac{${a}(t+${b})-${a}t}{(t+${b})^2}=\\frac{${a * b}}{(t+${b})^2}$. Elle est positive : la part augmente toujours.</p>`}); },
+  () => { const u = alea(2, 6), v = alea(2, 6), a = nonNul(-3, 4), b = nonNul(-3, 4); return qNum({enonce: `On sait que $u(1)=${u}$, $u'(1)=${a}$, $v(1)=${v}$ et $v'(1)=${b}$. Que vaut $(uv)'(1)$ ?`, juste: a * v + u * b, calcul: derN(x => (u + a * (x - 1)) * (v + b * (x - 1)), 1), faux: [[a * b, "C'est le produit des dérivées."], [a * v - u * b, "Dans un produit, on additionne."], [a * u + v * b, "Chaque dérivée multiplie l'<strong>autre</strong> fonction."]], corr: `<p>$${nt(a)}\\times${v}+${u}\\times${par(b)}=${nt(a * v + u * b)}$.</p>`}); },
+  () => { const p = alea(5, 20), D = 10 * alea(5, 20), d = -alea(2, 8), v = D + p * d; return qNum({enonce: `La recette est $R(p)=p\\times D(p)$ : le prix multiplié par la quantité vendue. Pour $p=${p}$ €, $D(p)=${D}$ et $D'(p)=${d}$. Que vaut $R'(p)$ ?`, juste: v, calcul: D - p * -d, faux: [[d, "C'est le produit des dérivées : $1\\times D'(p)$."], [D - p * d, "On additionne $u'v$ et $uv'$ : $D'(p)$ est négatif."], [p * D, "C'est la recette, pas sa dérivée."]], corr: `<p>$R'(p)=1\\times D(p)+p\\times D'(p)=${D}+${p}\\times(${d})=${v}$.</p>`}); },
+  () => { const a = alea(10, 60), b = alea(2, 9), f = `\\frac{${a}t}{t+${b}}`; return qDer({enonce: `La part de marché d'une marque, en %, est $S(t)=${f}$, avec $t\\geq0$ en mois. Quelle est la dérivée de $S$ ?`, f, v: "t", juste: `\\frac{${a * b}}{(t+${b})^2}`, faux: [[`${a}`, "On ne dérive pas le haut et le bas séparément."], [`-\\frac{${a * b}}{(t+${b})^2}`, "L'ordre est inversé."], [`\\frac{${2 * a}t+${a * b}}{(t+${b})^2}`, "Au numérateur, on soustrait."]], corr: `<p>$\\frac{${a}(t+${b})-${a}t}{(t+${b})^2}=\\frac{${a * b}}{(t+${b})^2}$. Elle est positive : la part augmente toujours.</p>`}); },
 ]);
 demarrerD();
 </script>

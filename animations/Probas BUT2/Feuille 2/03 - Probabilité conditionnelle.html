@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 3 · environ 11 minutes, plus les exercices et le QCM</div>
   <h1>Probabilité conditionnelle et tirages sans remise</h1>
-  <p class="chapeau">Une information nouvelle change les probabilités&nbsp;: on ne regarde plus toute la population, seulement ceux qui la vérifient. C'est tout le sens de «&nbsp;sachant que&nbsp;».</p>
+  <p class="chapeau">Quand on a une information, la probabilité peut changer. Si on sait qu'une commande est express, on ne regarde plus toutes les commandes&nbsp;: on regarde seulement les commandes express. C'est ce que veut dire «&nbsp;sachant que&nbsp;».</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Express ou standard&nbsp;?</h2>
-<p>Sur 100 commandes, 40 sont en livraison express. 16 commandes sont arrivées en retard, dont 4 express.</p>
+<p>Un site a envoyé 100 commandes&nbsp;: 40 en livraison express et les autres en livraison standard. En tout, 16 commandes sont arrivées en retard. Parmi ces commandes en retard, 4 étaient express.</p>
 <div class="qcm">
-  <p class="question">On sait qu'une commande est express. Quelle est la probabilité qu'elle soit en retard&nbsp;?</p>
+  <p class="question">On sait qu'une commande est express. Quelle est la probabilité que cette commande soit en retard&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="C&#x27;est la probabilité de retard pour une commande quelconque. On sait ici qu&#x27;elle est express."><span><span class="m">\frac{16}{100}=0{,}16</span></span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: on ne regarde que les 40 commandes express, dont 4 en retard."><span><span class="m">\frac{4}{40}=0{,}1</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est l&#x27;inverse&nbsp;: la part d&#x27;express &lt;strong&gt;parmi les retards&lt;/strong&gt;."><span><span class="m">\frac{4}{16}=0{,}25</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la probabilité de retard quand on ne sait rien sur la commande. Ici, on sait que la commande est express."><span><span class="m">\frac{16}{100}=0{,}16</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on regarde seulement les 40 commandes express. 4 sont en retard."><span><span class="m">\frac{4}{40}=0{,}1</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est l&#x27;inverse&nbsp;: la part des commandes express &lt;strong&gt;parmi les commandes en retard&lt;/strong&gt;."><span><span class="m">\frac{4}{16}=0{,}25</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,36 +447,36 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="8">
 <div class="num">2 · L'idée</div>
-<h2>L'univers se réduit</h2>
-<p>Chaque point est une commande&nbsp;: contour bleu pour une express <span class="m">\text{(}X\text{),}</span> plein jaune pour un retard <span class="m">\text{(}R\text{).}</span> Choisissez ce que l'on sait&nbsp;: les commandes exclues s'effacent.</p>
+<h2>On regarde un groupe plus petit</h2>
+<p>Chaque point est une commande. Un contour bleu veut dire «&nbsp;commande express&nbsp;» <span class="m">\text{(}X\text{).}</span> Un point jaune veut dire «&nbsp;commande en retard&nbsp;» <span class="m">\text{(}R\text{).}</span> Choisissez l'information qu'on a. Les commandes qui ne correspondent pas s'effacent.</p>
 <div class="scene">
-<div class="puces" id="p-sach" role="group"><button type="button" data-k="0">On ne sait rien</button><button type="button" data-k="1">Sachant express</button><button type="button" data-k="2">Sachant en retard</button><button type="button" data-k="3">Sachant à l'heure</button></div>
+<div class="puces" id="p-sach" role="group"><button type="button" data-k="0">On ne sait rien</button><button type="button" data-k="1">Sachant «&nbsp;express&nbsp;»</button><button type="button" data-k="2">Sachant «&nbsp;en retard&nbsp;»</button><button type="button" data-k="3">Sachant «&nbsp;à l'heure&nbsp;»</button></div>
 <svg class="graphe" id="g-pts" role="img" aria-label="Cent commandes, express ou non, en retard ou non"></svg>
 <div class="mesure" id="m-pts" aria-live="polite"></div>
 </div>
 <div class="encadre cle">
 <p><strong>Probabilité de <span class="m">A</span> sachant <span class="m">B</span></strong>&nbsp;: <div class="md">\P(A\mid B)=\frac{\P(A\cap B)}{\P(B)}</div></p>
-<p>On en déduit la formule qui sert le plus&nbsp;: <div class="md">\P(A\cap B)=\P(B)\times\P(A\mid B)</div></p>
+<p>Avec cette formule, on obtient une autre formule très utile&nbsp;: <div class="md">\P(A\cap B)=\P(B)\times\P(A\mid B)</div></p>
 </div>
 <div class="encadre attention">
-<p><span class="m">\P(R\mid X)=0{,}1</span> (retards parmi les express) et <span class="m">\P(X\mid R)=0{,}25</span> (express parmi les retards) n'ont <strong>pas</strong> le même sens.</p>
+<p><span class="m">\P(R\mid X)=0{,}1</span> (les retards parmi les commandes express) et <span class="m">\P(X\mid R)=0{,}25</span> (les commandes express parmi les retards) ne veulent <strong>pas</strong> dire la même chose.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="8, 9 et 10">
 <div class="num">3 · La méthode</div>
-<h2>Repérer le groupe de référence</h2>
+<h2>Trouver de quel groupe on parle</h2>
 <div class="encadre">
 <ol>
-<li>Chercher les mots «&nbsp;parmi&nbsp;», «&nbsp;sachant que&nbsp;», «&nbsp;des&nbsp;» (10&nbsp;% <strong>des</strong> commandes express), «&nbsp;si&nbsp;»&nbsp;: ils annoncent une probabilité conditionnelle.</li>
-<li>Écrire ce que l'on sait <strong>à droite</strong> de la barre.</li>
-<li>Tirages sans remise&nbsp;: mettre à jour le contenu de l'urne après chaque tirage, puis multiplier.</li>
+<li>Chercher les mots «&nbsp;parmi&nbsp;», «&nbsp;sachant que&nbsp;», «&nbsp;des&nbsp;» (10&nbsp;% <strong>des</strong> commandes express), «&nbsp;si&nbsp;». Avec ces mots, il s'agit souvent d'une probabilité conditionnelle. Ils indiquent le groupe de référence, c'est-à-dire le groupe dont on parle.</li>
+<li>Écrire ce qu'on sait <strong>à droite</strong> de la barre.</li>
+<li>Pour des tirages sans remise (on ne remet pas ce qu'on a tiré)&nbsp;: noter ce qui reste après chaque tirage, puis multiplier les probabilités.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Deux tickets sans remise (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une boîte contient 8 tickets, dont 3 gagnants. Un client en tire deux, l'un après l'autre, sans remettre le premier. On note <span class="m">G_1</span> «&nbsp;le premier est gagnant&nbsp;» et <span class="m">G_2</span> «&nbsp;le second est gagnant&nbsp;».</p>
+<p>Une boîte contient 8 tickets, dont 3 tickets gagnants. Un client tire deux tickets, l'un après l'autre. Il ne remet pas le premier ticket dans la boîte. On note <span class="m">G_1</span> l'événement «&nbsp;le premier ticket est gagnant&nbsp;» et <span class="m">G_2</span> l'événement «&nbsp;le deuxième ticket est gagnant&nbsp;».</p>
 <div class="md">\P(G_1)=\frac{3}{8}</div>
 </div>
 <div class="etape">
@@ -485,39 +485,40 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: il reste 7 tickets, dont 2 gagnants."><span><span class="m">\frac{2}{7}</span></span></button>
     <button type="button" data-v="non" data-r="Le premier ticket n&#x27;est plus dans la boîte."><span><span class="m">\frac{3}{8}</span></span></button>
-    <button type="button" data-v="non" data-r="Le ticket retiré était gagnant&nbsp;: il n&#x27;en reste que 2."><span><span class="m">\frac{3}{7}</span></span></button>
+    <button type="button" data-v="non" data-r="Le premier ticket était gagnant&nbsp;: il reste seulement 2 tickets gagnants."><span><span class="m">\frac{3}{7}</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Les deux tickets sont gagnants&nbsp;:</p>
+<p>Quelle est la probabilité que les deux tickets soient gagnants&nbsp;? On multiplie&nbsp;:</p>
 <div class="md">\begin{aligned}\P(G_1\cap G_2)&amp;=\frac{3}{8}\times\frac{2}{7}=\frac{6}{56}\\&amp;=\frac{3}{28}\approx0{,}1071\end{aligned}</div>
 </div>
 <div class="etape">
-<p><strong>Exactement un</strong> gagnant&nbsp;: gagnant puis perdant, <strong>ou</strong> perdant puis gagnant. On additionne les deux cas.</p>
+<p>Quelle est la probabilité d'avoir <strong>exactement un</strong> ticket gagnant&nbsp;? Il y a deux cas&nbsp;: gagnant puis perdant, <strong>ou</strong> perdant puis gagnant. On additionne les probabilités des deux cas.</p>
 <div class="md">\frac{3}{8}\times\frac{5}{7}+\frac{5}{8}\times\frac{3}{7}=\frac{30}{56}\approx0{,}5357</div>
 </div>
 <div class="etape">
-<p>Et le second ticket, si l'on ne sait rien du premier&nbsp;?</p>
+<p>Quelle est la probabilité que le deuxième ticket soit gagnant, si on ne sait rien sur le premier&nbsp;?</p>
 <div class="md">\P(G_2)=\frac{3}{8}\times\frac{2}{7}+\frac{5}{8}\times\frac{3}{7}=\frac{21}{56}=\frac{3}{8}</div>
-<p>Le même résultat que pour le premier&nbsp;: tirer en second n'est ni un avantage, ni un inconvénient.</p>
+<p>On trouve le même résultat que pour le premier ticket. On a donc autant de chances de gagner avec le deuxième ticket qu'avec le premier.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Un tableau croisé (à vous)</h3>
+<p>Ce tableau classe les 200 salariés d'une entreprise selon leur contrat (CDI ou CDD) et leur temps de travail.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th></th><th>CDI</th><th>CDD</th><th>Total</th></tr></thead><tbody><tr><th>Temps plein</th><td>90</td><td>30</td><td class="marge">120</td></tr><tr><th>Temps partiel</th><td>45</td><td>35</td><td class="marge">80</td></tr><tr><th>Total</th><td class="marge">135</td><td class="marge">65</td><td class="marge">200</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
-<p>On choisit un salarié au hasard. <span class="m">C</span>&nbsp;: il est en CDI. <span class="m">T</span>&nbsp;: il est à temps partiel.</p>
-<div class="saisie" data-reponse="0.225" data-ok="Exact&nbsp;: $\frac{45}{200}=0{,}225\text{.}$" data-non="«&nbsp;Et&nbsp;»&nbsp;: une case du tableau, divisée par le total général." data-aide="$\frac{45}{200}\text{.}$">
+<p>On choisit un salarié au hasard. On note <span class="m">C</span> l'événement «&nbsp;le salarié est en CDI&nbsp;» et <span class="m">T</span> l'événement «&nbsp;le salarié est à temps partiel&nbsp;».</p>
+<div class="saisie" data-reponse="0.225" data-ok="Exact&nbsp;: $\frac{45}{200}=0{,}225\text{.}$" data-non="On cherche $C$ «&nbsp;et&nbsp;» $T\text{.}$ Prenez la bonne case du tableau et divisez par le nombre total de salariés." data-aide="$\frac{45}{200}\text{.}$">
   <p class="question">Que vaut <span class="m">\P(C\cap T)</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.5625" data-ok="Exact&nbsp;: $\frac{45}{80}=0{,}5625\text{.}$" data-non="On ne regarde que les salariés à temps partiel." data-aide="$\frac{45}{80}\text{.}$">
+<div class="saisie" data-reponse="0.5625" data-ok="Exact&nbsp;: $\frac{45}{80}=0{,}5625\text{.}$" data-non="On regarde seulement les salariés à temps partiel. Divisez par leur nombre." data-aide="$\frac{45}{80}\text{.}$">
   <p class="question">Que vaut <span class="m">\P(C\mid T)</span>&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -525,11 +526,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que représente <span class="m">\frac{45}{135}</span>&nbsp;?</p>
+  <p class="question">Quelle probabilité est égale à <span class="m">\frac{45}{135}</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: la part de temps partiel parmi les CDI."><span><span class="m">\P(T\mid C)</span></span></button>
-    <button type="button" data-v="non" data-r="Le dénominateur, 135, est le nombre de CDI&nbsp;: c&#x27;est ce que l&#x27;on sait."><span><span class="m">\P(C\mid T)</span></span></button>
-    <button type="button" data-v="non" data-r="Il faudrait diviser par 200."><span><span class="m">\P(T\cap C)</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: c&#x27;est la part des salariés à temps partiel parmi les CDI."><span><span class="m">\P(T\mid C)</span></span></button>
+    <button type="button" data-v="non" data-r="On divise par 135, le nombre de CDI. On sait donc que le salarié est en CDI&nbsp;: $C$ doit être à droite de la barre."><span><span class="m">\P(C\mid T)</span></span></button>
+    <button type="button" data-v="non" data-r="Pour cette probabilité, il faudrait diviser par 200, le nombre total de salariés."><span><span class="m">\P(T\cap C)</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -544,23 +545,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Urne&nbsp;: 6 rouges, 4 bleues, deux tirages sans remise. Deux rouges</div>
+  <div class="titre">Copie A · Une urne contient 6 boules rouges et 4 bleues. On tire deux boules sans remise. Quelle est la probabilité d'avoir deux boules rouges&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste.">Premier tirage&nbsp;: <span class="m">\frac{6}{10}</span></button>
-  <button type="button" class="ligne" data-faux="Une rouge est sortie&nbsp;: il en reste 5 sur 9.">Second tirage&nbsp;: <span class="m">\frac{6}{10}</span></button>
+  <button type="button" class="ligne" data-faux="On a déjà tiré une boule rouge. Il reste 5 boules rouges sur 9 boules.">Deuxième tirage&nbsp;: <span class="m">\frac{6}{10}</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $\frac{6}{10}\times\frac{5}{9}=\frac13\text{.}$">On multiplie les deux probabilités</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · «&nbsp;30&nbsp;% des clients abonnés utilisent l'application&nbsp;» (<span class="m">S</span>&nbsp;: abonné, <span class="m">U</span>&nbsp;: utilise)</div>
+  <div class="titre">Copie B · «&nbsp;30&nbsp;% des clients abonnés utilisent l'application&nbsp;» (<span class="m">S</span>&nbsp;: le client est abonné, <span class="m">U</span>&nbsp;: le client utilise l'application)</div>
   <button type="button" class="ligne" data-faux="«&nbsp;30&nbsp;% &lt;strong&gt;des&lt;/strong&gt; abonnés&nbsp;»&nbsp;: le groupe de référence est celui des abonnés. $\P(U\mid S)=0{,}3\text{.}$"><span class="m">\P(S\cap U)=0{,}3</span></button>
-  <button type="button" class="ligne" data-r="Juste.">On connaît la part d'utilisateurs parmi les abonnés</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: $\P(S\cap U)=\P(S)\times0{,}3\text{.}$">Il manque la part d'abonnés pour calculer <span class="m">\P(S\cap U)</span></button>
+  <button type="button" class="ligne" data-r="Juste.">On sait combien d'abonnés, en pourcentage, utilisent l'application</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $\P(S\cap U)=\P(S)\times0{,}3\text{.}$">Il faut connaître la part des abonnés parmi les clients pour calculer <span class="m">\P(S\cap U)</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie C · <span class="m">\P(A)=0{,}5\text{,}</span> <span class="m">\P(B)=0{,}4\text{,}</span> <span class="m">\P(A\cap B)=0{,}1</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(A\mid B)=\frac{0{,}1}{0{,}4}=0{,}25</span></button>
-  <button type="button" class="ligne" data-faux="On divise par $\P(A)$&nbsp;: $\frac{0{,}1}{0{,}5}=0{,}2\text{.}$"><span class="m">\P(B\mid A)=0{,}25</span> aussi</button>
+  <button type="button" class="ligne" data-faux="Ici, on sait $A\text{,}$ donc on divise par $\P(A)$&nbsp;: $\frac{0{,}1}{0{,}5}=0{,}2\text{.}$"><span class="m">\P(B\mid A)=0{,}25</span> aussi</button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $1-0{,}25\text{.}$"><span class="m">\P(\overline{A}\mid B)=0{,}75</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -570,7 +571,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="8, 9 et 10">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une urne, deux tirages sans remise. Mettez à jour l'urne après le premier tirage.</p>
+<p>On fait deux tirages sans remise. Après le premier tirage, notez bien ce qui reste.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -579,11 +580,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>«&nbsp;Sachant <span class="m">B</span>&nbsp;»&nbsp;: on ne regarde plus que les cas où <span class="m">B</span> est réalisé.</li>
+<li>«&nbsp;Sachant <span class="m">B</span>&nbsp;»&nbsp;: on regarde seulement les cas où <span class="m">B</span> est arrivé.</li>
 <li><span class="m">\P(A\mid B)=\dfrac{\P(A\cap B)}{\P(B)}</span> et <span class="m">\P(A\cap B)=\P(B)\times\P(A\mid B)\text{.}</span></li>
-<li><span class="m">\P(A\mid B)</span> et <span class="m">\P(B\mid A)</span> sont en général différentes.</li>
-<li>Sans remise&nbsp;: une boule de moins, et parfois une de moins de la bonne couleur.</li>
-<li>Plusieurs ordres possibles&nbsp;: on additionne leurs probabilités.</li>
+<li><span class="m">\P(A\mid B)</span> et <span class="m">\P(B\mid A)</span> ne veulent pas dire la même chose. En général, les deux nombres sont différents.</li>
+<li>Sans remise, il y a une boule de moins au deuxième tirage. Il y a peut-être aussi une boule de moins de la couleur qu'on cherche.</li>
+<li>Si plusieurs ordres sont possibles, on additionne leurs probabilités.</li>
 </ol>
 </div>
 <div class="suite">
@@ -724,7 +725,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -793,7 +794,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -878,7 +879,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1031,7 +1032,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1076,12 +1077,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1450,9 +1451,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1583,10 +1584,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1966,7 +1967,7 @@ const PAGE = "pr2n3";
 (() => {
   // 0-3 : express en retard ; 4-39 : express à l'heure ; 40-51 : standard en retard ; 52-99 : standard à l'heure
   const X = i => i < 40, R = i => i < 4 || (i >= 40 && i < 52), G = [() => true, X, R, i => !R(i)]; let k = 0;
-  const T = ["Sur les 100 commandes : $\\P(R)=\\frac{16}{100}=0{,}16$ et $\\P(X)=\\frac{40}{100}=0{,}4$.", "Il reste 40 commandes, dont 4 en retard : $\\P(R\\mid X)=\\frac{4}{40}=0{,}1$. Les express sont moins souvent en retard que l'ensemble.",
+  const T = ["Sur les 100 commandes : $\\P(R)=\\frac{16}{100}=0{,}16$ et $\\P(X)=\\frac{40}{100}=0{,}4$.", "Il reste 40 commandes, dont 4 en retard : $\\P(R\\mid X)=\\frac{4}{40}=0{,}1$. Les commandes express sont moins souvent en retard que l'ensemble des commandes.",
     "Il reste 16 commandes, dont 4 express : $\\P(X\\mid R)=\\frac{4}{16}=0{,}25$.", "Il reste 84 commandes, dont 36 express : $\\P(X\\mid\\overline{R})=\\frac{36}{84}\\approx0{,}4286$."];
   function dessiner() {
     pointsP($("#g-pts"), {n: 100, cols: 20, style: i => ({fill: R(i) ? "var(--inc)" : "var(--trait)", stroke: X(i) ? "var(--op)" : null, opacity: G[k](i) ? 1 : .12})});
@@ -1976,41 +1977,41 @@ const PAGE = "pr2n3";
 })();
 
 /* ================= Générateur : deux tirages sans remise ================= */
-const URNE = [["boules rouges", "boules bleues", "R", "B", "rouge", "bleue", "urne", "boule"], ["pièces conformes", "pièces abîmées", "C", "A", "conforme", "abîmée", "caisse", "pièce"], ["cartes gagnantes", "cartes perdantes", "G", "P", "gagnante", "perdante", "boîte", "carte"]];
+const URNE = [["boules rouges", "boules bleues", "R", "B", "rouge", "bleue", "urne", "boule"], ["pièces neuves", "pièces abîmées", "N", "A", "neuve", "abîmée", "caisse", "pièce"], ["cartes gagnantes", "cartes perdantes", "G", "P", "gagnante", "perdante", "boîte", "carte"]];
 function tirerUrne() {
   const [x, y, X, Y, sx, sy, ou, el] = choisir(URNE), a = alea(3, 9), b = alea(3, 9), n = a + b, L = [...Array(a).fill(0), ...Array(b).fill(1)], paires = L.flatMap((u, i) => L.map((v, j) => [i, j, u, v]).filter(p => p[0] !== p[1]));
   const cal = f => paires.filter(p => f(p[2], p[3])).length / paires.length, type = alea(0, 2), C = `Une ${ou} contient ${a} ${x} et ${b} ${y}. On tire deux ${el}s l'une après l'autre, <strong>sans remise</strong>.<br>`, F = (p, q) => `\\dfrac{${p}}{${q}}`;
-  const p1 = (i, s, S) => pas(`que vaut $\\P(${S}_1)$, la probabilité que la première soit ${s} ?`, [`$${F(i, n)}$`, "Oui."], `Combien de ${s}s parmi les ${n} ${el}s ?`, [[`$${F(n - i, n)}$`, `C'est l'autre catégorie.`], [`$${F(i, n - 1)}$`, `Au premier tirage, les ${n} ${el}s sont encore là.`]], `\\P(${S}_1)=${F(i, n)}`, "\\text{Premier tirage}");
+  const p1 = (i, s, S) => pas(`que vaut $\\P(${S}_1)$, la probabilité que la première ${el} soit ${s} ?`, [`$${F(i, n)}$`, "Oui."], `Combien y a-t-il de ${el}s ${s}s parmi les ${n} ${el}s ?`, [[`$${F(n - i, n)}$`, `C'est la probabilité que la première ${el} ne soit pas ${s}.`], [`$${F(i, n - 1)}$`, `Au premier tirage, il y a encore les ${n} ${el}s.`]], `\\P(${S}_1)=${F(i, n)}`, "\\text{Premier tirage}");
   if (type === 0) { const val = a * b / n / (n - 1);
-    return { consigne: C + `Probabilité que la première soit ${sx} <strong>et</strong> la seconde ${sy} ?`, empile: true, depart: `\\P(${X}_1\\cap ${Y}_2)=\\ ?`, brut: {val, calc: cal((u, v) => u === 0 && v === 1)},
-      etapes: [p1(a, sx, X), pas(`la première est ${sx}. Probabilité que la seconde soit ${sy} ?`, [`$${F(b, n - 1)}$`, `Oui : il reste ${n - 1} ${el}s, dont toujours ${b} ${sy}s.`], `Une ${el} ${sx} est sortie. Que reste-t-il ?`, [[`$${F(b, n)}$`, `Il ne reste que ${n - 1} ${el}s.`], [`$${F(b - 1, n - 1)}$`, `C'est une ${sx} qui est sortie : les ${sy}s sont toutes là.`]], `\\P(${Y}_2\\mid ${X}_1)=${F(b, n - 1)}`, "\\text{Mettre à jour}"),
-        pas("comment conclure ?", [`$${F(a, n)}\\times${F(b, n - 1)}$`, "Oui : « et » le long du chemin, on multiplie."], "Formule $\\P(A\\cap B)=\\P(A)\\times\\P(B\\mid A)$.", [[`$${F(a, n)}+${F(b, n - 1)}$`, "On multiplie les étapes successives."], [`$${F(a, n)}\\times${F(b, n)}$`, "Ce serait avec remise."]], `\\P(${X}_1\\cap ${Y}_2)=${F(a, n)}\\times${F(b, n - 1)}`, "\\text{Multiplier}")],
-      final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[a * b / n / n, "Ce serait avec remise."], [2 * val, "Il n'y a qu'un ordre possible ici."], [b / (n - 1), "Il manque la probabilité du premier tirage."]])}, verif: `$\\frac{${a * b}}{${n * (n - 1)}}${eg(val)}$.` }; }
+    return { consigne: C + `Quelle est la probabilité que la première soit ${sx} <strong>et</strong> que la deuxième soit ${sy} ?`, empile: true, depart: `\\P(${X}_1\\cap ${Y}_2)=\\ ?`, brut: {val, calc: cal((u, v) => u === 0 && v === 1)},
+      etapes: [p1(a, sx, X), pas(`la première ${el} est ${sx}. Quelle est la probabilité que la deuxième soit ${sy} ?`, [`$${F(b, n - 1)}$`, `Oui : il reste ${n - 1} ${el}s. Il y a toujours ${b} ${el}s ${sy}s.`], `On a tiré une ${el} ${sx}. Combien de ${el}s reste-t-il ?`, [[`$${F(b, n)}$`, `On ne remet pas la première ${el} : il en reste seulement ${n - 1}.`], [`$${F(b - 1, n - 1)}$`, `On a tiré une ${el} ${sx}. Il reste donc toutes les ${el}s ${sy}s.`]], `\\P(${Y}_2\\mid ${X}_1)=${F(b, n - 1)}`, "\\text{Mettre à jour}"),
+        pas("quel calcul faut-il écrire ?", [`$${F(a, n)}\\times${F(b, n - 1)}$`, "Oui : un tirage « et » l'autre tirage, donc on multiplie."], "Utilisez la formule $\\P(A\\cap B)=\\P(A)\\times\\P(B\\mid A)$.", [[`$${F(a, n)}+${F(b, n - 1)}$`, "Il faut multiplier les probabilités des deux tirages, pas les additionner."], [`$${F(a, n)}\\times${F(b, n)}$`, "Ce calcul est pour un tirage avec remise."]], `\\P(${X}_1\\cap ${Y}_2)=${F(a, n)}\\times${F(b, n - 1)}`, "\\text{Multiplier}")],
+      final: {question: "Quelle est la probabilité, arrondie à $10^{-4}$ ?", options: choixP(val, [[a * b / n / n, "Ce calcul est pour un tirage avec remise."], [2 * val, "L'énoncé donne l'ordre des deux tirages : il ne faut pas multiplier par 2."], [b / (n - 1), "Il faut aussi multiplier par la probabilité du premier tirage."]])}, verif: `$\\frac{${a * b}}{${n * (n - 1)}}${eg(val)}$.` }; }
   if (type === 1) { const val = 2 * a * b / n / (n - 1);
-    return { consigne: C + `Probabilité d'obtenir <strong>exactement une</strong> ${el} ${sx} ?`, empile: true, depart: `\\P(\\text{exactement une ${sx}})=\\ ?`, brut: {val, calc: cal((u, v) => u !== v)},
-      etapes: [pas("quels sont les cas favorables ?", [`${sx} puis ${sy}, ou ${sy} puis ${sx}`, "Oui : deux ordres possibles."], "La seule carte cherchée peut sortir en premier ou en second.".replace("carte", el), [[`${sx} puis ${sy} seulement`, `La ${el} ${sx} peut aussi sortir en second.`], [`${sx} puis ${sx}`, `Il y en aurait deux.`]], `\\P(${X}_1\\cap ${Y}_2)+\\P(${Y}_1\\cap ${X}_2)`, "\\text{Deux ordres}"),
-        pas("quel calcul ?", [`$${F(a, n)}\\times${F(b, n - 1)}+${F(b, n)}\\times${F(a, n - 1)}$`, "Oui : on multiplie dans chaque cas, puis on additionne."], "Un produit pour chaque ordre.", [[`$${F(a, n)}\\times${F(b, n)}+${F(b, n)}\\times${F(a, n)}$`, "Ce serait avec remise."], [`$${F(a, n)}\\times${F(b, n - 1)}$`, "Il manque l'autre ordre."]], `${F(a * b, n * (n - 1))}+${F(a * b, n * (n - 1))}`, "\\text{Multiplier, puis additionner}")],
-      final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[val / 2, "Il manque un des deux ordres."], [2 * a * b / n / n, "Ce serait avec remise."], [1 - val, "C'est la probabilité d'obtenir deux fois la même catégorie."]])}, verif: `$\\frac{${2 * a * b}}{${n * (n - 1)}}${eg(val)}$.` }; }
+    return { consigne: C + `Quelle est la probabilité d'avoir <strong>exactement une</strong> ${el} ${sx} ?`, empile: true, depart: `\\P(\\text{exactement une ${sx}})=\\ ?`, brut: {val, calc: cal((u, v) => u !== v)},
+      etapes: [pas("quels sont les cas favorables ?", [`${sx} puis ${sy}, ou ${sy} puis ${sx}`, "Oui : il y a deux ordres possibles."], `On peut tirer la ${el} ${sx} en premier ou en deuxième.`, [[`${sx} puis ${sy} seulement`, `On peut aussi tirer la ${el} ${sx} en deuxième.`], [`${sx} puis ${sx}`, `Dans ce cas, il y a deux ${el}s ${sx}s, pas une seule.`]], `\\P(${X}_1\\cap ${Y}_2)+\\P(${Y}_1\\cap ${X}_2)`, "\\text{Deux ordres}"),
+        pas("quel calcul faut-il écrire ?", [`$${F(a, n)}\\times${F(b, n - 1)}+${F(b, n)}\\times${F(a, n - 1)}$`, "Oui : on multiplie dans chaque cas, puis on additionne."], "Écrivez une multiplication pour chaque ordre, puis additionnez.", [[`$${F(a, n)}\\times${F(b, n)}+${F(b, n)}\\times${F(a, n)}$`, "Ce calcul est pour un tirage avec remise."], [`$${F(a, n)}\\times${F(b, n - 1)}$`, "Il faut aussi compter l'autre ordre."]], `${F(a * b, n * (n - 1))}+${F(a * b, n * (n - 1))}`, "\\text{Multiplier, puis additionner}")],
+      final: {question: "Quelle est la probabilité, arrondie à $10^{-4}$ ?", options: choixP(val, [[val / 2, "Il faut compter les deux ordres."], [2 * a * b / n / n, "Ce calcul est pour un tirage avec remise."], [1 - val, `C'est la probabilité d'avoir deux ${el}s ${sx}s ou deux ${el}s ${sy}s.`]])}, verif: `$\\frac{${2 * a * b}}{${n * (n - 1)}}${eg(val)}$.` }; }
   const val = 1 - b * (b - 1) / n / (n - 1);
-  return { consigne: C + `Probabilité d'obtenir <strong>au moins une</strong> ${el} ${sx} ?`, empile: true, depart: `\\P(\\text{au moins une ${sx}})=\\ ?`, brut: {val, calc: cal((u, v) => u === 0 || v === 0)},
-    etapes: [pas("quel est le contraire ?", [`deux ${sy}s`, "Oui : « aucune »."], "Le contraire de « au moins une » est « aucune ».", [[`une ${sx} et une ${sy}`, `Il y a bien une ${sx} dans ce cas.`], [`deux ${sx}s`, `Ce cas contient au moins une ${sx}.`]], `1-\\P(${Y}_1\\cap ${Y}_2)`, "\\text{Contraire}"),
-      pas(`que vaut la probabilité d'obtenir deux ${sy}s ?`, [`$${F(b, n)}\\times${F(b - 1, n - 1)}$`, "Oui : il en manque une au second tirage."], `Après une ${sy}, il en reste ${b - 1} sur ${n - 1}.`, [[`$${F(b, n)}\\times${F(b, n)}$`, "Ce serait avec remise."], [`$${F(b, n)}\\times${F(b, n - 1)}$`, `La première ${sy} n'est plus là : il en reste ${b - 1}.`]], `1-${F(b, n)}\\times${F(b - 1, n - 1)}`, "\\text{Deux tirages}")],
-    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[1 - val, "C'est la probabilité du contraire."], [1 - (b / n) ** 2, "Ce serait avec remise."], [2 * a * b / n / (n - 1), "C'est « exactement une »."]])}, verif: `$1-\\frac{${b * (b - 1)}}{${n * (n - 1)}}${eg(val)}$.` };
+  return { consigne: C + `Quelle est la probabilité d'avoir <strong>au moins une</strong> ${el} ${sx} ?`, empile: true, depart: `\\P(\\text{au moins une ${sx}})=\\ ?`, brut: {val, calc: cal((u, v) => u === 0 || v === 0)},
+    etapes: [pas("quel est le contraire de cet événement ?", [`deux ${el}s ${sy}s`, `Oui : il n'y a aucune ${el} ${sx}.`], "Le contraire de « au moins une » est « aucune ».", [[`une ${el} ${sx} et une ${el} ${sy}`, `Dans ce cas, il y a une ${el} ${sx}.`], [`deux ${el}s ${sx}s`, `Dans ce cas, il y a au moins une ${el} ${sx}.`]], `1-\\P(${Y}_1\\cap ${Y}_2)`, "\\text{Contraire}"),
+      pas(`quelle est la probabilité d'avoir deux ${el}s ${sy}s ?`, [`$${F(b, n)}\\times${F(b - 1, n - 1)}$`, "Oui : il y en a une de moins au deuxième tirage."], `Quand on a tiré une ${el} ${sy}, il en reste ${b - 1} sur ${n - 1}.`, [[`$${F(b, n)}\\times${F(b, n)}$`, "Ce calcul est pour un tirage avec remise."], [`$${F(b, n)}\\times${F(b, n - 1)}$`, `On a déjà tiré une ${el} ${sy} : il en reste ${b - 1}.`]], `1-${F(b, n)}\\times${F(b - 1, n - 1)}`, "\\text{Deux tirages}")],
+    final: {question: "Quelle est la probabilité, arrondie à $10^{-4}$ ?", options: choixP(val, [[1 - val, "C'est la probabilité du contraire."], [1 - (b / n) ** 2, "Ce calcul est pour un tirage avec remise."], [2 * a * b / n / (n - 1), "C'est la probabilité d'avoir « exactement une »."]])}, verif: `$1-\\frac{${b * (b - 1)}}{${n * (n - 1)}}${eg(val)}$.` };
 }
 guide(tirerUrne, "les exercices 8, 9 et 10 de la feuille 2");
 
 /* ================= QCM final ================= */
 const croise = () => { const a = 10 * alea(2, 6), b = 10 * alea(2, 7) + 5, c = 10 * alea(3, 8), d = 10 * alea(2, 6) + 5; return {a, b, c, d, N: a + b + c + d}; };
-const texteCroise = T => `${T.N} clients : ${T.a} professionnels en ligne, ${T.b} professionnels en magasin, ${T.c} particuliers en ligne, ${T.d} particuliers en magasin. `;
+const texteCroise = T => `Une entreprise a ${T.N} clients. ${T.a} professionnels achètent en ligne et ${T.b} professionnels achètent en magasin. ${T.c} particuliers achètent en ligne et ${T.d} particuliers achètent en magasin. On choisit un client au hasard. `;
 qcmP([
-  () => { const T = croise(), v = T.a / (T.a + T.c); return qNum({enonce: texteCroise(T) + "Probabilité qu'un client soit professionnel, <strong>sachant</strong> qu'il achète en ligne ?", juste: v, calcul: (T.a / T.N) / ((T.a + T.c) / T.N), faux: [[T.a / (T.a + T.b), "C'est l'inverse : en ligne sachant professionnel."], [T.a / T.N, "C'est la probabilité des deux à la fois."], [(T.a + T.b) / T.N, "C'est la part de professionnels parmi tous les clients."]], corr: `<p>Clients en ligne : ${T.a + T.c}. $\\frac{${T.a}}{${T.a + T.c}}${eg(v)}$.</p>`}); },
-  () => { const T = croise(), v = T.d / T.N; return qNum({enonce: texteCroise(T) + "Probabilité qu'un client soit un particulier <strong>et</strong> achète en magasin ?", juste: v, calcul: (T.c + T.d) / T.N * (T.d / (T.c + T.d)), faux: [[T.d / (T.b + T.d), "C'est la part de particuliers parmi les achats en magasin."], [T.d / (T.c + T.d), "C'est la part du magasin parmi les particuliers."], [(T.c + T.b + T.d) / T.N, "C'est « ou », pas « et »."]], corr: `<p>$\\frac{${T.d}}{${T.N}}${eg(v)}$.</p>`}); },
-  () => { const b = choisir([.2, .25, .4, .5, .8]), c = choisir([.1, .3, .45, .6, .7]); return qNum({enonce: `$\\P(B)=${p4(b)}$ et $\\P(A\\mid B)=${p4(c)}$. Que vaut $\\P(A\\cap B)$ ?`, juste: b * c, calcul: c * b, faux: [[c / b, "On multiplie : $\\P(A\\cap B)=\\P(B)\\times\\P(A\\mid B)$."], [b + c, "On multiplie, on n'additionne pas."], [c, "C'est la probabilité de $A$ parmi les cas où $B$ est réalisé."]], corr: `<p>$${p4(b)}\\times${p4(c)}=${p4(b * c)}$.</p>`}); },
-  () => { const i = alea(5, 20) / 100, b = choisir([.25, .4, .5, .75]), a = .3; return qNum({enonce: `$\\P(A)=0{,}3$, $\\P(B)=${p4(b)}$ et $\\P(A\\cap B)=${p4(i)}$. Que vaut $\\P(A\\mid B)$ ?`, juste: i / b, calcul: 1 - (b - i) / b, faux: [[i / a, "On divise par $\\P(B)$, ce que l'on sait."], [i * b, "On divise, on ne multiplie pas."], [i, "C'est l'intersection."]], corr: `<p>$\\frac{${p4(i)}}{${p4(b)}}${eg(i / b)}$.</p>`}); },
-  () => { const r = alea(4, 8), b = alea(3, 7), n = r + b; return qNum({enonce: `Une urne contient ${r} boules rouges et ${b} bleues. On tire deux boules sans remise. Probabilité que <strong>les deux</strong> soient rouges ?`, juste: r * (r - 1) / n / (n - 1), calcul: binom(r, 2) / binom(n, 2), faux: [[(r / n) ** 2, "Ce serait avec remise."], [r / n * r / (n - 1), "Une boule rouge est sortie au premier tirage."], [r / n + (r - 1) / (n - 1), "On multiplie les étapes successives."]], corr: `<p>$\\frac{${r}}{${n}}\\times\\frac{${r - 1}}{${n - 1}}${eg(r * (r - 1) / n / (n - 1))}$.</p>`}); },
-  () => { const r = alea(4, 8), b = alea(3, 7), n = r + b; return qNum({enonce: `Une urne contient ${r} boules rouges et ${b} bleues. La première boule tirée, non remise, est rouge. Probabilité que la seconde soit bleue ?`, juste: b / (n - 1), calcul: 1 - (r - 1) / (n - 1), faux: [[b / n, `Il ne reste que ${n - 1} boules.`], [(b - 1) / (n - 1), "C'est une rouge qui est sortie."], [r / n * b / (n - 1), "C'est la probabilité des deux à la fois. Ici, le premier résultat est connu."]], corr: `<p>Il reste ${n - 1} boules, dont ${b} bleues : $\\frac{${b}}{${n - 1}}${eg(b / (n - 1))}$.</p>`}); },
-  () => { const [p, A, B, d, e] = choisir([[12, "F", "R", "femmes", "sont responsables d'équipe"], [35, "J", "W", "jeunes clients", "achètent sur mobile"], [8, "N", "I", "nouveaux clients", "ont un impayé"]]); return qTexte(`« ${p} % des ${d} ($${A}$) ${e} ($${B}$). » Comment traduire cette phrase ?`, `$\\P(${B}\\mid ${A})=${p4(p / 100)}$`, [[`$\\P(${A}\\mid ${B})=${p4(p / 100)}$`, `Le groupe de référence est celui des ${d} : il se place à droite de la barre.`], [`$\\P(${A}\\cap ${B})=${p4(p / 100)}$`, `Ce serait « ${p} % de l'ensemble de la population sont dans les deux cas ».`], [`$\\P(${B})=${p4(p / 100)}$`, `Le pourcentage ne porte que sur les ${d}.`]], `<p>« ${p} % <strong>des</strong> ${d} » : parmi les ${d}.</p>`); },
-  () => { const p = choisir([.15, .3, .42, .65]); return qNum({enonce: `$\\P(A\\mid B)=${p4(p)}$. Que vaut $\\P(\\overline{A}\\mid B)$ ?`, juste: 1 - p, calcul: 1 - p, faux: [[p, "C'est la probabilité de $A$ sachant $B$."], [p / 2, "Sachant $B$, les probabilités de $A$ et $\\overline{A}$ ont pour somme 1."], [1 + p, "Une probabilité ne dépasse pas 1."]], corr: `<p>Même condition $B$ : $1-${p4(p)}=${p4(1 - p)}$.</p>`}); },
+  () => { const T = croise(), v = T.a / (T.a + T.c); return qNum({enonce: texteCroise(T) + "Quelle est la probabilité que ce client soit un professionnel, <strong>sachant</strong> qu'il achète en ligne ?", juste: v, calcul: (T.a / T.N) / ((T.a + T.c) / T.N), faux: [[T.a / (T.a + T.b), "C'est l'inverse : la probabilité d'acheter en ligne, sachant que le client est un professionnel."], [T.a / T.N, "C'est la probabilité des deux à la fois."], [(T.a + T.b) / T.N, "C'est la part de professionnels parmi tous les clients."]], corr: `<p>Il y a ${T.a + T.c} clients en ligne, dont ${T.a} professionnels. $\\frac{${T.a}}{${T.a + T.c}}${eg(v)}$.</p>`}); },
+  () => { const T = croise(), v = T.d / T.N; return qNum({enonce: texteCroise(T) + "Quelle est la probabilité que ce client soit un particulier <strong>et</strong> qu'il achète en magasin ?", juste: v, calcul: (T.c + T.d) / T.N * (T.d / (T.c + T.d)), faux: [[T.d / (T.b + T.d), "C'est la part des particuliers parmi les clients en magasin."], [T.d / (T.c + T.d), "C'est la part des clients en magasin parmi les particuliers."], [(T.c + T.b + T.d) / T.N, "C'est la probabilité avec « ou ». On demande « et »."]], corr: `<p>$\\frac{${T.d}}{${T.N}}${eg(v)}$.</p>`}); },
+  () => { const b = choisir([.2, .25, .4, .5, .8]), c = choisir([.1, .3, .45, .6, .7]); return qNum({enonce: `$\\P(B)=${p4(b)}$ et $\\P(A\\mid B)=${p4(c)}$. Que vaut $\\P(A\\cap B)$ ?`, juste: b * c, calcul: c * b, faux: [[c / b, "Il faut multiplier, pas diviser : $\\P(A\\cap B)=\\P(B)\\times\\P(A\\mid B)$."], [b + c, "Il faut multiplier, pas additionner."], [c, "C'est la probabilité de $A$ quand on sait déjà que $B$ est arrivé."]], corr: `<p>$${p4(b)}\\times${p4(c)}=${p4(b * c)}$.</p>`}); },
+  () => { const i = alea(5, 20) / 100, b = choisir([.25, .4, .5, .75]), a = .3; return qNum({enonce: `$\\P(A)=0{,}3$, $\\P(B)=${p4(b)}$ et $\\P(A\\cap B)=${p4(i)}$. Que vaut $\\P(A\\mid B)$ ?`, juste: i / b, calcul: 1 - (b - i) / b, faux: [[i / a, "On sait que $B$ est arrivé, donc il faut diviser par $\\P(B)$."], [i * b, "Il faut diviser, pas multiplier."], [i, "C'est la probabilité de l'intersection. Il faut encore la diviser par $\\P(B)$."]], corr: `<p>$\\frac{${p4(i)}}{${p4(b)}}${eg(i / b)}$.</p>`}); },
+  () => { const r = alea(4, 8), b = alea(3, 7), n = r + b; return qNum({enonce: `Une urne contient ${r} boules rouges et ${b} bleues. On tire deux boules sans remise. Quelle est la probabilité que <strong>les deux</strong> soient rouges ?`, juste: r * (r - 1) / n / (n - 1), calcul: binom(r, 2) / binom(n, 2), faux: [[(r / n) ** 2, "Ce calcul est pour un tirage avec remise."], [r / n * r / (n - 1), "Au deuxième tirage, il y a une boule rouge de moins."], [r / n + (r - 1) / (n - 1), "Il faut multiplier les probabilités des deux tirages, pas les additionner."]], corr: `<p>$\\frac{${r}}{${n}}\\times\\frac{${r - 1}}{${n - 1}}${eg(r * (r - 1) / n / (n - 1))}$.</p>`}); },
+  () => { const r = alea(4, 8), b = alea(3, 7), n = r + b; return qNum({enonce: `Une urne contient ${r} boules rouges et ${b} bleues. On tire une première boule : elle est rouge. On ne la remet pas dans l'urne. Quelle est la probabilité que la deuxième boule soit bleue ?`, juste: b / (n - 1), calcul: 1 - (r - 1) / (n - 1), faux: [[b / n, `Il reste seulement ${n - 1} boules dans l'urne.`], [(b - 1) / (n - 1), "On a tiré une boule rouge, pas une bleue. Il reste donc toutes les boules bleues."], [r / n * b / (n - 1), "C'est la probabilité des deux à la fois. Ici, on connaît déjà le premier résultat."]], corr: `<p>Il reste ${n - 1} boules, dont ${b} bleues : $\\frac{${b}}{${n - 1}}${eg(b / (n - 1))}$.</p>`}); },
+  () => { const [p, A, B, d, e] = choisir([[12, "F", "R", "femmes", "sont responsables d'équipe"], [35, "J", "W", "jeunes clients", "achètent sur mobile"], [8, "N", "I", "nouveaux clients", "ont un impayé"]]); return qTexte(`« ${p} % des ${d} ($${A}$) ${e} ($${B}$). » Comment écrire cette phrase avec une probabilité ?`, `$\\P(${B}\\mid ${A})=${p4(p / 100)}$`, [[`$\\P(${A}\\mid ${B})=${p4(p / 100)}$`, `On parle du groupe des ${d}. Ce groupe doit être à droite de la barre.`], [`$\\P(${A}\\cap ${B})=${p4(p / 100)}$`, `Cela voudrait dire : « ${p} % de toutes les personnes sont dans $${A}$ et dans $${B}$ ».`], [`$\\P(${B})=${p4(p / 100)}$`, `Ce pourcentage parle seulement des ${d}, pas de tout le monde.`]], `<p>« ${p} % <strong>des</strong> ${d} » veut dire ${p} % parmi les ${d}.</p>`); },
+  () => { const p = choisir([.15, .3, .42, .65]); return qNum({enonce: `$\\P(A\\mid B)=${p4(p)}$. Que vaut $\\P(\\overline{A}\\mid B)$ ?`, juste: 1 - p, calcul: 1 - p, faux: [[p, "C'est la probabilité de $A$ sachant $B$."], [p / 2, "Sachant $B$, la somme des probabilités de $A$ et de $\\overline{A}$ est égale à 1."], [1 + p, "Une probabilité ne peut pas être plus grande que 1."]], corr: `<p>On sait toujours que $B$ est arrivé. On cherche le contraire de $A$ : $1-${p4(p)}=${p4(1 - p)}$.</p>`}); },
 ]);
 demarrerP();
 </script>

@@ -429,19 +429,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 5 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>Tendance, saisons&nbsp;: quel modèle&nbsp;?</h1>
-  <p class="chapeau">Une courbe de ventes monte, descend, remonte. Sous ce désordre, il y a souvent deux choses simples&nbsp;: une tendance et des saisons qui se répètent.</p>
+  <p class="chapeau">La courbe des ventes d'une entreprise monte, descend, puis remonte. On a l'impression qu'il n'y a pas de règle. Pourtant, on trouve souvent deux choses simples&nbsp;: une tendance (les ventes augmentent ou baissent au fil des années) et des saisons (les mêmes hausses et les mêmes baisses reviennent chaque année).</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Un trimestre décevant&nbsp;?</h2>
-<p>Un loueur de vélos réalise 181 milliers d'euros au troisième trimestre, puis 109 au quatrième.</p>
+<h2>Un mauvais trimestre&nbsp;?</h2>
+<p>Une entreprise loue des vélos. Elle fait 181 milliers d'euros de ventes au troisième trimestre, puis 109 milliers d'euros au quatrième.</p>
 <div class="qcm">
   <p class="question">L'entreprise va-t-elle mal&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Il faut d'abord séparer l'effet de la saison."><span>on ne peut pas le dire&nbsp;: on loue toujours moins de vélos à l'automne</span></button>
-    <button type="button" data-v="non" data-r="Cette chute se répète peut-être chaque année."><span>oui&nbsp;: les ventes chutent de 40&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="Rien ne le garantit."><span>non&nbsp;: les ventes montent toujours à la longue</span></button>
+    <button type="button" data-v="ok" data-r="Oui. La baisse vient peut-être seulement de la saison."><span>on ne peut pas le dire&nbsp;: on loue toujours moins de vélos à l'automne</span></button>
+    <button type="button" data-v="non" data-r="Cette baisse revient peut-être chaque année, même quand l'entreprise va bien."><span>oui&nbsp;: les ventes baissent de 40&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="Ce n'est pas sûr&nbsp;: les ventes d'une entreprise peuvent aussi baisser pendant des années."><span>non&nbsp;: les ventes finissent toujours par remonter</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -449,8 +449,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Deux façons d'osciller</h2>
-<p>Une série est faite d'une <strong>tendance</strong> (en jaune), de <strong>saisons</strong> et d'un reste imprévisible. Changez de modèle, puis augmentez la tendance.</p>
+<h2>Deux modèles pour les saisons</h2>
+<p>Dans une série chronologique, il y a une <strong>tendance</strong> (en jaune), des <strong>saisons</strong> et un <strong>résidu</strong> (ce qu'on ne peut pas prévoir). Choisissez un modèle, puis déplacez le curseur pour augmenter la tendance. Regardez les hausses et les baisses de la courbe.</p>
 <div class="scene">
 <div class="puces" id="p-m"><button type="button">additif</button><button type="button">multiplicatif</button></div>
 <svg class="graphe" id="g-s" role="img" aria-label="Série trimestrielle et sa tendance"></svg>
@@ -458,17 +458,18 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="curseur"><label for="r-h">Hausse par trimestre</label><input id="r-h" type="range" min="0" max="12" step="1" value="6"><b id="v-r-h"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Sans tendance (curseur à 0), peut-on distinguer les deux modèles&nbsp;?</p>
+  <p class="question">Mettez le curseur à 0&nbsp;: il n'y a plus de tendance. Voit-on une différence entre les deux modèles&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. C'est quand le niveau change que l'on voit la différence."><span>non&nbsp;: les oscillations sont alors identiques chaque année</span></button>
-    <button type="button" data-v="non" data-r="Mettez le curseur à 0 et comparez."><span>oui&nbsp;: le modèle multiplicatif oscille toujours plus</span></button>
+    <button type="button" data-v="ok" data-r="Oui. On voit la différence seulement quand les ventes augmentent ou baissent d'une année à l'autre."><span>non&nbsp;: les deux courbes sont les mêmes</span></button>
+    <button type="button" data-v="non" data-r="Mettez le curseur à 0 et comparez les deux courbes."><span>oui&nbsp;: avec le modèle multiplicatif, les hausses et les baisses sont plus grandes</span></button>
     <button type="button" data-v="non" data-r="Les deux modèles ont des saisons."><span>oui&nbsp;: le modèle additif n'a pas de saisons</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Additif</strong>&nbsp;: <span class="m">y_t\approx T_t+S_t\text{.}</span> La saison ajoute toujours à peu près la même <strong>quantité</strong>.</p>
-<p><strong>Multiplicatif</strong>&nbsp;: <span class="m">y_t\approx T_t\times S_t\text{.}</span> La saison ajoute toujours à peu près le même <strong>pourcentage</strong>.</p>
+<p><strong>Additif</strong>&nbsp;: <span class="m">y_t\approx T_t+S_t\text{.}</span> À chaque saison, on ajoute ou on enlève à peu près la même <strong>quantité</strong> tous les ans (par exemple 30 milliers d'euros de plus chaque été).</p>
+<p><strong>Multiplicatif</strong>&nbsp;: <span class="m">y_t\approx T_t\times S_t\text{.}</span> À chaque saison, on ajoute ou on enlève à peu près le même <strong>pourcentage</strong> tous les ans (par exemple 60&nbsp;% de plus chaque été).</p>
+<p>Ici, <span class="m">y_t</span> est la valeur du trimestre <span class="m">t\text{,}</span> <span class="m">T_t</span> est la tendance et <span class="m">S_t</span> est l'effet de la saison.</p>
 </div>
 </section>
 
@@ -478,38 +479,39 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="encadre">
 <ol>
 <li>Calculer la moyenne de chaque année.</li>
-<li>Calculer les <strong>écarts</strong>&nbsp;: valeur moins moyenne de l'année.</li>
-<li>Calculer les <strong>rapports</strong>&nbsp;: valeur divisée par la moyenne de l'année.</li>
-<li>Ce qui se répète d'une année à l'autre donne le modèle&nbsp;: écarts pour l'additif, rapports pour le multiplicatif.</li>
+<li>Calculer les <strong>écarts</strong>&nbsp;: la valeur du trimestre moins la moyenne de l'année.</li>
+<li>Calculer les <strong>rapports</strong>&nbsp;: la valeur du trimestre divisée par la moyenne de l'année.</li>
+<li>Regarder ce qui est presque pareil chaque année. Si ce sont les écarts, le modèle est additif. Si ce sont les rapports, le modèle est multiplicatif.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Un café (guidé)</h3>
+<p>Voici les ventes d'un café pendant deux ans, en milliers d'euros (k€). T1 est le premier trimestre, T2 le deuxième, etc.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th>Ventes (k€)</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th></tr></thead><tbody><tr><th>Année 1</th><td>70</td><td>90</td><td>110</td><td>50</td></tr><tr><th>Année 2</th><td>110</td><td>130</td><td>150</td><td>90</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
-<p>Les moyennes sont 80 puis 120.</p>
+<p>La moyenne des quatre trimestres est 80 pour l'année 1 et 120 pour l'année 2.</p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Quels sont les écarts de l'année 1&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: valeur moins 80."><span><span class="m">-10\text{,}</span> <span class="m">10\text{,}</span> <span class="m">30\text{,}</span> <span class="m">-30</span></span></button>
-    <button type="button" data-v="non" data-r="On calcule la valeur moins la moyenne."><span><span class="m">10\text{,}</span> <span class="m">-10\text{,}</span> <span class="m">-30\text{,}</span> <span class="m">30</span></span></button>
-    <button type="button" data-v="non" data-r="Ce sont les rapports."><span><span class="m">0{,}875\text{,}</span> <span class="m">1{,}125\text{,}</span> <span class="m">1{,}375\text{,}</span> <span class="m">0{,}625</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on calcule chaque valeur moins 80."><span><span class="m">-10\text{,}</span> <span class="m">10\text{,}</span> <span class="m">30\text{,}</span> <span class="m">-30</span></span></button>
+    <button type="button" data-v="non" data-r="C'est dans l'autre sens&nbsp;: la valeur moins la moyenne."><span><span class="m">10\text{,}</span> <span class="m">-10\text{,}</span> <span class="m">-30\text{,}</span> <span class="m">30</span></span></button>
+    <button type="button" data-v="non" data-r="Ce sont les rapports. Pour les écarts, il faut faire une soustraction."><span><span class="m">0{,}875\text{,}</span> <span class="m">1{,}125\text{,}</span> <span class="m">1{,}375\text{,}</span> <span class="m">0{,}625</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Année 2&nbsp;: <span class="m">110-120=-10\text{,}</span> <span class="m">130-120=10\text{,}</span> <span class="m">150-120=30</span> et <span class="m">90-120=-30\text{.}</span></p>
+<p>Pour l'année 2, les écarts sont <span class="m">110-120=-10\text{,}</span> <span class="m">130-120=10\text{,}</span> <span class="m">150-120=30</span> et <span class="m">90-120=-30\text{.}</span></p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Quel modèle choisir&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. L'été ajoute 30 milliers d'euros, quelle que soit l'année."><span>additif&nbsp;: les écarts se répètent</span></button>
-    <button type="button" data-v="non" data-r="Une hausse ne suffit pas. Il faut que l'amplitude augmente aussi."><span>multiplicatif&nbsp;: les ventes augmentent</span></button>
-    <button type="button" data-v="non" data-r="Les écarts, eux, ne changent pas."><span>aucun&nbsp;: les valeurs changent</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Par exemple, au troisième trimestre, l'écart est de 30 milliers d'euros les deux années."><span>additif&nbsp;: les écarts sont les mêmes chaque année</span></button>
+    <button type="button" data-v="non" data-r="Les ventes peuvent augmenter avec les deux modèles. Il faut regarder les écarts et les rapports."><span>multiplicatif&nbsp;: les ventes augmentent</span></button>
+    <button type="button" data-v="non" data-r="Les valeurs changent, mais les écarts sont les mêmes les deux années."><span>aucun&nbsp;: les valeurs changent</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -517,18 +519,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Un camping (à vous)</h3>
+<p>Voici les ventes d'un camping pendant deux ans, en milliers d'euros.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th>Ventes (k€)</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th></tr></thead><tbody><tr><th>Année 1</th><td>48</td><td>72</td><td>96</td><td>24</td></tr><tr><th>Année 2</th><td>72</td><td>108</td><td>144</td><td>36</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="60" data-ok="Exact. Celle de l'année 2 vaut 90." data-non="Somme divisée par 4." data-aide="$\frac{240}4\text{.}$">
+<div class="saisie" data-reponse="60" data-ok="Exact. Pour l'année 2, la moyenne est 90." data-non="Additionnez les quatre trimestres, puis divisez par 4." data-aide="$\frac{240}4\text{.}$">
   <p class="question">Quelle est la moyenne de l'année 1&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="1.6" data-ok="Exact. L'année 2 donne aussi $\frac{144}{90}=1{,}6\text{.}$" data-non="Valeur divisée par la moyenne de l'année." data-aide="$\frac{96}{60}\text{.}$">
-  <p class="question">Quel est le rapport du troisième trimestre, année 1&nbsp;?</p>
+<div class="saisie" data-reponse="1.6" data-ok="Exact. Pour l'année 2, on trouve le même rapport&nbsp;: $\frac{144}{90}=1{,}6\text{.}$" data-non="Divisez la valeur du trimestre par la moyenne de l'année." data-aide="$\frac{96}{60}\text{.}$">
+  <p class="question">Quel est le rapport du troisième trimestre de l'année 1&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -537,9 +540,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="qcm">
   <p class="question">Quel modèle choisir&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. L'été est toujours 60&nbsp;% au-dessus de la moyenne."><span>multiplicatif&nbsp;: les rapports se répètent</span></button>
-    <button type="button" data-v="non" data-r="Ces deux écarts sont différents."><span>additif&nbsp;: l'écart de l'été est de 36, puis de 54</span></button>
-    <button type="button" data-v="non" data-r="Des rapports constants donnent un modèle multiplicatif."><span>additif&nbsp;: les rapports se répètent</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Chaque année, les ventes du troisième trimestre sont 60&nbsp;% au-dessus de la moyenne."><span>multiplicatif&nbsp;: les rapports sont les mêmes chaque année</span></button>
+    <button type="button" data-v="non" data-r="Ces deux écarts sont différents. Avec le modèle additif, ils seraient presque égaux."><span>additif&nbsp;: l'écart de l'été est de 36, puis de 54</span></button>
+    <button type="button" data-v="non" data-r="Quand les rapports sont les mêmes, le modèle est multiplicatif."><span>additif&nbsp;: les rapports sont les mêmes chaque année</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -554,23 +557,23 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Écarts de l'été&nbsp;: <span class="m">+40</span> l'année 1, <span class="m">+80</span> l'année 2</div>
-  <button type="button" class="ligne" data-r="Juste.">L'amplitude augmente</button>
-  <button type="button" class="ligne" data-faux="Les écarts devraient être presque égaux. Il faut tester les rapports.">Le modèle additif convient</button>
+  <div class="titre">Copie A · L'été, l'écart à la moyenne est de <span class="m">+40</span> l'année 1 et de <span class="m">+80</span> l'année 2</div>
+  <button type="button" class="ligne" data-r="Juste.">L'écart de l'été augmente</button>
+  <button type="button" class="ligne" data-faux="Avec le modèle additif, les deux écarts seraient presque égaux. Il faut regarder les rapports.">On choisit le modèle additif</button>
   <button type="button" class="ligne" data-r="Juste.">Les ventes d'été sont au-dessus de la moyenne</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · Un magasin ferme une semaine à cause d'une inondation</div>
   <button type="button" class="ligne" data-r="Juste.">Les ventes du trimestre baissent</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: un événement imprévu.">C'est un effet résiduel</button>
-  <button type="button" class="ligne" data-faux="Une saison se répète chaque année. Une inondation est imprévue.">C'est un effet de saison</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: le résidu, c'est ce qu'on ne peut pas prévoir.">C'est un effet résiduel</button>
+  <button type="button" class="ligne" data-faux="Un effet de saison revient chaque année. Une inondation ne revient pas chaque année.">C'est un effet de saison</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Moyenne de l'année 200, valeur 250</div>
+  <div class="titre">Copie C · La moyenne de l'année est 200. Un trimestre vaut 250.</div>
   <button type="button" class="ligne" data-r="Juste.">L'écart vaut 50</button>
-  <button type="button" class="ligne" data-faux="C'est la valeur divisée par la moyenne&nbsp;: $\frac{250}{200}=1{,}25\text{.}$">Le rapport vaut <span class="m">\frac{200}{250}=0{,}8</span></button>
+  <button type="button" class="ligne" data-faux="Le rapport est la valeur divisée par la moyenne&nbsp;: $\frac{250}{200}=1{,}25\text{.}$">Le rapport vaut <span class="m">\frac{200}{250}=0{,}8</span></button>
   <button type="button" class="ligne" data-r="Juste.">Ce trimestre est au-dessus de la moyenne</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -580,7 +583,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="6">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Deux années de données. Trouvez ce qui se répète.</p>
+<p>On vous donne les ventes de deux années. Cherchez ce qui est pareil les deux années&nbsp;: les écarts ou les rapports.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -589,17 +592,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Tendance&nbsp;: évolution de fond. Saison&nbsp;: ce qui se répète. Résidu&nbsp;: l'imprévu.</li>
-<li>Écart&nbsp;: valeur moins moyenne. Rapport&nbsp;: valeur divisée par la moyenne.</li>
-<li>Écarts stables&nbsp;: modèle additif.</li>
-<li>Rapports stables&nbsp;: modèle multiplicatif.</li>
-<li>Sur le graphique, regarder si l'amplitude augmente avec le niveau.</li>
+<li>La tendance dit si la série augmente ou baisse au fil des années. La saison est ce qui revient chaque année. Le résidu est ce qu'on ne peut pas prévoir.</li>
+<li>L'écart est la valeur moins la moyenne. Le rapport est la valeur divisée par la moyenne.</li>
+<li>Si les écarts sont presque les mêmes chaque année, le modèle est additif.</li>
+<li>Si les rapports sont presque les mêmes chaque année, le modèle est multiplicatif.</li>
+<li>Sur le graphique, regardez si les hausses et les baisses deviennent plus grandes quand les ventes augmentent. Si oui, le modèle est multiplicatif.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 5</b>Exercice 6.</div>
   <div class="carte"><b>Dans le cours</b>Partie VI.1.</div>
-  <div class="carte"><b>Notion suivante</b>Les moyennes mobiles, pour effacer les saisons.</div>
+  <div class="carte"><b>Notion suivante</b>Les moyennes mobiles, pour enlever l'effet des saisons.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques pour la gestion · Thibault Caillet</p>
 </section>
@@ -734,7 +737,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -803,7 +806,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -888,7 +891,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1041,7 +1044,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1086,12 +1089,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1460,9 +1463,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1593,10 +1596,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2033,8 +2036,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2137,7 +2140,7 @@ const mu = b => b < 0 ? `(${nt(b)})` : nt(b);
   maj = curseursS(["r-h"], h => {
     const T = t => 70 + h * (t - 1), Y = suiteN(1, 12).map(t => k ? T(t) * M[(t - 1) % 4] : T(t) + A[(t - 1) % 4]), R = serie($("#g-s"), Y, {ymax: 300, pasY: 60});
     R.relie([[1, T(1)], [12, T(12)]], "var(--inc)", 3, "7 5"); R.relie(Y.map((y, i) => [i + 1, y]), "var(--op)"); Y.forEach((y, i) => R.point(i + 1, y, {couleur: "var(--op)", r: 5}));
-    const a = Y[2] - Y[3], b = Y[10] - Y[11]; $("#m-s").innerHTML = avecTypo(`Chute entre T3 et T4 : ${fr(rond(a, 0))} la première année, ${fr(rond(b, 0))} la troisième. ${!h ? "Sans tendance, les deux modèles donnent la même courbe." : k ? "L'amplitude <strong>augmente avec le niveau</strong>." : "L'amplitude <strong>reste presque la même</strong>."}`);
+    const a = Y[2] - Y[3], b = Y[10] - Y[11]; $("#m-s").innerHTML = avecTypo(`Entre T3 et T4, les ventes baissent de ${fr(rond(a, 0))} la première année et de ${fr(rond(b, 0))} la troisième année. ${!h ? "Sans tendance, les deux modèles donnent la même courbe." : k ? "Quand les ventes augmentent, la baisse entre T3 et T4 <strong>devient plus grande</strong>." : "La baisse entre T3 et T4 <strong>reste presque la même</strong>."}`);
   });
 })();
 
@@ -2148,25 +2151,25 @@ function tirM() {
 }
 const ec = (Y, m) => Y.map(y => y - m), ra = (Y, m) => Y.map(y => y / m), LT = (L, d) => L.map(v => `$${p4(v, d)}$`).join(", ");
 function tirerMo() {
-  const S = tirM(), {add, m1, m2, Y1, Y2} = S, i = choisir(suiteN(0, 3).filter(i => Y1[i] !== m1)), e1 = Y1[i] - m1, e2 = Y2[i] - m2, r1 = Y1[i] / m1, r2 = Y2[i] / m2, B = ["additif : les écarts se répètent", "multiplicatif : les rapports se répètent"];
-  return {consigne: `Voici les ventes trimestrielles d'une entreprise, en milliers d'euros.${tabA([["Année 1", ...Y1], ["Année 2", ...Y2]])}Quel modèle convient ?`, empile: true, depart: "y_t\\approx T_t+S_t\\ \\text{ ou }\\ T_t\\times S_t", brut: {val: add ? e2 : r2, calc: add ? e1 : r1, texte: true, S},
-    etapes: [pas("quelles sont les deux moyennes trimestrielles ?", [`$${m1}$ et $${p4(m2)}$`, "Oui."], "Somme des quatre trimestres, divisée par 4.", [[`$${4 * m1}$ et $${p4(4 * m2)}$`, "Ce sont les totaux de l'année."], [`$${Y1[0]}$ et $${Y2[0]}$`, "Ce sont les premiers trimestres."]], `\\bar y_1=${m1}\\qquad\\bar y_2=${p4(m2)}`, "\\text{Moyennes}"),
-      pas(`quels sont les écarts à la moyenne au ${nTR[i]} trimestre, année 1 puis année 2 ?`, [`$${p4(e1)}$ et $${p4(e2)}$`, "Oui."], "Valeur moins moyenne de la même année.", [[`$${p4(-e1)}$ et $${p4(-e2)}$`, "Valeur <strong>moins</strong> moyenne."], [`$${p4(e1)}$ et $${p4(Y2[i] - m1)}$`, "Chaque année a sa propre moyenne."]], `\\text{Écarts : }${p4(e1)}\\ \\text{puis}\\ ${p4(e2)}`, `\\text{T${i + 1}}`),
-      pas("et les rapports à la moyenne ?", [`$${p4(r1, 2)}$ et $${p4(r2, 2)}$`, "Oui."], "Valeur divisée par la moyenne de la même année.", [[`$${p4(1 / r1, 2)}$ et $${p4(1 / r2, 2)}$`, "La fraction est à l'envers."], [`$${p4(r1, 2)}$ et $${p4(Y2[i] / m1, 2)}$`, "Chaque année a sa propre moyenne."]], `\\text{Rapports : }${p4(r1, 2)}\\ \\text{puis}\\ ${p4(r2, 2)}`, `\\text{T${i + 1}}`)],
-    final: {question: "Les autres trimestres se comportent de la même façon. Quel modèle choisir ?", options: [{choix: B[add ? 0 : 1], v: "ok", r: "Oui."}, {choix: B[add ? 1 : 0], v: "non", r: "Comparez les deux années : qu'est-ce qui ne change pas ?"}, {choix: "aucun des deux : les ventes augmentent", v: "non", r: "La hausse est la tendance. Regardez les écarts et les rapports."}]}, verif: add ? `Écarts, chaque année : ${LT(ec(Y1, m1), 0)}.` : `Rapports, chaque année : ${LT(ra(Y1, m1), 2)}.`};
+  const S = tirM(), {add, m1, m2, Y1, Y2} = S, i = choisir(suiteN(0, 3).filter(i => Y1[i] !== m1)), e1 = Y1[i] - m1, e2 = Y2[i] - m2, r1 = Y1[i] / m1, r2 = Y2[i] / m2, B = ["additif : les écarts sont les mêmes chaque année", "multiplicatif : les rapports sont les mêmes chaque année"];
+  return {consigne: `Voici les ventes trimestrielles d'une entreprise, en milliers d'euros.${tabA([["Année 1", ...Y1], ["Année 2", ...Y2]])}Quel modèle faut-il choisir ?`, empile: true, depart: "y_t\\approx T_t+S_t\\ \\text{ ou }\\ T_t\\times S_t", brut: {val: add ? e2 : r2, calc: add ? e1 : r1, texte: true, S},
+    etapes: [pas("quelle est la moyenne des quatre trimestres, pour chaque année ?", [`$${m1}$ et $${p4(m2)}$`, "Oui."], "Pour chaque année, on additionne les quatre trimestres, puis on divise par 4.", [[`$${4 * m1}$ et $${p4(4 * m2)}$`, "Ce sont les totaux de chaque année : il faut encore diviser par 4."], [`$${Y1[0]}$ et $${Y2[0]}$`, "Ce sont les ventes du premier trimestre, pas les moyennes."]], `\\bar y_1=${m1}\\qquad\\bar y_2=${p4(m2)}`, "\\text{Moyennes}"),
+      pas(`au ${nTR[i]} trimestre, quel est l'écart à la moyenne pour l'année 1, puis pour l'année 2 ?`, [`$${p4(e1)}$ et $${p4(e2)}$`, "Oui."], "L'écart est la valeur moins la moyenne de la même année.", [[`$${p4(-e1)}$ et $${p4(-e2)}$`, "C'est dans l'autre sens : la valeur <strong>moins</strong> la moyenne."], [`$${p4(e1)}$ et $${p4(Y2[i] - m1)}$`, "Pour la deuxième année, il faut utiliser la moyenne de la deuxième année."]], `\\text{Écarts : }${p4(e1)}\\ \\text{puis}\\ ${p4(e2)}`, `\\text{T${i + 1}}`),
+      pas("pour ce même trimestre, quel est le rapport à la moyenne, chaque année ?", [`$${p4(r1, 2)}$ et $${p4(r2, 2)}$`, "Oui."], "Le rapport est la valeur divisée par la moyenne de la même année.", [[`$${p4(1 / r1, 2)}$ et $${p4(1 / r2, 2)}$`, "La fraction est à l'envers."], [`$${p4(r1, 2)}$ et $${p4(Y2[i] / m1, 2)}$`, "Pour la deuxième année, il faut utiliser la moyenne de la deuxième année."]], `\\text{Rapports : }${p4(r1, 2)}\\ \\text{puis}\\ ${p4(r2, 2)}`, `\\text{T${i + 1}}`)],
+    final: {question: "Pour les autres trimestres, on trouve la même chose. Quel modèle faut-il choisir ?", options: [{choix: B[add ? 0 : 1], v: "ok", r: "Oui."}, {choix: B[add ? 1 : 0], v: "non", r: "Comparez les deux années. Est-ce que ce sont les écarts ou les rapports qui ne changent pas ?"}, {choix: "aucun des deux : les ventes augmentent", v: "non", r: "Les ventes peuvent augmenter avec les deux modèles. Regardez les écarts et les rapports."}]}, verif: add ? `Les écarts sont les mêmes chaque année : ${LT(ec(Y1, m1), 0)}.` : `Les rapports sont les mêmes chaque année : ${LT(ra(Y1, m1), 2)}.`};
 }
 guide(tirerMo, "l'exercice 6 de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {add, Y1, Y2, m1, m2} = tirM(); return qTexte(`${tabA([["Année 1", ...Y1], ["Année 2", ...Y2]])}Les moyennes sont ${m1} et ${fr(m2)}. Quel modèle convient ?`, add ? "additif" : "multiplicatif", [[add ? "multiplicatif" : "additif", "Comparez les écarts, puis les rapports, d'une année à l'autre."], ["les deux conviennent aussi bien", "Le niveau change : un seul des deux se répète exactement."]], `<p>${add ? "Les écarts" : "Les rapports"} à la moyenne sont les mêmes chaque année.</p>`, () => { const f = (Y, m) => (add ? ec : ra)(Y, m); return f(Y1, m1).every((v, i) => proches(v, f(Y2, m2)[i])) ? [] : ["modèle faux"]; }); },
-  () => { const {Y1, m1} = tirM(), i = alea(0, 3); return qNum({enonce: `La moyenne trimestrielle de l'année est ${m1}. Le ${nTR[i]} trimestre vaut ${Y1[i]}. Quel est son rapport à la moyenne ?`, juste: Y1[i] / m1, calcul: 1 + (Y1[i] - m1) / m1, d: 2, faux: [[m1 / Y1[i], "La fraction est à l'envers."], [Y1[i] - m1, "C'est l'écart."], [Y1[i] / m1 / 4, "La moyenne est déjà trimestrielle."]], corr: `<p>$\\frac{${Y1[i]}}{${m1}}${eg(Y1[i] / m1, 2)}$.</p>`}); },
-  () => { const [t, b] = choisir([["Chaque été, un hôtel fait 40 % de ventes de plus que sa tendance", "saison"], ["Une grève des transports fait chuter les ventes d'un trimestre", "résidu"], ["Depuis cinq ans, le nombre de clients augmente d'environ 3 % par an", "tendance"], ["Une panne informatique ferme le site pendant deux jours", "résidu"], ["Un magasin de jouets vend deux fois plus en décembre, tous les ans", "saison"]]); return qTexte(`« ${t}. » De quoi s'agit-il ?`, `un effet de ${b}`.replace("effet de résidu", "effet résiduel"), ["saison", "tendance", "résidu"].filter(x => x !== b).map(x => [`un effet de ${x}`.replace("effet de résidu", "effet résiduel"), "Est-ce que cela se répète chaque année ? Est-ce une évolution de fond ?"]), "<p>Tendance : évolution de fond. Saison : répétition. Résidu : imprévu.</p>"); },
-  () => { const p = choisir([10, 20, 30]); return qTexte(`Le quatrième trimestre dépasse toujours la tendance de ${p} %. Quel modèle ?`, "multiplicatif", [["additif", "Un pourcentage constant donne un modèle multiplicatif."], ["on ne peut pas savoir", "Le pourcentage constant suffit pour choisir."]], "<p>Même pourcentage : multiplicatif. Même quantité : additif.</p>"); },
-  () => { const p = choisir([15, 25, 40]); return qTexte(`Chaque hiver, la consommation dépasse la tendance de ${p} MWh environ, que l'entreprise soit petite ou grande cette année-là. Quel modèle ?`, "additif", [["multiplicatif", "Une quantité constante donne un modèle additif."], ["on ne peut pas savoir", "La quantité constante suffit pour choisir."]], "<p>Même quantité : additif. Même pourcentage : multiplicatif.</p>"); },
-  () => { const [n, t] = choisir([[4, "des données trimestrielles"], [12, "des données mensuelles"], [7, "des ventes quotidiennes qui se répètent chaque semaine"]]); return qNum({enonce: `Quelle est la période (nombre de saisons par cycle) pour ${t} ?`, juste: n, calcul: n, d: 0, faux: [[n === 4 ? 3 : 4, "Comptez les saisons d'un cycle complet."], [n === 12 ? 52 : 12, "Comptez les saisons d'un cycle complet."], [n === 7 ? 30 : 7, "Comptez les saisons d'un cycle complet."]], corr: `<p>Un cycle complet compte ${n} valeurs.</p>`}); },
-  () => { const a = choisir([30, 40]), m = choisir(a === 30 ? [100, 150] : [100, 160]); return qTexte(`Année 1 : moyenne ${m}, écart de l'été $+${a}$. Année 3 : moyenne ${2 * m}, écart de l'été $+${2 * a}$. Que se répète-t-il ?`, `le rapport : ${fr(1 + a / m, 2)} chaque année`, [["l'écart", "Il double."], ["ni l'écart ni le rapport", `$\\frac{${m + a}}{${m}}=\\frac{${2 * m + 2 * a}}{${2 * m}}$.`], ["la moyenne", "Elle double aussi."]], "<p>Le niveau et l'écart doublent : le rapport ne change pas.</p>", () => proches((m + a) / m, (2 * m + 2 * a) / 2 / m) ? [] : ["rapport"]); },
-  () => qTexte("Sur un graphique, les oscillations deviennent de plus en plus grandes quand la série monte. Quel modèle essayer en premier ?", "multiplicatif", [["additif", "L'amplitude resterait alors constante."], ["aucun : la série est imprévisible", "Des oscillations régulières se prévoient bien."], ["une simple droite", "Elle oublierait les saisons."]], "<p>L'amplitude augmente avec le niveau : c'est le signe du modèle multiplicatif.</p>"),
+  () => { const {add, Y1, Y2, m1, m2} = tirM(); return qTexte(`Voici les ventes d'une entreprise pendant deux ans.${tabA([["Année 1", ...Y1], ["Année 2", ...Y2]])}La moyenne est ${m1} pour l'année 1 et ${fr(m2)} pour l'année 2. Quel modèle faut-il choisir ?`, add ? "additif" : "multiplicatif", [[add ? "multiplicatif" : "additif", "Calculez les écarts et les rapports pour chaque année. Lesquels sont les mêmes les deux années ?"], ["les deux modèles sont aussi bons", "La moyenne change d'une année à l'autre. Les écarts et les rapports ne peuvent donc pas être tous les deux les mêmes."]], `<p>${add ? "Les écarts" : "Les rapports"} à la moyenne sont les mêmes chaque année.</p>`, () => { const f = (Y, m) => (add ? ec : ra)(Y, m); return f(Y1, m1).every((v, i) => proches(v, f(Y2, m2)[i])) ? [] : ["modèle faux"]; }); },
+  () => { const {Y1, m1} = tirM(), i = alea(0, 3); return qNum({enonce: `La moyenne des quatre trimestres est ${m1}. Au ${nTR[i]} trimestre, la valeur est ${Y1[i]}. Quel est le rapport à la moyenne pour ce trimestre ?`, juste: Y1[i] / m1, calcul: 1 + (Y1[i] - m1) / m1, d: 2, faux: [[m1 / Y1[i], "La fraction est à l'envers."], [Y1[i] - m1, "C'est l'écart. Pour le rapport, il faut diviser."], [Y1[i] / m1 / 4, "Il ne faut pas diviser par 4 : la moyenne donnée est déjà celle d'un trimestre."]], corr: `<p>$\\frac{${Y1[i]}}{${m1}}${eg(Y1[i] / m1, 2)}$.</p>`}); },
+  () => { const [t, b] = choisir([["Chaque été, les ventes d'un hôtel sont 40 % plus hautes que la tendance", "saison"], ["Les ventes d'un trimestre baissent à cause d'une grève des transports", "résidu"], ["Depuis cinq ans, le nombre de clients augmente d'environ 3 % par an", "tendance"], ["Une panne informatique ferme le site pendant deux jours", "résidu"], ["Tous les ans, un magasin de jouets vend deux fois plus en décembre", "saison"]]); return qTexte(`« ${t}. » De quoi s'agit-il ?`, `un effet de ${b}`.replace("effet de résidu", "effet résiduel"), ["saison", "tendance", "résidu"].filter(x => x !== b).map(x => [`un effet de ${x}`.replace("effet de résidu", "effet résiduel"), "Posez-vous deux questions. Est-ce que cela revient chaque année au même moment ? Est-ce une hausse ou une baisse qui dure des années ?"]), "<p>La tendance est une hausse ou une baisse qui dure des années. La saison revient chaque année. Le résidu est un événement qu'on ne peut pas prévoir.</p>"); },
+  () => { const p = choisir([10, 20, 30]); return qTexte(`Chaque année, les ventes du quatrième trimestre sont ${p} % plus hautes que la tendance. Quel modèle faut-il choisir ?`, "multiplicatif", [["additif", "Le pourcentage est le même chaque année : c'est le modèle multiplicatif."], ["on ne peut pas savoir", "On peut savoir : le pourcentage est le même chaque année."]], "<p>Si le pourcentage est le même chaque année, le modèle est multiplicatif. Si la quantité est la même, il est additif.</p>"); },
+  () => { const p = choisir([15, 25, 40]); return qTexte(`Une entreprise grandit chaque année. Chaque hiver, sa consommation d'électricité est environ ${p} MWh plus haute que la tendance. Quel modèle faut-il choisir ?`, "additif", [["multiplicatif", "La quantité ajoutée est la même chaque année : c'est le modèle additif."], ["on ne peut pas savoir", "On peut savoir : la quantité ajoutée est la même chaque année."]], "<p>Si la quantité est la même chaque année, le modèle est additif. Si le pourcentage est le même, il est multiplicatif.</p>"); },
+  () => { const [n, t] = choisir([[4, "des données trimestrielles"], [12, "des données mensuelles"], [7, "des ventes quotidiennes qui se répètent chaque semaine"]]); return qNum({enonce: `La période est le nombre de valeurs avant que les saisons recommencent. Quelle est la période pour ${t} ?`, juste: n, calcul: n, d: 0, faux: [[n === 4 ? 3 : 4, "Comptez combien il y a de valeurs avant que cela recommence."], [n === 12 ? 52 : 12, "Comptez combien il y a de valeurs avant que cela recommence."], [n === 7 ? 30 : 7, "Comptez combien il y a de valeurs avant que cela recommence."]], corr: `<p>Cela recommence toutes les ${n} valeurs.</p>`}); },
+  () => { const a = choisir([30, 40]), m = choisir(a === 30 ? [100, 150] : [100, 160]); return qTexte(`L'année 1, la moyenne est ${m} et l'écart de l'été est $+${a}$. L'année 3, la moyenne est ${2 * m} et l'écart de l'été est $+${2 * a}$. Qu'est-ce qui est pareil les deux années ?`, `le rapport : ${fr(1 + a / m, 2)} chaque année`, [["l'écart", "L'écart est deux fois plus grand l'année 3."], ["ni l'écart ni le rapport", `Le rapport est le même : $\\frac{${m + a}}{${m}}=\\frac{${2 * m + 2 * a}}{${2 * m}}$.`], ["la moyenne", "La moyenne est deux fois plus grande l'année 3."]], "<p>La moyenne et l'écart sont tous les deux multipliés par 2. Le rapport ne change donc pas.</p>", () => proches((m + a) / m, (2 * m + 2 * a) / 2 / m) ? [] : ["rapport"]); },
+  () => qTexte("Sur un graphique, les ventes augmentent d'année en année. Les hausses et les baisses de chaque saison deviennent aussi de plus en plus grandes. Quel modèle faut-il essayer en premier ?", "multiplicatif", [["additif", "Avec ce modèle, les hausses et les baisses garderaient la même taille."], ["aucun : on ne peut rien prévoir", "Les saisons reviennent chaque année. On peut donc faire une prévision."], ["une simple droite", "Une droite ne montre pas les saisons."]], "<p>Les hausses et les baisses grandissent en même temps que les ventes : cela fait penser au modèle multiplicatif.</p>"),
 ]);
 demarrerS({N: 1200, controle: (e, b) => { const {add, Y1, Y2, m1, m2} = b.S, same = f => f(Y1, m1).every((v, i) => proches(v, f(Y2, m2)[i])); return same(ec) === add && same(ra) === !add && proches(moy(Y1), m1) && proches(moy(Y2), m2) ? [] : ["modèle ambigu"]; }});
 </script>

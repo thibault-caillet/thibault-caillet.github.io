@@ -388,20 +388,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 1 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Arithmétique ou géométrique&nbsp;?</h1>
-  <p class="chapeau">Une suite <strong>arithmétique</strong> ajoute toujours le même nombre&nbsp;; une suite <strong>géométrique</strong> multiplie toujours par le même nombre. Reconnaître laquelle on a sous les yeux est le premier réflexe de tout le cours de maths financières.</p>
+  <p class="chapeau">Une suite est une liste de nombres dans un ordre donné. Dans une suite <strong>arithmétique</strong>, on ajoute toujours le même nombre. Dans une suite <strong>géométrique</strong>, on multiplie toujours par le même nombre. Dans tout le cours de maths financières, il faut d'abord savoir laquelle des deux on a.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="1">
   <div class="num">1 · La situation</div>
-  <h2>Deux baux pour le même bureau</h2>
-  <p>Une entreprise loue un bureau 500&nbsp;€ par mois la première année. Le bail A prévoit <strong>+20&nbsp;€</strong> chaque année&nbsp;; le bail B prévoit <strong>+4&nbsp;%</strong> chaque année. La deuxième année, les deux loyers valent 520&nbsp;€.</p>
+  <h2>Deux contrats pour louer le même bureau</h2>
+  <p>Une entreprise veut louer un bureau. La première année, le loyer est de 500&nbsp;€ par mois. Elle peut choisir entre deux contrats de location (un contrat de location s'appelle un bail). Avec le bail A, le loyer augmente de <strong>20&nbsp;€</strong> chaque année. Avec le bail B, le loyer augmente de <strong>4&nbsp;%</strong> chaque année. La deuxième année, le loyer est de 520&nbsp;€ avec les deux contrats.</p>
   <div class="qcm">
-    <p class="question">Et la troisième année&nbsp;?</p>
+    <p class="question">Quel est le loyer la troisième année&nbsp;?</p>
     <div class="choix">
       <button type="button" data-v="non" data-r="Le bail B augmente de 4 % du loyer <strong>de l'année précédente</strong> : $520\times0{,}04=20{,}80$, pas 20."><span>540&nbsp;€ pour les deux</span></button>
-      <button type="button" data-v="ok" data-r="Oui : A ajoute 20 € ($520+20=540$) ; B multiplie par $1{,}04$ ($520\times1{,}04=540{,}80$). A <strong>ajoute</strong> toujours la même somme : suite arithmétique. B <strong>multiplie</strong> toujours par le même nombre : suite géométrique."><span>A&nbsp;: 540&nbsp;€&nbsp;; B&nbsp;: 540,80&nbsp;€</span></button>
-      <button type="button" data-v="non" data-r="B n'ajoute pas 40 € : il multiplie par $1{,}04$, soit $520\times1{,}04=540{,}80$ €."><span>A&nbsp;: 540&nbsp;€&nbsp;; B&nbsp;: 560&nbsp;€</span></button>
+      <button type="button" data-v="ok" data-r="Oui. Avec A, on ajoute 20 € : $520+20=540$. Avec B, on multiplie par $1{,}04$ : $520\times1{,}04=540{,}80$. Avec A, on <strong>ajoute</strong> toujours le même nombre : c'est une suite arithmétique. Avec B, on <strong>multiplie</strong> toujours par le même nombre : c'est une suite géométrique."><span>A&nbsp;: 540&nbsp;€&nbsp;; B&nbsp;: 540,80&nbsp;€</span></button>
+      <button type="button" data-v="non" data-r="Avec B, on n'ajoute pas 40 €. On multiplie par $1{,}04$ : $520\times1{,}04=540{,}80$ €."><span>A&nbsp;: 540&nbsp;€&nbsp;; B&nbsp;: 560&nbsp;€</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -410,8 +410,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="1">
   <div class="num">2 · L'idée</div>
-  <h2>Regarder les écarts… ou les rapports</h2>
-  <p>Choisissez une suite, puis affichez sous chaque terme ce qui le sépare du précédent&nbsp;: la <strong>différence</strong> <span class="m">u_{n+1}-u_n</span> ou le <strong>quotient</strong> <span class="m">\dfrac{u_{n+1}}{u_n}</span>. Quand l'un des deux est toujours le même, la suite a un nom.</p>
+  <h2>Regarder les différences ou les quotients</h2>
+  <p>Les nombres d'une suite s'appellent les termes. Choisissez une suite. Pour comparer chaque terme avec le terme juste avant, affichez la <strong>différence</strong> <span class="m">u_{n+1}-u_n</span> ou le <strong>quotient</strong> <span class="m">\dfrac{u_{n+1}}{u_n}</span>. Si la différence est toujours la même, la suite est arithmétique. Si le quotient est toujours le même, la suite est géométrique.</p>
   <div class="scene">
     <div class="puces" id="p-suites"></div>
     <div class="md" id="def-suite" data-manuel></div>
@@ -421,49 +421,49 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-suite" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Les deux familles.</strong></p>
+    <p><strong>Les deux sortes de suites.</strong> Le nombre qu'on ajoute, ou par lequel on multiplie, s'appelle la <strong>raison</strong>.</p>
     <ul>
       <li><strong>Arithmétique</strong> de raison <span class="m">r</span>&nbsp;: <span class="m">u_{n+1}=u_n+r</span> pour tout <span class="m">n</span>. Les différences sont toutes égales à <span class="m">r</span>.</li>
       <li><strong>Géométrique</strong> de raison <span class="m">q&gt;0</span>&nbsp;: <span class="m">u_{n+1}=q\times u_n</span> pour tout <span class="m">n</span>. Les quotients sont tous égaux à <span class="m">q</span>.</li>
     </ul>
-    <p>Dans ce cours, les raisons géométriques sont toujours <strong>strictement positives</strong>.</p>
+    <p>Dans ce cours, la raison d'une suite géométrique est toujours <strong>strictement positive</strong>.</p>
   </div>
 </section>
 
 <!-- =============== 3. MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="1">
   <div class="num">3 · La méthode</div>
-  <h2>Conjecturer, puis prouver</h2>
+  <h2>Deviner, puis prouver</h2>
   <div class="encadre">
     <ol>
-      <li><strong>Calculer quelques termes</strong> (<span class="m">u_0</span>, <span class="m">u_1</span>, <span class="m">u_2</span>, <span class="m">u_3</span>) et leurs différences, ou leurs quotients. Cela permet de <em>deviner</em> (conjecturer).</li>
-      <li><strong>Prouver pour tout <span class="m">n</span></strong>&nbsp;: calculer <span class="m">u_{n+1}-u_n</span> (ou <span class="m">\dfrac{u_{n+1}}{u_n}</span>) avec <span class="m">n</span> quelconque. Si le résultat ne dépend pas de <span class="m">n</span>, c'est prouvé.</li>
-      <li><strong>Pour dire «&nbsp;non&nbsp;»</strong>, un seul contre-exemple suffit&nbsp;: deux différences distinctes, deux quotients distincts.</li>
+      <li><strong>Calculer quelques termes</strong> (<span class="m">u_0</span>, <span class="m">u_1</span>, <span class="m">u_2</span>, <span class="m">u_3</span>) et leurs différences, ou leurs quotients. On peut alors <em>deviner</em> si la suite est arithmétique ou géométrique. En maths, on dit «&nbsp;conjecturer&nbsp;».</li>
+      <li><strong>Prouver pour tout <span class="m">n</span></strong>&nbsp;: calculer <span class="m">u_{n+1}-u_n</span> (ou <span class="m">\dfrac{u_{n+1}}{u_n}</span>) en gardant la lettre <span class="m">n</span>. S'il n'y a plus de <span class="m">n</span> dans le résultat, c'est prouvé.</li>
+      <li><strong>Pour prouver que c'est faux</strong>, un seul contre-exemple suffit. Si deux différences ne sont pas égales, la suite n'est pas arithmétique. Si deux quotients ne sont pas égaux, elle n'est pas géométrique.</li>
     </ol>
-    <p>En gestion&nbsp;: «&nbsp;+3&nbsp;€ par an&nbsp;» donne <span class="m">u_{n+1}=u_n+3</span>&nbsp;; «&nbsp;+3&nbsp;% par an&nbsp;» donne <span class="m">u_{n+1}=1{,}03\,u_n</span>&nbsp;; «&nbsp;−3&nbsp;% par an&nbsp;» donne <span class="m">u_{n+1}=0{,}97\,u_n</span>.</p>
+    <p>Exemples en gestion&nbsp;: «&nbsp;+3&nbsp;€ par an&nbsp;» donne <span class="m">u_{n+1}=u_n+3</span>&nbsp;; «&nbsp;+3&nbsp;% par an&nbsp;» donne <span class="m">u_{n+1}=1{,}03\,u_n</span>&nbsp;; «&nbsp;−3&nbsp;% par an&nbsp;» donne <span class="m">u_{n+1}=0{,}97\,u_n</span>.</p>
   </div>
 
   <h3>Exemple 1 · Guidé</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Nature de la suite définie par <span class="m">w_n=7-2n</span>&nbsp;?</p>
+      <p>On donne la suite <span class="m">w_n=7-2n</span>. Est-elle arithmétique, géométrique, ou ni l'une ni l'autre&nbsp;? On calcule les premiers termes&nbsp;:</p>
       <div class="md">w_0=7,\quad w_1=5,\quad w_2=3,\quad w_3=1</div>
-      <p>Les différences valent toutes <span class="m">-2</span>&nbsp;: on <em>conjecture</em> une suite arithmétique de raison <span class="m">-2</span>.</p>
+      <p>Les différences sont toutes égales à <span class="m">-2</span>. On <em>pense</em> donc que la suite est arithmétique de raison <span class="m">-2</span>. C'est une conjecture&nbsp;: il faut encore la prouver.</p>
     </div>
     <div class="etape">
       <div class="qcm">
         <p class="question">Comment le prouver pour tout <span class="m">n</span>&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="Trois différences égales ne disent rien de $w_{100}-w_{99}$ : c'est une conjecture, pas une preuve."><span>Les trois différences sont égales, c'est suffisant</span></button>
-          <button type="button" data-v="ok" data-r="Oui : on remplace $n$ par $n+1$ dans la formule, avec des parenthèses, puis on soustrait."><span>Calculer <span class="m">w_{n+1}-w_n</span> avec <span class="m">n</span> quelconque</span></button>
-          <button type="button" data-v="non" data-r="Le quotient sert à tester une suite géométrique. Ici, les différences sont constantes."><span>Calculer <span class="m">\dfrac{w_{n+1}}{w_n}</span></span></button>
+          <button type="button" data-v="non" data-r="On a calculé seulement trois différences. On ne sait pas encore combien vaut $w_{100}-w_{99}$. C'est une conjecture, pas une preuve."><span>C'est déjà prouvé, car les trois différences sont égales</span></button>
+          <button type="button" data-v="ok" data-r="Oui : on remplace $n$ par $n+1$ dans la formule, avec des parenthèses, puis on soustrait."><span>Calculer <span class="m">w_{n+1}-w_n</span> en gardant la lettre <span class="m">n</span></span></button>
+          <button type="button" data-v="non" data-r="On calcule le quotient pour une suite géométrique. Ici, ce sont les différences qui sont toujours les mêmes."><span>Calculer <span class="m">\dfrac{w_{n+1}}{w_n}</span></span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">\begin{aligned} w_{n+1}-w_n &= 7-2(\inc{n+1})-(7-2n) \\ &= 7-2n-2-7+2n \\ &= -2 \end{aligned}</div>
-      <p>Le résultat ne dépend pas de <span class="m">n</span>&nbsp;: <span class="m">(w_n)</span> est <strong>arithmétique de raison <span class="m">-2</span></strong>. Comme <span class="m">r&lt;0</span>, elle est décroissante.</p>
+      <p>Il n'y a plus de <span class="m">n</span> dans le résultat. La suite <span class="m">(w_n)</span> est donc <strong>arithmétique de raison <span class="m">-2</span></strong>. Comme <span class="m">r&lt;0</span>, la suite est décroissante.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -471,7 +471,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 2 · Une formule avec une puissance (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Nature de la suite définie par <span class="m">p_n=2\times3^n</span>&nbsp;? Premiers termes&nbsp;: <span class="m">2,\ 6,\ 18,\ 54</span>.</p>
+      <p>On donne la suite <span class="m">p_n=2\times3^n</span>. Ses premiers termes sont <span class="m">2,\ 6,\ 18,\ 54</span>. Est-elle arithmétique, géométrique, ou ni l'une ni l'autre&nbsp;?</p>
       <div class="saisie" data-reponse="3" data-ok="Exact : $\dfrac{p_{n+1}}{p_n}=\dfrac{2\times3^{n+1}}{2\times3^n}=3$, pour tout $n$." data-non="Écrivez $p_{n+1}=2\times3^{n+1}$, puis simplifiez le quotient par $2\times3^n$." data-aide="$\dfrac{3^{n+1}}{3^n}=3^{n+1-n}=3^1$.">
         <p class="question">Que vaut <span class="m">\dfrac{p_{n+1}}{p_n}</span> pour tout <span class="m">n</span>&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Valeur du quotient</label><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
@@ -479,7 +479,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       </div>
     </div>
     <div class="etape">
-      <p><span class="m">(p_n)</span> est <strong>géométrique de raison 3</strong>, de premier terme <span class="m">p_0=2&gt;0</span>&nbsp;: comme <span class="m">q&gt;1</span>, elle est croissante.</p>
+      <p>La suite <span class="m">(p_n)</span> est <strong>géométrique de raison 3</strong>. Son premier terme <span class="m">p_0=2</span> est positif et <span class="m">q&gt;1</span>, donc la suite est croissante.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -487,8 +487,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 3 · Ni l'une ni l'autre (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>On pose <span class="m">z_0=10</span> et <span class="m">z_{n+1}=2z_n-5</span>.</p>
-      <div class="saisie" data-reponse="45" data-ok="Exact : $z_1=2\times10-5=15$, $z_2=2\times15-5=25$, $z_3=2\times25-5=45$." data-non="Calculez de proche en proche : $z_1=2\times10-5$, puis $z_2=2z_1-5$…" data-aide="$z_1=15$, $z_2=25$.">
+      <p>On donne la suite qui commence par <span class="m">z_0=10</span>, avec <span class="m">z_{n+1}=2z_n-5</span>&nbsp;: pour passer d'un terme au suivant, on multiplie par 2, puis on enlève 5.</p>
+      <div class="saisie" data-reponse="45" data-ok="Exact : $z_1=2\times10-5=15$, $z_2=2\times15-5=25$, $z_3=2\times25-5=45$." data-non="Calculez les termes un par un : $z_1=2\times10-5$, puis $z_2=2z_1-5$…" data-aide="$z_1=15$, $z_2=25$.">
         <p class="question">Que vaut <span class="m">z_3</span>&nbsp;?</p>
         <div class="champ"><label for="ex3" class="sr">Valeur de z3</label><span class="m">z_3=</span><input id="ex3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
@@ -497,11 +497,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="etape">
       <div class="md">\begin{gathered} \text{différences : } 5\ ;\ 10\ ;\ 20 \\ \text{quotients : } 1{,}5\ ;\ \approx1{,}67\ ;\ 1{,}8 \end{gathered}</div>
       <div class="qcm">
-        <p class="question">Que conclure&nbsp;?</p>
+        <p class="question">Comment est cette suite&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="Les différences changent : $5$, puis $10$."><span>Arithmétique de raison 5</span></button>
-          <button type="button" data-v="non" data-r="Le «&nbsp;$\times2$&nbsp;» de la formule est suivi d'un «&nbsp;$-5$&nbsp;» : les quotients ne sont pas égaux à 2 ($15/10=1{,}5$)."><span>Géométrique de raison 2</span></button>
-          <button type="button" data-v="ok" data-r="Oui : un contre-exemple suffit. $z_2-z_1\neq z_1-z_0$ et $\dfrac{z_2}{z_1}\neq\dfrac{z_1}{z_0}$. La notion 5 montre comment étudier ce type de suite."><span>Ni arithmétique, ni géométrique</span></button>
+          <button type="button" data-v="non" data-r="Les différences ne sont pas toujours les mêmes : $5$, puis $10$."><span>Arithmétique de raison 5</span></button>
+          <button type="button" data-v="non" data-r="On multiplie par 2, mais ensuite on enlève 5. Les quotients ne sont donc pas égaux à 2 : par exemple, $15/10=1{,}5$."><span>Géométrique de raison 2</span></button>
+          <button type="button" data-v="ok" data-r="Oui : un contre-exemple suffit. $z_2-z_1\neq z_1-z_0$ et $\dfrac{z_2}{z_1}\neq\dfrac{z_1}{z_0}$. Vous étudierez ce type de suite dans la notion 5."><span>Ni arithmétique, ni géométrique</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -510,10 +510,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div class="encadre">
-    <p><strong>Sens de variation, sans calcul.</strong></p>
+    <p><strong>Croissante ou décroissante&nbsp;?</strong> Il suffit de regarder la raison.</p>
     <ul>
-      <li>Arithmétique&nbsp;: croissante si <span class="m">r&gt;0</span>, décroissante si <span class="m">r&lt;0</span>.</li>
-      <li>Géométrique avec <span class="m">u_0&gt;0</span>&nbsp;: croissante si <span class="m">q&gt;1</span>, décroissante si <span class="m">0&lt;q&lt;1</span>. Une baisse de 5&nbsp;% par an (<span class="m">q=0{,}95</span>) donne une suite décroissante.</li>
+      <li>Une suite arithmétique est croissante si <span class="m">r&gt;0</span>, décroissante si <span class="m">r&lt;0</span>.</li>
+      <li>Une suite géométrique avec <span class="m">u_0&gt;0</span> est croissante si <span class="m">q&gt;1</span>, décroissante si <span class="m">0&lt;q&lt;1</span>. Par exemple, avec une baisse de 5&nbsp;% par an, <span class="m">q=0{,}95</span> et la suite est décroissante.</li>
     </ul>
   </div>
 </section>
@@ -525,24 +525,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · Nature de la suite <span class="m">4\ ;\ 8\ ;\ 12\ ;\ 16\ ;\ \dots</span></div>
+      <div class="titre">Copie A · Que peut-on dire de la suite <span class="m">4\ ;\ 8\ ;\ 12\ ;\ 16\ ;\ \dots</span>&nbsp;?</div>
       <button type="button" class="ligne" data-r="Juste : $8/4=2$."><span class="m">\dfrac{u_1}{u_0}=\dfrac84=2</span></button>
-      <button type="button" class="ligne" data-faux="Un seul quotient ne prouve rien : $\dfrac{u_2}{u_1}=\dfrac{12}{8}=1{,}5\neq2$. Les différences valent toutes 4 : la suite est arithmétique de raison 4, et $u_4=20$."><span>donc la suite est géométrique de raison 2</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">u_4=16\times2=32</span></button>
+      <button type="button" class="ligne" data-faux="Avec un seul quotient, on ne peut pas conclure : $\dfrac{u_2}{u_1}=\dfrac{12}{8}=1{,}5\neq2$. Les différences sont toutes égales à 4 : la suite est donc arithmétique de raison 4, et $u_4=20$."><span>donc la suite est géométrique de raison 2</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">u_4=16\times2=32</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Un salaire de 1&nbsp;800&nbsp;€ augmente de 2&nbsp;% par an</div>
       <button type="button" class="ligne" data-r="Juste."><span class="m">u_0=1\,800</span></button>
       <button type="button" class="ligne" data-r="Juste : $1\,800\times1{,}02=1\,836$."><span class="m">u_1=1\,800\times1{,}02=1\,836</span></button>
-      <button type="button" class="ligne" data-faux="L'augmentation n'est pas toujours de 36 € : $u_2=1\,836\times1{,}02=1\,872{,}72$, soit $+36{,}72$ €. On multiplie toujours par $1{,}02$ : la suite est géométrique de raison $1{,}02$."><span>suite arithmétique de raison <span class="m">36</span></span></button>
+      <button type="button" class="ligne" data-faux="L'augmentation n'est pas toujours de 36 €. La deuxième année, $u_2=1\,836\times1{,}02=1\,872{,}72$ : le salaire augmente de $36{,}72$ €. On multiplie toujours par $1{,}02$ : la suite est géométrique de raison $1{,}02$."><span>donc la suite est arithmétique de raison <span class="m">36</span></span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · Nature de la suite <span class="m">v_n=5\times0{,}8^n</span></div>
-      <button type="button" class="ligne" data-faux="Remplacer $n$ par $n+1$ change l'exposant : $v_{n+1}=5\times0{,}8^{n+1}$. Puis $\dfrac{v_{n+1}}{v_n}=0{,}8$ : géométrique de raison $0{,}8$, décroissante."><span class="m">v_{n+1}=5\times0{,}8^n+1</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">v_{n+1}-v_n=1</span>&nbsp;: arithmétique de raison 1</button>
-      <button type="button" class="ligne" data-r="C'est cohérent avec la ligne précédente ($r=1>0$). L&#x27;erreur est avant… et $v_1=4<v_0=5$ aurait dû alerter."><span>donc <span class="m">(v_n)</span> est croissante</span></button>
+      <div class="titre">Copie C · Que peut-on dire de la suite <span class="m">v_n=5\times0{,}8^n</span>&nbsp;?</div>
+      <button type="button" class="ligne" data-faux="Quand on remplace $n$ par $n+1$, c'est l'exposant qui change : $v_{n+1}=5\times0{,}8^{n+1}$. On trouve ensuite $\dfrac{v_{n+1}}{v_n}=0{,}8$. La suite est donc géométrique de raison $0{,}8$, et elle est décroissante."><span class="m">v_{n+1}=5\times0{,}8^n+1</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">v_{n+1}-v_n=1</span>, donc la suite est arithmétique de raison 1</button>
+      <button type="button" class="ligne" data-r="Cette ligne est logique après la ligne d&#x27;avant ($r=1>0$), mais la ligne d&#x27;avant est fausse. L&#x27;erreur est plus haut. On pouvait la voir en calculant deux termes : $v_1=4<v_0=5$."><span>donc <span class="m">(v_n)</span> est croissante</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -552,7 +552,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="1">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Des suites tirées au hasard&nbsp;: calculez les premiers termes, repérez ce qui est constant, prouvez, puis concluez.</p>
+  <p>On vous donne une suite au hasard. Calculez les premiers termes. Regardez si les différences ou les quotients sont toujours les mêmes. Prouvez-le, puis donnez votre conclusion.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -562,17 +562,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Arithmétique&nbsp;: on <strong>ajoute</strong> toujours <span class="m">r</span>, <span class="m">u_{n+1}=u_n+r</span>. Géométrique&nbsp;: on <strong>multiplie</strong> toujours par <span class="m">q&gt;0</span>, <span class="m">u_{n+1}=q\,u_n</span>.</li>
-      <li>Différences constantes&nbsp;: arithmétique. Quotients constants&nbsp;: géométrique.</li>
-      <li>Quelques termes&nbsp;: une conjecture. Un calcul avec <span class="m">n</span> quelconque&nbsp;: une preuve. Un contre-exemple suffit pour dire non.</li>
-      <li>«&nbsp;+t&nbsp;% par période&nbsp;» donne <span class="m">q=1+t</span>&nbsp;; «&nbsp;−t&nbsp;%&nbsp;» donne <span class="m">q=1-t</span>.</li>
-      <li>Sens&nbsp;: <span class="m">r&gt;0</span> croissante&nbsp;; avec <span class="m">u_0&gt;0</span>, <span class="m">q&gt;1</span> croissante et <span class="m">0&lt;q&lt;1</span> décroissante.</li>
+      <li>Dans une suite arithmétique, on <strong>ajoute</strong> toujours <span class="m">r</span>&nbsp;: <span class="m">u_{n+1}=u_n+r</span>. Dans une suite géométrique, on <strong>multiplie</strong> toujours par <span class="m">q&gt;0</span>&nbsp;: <span class="m">u_{n+1}=q\,u_n</span>.</li>
+      <li>Si les différences sont toujours les mêmes, la suite est arithmétique. Si les quotients sont toujours les mêmes, la suite est géométrique.</li>
+      <li>Avec quelques termes, on peut seulement deviner (conjecture). Pour prouver, il faut faire le calcul en gardant la lettre <span class="m">n</span>. Pour prouver que c'est faux, un seul contre-exemple suffit.</li>
+      <li>Avec une hausse de <span class="m">t</span> à chaque période, <span class="m">q=1+t</span>. Avec une baisse de <span class="m">t</span>, <span class="m">q=1-t</span>. Le taux <span class="m">t</span> est écrit en nombre décimal&nbsp;: 4&nbsp;% s'écrit 0,04.</li>
+      <li>Une suite arithmétique est croissante si <span class="m">r&gt;0</span> et décroissante si <span class="m">r&lt;0</span>. Une suite géométrique avec <span class="m">u_0&gt;0</span> est croissante si <span class="m">q&gt;1</span> et décroissante si <span class="m">0&lt;q&lt;1</span>.</li>
     </ol>
   </div>
   <div class="suite">
     <div class="carte"><b>Sur la feuille 1</b>Exercice 1 (partie I).</div>
     <div class="carte"><b>Dans le cours</b>Suites numériques (II)&nbsp;: définitions, méthode «&nbsp;Reconnaître une suite&nbsp;», sens de variation.</div>
-    <div class="carte"><b>Notion suivante</b>Passer d'un terme à un autre, retrouver la raison.</div>
+    <div class="carte"><b>Notion suivante</b>Calculer un terme à partir d'un autre et retrouver la raison.</div>
   </div>
   <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques financières · Thibault Caillet</p>
 </section>
@@ -708,7 +708,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -777,7 +777,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -862,7 +862,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1015,7 +1015,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1060,12 +1060,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1434,9 +1434,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1567,10 +1567,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1681,8 +1681,8 @@ const sens1 = (nature, r, u0) => nature === "ar" ? (r > 0 ? "croissante" : "déc
     const nom = mode === "diff" ? "différences" : "quotients (arrondis au millième)";
     mes.innerHTML = cst
       ? `<span class="okc">Les ${nom} sont ${mode === "diff" ? "toutes égales" : "tous égaux"} à ${mode === "diff" ? fr(e[0], 2) : fr(e[0], 3)}&nbsp;: la suite semble ${mode === "diff" ? "arithmétique" : "géométrique"} de raison ${fr(e[0], 3)}.</span>`
-      : `Les ${nom} changent d'un terme à l'autre&nbsp;: la suite n'est pas ${mode === "diff" ? "arithmétique" : "géométrique"}.` +
-        (choix === 0 && mode === "quot" ? " Remarquez&nbsp;: le premier quotient vaut 1,04, comme pour le bail B, puis il baisse." : "");
+      : `Les ${nom} ne sont pas toujours les mêmes&nbsp;: la suite n'est pas ${mode === "diff" ? "arithmétique" : "géométrique"}.` +
+        (choix === 0 && mode === "quot" ? " Attention&nbsp;: le premier quotient est 1,04, comme pour le bail B, mais les quotients suivants sont plus petits." : "");
   }
   puces.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { choix = +b.dataset.i; dessiner(); } });
   $("#b-diff").addEventListener("click", () => { mode = "diff"; dessiner(); });
@@ -1698,7 +1698,7 @@ function suiteAuHasard1() {
   if (type === "ar_expl") {
     const a = choisir([2, 3, 5, 7, 10, 12, 20, 50, 100]), b = choisir([-1, 1]) * alea(2, 9);
     def = `u_n=${lin1(a, b)}`; f = n => a + b * n; nature = "ar"; r = b;
-    faux2 = {u: [0, 1, 2, 3].map(n => (a + b) * n), r: `Priorités : dans $${lin1(a, b)}$, on calcule d'abord $${b}n$, puis on ajoute $${a}$.`};
+    faux2 = {u: [0, 1, 2, 3].map(n => (a + b) * n), r: `Attention aux priorités : dans $${lin1(a, b)}$, on calcule d'abord $${b}n$, puis on ajoute $${a}$.`};
     preuve = `u_{n+1}-u_n=${a}${sg(b)}(n+1)-(${lin1(a, b)})=${nt(b)}`;
   } else if (type === "ar_rec") {
     const a = choisir([5, 10, 20, 50, 100, 200]), b = nonNul(-9, 9) * choisir([1, 1, 10]);
@@ -1708,7 +1708,7 @@ function suiteAuHasard1() {
   } else if (type === "ge_expl") {
     const a = choisir([2, 3, 5, 10, 100, 200]), q = choisir([2, 3, .5, 1.1, 1.2, .9, 1.5]);
     def = `u_n=${a}\\times${nt(q)}^n`; f = n => a * q ** n; nature = "ge"; r = q;
-    faux2 = {u: [0, 1, 2, 3].map(n => arrondi(a * q) ** n), r: `Priorités : la puissance porte sur $${nt(q)}$ seulement, pas sur $${a}\\times${nt(q)}$.`};
+    faux2 = {u: [0, 1, 2, 3].map(n => arrondi(a * q) ** n), r: `Attention aux priorités : seul $${nt(q)}$ est à la puissance $n$, pas $${a}\\times${nt(q)}$.`};
     preuve = `\\dfrac{u_{n+1}}{u_n}=\\dfrac{${a}\\times${nt(q)}^{n+1}}{${a}\\times${nt(q)}^{n}}=${nt(q)}`;
   } else if (type === "ge_rec") {
     const a = choisir([10, 20, 50, 100, 200, 1000]), q = choisir([2, 3, .5, 1.1, 1.2, .9, .8]);
@@ -1739,44 +1739,44 @@ function tirerNature() {
   const qTeX = x => Number.isFinite(x) ? nb1(x) : "\\text{—}";
   const tests = `\\begin{gathered} \\text{différences : } ${d.map(x => nt(x)).join("\\ ;\\ ")} \\\\ \\text{quotients : } ${qs.map(qTeX).join("\\ ;\\ ")} \\end{gathered}`;
   const decal = [1, 2, 3, 4].map(n => u[n]);
-  const etape1 = { question: "quels sont les quatre premiers termes&nbsp;?", choix: `$${termes1(u)}$`, ok: "Oui.", indice: s.def.startsWith("u_n") ? "Remplacez $n$ par 0, 1, 2 puis 3 dans la formule." : "Partez de $u_0$ et appliquez la règle pour obtenir $u_1$, puis $u_2$…",
-    faux: [{choix: `$${termes1(decal)}$`, v: "non", r: "Le premier terme est $u_0$ : on commence à $n=0$."}, {choix: `$${termes1(s.faux2.u)}$`, v: "non", r: s.faux2.r}].filter(x => x.choix !== `$${termes1(u)}$`),
+  const etape1 = { question: "quels sont les quatre premiers termes&nbsp;?", choix: `$${termes1(u)}$`, ok: "Oui.", indice: s.def.startsWith("u_n") ? "Dans la formule, remplacez $n$ par 0, puis par 1, 2 et 3." : "Partez de $u_0$. Utilisez la formule pour calculer $u_1$, puis $u_2$, puis $u_3$.",
+    faux: [{choix: `$${termes1(decal)}$`, v: "non", r: "Vous avez commencé à $u_1$. Le premier terme est $u_0$ : on commence à $n=0$."}, {choix: `$${termes1(s.faux2.u)}$`, v: "non", r: s.faux2.r}].filter(x => x.choix !== `$${termes1(u)}$`),
     ligne: termes1(u), note: "\\text{Premiers termes}" };
   const bon2 = s.nature === "ar" ? "diff" : s.nature === "ge" ? "quot" : "aucun";
-  const T2 = {diff: "les différences $u_{n+1}-u_n$", quot: "les quotients $\\dfrac{u_{n+1}}{u_n}$", aucun: "ni les unes ni les autres"};
+  const T2 = {diff: "les différences $u_{n+1}-u_n$", quot: "les quotients $\\dfrac{u_{n+1}}{u_n}$", aucun: "ni les différences, ni les quotients"};
   const R2 = {diff: `Les différences ne sont pas toutes égales : $${d.map(x => nt(x)).join("$, $")}$.`, quot: `Les quotients ne sont pas tous égaux : $${qs.map(qTeX).join("$, $")}$.`,
-    aucun: s.nature === "ar" ? `Les différences valent toutes $${nt(d[0])}$.` : `Les quotients valent tous $${nt(qs[0])}$.`};
-  const etape2 = { question: "qu'est-ce qui est constant&nbsp;?", choix: T2[bon2], ok: bon2 === "diff" ? `Oui : $+${nt(d[0])}$ à chaque fois.`.replace("+-", "-") : bon2 === "quot" ? `Oui : $\\times${nt(qs[0])}$ à chaque fois.` : "Oui : ni les différences ni les quotients ne sont constants.",
+    aucun: s.nature === "ar" ? `Les différences sont toutes égales à $${nt(d[0])}$.` : `Les quotients sont tous égaux à $${nt(qs[0])}$.`};
+  const etape2 = { question: "qu'est-ce qui est toujours pareil&nbsp;?", choix: T2[bon2], ok: bon2 === "diff" ? `Oui : $+${nt(d[0])}$ à chaque fois.`.replace("+-", "-") : bon2 === "quot" ? `Oui : $\\times${nt(qs[0])}$ à chaque fois.` : "Oui : les différences changent, et les quotients aussi.",
     indice: "Calculez $u_1-u_0$, $u_2-u_1$, $u_3-u_2$, puis les quotients $\\dfrac{u_1}{u_0}$, $\\dfrac{u_2}{u_1}$…",
     faux: ["diff", "quot", "aucun"].filter(k => k !== bon2).map(k => ({choix: T2[k], v: "non", r: R2[k]})), ligne: tests, note: "\\text{Différences et quotients}" };
   let etape3;
   if (s.nature === "ni") {
-    etape3 = { question: "comment conclure&nbsp;?", choix: "Un contre-exemple suffit", ok: "Oui : pour dire «&nbsp;non&nbsp;», un seul cas suffit.", indice: "Pour montrer qu'une propriété est fausse, faut-il un calcul général ou un seul cas ?",
-      faux: [{choix: "Il faut calculer $u_{n+1}-u_n$ pour tout $n$", v: "non", r: "Un calcul général sert à prouver que c'est vrai. Pour montrer que c'est faux, un seul contre-exemple suffit."},
-        {choix: "On ne peut pas conclure sans plus de termes", v: "non", r: "Deux différences distinctes suffisent déjà à exclure une suite arithmétique."}],
+    etape3 = { question: "comment prouver que la suite n'est ni arithmétique ni géométrique&nbsp;?", choix: "Un contre-exemple suffit", ok: "Oui : pour prouver que c'est faux, un seul exemple suffit.", indice: "Pour prouver qu'une phrase est fausse, faut-il un calcul avec $n$, ou un seul exemple ?",
+      faux: [{choix: "Il faut calculer $u_{n+1}-u_n$ pour tout $n$", v: "non", r: "On fait ce calcul pour prouver que c'est vrai. Pour prouver que c'est faux, un seul contre-exemple suffit."},
+        {choix: "Il faut calculer plus de termes pour conclure", v: "non", r: "On a déjà assez de termes : deux différences ne sont pas égales, donc la suite n'est pas arithmétique. Deux quotients ne sont pas égaux, donc elle n'est pas géométrique."}],
       ligne: `u_2-u_1\\neq u_1-u_0\\ \\text{ et }\\ \\dfrac{u_2}{u_1}\\neq\\dfrac{u_1}{u_0}`, note: "\\text{Contre-exemple}" };
   } else {
     const diff = s.nature === "ar";
-    etape3 = { question: "comment le prouver pour <strong>tout</strong> $n$&nbsp;?", choix: diff ? "Calculer $u_{n+1}-u_n$ avec $n$ quelconque" : "Calculer $\\dfrac{u_{n+1}}{u_n}$ avec $n$ quelconque",
-      ok: "Oui : si le résultat ne dépend pas de $n$, c'est prouvé.", indice: "Quelques termes donnent une conjecture. Que faut-il pour une preuve ?",
-      faux: [{choix: "Les trois calculs ci-dessus suffisent", v: "non", r: "Trois cas ne disent rien de $u_{100}$ : c'est une conjecture, pas une preuve."},
-        {choix: diff ? "Calculer $\\dfrac{u_{n+1}}{u_n}$ avec $n$ quelconque" : "Calculer $u_{n+1}-u_n$ avec $n$ quelconque", v: "non", r: diff ? "Ce sont les différences qui sont constantes ici." : "Ce sont les quotients qui sont constants ici."}],
+    etape3 = { question: "comment le prouver pour <strong>tout</strong> $n$&nbsp;?", choix: diff ? "Calculer $u_{n+1}-u_n$ en gardant la lettre $n$" : "Calculer $\\dfrac{u_{n+1}}{u_n}$ en gardant la lettre $n$",
+      ok: "Oui : s'il n'y a plus de $n$ dans le résultat, c'est prouvé.", indice: "Avec quelques termes, on peut seulement deviner. Quel calcul marche pour tous les $n$ ?",
+      faux: [{choix: "C'est déjà prouvé avec les calculs au-dessus", v: "non", r: "On a vérifié seulement les premiers termes. On ne sait rien sur $u_{100}$ : c'est une conjecture, pas une preuve."},
+        {choix: diff ? "Calculer $\\dfrac{u_{n+1}}{u_n}$ en gardant la lettre $n$" : "Calculer $u_{n+1}-u_n$ en gardant la lettre $n$", v: "non", r: diff ? "Ici, ce sont les différences qui sont toujours les mêmes." : "Ici, ce sont les quotients qui sont toujours les mêmes."}],
       ligne: s.preuve, note: "\\text{Pour tout } n" };
   }
   let options;
   const NI = "ni arithmétique, ni géométrique";
-  if (s.nature === "ni") options = [{choix: NI, v: "ok", r: "Oui."}, {choix: `arithmétique de raison $${nt(d[0])}$`, v: "non", r: "Les différences ne sont pas constantes."}, {choix: `géométrique de raison $${nb1(qs[0])}$`, v: "non", r: "Les quotients ne sont pas constants."}];
+  if (s.nature === "ni") options = [{choix: NI, v: "ok", r: "Oui."}, {choix: `arithmétique de raison $${nt(d[0])}$`, v: "non", r: "Les différences ne sont pas toujours les mêmes."}, {choix: `géométrique de raison $${nb1(qs[0])}$`, v: "non", r: "Les quotients ne sont pas toujours les mêmes."}];
   else {
     const nom = s.nature === "ar" ? "arithmétique" : "géométrique", sens = sens1(s.nature, s.r, u[0]), autre = sens === "croissante" ? "décroissante" : "croissante";
     options = [{choix: `${nom} de raison $${nt(s.r)}$, ${sens}`, v: "ok", r: "Oui."},
       {choix: `${nom} de raison $${nt(s.r)}$, ${autre}`, v: "non", r: s.nature === "ar" ? `$r=${nt(s.r)}$ est ${s.r > 0 ? "positif" : "négatif"}.` : `$u_0>0$ et $q=${nt(s.r)}$ est ${s.r > 1 ? "plus grand" : "plus petit"} que 1.`},
       {choix: s.nature === "ar" ? `géométrique de raison $${nt(s.r)}$, ${sens}` : `arithmétique de raison $${nt(s.r)}$, ${sens}`, v: "non", r: s.nature === "ar" ? "On ajoute $r$ : c'est une suite arithmétique." : "On multiplie par $q$ : c'est une suite géométrique."},
-      {choix: NI, v: "non", r: "Le calcul pour tout $n$ a donné une constante."}];
+      {choix: NI, v: "non", r: s.nature === "ar" ? "On a prouvé que les différences sont toujours les mêmes." : "On a prouvé que les quotients sont toujours les mêmes."}];
   }
-  return { consigne: `Quelle est la nature de la suite définie par $${s.def}$&nbsp;?`, depart: s.def, empile: true, brut: s,
+  return { consigne: `On donne la suite $${s.def}$. Est-elle arithmétique, géométrique, ou ni l'une ni l'autre&nbsp;?`, depart: s.def, empile: true, brut: s,
     etapes: [etape1, etape2, etape3],
-    final: {question: "Dernière étape&nbsp;: votre conclusion&nbsp;?", options},
-    verif: s.nature === "ni" ? `Elle n'est ni arithmétique ni géométrique : il faudra l'étudier autrement${s.type === "ni_rec" ? " (notion 5)" : ""}.` : `Raison $${nt(s.r)}$ : ${s.nature === "ar" ? "$u_{n+1}=u_n" + sg(s.r) + "$" : "$u_{n+1}=" + nt(s.r) + "\\,u_n$"}.` };
+    final: {question: "Dernière étape&nbsp;: quelle est votre conclusion&nbsp;?", options},
+    verif: s.nature === "ni" ? `La suite n'est ni arithmétique ni géométrique : il faut utiliser une autre méthode${s.type === "ni_rec" ? " (notion 5)" : ""}.` : `La raison est $${nt(s.r)}$ : ${s.nature === "ar" ? "$u_{n+1}=u_n" + sg(s.r) + "$" : "$u_{n+1}=" + nt(s.r) + "\\,u_n$"}.` };
 }
 exerciceGuide($("#exo"), {tirer: tirerNature, cle: PAGE, suite: "l'exercice 1 de la feuille 1"});
 
@@ -1785,48 +1785,48 @@ const natQ = (enonce, bonne, fausses, corr, controle) => ({enonce, corr, control
 const QCM = [
   () => { const a = choisir([3, 5, 8, 12, 20, 40]), b = nonNul(-9, 9);
     return natQ(`La suite $u_n=${lin1(a, b)}$ est&nbsp;:`, `arithmétique de raison $${nt(b)}$`,
-      [[`arithmétique de raison $${a}$`, `$${a}=u_0$ est le premier terme, pas la raison.`], [`géométrique de raison $${nt(b)}$`, "On ajoute la même quantité à chaque étape : c'est arithmétique."], ["ni arithmétique, ni géométrique", `$u_{n+1}-u_n=${nt(b)}$ pour tout $n$.`]],
-      `<p>$u_{n+1}-u_n=${a}${b === 1 ? "+" : b === -1 ? "-" : sg(b)}(n+1)-(${lin1(a, b)})=${nt(b)}$ : arithmétique de raison $${nt(b)}$.</p>`,
+      [[`arithmétique de raison $${a}$`, `$${a}=u_0$ est le premier terme, pas la raison.`], [`géométrique de raison $${nt(b)}$`, "On ajoute toujours le même nombre : la suite est arithmétique."], ["ni arithmétique, ni géométrique", `$u_{n+1}-u_n=${nt(b)}$ pour tout $n$.`]],
+      `<p>$u_{n+1}-u_n=${a}${b === 1 ? "+" : b === -1 ? "-" : sg(b)}(n+1)-(${lin1(a, b)})=${nt(b)}$ : la suite est arithmétique de raison $${nt(b)}$.</p>`,
       () => constante1(diffs1([0, 1, 2, 3, 4].map(n => a + b * n))) ? [] : ["pas arithmétique"]); },
   () => { const a = choisir([50, 100, 200, 500]), q = choisir([1.02, 1.05, 1.1, .9, .95, 3]);
-    return natQ(`On pose $u_0=${a}$ et $u_{n+1}=${nt(q)}\\,u_n$. La suite est&nbsp;:`, `géométrique de raison $${nt(q)}$`,
-      [[`arithmétique de raison $${nt(q)}$`, `On multiplie par $${nt(q)}$, on n'ajoute pas.`], [`géométrique de raison $${a}$`, `$${a}$ est le premier terme.`], [`arithmétique de raison $${nb1(a * (q - 1))}$`, `$u_1-u_0=${nb1(a * (q - 1))}$, mais $u_2-u_1=${nb1(a * q * (q - 1))}$ : les différences changent.`]],
-      `<p>Chaque terme est le précédent multiplié par $${nt(q)}$ : géométrique de raison $${nt(q)}$, de premier terme $${a}$.</p>`); },
+    return natQ(`On donne $u_0=${a}$ et $u_{n+1}=${nt(q)}\\,u_n$. La suite est&nbsp;:`, `géométrique de raison $${nt(q)}$`,
+      [[`arithmétique de raison $${nt(q)}$`, `On multiplie par $${nt(q)}$, on n'ajoute pas.`], [`géométrique de raison $${a}$`, `$${a}$ est le premier terme, pas la raison.`], [`arithmétique de raison $${nb1(a * (q - 1))}$`, `$u_1-u_0=${nb1(a * (q - 1))}$, mais $u_2-u_1=${nb1(a * q * (q - 1))}$ : les différences changent.`]],
+      `<p>Pour passer d'un terme au suivant, on multiplie par $${nt(q)}$. La suite est géométrique de raison $${nt(q)}$ et son premier terme est $${a}$.</p>`); },
   () => { const t = choisir([2, 3, 4, 5, 8]), P = choisir([200, 500, 1200, 1500]);
-    return natQ(`Un prix de ${fr(P)}&nbsp;€ augmente de ${t}&nbsp;% chaque année. On note $p_n$ le prix après $n$ années. Quelle relation&nbsp;?`, `$p_{n+1}=${nt(1 + t / 100)}\\,p_n$`,
-      [[`$p_{n+1}=p_n+${nt(t / 100)}$`, `${t} % du prix, ce n'est pas $${nt(t / 100)}$ € : on multiplie par $1+${nt(t / 100)}$.`], [`$p_{n+1}=${nt(t / 100)}\\,p_n$`, `Multiplier par $${nt(t / 100)}$ donne l'augmentation seule, pas le nouveau prix.`], [`$p_{n+1}=p_n+${t}$`, `Une hausse de ${t} % n'est pas une hausse de ${t} €.`]],
-      `<p>Augmenter de ${t} % revient à multiplier par $1+\\frac{${t}}{100}=${nt(1 + t / 100)}$ : $(p_n)$ est géométrique de raison $${nt(1 + t / 100)}$.</p>`); },
+    return natQ(`Un prix de ${fr(P)}&nbsp;€ augmente de ${t}&nbsp;% chaque année. On note $p_n$ le prix après $n$ années. Quelle formule est juste&nbsp;?`, `$p_{n+1}=${nt(1 + t / 100)}\\,p_n$`,
+      [[`$p_{n+1}=p_n+${nt(t / 100)}$`, `${t} % du prix, ce n'est pas $${nt(t / 100)}$ € : on multiplie par $1+${nt(t / 100)}$.`], [`$p_{n+1}=${nt(t / 100)}\\,p_n$`, `Quand on multiplie par $${nt(t / 100)}$, on trouve seulement l'augmentation, pas le nouveau prix.`], [`$p_{n+1}=p_n+${t}$`, `Une hausse de ${t} % n'est pas une hausse de ${t} €.`]],
+      `<p>Pour augmenter un prix de ${t} %, on le multiplie par $1+\\frac{${t}}{100}=${nt(1 + t / 100)}$ : $(p_n)$ est géométrique de raison $${nt(1 + t / 100)}$.</p>`); },
   () => { const k = choisir([15, 20, 25, 40, 60]), S = choisir([800, 1000, 1500, 2000]);
-    return natQ(`Un stock de ${fr(S)} pièces diminue de ${k} pièces chaque semaine. On note $s_n$ le stock après $n$ semaines. Quelle relation&nbsp;?`, `$s_{n+1}=s_n-${k}$`,
-      [[`$s_{n+1}=${nt(1 - k / 100)}\\,s_n$`, `On retire ${k} pièces, pas ${k} % du stock.`], [`$s_{n+1}=s_n+${k}$`, "Le stock diminue."], [`$s_{n+1}=${nt(k / 100)}\\,s_n$`, "On retire une quantité fixe : la suite est arithmétique."]],
-      `<p>On retire ${k} à chaque étape : arithmétique de raison $-${k}$, $s_n=${milliers(nt(S))}-${k}n$.</p>`); },
+    return natQ(`Un magasin a ${fr(S)} pièces en stock. Il en utilise ${k} chaque semaine. On note $s_n$ le stock après $n$ semaines. Quelle formule est juste&nbsp;?`, `$s_{n+1}=s_n-${k}$`,
+      [[`$s_{n+1}=${nt(1 - k / 100)}\\,s_n$`, `On enlève ${k} pièces, pas ${k} % du stock.`], [`$s_{n+1}=s_n+${k}$`, "Le stock diminue : il faut soustraire, pas ajouter."], [`$s_{n+1}=${nt(k / 100)}\\,s_n$`, "On enlève toujours le même nombre de pièces : la suite est arithmétique, on ne multiplie pas."]],
+      `<p>On enlève ${k} pièces chaque semaine : la suite est arithmétique de raison $-${k}$, et $s_n=${milliers(nt(S))}-${k}n$.</p>`); },
   () => { const type = choisir(["ar", "ge", "ni"]);
     let u;
     if (type === "ar") { do { const a = choisir([4, 6, 10, 15, 30]), b = nonNul(-6, 9); u = [0, 1, 2, 3].map(n => a + b * n); } while (u.includes(0)); }
     else if (type === "ge") { const a = choisir([2, 3, 5, 10, 100]), q = choisir([2, 3, 1.1, .5]); u = [0, 1, 2, 3].map(n => arrondi(a * q ** n)); }
     else { const c = alea(1, 9); u = [0, 1, 2, 3].map(n => n * n + n + c); }
     const d = diffs1(u), qq = quots1(u);
-    const tA = `arithmétique de raison $${nt(d[0])}$`, tG = `géométrique de raison $${nb1(qq[0])}$`, tN = "ni l'un ni l'autre";
+    const tA = `arithmétique de raison $${nt(d[0])}$`, tG = `géométrique de raison $${nb1(qq[0])}$`, tN = "ni arithmétique, ni géométrique";
     const bonne = type === "ar" ? tA : type === "ge" ? tG : tN;
     const fausses = [[tA, "Les différences ne sont pas toutes égales."], [tG, "Les quotients ne sont pas tous égaux."], [tN, type === "ar" ? "Les différences sont toutes égales." : "Les quotients sont tous égaux."]].filter(([t]) => t !== bonne);
-    return natQ(`Une suite commence par $${u.map(v => nt(v)).join("\\ ;\\ ")}$. Ces termes suggèrent qu'elle est&nbsp;:`, bonne, fausses,
-      `<p>Différences : $${d.map(x => nt(x)).join("$, $")}$. Quotients : $${qq.map(nb1).join("$, $")}$.</p>`,
+    return natQ(`Une suite commence par $${u.map(v => nt(v)).join("\\ ;\\ ")}$. D'après ces termes, elle semble&nbsp;:`, bonne, fausses,
+      `<p>Les différences sont $${d.map(x => nt(x)).join("$, $")}$. Les quotients sont $${qq.map(nb1).join("$, $")}$.</p>`,
       () => [...(type === "ar" && !constante1(d) ? ["ar ?"] : []), ...(type === "ge" && !constante1(qq) ? ["ge ?"] : []), ...(type === "ni" && (constante1(d) || constante1(qq)) ? ["ni ?"] : [])]); },
   () => { const geo = Math.random() < .6;
     if (geo) { const a = choisir([100, 500, 2000]), q = choisir([.8, .9, .95, .97, 1.03, 1.05, 1.2]), s = q > 1 ? "croissante" : "décroissante";
-      return natQ(`La suite géométrique de premier terme $u_0=${a}$ et de raison $${nt(q)}$ est&nbsp;:`, s, [[s === "croissante" ? "décroissante" : "croissante", `$u_0>0$ et $${nt(q)}$ est ${q > 1 ? "plus grand" : "plus petit"} que 1.`], ["constante", "Il faudrait $q=1$."]],
-        `<p>Avec $u_0>0$ : $q=${nt(q)}${q > 1 ? ">" : "<"}1$, donc la suite est ${s}.${q < 1 ? ` Chaque terme vaut ${fr(Math.round((1 - q) * 100))} % de moins que le précédent.` : ""}</p>`); }
+      return natQ(`La suite géométrique de premier terme $u_0=${a}$ et de raison $${nt(q)}$ est&nbsp;:`, s, [[s === "croissante" ? "décroissante" : "croissante", `$u_0>0$ et $${nt(q)}$ est ${q > 1 ? "plus grand" : "plus petit"} que 1.`], ["constante", "Pour une suite constante, il faut $q=1$."]],
+        `<p>Avec $u_0>0$ : $q=${nt(q)}${q > 1 ? ">" : "<"}1$, donc la suite est ${s}.${q < 1 ? ` Chaque terme est plus petit de ${fr(Math.round((1 - q) * 100))} % que le terme juste avant.` : ""}</p>`); }
     const a = choisir([100, 500, 2000]), r = nonNul(-30, 30), s = r > 0 ? "croissante" : "décroissante";
-    return natQ(`La suite arithmétique de premier terme $u_0=${a}$ et de raison $${r}$ est&nbsp;:`, s, [[s === "croissante" ? "décroissante" : "croissante", `$r=${r}$ est ${r > 0 ? "positif" : "négatif"}.`], ["constante", "Il faudrait $r=0$."]],
+    return natQ(`La suite arithmétique de premier terme $u_0=${a}$ et de raison $${r}$ est&nbsp;:`, s, [[s === "croissante" ? "décroissante" : "croissante", `$r=${r}$ est ${r > 0 ? "positif" : "négatif"}.`], ["constante", "Pour une suite constante, il faut $r=0$."]],
       `<p>$r=${r}${r > 0 ? ">" : "<"}0$ : la suite est ${s}.</p>`); },
   () => { const d = nonNul(-9, 9);
-    return natQ(`Pour une suite $(u_n)$, on a calculé $u_1-u_0=${d}$ et $u_2-u_1=${d}$. Que peut-on affirmer&nbsp;?`, "Rien de certain à ce stade",
-      [[`$(u_n)$ est arithmétique de raison $${d}$`, "Deux différences égales donnent une conjecture, pas une preuve."], [`$(u_n)$ est arithmétique de raison $${2 * d}$`, "Et même la conjecture serait une raison de $" + d + "$."], ["$(u_n)$ n'est pas arithmétique", "Rien ne l'exclut non plus."]],
-      `<p>Quelques termes permettent de conjecturer. Exemple : $u_0=0$, $u_1=${d}$, $u_2=${2 * d}$, puis $u_3=${7 * d}$ est possible. Pour prouver, on calcule $u_{n+1}-u_n$ avec $n$ quelconque.</p>`); },
+    return natQ(`Pour une suite $(u_n)$, on a calculé $u_1-u_0=${d}$ et $u_2-u_1=${d}$. De quoi est-on sûr&nbsp;?`, "On n'est encore sûr de rien",
+      [[`$(u_n)$ est arithmétique de raison $${d}$`, "On a seulement deux différences égales : c'est une conjecture, pas une preuve."], [`$(u_n)$ est arithmétique de raison $${2 * d}$`, "Ce n'est pas prouvé. Et si la suite est arithmétique, la raison est $" + d + "$."], ["$(u_n)$ n'est pas arithmétique", "On ne peut pas le dire non plus : les deux différences sont égales, la suite est peut-être arithmétique."]],
+      `<p>Avec quelques termes, on peut seulement deviner. Par exemple, la suite peut commencer par $u_0=0$, $u_1=${d}$, $u_2=${2 * d}$, puis continuer avec $u_3=${7 * d}$. Pour prouver, on calcule $u_{n+1}-u_n$ en gardant la lettre $n$.</p>`); },
   () => { const a = choisir([2, 3, 5, 7, 10]), q = choisir([2, 3, 4, 1.5, 1.1, .5]);
-    return natQ(`On pose $u_n=${a}\\times${nt(q)}^n$. Pour tout $n$, $\\dfrac{u_{n+1}}{u_n}$ vaut&nbsp;:`, `$${nt(q)}$`,
-      [[`$${a}$`, "Les $" + a + "$ se simplifient."], [`$${nt(q)}^n$`, `$\\dfrac{${nt(q)}^{n+1}}{${nt(q)}^n}=${nt(q)}^{n+1-n}=${nt(q)}$.`], [`$${nt(arrondi(a * q))}$`, "Le $" + a + "$ du numérateur se simplifie avec celui du dénominateur."]],
-      `<p>$\\dfrac{u_{n+1}}{u_n}=\\dfrac{${a}\\times${nt(q)}^{n+1}}{${a}\\times${nt(q)}^n}=${nt(q)}$ : géométrique de raison $${nt(q)}$.</p>`); },
+    return natQ(`On donne la suite $u_n=${a}\\times${nt(q)}^n$. Pour tout $n$, $\\dfrac{u_{n+1}}{u_n}$ vaut&nbsp;:`, `$${nt(q)}$`,
+      [[`$${a}$`, "$" + a + "$ est en haut et en bas de la fraction : il disparaît quand on simplifie."], [`$${nt(q)}^n$`, `$\\dfrac{${nt(q)}^{n+1}}{${nt(q)}^n}=${nt(q)}^{n+1-n}=${nt(q)}$.`], [`$${nt(arrondi(a * q))}$`, "Il faut simplifier : $" + a + "$ est en haut et en bas de la fraction."]],
+      `<p>$\\dfrac{u_{n+1}}{u_n}=\\dfrac{${a}\\times${nt(q)}^{n+1}}{${a}\\times${nt(q)}^n}=${nt(q)}$ : la suite est géométrique de raison $${nt(q)}$.</p>`); },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 5 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Choisir la formule et compter sous contraintes</h1>
-  <p class="chapeau">Les formules sont connues&nbsp;: il reste à choisir la bonne, et à traiter les contraintes du type «&nbsp;au moins un&nbsp;» ou «&nbsp;pas ensemble&nbsp;». C'est la page de synthèse de la feuille.</p>
+  <p class="chapeau">Vous connaissez maintenant les formules. Sur cette page, vous apprenez à choisir la bonne. Vous apprenez aussi à compter avec une contrainte, c'est-à-dire une condition à respecter («&nbsp;au moins un&nbsp;», «&nbsp;pas ensemble&nbsp;»…). Cette page fait le bilan de toute la feuille.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Un comité avec une condition</h2>
-<p>Un service compte 6 commerciaux et 4 comptables. On forme une équipe de 3 personnes, sans rôles, avec <strong>au moins un</strong> comptable.</p>
+<p>Dans une entreprise, il y a 6 commerciaux et 4 comptables. On forme une équipe de 3 personnes, qui ont toutes le même rôle. Il faut <strong>au moins un</strong> comptable dans l'équipe.</p>
 <div class="qcm">
-  <p class="question">Comment compter ces équipes le plus sûrement&nbsp;?</p>
+  <p class="question">Quelle est la bonne méthode pour compter ces équipes&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $\binom{10}{3}-\binom{6}{3}=120-20=100\text{.}$"><span>Toutes les équipes, moins celles sans comptable</span></button>
-    <button type="button" data-v="non" data-r="$4\times\binom{9}{2}=144$&nbsp;: plus que les 120 équipes possibles&nbsp;! Les équipes avec deux comptables sont comptées plusieurs fois."><span>Un comptable, puis deux personnes parmi les 9 restantes</span></button>
-    <button type="button" data-v="non" data-r="«&nbsp;Au moins un&nbsp;» comprend aussi deux ou trois comptables."><span>Seulement les équipes avec un comptable</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $\binom{10}{3}-\binom{6}{3}=120-20=100\text{.}$"><span>Compter toutes les équipes, puis retirer celles sans comptable</span></button>
+    <button type="button" data-v="non" data-r="On trouve $4\times\binom{9}{2}=144\text{.}$ C&#x27;est impossible&nbsp;: il y a seulement 120 équipes en tout&nbsp;! Les équipes avec deux comptables sont comptées plusieurs fois."><span>Choisir un comptable, puis deux personnes parmi les 9 qui restent</span></button>
+    <button type="button" data-v="non" data-r="«&nbsp;Au moins un&nbsp;» veut dire un, deux ou trois comptables."><span>Compter seulement les équipes avec un seul comptable</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Deux questions pour choisir</h2>
-<p>Répondez aux questions pour chaque situation&nbsp;: la formule apparaît au bout.</p>
+<h2>Deux questions pour choisir la formule</h2>
+<p>Lisez la situation et répondez aux deux questions. La formule s'affiche à la fin.</p>
 <div class="scene">
 <p id="d-txt" style="font-weight:600"></p><div class="decision" id="decision"></div><div class="boutons"><button type="button" id="d-suiv">Autre situation →</button></div>
 </div>
@@ -464,40 +464,40 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="methode" data-exercices="9, 10 et 11">
 <div class="num">3 · La méthode</div>
-<h2>Traduire les contraintes</h2>
+<h2>Que faire quand il y a une contrainte&nbsp;?</h2>
 <div class="encadre">
 <ul>
 <li><strong>«&nbsp;Exactement&nbsp;»</strong>&nbsp;: choisir dans chaque groupe, puis multiplier.</li>
-<li><strong>«&nbsp;Au moins un&nbsp;»</strong>&nbsp;: total moins «&nbsp;aucun&nbsp;».</li>
-<li><strong>«&nbsp;Pas ensemble&nbsp;»</strong>&nbsp;: total moins «&nbsp;ensemble&nbsp;».</li>
-<li><strong>Élément imposé</strong>&nbsp;: le placer d'abord, puis choisir les autres.</li>
-<li><strong>Places différentes</strong> (codes)&nbsp;: commencer par la case qui porte la contrainte.</li>
+<li><strong>«&nbsp;Au moins un&nbsp;»</strong>&nbsp;: compter tous les cas, puis retirer les cas avec «&nbsp;aucun&nbsp;».</li>
+<li><strong>«&nbsp;Pas ensemble&nbsp;»</strong>&nbsp;: compter tous les cas, puis retirer les cas où ils sont ensemble.</li>
+<li><strong>Un élément est obligatoire</strong>&nbsp;: le placer d'abord, puis choisir les autres.</li>
+<li><strong>Il y a une condition sur une place</strong> (dans un code, par exemple)&nbsp;: commencer par cette case.</li>
 </ul>
 </div>
 <h3>Exemple 1 · Un jury (guidé)</h3>
 <p>On choisit un jury de 4 personnes parmi 5 enseignants et 6 professionnels.</p>
 <div class="scene etapes">
 <div class="etape">
-<p>Nombre total de jurys&nbsp;:</p>
+<p>On calcule d'abord le nombre total de jurys possibles&nbsp;:</p>
 <div class="md">\binom{11}{4}=\frac{11\times10\times9\times8}{4\times3\times2\times1}=330</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Jurys avec <strong>exactement</strong> 2 enseignants&nbsp;?</p>
+  <p class="question">Quel calcul donne le nombre de jurys avec <strong>exactement</strong> 2 enseignants&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: $10\times15=150\text{.}$ Il faut aussi choisir les 2 professionnels."><span><span class="m">\binom{5}{2}\times\binom{6}{2}</span></span></button>
-    <button type="button" data-v="non" data-r="Il reste 2 professionnels à choisir."><span><span class="m">\binom{5}{2}</span></span></button>
-    <button type="button" data-v="non" data-r="On fait les deux choix&nbsp;: on multiplie."><span><span class="m">\binom{5}{2}+\binom{6}{2}</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut aussi choisir les 2 professionnels du jury."><span><span class="m">\binom{5}{2}</span></span></button>
+    <button type="button" data-v="non" data-r="On choisit les enseignants et les professionnels&nbsp;: il faut multiplier."><span><span class="m">\binom{5}{2}+\binom{6}{2}</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>Au moins un</strong> enseignant&nbsp;: on retire les jurys sans enseignant, formés de 4 professionnels.</p>
+<p>Combien de jurys ont <strong>au moins un</strong> enseignant&nbsp;? On retire du total les jurys sans enseignant. Dans ces jurys, il y a 4 professionnels.</p>
 <div class="md">330-\binom{6}{4}=330-15=315</div>
 </div>
 <div class="etape">
-<p>Mme Diallo et M. Roux <strong>ne doivent pas siéger ensemble</strong>. S'ils sont tous les deux présents, il reste 2 personnes à choisir parmi 9.</p>
+<p>Mme Diallo et M. Roux <strong>ne doivent pas être ensemble</strong> dans le jury. On compte les jurys où ils sont tous les deux&nbsp;: il reste 2 personnes à choisir parmi 9. Puis on retire ces jurys du total.</p>
 <div class="md">330-\binom{9}{2}=330-36=294</div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
@@ -505,27 +505,27 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h3>Exemple 2 · Un code (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un code comporte 4 lettres <strong>différentes</strong> prises parmi les 26. La première doit être une voyelle (A, E, I, O, U, Y).</p>
+<p>Un code a 4 lettres <strong>différentes</strong>, choisies parmi les 26 lettres de l'alphabet. La première lettre doit être une voyelle (A, E, I, O, U, Y).</p>
 <div class="saisie" data-reponse="6" data-ok="Exact." data-non="Comptez les voyelles." data-aide="A, E, I, O, U, Y.">
-  <p class="question">Combien de choix pour la première lettre&nbsp;?</p>
+  <p class="question">Combien y a-t-il de choix pour la première lettre&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Et pour la deuxième&nbsp;?</p>
+  <p class="question">Combien y a-t-il de choix pour la deuxième lettre&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: toutes les lettres sauf celle déjà placée."><span>25</span></button>
-    <button type="button" data-v="non" data-r="La première lettre ne peut plus servir."><span>26</span></button>
-    <button type="button" data-v="non" data-r="Rien n&#x27;oblige la deuxième lettre à être une consonne."><span>20</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on peut prendre toutes les lettres, sauf la première lettre du code."><span>25</span></button>
+    <button type="button" data-v="non" data-r="Les lettres sont différentes&nbsp;: on ne peut pas reprendre la première lettre."><span>26</span></button>
+    <button type="button" data-v="non" data-r="La deuxième lettre peut aussi être une voyelle."><span>20</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="82800" data-ok="Exact&nbsp;: $6\times25\times24\times23=82800\text{.}$" data-non="Il reste ensuite 24, puis 23 lettres." data-aide="$6\times25\times24\times23\text{.}$">
-  <p class="question">Combien de codes&nbsp;?</p>
+<div class="saisie" data-reponse="82800" data-ok="Exact&nbsp;: $6\times25\times24\times23=82800\text{.}$" data-non="Il y a ensuite 24 choix pour la troisième lettre, puis 23 pour la quatrième." data-aide="$6\times25\times24\times23\text{.}$">
+  <p class="question">Combien de codes sont possibles&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -540,24 +540,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Équipe de 3 parmi 4 hommes et 5 femmes, avec au moins une femme</div>
+  <div class="titre">Copie A · On choisit une équipe de 3 personnes parmi 4 hommes et 5 femmes. Il faut au moins une femme.</div>
   <button type="button" class="ligne" data-r="Juste.">Total&nbsp;: <span class="m">\binom{9}{3}=84</span></button>
-  <button type="button" class="ligne" data-faux="140 dépasse le total&nbsp;! Une équipe avec deux femmes est comptée deux fois. $84-\binom{4}{3}=80\text{.}$">Au moins une femme&nbsp;: <span class="m">5\times\binom{8}{2}=140</span></button>
+  <button type="button" class="ligne" data-faux="140 est plus grand que le total&nbsp;! Une équipe avec deux femmes est comptée deux fois. Le bon calcul est $84-\binom{4}{3}=80\text{.}$">Au moins une femme&nbsp;: <span class="m">5\times\binom{8}{2}=140</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: c&#x27;est ce qu&#x27;il fallait retirer.">Équipes sans femme&nbsp;: <span class="m">\binom{4}{3}=4</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · 5 personnes parmi 12, Léa étant obligatoirement choisie</div>
+  <div class="titre">Copie B · On choisit 5 personnes parmi 12. Léa doit être choisie.</div>
   <button type="button" class="ligne" data-r="Juste.">On place d'abord Léa</button>
-  <button type="button" class="ligne" data-faux="Léa n&#x27;est plus à choisir&nbsp;: il reste 4 personnes à choisir parmi 11, $\binom{11}{4}=330\text{.}$">Il reste <span class="m">\binom{12}{4}</span> choix</button>
+  <button type="button" class="ligne" data-faux="Léa est déjà choisie. Il reste 4 personnes à choisir parmi les 11 autres&nbsp;: $\binom{11}{4}=330\text{.}$">Il reste <span class="m">\binom{12}{4}</span> choix</button>
   <button type="button" class="ligne" data-r="Juste.">L'ordre ne compte pas</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Codes de 3 chiffres différents (de 0 à 9) finissant par un chiffre pair</div>
+  <div class="titre">Copie C · Un code a 3 chiffres différents (de 0 à 9). Le dernier chiffre est pair. Combien de codes sont possibles&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste&nbsp;: 0, 2, 4, 6, 8.">On commence par la dernière case&nbsp;: 5 choix</button>
-  <button type="button" class="ligne" data-r="Juste.">Première case&nbsp;: 9 choix restants</button>
-  <button type="button" class="ligne" data-faux="Deux chiffres sont déjà utilisés&nbsp;: il en reste 8. $5\times9\times8=360\text{.}$">Deuxième case&nbsp;: 9 choix</button>
+  <button type="button" class="ligne" data-r="Juste.">Première case&nbsp;: il reste 9 choix</button>
+  <button type="button" class="ligne" data-faux="Deux chiffres sont déjà utilisés&nbsp;: il reste 8 choix. $5\times9\times8=360\text{.}$">Deuxième case&nbsp;: il reste 9 choix</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -566,36 +566,36 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="8 à 12">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Des équipes sans rôles, avec une contrainte différente à chaque fois.</p>
+<p>Vous devez compter des équipes. Il y a chaque fois une condition différente à respecter.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
 <section class="bloc" id="plus" data-exercices="13 et 14">
 <div class="num">6 · Pour aller plus loin</div>
 <h2>Lettres répétées et objets identiques</h2>
-<p class="doux">Cette partie n'est pas reprise dans le QCM.</p>
+<p class="doux">Il n'y a pas de question sur cette partie dans le QCM.</p>
 <h3>Anagrammes</h3>
-<p>Combien d'anagrammes du mot REMISES&nbsp;? Il a 7 lettres, dont deux E et deux S. Avec 7 lettres toutes différentes, il y en aurait <span class="m">7!=5040\text{.}</span> Mais échanger les deux E ne change pas le mot, échanger les deux S non plus.</p>
+<p>Une anagramme est un mot écrit avec les mêmes lettres dans un autre ordre (le mot peut ne rien vouloir dire). Combien y a-t-il d'anagrammes du mot REMISES&nbsp;? Ce mot a 7 lettres, dont deux E et deux S. Si les 7 lettres étaient toutes différentes, il y aurait <span class="m">7!=5040</span> anagrammes. Mais si on échange les deux E, le mot ne change pas. C'est pareil pour les deux S.</p>
 <div class="md">\frac{7!}{2!\times2!}=\frac{5040}{4}=1260\text{ anagrammes}</div>
 <div class="qcm">
-  <p class="question">Et pour celles qui commencent par R&nbsp;?</p>
+  <p class="question">Combien d'anagrammes commencent par R&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: la première case est fixée, il reste 6 lettres dont deux E et deux S."><span><span class="m">\dfrac{6!}{2!\times2!}=180</span></span></button>
-    <button type="button" data-v="non" data-r="R n&#x27;est qu&#x27;une des 7 lettres&nbsp;: une fois placée, il reste 6 lettres à ranger."><span><span class="m">\dfrac{7!}{2!\times2!}\div2</span></span></button>
-    <button type="button" data-v="non" data-r="Il reste deux E et deux S&nbsp;: il faut diviser."><span><span class="m">6!=720</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: la première lettre est R. Il reste 6 lettres à ranger, dont deux E et deux S."><span><span class="m">\dfrac{6!}{2!\times2!}=180</span></span></button>
+    <button type="button" data-v="non" data-r="Il ne faut pas diviser par 2. Quand R est placé, il reste 6 lettres à ranger."><span><span class="m">\dfrac{7!}{2!\times2!}\div2</span></span></button>
+    <button type="button" data-v="non" data-r="Il reste deux E et deux S&nbsp;: il faut encore diviser par $2!\times2!\text{.}$"><span><span class="m">6!=720</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
-<h3>Répartir des objets identiques</h3>
-<p>On répartit 5 chèques-cadeaux identiques entre 3 services. On code une répartition par des étoiles (les chèques) et des barres (les séparations)&nbsp;: <span class="m">\star\star\,|\,\star\,|\,\star\star</span> signifie 2, 1 et 2 chèques.</p>
-<p>Il y a <span class="m">5+2=7</span> symboles, et il suffit de choisir la place des 2 barres&nbsp;:</p>
-<div class="md">\binom{7}{2}=21\text{ répartitions}</div>
+<h3>Partager des objets identiques</h3>
+<p>On partage 5 chèques-cadeaux identiques entre 3 services. On représente chaque partage par un dessin&nbsp;: une étoile pour un chèque, une barre pour séparer deux services. Par exemple, <span class="m">\star\star\,|\,\star\,|\,\star\star</span> veut dire que les services reçoivent 2, 1 et 2 chèques.</p>
+<p>Il y a <span class="m">5+2=7</span> symboles en tout. Il suffit de choisir la place des 2 barres&nbsp;:</p>
+<div class="md">\binom{7}{2}=21\text{ partages}</div>
 <div class="qcm">
-  <p class="question">Et si chaque service doit recevoir au moins un chèque&nbsp;?</p>
+  <p class="question">Combien y a-t-il de partages si chaque service doit recevoir au moins un chèque&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: on en donne d&#x27;abord un à chacun. Il reste 2 chèques et 2 barres, soit 4 symboles."><span><span class="m">\binom{4}{2}=6</span></span></button>
-    <button type="button" data-v="non" data-r="Il y a plus de 3 répartitions où un service ne reçoit rien."><span><span class="m">\binom{7}{2}-3=18</span></span></button>
-    <button type="button" data-v="non" data-r="Après en avoir donné un à chacun, il reste 2 chèques et 2 barres&nbsp;: 4 symboles."><span><span class="m">\binom{5}{2}=10</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on donne d&#x27;abord un chèque à chaque service. Il reste 2 chèques et 2 barres, donc 4 symboles."><span><span class="m">\binom{4}{2}=6</span></span></button>
+    <button type="button" data-v="non" data-r="Il y a plus de 3 partages où au moins un service ne reçoit rien."><span><span class="m">\binom{7}{2}-3=18</span></span></button>
+    <button type="button" data-v="non" data-r="On donne d&#x27;abord un chèque à chaque service. Il reste 2 chèques et 2 barres, donc 4 symboles, pas 5."><span><span class="m">\binom{5}{2}=10</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -606,11 +606,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Deux questions&nbsp;: l'ordre compte-t-il&nbsp;? les répétitions sont-elles possibles&nbsp;?</li>
-<li>«&nbsp;Et&nbsp;»&nbsp;: multiplier. «&nbsp;Au moins un&nbsp;»&nbsp;: total moins «&nbsp;aucun&nbsp;».</li>
-<li>«&nbsp;Pas ensemble&nbsp;»&nbsp;: total moins «&nbsp;ensemble&nbsp;».</li>
-<li>Contrainte sur une place&nbsp;: remplir cette case en premier.</li>
-<li>Contrôle&nbsp;: un résultat plus grand que le total est forcément faux.</li>
+<li>On se pose deux questions. L'ordre compte-t-il&nbsp;? Peut-on reprendre le même élément&nbsp;?</li>
+<li>«&nbsp;Et&nbsp;»&nbsp;: on multiplie. «&nbsp;Au moins un&nbsp;»&nbsp;: on compte tout, puis on retire les cas avec «&nbsp;aucun&nbsp;».</li>
+<li>«&nbsp;Pas ensemble&nbsp;»&nbsp;: on compte tout, puis on retire les cas où ils sont ensemble.</li>
+<li>S'il y a une condition sur une place, on remplit cette case en premier.</li>
+<li>Vérification&nbsp;: si le résultat est plus grand que le total, il est forcément faux.</li>
 </ol>
 </div>
 <div class="suite">
@@ -751,7 +751,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -820,7 +820,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -905,7 +905,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1058,7 +1058,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1103,12 +1103,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1477,9 +1477,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1610,10 +1610,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1990,13 +1990,13 @@ function demarrerP({N = 2500, controle = () => [], autres = () => []} = {}) {
 "use strict";
 const PAGE = "pr1n5";
 /* ================= Animation : arbre de décision ================= */
-const SITU = [["Un code de 4 chiffres pour ouvrir une porte", 10, 4, 1, 1], ["Un podium (or, argent, bronze) avec 12 entreprises", 12, 3, 1, 0], ["Trois magasins à auditer, choisis ensemble parmi 15", 15, 3, 0, 0], ["L'ordre de passage de 6 candidats à l'oral", 6, 6, 1, 0],
-  ["Un président et un trésorier parmi 20 adhérents", 20, 2, 1, 0], ["Une main de 5 cartes prises en une fois dans un jeu de 32", 32, 5, 0, 0], ["Les réponses d'un client à 5 questions notées de 1 à 4", 4, 5, 1, 1], ["Un lot de 2 échantillons prélevés ensemble parmi 9", 9, 2, 0, 0]];
+const SITU = [["On choisit un code de 4 chiffres pour ouvrir une porte", 10, 4, 1, 1], ["12 entreprises participent à un concours. On forme le podium (or, argent, bronze)", 12, 3, 1, 0], ["On choisit 3 magasins à contrôler parmi 15, en une seule fois", 15, 3, 0, 0], ["6 candidats passent à l'oral l'un après l'autre. On choisit l'ordre de passage", 6, 6, 1, 0],
+  ["Une association a 20 adhérents. On choisit un président et un trésorier", 20, 2, 1, 0], ["On prend 5 cartes en une seule fois dans un jeu de 32 cartes", 32, 5, 0, 0], ["Un client répond à 5 questions. À chaque question, il donne une note de 1 à 4", 4, 5, 1, 1], ["On choisit 2 produits parmi 9, en une seule fois", 9, 2, 0, 0]];
 (() => {
   let s = 0, etat = [];
   function dessiner() {
     const [t, n, k, o, r] = SITU[s], z = $("#decision"); $("#d-txt").textContent = t + ".";
-    const bloc = (q, i, rep) => `<div class="nd${etat[i] === rep ? " fini" : ""}"><strong>${q}</strong><div class="boutons">${["Oui", "Non"].map((x, j) => `<button type="button" data-i="${i}" data-v="${1 - j}" ${etat[i] === rep ? "disabled" : ""}>${x}</button>`).join("")}</div>${etat[i] !== undefined && etat[i] !== rep ? `<p class="retour non">Regardez mieux&nbsp;: ${i === 0 ? (rep ? "échanger deux éléments donne un résultat différent." : "échanger deux éléments ne change rien.") : (rep ? "le même élément peut revenir." : "un élément choisi ne peut pas être repris.")}</p>` : ""}</div>`;
+    const bloc = (q, i, rep) => `<div class="nd${etat[i] === rep ? " fini" : ""}"><strong>${q}</strong><div class="boutons">${["Oui", "Non"].map((x, j) => `<button type="button" data-i="${i}" data-v="${1 - j}" ${etat[i] === rep ? "disabled" : ""}>${x}</button>`).join("")}</div>${etat[i] !== undefined && etat[i] !== rep ? `<p class="retour non">Ce n'est pas la bonne réponse&nbsp;: ${i === 0 ? (rep ? "si on échange deux éléments, le résultat est différent." : "si on échange deux éléments, rien ne change.") : (rep ? "on peut prendre plusieurs fois le même élément." : "on ne peut pas reprendre un élément déjà choisi.")}</p>` : ""}</div>`;
     z.innerHTML = bloc("L'ordre (ou le rôle) compte-t-il&nbsp;?", 0, o) + (etat[0] === o ? bloc("Peut-on reprendre un élément déjà choisi&nbsp;?", 1, r) : "") +
       (etat[0] === o && etat[1] === r ? `<div class="nd fini">${tex(r ? `${n}^{${k}}` : o ? (k === n ? `${n}!` : `A_{${n}}^{${k}}`) : bin(n, k))} ${tex("=" + (r ? n ** k : o ? arrang(n, k) : binom(n, k)))}</div>` : "");
     $$("button", z).forEach(b => b.addEventListener("click", () => { etat[+b.dataset.i] = +b.dataset.v; dessiner(); }));
@@ -2006,25 +2006,25 @@ const SITU = [["Un code de 4 chiffres pour ouvrir une porte", 10, 4, 1, 1], ["Un
 })();
 
 /* ================= Générateur : équipes sous contraintes ================= */
-const GR = [["commerciaux", "comptables"], ["hommes", "femmes"], ["cadres", "assistants"], ["étudiants de première année", "étudiants de deuxième année"]];
+const GR = [["commerciaux", "comptables", "comptable"], ["hommes", "femmes", "femme"], ["cadres", "assistants", "assistant"], ["étudiants de première année", "étudiants de deuxième année", "étudiant de deuxième année"]];
 function tirerContrainte() {
-  const [x, y] = choisir(GR), e = y === "femmes" ? "e" : "", a = alea(4, 6), b = alea(3, 5), k = alea(3, 4), n = a + b, P = [...suiteN(1, a), ...suiteN(101, 100 + b)], T = binom(n, k), nb = c => c.filter(v => v > 100).length;
-  const base = `${a} ${x} et ${b} ${y}. On forme une équipe de ${k} personnes, sans rôles, `, fin = {question: "Combien d'équipes ?", empile: true}, tot = `\\text{total : }${bin(n, k)}=${T}`;
+  const [x, y, y1] = choisir(GR), e = y === "femmes" ? "e" : "", a = alea(4, 6), b = alea(3, 5), k = alea(3, 4), n = a + b, P = [...suiteN(1, a), ...suiteN(101, 100 + b)], T = binom(n, k), nb = c => c.filter(v => v > 100).length;
+  const base = `Il y a ${a} ${x} et ${b} ${y}. On forme une équipe de ${k} personnes, qui ont toutes le même rôle. `, fin = {question: "Combien d'équipes sont possibles ?", empile: true}, tot = `\\text{total : }${bin(n, k)}=${T}`;
   const type = alea(0, 3);
   if (type === 0) { const j = alea(1, 2), N = binom(b, j) * binom(a, k - j);
-    return { ...fin, consigne: base + `avec <strong>exactement ${j}</strong> des ${y}. Combien d'équipes ?`, depart: `n=${n}\\qquad k=${k}`, reponse: N, brut: {val: N, calc: combis(P, k).filter(c => nb(c) === j).length},
-      etapes: [pas("quel calcul ?", [`$${bin(b, j)}\\times${bin(a, k - j)}$`, `Oui : ${j} parmi les ${b} ${y} et ${k - j} parmi les ${a} ${x}.`], "Il faut choisir dans les deux groupes.", [[`$${bin(b, j)}\\times${bin(n - j, k - j)}$`, `Les autres membres se choisissent parmi les ${a} ${x}, pas parmi les ${n - j} personnes restantes.`], [`$${bin(b, j)}+${bin(a, k - j)}$`, "On fait les deux choix : on multiplie."], [`$${bin(n, k)}$`, "C'est le nombre total d'équipes, sans contrainte."]], `${bin(b, j)}\\times${bin(a, k - j)}=${binom(b, j)}\\times${binom(a, k - j)}`, "\\text{Exactement}")], aideFinale: `$${binom(b, j)}\\times${binom(a, k - j)}$.`, verif: `${N} équipes sur ${T}.` }; }
+    return { ...fin, consigne: base + `Il faut <strong>exactement ${j}</strong> ${j > 1 ? y : y1}. Combien d'équipes sont possibles ?`, depart: `n=${n}\\qquad k=${k}`, reponse: N, brut: {val: N, calc: combis(P, k).filter(c => nb(c) === j).length},
+      etapes: [pas("quel calcul faut-il écrire ?", [`$${bin(b, j)}\\times${bin(a, k - j)}$`, `Oui : ${j} parmi les ${b} ${y} et ${k - j} parmi les ${a} ${x}.`], "Il faut choisir dans les deux groupes.", [[`$${bin(b, j)}\\times${bin(n - j, k - j)}$`, `On choisit les autres membres parmi les ${a} ${x}, pas parmi les ${n - j} personnes qui restent.`], [`$${bin(b, j)}+${bin(a, k - j)}$`, "On choisit dans les deux groupes : il faut multiplier."], [`$${bin(n, k)}$`, "C'est le nombre total d'équipes, sans la condition."]], `${bin(b, j)}\\times${bin(a, k - j)}=${binom(b, j)}\\times${binom(a, k - j)}`, "\\text{Exactement}")], aideFinale: `$${binom(b, j)}\\times${binom(a, k - j)}$.`, verif: `${N} équipes sur ${T}.` }; }
   if (type === 1) { const s = binom(a, k), N = T - s;
-    return { ...fin, consigne: base + `avec <strong>au moins un${e}</strong> des ${y}. Combien d'équipes ?`, depart: tot, reponse: N, brut: {val: N, calc: combis(P, k).filter(c => nb(c) > 0).length},
-      etapes: [pas("comment s'y prendre ?", [`compter les équipes <strong>sans</strong> aucun${e} des ${y}, puis les retirer du total`, `Oui : le contraire de « au moins un${e} » est « aucun${e} ».`], `Quel est le contraire de « au moins un${e} » ?`, [[`choisir un${e} des ${y}, puis ${k - 1} personnes parmi les ${n - 1} autres`, `Une équipe avec deux des ${y} serait comptée deux fois.`], [`compter les équipes avec exactement un${e} des ${y}`, `« Au moins un${e} » : un${e}, deux ou plus.`]], `\\text{total}-\\text{aucun${e}}`, "\\text{Complémentaire}"),
-        pas(`combien d'équipes sans aucun${e} des ${y} ?`, [`$${bin(a, k)}=${s}$`, `Oui : tous les membres sont des ${x}.`], `Les ${k} membres sont choisis parmi les ${x}.`, [[`$${bin(b, k)}=${binom(b, k)}$`, `Ce sont les équipes où il n'y a que des ${y}.`], [`$${bin(n, k)}=${T}$`, "C'est le total."]], `${T}-${s}`, `\\text{Aucun${e}}`)], aideFinale: `$${T}-${s}$.`, verif: `${N} équipes sur ${T}.` }; }
+    return { ...fin, consigne: base + `Il faut <strong>au moins un${e}</strong> ${y1}. Combien d'équipes sont possibles ?`, depart: tot, reponse: N, brut: {val: N, calc: combis(P, k).filter(c => nb(c) > 0).length},
+      etapes: [pas("quelle méthode faut-il utiliser ?", [`compter les équipes <strong>sans</strong> aucun${e} ${y1}, puis les retirer du total`, `Oui : le contraire de « au moins un${e} » est « aucun${e} ».`], `Quel est le contraire de « au moins un${e} » ?`, [[`choisir un${e} ${y1}, puis ${k - 1} personnes parmi les ${n - 1} autres`, `Une équipe avec deux ${y} serait comptée deux fois.`], [`compter les équipes avec exactement un${e} ${y1}`, `« Au moins un${e} » veut dire un${e}, deux ou plus.`]], `\\text{total}-\\text{aucun${e}}`, "\\text{Complémentaire}"),
+        pas(`combien y a-t-il d'équipes sans aucun${e} ${y1} ?`, [`$${bin(a, k)}=${s}$`, `Oui : on choisit tous les membres parmi les ${x}.`], `Il faut choisir les ${k} membres parmi les ${x}.`, [[`$${bin(b, k)}=${binom(b, k)}$`, `Ce sont les équipes où il n'y a que des ${y}.`], [`$${bin(n, k)}=${T}$`, "C'est le nombre total d'équipes."]], `${T}-${s}`, `\\text{Aucun${e}}`)], aideFinale: `$${T}-${s}$.`, verif: `${N} équipes sur ${T}.` }; }
   if (type === 2) { const e = binom(n - 2, k - 2), N = T - e;
-    return { ...fin, consigne: base + "sachant qu'Inès et Marc <strong>ne doivent pas être ensemble</strong> dans l'équipe. Combien d'équipes ?", depart: tot, reponse: N, brut: {val: N, calc: combis(P, k).filter(c => !(c.includes(1) && c.includes(2))).length},
-      etapes: [pas("comment s'y prendre ?", ["retirer du total les équipes qui contiennent les deux", "Oui : le contraire de « pas ensemble » est « ensemble »."], "Que se passe-t-il s'ils sont tous les deux dans l'équipe ?", [["ne garder que les équipes sans aucun des deux", "Une équipe avec un seul des deux est permise."], ["ne garder que les équipes avec exactement un des deux", "Une équipe sans aucun des deux est permise aussi."]], "\\text{total}-\\text{ensemble}", "\\text{Complémentaire}"),
-        pas("combien d'équipes les contiennent tous les deux ?", [`$${bin(n - 2, k - 2)}=${e}$`, `Oui : il reste ${k - 2} ${plur(k - 2, "place")} pour ${n - 2} personnes.`], "Deux places sont déjà prises.", [[`$${bin(n, k - 2)}=${binom(n, k - 2)}$`, "Ils ne sont plus à choisir."], n === 2 * k ? [`$${bin(n - 2, k - 1)}=${binom(n - 2, k - 1)}$`, "Deux places sont prises, pas une seule."] : [`$${bin(n - 2, k)}=${binom(n - 2, k)}$`, "Ce sont les équipes sans aucun des deux."]], `${T}-${e}`, "\\text{Ensemble}")], aideFinale: `$${T}-${e}$.`, verif: `${N} équipes sur ${T}.` }; }
+    return { ...fin, consigne: base + "Inès et Marc font partie de ces personnes. Ils <strong>ne doivent pas être ensemble</strong> dans l'équipe. Combien d'équipes sont possibles ?", depart: tot, reponse: N, brut: {val: N, calc: combis(P, k).filter(c => !(c.includes(1) && c.includes(2))).length},
+      etapes: [pas("quelle méthode faut-il utiliser ?", ["retirer du total les équipes avec Inès et Marc", "Oui : le contraire de « pas ensemble » est « ensemble »."], "Quelles équipes sont interdites ?", [["compter seulement les équipes sans Inès et sans Marc", "On a aussi le droit de prendre un seul des deux."], ["compter seulement les équipes avec un seul des deux", "On a aussi le droit de ne prendre ni Inès, ni Marc."]], "\\text{total}-\\text{ensemble}", "\\text{Complémentaire}"),
+        pas("combien y a-t-il d'équipes avec Inès et Marc ?", [`$${bin(n - 2, k - 2)}=${e}$`, `Oui : il reste ${k - 2} ${plur(k - 2, "place")} pour ${n - 2} personnes.`], "Deux places sont déjà prises.", [[`$${bin(n, k - 2)}=${binom(n, k - 2)}$`, "Inès et Marc sont déjà choisis : il faut les enlever du groupe."], n === 2 * k ? [`$${bin(n - 2, k - 1)}=${binom(n - 2, k - 1)}$`, "Inès et Marc prennent deux places, pas une seule."] : [`$${bin(n - 2, k)}=${binom(n - 2, k)}$`, "C'est le nombre d'équipes sans Inès et sans Marc."]], `${T}-${e}`, "\\text{Ensemble}")], aideFinale: `$${T}-${e}$.`, verif: `${N} équipes sur ${T}.` }; }
   const N = binom(n - 1, k - 1);
-  return { ...fin, consigne: base + "Sarah étant <strong>obligatoirement choisie</strong>. Combien d'équipes ?", depart: tot, reponse: N, brut: {val: N, calc: combis(P, k).filter(c => c.includes(1)).length},
-    etapes: [pas("que reste-t-il à choisir ?", [`${k - 1} personnes parmi ${n - 1}`, "Oui : Sarah occupe déjà une place."], "Placez d'abord Sarah.", [[`${k} personnes parmi ${n - 1}`, "Sarah occupe déjà une place."], [`${k - 1} personnes parmi ${n}`, "Sarah n'est plus à choisir."]], bin(n - 1, k - 1), "\\text{Élément imposé}")], aideFinale: `$${bin(n - 1, k - 1)}=${quot5(n - 1, k - 1)}$.`, verif: `${N} équipes sur ${T}.` };
+  return { ...fin, consigne: base + "Sarah fait partie de ces personnes. Elle <strong>doit être dans l'équipe</strong>. Combien d'équipes sont possibles ?", depart: tot, reponse: N, brut: {val: N, calc: combis(P, k).filter(c => c.includes(1)).length},
+    etapes: [pas("combien de personnes reste-t-il à choisir ?", [`${k - 1} personnes parmi ${n - 1}`, "Oui : Sarah a déjà une place."], "Placez d'abord Sarah.", [[`${k} personnes parmi ${n - 1}`, `Sarah a déjà une place : il reste ${k - 1} places.`], [`${k - 1} personnes parmi ${n}`, "Sarah est déjà choisie : on choisit parmi les autres personnes."]], bin(n - 1, k - 1), "\\text{Élément imposé}")], aideFinale: `$${bin(n - 1, k - 1)}=${quot5(n - 1, k - 1)}$.`, verif: `${N} équipes sur ${T}.` };
 }
 const quot5 = (n, k) => `\\dfrac{${suiteN(0, k - 1).map(i => n - i).join("\\times")}}{${suiteN(0, k - 1).map(i => k - i).join("\\times")}}`;
 guide(tirerContrainte, "les exercices 8 à 12 de la feuille 1");
@@ -2032,14 +2032,14 @@ guide(tirerContrainte, "les exercices 8 à 12 de la feuille 1");
 /* ================= QCM final ================= */
 const formule = ([t, n, k, o, r]) => r ? `$${n}^{${k}}$` : o ? (k === n ? `$${n}!$` : `$A_{${n}}^{${k}}$`) : `$\\dbinom{${n}}{${k}}$`;
 const qFormule = idx => () => { const s = SITU[choisir(idx)], [t, n, k, o, r] = s;
-  return qTexte(`${t} : combien de possibilités ?`, formule(s), [[`$${n}^{${k}}$`, "Le même élément ne peut pas être repris."], [k === n ? `$${n}\\times${k}$` : `$A_{${n}}^{${k}}$`, k === n ? `Le nombre de choix diminue de 1 à chaque case : on ne multiplie pas ${n} par ${k}.` : r ? "Le même élément peut revenir." : "L'ordre ne compte pas."], [k === n ? "$1$" : `$\\dbinom{${n}}{${k}}$`, "L'ordre compte."], [`$${k}^{${n}}$`, "La base est le nombre de choix par case."]], `<p>${o ? "L'ordre compte" : "L'ordre ne compte pas"}, ${r ? "avec" : "sans"} répétition : ${formule(s)}.</p>`); };
+  return qTexte(`${t}. Combien y a-t-il de possibilités ?`, formule(s), [[`$${n}^{${k}}$`, "On ne peut pas prendre deux fois le même élément."], [k === n ? `$${n}\\times${k}$` : `$A_{${n}}^{${k}}$`, k === n ? `Le nombre de choix diminue de 1 à chaque case : on ne multiplie pas ${n} par ${k}.` : r ? "On peut prendre plusieurs fois le même élément." : "L'ordre ne compte pas."], [k === n ? "$1$" : `$\\dbinom{${n}}{${k}}$`, "L'ordre compte."], [`$${k}^{${n}}$`, "La base est le nombre de choix par case, et l'exposant est le nombre de cases."]], `<p>${o ? "L'ordre compte" : "L'ordre ne compte pas"}, ${r ? "avec" : "sans"} répétition : ${formule(s)}.</p>`); };
 qcmP([
   qFormule([0, 6]), qFormule([1, 3, 4]), qFormule([2, 5, 7]),
-  () => { const a = alea(4, 7), b = alea(3, 5), k = 3, T = binom(a + b, k); return qNum({enonce: `Équipe de ${k} parmi ${a} hommes et ${b} femmes, avec <strong>au moins une</strong> femme. Combien d'équipes ?`, juste: T - binom(a, k), calcul: sommeDe(1, k, j => binom(b, j) * binom(a, k - j)), faux: [[T, "C'est le total : il faut retirer les équipes sans femme."], [b * binom(a, 2), "C'est « exactement une femme »."], [b * binom(a + b - 1, 2), "Les équipes avec plusieurs femmes sont comptées plusieurs fois."]], corr: `<p>$${bin(a + b, k)}-${bin(a, k)}=${T}-${binom(a, k)}=${T - binom(a, k)}$.</p>`}); },
-  () => { const n = alea(8, 12), k = 4; return qNum({enonce: `Équipe de ${k} parmi ${n} personnes, Paul étant obligatoirement choisi. Combien d'équipes ?`, juste: binom(n - 1, k - 1), calcul: binom(n, k) - binom(n - 1, k), faux: [[binom(n, k), "C'est le total, sans contrainte."], [binom(n - 1, k), "Ce sont les équipes sans Paul."], [binom(n, k - 1), "Paul n'est plus à choisir : il reste " + (n - 1) + " personnes."]], corr: `<p>Il reste 3 places pour ${n - 1} personnes : $${bin(n - 1, 3)}=${binom(n - 1, 3)}$.</p>`}); },
-  () => { const n = alea(7, 11), k = 3, T = binom(n, k); return qNum({enonce: `Équipe de ${k} parmi ${n} personnes. Deux d'entre elles ne doivent pas être ensemble. Combien d'équipes ?`, juste: T - (n - 2), calcul: combis(suiteN(1, n), k).filter(c => !(c[0] === 1 && c[1] === 2)).length, faux: [[T, "Il faut retirer les équipes qui contiennent les deux."], [binom(n - 2, k), "Cela exclut aussi les équipes qui contiennent une seule des deux."], [n - 2, "Ce sont les équipes où elles sont ensemble."]], corr: `<p>Ensemble : ${n - 2} équipes. $${T}-${n - 2}=${T - n + 2}$.</p>`}); },
-  () => { const n = choisir([5, 6, 7]); return qNum({enonce: `Un code a 3 lettres <strong>différentes</strong> prises parmi 26, la <strong>dernière</strong> parmi ${n} lettres autorisées. Combien de codes ?`, juste: n * 25 * 24, calcul: n * arrang(25, 2), faux: [[26 * 25 * n, "Une lettre déjà placée en dernière position n'est plus disponible : commencez par la dernière case."], [26 * 26 * n, "Les lettres doivent être différentes."], [26 * 25 * 24, "Il faut tenir compte de la contrainte sur la dernière lettre."]], corr: `<p>Dernière case d'abord : $${n}\\times25\\times24=${n * 600}$.</p>`}); },
-  () => { const a = alea(4, 6), b = alea(4, 6); return qTexte(`Un résultat donne $${binom(a + b, 3) + alea(5, 40)}$ équipes de 3 personnes « avec contrainte », pour un groupe de ${a + b} personnes. Que peut-on dire ?`, "C'est impossible : le total sans contrainte est plus petit", [["C'est possible si la contrainte est forte", "Une contrainte fait diminuer le nombre d'équipes, jamais augmenter."], ["C'est possible si l'ordre ne compte pas", "Même sans ordre, on ne peut pas dépasser le total."], ["On ne peut rien dire sans connaître la contrainte", "Le total sans contrainte suffit pour conclure."]], `<p>Il y a $${bin(a + b, 3)}=${binom(a + b, 3)}$ équipes en tout. Ce contrôle repère les éléments comptés plusieurs fois.</p>`); },
+  () => { const a = alea(4, 7), b = alea(3, 5), k = 3, T = binom(a + b, k); return qNum({enonce: `On choisit une équipe de ${k} personnes parmi ${a} hommes et ${b} femmes. Il faut <strong>au moins une</strong> femme. Combien d'équipes sont possibles ?`, juste: T - binom(a, k), calcul: sommeDe(1, k, j => binom(b, j) * binom(a, k - j)), faux: [[T, "C'est le total : il faut retirer les équipes sans femme."], [b * binom(a, 2), "C'est le nombre d'équipes avec exactement une femme."], [b * binom(a + b - 1, 2), "Les équipes avec plusieurs femmes sont comptées plusieurs fois."]], corr: `<p>$${bin(a + b, k)}-${bin(a, k)}=${T}-${binom(a, k)}=${T - binom(a, k)}$.</p>`}); },
+  () => { const n = alea(8, 12), k = 4; return qNum({enonce: `On choisit une équipe de ${k} personnes parmi ${n}. Paul doit être dans l'équipe. Combien d'équipes sont possibles ?`, juste: binom(n - 1, k - 1), calcul: binom(n, k) - binom(n - 1, k), faux: [[binom(n, k), "C'est le nombre total d'équipes, sans la condition."], [binom(n - 1, k), "Ce sont les équipes sans Paul."], [binom(n, k - 1), "Paul est déjà choisi : on choisit parmi les " + (n - 1) + " autres personnes."]], corr: `<p>Il reste 3 places pour ${n - 1} personnes : $${bin(n - 1, 3)}=${binom(n - 1, 3)}$.</p>`}); },
+  () => { const n = alea(7, 11), k = 3, T = binom(n, k); return qNum({enonce: `On choisit une équipe de ${k} personnes parmi ${n}. Dans ce groupe, Ali et Emma ne doivent pas être ensemble dans l'équipe. Combien d'équipes sont possibles ?`, juste: T - (n - 2), calcul: combis(suiteN(1, n), k).filter(c => !(c[0] === 1 && c[1] === 2)).length, faux: [[T, "Il faut retirer les équipes avec Ali et Emma."], [binom(n - 2, k), "C'est le nombre d'équipes sans Ali et sans Emma. Les équipes avec un seul des deux sont permises aussi."], [n - 2, "C'est le nombre d'équipes où Ali et Emma sont ensemble."]], corr: `<p>Ali et Emma sont ensemble dans ${n - 2} équipes. On les retire du total : $${T}-${n - 2}=${T - n + 2}$.</p>`}); },
+  () => { const n = choisir([5, 6, 7]); return qNum({enonce: `Un code a 3 lettres <strong>différentes</strong>, choisies parmi 26. Mais pour la <strong>dernière</strong> lettre, seulement ${n} lettres sont autorisées. Combien de codes sont possibles ?`, juste: n * 25 * 24, calcul: n * arrang(25, 2), faux: [[26 * 25 * n, "On ne peut pas utiliser deux fois la même lettre. Commencez par la dernière case."], [26 * 26 * n, "Les lettres doivent être différentes."], [26 * 25 * 24, "Vous avez oublié la condition sur la dernière lettre."]], corr: `<p>On commence par la dernière case : $${n}\\times25\\times24=${n * 600}$.</p>`}); },
+  () => { const a = alea(4, 6), b = alea(4, 6); return qTexte(`On forme des équipes de 3 personnes dans un groupe de ${a + b} personnes, avec une condition à respecter. Un étudiant trouve $${binom(a + b, 3) + alea(5, 40)}$ équipes. Que peut-on dire de ce résultat ?`, "C'est impossible : le total sans condition est plus petit", [["C'est possible avec certaines conditions", "Avec une condition, il ne peut pas y avoir plus d'équipes que sans condition."], ["C'est possible si l'ordre ne compte pas", "L'ordre ne compte pas ici, et le résultat est quand même plus grand que le total."], ["On ne peut rien dire sans connaître la condition", "Il suffit de comparer avec le total sans condition."]], `<p>Il y a $${bin(a + b, 3)}=${binom(a + b, 3)}$ équipes en tout. Si on trouve plus que le total, on a compté des équipes plusieurs fois.</p>`); },
 ]);
 demarrerP();
 </script>

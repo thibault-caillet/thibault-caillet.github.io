@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 2 · environ 11 minutes, plus les exercices et le QCM</div>
   <h1>Espérance, variance, écart-type</h1>
-  <p class="chapeau">L'espérance résume une loi par un seul nombre&nbsp;: ce que l'on obtient en moyenne sur un grand nombre de répétitions. L'écart-type mesure le risque autour de cette moyenne.</p>
+  <p class="chapeau">L'espérance est une moyenne&nbsp;: c'est ce qu'on obtient en moyenne si on recommence un grand nombre de fois. L'écart-type mesure le risque&nbsp;: il dit si les résultats sont proches ou loin de cette moyenne.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Faut-il jouer&nbsp;?</h2>
-<p>Une loterie de 100 tickets propose un lot de 200&nbsp;€ et cinq lots de 20&nbsp;€. Le ticket coûte 4&nbsp;€.</p>
+<p>Dans une loterie, il y a 100 tickets. Un ticket fait gagner 200&nbsp;€ et cinq tickets font gagner 20&nbsp;€. Les autres ne gagnent rien. Un ticket coûte 4&nbsp;€.</p>
 <div class="qcm">
-  <p class="question">En moyenne, combien rapporte un ticket, une fois son prix payé&nbsp;?</p>
+  <p class="question">On enlève le prix du ticket. En moyenne, combien gagne-t-on (ou perd-on) avec un ticket&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Calculez le total des lots&nbsp;: $200+5\times20=300$&nbsp;€, pour 100 tickets."><span>+1&nbsp;€</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 300&nbsp;€ de lots pour 100 tickets, soit 3&nbsp;€ par ticket, moins 4&nbsp;€."><span>−1&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="On ne peut pas faire la moyenne des lots sans tenir compte de leur rareté."><span>+106&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="Calculez le total des gains&nbsp;: $200+5\times20=300$&nbsp;€ pour 100 tickets. Combien cela fait-il par ticket&nbsp;?"><span>+1&nbsp;€</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il y a 300&nbsp;€ de gains pour 100 tickets, donc 3&nbsp;€ par ticket. Mais le ticket coûte 4&nbsp;€. On perd donc 1&nbsp;€ en moyenne."><span>−1&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la moyenne de 200 et 20, moins 4. Mais la plupart des tickets ne gagnent rien&nbsp;: il faut en tenir compte."><span>+106&nbsp;€</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="5 (question 1)">
 <div class="num">2 · L'idée</div>
-<h2>Un point d'équilibre</h2>
-<p>Chaque bloc pèse autant que sa probabilité. L'espérance est l'endroit où la planche tient en équilibre. Réglez les poids (ils sont ramenés à une somme égale à 1).</p>
+<h2>L'espérance est un point d'équilibre</h2>
+<p>Un jeu peut rapporter 0&nbsp;€, 10&nbsp;€ ou 40&nbsp;€. Il y a un bloc pour chaque gain. Plus un gain est probable, plus son bloc est lourd. L'espérance est l'endroit où la planche tient en équilibre. Changez les poids avec les curseurs. La page calcule ensuite les probabilités, pour que leur somme soit égale à 1.</p>
 <div class="scene">
 <svg class="graphe" id="g-eq" role="img" aria-label="Loi vue comme une planche en équilibre"></svg>
 <div class="mesure" id="m-eq" aria-live="polite"></div>
@@ -457,11 +457,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-w2">Poids de 40&nbsp;€</label><input id="r-w2" type="range" min="0" max="10" step="1" value="2"><b id="v-r-w2"></b></div>
 </div>
 <div class="encadre cle">
-<p><strong>Espérance</strong>&nbsp;: chaque valeur multipliée par sa probabilité, puis on additionne. <div class="md">\E(X)=\sum_i x_i\,\P(X=x_i)</div></p>
+<p><strong>Espérance</strong>&nbsp;: on multiplie chaque valeur par sa probabilité, puis on additionne. <div class="md">\E(X)=\sum_i x_i\,\P(X=x_i)</div></p>
 </div>
 <div class="encadre cle">
 <p><strong>Variance</strong> et <strong>écart-type</strong>&nbsp;: <div class="md">\Var(X)=\E(X^2)-\E(X)^2</div> <div class="md">\sigma(X)=\sqrt{\Var(X)}</div></p>
-<p>L'écart-type est dans la même unité que <span class="m">X</span>&nbsp;: c'est lui que l'on interprète.</p>
+<p>L'écart-type a la même unité que <span class="m">X</span> (par exemple des euros). Dans une phrase, on utilise donc l'écart-type, pas la variance.</p>
 </div>
 <div class="encadre attention">
 <p><span class="m">\E(X^2)</span> est la moyenne des carrés. <span class="m">\E(X)^2</span> est le carré de la moyenne. Ce n'est pas la même chose.</p>
@@ -470,61 +470,61 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="methode" data-exercices="1 (question 4), 2 (question 1), 3 (question 3), 4 et 5">
 <div class="num">3 · La méthode</div>
-<h2>Trois lignes dans le tableau</h2>
+<h2>Ajouter deux lignes au tableau</h2>
 <div class="encadre">
 <ol>
-<li>Écrire la loi&nbsp;: valeurs <span class="m">x_i</span> et probabilités <span class="m">p_i\text{.}</span></li>
-<li>Ligne <span class="m">x_ip_i</span>&nbsp;: la somme donne <span class="m">\E(X)\text{.}</span></li>
-<li>Ligne <span class="m">x_i^2p_i</span>&nbsp;: la somme donne <span class="m">\E(X^2)\text{.}</span></li>
-<li><span class="m">\Var(X)=\E(X^2)-\E(X)^2\text{,}</span> toujours positive, puis la racine carrée.</li>
+<li>Écrire la loi dans un tableau, avec les valeurs <span class="m">x_i</span> et les probabilités <span class="m">p_i\text{.}</span></li>
+<li>Ajouter une ligne <span class="m">x_ip_i</span> (valeur fois probabilité). La somme de cette ligne est <span class="m">\E(X)\text{.}</span></li>
+<li>Ajouter une ligne <span class="m">x_i^2p_i</span> (valeur au carré fois probabilité). La somme de cette ligne est <span class="m">\E(X^2)\text{.}</span></li>
+<li>Calculer la variance&nbsp;: <span class="m">\Var(X)=\E(X^2)-\E(X)^2\text{.}</span> Elle n'est jamais négative. Pour avoir l'écart-type, prendre la racine carrée de la variance.</li>
 </ol>
 </div>
-<h3>Exemple 1 · Le résultat d'une vente flash (guidé)</h3>
+<h3>Exemple 1 · Le bénéfice d'une vente flash (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Résultat <span class="m">X</span> d'une opération, en centaines d'euros&nbsp;: <span class="m">-2</span> avec la probabilité 0,3&nbsp;; <span class="m">1</span> avec 0,5&nbsp;; <span class="m">6</span> avec 0,2.</p>
+<p>Un magasin organise une vente flash. <span class="m">X</span> est son bénéfice, en centaines d'euros. Le magasin peut perdre 200&nbsp;€ <span class="m">\text{(}X=-2\text{),}</span> gagner 100&nbsp;€ <span class="m">\text{(}X=1\text{)}</span> ou gagner 600&nbsp;€ <span class="m">\text{(}X=6\text{).}</span> Les probabilités sont 0,3 pour <span class="m">-2\text{,}</span> 0,5 pour <span class="m">1</span> et 0,2 pour <span class="m">6\text{.}</span></p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>x</th><td>−2</td><td>1</td><td>6</td><th>Somme</th></tr><tr><th>p</th><td>0,3</td><td>0,5</td><td>0,2</td><td class="marge">1</td></tr><tr><th>x p</th><td>−0,6</td><td>0,5</td><td>1,2</td><td class="on">1,1</td></tr><tr><th>x² p</th><td>1,2</td><td>0,5</td><td>7,2</td><td class="on">8,9</td></tr></tbody></table></div>
 </div>
 <div class="etape">
 <div class="md">\E(X)=1{,}1</div>
-<p>En moyenne, l'opération rapporte 110&nbsp;€. Aucune opération ne rapporte exactement 110&nbsp;€&nbsp;: c'est une moyenne sur un grand nombre d'opérations.</p>
+<p>En moyenne, une vente flash rapporte 110&nbsp;€. Aucune vente flash ne rapporte exactement 110&nbsp;€&nbsp;: c'est une moyenne, si on en fait un grand nombre.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Comment obtenir la variance&nbsp;?</p>
+  <p class="question">Comment calcule-t-on la variance&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span><span class="m">8{,}9-1{,}1^2=7{,}69</span></span></button>
-    <button type="button" data-v="non" data-r="Il faut retirer le &lt;strong&gt;carré&lt;/strong&gt; de l&#x27;espérance."><span><span class="m">8{,}9-1{,}1=7{,}8</span></span></button>
-    <button type="button" data-v="non" data-r="Une variance n&#x27;est jamais négative."><span><span class="m">1{,}1^2-8{,}9=-7{,}69</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: c&#x27;est $\E(X^2)-\E(X)^2\text{.}$"><span><span class="m">8{,}9-1{,}1^2=7{,}69</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut soustraire le &lt;strong&gt;carré&lt;/strong&gt; de l&#x27;espérance&nbsp;: $1{,}1^2\text{,}$ pas $1{,}1\text{.}$"><span><span class="m">8{,}9-1{,}1=7{,}8</span></span></button>
+    <button type="button" data-v="non" data-r="Une variance n&#x27;est jamais négative. Ici, la soustraction est à l&#x27;envers."><span><span class="m">1{,}1^2-8{,}9=-7{,}69</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">\sigma(X)=\sqrt{7{,}69}\approx2{,}77</div>
-<p>Soit environ 277&nbsp;€. L'écart-type est grand devant l'espérance&nbsp;: le résultat est très variable.</p>
+<p>L'écart-type est donc d'environ 277&nbsp;€. Il est bien plus grand que l'espérance (110&nbsp;€)&nbsp;: d'une vente flash à l'autre, le bénéfice change beaucoup.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Comparer deux placements (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Gain en euros. Placement A&nbsp;: 300 avec la probabilité 0,5&nbsp;; 100 avec 0,5. Placement B&nbsp;: 900 avec 0,3&nbsp;; <span class="m">-100</span> avec 0,7.</p>
-<div class="saisie" data-reponse="200" data-ok="Exact&nbsp;: $150+50=200$&nbsp;€." data-non="$300\times0{,}5+100\times0{,}5\text{.}$" data-aide="$150+50\text{.}$">
+<p>On compare deux placements. <span class="m">A</span> et <span class="m">B</span> sont les gains, en euros. Avec le placement A, on gagne 300&nbsp;€ (probabilité 0,5) ou 100&nbsp;€ (probabilité 0,5). Avec le placement B, on gagne 900&nbsp;€ (probabilité 0,3) ou on perd 100&nbsp;€ (probabilité 0,7)&nbsp;: dans ce cas, le gain est <span class="m">-100\text{.}</span></p>
+<div class="saisie" data-reponse="200" data-ok="Exact&nbsp;: $150+50=200$&nbsp;€." data-non="Multipliez chaque gain par sa probabilité, puis additionnez&nbsp;: $300\times0{,}5+100\times0{,}5\text{.}$" data-aide="$150+50\text{.}$">
   <p class="question">Que vaut <span class="m">\E(A)</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\E(A)=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="200" data-ok="Exact&nbsp;: $270-70=200$&nbsp;€. La même espérance." data-non="Attention au signe de la perte." data-aide="$900\times0{,}3-100\times0{,}7\text{.}$">
+<div class="saisie" data-reponse="200" data-ok="Exact&nbsp;: $270-70=200$&nbsp;€. C&#x27;est la même espérance que pour A." data-non="Une perte de 100&nbsp;€ compte comme un gain de $-100\text{.}$" data-aide="$900\times0{,}3-100\times0{,}7\text{.}$">
   <p class="question">Que vaut <span class="m">\E(B)</span>&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">\E(B)=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="10000" data-ok="Exact&nbsp;: $50000-40000=10000\text{,}$ donc un écart-type de 100&nbsp;€." data-non="$\E(A^2)=300^2\times0{,}5+100^2\times0{,}5=50000\text{.}$" data-aide="$50000-200^2\text{.}$">
+<div class="saisie" data-reponse="10000" data-ok="Exact&nbsp;: $50000-40000=10000\text{.}$ L&#x27;écart-type est donc de 100&nbsp;€." data-non="Il faut soustraire $\E(A)^2$ de $\E(A^2)\text{.}$ Voici $\E(A^2)$&nbsp;: $\E(A^2)=300^2\times0{,}5+100^2\times0{,}5=50000\text{.}$" data-aide="$50000-200^2\text{.}$">
   <p class="question">Que vaut <span class="m">\Var(A)</span>&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><span class="m">\Var(A)=</span><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -533,7 +533,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="etape">
 <div class="md">\begin{aligned}\Var(B)&amp;=250000-40000\\&amp;=210000\end{aligned}</div>
 <div class="md">\sigma(B)=\sqrt{210000}\approx458</div>
-<p>À gain moyen égal, le placement B est bien plus risqué&nbsp;: son écart-type est de 458&nbsp;€, contre 100&nbsp;€.</p>
+<p>Les deux placements ont le même gain moyen. Mais l'écart-type est de 458&nbsp;€ pour B et de 100&nbsp;€ pour A. Le placement B est donc beaucoup plus risqué.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -546,23 +546,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="copies">
 <div class="copie">
   <div class="titre">Copie A · <span class="m">\P(X=0)=0{,}5\text{,}</span> <span class="m">\P(X=4)=0{,}5</span></div>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">\E(X)=2</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $0\times0{,}5+4\times0{,}5=2\text{.}$"><span class="m">\E(X)=2</span></button>
   <button type="button" class="ligne" data-faux="$\E(X^2)=0\times0{,}5+16\times0{,}5=8\text{.}$ La moyenne des carrés n&#x27;est pas le carré de la moyenne."><span class="m">\E(X^2)=2^2=4</span></button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: 0 et 4 sont à distance 2. Donc $\Var(X)=4\text{.}$"><span class="m">X</span> s'écarte toujours de 2 de sa moyenne</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: 0 et 4 sont tous les deux à 2 de la moyenne, qui est 2. Donc $\Var(X)=2^2=4\text{.}$">L'écart entre <span class="m">X</span> et sa moyenne est toujours de 2</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Un jeu&nbsp;: on gagne 10&nbsp;€ avec la probabilité 0,2, on perd 3&nbsp;€ sinon</div>
+  <div class="titre">Copie B · À un jeu, on gagne 10&nbsp;€ avec la probabilité 0,2. Sinon, on perd 3&nbsp;€. <span class="m">X</span> est le gain</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X=-3)=0{,}8</span></button>
-  <button type="button" class="ligne" data-faux="Une perte compte négativement&nbsp;: $2-2{,}4=-0{,}40$&nbsp;€."><span class="m">\E(X)=10\times0{,}2+3\times0{,}8=4{,}40</span>&nbsp;€</button>
-  <button type="button" class="ligne" data-r="Juste.">Une espérance négative&nbsp;: le jeu est défavorable au joueur</button>
+  <button type="button" class="ligne" data-faux="Une perte se compte avec un signe moins&nbsp;: $10\times0{,}2-3\times0{,}8=2-2{,}4=-0{,}40$&nbsp;€."><span class="m">\E(X)=10\times0{,}2+3\times0{,}8=4{,}40</span>&nbsp;€</button>
+  <button type="button" class="ligne" data-r="Juste.">Si l'espérance est négative, le joueur perd de l'argent en moyenne</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie C · <span class="m">\E(X)=5</span> et <span class="m">\E(X^2)=29</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\Var(X)=29-25=4</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\sigma(X)=2</span></button>
-  <button type="button" class="ligne" data-faux="L&#x27;écart-type est une distance typique à la moyenne, pas une liste de valeurs.">Donc <span class="m">X</span> vaut toujours 3, 5 ou 7</button>
+  <button type="button" class="ligne" data-faux="L&#x27;écart-type donne une idée de la distance entre $X$ et sa moyenne. Il ne donne pas les valeurs de $X\text{.}$">Donc <span class="m">X</span> est toujours égal à 3, 5 ou 7</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -571,7 +571,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="1 à 6">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une loi à trois valeurs&nbsp;: espérance, puis variance.</p>
+<p>On donne une loi avec trois valeurs. Calculez l'espérance, puis la variance ou l'écart-type.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -580,11 +580,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">\E(X)</span>&nbsp;: somme des valeurs multipliées par leurs probabilités.</li>
-<li><span class="m">\Var(X)=\E(X^2)-\E(X)^2\text{,}</span> toujours positive ou nulle.</li>
-<li><span class="m">\sigma(X)=\sqrt{\Var(X)}\text{,}</span> dans l'unité de <span class="m">X\text{.}</span></li>
-<li>Même espérance&nbsp;: le plus petit écart-type est le choix le moins risqué.</li>
-<li>Une perte est une valeur négative.</li>
+<li><span class="m">\E(X)</span>&nbsp;: on multiplie chaque valeur par sa probabilité, puis on additionne.</li>
+<li><span class="m">\Var(X)=\E(X^2)-\E(X)^2\text{.}</span> La variance n'est jamais négative.</li>
+<li><span class="m">\sigma(X)=\sqrt{\Var(X)}\text{.}</span> L'écart-type a la même unité que <span class="m">X\text{.}</span></li>
+<li>Si deux choix ont la même espérance, le moins risqué est celui qui a le plus petit écart-type.</li>
+<li>Une perte se compte avec un signe moins.</li>
 </ol>
 </div>
 <div class="suite">
@@ -725,7 +725,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -794,7 +794,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -879,7 +879,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1032,7 +1032,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1077,12 +1077,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1451,9 +1451,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1584,10 +1584,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1970,12 +1970,12 @@ const PAGE = "pr3n2";
     const w = R.map(r => +r.value), s = w[0] + w[1] + w[2]; R.forEach(r => { $("#v-" + r.id).textContent = r.value; });
     const {W, add} = cadreP($("#g-eq"), 210), X = v => 40 + v * (W - 80) / 40, base = 140;
     add("line", {x1: 12, y1: base, x2: W - 12, y2: base, stroke: "var(--texte)", "stroke-width": 4});
-    if (!s) { $("#m-eq").innerHTML = "Mettez au moins un poids."; return; }
+    if (!s) { $("#m-eq").innerHTML = "Il faut au moins un poids. Déplacez un curseur."; return; }
     const p = w.map(v => v / s), E = p.reduce((a, v, i) => a + v * x[i], 0), V = p.reduce((a, v, i) => a + v * x[i] ** 2, 0) - E * E, sg = Math.sqrt(Math.max(0, V));
     x.forEach((v, i) => { const h = 105 * p[i]; add("rect", {x: X(v) - 20, y: base - 2 - h, width: 40, height: h, fill: "var(--op)", opacity: .8, rx: 3}); if (p[i]) add("text", {x: X(v), y: base - h - 8, "text-anchor": "middle", class: "etiquette", fill: "var(--texte)"}, fr(rond(p[i], 2), 2)); add("text", {x: X(v), y: base + 20, "text-anchor": "middle", class: "graduation"}, v + " €"); });
     add("path", {d: `M${X(E)} ${base + 3} l-13 26 h26 Z`, fill: "var(--inc)"}); add("text", {x: Math.min(W - 60, Math.max(60, X(E))), y: base + 48, "text-anchor": "middle", class: "etiquette", fill: "var(--inc)"}, "E(X) " + (exactA(E, 2) ? "=" : "≈") + " " + centimes(fr(rond(E, 2), 2)) + " €");
     if (sg > 0) { const a = Math.max(12, X(E - sg)), b = Math.min(W - 12, X(E + sg)); add("line", {x1: a, y1: base + 60, x2: b, y2: base + 60, stroke: "var(--pg)", "stroke-width": 4}); }
-    $("#m-eq").innerHTML = avecMaths(typo(`$\\E(X)${eg(E, 2)}$ € et $\\sigma(X)${eg(sg, 2)}$ €. Le trait corail va de $\\E(X)-\\sigma$ à $\\E(X)+\\sigma$ : il s'allonge quand les blocs s'éloignent de l'équilibre.`));
+    $("#m-eq").innerHTML = avecMaths(typo(`$\\E(X)${eg(E, 2)}$ € et $\\sigma(X)${eg(sg, 2)}$ €. Le trait corail va de $\\E(X)-\\sigma$ à $\\E(X)+\\sigma$. Quand les blocs lourds sont loin du point d'équilibre, ce trait est long.`));
   }
   R.forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
 })();
@@ -1988,24 +1988,24 @@ const varD = (x, p) => { const m = espL(x, p); return espL(x, p, v => (v - m) **
 const parN = v => v < 0 ? `(${nt(v)})` : nt(v);
 function tirerEsp() {
   const {x, p} = loi3(), E = espL(x, p), E2 = espL(x, p, v => v * v), V = rond(E2 - E * E, 6), sig = Math.random() < .4, val = sig ? Math.sqrt(V) : V;
-  return { consigne: `Résultat $X$ d'une opération, en milliers d'euros :` + tabL(x, p) + `Calculez ${sig ? "l'écart-type" : "la variance"} de $X$.`, empile: true, depart: sig ? "\\sigma(X)=\\ ?" : "\\Var(X)=\\ ?", brut: {val, calc: sig ? Math.sqrt(varD(x, p)) : varD(x, p)},
-    etapes: [pas("que vaut $\\E(X)$ ?", [`$${p4(E)}$`, "Oui."], "Chaque valeur fois sa probabilité, puis la somme. Attention au signe.", [[`$${p4(espL(x, p, Math.abs))}$`, "La valeur négative compte négativement."], [`$${p4(rond((x[0] + x[1] + x[2]) / 3, 4))}$`, "Il faut pondérer par les probabilités."], [`$${p4(E + 1)}$`, "Reprenez les trois produits."]], `\\E(X)=${p4(E)}`, `\\text{Moyenne pondérée}`),
-      pas("que vaut $\\E(X^2)$ ?", [`$${p4(E2)}$`, "Oui : on élève les valeurs au carré, pas les probabilités."], `$${x.map((v, i) => `${parN(v)}^2\\times${p4(p[i])}`).join("+")}$.`, [[`$${p4(rond(E * E, 4))}$`, "C'est $\\E(X)^2$, le carré de la moyenne."], [`$${p4(rond(x.reduce((s, v, i) => s + v * v * p[i] ** 2, 0), 4))}$`, "Les probabilités ne sont pas élevées au carré."], [`$${p4(E2 - 2 * x[0] ** 2 * p[0])}$`, "Le carré d'un nombre négatif est positif."]], `\\E(X^2)=${p4(E2)}`, "\\text{Moyenne des carrés}"),
-      pas("comment obtenir la variance ?", [`$${p4(E2)}-${parN(rond(E))}^2$`, "Oui."], "$\\Var(X)=\\E(X^2)-\\E(X)^2$.", [[`$${p4(E2)}-${parN(rond(E))}$`, "Il faut retirer le carré de l'espérance."], [`$${parN(rond(E))}^2-${p4(E2)}$`, "Dans cet ordre, le résultat serait négatif."]], sig ? `\\sigma(X)=\\sqrt{${p4(E2)}-${parN(rond(E))}^2}` : `\\Var(X)=${p4(E2)}-${parN(rond(E))}^2`, "\\text{Formule}")],
-    final: {question: sig ? "Quel est l'écart-type, arrondi à $10^{-4}$ ?" : "Quelle est la variance, arrondie à $10^{-4}$ ?", options: choixP(val, sig ? [[V, "C'est la variance : il reste à prendre la racine carrée."], [Math.sqrt(E2), "Il faut d'abord retirer $\\E(X)^2$."], [V / 2, "On prend la racine carrée, pas la moitié."]] : [[E2, "Il reste à retirer $\\E(X)^2$."], [Math.sqrt(V), "C'est l'écart-type."], [E2 - E, "Il faut retirer le carré de l'espérance."]])}, verif: `$\\Var(X)${eg(V)}$ et $\\sigma(X)${eg(Math.sqrt(V))}$, soit ${exactA(Math.sqrt(V), 1) ? "" : "environ "}${fr(rond(Math.sqrt(V), 1), 1)} ${uniteV("milliers d'euros", rond(Math.sqrt(V), 1))}.` };
+  return { consigne: `$X$ est le bénéfice d'un projet, en milliers d'euros. S'il est négatif, c'est une perte. Voici la loi de $X$ :` + tabL(x, p) + `Calculez ${sig ? "l'écart-type" : "la variance"} de $X$.`, empile: true, depart: sig ? "\\sigma(X)=\\ ?" : "\\Var(X)=\\ ?", brut: {val, calc: sig ? Math.sqrt(varD(x, p)) : varD(x, p)},
+    etapes: [pas("que vaut $\\E(X)$ ?", [`$${p4(E)}$`, "Oui."], "Multipliez chaque valeur par sa probabilité, puis additionnez. Attention aux signes moins.", [[`$${p4(espL(x, p, Math.abs))}$`, "Il y a une erreur de signe : la valeur négative doit garder son signe moins."], [`$${p4(rond((x[0] + x[1] + x[2]) / 3, 4))}$`, "C'est la moyenne simple. Il faut multiplier chaque valeur par sa probabilité."], [`$${p4(E + 1)}$`, "Il y a une erreur de calcul. Refaites les trois multiplications."]], `\\E(X)=${p4(E)}`, `\\text{Moyenne pondérée}`),
+      pas("que vaut $\\E(X^2)$ ?", [`$${p4(E2)}$`, "Oui : on met les valeurs au carré, pas les probabilités."], `Mettez chaque valeur au carré, puis multipliez par sa probabilité : $${x.map((v, i) => `${parN(v)}^2\\times${p4(p[i])}`).join("+")}$.`, [[`$${p4(rond(E * E, 4))}$`, "C'est $\\E(X)^2$, le carré de la moyenne."], [`$${p4(rond(x.reduce((s, v, i) => s + v * v * p[i] ** 2, 0), 4))}$`, "Il ne faut pas mettre les probabilités au carré."], [`$${p4(E2 - 2 * x[0] ** 2 * p[0])}$`, "Le carré d'un nombre négatif est positif."]], `\\E(X^2)=${p4(E2)}`, "\\text{Moyenne des carrés}"),
+      pas("comment calcule-t-on la variance ?", [`$${p4(E2)}-${parN(rond(E))}^2$`, "Oui."], "$\\Var(X)=\\E(X^2)-\\E(X)^2$.", [[`$${p4(E2)}-${parN(rond(E))}$`, "Il faut soustraire le carré de l'espérance, pas l'espérance."], [`$${parN(rond(E))}^2-${p4(E2)}$`, "La soustraction est à l'envers : le résultat serait négatif."]], sig ? `\\sigma(X)=\\sqrt{${p4(E2)}-${parN(rond(E))}^2}` : `\\Var(X)=${p4(E2)}-${parN(rond(E))}^2`, "\\text{Formule}")],
+    final: {question: sig ? "Quel est l'écart-type, arrondi à $10^{-4}$ ?" : "Quelle est la variance, arrondie à $10^{-4}$ ?", options: choixP(val, sig ? [[V, "C'est la variance. Il faut encore prendre la racine carrée."], [Math.sqrt(E2), "Il faut soustraire $\\E(X)^2$ avant de prendre la racine carrée."], [V / 2, "Il faut prendre la racine carrée de la variance, pas la moitié."]] : [[E2, "C'est $\\E(X^2)$. Il faut encore soustraire $\\E(X)^2$."], [Math.sqrt(V), "C'est l'écart-type."], [E2 - E, "Il faut soustraire le carré de l'espérance, pas l'espérance."]])}, verif: `$\\Var(X)${eg(V)}$ et $\\sigma(X)${eg(Math.sqrt(V))}$. L'écart-type du bénéfice est donc ${exactA(Math.sqrt(V), 1) ? "de " : "d'environ "}${fr(rond(Math.sqrt(V), 1), 1)} ${uniteV("milliers d'euros", rond(Math.sqrt(V), 1))}.` };
 }
 guide(tirerEsp, "les exercices 1 à 6 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {x, p} = loi3(), E = espL(x, p); return qNum({enonce: "Que vaut $\\E(X)$ ?" + tabL(x, p), juste: E, calcul: (x[0] * p[0] * 100 + x[1] * p[1] * 100 + x[2] * p[2] * 100) / 100, faux: [[espL(x, p, Math.abs), "Attention au signe de la première valeur."], [rond((x[0] + x[1] + x[2]) / 3), "Il faut pondérer par les probabilités."], [x[1], "C'est la valeur du milieu, pas la moyenne."]], corr: `<p>$${x.map((v, i) => `${parN(v)}\\times${p4(p[i])}`).join("+")}=${p4(E)}$.</p>`}); },
-  () => { const {x, p} = loi3(), V = espL(x, p, v => v * v), E = espL(x, p); return qNum({enonce: "Que vaut $\\E(X^2)$ ?" + tabL(x, p), juste: V, calcul: varD(x, p) + E * E, faux: [[E * E, "C'est $\\E(X)^2$."], [x.reduce((s, v) => s + v * v, 0) / 3, "Il faut pondérer par les probabilités."], [2 * E, "On élève les valeurs au carré."]], corr: `<p>$${x.map((v, i) => `${v * v}\\times${p4(p[i])}`).join("+")}=${p4(V)}$.</p>`}); },
-  () => { const e = alea(2, 9), v = choisir([1, 4, 9, 2.5, 6]), e2 = e * e + v; return qNum({enonce: `$\\E(X)=${e}$ et $\\E(X^2)=${nt(e2)}$. Que vaut $\\Var(X)$ ?`, juste: v, calcul: e2 - e ** 2, faux: [[e2 - e, "Il faut retirer $\\E(X)^2$."], [Math.sqrt(v), "C'est l'écart-type."], [e2 + e * e, "On retire $\\E(X)^2$."]], corr: `<p>$${nt(e2)}-${e}^2=${nt(v)}$.</p>`}); },
-  () => { const s = choisir([3, 5, 12, 20]); return qNum({enonce: `La variance d'un chiffre d'affaires est de ${s * s} (en milliers d'euros au carré). Quel est l'écart-type, en milliers d'euros ?`, juste: s, calcul: Math.sqrt(s * s), faux: [[s * s, "C'est la variance."], [s * s / 2, "On prend la racine carrée, pas la moitié."], [s ** 4, "On prend la racine carrée, pas le carré."]], corr: `<p>$\\sqrt{${s * s}}=${s}$.</p>`}); },
-  () => { const g = choisir([20, 50, 100]), q = choisir([.05, .1, .2]), m = choisir([3, 5, 8]); const E = rond(q * g - m, 6); return qNum({enonce: `Un jeu coûte ${m} € et rapporte ${g} € avec la probabilité $${p4(q)}$ (rien sinon). Espérance du gain net, en euros ?`, juste: E, calcul: q * (g - m) + (1 - q) * -m, faux: [[q * g, "Il faut retirer le prix du jeu."], [q * (g - m), "En cas d'échec, le joueur perd aussi sa mise."], [g - m, "C'est le gain net en cas de succès, pas la moyenne."]], corr: `<p>$${p4(q)}\\times${g}-${m}=${p4(E)}$ €.</p>`, unite: " €"}); },
-  () => qTexte("Deux projets ont la même espérance de gain, 1 500 €. Les écarts-types sont 200 € et 900 €. Que peut-on dire ?", "le premier est moins risqué, pour le même gain moyen", [["le second rapporte davantage en moyenne", "L'espérance est la même."], ["le premier rapporte toujours entre 1 300 € et 1 700 €", "L'écart-type est une distance typique, pas une limite."], ["les deux projets présentent le même risque", "Le risque se lit sur l'écart-type."]], "<p>L'écart-type mesure la dispersion autour de l'espérance.</p>"),
-  () => qTexte("On calcule une variance et on trouve $-3$. Que conclure ?", "il y a une erreur de calcul, une variance est toujours positive", [["les valeurs de $X$ sont surtout négatives", "Même dans ce cas, la variance est positive."], ["l'espérance de $X$ est négative", "La variance ne dépend pas du signe de l'espérance."], ["la dispersion est particulièrement faible", "Une dispersion nulle donne une variance nulle, jamais négative."]], "<p>Souvent : $\\E(X)^2-\\E(X^2)$ calculé à l'envers, ou carré oublié.</p>"),
-  () => { const a = alea(2, 9); return qNum({enonce: `$X$ vaut $${a}$ ou $-${a}$, chacun avec la probabilité 0,5. Que vaut $\\Var(X)$ ?`, juste: a * a, calcul: varD([a, -a], [.5, .5]), faux: [[0, "C'est l'espérance qui est nulle."], [a, "C'est l'écart-type."], [2 * a * a, "Pondérez chaque carré par 0,5."]], corr: `<p>$\\E(X)=0$ et $\\E(X^2)=${a * a}$, donc $\\Var(X)=${a * a}$.</p>`}); },
+  () => { const {x, p} = loi3(), E = espL(x, p); return qNum({enonce: "Que vaut $\\E(X)$ ?" + tabL(x, p), juste: E, calcul: (x[0] * p[0] * 100 + x[1] * p[1] * 100 + x[2] * p[2] * 100) / 100, faux: [[espL(x, p, Math.abs), "Il y a une erreur de signe : la première valeur est négative."], [rond((x[0] + x[1] + x[2]) / 3), "C'est la moyenne simple. Il faut multiplier chaque valeur par sa probabilité."], [x[1], "C'est la valeur du milieu du tableau, pas la moyenne."]], corr: `<p>$${x.map((v, i) => `${parN(v)}\\times${p4(p[i])}`).join("+")}=${p4(E)}$.</p>`}); },
+  () => { const {x, p} = loi3(), V = espL(x, p, v => v * v), E = espL(x, p); return qNum({enonce: "Que vaut $\\E(X^2)$ ?" + tabL(x, p), juste: V, calcul: varD(x, p) + E * E, faux: [[E * E, "C'est $\\E(X)^2$, le carré de la moyenne."], [x.reduce((s, v) => s + v * v, 0) / 3, "Il faut multiplier chaque carré par sa probabilité."], [2 * E, "Il faut mettre les valeurs au carré, pas les multiplier par 2."]], corr: `<p>$${x.map((v, i) => `${v * v}\\times${p4(p[i])}`).join("+")}=${p4(V)}$.</p>`}); },
+  () => { const e = alea(2, 9), v = choisir([1, 4, 9, 2.5, 6]), e2 = e * e + v; return qNum({enonce: `$\\E(X)=${e}$ et $\\E(X^2)=${nt(e2)}$. Que vaut $\\Var(X)$ ?`, juste: v, calcul: e2 - e ** 2, faux: [[e2 - e, "Il faut soustraire le carré de l'espérance, pas l'espérance."], [Math.sqrt(v), "C'est l'écart-type."], [e2 + e * e, "Il faut soustraire $\\E(X)^2$, pas l'ajouter."]], corr: `<p>$${nt(e2)}-${e}^2=${nt(v)}$.</p>`}); },
+  () => { const s = choisir([3, 5, 12, 20]); return qNum({enonce: `$X$ est le chiffre d'affaires d'un magasin, en milliers d'euros. On sait que $\\Var(X)=${s * s}$. Quel est l'écart-type de $X$, en milliers d'euros ?`, juste: s, calcul: Math.sqrt(s * s), faux: [[s * s, "C'est la variance."], [s * s / 2, "Il faut prendre la racine carrée de la variance, pas la moitié."], [s ** 4, "Il faut prendre la racine carrée de la variance, pas le carré."]], corr: `<p>$\\sqrt{${s * s}}=${s}$.</p>`}); },
+  () => { const g = choisir([20, 50, 100]), q = choisir([.05, .1, .2]), m = choisir([3, 5, 8]); const E = rond(q * g - m, 6); return qNum({enonce: `Pour jouer à un jeu, on paie ${m} €. On gagne ${g} € avec la probabilité $${p4(q)}$. Sinon, on ne gagne rien. Le gain net, c'est l'argent gagné moins le prix du jeu. Quelle est l'espérance du gain net, en euros ?`, juste: E, calcul: q * (g - m) + (1 - q) * -m, faux: [[q * g, "Il faut encore enlever le prix du jeu."], [q * (g - m), "On a oublié le cas où le joueur ne gagne rien : il perd le prix du jeu."], [g - m, "C'est le gain net quand le joueur gagne. Ce n'est pas la moyenne."]], corr: `<p>$${p4(q)}\\times${g}-${m}=${p4(E)}$ €.</p>`, unite: " €"}); },
+  () => qTexte("Deux projets ont la même espérance de gain, 1 500 €. Les écarts-types sont 200 € et 900 €. Que peut-on dire ?", "le premier est moins risqué, pour le même gain moyen", [["le second rapporte davantage en moyenne", "L'espérance est la même."], ["le premier rapporte toujours entre 1 300 € et 1 700 €", "L'écart-type n'est pas une limite. Le gain peut être plus loin de la moyenne."], ["les deux projets ont le même risque", "Le risque se mesure avec l'écart-type. Ici, les écarts-types sont différents."]], "<p>L'écart-type mesure la dispersion. S'il est petit, les gains sont souvent proches de l'espérance.</p>"),
+  () => qTexte("On calcule la variance de $X$ et on trouve $-3$. Que peut-on dire ?", "il y a une erreur de calcul dans la variance", [["les valeurs de $X$ sont surtout négatives", "Même dans ce cas, la variance est positive."], ["l'espérance de $X$ est négative", "La variance ne dépend pas du signe de l'espérance."], ["la dispersion de $X$ est très faible", "Si la dispersion est très faible, la variance est proche de 0. Elle n'est jamais négative."]], "<p>Une variance n'est jamais négative. Souvent, l'erreur est qu'on a calculé $\\E(X)^2-\\E(X^2)$, à l'envers, ou qu'on a oublié un carré.</p>"),
+  () => { const a = alea(2, 9); return qNum({enonce: `$X$ peut prendre deux valeurs : $${a}$ avec la probabilité 0,5 et $-${a}$ avec la probabilité 0,5. Que vaut $\\Var(X)$ ?`, juste: a * a, calcul: varD([a, -a], [.5, .5]), faux: [[0, "C'est l'espérance qui est égale à 0, pas la variance."], [a, "C'est l'écart-type."], [2 * a * a, "Il faut multiplier chaque carré par sa probabilité, 0,5."]], corr: `<p>$\\E(X)=0$ et $\\E(X^2)=${a * a}$, donc $\\Var(X)=${a * a}$.</p>`}); },
 ]);
 demarrerP();
 </script>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intervalle de confiance d'une moyenne</title>
-<meta name="description" content="Encadrer un temps moyen ou une dépense moyenne. Lire le bon quantile de Student, puis passer de la moyenne au total.">
+<meta name="description" content="Calculer un intervalle de confiance pour un temps moyen ou une dépense moyenne. Lire le bon quantile de Student, puis passer de la moyenne au total.">
 <meta name="anim:id" content="sb5-05-ic-moyenne">
 <meta name="anim:sortie" content="05 - Intervalle de confiance d'une moyenne.html">
 <meta name="anim:cours" content="Statistiques (BUT 2 GEA)">
@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 5 · environ 15 minutes, plus les exercices et le QCM</div>
   <h1>Intervalle de confiance d'une moyenne</h1>
-  <p class="chapeau">Même principe que pour une proportion : une estimation, plus ou moins une marge d'erreur. Un seul nombre change, le quantile. Il dépend de la taille de l'échantillon.</p>
+  <p class="chapeau">On calcule l'intervalle comme pour une proportion : l'estimation, plus ou moins une marge d'erreur. Mais le quantile n'est plus toujours 1,96. Il dépend de la taille de l'échantillon.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Combien de temps pour une note de frais ?</h2>
-<p>Un service comptable traite des milliers de notes de frais par an. Il en chronomètre 16, tirées au hasard : en moyenne $\bar x=14$ minutes, avec un écart-type corrigé $s=4$ minutes. On suppose que le temps de traitement suit une loi normale.</p>
+<h2>Combien de temps faut-il pour traiter une note de frais ?</h2>
+<p>Dans une entreprise, le service comptable traite des milliers de notes de frais par an. On tire 16 notes au hasard et on mesure le temps de traitement de chaque note. La moyenne est $\bar x=14$ minutes et l'écart-type corrigé est $s=4$ minutes. On suppose que ce temps suit une loi normale.</p>
 <div class="qcm">
-  <p class="question">Pour encadrer le temps moyen $\mu$ de toutes les notes, à 95 %, peut-on utiliser $1{,}96$ comme pour une proportion ?</p>
+  <p class="question">On note $\mu$ le temps moyen pour toutes les notes. On cherche l'intervalle de confiance à 95 % de $\mu$. Peut-on utiliser $1{,}96$ comme pour une proportion ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Avec 16 valeurs, $s$ est peu précis. On en tient compte en prenant un quantile un peu plus grand."><span>non : l'écart-type $s=4$ est lui aussi une estimation</span></button>
-    <button type="button" data-v="non" data-r="$1{,}96$ convient si l'on connaît l'écart-type $\sigma$ de toutes les notes. Ici, on connaît seulement $s$, calculé sur 16 notes."><span>oui : à 95 %, le quantile est toujours $1{,}96$</span></button>
-    <button type="button" data-v="non" data-r="Un petit échantillon convient si la variable suit une loi normale. Il faut seulement changer le quantile."><span>non : avec 16 valeurs, aucun calcul n'est possible</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec 16 valeurs, $s$ n'est pas très précis. C'est pourquoi on prend un quantile un peu plus grand."><span>non : l'écart-type $s=4$ est lui aussi une estimation</span></button>
+    <button type="button" data-v="non" data-r="On peut utiliser $1{,}96$ si on connaît l'écart-type $\sigma$ de toutes les notes. Ici, on connaît seulement $s$, calculé avec 16 notes."><span>oui : à 95 %, le quantile est toujours $1{,}96$</span></button>
+    <button type="button" data-v="non" data-r="On peut faire le calcul avec un petit échantillon si la variable suit une loi normale. Il faut seulement changer le quantile."><span>non : avec 16 valeurs, on ne peut faire aucun calcul</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Moins de valeurs, un quantile plus grand</h2>
-<p>On garde $\bar x=14$ et $s=4$, et on change le nombre $n$ de notes chronométrées. En haut, le quantile qui convient : celui de la <strong>loi de Student</strong>. En bas, l'intervalle obtenu, en minutes, comparé à celui de la loi normale.</p>
+<h2>Avec moins de valeurs, le quantile est plus grand</h2>
+<p>On garde $\bar x=14$ et $s=4$. Avec le curseur, changez le nombre $n$ de notes. En haut, vous voyez le bon quantile : c'est le quantile de la <strong>loi de Student</strong>. En bas, vous voyez deux intervalles, en minutes : l'intervalle avec la loi de Student et l'intervalle avec la loi normale.</p>
 <div class="scene">
 <div class="puces" id="p-niv"><button type="button">90 %</button><button type="button">95 %</button><button type="button">99 %</button></div>
 <svg class="graphe" id="g-t" role="img" aria-label="Quantile de Student selon la taille de l'échantillon, comparé au quantile de la loi normale"></svg>
@@ -457,11 +457,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-n">Taille n</label><input id="r-n" type="range" min="5" max="31" step="1" value="16"><b id="v-r-n"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Deux équipes trouvent le même écart-type $s$. L'une a mesuré 24 notes, l'autre 6. À 95 %, la marge d'erreur avec 6 notes est…</p>
+  <p class="question">Une équipe mesure le temps de 24 notes. Une autre équipe mesure le temps de 6 notes. Les deux équipes trouvent le même écart-type $s$. À 95 %, la marge d'erreur avec 6 notes est…</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : environ 2,5 fois plus grande. L'erreur-type double, car $\sqrt{\frac{24}6}=2$, et le quantile passe de $2{,}069$ à $2{,}571$."><span>plus de deux fois plus grande</span></button>
+    <button type="button" data-v="ok" data-r="Oui : elle est environ 2,5 fois plus grande. L'erreur-type est deux fois plus grande, car $\sqrt{\frac{24}6}=2$, et le quantile passe de $2{,}069$ à $2{,}571$."><span>plus de deux fois plus grande</span></button>
     <button type="button" data-v="non" data-r="L'erreur-type est bien deux fois plus grande. Mais le quantile augmente aussi : de $2{,}069$ à $2{,}571$."><span>exactement deux fois plus grande</span></button>
-    <button type="button" data-v="non" data-r="Le quantile et la racine de $n$ changent tous les deux : regardez la marge pour $n=6$, puis pour $n=24$."><span>la même, car $s$ est le même</span></button>
+    <button type="button" data-v="non" data-r="$s$ est le même, mais $n$ change. Donc le quantile et l'erreur-type changent aussi. Regardez la marge pour $n=6$, puis pour $n=24$."><span>la même, car $s$ est le même</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -469,67 +469,67 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p><strong>Intervalle de confiance d'une moyenne</strong>, à 95 % :</p>
 <div class="md">\bar x\ \pm\ t_{0{,}975\,;\,n-1}\times\frac{s}{\sqrt n}</div>
 <p>$t_{0{,}975\,;\,n-1}$ est le quantile de la loi de Student à $\nu=n-1$ <strong>degrés de liberté</strong>. On le lit dans la table, à la ligne $n-1$.</p>
-<p><strong>Conditions.</strong> La variable suit une loi normale, ou $n\geq30$.</p>
-<p><strong>Autres niveaux.</strong> À 90 %, on lit $t_{0{,}95\,;\,n-1}$. À 99 %, on lit $t_{0{,}995\,;\,n-1}$ : on partage toujours le risque entre les deux côtés.</p>
-<p><strong>Cas particulier.</strong> Si l'écart-type $\sigma$ de la population est connu, on utilise $\sigma$ et $1{,}96$.</p>
+<p><strong>Condition.</strong> On peut utiliser cette formule si la variable suit une loi normale, ou si $n\geq30$.</p>
+<p><strong>Autres niveaux.</strong> À 90 %, on lit $t_{0{,}95\,;\,n-1}$. À 99 %, on lit $t_{0{,}995\,;\,n-1}$. À 99 %, il reste 1 % en dehors de l'intervalle : 0,5 % à gauche et 0,5 % à droite.</p>
+<p><strong>Cas particulier.</strong> Si on connaît l'écart-type $\sigma$ de la population, on utilise $\sigma$ à la place de $s$, et le quantile $1{,}96$ à 95 %.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="7, 8 et 9">
 <div class="num">3 · La méthode</div>
-<h2>Cinq lignes de calcul</h2>
+<h2>Les cinq étapes</h2>
 <div class="encadre">
 <ol>
-<li>Dire ce que l'on estime : la moyenne $\mu$ de quoi, dans quelle population ?</li>
-<li>Relever $n$, $\bar x$ et $s$ (touche $s_x$ de la calculatrice). Vérifier la condition : loi normale, ou $n\geq30$.</li>
+<li>Dire ce que représente $\mu$ : c'est la moyenne de quoi, et dans quelle population ?</li>
+<li>Écrire $n$, $\bar x$ et $s$ (valeur $s_x$ de la calculatrice). Vérifier la condition : la variable suit une loi normale, ou $n\geq30$.</li>
 <li>Calculer l'erreur-type $\frac s{\sqrt n}$, puis lire le quantile de Student à la ligne $n-1$.</li>
-<li>Multiplier les deux : c'est la marge d'erreur. La retirer, puis l'ajouter à $\bar x$.</li>
+<li>Multiplier le quantile par l'erreur-type : on trouve la marge d'erreur. Calculer les bornes : $\bar x$ moins la marge, et $\bar x$ plus la marge.</li>
 <li>Conclure par une phrase sur la <strong>moyenne</strong>, avec le niveau de confiance et l'unité.</li>
 </ol>
 </div>
 <div data-student></div>
 <h3>Exemple 1 · Les notes de frais (guidé)</h3>
-<p>$n=16$, $\bar x=14$ minutes, $s=4$ minutes. On estime le temps moyen $\mu$ de toutes les notes de frais.</p>
+<p>On a mesuré $n=16$ notes. On a trouvé $\bar x=14$ minutes et $s=4$ minutes. On estime le temps moyen $\mu$ de toutes les notes de frais.</p>
 <div class="scene etapes">
 <div class="etape">
-<p>L'échantillon est petit, mais le temps suit une loi normale : la condition est remplie. Erreur-type :</p>
+<p>L'échantillon est petit, mais le temps suit une loi normale : la condition est vérifiée. On calcule l'erreur-type :</p>
 <div class="md">\frac{4}{\sqrt{16}}=1\text{ minute}</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quel quantile lire dans la table pour un intervalle à 95 % ?</p>
+  <p class="question">Quel quantile faut-il lire dans la table pour un intervalle à 95 % ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $\nu=16-1=15$, et on laisse 2,5 % de chaque côté."><span>$t_{0{,}975\,;\,15}=2{,}131$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la ligne est $\nu=16-1=15$. Il reste 2,5 % de chaque côté, donc la colonne est $0{,}975$."><span>$t_{0{,}975\,;\,15}=2{,}131$</span></button>
     <button type="button" data-v="non" data-r="La ligne est $\nu=n-1=15$, pas $n$."><span>$t_{0{,}975\,;\,16}=2{,}120$</span></button>
-    <button type="button" data-v="non" data-r="Cette colonne laisse 5 % de chaque côté : elle donne un intervalle à 90 %."><span>$t_{0{,}95\,;\,15}=1{,}753$</span></button>
+    <button type="button" data-v="non" data-r="Avec cette colonne, il reste 5 % de chaque côté. C'est la colonne pour un intervalle à 90 %."><span>$t_{0{,}95\,;\,15}=1{,}753$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Marge d'erreur : $2{,}131\times1\approx2{,}13$ minutes.</p>
+<p>La marge d'erreur est $2{,}131\times1\approx2{,}13$ minutes. On calcule les deux bornes :</p>
 <div class="md">\begin{gathered}14-2{,}13=11{,}87\\14+2{,}13=16{,}13\end{gathered}</div>
-<p><strong>Rédaction.</strong> « Au niveau de confiance de 95 %, une note de frais demande en moyenne entre 11,87 et 16,13 minutes. »</p>
-<p>Avec $1{,}96$, on aurait trouvé $[12{,}04\,;\,15{,}96]$ : un intervalle trop étroit, donc une précision que l'on n'a pas.</p>
+<p><strong>Phrase à écrire.</strong> « Au niveau de confiance de 95 %, il faut en moyenne entre 11,87 et 16,13 minutes pour traiter une note de frais. »</p>
+<p>Avec $1{,}96$, on aurait trouvé $[12{,}04\,;\,15{,}96]$. Cet intervalle est trop étroit : on croit que le résultat est plus précis qu'en réalité.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Une personne traite des notes pendant 420 minutes par jour. Combien peut-elle en traiter en moyenne ?</p>
+  <p class="question">Une personne traite des notes de frais pendant 420 minutes par jour. Combien de notes peut-elle traiter par jour, en moyenne ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Plus une note est longue, moins on en traite : la borne haute du temps donne la borne basse du nombre."><span>de $\frac{420}{16{,}13}\approx26$ à $\frac{420}{11{,}87}\approx35$ notes</span></button>
-    <button type="button" data-v="non" data-r="30 est l'estimation. Le temps moyen $\mu$ n'est pas connu exactement, donc ce nombre non plus."><span>exactement $\frac{420}{14}=30$ notes, ni plus ni moins</span></button>
-    <button type="button" data-v="non" data-r="On cherche combien de fois le temps d'une note tient dans 420 minutes : c'est une division."><span>de $420\times11{,}87$ à $420\times16{,}13$ notes</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Quand il faut plus de temps par note, on traite moins de notes. Donc avec 16,13 minutes par note, on trouve le plus petit nombre de notes."><span>de $\frac{420}{16{,}13}\approx26$ à $\frac{420}{11{,}87}\approx35$ notes</span></button>
+    <button type="button" data-v="non" data-r="30 est seulement une estimation. On ne connaît pas exactement le temps moyen $\mu$, donc on ne connaît pas exactement le nombre de notes."><span>exactement $\frac{420}{14}=30$ notes</span></button>
+    <button type="button" data-v="non" data-r="Il faut diviser : on partage 420 minutes en morceaux de 11,87 ou de 16,13 minutes."><span>de $420\times11{,}87$ à $420\times16{,}13$ notes</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Le carburant d'une tournée (à vous)</h3>
-<p>Un transporteur relève le coût en carburant de 25 tournées tirées au hasard : $\bar x=82$ €, $s=15$ €. On suppose que ce coût suit une loi normale. Ouvrez la table de Student ci-dessus.</p>
+<h3>Exemple 2 · Le prix du carburant (à vous)</h3>
+<p>Un transporteur veut savoir combien coûte le carburant d'une tournée de livraison, en moyenne. Il tire 25 tournées au hasard et note le coût du carburant. Il trouve $\bar x=82$ € et $s=15$ €. On suppose que ce coût suit une loi normale. Ouvrez la table de Student ci-dessus.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="24" data-ok="Exact : $\nu=25-1=24$. On lit $t_{0{,}975\,;\,24}=2{,}064$." data-non="Ce n'est pas la taille de l'échantillon, mais presque." data-aide="$\nu=n-1$, avec $n=25$.">
+<div class="saisie" data-reponse="24" data-ok="Exact : $\nu=25-1=24$. On lit $t_{0{,}975\,;\,24}=2{,}064$." data-non="Il faut enlever 1 à la taille de l'échantillon." data-aide="$\nu=n-1$, avec $n=25$.">
   <p class="question">Quelle ligne de la table faut-il lire (degrés de liberté) ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -543,23 +543,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="6.19" data-ok="Exact : $2{,}064\times3\approx6{,}19$ €. L'intervalle à 95 % est $[75{,}81\,;\,88{,}19]$ euros." data-non="Multipliez le quantile $2{,}064$ par l'erreur-type, puis arrondissez au centime." data-aide="$2{,}064\times3=6{,}192$ : gardez deux décimales.">
+<div class="saisie" data-reponse="6.19" data-ok="Exact : $2{,}064\times3\approx6{,}19$ €. L'intervalle à 95 % est $[75{,}81\,;\,88{,}19]$ euros." data-non="Multipliez le quantile $2{,}064$ par l'erreur-type, puis arrondissez au centime." data-aide="$2{,}064\times3=6{,}192$. Arrondissez à deux décimales.">
   <p class="question">Quelle est la marge d'erreur à 95 %, en euros ? (arrondie au centime)</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="8.39" data-ok="Exact : $2{,}797\times3\approx8{,}39$ €. L'intervalle à 99 % est $[73{,}61\,;\,90{,}39]$ euros : plus sûr, mais plus large." data-non="L'erreur-type ne change pas. Lisez l'autre quantile, à la même ligne." data-aide="$t_{0{,}995\,;\,24}=2{,}797$ : multipliez par 3.">
-  <p class="question">Et la marge d'erreur à 99 %, en euros ? (arrondie au centime)</p>
+<div class="saisie" data-reponse="8.39" data-ok="Exact : $2{,}797\times3\approx8{,}39$ €. L'intervalle à 99 % est $[73{,}61\,;\,90{,}39]$ euros. Il est plus sûr, mais il est plus large." data-non="L'erreur-type ne change pas. Mais il faut un autre quantile : restez à la ligne 24 et changez de colonne." data-aide="Le quantile est $t_{0{,}995\,;\,24}=2{,}797$. Multipliez ce nombre par 3.">
+  <p class="question">Quelle est la marge d'erreur à 99 %, en euros ? (arrondie au centime)</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>De la moyenne au total.</strong> Le transporteur organise 1000 tournées par mois. On multiplie les deux bornes à 95 % par 1000 :</p>
+<p><strong>De la moyenne au total.</strong> Le transporteur fait 1000 tournées par mois. Quel est le coût total du carburant pour un mois ? On prend l'intervalle à 95 % et on multiplie les deux bornes par 1000 :</p>
 <div class="md">\begin{gathered}1000\times75{,}81=75810\\1000\times88{,}19=88190\end{gathered}</div>
-<p>Au niveau de confiance de 95 %, le budget mensuel de carburant est compris entre 75800 et 88200 euros environ.</p>
+<p>Au niveau de confiance de 95 %, le carburant coûte environ entre 75800 et 88200 euros par mois.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -571,25 +571,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Poids de 12 cartons (loi normale) : $\bar x=30$ kg, $s=6$ kg ; intervalle à 95 %</div>
-  <button type="button" class="ligne" data-r="Juste : la variable suit une loi normale, un petit échantillon convient.">On peut utiliser la formule, même si $12&lt;30$</button>
-  <button type="button" class="ligne" data-faux="La ligne est $\nu=n-1=11$ : le quantile est $t_{0{,}975\,;\,11}=2{,}201$.">12 cartons, donc $t_{0{,}975\,;\,12}=2{,}179$</button>
+  <div class="titre">Copie A · On pèse 12 cartons. On trouve $\bar x=30$ kg et $s=6$ kg. Le poids suit une loi normale. On cherche l'intervalle de confiance à 95 % du poids moyen</div>
+  <button type="button" class="ligne" data-r="Juste : la variable suit une loi normale, donc on peut utiliser un petit échantillon.">On peut utiliser la formule, même si $12&lt;30$</button>
+  <button type="button" class="ligne" data-faux="Il faut lire la ligne $\nu=n-1=11$. Le quantile est $t_{0{,}975\,;\,11}=2{,}201$.">12 cartons, donc $t_{0{,}975\,;\,12}=2{,}179$</button>
   <button type="button" class="ligne" data-r="Juste.">Erreur-type : $\frac6{\sqrt{12}}\approx1{,}73$ kg</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Temps de contrôle de 10 extincteurs (loi normale) : $\bar x=7$ minutes, $s=2$ minutes ; intervalle à 95 %</div>
-  <button type="button" class="ligne" data-faux="$\sigma$ est inconnu et remplacé par $s$ : on prend le quantile de Student, $t_{0{,}975\,;\,9}=2{,}262$. Avec $1{,}96$, l'intervalle est trop étroit.">Le niveau est de 95 %, donc le quantile est $1{,}96$</button>
+  <div class="titre">Copie B · On mesure le temps nécessaire pour contrôler 10 extincteurs. On trouve $\bar x=7$ minutes et $s=2$ minutes. Ce temps suit une loi normale. On cherche l'intervalle de confiance à 95 % du temps moyen</div>
+  <button type="button" class="ligne" data-faux="On ne connaît pas $\sigma$. On utilise $s$ à la place, donc il faut le quantile de Student : $t_{0{,}975\,;\,9}=2{,}262$. Avec $1{,}96$, l'intervalle est trop étroit.">Le niveau est de 95 %, donc le quantile est $1{,}96$</button>
   <button type="button" class="ligne" data-r="Juste.">Erreur-type : $\frac2{\sqrt{10}}\approx0{,}63$ minute</button>
-  <button type="button" class="ligne" data-r="Juste : l'intervalle est $\bar x$ plus ou moins la marge d'erreur.">7 minutes sera au milieu de l'intervalle</button>
+  <button type="button" class="ligne" data-r="Juste : l'intervalle est $\bar x$ plus ou moins la marge d'erreur.">7 minutes est au milieu de l'intervalle</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Note de restaurant ; intervalle de confiance à 95 % de la moyenne : [52 ; 58] euros</div>
-  <button type="button" class="ligne" data-r="Juste : c'est le centre de l'intervalle.">Dans l'échantillon, la note moyenne est de 55 €</button>
-  <button type="button" class="ligne" data-r="Juste : la moitié de la largeur.">La marge d'erreur est de 3 €</button>
-  <button type="button" class="ligne" data-r="Juste : 53 est dans l'intervalle.">Une note moyenne de 53 € pour l'ensemble des clients est possible</button>
-  <button type="button" class="ligne" data-faux="L'intervalle porte sur la note <strong>moyenne</strong>. Les notes individuelles sont bien plus dispersées : certains clients peuvent payer 30 € ou 80 €.">95 % des clients paient entre 52 et 58 €</button>
+  <div class="titre">Copie C · On cherche combien un client d'un restaurant paie en moyenne. L'intervalle de confiance à 95 % de cette moyenne est [52 ; 58] euros</div>
+  <button type="button" class="ligne" data-r="Juste : c'est le centre de l'intervalle.">Dans l'échantillon, un client paie 55 € en moyenne</button>
+  <button type="button" class="ligne" data-r="Juste : c'est la moitié de la largeur.">La marge d'erreur est de 3 €</button>
+  <button type="button" class="ligne" data-r="Juste : 53 est dans l'intervalle.">Pour tous les clients du restaurant, une moyenne de 53 € est possible</button>
+  <button type="button" class="ligne" data-faux="L'intervalle parle de la <strong>moyenne</strong>, pas de chaque client. Certains clients peuvent payer beaucoup moins ou beaucoup plus, par exemple 30 € ou 80 €.">95 % des clients paient entre 52 et 58 €</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -598,25 +598,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="7, 8 et 9">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Construire un intervalle à partir de la table, ou passer de la moyenne au total. Repérez d'abord le niveau de confiance et la taille de l'échantillon.</p>
+<p>Il y a deux types d'exercices : calculer un intervalle avec la table de Student, ou passer de la moyenne au total. Regardez d'abord le niveau de confiance et la taille de l'échantillon.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
 <section class="bloc" id="plusloin" data-exercices="12">
 <div class="num">Pour aller plus loin · facultatif</div>
-<h2>Un petit écart, multiplié par des milliers</h2>
-<p>Un commissaire aux comptes contrôle 100 factures tirées au hasard. L'écart est le montant inscrit en comptabilité, moins le montant réel. Il trouve un écart moyen de 2,40 € et un écart-type corrigé de 9 €. On donne $t_{0{,}975\,;\,99}\approx1{,}984$. Réglez le nombre de factures de l'année.</p>
+<h2>Une petite erreur sur des milliers de factures</h2>
+<p>Un commissaire aux comptes vérifie les comptes d'une entreprise. Il contrôle 100 factures tirées au hasard. Pour chaque facture, il calcule l'écart : le montant écrit dans la comptabilité moins le vrai montant. L'écart moyen est de 2,40 € et l'écart-type corrigé est de 9 €. On donne $t_{0{,}975\,;\,99}\approx1{,}984$. Avec le curseur, choisissez le nombre de factures de l'année.</p>
 <div class="scene">
 <svg class="graphe" id="g-aud" role="img" aria-label="Intervalle de confiance de l'écart total, comparé à la limite de 15 000 euros"></svg>
 <div class="mesure" id="m-aud" aria-live="polite"></div>
 <div class="curseur"><label for="r-f">Factures</label><input id="r-f" type="range" min="2000" max="8000" step="500" value="2500"><b id="v-r-f"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">La règle : on vérifie toutes les factures si l'écart total <strong>peut</strong> dépasser 15000 €. Avec 4000 factures, l'écart total est estimé à 9600 €. Que fait le commissaire ?</p>
+  <p class="question">Si l'écart total <strong>peut</strong> dépasser 15000 €, le commissaire doit vérifier toutes les factures. Avec 4000 factures, on estime que l'écart total est de 9600 €. Que fait le commissaire ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. L'intervalle va de 2458 à 16742 € : un écart total de plus de 15000 € reste possible."><span>il vérifie tout, car la borne supérieure dépasse 15000 €</span></button>
-    <button type="button" data-v="non" data-r="9600 € est l'estimation. Avec sa marge d'erreur, l'écart total peut atteindre 16742 €."><span>il s'arrête là, car 9600 € est bien au-dessous de 15000 €</span></button>
-    <button type="button" data-v="non" data-r="La borne inférieure vaut 2458 €. Mais la règle porte sur ce que l'écart total <strong>peut</strong> atteindre : la borne supérieure."><span>il s'arrête là, car la borne inférieure est faible</span></button>
+    <button type="button" data-v="ok" data-r="Oui. L'intervalle va de 2458 à 16742 € : un écart total de plus de 15000 € est donc possible."><span>il vérifie toutes les factures, car la borne supérieure dépasse 15000 €</span></button>
+    <button type="button" data-v="non" data-r="9600 € est seulement l'estimation. Avec la marge d'erreur, l'écart total peut aller jusqu'à 16742 €."><span>il ne vérifie rien de plus, car 9600 € est beaucoup plus petit que 15000 €</span></button>
+    <button type="button" data-v="non" data-r="La borne inférieure est de 2458 €. Mais il faut regarder le plus grand écart total <strong>possible</strong>, donc la borne supérieure."><span>il ne vérifie rien de plus, car la borne inférieure est petite</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -627,18 +627,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Pour une moyenne, à 95 % : $\bar x\pm t_{0{,}975\,;\,n-1}\times\frac s{\sqrt n}$.</li>
+<li>Pour une moyenne, l'intervalle de confiance à 95 % est $\bar x\pm t_{0{,}975\,;\,n-1}\times\frac s{\sqrt n}$.</li>
 <li>On lit la table de Student à la ligne $\nu=n-1$. Le quantile est plus grand que $1{,}96$, surtout quand $n$ est petit.</li>
-<li>Condition : la variable suit une loi normale, ou $n\geq30$.</li>
-<li>Un niveau de confiance plus élevé donne un intervalle plus large.</li>
-<li>L'intervalle porte sur la moyenne de la population. Il ne dit pas où se trouvent les individus.</li>
-<li>Pour encadrer un total, on multiplie les deux bornes par l'effectif de la population.</li>
+<li>On peut utiliser cette formule si la variable suit une loi normale, ou si $n\geq30$.</li>
+<li>Quand le niveau de confiance est plus grand, l'intervalle est plus large.</li>
+<li>L'intervalle parle de la moyenne de la population. Il ne parle pas de chaque individu.</li>
+<li>Pour trouver l'intervalle d'un total, on multiplie les deux bornes par l'effectif de la population.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 5</b>Exercices 7, 8 et 9, puis exercice 12 pour aller plus loin.</div>
   <div class="carte"><b>Dans le cours</b>Partie VI.3, et la table de Student à la fin.</div>
-  <div class="carte"><b>Notion suivante</b>Avant l'enquête : combien de personnes interroger, et pour quel budget ?</div>
+  <div class="carte"><b>Notion suivante</b>Combien de personnes faut-il interroger, et combien coûte l'enquête ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -773,7 +773,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -842,7 +842,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -927,7 +927,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1080,7 +1080,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1125,12 +1125,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1499,9 +1499,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1632,10 +1632,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2072,8 +2072,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2373,7 +2373,7 @@ const tT = (qT, nu, v) => `t_{${qT}\\,;\\,${nu}}=${q3(v)}`;
     R.segment(n, bas, n, t, {couleur: "var(--inc)", epaisseur: 2.4}); R.point(n, t, {r: 7}); R.texte(n, t, q3f(t), {couleur: "var(--inc)", ancre: n > 26 ? "end" : "start", dx: n > 26 ? 4 : 8, dy: -10}).setAttribute("style", HALO); R.texte(4, z, `loi normale${NBSP}: ${fr(z)}`, {dx: 6, dy: 17, gras: false}).setAttribute("style", HALO);
     const nom = (d, v) => `${d}${NBSP}: ${fr(rond(14 - v, 2), 2)} à ${fr(rond(14 + v, 2), 2)}`;
     icS($("#g-ic"), {min: 4, max: 24, pas: 4, haut: 50, L: [{a: 14 - m, b: 14 + m, m: 14, nom: nom("Student", m)}, {a: 14 - w, b: 14 + w, m: 14, nom: nom("loi normale", w), coul: "var(--doux)"}]});
-    $("#m-t").innerHTML = avecTypo(`Avec ${n} notes, à ${pct} %, le quantile de Student est $${tT(qT, n - 1, t)}$, au lieu de $${p4(z)}$. L'erreur-type est $\\frac4{\\sqrt{${n}}}${eg2(se)}$ minute. La marge d'erreur est de ${fr(rond(m, 2), 2)} minute${rond(m, 2) >= 2 ? "s" : ""}, au lieu de ${fr(rond(w, 2), 2)}. ` + (n <= 10 ? "Avec si peu de valeurs, $s$ est peu précis : l'intervalle s'élargit nettement." : n >= 28 ? "Les deux intervalles sont presque les mêmes." : ""));
+    $("#m-t").innerHTML = avecTypo(`Avec ${n} notes, à ${pct} %, le quantile de Student est $${tT(qT, n - 1, t)}$, au lieu de $${p4(z)}$. L'erreur-type est $\\frac4{\\sqrt{${n}}}${eg2(se)}$ minute. La marge d'erreur est de ${fr(rond(m, 2), 2)} minute${rond(m, 2) >= 2 ? "s" : ""}, au lieu de ${fr(rond(w, 2), 2)}. ` + (n <= 10 ? "Avec si peu de valeurs, $s$ n'est pas précis : l'intervalle avec la loi de Student est beaucoup plus large." : n >= 28 ? "Les deux intervalles sont presque les mêmes." : ""));
   });
 })();
 
@@ -2381,13 +2381,13 @@ const tT = (qT, nu, v) => `t_{${qT}\\,;\\,${nu}}=${q3(v)}`;
 curseursS(["r-f"], N => {
   const m = 1.984 * 9 / Math.sqrt(100), a = N * (2.4 - m), b = N * (2.4 + m), e = v => fr(rond(v, 0), 0), trop = b > 15000;
   icS($("#g-aud"), {min: 0, max: 35000, pas: 10000, haut: 60, fmt: v => fr(v), ref: {v: 15000, nom: "limite pour l'écart total"}, L: [{a, b, m: 2.4 * N, nom: `${e(a)} à ${e(b)}${NBSP}€`, coul: trop ? "var(--pg)" : "var(--op)"}]});
-  $("#m-aud").innerHTML = avecTypo(`Au niveau de confiance de 95 %, l'écart moyen est entre 0,61 € et 4,19 € par facture. Avec ${N} factures, l'écart total est estimé à $${N}\\times2{,}4=${p4(2.4 * N)}$ €. Il est compris entre ${Math.round(a)} € et ${Math.round(b)} €. ` + (trop ? `<span class="pg">Il peut dépasser 15000 €.</span>` : "La borne supérieure ne dépasse pas 15000 €."));
+  $("#m-aud").innerHTML = avecTypo(`Au niveau de confiance de 95 %, l'écart moyen est entre 0,61 € et 4,19 € par facture. Avec ${N} factures, on estime que l'écart total est de $${N}\\times2{,}4=${p4(2.4 * N)}$ €. Il est compris entre ${Math.round(a)} € et ${Math.round(b)} €. ` + (trop ? `<span class="pg">Il peut dépasser 15000 €.</span>` : "La borne supérieure ne dépasse pas 15000 €."));
 });
 
 /* ================= Générateur ================= */
 // [qui, « relève … de », unités, accord, unité de mesure, moyennes, écarts-types, ce que l'on estime]
-const CTX = [["Un garage", "relève la durée de", "réparations", "tirées", "minutes", [50, 90], [8, 10, 12, 15], "la durée moyenne d'une réparation"], ["Un traiteur", "relève le coût de", "repas", "tirés", "euros", [14, 26], [2, 3, 4], "le coût moyen d'un repas"],
-  ["Un service client", "mesure la durée de", "appels", "tirés", "minutes", [9, 18], [2, 3, 4], "la durée moyenne d'un appel"], ["Un cabinet comptable", "relève le temps passé sur", "dossiers", "tirés", "heures", [15, 40], [3, 4, 5, 6], "le temps moyen passé sur un dossier"], ["Une imprimerie", "relève le coût de", "commandes", "tirées", "euros", [150, 280], [20, 25, 30, 40], "le coût moyen d'une commande"]];
+const CTX = [["Un garage", "mesure la durée de", "réparations", "tirées", "minutes", [50, 90], [8, 10, 12, 15], "la durée moyenne d'une réparation"], ["Un traiteur", "note le coût de", "repas", "tirés", "euros", [14, 26], [2, 3, 4], "le coût moyen d'un repas"],
+  ["Un service client", "mesure la durée de", "appels", "tirés", "minutes", [9, 18], [2, 3, 4], "la durée moyenne d'un appel"], ["Un cabinet comptable", "note le temps passé sur", "dossiers", "tirés", "heures", [15, 40], [3, 4, 5, 6], "le temps moyen passé sur un dossier"], ["Une imprimerie", "note le coût de", "commandes", "tirées", "euros", [150, 280], [20, 25, 30, 40], "le coût moyen d'une commande"]];
 const juste2 = (t, se, m) => rond(t * rond(se, 3), 2) === rond(m, 2) && Math.abs(100 * m % 1 - .5) > .02; // le calcul avec l'erreur-type affichée redonne la marge affichée, sans cas limite d'arrondi
 function tirPetit() { for (;;) { const c = choisir(CTX), n = choisir([6, 9, 10, 12, 15, 16, 20, 25]), x = alea(...c[5]), s = choisir(c[6]), L = choisir([NIV[1], NIV[1], NIV[0], NIV[2]]), se = s / Math.sqrt(n), t = tq(L[1], n - 1), m = t * se; if (juste2(t, se, m) && x > Math.max(t, tq(.975, n - 1)) * s) return {c, n, x, s, L, se, t, m}; } } // aucune proposition, même fausse, n'a de borne négative
 const CTX2 = [["Une mairie", "la facture mensuelle d'énergie de", "logements sociaux", "logements", "tirés", [90, 160], [20, 24, 30, 36], "la dépense totale"], ["Un grossiste", "le montant de", "livraisons", "livraisons", "tirées", [300, 600], [60, 72, 90, 120], "le montant total"], ["Une assurance", "le coût de", "sinistres", "sinistres", "tirés", [400, 900], [120, 150, 180, 240], "le coût total"], ["Une centrale d'achat", "le montant de", "bons de commande", "bons", "tirés", [200, 500], [48, 60, 90, 120], "la dépense totale"]];
@@ -2395,32 +2395,32 @@ function tirGrand() { for (;;) { const c = choisir(CTX2), n = +choisir(Object.ke
 function tirerICM() {
   if (Math.random() < .6) {
     const {c, n, x, s, L: [pct, q, qT, z], se, t, m} = tirPetit(), nu = n - 1, autre = q === .95 ? [.975, "0{,}975", 95] : [.95, "0{,}95", 90];
-    return {consigne: `${c[0]} ${c[1]} ${n} ${c[2]} ${c[3]} au hasard : $\\bar x=${x}$ ${c[4]}, $s=${s}$ ${c[4]}. On suppose une loi normale. Encadrez ${c[7]}, au niveau de confiance de ${pct} %. Extrait de la table de Student :${tabL([["$\\nu$", "$t_{0{,}95\\,;\\,\\nu}$", "$t_{0{,}975\\,;\\,\\nu}$", "$t_{0{,}995\\,;\\,\\nu}$"], ...[nu, n].map(v => [v, q3f(tq(.95, v)), q3f(tq(.975, v)), q3f(tq(.995, v))])], {tete: true})}`, empile: true, depart: `n=${n}\\quad\\bar x=${x}\\quad s=${s}`, brut: {val: x - m, calc: x - Math.sqrt(t * t * s * s / n), texte: true},
-      etapes: [pas(`quel quantile lire pour un intervalle à ${pct} % ?`, [`$${tT(qT, nu, t)}$`, `Oui : ligne $\\nu=${n}-1=${nu}$, avec ${fr((100 - pct) / 2)} % de chaque côté.`], `La ligne est $\\nu=n-1$. Au niveau de ${pct} %, il reste ${100 - pct} % : on en laisse la moitié de chaque côté.`, [[`$${tT(qT, n, tq(q, n))}$`, `La ligne est $\\nu=n-1=${nu}$, pas $n$.`], [`$${tT(autre[1], nu, tq(autre[0], nu))}$`, `Cette colonne donne un intervalle à ${autre[2]} %.`]], tT(qT, nu, t), "\\text{Quantile}"),
-        pas("comment calculer l'erreur-type ?", [`$\\frac{${s}}{\\sqrt{${n}}}${eg3(se)}$`, "Oui."], "On divise $s$ par la racine carrée de $n$.", [[`$\\frac{${s}}{${n}}${eg3(s / n)}$`, "On divise par $\\sqrt n$, pas par $n$."], [`$\\frac{${s}}{\\sqrt{${nu}}}${eg3(s / Math.sqrt(nu))}$`, "$n-1$ sert à lire la table. L'erreur-type utilise $n$."]], `\\dfrac{${s}}{\\sqrt{${n}}}${eg3(se)}`, "\\text{Erreur-type}"),
-        pas("quelle est la marge d'erreur ?", [`$${q3(t)}\\times${n3(se)}\\approx${n2(m)}$`, "Oui : quantile $\\times$ erreur-type."], "Marge d'erreur : quantile $\\times$ erreur-type.", [[`$${q3(t)}\\times${s}\\approx${n2(t * s)}$`, "On multiplie par l'erreur-type, pas par l'écart-type."], [`$${p4(pct / 100)}\\times${n3(se)}\\approx${n2(pct / 100 * rond(se, 3))}$`, "On multiplie par le quantile, pas par le niveau de confiance."]], `\\text{marge}\\approx${q3(t)}\\times${n3(se)}\\approx${n2(m)}`, "\\text{Marge}")],
-      final: {question: `Quel est l'intervalle de confiance, en ${c[4]} ? (bornes arrondies au centième)`, options: choixIC([x - m, x + m], [[x - z * se, x + z * se, `C'est le résultat avec $${p4(z)}$, le quantile de la loi normale : trop étroit.`], [x - t * s, x + t * s, "Il manque la division par $\\sqrt n$."], [x - se, x + se, "Il manque le quantile."]], 2)}, verif: `Au niveau de confiance de ${pct} %, ${c[7]} est comprise entre ces deux bornes.`.replace("comprise", /^le/.test(c[7]) ? "compris" : "comprise")};
+    return {consigne: `${c[0]} ${c[1]} ${n} ${c[2]} ${c[3]} au hasard. On trouve $\\bar x=${x}$ ${c[4]} et $s=${s}$ ${c[4]}. On suppose que la variable suit une loi normale. On cherche ${c[7]}. Calculez l'intervalle de confiance à ${pct} %. Voici une partie de la table de Student :${tabL([["$\\nu$", "$t_{0{,}95\\,;\\,\\nu}$", "$t_{0{,}975\\,;\\,\\nu}$", "$t_{0{,}995\\,;\\,\\nu}$"], ...[nu, n].map(v => [v, q3f(tq(.95, v)), q3f(tq(.975, v)), q3f(tq(.995, v))])], {tete: true})}`, empile: true, depart: `n=${n}\\quad\\bar x=${x}\\quad s=${s}`, brut: {val: x - m, calc: x - Math.sqrt(t * t * s * s / n), texte: true},
+      etapes: [pas(`quel quantile faut-il pour un intervalle à ${pct} % ?`, [`$${tT(qT, nu, t)}$`, `Oui : la ligne est $\\nu=${n}-1=${nu}$, et il reste ${fr((100 - pct) / 2)} % de chaque côté.`], `La ligne est $\\nu=n-1$. Au niveau de ${pct} %, il reste ${100 - pct} % en dehors de l'intervalle : la moitié à gauche et la moitié à droite.`, [[`$${tT(qT, n, tq(q, n))}$`, `La ligne est $\\nu=n-1=${nu}$, pas $n$.`], [`$${tT(autre[1], nu, tq(autre[0], nu))}$`, `Cette colonne est pour un intervalle à ${autre[2]} %.`]], tT(qT, nu, t), "\\text{Quantile}"),
+        pas("comment calculer l'erreur-type ?", [`$\\frac{${s}}{\\sqrt{${n}}}${eg3(se)}$`, "Oui."], "Il faut diviser $s$ par la racine carrée de $n$.", [[`$\\frac{${s}}{${n}}${eg3(s / n)}$`, "Il faut diviser par $\\sqrt n$, pas par $n$."], [`$\\frac{${s}}{\\sqrt{${nu}}}${eg3(s / Math.sqrt(nu))}$`, "On utilise $n-1$ pour lire la table. Pour l'erreur-type, on utilise $n$."]], `\\dfrac{${s}}{\\sqrt{${n}}}${eg3(se)}`, "\\text{Erreur-type}"),
+        pas("quelle est la marge d'erreur ?", [`$${q3(t)}\\times${n3(se)}\\approx${n2(m)}$`, "Oui : quantile $\\times$ erreur-type."], "La marge d'erreur est : quantile $\\times$ erreur-type.", [[`$${q3(t)}\\times${s}\\approx${n2(t * s)}$`, "Il faut multiplier par l'erreur-type, pas par l'écart-type."], [`$${p4(pct / 100)}\\times${n3(se)}\\approx${n2(pct / 100 * rond(se, 3))}$`, "Il faut multiplier par le quantile, pas par le niveau de confiance."]], `\\text{marge}\\approx${q3(t)}\\times${n3(se)}\\approx${n2(m)}`, "\\text{Marge}")],
+      final: {question: `Quel est l'intervalle de confiance, en ${c[4]} ? (bornes arrondies au centième)`, options: choixIC([x - m, x + m], [[x - z * se, x + z * se, `C'est le résultat avec $${p4(z)}$, le quantile de la loi normale. Cet intervalle est trop étroit.`], [x - t * s, x + t * s, "Vous avez oublié de diviser par $\\sqrt n$."], [x - se, x + se, "Vous avez oublié de multiplier l'erreur-type par le quantile."]], 2)}, verif: `Au niveau de confiance de ${pct} %, ${c[7]} est comprise entre ces deux bornes.`.replace("comprise", /^le/.test(c[7]) ? "compris" : "comprise")};
   }
   const {c, n, x, s, N, t, se, m, a, b} = tirGrand(), dm = rond(rond(m, 2) / 2, 2);
-  return {consigne: `${c[0]} relève ${c[1]} ${n} ${c[2]} ${c[4]} au hasard parmi ${N} : $\\bar x=${x}$ € et $s=${s}$ €. On donne $t_{0{,}975\\,;\\,${n - 1}}\\approx${q3(t)}$. Encadrez ${c[7]} pour les ${N} ${c[3]}, au niveau de confiance de 95 %.`, empile: true, depart: `n=${n}\\quad\\bar x=${x}\\quad s=${s}`, brut: {val: a * N, calc: N * Math.round(100 * (x - Math.sqrt(t * t * s * s / n))) / 100, texte: true},
-    etapes: [pas("pourquoi peut-on utiliser la formule du cours ?", [`car $n=${n}$ est au moins égal à 30`, "Oui : la loi normale de la variable n'est alors pas nécessaire."], "Regardez la taille de l'échantillon.", [["car on connaît l'écart-type de la population", `${s} € est calculé sur l'échantillon : c'est $s$, pas $\\sigma$.`], [`car il y a au moins 10 « oui » et 10 « non »`, "Cette condition sert pour une proportion. Ici, on estime une moyenne."]], `n=${n}\\geq30`, "\\text{Condition}"),
-      pas("quelle est la marge d'erreur sur la moyenne ?", [`$${q3(t)}\\times\\frac{${s}}{\\sqrt{${n}}}\\approx${n2(m)}$ €`, "Oui : quantile $\\times$ erreur-type."], "Marge d'erreur : quantile $\\times$ erreur-type.", [[`$${q3(t)}\\times${s}\\approx${n2(t * s)}$ €`, "Il manque la division par $\\sqrt n$."], [`$${q3(t)}\\times\\frac{${s}}{${n}}\\approx${n2(t * s / n)}$ €`, "On divise par $\\sqrt n$, pas par $n$."]], `\\text{marge}\\approx${n2(m)}`, "\\text{Marge}"),
-      pas("comment obtenir l'intervalle de la moyenne ?", [`$${x}\\pm${n2(m)}$, soit $${icT(a, b, 2)}$`, "Oui."], "On retire la marge, puis on l'ajoute.", [[`$${x}\\pm${n2(dm)}$, soit $${icT(x - dm, x + dm, 2)}$`, "La marge s'ajoute en entier de chaque côté."], [`$${s}\\pm${n2(m)}$, soit $${icT(s - rond(m, 2), s + rond(m, 2), 2)}$`, "Le centre est la moyenne $\\bar x$, pas l'écart-type."]], icT(a, b, 2), "\\text{Moyenne}"),
-      pas("comment passer au total ?", [`multiplier les deux bornes par ${N}`, "Oui : total $=$ effectif $\\times$ moyenne."], "Un total est l'effectif multiplié par la moyenne.", [[`multiplier les deux bornes par ${n}`, `On obtiendrait le total de l'échantillon seulement. La population compte ${N} ${c[3]}.`], [`multiplier seulement la moyenne $\\bar x$ par ${N}`, "On veut un encadrement : les deux bornes sont nécessaires."]], `${p4(a)}\\times${N}\\ \\text{ et }\\ ${p4(b)}\\times${N}`, "\\text{Total}")],
-    final: {question: `Entre quels montants se trouve ${c[7]} ?`, options: choixIC([a * N, b * N], [[x * N - m, x * N + m, `La marge doit aussi être multipliée par ${N}.`], [a * n, b * n, `C'est le résultat pour les ${n} ${c[3]} de l'échantillon.`], [(x - t * s) * N, (x + t * s) * N, "Il manque la division par $\\sqrt n$."]], 0, " €")}, verif: `L'estimation est $${N}\\times${x}=${p4(N * x)}$ €, au centre de l'intervalle.`};
+  return {consigne: `${c[0]} note ${c[1]} ${n} ${c[2]} ${c[4]} au hasard parmi ${N}. On trouve $\\bar x=${x}$ € et $s=${s}$ €. On donne $t_{0{,}975\\,;\\,${n - 1}}\\approx${q3(t)}$. On cherche ${c[7]} pour les ${N} ${c[3]}. Calculez l'intervalle de confiance à 95 %.`, empile: true, depart: `n=${n}\\quad\\bar x=${x}\\quad s=${s}`, brut: {val: a * N, calc: N * Math.round(100 * (x - Math.sqrt(t * t * s * s / n))) / 100, texte: true},
+    etapes: [pas("pourquoi peut-on utiliser la formule du cours ?", [`car $n=${n}$ est au moins égal à 30`, "Oui : dans ce cas, la variable n'a pas besoin de suivre une loi normale."], "Regardez la taille de l'échantillon.", [["car on connaît l'écart-type de la population", `On a calculé ${s} € avec l'échantillon : c'est $s$, pas $\\sigma$.`], [`car il y a au moins 10 « oui » et 10 « non »`, "C'est la condition pour une proportion. Ici, on estime une moyenne."]], `n=${n}\\geq30`, "\\text{Condition}"),
+      pas("quelle est la marge d'erreur de la moyenne ?", [`$${q3(t)}\\times\\frac{${s}}{\\sqrt{${n}}}\\approx${n2(m)}$ €`, "Oui : quantile $\\times$ erreur-type."], "La marge d'erreur est : quantile $\\times$ erreur-type.", [[`$${q3(t)}\\times${s}\\approx${n2(t * s)}$ €`, "Vous avez oublié de diviser par $\\sqrt n$."], [`$${q3(t)}\\times\\frac{${s}}{${n}}\\approx${n2(t * s / n)}$ €`, "Il faut diviser par $\\sqrt n$, pas par $n$."]], `\\text{marge}\\approx${n2(m)}`, "\\text{Marge}"),
+      pas("quel est l'intervalle de confiance de la moyenne ?", [`$${x}\\pm${n2(m)}$, soit $${icT(a, b, 2)}$`, "Oui."], "Il faut calculer $\\bar x$ moins la marge, puis $\\bar x$ plus la marge.", [[`$${x}\\pm${n2(dm)}$, soit $${icT(x - dm, x + dm, 2)}$`, "Vous avez utilisé la moitié de la marge. Il faut enlever et ajouter toute la marge."], [`$${s}\\pm${n2(m)}$, soit $${icT(s - rond(m, 2), s + rond(m, 2), 2)}$`, "Le centre de l'intervalle est la moyenne $\\bar x$, pas l'écart-type."]], icT(a, b, 2), "\\text{Moyenne}"),
+      pas("comment passer au total ?", [`multiplier les deux bornes par ${N}`, "Oui : total $=$ effectif $\\times$ moyenne."], "Pour trouver le total, on multiplie la moyenne par l'effectif.", [[`multiplier les deux bornes par ${n}`, `Avec ce calcul, on trouve le total de l'échantillon seulement. Il y a ${N} ${c[3]} dans la population.`], [`multiplier seulement la moyenne $\\bar x$ par ${N}`, "On cherche un intervalle, donc il faut multiplier les deux bornes."]], `${p4(a)}\\times${N}\\ \\text{ et }\\ ${p4(b)}\\times${N}`, "\\text{Total}")],
+    final: {question: `Entre quels montants se trouve ${c[7]} ?`, options: choixIC([a * N, b * N], [[x * N - m, x * N + m, `La marge doit aussi être multipliée par ${N}.`], [a * n, b * n, `C'est le résultat pour les ${n} ${c[3]} de l'échantillon.`], [(x - t * s) * N, (x + t * s) * N, "Vous avez oublié de diviser par $\\sqrt n$."]], 0, " €")}, verif: `L'estimation est $${N}\\times${x}=${p4(N * x)}$ €, au centre de l'intervalle.`};
 }
 guide(tirerICM, "les exercices 7, 8 et 9 de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const n = alea(6, 30), nu = n - 1; return qNum({enonce: `On estime une moyenne à partir de ${n} valeurs, à 95 %. La variable suit une loi normale et $\\sigma$ est inconnu. Quel quantile faut-il prendre ?${tabL([["$\\nu$", "$t_{0{,}95\\,;\\,\\nu}$", "$t_{0{,}975\\,;\\,\\nu}$"], ...[nu - 1, nu, n].map(v => [v, q3f(tq(.95, v)), q3f(tq(.975, v))])], {tete: true})}`, juste: tq(.975, nu), calcul: tDe(.975, nu), d: 3, ecrire: v => `$${q3(v)}$`, faux: [[tq(.975, n), "La ligne est $\\nu=n-1$, pas $n$."], [tq(.95, nu), "Cette colonne donne un intervalle à 90 %."], [1.96, "Ce quantile suppose que $\\sigma$ est connu."]], corr: `<p>Ligne $\\nu=${n}-1=${nu}$, colonne $0{,}975$ : on laisse 2,5 % de chaque côté.</p>`}); },
-  () => { const r = alea(4, 12), n = r * r, s = choisir([24, 30, 36, 45, 60, 72, 90, 120, 150]), se = s / r; return qNum({enonce: `Un échantillon de ${n} factures donne une moyenne de ${alea(60, 95) * 10} € et un écart-type corrigé de ${s} €. Quelle est l'erreur-type de la moyenne, en euros ?`, juste: se, calcul: Math.sqrt(s * s / n), d: 2, faux: [[s / n, "On divise par $\\sqrt n$, pas par $n$."], [s, "C'est l'écart-type $s$, qui mesure la dispersion des factures."], [1.96 * se, "C'est déjà une marge d'erreur : l'erreur-type ne contient pas de quantile."]], corr: `<p>$\\frac{${s}}{\\sqrt{${n}}}=\\frac{${s}}{${r}}${eg2(se)}$ €.</p>`}); },
-  () => { const {c, n, x, s, se} = tirPetit(), t = tq(.975, n - 1), m = t * se; return qIC({enonce: `Sur ${n} ${c[2]} ${c[3]} au hasard : $\\bar x=${x}$ et $s=${s}$, en ${c[4]}. On suppose une loi normale, et on donne $${tT("0{,}975", n - 1, t)}$. Quel est l'intervalle de confiance à 95 % de la moyenne ? (bornes arrondies au centième)`, juste: [x - m, x + m], calcul: [x - t * Math.sqrt(s * s / n), x + t * Math.sqrt(s * s / n)], d: 2, faux: [[x - 1.96 * se, x + 1.96 * se, "$1{,}96$ suppose que $\\sigma$ est connu. Ici, il faut le quantile de Student."], [x - t * s, x + t * s, "Il manque la division par $\\sqrt n$."], [x - se, x + se, "Il manque le quantile."]], corr: `<p>Erreur-type : $\\frac{${s}}{\\sqrt{${n}}}${eg3(se)}$. Marge d'erreur : $${q3(t)}\\times\\frac{${s}}{\\sqrt{${n}}}\\approx${n2(m)}$.</p>`}); },
-  () => { const {c, x, N, m} = tirGrand(), M = Math.max(2, Math.round(m)), a = x - M, b = x + M; return qIC({enonce: `Au niveau de confiance de 95 %, le montant moyen par ${{logements: "logement", livraisons: "livraison", sinistres: "sinistre", bons: "bon"}[c[3]]} est compris entre ${a} € et ${b} €. Il y a ${N} ${c[3]} en tout. Entre quels montants se trouve ${c[7]} ?`, juste: [a * N, b * N], calcul: [N * x - N * M, N * x + N * M], d: 0, unite: " €", faux: [[x * N - M, x * N + M, "La marge d'erreur doit aussi être multipliée par l'effectif."], [a * 1000, b * 1000, `C'est le résultat pour 1000 ${c[3]} seulement.`], [(x - 2 * M) * N, (x + 2 * M) * N, "La marge est déjà comptée dans les bornes : il suffit de les multiplier."]], corr: `<p>$${N}\\times${a}=${N * a}$ et $${N}\\times${b}=${N * b}$.</p>`}); },
-  () => { const petit = Math.random() < .5, n = petit ? alea(6, 15) : 10 * alea(5, 12); return qTexte(`On relève ${n} délais de paiement au hasard. Leur répartition est dissymétrique, donc éloignée d'une loi normale, mais sans valeur extrême. Peut-on utiliser la formule du cours pour la moyenne ?`, petit ? "non, car il faut une loi normale quand $n$ est inférieur à 30" : "oui, car l'échantillon compte au moins 30 valeurs", [petit ? ["oui, car la loi de Student est faite pour les petits échantillons", "Elle suppose que la variable suit une loi normale quand $n$ est petit."] : ["non, car il faut toujours une loi normale", "Avec au moins 30 valeurs, cette condition n'est plus nécessaire."], ["oui, car on peut toujours calculer $\\bar x$ et $s$", "On peut les calculer, mais la formule de l'intervalle a une condition."], ["non, car il faut connaître $\\sigma$, l'écart-type de la population", "On le remplace par $s$, avec un quantile de Student."]], "<p>Condition : la variable suit une loi normale, ou $n\\geq30$.</p>", () => (n < 30) === petit ? [] : ["condition mal jugée"]); },
-  () => { const [i, j] = choisir([[0, 1], [1, 2], [0, 2]]), monte = Math.random() < .5, d = NIV[monte ? i : j][0], f = NIV[monte ? j : i][0]; return qTexte(`Avec le même échantillon, on passe du niveau de confiance de ${d} % à celui de ${f} %. Que devient l'intervalle ?`, `il ${monte ? "s'élargit" : "se resserre"}, et son centre ne change pas`, [[`il ${monte ? "se resserre" : "s'élargit"}, et son centre ne change pas`, "Un niveau plus élevé demande un quantile plus grand, donc un intervalle plus large."], ["il garde la même largeur, mais son centre se déplace", "Le centre est $\\bar x$ : il ne dépend pas du niveau."], ["il ne change pas, car l'échantillon est le même", "L'erreur-type ne change pas, mais le quantile change."]], `<p>Pour manquer $\\mu$ moins souvent, il faut un intervalle plus large.</p>`, () => (f > d) === monte ? [] : ["sens"]); },
-  () => { const x = alea(30, 70), M = alea(2, 4), a = x - M, b = x + M, [quoi, ind, u] = choisir([["la durée moyenne d'un rendez-vous", "des rendez-vous durent", "minutes"], ["le prix moyen d'une nuit d'hôtel", "des nuits coûtent", "euros"], ["l'âge moyen des clients", "des clients ont", "ans"]]); return qTexte(`L'intervalle de confiance à 95 % est $[${a}\\,;\\,${b}]$ ${u} pour ${quoi}. Quelle phrase est juste ?`, `au niveau de confiance de 95 %, la moyenne de la population est entre ${a} et ${b} ${u}`, [[`d'après cet échantillon, 95 % ${ind} entre ${a} et ${b} ${u}`, "L'intervalle porte sur la moyenne, pas sur les individus."], [`on est certain que la moyenne de la population est entre ${a} et ${b} ${u}`, "La méthode échoue dans environ 5 % des échantillons."], [`la moyenne de l'échantillon est inconnue, mais elle est entre ${a} et ${b} ${u}`, `La moyenne de l'échantillon est connue : ${x} ${u}, au centre.`]], "<p>L'intervalle encadre un paramètre de la population : sa moyenne $\\mu$.</p>"); },
-  () => { const n = choisir([6, 10, 12, 16]), s = choisir([2, 3, 4, 5]), t = tq(.975, n - 1); return qTexte(`Le réglage d'une machine fixe l'écart-type du poids des sachets : $\\sigma=${s}$ g. Le poids suit une loi normale. On pèse ${n} sachets. Quel quantile utiliser à 95 % ?`, "$1{,}96$, car l'écart-type de la population est connu", [[`$${q3(t)}$, à la ligne ${n - 1} de la table de Student`, "On utilise Student quand $\\sigma$ est inconnu et remplacé par $s$."], [`$${q3(tq(.975, n))}$, à la ligne ${n} de la table de Student`, "Ici $\\sigma$ est connu : Student est inutile. Et la ligne serait $n-1$."], ["$1{,}645$, car le poids suit une loi normale", "$1{,}645$ donne un intervalle à 90 %."]], "<p>$\\sigma$ est connu : pas besoin de l'estimer, donc pas besoin de la loi de Student.</p>"); },
+  () => { const n = alea(6, 30), nu = n - 1; return qNum({enonce: `On estime une moyenne avec ${n} valeurs, au niveau de confiance de 95 %. La variable suit une loi normale et on ne connaît pas $\\sigma$. Quel quantile faut-il prendre ?${tabL([["$\\nu$", "$t_{0{,}95\\,;\\,\\nu}$", "$t_{0{,}975\\,;\\,\\nu}$"], ...[nu - 1, nu, n].map(v => [v, q3f(tq(.95, v)), q3f(tq(.975, v))])], {tete: true})}`, juste: tq(.975, nu), calcul: tDe(.975, nu), d: 3, ecrire: v => `$${q3(v)}$`, faux: [[tq(.975, n), "La ligne est $\\nu=n-1$, pas $n$."], [tq(.95, nu), "Cette colonne est pour un intervalle à 90 %."], [1.96, "On utilise ce quantile seulement si on connaît $\\sigma$."]], corr: `<p>On lit la ligne $\\nu=${n}-1=${nu}$ et la colonne $0{,}975$, car il reste 2,5 % de chaque côté.</p>`}); },
+  () => { const r = alea(4, 12), n = r * r, s = choisir([24, 30, 36, 45, 60, 72, 90, 120, 150]), se = s / r; return qNum({enonce: `On tire ${n} factures au hasard. Le montant moyen est de ${alea(60, 95) * 10} € et l'écart-type corrigé est de ${s} €. Quelle est l'erreur-type de la moyenne, en euros ?`, juste: se, calcul: Math.sqrt(s * s / n), d: 2, faux: [[s / n, "Il faut diviser par $\\sqrt n$, pas par $n$."], [s, "C'est l'écart-type $s$. Il faut encore le diviser par $\\sqrt n$."], [1.96 * se, "C'est une marge d'erreur. Pour l'erreur-type, il ne faut pas multiplier par un quantile."]], corr: `<p>$\\frac{${s}}{\\sqrt{${n}}}=\\frac{${s}}{${r}}${eg2(se)}$ €.</p>`}); },
+  () => { const {c, n, x, s, se} = tirPetit(), t = tq(.975, n - 1), m = t * se; return qIC({enonce: `Pour ${n} ${c[2]} ${c[3]} au hasard, on trouve $\\bar x=${x}$ et $s=${s}$, en ${c[4]}. On suppose que la variable suit une loi normale. On donne $${tT("0{,}975", n - 1, t)}$. Quel est l'intervalle de confiance à 95 % de la moyenne ? (bornes arrondies au centième)`, juste: [x - m, x + m], calcul: [x - t * Math.sqrt(s * s / n), x + t * Math.sqrt(s * s / n)], d: 2, faux: [[x - 1.96 * se, x + 1.96 * se, "On utilise $1{,}96$ seulement si on connaît $\\sigma$. Ici, il faut le quantile de Student."], [x - t * s, x + t * s, "Vous avez oublié de diviser par $\\sqrt n$."], [x - se, x + se, "Vous avez oublié de multiplier l'erreur-type par le quantile."]], corr: `<p>L'erreur-type est $\\frac{${s}}{\\sqrt{${n}}}${eg3(se)}$. La marge d'erreur est $${q3(t)}\\times\\frac{${s}}{\\sqrt{${n}}}\\approx${n2(m)}$.</p>`}); },
+  () => { const {c, x, N, m} = tirGrand(), M = Math.max(2, Math.round(m)), a = x - M, b = x + M; return qIC({enonce: `Au niveau de confiance de 95 %, le montant moyen par ${{logements: "logement", livraisons: "livraison", sinistres: "sinistre", bons: "bon"}[c[3]]} est compris entre ${a} € et ${b} €. Il y a ${N} ${c[3]} en tout. Entre quels montants se trouve ${c[7]} ?`, juste: [a * N, b * N], calcul: [N * x - N * M, N * x + N * M], d: 0, unite: " €", faux: [[x * N - M, x * N + M, "La marge d'erreur doit aussi être multipliée par l'effectif."], [a * 1000, b * 1000, `C'est le résultat pour 1000 ${c[3]} seulement.`], [(x - 2 * M) * N, (x + 2 * M) * N, "La marge est déjà dans les bornes. Il faut seulement multiplier les deux bornes par l'effectif."]], corr: `<p>$${N}\\times${a}=${N * a}$ et $${N}\\times${b}=${N * b}$.</p>`}); },
+  () => { const petit = Math.random() < .5, n = petit ? alea(6, 15) : 10 * alea(5, 12); return qTexte(`On tire ${n} factures au hasard et on note le délai de paiement. Ce délai ne suit pas une loi normale, mais il n'y a pas de valeur extrême. Peut-on utiliser la formule du cours pour la moyenne ?`, petit ? "non, car il faut une loi normale quand $n$ est inférieur à 30" : "oui, car il y a au moins 30 valeurs dans l'échantillon", [petit ? ["oui, car la loi de Student est faite pour les petits échantillons", "Oui, mais quand $n$ est petit, il faut aussi que la variable suive une loi normale."] : ["non, car il faut toujours une loi normale", "Avec au moins 30 valeurs, la loi normale n'est plus obligatoire."], ["oui, car on peut toujours calculer $\\bar x$ et $s$", "On peut toujours calculer $\\bar x$ et $s$. Mais pour la formule de l'intervalle, il y a une condition à vérifier."], ["non, car il faut connaître $\\sigma$, l'écart-type de la population", "On utilise $s$ à la place de $\\sigma$, avec un quantile de Student."]], "<p>Il faut que la variable suive une loi normale, ou que $n\\geq30$.</p>", () => (n < 30) === petit ? [] : ["condition mal jugée"]); },
+  () => { const [i, j] = choisir([[0, 1], [1, 2], [0, 2]]), monte = Math.random() < .5, d = NIV[monte ? i : j][0], f = NIV[monte ? j : i][0]; return qTexte(`On garde le même échantillon. Le niveau de confiance passe de ${d} % à ${f} %. Comment change l'intervalle ?`, `il est plus ${monte ? "large" : "étroit"}, avec le même centre`, [[`il est plus ${monte ? "étroit" : "large"}, avec le même centre`, "C'est le contraire. Quand le niveau de confiance est plus grand, le quantile est plus grand, donc l'intervalle est plus large."], ["il a la même largeur, mais un autre centre", "Le centre est $\\bar x$. Il ne dépend pas du niveau de confiance."], ["il ne change pas, car l'échantillon est le même", "L'erreur-type ne change pas, mais le quantile change."]], `<p>Pour contenir $\\mu$ plus souvent, l'intervalle doit être plus large.</p>`, () => (f > d) === monte ? [] : ["sens"]); },
+  () => { const x = alea(30, 70), M = alea(2, 4), a = x - M, b = x + M, [quoi, ind, u] = choisir([["la durée moyenne d'un rendez-vous", "des rendez-vous durent", "minutes"], ["le prix moyen d'une nuit d'hôtel", "des nuits coûtent", "euros"], ["l'âge moyen des clients", "des clients ont", "ans"]]); return qTexte(`On estime ${quoi}. L'intervalle de confiance à 95 % est $[${a}\\,;\\,${b}]$ ${u}. Quelle phrase est juste ?`, `au niveau de confiance de 95 %, la moyenne de la population est entre ${a} et ${b} ${u}`, [[`d'après cet échantillon, 95 % ${ind} entre ${a} et ${b} ${u}`, "L'intervalle parle de la moyenne, pas de chaque valeur."], [`on est certain que la moyenne de la population est entre ${a} et ${b} ${u}`, "On n'est jamais certain : dans environ 5 % des échantillons, l'intervalle ne contient pas la moyenne de la population."], [`on ne connaît pas la moyenne de l'échantillon, mais elle est entre ${a} et ${b} ${u}`, `On connaît la moyenne de l'échantillon : c'est ${x} ${u}, le centre de l'intervalle.`]], "<p>L'intervalle donne des valeurs possibles pour la moyenne $\\mu$ de la population.</p>"); },
+  () => { const n = choisir([6, 10, 12, 16]), s = choisir([2, 3, 4, 5]), t = tq(.975, n - 1); return qTexte(`Une machine remplit des sachets. On connaît l'écart-type du poids de tous les sachets : $\\sigma=${s}$ g. Le poids suit une loi normale. On pèse ${n} sachets pour estimer le poids moyen. Quel quantile faut-il pour un intervalle à 95 % ?`, "$1{,}96$, car on connaît l'écart-type de la population", [[`$${q3(t)}$, à la ligne ${n - 1} de la table de Student`, "On utilise la loi de Student quand on ne connaît pas $\\sigma$ et qu'on utilise $s$ à la place."], [`$${q3(tq(.975, n))}$, à la ligne ${n} de la table de Student`, "Ici, on connaît $\\sigma$, donc on n'utilise pas la loi de Student. Et dans la table, il faut lire la ligne $n-1$."], ["$1{,}645$, car le poids suit une loi normale", "$1{,}645$ est le quantile pour un intervalle à 90 %."]], "<p>On connaît $\\sigma$, donc on n'a pas besoin de la loi de Student.</p>"); },
 ]);
 
 demarrerD({nombres: () => { const m = 1.984 * .9; return [...Object.keys(GT).map(n => ["t 0,975 ; " + (n - 1), tDe(.975, n - 1), GT[n]]), ["erreur-type notes", 4 / Math.sqrt(16), 1], ["t 15", tDe(.975, 15), 2.131], ["t 16", tDe(.975, 16), 2.12], ["t 0,95 ; 15", tDe(.95, 15), 1.753], ["a", 14 - 2.131, 11.87, 2], ["b", 14 + 2.131, 16.13, 2], ["a normal", 14 - 1.96, 12.04], ["b normal", 14 + 1.96, 15.96],

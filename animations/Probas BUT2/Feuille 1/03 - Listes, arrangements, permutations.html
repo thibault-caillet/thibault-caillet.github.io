@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 3 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Quand l'ordre compte&nbsp;: listes, arrangements, permutations</h1>
-  <p class="chapeau">Un code, un podium, un ordre de passage&nbsp;: trois listes ordonnées. On les compte toutes de la même façon, en remplissant des cases et en notant combien de choix il reste à chaque case.</p>
+  <p class="chapeau">Dans un code, un podium ou un ordre de passage, l'ordre est important&nbsp;: ce sont des listes ordonnées. Pour les compter, on utilise toujours la même méthode. On dessine des cases et on note combien de choix il y a pour chaque case.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Trois lots à attribuer</h2>
-<p>Un magasin fait gagner un premier, un deuxième et un troisième lot, tous différents. Six clients participent, et un client ne peut gagner qu'un lot.</p>
+<h2>Trois prix à gagner</h2>
+<p>Un magasin organise un jeu. Il y a trois cadeaux différents à gagner&nbsp;: un premier prix, un deuxième prix et un troisième prix. Six clients participent. Un client ne peut gagner qu'un seul prix.</p>
 <div class="qcm">
-  <p class="question">De combien de façons peut-on attribuer les trois lots&nbsp;?</p>
+  <p class="question">De combien de façons peut-on donner les trois prix&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Pour chaque gagnant du premier lot, il y a 5 possibilités pour le deuxième&nbsp;: on multiplie."><span><span class="m">6+5+4=15</span></span></button>
-    <button type="button" data-v="non" data-r="Cela permettrait au même client de gagner plusieurs lots."><span><span class="m">6^3=216</span></span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 6 choix pour le premier lot, puis 5, puis 4."><span><span class="m">6\times5\times4=120</span></span></button>
+    <button type="button" data-v="non" data-r="Pour chaque gagnant du premier prix, il y a 5 gagnants possibles pour le deuxième prix. Il faut donc multiplier."><span><span class="m">6+5+4=15</span></span></button>
+    <button type="button" data-v="non" data-r="Avec ce calcul, le même client pourrait gagner plusieurs prix."><span><span class="m">6^3=216</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il y a 6 choix pour le premier prix, puis 5 pour le deuxième, puis 4 pour le troisième."><span><span class="m">6\times5\times4=120</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,7 +448,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="idee" data-exercices="6 et 7">
 <div class="num">2 · L'idée</div>
 <h2>Des cases à remplir</h2>
-<p>On choisit <span class="m">k</span> éléments parmi <span class="m">n\text{,}</span> dans l'ordre. Réglez <span class="m">n</span> et <span class="m">k\text{,}</span> et décidez si on peut reprendre un élément déjà choisi.</p>
+<p>On choisit <span class="m">k</span> éléments parmi <span class="m">n\text{,}</span> dans l'ordre. Réglez <span class="m">n</span> et <span class="m">k\text{,}</span> puis dites si on peut reprendre un élément déjà choisi.</p>
 <div class="scene">
 <div class="puces" id="p-rep" role="group"><button type="button" data-k="0">Sans répétition</button><button type="button" data-k="1">Avec répétition</button></div>
 <div class="curseur"><label for="r-n">Éléments <span class="m">n</span></label><input id="r-n" type="range" min="5" max="10" step="1" value="6"><b id="v-r-n"></b></div>
@@ -460,7 +460,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p><strong>Principe multiplicatif</strong>&nbsp;: quand on choisit étape par étape, on <strong>multiplie</strong> les nombres de choix.</p>
 <ul>
 <li>Avec répétition&nbsp;: <span class="m">n^k</span> listes.</li>
-<li>Sans répétition&nbsp;: <span class="m">A_n^k=n\times(n-1)\times\dots\times(n-k+1)</span> <strong>arrangements</strong>, soit <span class="m">k</span> facteurs.</li>
+<li>Sans répétition&nbsp;: <span class="m">A_n^k=n\times(n-1)\times\dots\times(n-k+1)</span> <strong>arrangements</strong>. On multiplie <span class="m">k</span> nombres.</li>
 <li>Sans répétition, en utilisant <strong>tous</strong> les éléments&nbsp;: <span class="m">n!=n\times(n-1)\times\dots\times1</span> <strong>permutations</strong>.</li>
 </ul>
 </div>
@@ -471,21 +471,21 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>Dessiner les cases, puis multiplier</h2>
 <div class="encadre">
 <ol>
-<li>L'ordre (ou le rôle) compte-t-il&nbsp;? Si échanger deux éléments donne un résultat différent, oui.</li>
+<li>Se demander si l'ordre (ou le rôle) compte. On échange deux éléments&nbsp;: si le résultat est différent, l'ordre compte.</li>
 <li>Dessiner une case par choix.</li>
-<li>Écrire dans chaque case le nombre de choix possibles&nbsp;: toujours <span class="m">n</span> avec répétition, un de moins à chaque fois sans répétition.</li>
+<li>Écrire dans chaque case le nombre de choix possibles. Avec répétition, c'est toujours <span class="m">n\text{.}</span> Sans répétition, il y a un choix de moins à chaque case.</li>
 <li>Multiplier.</li>
 </ol>
 </div>
-<h3>Exemple 1 · Trois situations voisines (guidé)</h3>
+<h3>Exemple 1 · Trois situations qui se ressemblent (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une machine demande un code de 3 lettres prises parmi A, B, C, D et E. Une lettre peut servir plusieurs fois.</p>
+<p>Pour utiliser une machine, il faut taper un code de 3 lettres. Les lettres possibles sont A, B, C, D et E. On peut utiliser plusieurs fois la même lettre.</p>
 <div class="qcm">
-  <p class="question">Combien de choix pour la deuxième lettre&nbsp;?</p>
+  <p class="question">Combien y a-t-il de choix pour la deuxième lettre&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: on peut reprendre la première lettre."><span>5</span></button>
-    <button type="button" data-v="non" data-r="Ce serait vrai si la première lettre ne pouvait plus servir."><span>4</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on peut taper encore la première lettre."><span>5</span></button>
+    <button type="button" data-v="non" data-r="Ce serait vrai si on ne pouvait pas utiliser deux fois la même lettre."><span>4</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -498,7 +498,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="md">A_5^3=5\times4\times3=60\text{ codes}</div>
 </div>
 <div class="etape">
-<p>Enfin, on range les 5 lettres dans un ordre quelconque&nbsp;: 5 cases, 5 lettres différentes.</p>
+<p>Enfin, on utilise les 5 lettres, une fois chacune. Il y a 5 cases et 5 lettres différentes. Combien d'ordres sont possibles&nbsp;?</p>
 <div class="md">5!=5\times4\times3\times2\times1=120\text{ ordres}</div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
@@ -506,9 +506,9 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h3>Exemple 2 · Un planning (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une équipe de 9 personnes doit fournir un responsable, un adjoint et un référent sécurité (trois personnes différentes).</p>
+<p>Dans une équipe de 9 personnes, on choisit un responsable, un adjoint et une personne chargée de la sécurité. Ce sont trois personnes différentes.</p>
 <div class="qcm">
-  <p class="question">Échanger le responsable et l'adjoint donne-t-il une autre organisation&nbsp;?</p>
+  <p class="question">Si on échange le responsable et l'adjoint, est-ce que l'organisation change&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: les rôles sont différents, donc l&#x27;ordre compte."><span>Oui</span></button>
     <button type="button" data-v="non" data-r="Le responsable n&#x27;est plus la même personne&nbsp;: l&#x27;organisation change."><span>Non</span></button>
@@ -517,16 +517,16 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="504" data-ok="Exact&nbsp;: $9\times8\times7=504\text{.}$" data-non="Trois cases, sans répétition&nbsp;: le nombre de choix diminue de 1 à chaque case." data-aide="$9\times8\times7\text{.}$">
-  <p class="question">Combien d'organisations possibles&nbsp;?</p>
+<div class="saisie" data-reponse="504" data-ok="Exact&nbsp;: $9\times8\times7=504\text{.}$" data-non="Il y a trois cases, sans répétition. Le nombre de choix diminue de 1 à chaque case." data-aide="$9\times8\times7\text{.}$">
+  <p class="question">Combien d'organisations sont possibles&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">A_9^3=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Le lundi, quatre personnes présentent chacune leur projet, l'une après l'autre.</p>
-<div class="saisie" data-reponse="24" data-ok="Exact&nbsp;: $4\times3\times2\times1=24\text{.}$" data-non="Tout le monde passe&nbsp;: quatre cases pour quatre personnes." data-aide="$4\times3\times2\times1\text{.}$">
-  <p class="question">Combien d'ordres de passage&nbsp;?</p>
+<p>Lundi, quatre personnes de l'équipe présentent leur projet, l'une après l'autre.</p>
+<div class="saisie" data-reponse="24" data-ok="Exact&nbsp;: $4\times3\times2\times1=24\text{.}$" data-non="Les quatre personnes passent toutes. Il y a donc quatre cases à remplir." data-aide="$4\times3\times2\times1\text{.}$">
+  <p class="question">Combien d'ordres de passage sont possibles&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">4!=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -541,24 +541,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Codes de 4 chiffres (de 0 à 9), répétitions autorisées</div>
+  <div class="titre">Copie A · Combien de codes de 4 chiffres (de 0 à 9) peut-on faire&nbsp;? Un chiffre peut être répété.</div>
   <button type="button" class="ligne" data-r="Juste.">4 cases à remplir</button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: les chiffres de 0 à 9.">10 choix par case</button>
-  <button type="button" class="ligne" data-faux="On multiplie 4 fois le nombre 10&nbsp;: $10\times10\times10\times10=10^4\text{.}$"><span class="m">4^{10}</span> codes</button>
+  <button type="button" class="ligne" data-faux="Il y a 4 cases avec 10 choix dans chaque case&nbsp;: $10\times10\times10\times10=10^4\text{.}$"><span class="m">4^{10}</span> codes</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Podium (or, argent, bronze) avec 8 participants</div>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: or et argent ne sont pas la même place.">L'ordre compte</button>
-  <button type="button" class="ligne" data-faux="Trois places, donc trois facteurs&nbsp;: $8\times7\times6=336\text{.}$"><span class="m">A_8^3=8\times7\times6\times5</span></button>
+  <div class="titre">Copie B · Combien de podiums (or, argent, bronze) sont possibles avec 8 participants&nbsp;?</div>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: avoir l&#x27;or ou avoir l&#x27;argent, ce n&#x27;est pas pareil.">L'ordre compte</button>
+  <button type="button" class="ligne" data-faux="Il y a trois places, donc on multiplie trois nombres&nbsp;: $8\times7\times6=336\text{.}$"><span class="m">A_8^3=8\times7\times6\times5</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: sans répétition.">Une personne ne peut pas occuper deux places</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Ranger 5 dossiers différents dans 5 tiroirs, un par tiroir</div>
-  <button type="button" class="ligne" data-faux="Un dossier rangé n&#x27;est plus disponible&nbsp;: $5!=120\text{.}$">5 choix par tiroir, donc <span class="m">5^5</span></button>
-  <button type="button" class="ligne" data-r="Juste.">Le premier tiroir reçoit l'un des 5 dossiers</button>
-  <button type="button" class="ligne" data-r="Juste.">Le dernier tiroir n'a plus qu'un choix</button>
+  <div class="titre">Copie C · On range 5 dossiers différents dans 5 tiroirs, un dossier par tiroir. Combien de rangements sont possibles&nbsp;?</div>
+  <button type="button" class="ligne" data-faux="Quand un dossier est rangé, on ne peut plus le choisir. Le nombre de choix diminue&nbsp;: $5!=120\text{.}$">5 choix par tiroir, donc <span class="m">5^5</span></button>
+  <button type="button" class="ligne" data-r="Juste.">Dans le premier tiroir, on peut mettre l'un des 5 dossiers</button>
+  <button type="button" class="ligne" data-r="Juste.">Pour le dernier tiroir, il reste un seul choix</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -567,7 +567,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="6, 7, 8 et 9 (question 1)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Lisez bien la situation&nbsp;: peut-on reprendre un élément déjà choisi&nbsp;? Les utilise-t-on tous&nbsp;?</p>
+<p>Lisez bien la situation&nbsp;: peut-on reprendre un élément déjà choisi&nbsp;? Est-ce qu'on utilise tous les éléments&nbsp;?</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -576,9 +576,9 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Une case par choix, le nombre de possibilités dans chaque case, puis on <strong>multiplie</strong>.</li>
+<li>On dessine une case par choix. On écrit le nombre de choix dans chaque case, puis on <strong>multiplie</strong>.</li>
 <li>Avec répétition&nbsp;: <span class="m">n^k\text{.}</span></li>
-<li>Sans répétition&nbsp;: <span class="m">A_n^k=n(n-1)\cdots(n-k+1)\text{,}</span> avec <span class="m">k</span> facteurs.</li>
+<li>Sans répétition&nbsp;: <span class="m">A_n^k=n(n-1)\cdots(n-k+1)\text{.}</span> On multiplie <span class="m">k</span> nombres.</li>
 <li>Tous les éléments, dans un certain ordre&nbsp;: <span class="m">n!\text{.}</span> Par convention, <span class="m">0!=1\text{.}</span></li>
 </ol>
 </div>
@@ -720,7 +720,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -789,7 +789,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -874,7 +874,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1027,7 +1027,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1072,12 +1072,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1446,9 +1446,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1579,10 +1579,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1968,7 +1968,7 @@ const PAGE = "pr1n3";
     const f = suiteN(0, k - 1).map(i => rep ? n : n - i), N = f.reduce((a, b) => a * b, 1);
     $("#cases").innerHTML = f.map((v, i) => `<span class="case"><span>${v}<small>choix</small></span></span>`).join('<span class="signe">×</span>');
     $("#m-cases").innerHTML = tex(rep ? `${n}^{${k}}=${N}` : k === n ? `A_{${n}}^{${n}}=${n}!=${N}` : `A_{${n}}^{${k}}=${f.join("\\times")}=${N}`, true) +
-      (rep ? "Chaque case offre toujours le même nombre de choix." : k === n ? "Tous les éléments sont utilisés&nbsp;: c'est une permutation." : "Un élément utilisé n'est plus disponible&nbsp;: un choix de moins à chaque case.");
+      (rep ? "Il y a le même nombre de choix dans chaque case." : k === n ? "On utilise tous les éléments&nbsp;: c'est une permutation." : "On ne peut pas reprendre un élément déjà utilisé&nbsp;: il y a un choix de moins à chaque case.");
   }
   [rn, rk].forEach(r => r.addEventListener("input", dessiner));
   $$("#p-rep button").forEach((b, i) => b.addEventListener("click", () => { rep = i === 1; dessiner(); }));
@@ -1977,36 +1977,36 @@ const PAGE = "pr1n3";
 
 /* ================= Situations ================= */
 const LISTES = [ // [texte(n, k), n, k, type]
-  () => { const k = alea(3, 5); return [`Un cadenas affiche ${k} chiffres de 0 à 9. Combien de codes ?`, 10, k, "rep"]; },
-  () => { const n = alea(3, 6), k = alea(3, 5); return [`Un questionnaire a ${k} questions, avec ${n} réponses possibles à chacune. Combien de façons de le remplir ?`, n, k, "rep"]; },
-  () => { const n = alea(4, 8), k = alea(3, 4); return [`Une étiquette porte ${k} lettres choisies parmi ${n}, une lettre pouvant servir plusieurs fois. Combien d'étiquettes ?`, n, k, "rep"]; },
-  () => { const n = alea(7, 12); return [`${n} candidats pour 3 postes différents : direction, finance, communication. Combien d'attributions ?`, n, 3, "arr"]; },
-  () => { const n = alea(6, 11), k = alea(2, 4); return [`${k} prix différents sont remis à ${k} entreprises distinctes parmi ${n}. Combien de palmarès ?`, n, k, "arr"]; },
-  () => { const n = alea(7, 10), k = alea(3, 4); return [`On réserve ${k} créneaux différents pour ${k} clients distincts choisis parmi ${n}. Combien de plannings ?`, n, k, "arr"]; },
-  () => { const n = alea(4, 7); return [`${n} candidats passent un entretien l'un après l'autre. Combien d'ordres de passage ?`, n, n, "per"]; },
-  () => { const n = alea(4, 7); return [`On place ${n} produits différents sur ${n} emplacements d'un rayon. Combien de présentations ?`, n, n, "per"]; },
+  () => { const k = alea(3, 5); return [`Le code d'un cadenas a ${k} chiffres, de 0 à 9. Combien de codes sont possibles ?`, 10, k, "rep"]; },
+  () => { const n = alea(3, 6), k = alea(3, 5); return [`Un questionnaire a ${k} questions. Pour chaque question, il y a ${n} réponses possibles et on en coche une seule. De combien de façons peut-on remplir ce questionnaire ?`, n, k, "rep"]; },
+  () => { const n = alea(4, 8), k = alea(3, 4); return [`On écrit ${k} lettres sur une étiquette. On les choisit parmi ${n} lettres. On peut utiliser plusieurs fois la même lettre. Combien d'étiquettes différentes peut-on faire ?`, n, k, "rep"]; },
+  () => { const n = alea(7, 12); return [`${n} candidats se présentent pour 3 postes différents : un à la direction, un aux finances et un à la communication. On choisit une personne différente pour chaque poste. Combien de choix sont possibles ?`, n, 3, "arr"]; },
+  () => { const n = alea(6, 11), k = alea(2, 4); return [`On donne ${k} prix différents à ${k} entreprises, choisies parmi ${n}. Une entreprise ne peut avoir qu'un seul prix. De combien de façons peut-on donner les prix ?`, n, k, "arr"]; },
+  () => { const n = alea(7, 10), k = alea(3, 4); return [`Un conseiller a ${k} rendez-vous libres, à des heures différentes. Il choisit ${k} clients parmi ${n} et donne un rendez-vous à chacun. Combien de plannings différents peut-il faire ?`, n, k, "arr"]; },
+  () => { const n = alea(4, 7); return [`${n} candidats passent un entretien l'un après l'autre. Combien d'ordres de passage sont possibles ?`, n, n, "per"]; },
+  () => { const n = alea(4, 7); return [`Dans un rayon de magasin, il y a ${n} places. On y range ${n} produits différents, un par place. De combien de façons peut-on ranger les produits ?`, n, n, "per"]; },
 ];
 const totalL = (n, k, t) => t === "rep" ? n ** k : arrang(n, k), factL = (n, k, t) => suiteN(0, k - 1).map(i => t === "rep" ? n : n - i);
 function tirerListe() {
   const [txt, n, k, t] = choisir(LISTES)(), N = totalL(n, k, t), F = factL(n, k, t), sym = t === "rep" ? `${n}^{${k}}` : t === "per" ? `${n}!` : `A_{${n}}^{${k}}`;
   const petit = n ** k < 5000 && n < 7; // énumération complète quand elle reste courte
   return { consigne: txt, empile: true, depart: `n=${n}\\qquad k=${k}`, brut: {val: N, calc: petit ? listesDe(suiteN(1, n), k).filter(L => t === "rep" || new Set(L).size === k).length : F.reduce((a, b) => a * b, 1)},
-    etapes: [pas("peut-on reprendre un élément déjà choisi ?", t === "rep" ? ["Oui, avec répétition", "Oui : le même élément peut revenir."] : ["Non, sans répétition", "Oui : une fois choisi, il n'est plus disponible."], "Le même élément peut-il apparaître deux fois dans la liste ?", [t === "rep" ? ["Non, sans répétition", "Rien n'empêche de reprendre le même élément."] : ["Oui, avec répétition", "Un élément ne peut pas occuper deux places."]], t === "rep" ? "\\text{avec répétition}" : "\\text{sans répétition}", "\\text{Lire la situation}"),
-      pas("que mettre dans les cases ?", [`$${F.join("\\times")}$`, `Oui : ${k} cases.`], `Il y a ${k} cases à remplir.`, [[`$${factL(n, k, t === "rep" ? "arr" : "rep").filter(x => x > 0).join("\\times")}$`, t === "rep" ? "Le nombre de choix ne diminue pas : la répétition est permise." : "Le nombre de choix diminue de 1 à chaque case."], [`$${F.join("+")}$`, "On multiplie : à chaque premier choix correspondent tous les seconds."], [`$${k}\\times${n}$`, "Il faut un facteur par case."]], `${sym}=${F.join("\\times")}`, "\\text{Une case par choix}")],
-    question: "Combien de possibilités ?", inconnue: sym, reponse: N, aideFinale: `$${F.join("\\times")}$.`, verif: `${N} possibilités.` };
+    etapes: [pas("peut-on reprendre un élément déjà choisi ?", t === "rep" ? ["Oui, avec répétition", "Oui : le même élément peut revenir."] : ["Non, sans répétition", "Oui : on ne peut pas choisir deux fois le même élément."], "Le même élément peut-il apparaître deux fois dans la liste ?", [t === "rep" ? ["Non, sans répétition", "Ici, on a le droit de reprendre le même élément."] : ["Oui, avec répétition", "Ici, le même élément ne peut pas être à deux places."]], t === "rep" ? "\\text{avec répétition}" : "\\text{sans répétition}", "\\text{Lire la situation}"),
+      pas("quel calcul faut-il écrire avec les cases ?", [`$${F.join("\\times")}$`, `Oui : il y a ${k} cases, et on multiplie.`], `Il y a ${k} cases à remplir. Combien y a-t-il de choix dans chaque case ?`, [[`$${factL(n, k, t === "rep" ? "arr" : "rep").filter(x => x > 0).join("\\times")}$`, t === "rep" ? "Le nombre de choix ne diminue pas : la répétition est permise." : "Le nombre de choix diminue de 1 à chaque case."], [`$${F.join("+")}$`, "Il faut multiplier : après chaque premier choix, tous les deuxièmes choix sont possibles."], [`$${k}\\times${n}$`, "Il faut écrire un nombre par case, puis multiplier ces nombres."]], `${sym}=${F.join("\\times")}`, "\\text{Une case par choix}")],
+    question: "Combien y a-t-il de possibilités ?", inconnue: sym, reponse: N, aideFinale: `$${F.join("\\times")}$.`, verif: `${N} possibilités.` };
 }
 guide(tirerListe, "les exercices 6, 7 et 8 de la feuille 1");
 
 /* ================= QCM final ================= */
 const qListe = i => () => { const [txt, n, k, t] = LISTES[choisir(i)](), N = totalL(n, k, t), F = factL(n, k, t);
-  return qNum({enonce: txt, juste: N, calcul: F.reduce((a, b) => a * b, 1), faux: [[t === "rep" ? arrang(n, Math.min(k, n)) : n ** k, t === "rep" ? "Un élément peut être repris : le nombre de choix ne diminue pas." : "Un élément choisi n'est plus disponible."], [n * k, "Il faut un facteur par case : on multiplie les nombres de choix."], [F.reduce((a, b) => a + b, 0), "On multiplie les nombres de choix, on ne les additionne pas."], [k ** n, "La base est le nombre de choix, l'exposant le nombre de cases."]], corr: `<p>$${F.join("\\times")}=${N}$.</p>`}); };
+  return qNum({enonce: txt, juste: N, calcul: F.reduce((a, b) => a * b, 1), faux: [[t === "rep" ? arrang(n, Math.min(k, n)) : n ** k, t === "rep" ? "Un élément peut être repris : le nombre de choix ne diminue pas." : "On ne peut pas choisir deux fois le même élément."], [n * k, "Il faut écrire un nombre de choix par case, puis multiplier tous ces nombres."], [F.reduce((a, b) => a + b, 0), "On multiplie les nombres de choix, on ne les additionne pas."], [k ** n, "C'est l'inverse : la base est le nombre de choix, et l'exposant est le nombre de cases."]], corr: `<p>$${F.join("\\times")}=${N}$.</p>`}); };
 qcmP([
   qListe([0, 1, 2]), qListe([3, 4, 5]), qListe([6, 7]),
-  () => { const n = alea(6, 12), k = alea(2, 4); return qTexte(`Comment s'écrit $A_{${n}}^{${k}}$ ?`, `$${factL(n, k, "arr").join("\\times")}$`, [[`$${factL(n, k + 1, "arr").join("\\times")}$`, `Il faut ${k} facteurs, pas ${k + 1}.`], [`$${factL(n, k, "rep").join("\\times")}$`, "C'est avec répétition."], [`$${factL(n - 1, k, "arr").join("\\times")}$`, `Le premier facteur est ${n}.`]], `<p>${k} facteurs en partant de ${n} : $${factL(n, k, "arr").join("\\times")}=${arrang(n, k)}$.</p>`); },
-  () => { const n = alea(5, 9); return qNum({enonce: `Que vaut $\\dfrac{${n}!}{${n - 2}!}$ ?`, juste: n * (n - 1), calcul: fact(n) / fact(n - 2), faux: [[2, "On ne simplifie pas une factorielle comme une fraction ordinaire."], [n, `Il reste deux facteurs : ${n} et ${n - 1}.`], [n * (n - 1) * (n - 2), "Un facteur de trop."]], corr: `<p>$\\dfrac{${n}!}{${n - 2}!}=${n}\\times${n - 1}=${n * (n - 1)}$.</p>`}); },
-  () => { const a = alea(3, 5), b = alea(2, 4), c = alea(2, 5); return qNum({enonce: `Un menu propose ${a} entrées, ${b} plats et ${c} desserts. Combien de menus complets différents ?`, juste: a * b * c, calcul: suiteN(1, a).flatMap(x => suiteN(1, b).flatMap(y => suiteN(1, c))).length, faux: [[a + b + c, "À chaque entrée correspondent tous les plats, puis tous les desserts : on multiplie."], [a * b + c, "Les desserts se multiplient aussi."], [(a + b) * c, "Entrées et plats se choisissent l'un après l'autre : on multiplie."]], corr: `<p>$${a}\\times${b}\\times${c}=${a * b * c}$.</p>`}); },
-  () => qTexte("Dans quelle situation l'ordre compte-t-il ?", "Élire un président puis un trésorier", [["Choisir deux délégués ayant le même rôle", "Échanger les deux délégués ne change rien."], ["Tirer trois factures à contrôler ensemble", "Le lot contrôlé est le même, quel que soit l'ordre."], ["Sélectionner quatre produits à mettre en promotion", "La sélection ne dépend pas de l'ordre."]], "<p>Échanger président et trésorier donne un bureau différent.</p>"),
-  () => { const n = alea(20, 26); return qNum({enonce: `Un code est formé de 2 lettres <strong>différentes</strong> prises parmi ${n}, suivies d'un chiffre de 0 à 9. Combien de codes ?`, juste: n * (n - 1) * 10, calcul: arrang(n, 2) * 10, faux: [[n * n * 10, "Les deux lettres doivent être différentes."], [n * (n - 1) * 9, "De 0 à 9, il y a 10 chiffres."], [n * (n - 1) + 10, "On multiplie par le nombre de chiffres possibles."]], corr: `<p>$${n}\\times${n - 1}\\times10=${n * (n - 1) * 10}$.</p>`}); },
+  () => { const n = alea(6, 12), k = alea(2, 4); return qTexte(`Comment s'écrit $A_{${n}}^{${k}}$ ?`, `$${factL(n, k, "arr").join("\\times")}$`, [[`$${factL(n, k + 1, "arr").join("\\times")}$`, `Il faut multiplier ${k} nombres, pas ${k + 1}.`], [`$${factL(n, k, "rep").join("\\times")}$`, "Cette formule est pour les listes avec répétition."], [`$${factL(n - 1, k, "arr").join("\\times")}$`, `Le premier nombre doit être ${n}.`]], `<p>On multiplie ${k} nombres en partant de ${n} : $${factL(n, k, "arr").join("\\times")}=${arrang(n, k)}$.</p>`); },
+  () => { const n = alea(5, 9); return qNum({enonce: `Que vaut $\\dfrac{${n}!}{${n - 2}!}$ ?`, juste: n * (n - 1), calcul: fact(n) / fact(n - 2), faux: [[2, "Écrivez les deux factorielles en entier, puis simplifiez les nombres communs en haut et en bas."], [n, `Il reste deux nombres à multiplier : ${n} et ${n - 1}.`], [n * (n - 1) * (n - 2), "Il y a un nombre de trop dans la multiplication."]], corr: `<p>$\\dfrac{${n}!}{${n - 2}!}=${n}\\times${n - 1}=${n * (n - 1)}$.</p>`}); },
+  () => { const a = alea(3, 5), b = alea(2, 4), c = alea(2, 5); return qNum({enonce: `Un menu propose ${a} entrées, ${b} plats et ${c} desserts. On choisit une entrée, un plat et un dessert. Combien de menus différents peut-on faire ?`, juste: a * b * c, calcul: suiteN(1, a).flatMap(x => suiteN(1, b).flatMap(y => suiteN(1, c))).length, faux: [[a + b + c, "Avec chaque entrée, on peut prendre tous les plats et tous les desserts : il faut multiplier."], [a * b + c, "Il faut aussi multiplier par le nombre de desserts."], [(a + b) * c, "On choisit une entrée, puis un plat : il faut multiplier, pas additionner."]], corr: `<p>$${a}\\times${b}\\times${c}=${a * b * c}$.</p>`}); },
+  () => qTexte("Dans quelle situation l'ordre compte-t-il ?", "Élire un président puis un trésorier", [["Choisir deux délégués qui ont le même rôle", "Si on échange les deux délégués, rien ne change."], ["Prendre trois factures en même temps pour les contrôler", "On contrôle les mêmes factures, dans tous les ordres."], ["Choisir quatre produits à mettre en promotion", "Les produits en promotion sont les mêmes, dans tous les ordres."]], "<p>Si on échange le président et le trésorier, le résultat est différent.</p>"),
+  () => { const n = alea(20, 26); return qNum({enonce: `Pour faire un code, on écrit 2 lettres <strong>différentes</strong>, choisies parmi ${n} lettres. Ensuite, on écrit un chiffre de 0 à 9. Combien de codes peut-on faire ?`, juste: n * (n - 1) * 10, calcul: arrang(n, 2) * 10, faux: [[n * n * 10, "Les deux lettres doivent être différentes."], [n * (n - 1) * 9, "De 0 à 9, il y a 10 chiffres."], [n * (n - 1) + 10, "Il faut multiplier par le nombre de chiffres possibles, pas l'ajouter."]], corr: `<p>$${n}\\times${n - 1}\\times10=${n * (n - 1) * 10}$.</p>`}); },
 ]);
 demarrerP();
 </script>

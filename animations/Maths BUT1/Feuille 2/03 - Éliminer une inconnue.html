@@ -379,7 +379,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 3 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Éliminer une inconnue&nbsp;: les opérations sur les lignes</h1>
-  <p class="chapeau">Deux équations vraies peuvent être combinées&nbsp;: leur différence est encore vraie. Bien choisie, cette différence fait disparaître une inconnue. C'est le geste de base du pivot de Gauss.</p>
+  <p class="chapeau">Si deux équations sont vraies, on peut les soustraire&nbsp;: on obtient encore une équation vraie. En choisissant bien le calcul, on fait disparaître une inconnue. C'est l'opération de base du pivot de Gauss.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
@@ -390,10 +390,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="carte"><b>Commande 1</b>3 sandwichs et 2 boissons&nbsp;: 19&nbsp;€</div>
     <div class="carte"><b>Commande 2</b>2 sandwichs et 1 boisson&nbsp;: 12&nbsp;€</div>
   </div>
-  <p>Avec <span class="inc">x</span> le prix d'un sandwich et <span class="inc">y</span> celui d'une boisson&nbsp;:</p>
+  <p>On note <span class="inc">x</span> le prix d'un sandwich et <span class="inc">y</span> le prix d'une boisson&nbsp;:</p>
   <div class="md" data-sys="3,2,19;2,1,12" data-notes="L_1|L_2" data-sol="5,2"></div>
-  <p>Astuce de caissier&nbsp;: doublez la commande 2. Quatre sandwichs et deux boissons coûtent 24&nbsp;€. Comparez avec la commande 1&nbsp;: les boissons sont les mêmes&nbsp;!</p>
-  <div class="saisie" data-reponse="5" data-ok="Exact : la différence entre les deux commandes, c'est un sandwich, et $24-19=5$ €. Vous venez de faire $2L_2-L_1$ : les boissons ont disparu." data-non="Comparez $4x+2y=24$ et $3x+2y=19$ : qu'est-ce qui les sépare ?" data-aide="La différence entre les deux commandes est un sandwich : $24-19$.">
+  <p>Une astuce&nbsp;: multipliez la commande 2 par deux. On obtient quatre sandwichs et deux boissons pour 24&nbsp;€. Comparez avec la commande 1&nbsp;: il y a le même nombre de boissons&nbsp;!</p>
+  <div class="saisie" data-reponse="5" data-ok="Exact : il y a juste un sandwich de différence entre les deux commandes, et $24-19=5$ €. Vous venez de faire $2L_2-L_1$ : les boissons ont disparu." data-non="Comparez $4x+2y=24$ et $3x+2y=19$ : quelle est la différence entre les deux ?" data-aide="La différence entre les deux commandes est un sandwich : $24-19$.">
     <p class="question">Combien coûte un sandwich&nbsp;?</p>
     <div class="champ"><label for="devine" class="sr">Prix d'un sandwich</label><input id="devine" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
     <p class="retour" aria-live="polite"></p>
@@ -403,15 +403,15 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="3">
   <div class="num">2 · L'idée</div>
-  <h2>Deux balances en équilibre, qu'on additionne</h2>
-  <p>Chaque équation est une balance en équilibre. Si on double les deux plateaux d'une balance, elle reste en équilibre. Si on pose une balance équilibrée sur une autre, le tout reste équilibré. En calcul&nbsp;:</p>
+  <h2>Une équation est comme une balance en équilibre</h2>
+  <p>Chaque équation est comme une balance en équilibre. Si on double le poids des deux côtés, la balance reste en équilibre. Si on ajoute des poids égaux des deux côtés, elle reste aussi en équilibre. Avec des équations, cela donne&nbsp;:</p>
   <div class="encadre cle">
     <p>Si <span class="m">A=B</span> et <span class="m">C=D</span>, alors <span class="m">a\,A+b\,C=a\,B+b\,D</span> pour tous nombres <span class="m">a</span> et <span class="m">b</span>.</p>
-    <p>D'où les trois <strong>opérations permises</strong> sur les lignes&nbsp;: échanger deux lignes&nbsp;; multiplier une ligne par un nombre <strong>non nul</strong>&nbsp;; remplacer une ligne par <span class="m">L_j\leftarrow aL_j+bL_i</span>, avec <span class="m">a\neq0</span>. Elles se défont toutes&nbsp;: le nouveau système a <strong>les mêmes solutions</strong>.</p>
+    <p>Il y a donc trois <strong>opérations permises</strong> sur les lignes&nbsp;: échanger deux lignes&nbsp;; multiplier une ligne par un nombre <strong>non nul</strong>&nbsp;; remplacer une ligne par <span class="m">L_j\leftarrow aL_j+bL_i</span>, avec <span class="m">a\neq0</span>. Avec ces opérations, on peut toujours revenir en arrière. Le nouveau système a donc <strong>les mêmes solutions</strong>.</p>
   </div>
-  <p>À vous&nbsp;: réglez les multiplicateurs pour faire disparaître le <span class="m">2x</span> de <span class="m">L_2</span>. Le calcul est posé ligne sous ligne, comme une addition.</p>
+  <p>À vous&nbsp;: choisissez les nombres qui multiplient les lignes, pour faire disparaître le <span class="m">2x</span> de <span class="m">L_2</span>. On écrit le calcul en colonnes, comme une addition.</p>
   <div class="scene" id="combi"></div>
-  <p class="glose">Plusieurs réglages marchent (<span class="m">3L_2-2L_1</span>, <span class="m">-3L_2+2L_1</span>, <span class="m">6L_2-4L_1</span>…)&nbsp;: tous donnent un terme en <span class="m">x</span> nul. On prend les plus petits multiplicateurs.</p>
+  <p class="glose">Plusieurs choix sont possibles (<span class="m">3L_2-2L_1</span>, <span class="m">-3L_2+2L_1</span>, <span class="m">6L_2-4L_1</span>…)&nbsp;: à chaque fois, les <span class="m">x</span> disparaissent. On prend les nombres les plus petits.</p>
 </section>
 
 <!-- =============== 3. MÉTHODE =============== -->
@@ -429,7 +429,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
         <div class="choix">
           <button type="button" data-v="ok" data-r="Oui : $1-1=0$."><span class="m">L_2\leftarrow L_2-L_1</span></button>
           <button type="button" data-v="non" data-r="On obtiendrait $2x$ : les termes s'ajoutent."><span class="m">L_2\leftarrow L_2+L_1</span></button>
-          <button type="button" data-v="non" data-r="Interdit : $L_2$ doit apparaître dans la formule, sinon son information est perdue."><span class="m">L_2\leftarrow L_1</span></button>
+          <button type="button" data-v="non" data-r="C'est interdit : $L_2$ doit apparaître dans la formule. Sinon, on perd l'équation $L_2$."><span class="m">L_2\leftarrow L_1</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -450,9 +450,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="scene etapes">
     <div class="etape">
       <div class="md" data-sys="2,3,12;5,-2,11" data-notes="L_1|L_2" data-sol="3,2" data-piv="0,0"></div>
-      <p>On a <span class="m">2x</span> et <span class="m">5x</span>. On vise le même coefficient, <span class="m">10x</span>&nbsp;: <span class="m">2\times5x=10x</span> et <span class="m">5\times2x=10x</span>.</p>
+      <p>On a <span class="m">2x</span> et <span class="m">5x</span>. On veut obtenir le même coefficient dans les deux lignes, ici <span class="m">10x</span>&nbsp;: <span class="m">2\times5x=10x</span> et <span class="m">5\times2x=10x</span>.</p>
       <div class="qcm">
-        <p class="question">Quelle opération&nbsp;?</p>
+        <p class="question">Quelle opération fait disparaître le <span class="m">x</span> de <span class="m">L_2</span>&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="non" data-r="$5-5\times2=-5$ : il resterait $-5x$. Le pivot vaut 2, pas 1 : il faut aussi multiplier $L_2$."><span class="m">L_2\leftarrow L_2-5L_1</span></button>
           <button type="button" data-v="non" data-r="Multiplicateurs inversés : $5\times5-2\times2=21$."><span class="m">L_2\leftarrow 5L_2-2L_1</span></button>
@@ -473,7 +473,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div data-rappel-equation>
-    <p>Combiner deux lignes, c'est appliquer la règle d'or à une équation entière&nbsp;: dans <span class="m">L_2\leftarrow 2L_2-5L_1</span>, on multiplie <strong>tout</strong> <span class="m">L_2</span> par 2, on retranche <strong>tout</strong> <span class="m">5L_1</span>, et ce qu'on fait à gauche du signe <span class="m">=</span>, on le fait à droite. Puis, en remontant, <span class="m">2x=6</span> donne <span class="m">x=3</span>&nbsp;: le 2 se défait en divisant, jamais en «&nbsp;passant de l'autre côté&nbsp;».</p>
+    <p>Quand on combine deux lignes, on fait toujours la même opération des deux côtés du signe <span class="m">=</span>. Dans <span class="m">L_2\leftarrow 2L_2-5L_1</span>, on multiplie <strong>toute</strong> la ligne <span class="m">L_2</span> par 2, puis on soustrait <strong>toute</strong> la ligne <span class="m">5L_1</span>. Ensuite, on remonte&nbsp;: <span class="m">2x=6</span> donne <span class="m">x=3</span>, car on divise les deux membres par 2. On ne dit pas que le 2 «&nbsp;passe de l'autre côté&nbsp;».</p>
   </div>
 </section>
 
@@ -486,22 +486,22 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="copie">
       <div class="titre">Copie A · Résoudre <span class="m" data-sys="1,2,8;3,1,9"></span></div>
       <button type="button" class="ligne" data-r="Juste : $3-3\times1=0$."><span class="m">L_2\leftarrow L_2-3L_1</span></button>
-      <button type="button" class="ligne" data-faux="Le second membre aussi : $9-3\times8=-15$. La bonne ligne est $-5y=-15$, d&#x27;où $y=3$ et $x=2$."><span class="m">-5y=9</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">y=-\tfrac{9}{5}</span></button>
+      <button type="button" class="ligne" data-faux="Il faut aussi transformer le second membre : $9-3\times8=-15$. La bonne ligne est $-5y=-15$, d&#x27;où $y=3$ et $x=2$."><span class="m">-5y=9</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">y=-\tfrac{9}{5}</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Résoudre <span class="m" data-sys="2,1,7;3,2,12"></span></div>
       <button type="button" class="ligne" data-r="Juste : $2\times3-3\times2=0$."><span class="m">L_2\leftarrow 2L_2-3L_1</span></button>
       <button type="button" class="ligne" data-r="Juste : $2\times2-3\times1=1$ et $2\times12-3\times7=3$."><span class="m">y=3</span></button>
-      <button type="button" class="ligne" data-faux="Dans $L_1$ : $2x+3=7$, donc $2x=4$ (on enlève 3 des deux côtés) et $x=2$ (on divise par 2). Le 2 multiplie $x$ : il ne disparaît pas."><span class="m">2x+3=7 \iff x=7-3=4</span></button>
+      <button type="button" class="ligne" data-faux="Dans $L_1$ : $2x+3=7$, donc $2x=4$ (on enlève 3 des deux côtés) et $x=2$ (on divise par 2). Le 2 qui multiplie $x$ a été oublié."><span class="m">2x+3=7 \iff x=7-3=4</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie C · Résoudre <span class="m" data-sys="1,1,5;2,-1,1"></span></div>
-      <button type="button" class="ligne" data-faux="Interdit : $L_2$ n&#x27;apparaît pas dans la formule, son information est effacée. On fait $L_2\leftarrow L_2-2L_1$ : $-3y=-9$, $y=3$, $x=2$."><span class="m">L_2\leftarrow 3L_1</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant.">le système devient <span class="m" data-sys="1,1,5;3,3,15"></span></button>
-      <button type="button" class="ligne" data-r="Ce raisonnement découle de la ligne précédente : $L_2=3L_1$. L&#x27;erreur est avant.">une infinité de solutions</button>
+      <button type="button" class="ligne" data-faux="C&#x27;est interdit : $L_2$ n&#x27;apparaît pas dans la formule, donc on perd l&#x27;équation $L_2$. Il faut faire $L_2\leftarrow L_2-2L_1$ : $-3y=-9$, $y=3$, $x=2$."><span class="m">L_2\leftarrow 3L_1</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une opération interdite. L&#x27;erreur est plus haut.">le système devient <span class="m" data-sys="1,1,5;3,3,15"></span></button>
+      <button type="button" class="ligne" data-r="Avec $L_2=3L_1$, cette conclusion est juste. Mais on est arrivé là avec une opération interdite : l&#x27;erreur est plus haut.">une infinité de solutions</button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -511,7 +511,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="3">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Choisissez l'opération qui élimine <span class="m">x</span>&nbsp;; la page pose le calcul. Puis trouvez <span class="m">y</span> et <span class="m">x</span>.</p>
+  <p>Choisissez l'opération qui fait disparaître <span class="m">x</span>. La page fait le calcul. Ensuite, trouvez <span class="m">y</span> et <span class="m">x</span>.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -521,10 +521,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>Deux équations vraies se combinent&nbsp;: <span class="m">L_j\leftarrow aL_j+bL_i</span>, avec <span class="m">a\neq0</span>. Les solutions ne changent pas.</li>
-      <li>Pour éliminer <span class="m">x</span>&nbsp;: même coefficient devant <span class="m">x</span> dans les deux lignes, puis on soustrait (<span class="m">2x</span> et <span class="m">5x</span>&nbsp;: <span class="m">L_2\leftarrow 2L_2-5L_1</span>).</li>
-      <li>L'opération porte sur <strong>toute</strong> la ligne, second membre compris&nbsp;: on la pose ligne sous ligne.</li>
-      <li>La ligne remplacée doit figurer dans la formule&nbsp;; on ne multiplie jamais une ligne par 0.</li>
+      <li>On peut combiner deux équations&nbsp;: <span class="m">L_j\leftarrow aL_j+bL_i</span>, avec <span class="m">a\neq0</span>. Les solutions ne changent pas.</li>
+      <li>Pour éliminer <span class="m">x</span>&nbsp;: on met le même coefficient devant <span class="m">x</span> dans les deux lignes, puis on soustrait (exemple avec <span class="m">2x</span> et <span class="m">5x</span>&nbsp;: <span class="m">L_2\leftarrow 2L_2-5L_1</span>).</li>
+      <li>On fait l'opération sur <strong>toute</strong> la ligne, y compris le second membre. On écrit le calcul en colonnes.</li>
+      <li>La ligne qu'on remplace doit être dans la formule. On ne multiplie jamais une ligne par 0.</li>
     </ol>
   </div>
   <div class="suite">
@@ -666,7 +666,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -735,7 +735,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -820,7 +820,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -973,7 +973,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1018,12 +1018,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1392,9 +1392,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1525,10 +1525,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1799,24 +1799,24 @@ function etapeOp(E, vars) {
   const {j, i, col, a, b, p, c, avant} = E, v = vars[col], m = avant.length;
   const faux = [];
   // 1. Mauvais signe : les termes s'ajoutent.
-  faux.push({choix: `$${opTeX(j, i, a, -b)}$`, v: "non", r: `On obtiendrait $${nt(a * c - b * p)}${v}$ : les termes en $${v}$ s'ajoutent au lieu de s'annuler. Le signe de l'opération doit compenser.`});
+  faux.push({choix: `$${opTeX(j, i, a, -b)}$`, v: "non", r: `On obtiendrait $${nt(a * c - b * p)}${v}$ : les termes en $${v}$ s'ajoutent au lieu de s'annuler. Il faut changer le signe de l'opération.`});
   // 2. Selon la situation : réutiliser une ligne déjà traitée, inverser les multiplicateurs, ou oublier la ligne remplacée.
   if (i > 0 && avant[0][0]) {
-    faux.push({choix: `$${opTeX(j, 0, a, b)}$`, v: "non", r: `La ligne 1 a déjà servi : elle ferait réapparaître des $${vars[0]}$ sous l'escalier. À cette étape, on n'utilise que la ligne du pivot, $L_${i + 1}$.`});
+    faux.push({choix: `$${opTeX(j, 0, a, b)}$`, v: "non", r: `La ligne 1 a déjà servi. Si on l'utilise encore, les $${vars[0]}$ reviennent sous l'escalier. À cette étape, on n'utilise que la ligne du pivot, $L_${i + 1}$.`});
   } else if (Math.abs(b) !== a && Math.abs(b) * c - Math.sign(b) * a * p) {
     const a2 = Math.abs(b), b2 = Math.sign(b) * a;
     faux.push({choix: `$${opTeX(j, i, a2, b2)}$`, v: "non", r: `Les multiplicateurs sont inversés : on obtiendrait $${nt(a2 * c + b2 * p)}${v}$. On multiplie $L_${j + 1}$ par le coefficient du pivot, et $L_${i + 1}$ par celui à annuler.`});
   } else {
     const k = [...Array(m).keys()].find(t => t !== j && t !== i);
-    if (k !== undefined) faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(a, k)}${b < 0 ? "-" : "+"}${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : la ligne remplacée, $L_${j + 1}$, doit apparaître dans la formule avec un coefficient non nul. Sinon son information est perdue.`});
-    else faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : $L_${j + 1}$ doit apparaître dans la formule, sinon son information est perdue.`});
+    if (k !== undefined) faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(a, k)}${b < 0 ? "-" : "+"}${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : la ligne remplacée, $L_${j + 1}$, doit apparaître dans la formule avec un coefficient non nul. Sinon, on perd cette équation.`});
+    else faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : $L_${j + 1}$ doit apparaître dans la formule. Sinon, on perd cette équation.`});
   }
   const calc = `${a === 1 ? "" : a + "\\times"}${nt(c, true)}${b < 0 ? "-" : "+"}${Math.abs(b) === 1 ? "" : Math.abs(b) + "\\times"}${nt(p, true)}=0`;
   return {
     question: `pour annuler le terme en $${v}$ de $L_${j + 1}$ (le pivot est $${nt(p)}$, ligne ${i + 1}), quelle opération&nbsp;?`,
     choix: `$${opTeX(j, i, a, b)}$`, faux,
-    ok: `Oui : en $${v}$, $${calc}$. L'opération porte sur toute la ligne, second membre compris.`,
-    indice: `Faites apparaître le même coefficient devant $${v}$ dans $L_${j + 1}$ et dans la ligne du pivot, puis soustrayez. Ici : $${nt(c)}$ et $${nt(p)}$.`,
+    ok: `Oui : en $${v}$, $${calc}$. On fait l'opération sur toute la ligne, second membre compris.`,
+    indice: `Il faut le même coefficient devant $${v}$ dans $L_${j + 1}$ et dans la ligne du pivot. Ensuite, on soustrait. Pour l'instant, les coefficients sont $${nt(c)}$ et $${nt(p)}$.`,
     deux: poseTeX(avant[j], avant[i], a, b, j, i, vars, col),
     ligne: sysTeX(E.apres, {vars, piv: [[i, col]]}), // l'opération est écrite au-dessus (note)
     note: opTeX(j, i, a, b),
@@ -1827,7 +1827,7 @@ function etapeEchange(E, vars) {
     question: `le coefficient de $${vars[E.col]}$ dans $L_${E.i + 1}$ est nul. Que faire&nbsp;?`,
     choix: `$${nomL(E.i)}\\leftrightarrow ${nomL(E.j)}$`,
     faux: [{choix: "Garder $0$ comme pivot", v: "non", r: "Un pivot nul ne permet d'annuler aucun terme : $0\\times$ une ligne vaut toujours 0."},
-           {choix: "Conclure : aucune solution", v: "non", r: "Un pivot nul n'est pas une contradiction : il suffit d'échanger avec une ligne du dessous."}],
+           {choix: "Conclure : aucune solution", v: "non", r: "Un pivot nul ne veut pas dire qu'il n'y a pas de solution : il suffit d'échanger avec une ligne du dessous."}],
     ok: `Oui : on échange avec une ligne dont le coefficient de $${vars[E.col]}$ n'est pas nul. Échanger deux lignes ne change pas les solutions.`,
     indice: "Un pivot doit être non nul. Cherchez une ligne du dessous qui contient ce terme.",
     ligne: sysTeX(E.apres, {vars, piv: [[E.i, E.col]]}),
@@ -1930,13 +1930,13 @@ function combinateur(zone, {Lj, Li, j = 1, i = 0, col = 0, vars = VARS.slice(0, 
     $("[data-k=a] b", zone).textContent = fr(a); $("[data-k=b] b", zone).textContent = fr(b);
     const mes = $(".combi-mes", zone);
     if (a === 0) { $(".combi-pose", zone).innerHTML = ""; mes.className = "mesure combi-mes retour non";
-      mes.innerHTML = avecMaths(`<strong>Interdit</strong> : multiplier $L_${j + 1}$ par 0 efface cette équation. Le coefficient de la ligne remplacée doit être non nul.`); return; }
+      mes.innerHTML = avecMaths(`<strong>Interdit</strong> : si on multiplie $L_${j + 1}$ par 0, on perd cette équation. Le coefficient de la ligne remplacée doit être non nul.`); return; }
     const op = b ? opTeX(j, i, a, b) : `${nomL(j)}\\leftarrow ${multL(a, j)}`;
     $(".combi-pose", zone).innerHTML = tex(`\\begin{gathered} ${op} \\\\[4pt] ${poseTeX(Lj, Li, a, b, j, i, vars, col)} \\end{gathered}`, true);
     const r = a * Lj[col] + b * Li[col], v = vars[col];
     mes.className = "mesure combi-mes retour " + (r === 0 ? "ok" : "bof");
     mes.innerHTML = avecMaths(r === 0 ? `<strong>Le terme en $${v}$ a disparu</strong> : $${a}\\times${nt(Lj[col], true)}${b < 0 ? "-" : "+"}${Math.abs(b)}\\times${nt(Li[col], true)}=0$.`
-      : `Il reste $${monome(r, v)}$. Cherchez des multiplicateurs qui donnent le <strong>même coefficient</strong> devant $${v}$, de signes opposés.`);
+      : `Il reste $${monome(r, v)}$. Cherchez deux multiplicateurs pour obtenir devant $${v}$ des coefficients <strong>opposés</strong> (par exemple 6 et −6).`);
     zone.dispatchEvent(new CustomEvent("combi", {detail: {a, b, r}}));
   };
   $$(".reg", zone).forEach(reg => {
@@ -1963,45 +1963,45 @@ exerciceGuide($("#exo"), {tirer: tirerExo, cle: PAGE, suite: "l'exercice 3 de la
 const sol2 = s => `(x,y)=(${nt(s[0])},${nt(s[1])})`;
 const QCM = [
   () => { const a = alea(3, 12), b = alea(1, a - 1);
-    return { enonce: `On sait que $x+y=${a}$ et $x-y=${b}$. Laquelle de ces égalités est vraie&nbsp;?`,
-      choix: [{t: `$(x+y)-(x-y)=${a}-${b}$`, ok: true}, {t: `$(x+y)-(x-y)=${a}+${b}$`, r: "Ce qu'on fait à gauche (soustraire la 2e équation), on le fait à droite : on soustrait aussi le second membre."},
-        {t: `$(x+y)+(x-y)=${a}$`, r: `En ajoutant les deux équations, on ajoute aussi les seconds membres : $${a}+${b}$.`}],
-      corr: `<p>Deux égalités vraies se soustraient membre à membre : $(x+y)-(x-y)=${a}-${b}$, soit $2y=${a - b}$.</p>` }; },
+    return { enonce: `On sait que $x+y=${a}$ et $x-y=${b}$. Quelle égalité est vraie&nbsp;?`,
+      choix: [{t: `$(x+y)-(x-y)=${a}-${b}$`, ok: true}, {t: `$(x+y)-(x-y)=${a}+${b}$`, r: "À gauche, on soustrait la 2e équation. Il faut faire pareil à droite : on soustrait aussi le second membre."},
+        {t: `$(x+y)+(x-y)=${a}$`, r: `Quand on ajoute deux équations, on ajoute aussi les seconds membres : $${a}+${b}$.`}],
+      corr: `<p>On peut soustraire deux égalités vraies, à gauche et à droite du signe égal : $(x+y)-(x-y)=${a}-${b}$, soit $2y=${a - b}$.</p>` }; },
   () => { let T; do T = tirerCarre(2, {pivotUn: true}); while (T.S[0][0] !== 1);
     const {a, b, c} = T.G.etapes[0];
     return { enonce: `Dans $${sysTeX(T.S, {vars: XY})}$, quelle opération élimine $x$ de $L_2$&nbsp;?`,
-      choix: [{t: `$${opTeX(1, 0, a, b)}$`, ok: true}, {t: `$${opTeX(1, 0, a, -b)}$`, r: "Les termes en $x$ s'ajouteraient au lieu de s'annuler."}, {t: `$L_2\\leftarrow ${multL(Math.abs(c) === 1 ? 3 : Math.abs(c), 0)}$`, r: "Interdit : $L_2$ doit figurer dans la formule."}],
+      choix: [{t: `$${opTeX(1, 0, a, b)}$`, ok: true}, {t: `$${opTeX(1, 0, a, -b)}$`, r: "Avec ce signe, les $x$ s'ajoutent au lieu de disparaître."}, {t: `$L_2\\leftarrow ${multL(Math.abs(c) === 1 ? 3 : Math.abs(c), 0)}$`, r: "C'est interdit : $L_2$ doit être dans la formule."}],
       corr: `<p>Pivot 1, coefficient à annuler $${nt(c)}$ : $${opTeX(1, 0, a, b)}$.</p>`, controle: () => a * c + b === 0 ? [] : ["faux"] }; },
   () => { const [p, c] = choisir([[2, 3], [3, 2], [2, 5], [3, 4], [4, 3], [5, 2], [3, 5], [2, 7]]);
-    return { enonce: `Le coefficient de $x$ vaut $${p}$ dans $L_1$ et $${c}$ dans $L_2$. Quelle opération élimine $x$ de $L_2$&nbsp;?`,
-      choix: [{t: `$L_2\\leftarrow ${p}L_2-${c}L_1$`, ok: true}, {t: `$L_2\\leftarrow L_2-${c}L_1$`, r: `$${c}-${c}\\times${p}\\neq0$ : le pivot n'est pas 1.`}, {t: `$L_2\\leftarrow ${c}L_2-${p}L_1$`, r: "Multiplicateurs inversés."}, {t: `$L_2\\leftarrow ${p}L_2+${c}L_1$`, r: "Les termes s'ajoutent."}],
-      corr: `<p>On vise $${p * c}x$ dans les deux lignes : $${p}\\times${c}-${c}\\times${p}=0$.</p>`, controle: () => [] }; },
+    return { enonce: `Le coefficient de $x$ est $${p}$ dans $L_1$ et $${c}$ dans $L_2$. Quelle opération élimine $x$ de $L_2$&nbsp;?`,
+      choix: [{t: `$L_2\\leftarrow ${p}L_2-${c}L_1$`, ok: true}, {t: `$L_2\\leftarrow L_2-${c}L_1$`, r: `$${c}-${c}\\times${p}\\neq0$ : le pivot n'est pas 1.`}, {t: `$L_2\\leftarrow ${c}L_2-${p}L_1$`, r: "Vous avez inversé les deux nombres qui multiplient les lignes."}, {t: `$L_2\\leftarrow ${p}L_2+${c}L_1$`, r: "Avec un plus, les $x$ s'ajoutent au lieu de disparaître."}],
+      corr: `<p>On veut obtenir $${p * c}x$ dans les deux lignes : $${p}\\times${c}-${c}\\times${p}=0$.</p>`, controle: () => [] }; },
   () => { let T, E; do { T = tirerCarre(2); E = T.G.etapes[0]; } while (!E.avant[0][1] || !E.avant[0][2]);
     const {a, b} = E, N = E.apres[1], A = E.avant[1];
     const oubli = [0, N[1], A[2]], signe = [0, a * A[1] - b * E.avant[0][1], N[2]];
     const l = L => `$${eqTeX(L, XY)}$`;
-    return { enonce: `On effectue $${opTeX(1, 0, a, b)}$ sur $${sysTeX(T.S, {vars: XY})}$. La nouvelle ligne 2 est&nbsp;:`,
-      choix: [{t: l(N), ok: true}, {t: l(oubli), r: "Le second membre aussi doit être transformé."}, {t: l(signe), r: "Erreur de signe sur le terme en $y$."}],
+    return { enonce: `On fait l'opération $${opTeX(1, 0, a, b)}$ sur $${sysTeX(T.S, {vars: XY})}$. Quelle est la nouvelle ligne 2&nbsp;?`,
+      choix: [{t: l(N), ok: true}, {t: l(oubli), r: "Il faut aussi transformer le second membre."}, {t: l(signe), r: "Il y a une erreur de signe devant $y$."}],
       corr: `$$${poseTeX(A, E.avant[0], a, b, 1, 0, XY, 0)}$$`, controle: () => [] }; },
-  () => ({ enonce: "Laquelle de ces opérations est <strong>interdite</strong>&nbsp;?",
-      choix: [{t: "$L_2\\leftarrow 4L_1$", ok: true}, {t: "$L_2\\leftarrow L_2-4L_1$", r: "Permise : $L_2$ y figure avec le coefficient 1."}, {t: "$L_2\\leftarrow 3L_2-L_1$", r: "Permise : coefficient 3, non nul."}, {t: "$L_1\\leftrightarrow L_2$", r: "Permise."}],
-      corr: "<p>$L_2\\leftarrow 4L_1$ efface $L_2$ : le système change de solutions. La ligne remplacée doit figurer avec un coefficient non nul.</p>" }),
+  () => ({ enonce: "Quelle opération est <strong>interdite</strong>&nbsp;?",
+      choix: [{t: "$L_2\\leftarrow 4L_1$", ok: true}, {t: "$L_2\\leftarrow L_2-4L_1$", r: "Elle est permise : $L_2$ est dans la formule, avec le coefficient 1."}, {t: "$L_2\\leftarrow 3L_2-L_1$", r: "Elle est permise : $L_2$ est dans la formule, avec le coefficient 3."}, {t: "$L_1\\leftrightarrow L_2$", r: "Elle est permise : on peut toujours échanger deux lignes."}],
+      corr: "<p>$L_2\\leftarrow 4L_1$ efface l'équation $L_2$, donc les solutions du système changent. La ligne qu'on remplace doit être dans la formule, avec un coefficient non nul.</p>" }),
   () => { const T = tirerCarre(2), s = T.sol, ok = L => T.S.every(Li => egaux(evalLigne(Li, L), Li[2]));
     const f = [[s[1], s[0]], [-s[0], s[1]], [s[0], -s[1]], [s[0] + 1, s[1]], [s[0], s[1] + 1]].filter(L => !ok(L)).filter((L, k, A) => A.findIndex(M => M.join() === L.join()) === k).slice(0, 3);
     return { enonce: `Résolvez $${sysTeX(T.S, {vars: XY})}$.`,
-      choix: [{t: `$${sol2(s)}$`, ok: true}, ...f.map(L => ({t: `$${sol2(L)}$`, r: "Remplacez dans le système : une équation n'est pas vérifiée."}))],
+      choix: [{t: `$${sol2(s)}$`, ok: true}, ...f.map(L => ({t: `$${sol2(L)}$`, r: "Remplacez $x$ et $y$ dans le système : une des équations n'est pas vérifiée."}))],
       corr: `<p>$${opTeX(1, 0, T.G.etapes[0].a, T.G.etapes[0].b)}$ donne $${eqTeX(T.G.final[1], XY)}$, d'où $y=${nt(s[1])}$, puis $x=${nt(s[0])}$.</p>`,
       controle: () => ok(s) && f.length >= 2 ? [] : ["faux"] }; },
   () => { const c = choisir([2, 3, 4, 5, -2, -3, -4, -5]), y = nonNul(-6, 6), d = c * y, b = nonNul(-4, 4), x = alea(-5, 8), e = x + b * y;
     return { enonce: `Après élimination, on obtient $${sysTeX([[1, b, e], [0, c, d]], {vars: XY})}$. Que vaut $x$&nbsp;?`,
-      choix: [{t: `$x=${nt(x)}$`, ok: true}, {t: `$x=${nt(e + b * y)}$`, r: `On remplace $y$ par $${nt(y)}$ puis on <strong>retranche</strong> $${nt(b * y)}$ des deux côtés.`}, {t: `$x=${nt(e - b * (d - c))}$`, r: `$y=\\frac{${d}}{${c}}=${nt(y)}$ : le $${c}$ multiplie $y$, on divise.`}],
+      choix: [{t: `$x=${nt(x)}$`, ok: true}, {t: `$x=${nt(e + b * y)}$`, r: `On remplace $y$ par $${nt(y)}$ puis on <strong>soustrait</strong> $${nt(b * y)}$ des deux côtés.`}, {t: `$x=${nt(e - b * (d - c))}$`, r: `$y=\\frac{${d}}{${c}}=${nt(y)}$ : le $${c}$ multiplie $y$, on divise.`}],
       corr: `<p>$y=\\frac{${d}}{${c}}=${nt(y)}$, puis $x${sg(b * y)}=${nt(e)}$, donc $x=${nt(x)}$.</p>`,
       controle: () => x + b * y === e && c * y === d ? [] : ["faux"] }; },
   () => { const s = alea(3, 8), bo = alea(1, 4), n1 = alea(2, 4), m1 = alea(1, 3), n2 = alea(1, 3), m2 = alea(1, 3);
     const S = [[n1, m1, n1 * s + m1 * bo], [n2, m2, n2 * s + m2 * bo]];
     if (n1 * m2 === n2 * m1 || (n1 === n2 && m1 === m2)) return QCM[7]();
-    return { enonce: `${n1} sandwichs et ${m1} boisson${m1 > 1 ? "s" : ""} coûtent ${S[0][2]}&nbsp;€&nbsp;; ${n2} sandwich${n2 > 1 ? "s" : ""} et ${m2} boisson${m2 > 1 ? "s" : ""} coûtent ${S[1][2]}&nbsp;€. Prix d'un sandwich&nbsp;?`,
-      choix: [{t: `${s}&nbsp;€`, ok: true}, {t: `${bo}&nbsp;€`, r: "C'est le prix d'une boisson."}, {t: `${s + 1}&nbsp;€`, r: "Vérifiez dans la première commande."}],
+    return { enonce: `${n1} sandwichs et ${m1} boisson${m1 > 1 ? "s" : ""} coûtent ${S[0][2]}&nbsp;€&nbsp;; ${n2} sandwich${n2 > 1 ? "s" : ""} et ${m2} boisson${m2 > 1 ? "s" : ""} coûtent ${S[1][2]}&nbsp;€. Combien coûte un sandwich&nbsp;?`,
+      choix: [{t: `${s}&nbsp;€`, ok: true}, {t: `${bo}&nbsp;€`, r: "C'est le prix d'une boisson."}, {t: `${s + 1}&nbsp;€`, r: "Vérifiez avec la première commande : le total n'est pas le bon."}],
       corr: `<p>$${sysTeX(S, {vars: XY})}$ ; en éliminant une inconnue, on trouve $x=${s}$ et $y=${bo}$. Vérification : $${n1}\\times${s}+${m1}\\times${bo}=${S[0][2]}$.</p>`,
       controle: () => S.every(L => L[0] * s + L[1] * bo === L[2]) && s !== bo && !S.every(L => L[0] * (s + 1) + L[1] * bo === L[2]) ? [] : ["faux"] }; },
 ];

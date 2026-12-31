@@ -374,21 +374,21 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 10 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Exponentielle, logarithme et puissances</h1>
-  <p class="chapeau">Quand l'inconnue est dans un <strong>exposant</strong>, aucune des fonctions vues jusqu'ici ne peut la libérer. Le <strong>logarithme</strong> le fait&nbsp;: il «&nbsp;fait descendre&nbsp;» l'exposant, car il défait l'exponentielle.</p>
+  <p class="chapeau">Quand l'inconnue est dans un <strong>exposant</strong>, les fonctions des pages précédentes ne suffisent pas pour la trouver. Il faut utiliser le <strong>logarithme</strong>&nbsp;: il «&nbsp;fait descendre&nbsp;» l'exposant, car il défait l'exponentielle.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="12">
   <div class="num">1 · La situation</div>
   <h2>En combien d'années un placement double-t-il&nbsp;?</h2>
-  <p>Un capital placé à 5&nbsp;% par an est multiplié par <span class="m">1{,}05</span> chaque année. Après <span class="inc">n</span> années, il est multiplié par <span class="m">1{,}05^{\inc{n}}</span>. On veut qu'il ait doublé&nbsp;:</p>
+  <p>On place une somme d'argent (un capital) à 5&nbsp;% par an. Chaque année, ce capital est multiplié par <span class="m">1{,}05</span>. Après <span class="inc">n</span> années, il est multiplié par <span class="m">1{,}05^{\inc{n}}</span>. On veut qu'il soit au moins multiplié par 2&nbsp;:</p>
   <div class="md">1{,}05^{\inc{n}}\geq2</div>
   <div class="qcm">
-    <p class="question">Quelle fonction appliquer aux deux membres pour libérer <span class="inc">n</span>&nbsp;?</p>
+    <p class="question">Quelle fonction appliquer aux deux membres pour sortir <span class="inc">n</span> de l'exposant&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="La racine défait un carré, pas une puissance d'exposant inconnu : $n$ resterait coincé en exposant."><span class="m">\fct{\sqrt z}</span></button>
-      <button type="button" data-v="non" data-r="Diviser par $1{,}05$ donnerait $1{,}05^{n-1}\geq\dfrac{2}{1{,}05}$ : $n$ est toujours en exposant."><span class="m">\fct{z/1{,}05}</span></button>
-      <button type="button" data-v="ok" data-r="Oui : $\ln(1{,}05^n)=n\ln(1{,}05)$, l'exposant descend. Et $\ln$ est croissante : le sens est conservé. On trouvera $n\geq14{,}2$, soit 15 ans."><span class="m">\fct{\ln z}</span></button>
+      <button type="button" data-v="non" data-r="La racine défait un carré. Mais ici, l'exposant est l'inconnue $n$ : elle resterait dans l'exposant."><span class="m">\fct{\sqrt z}</span></button>
+      <button type="button" data-v="non" data-r="Diviser par $1{,}05$ donnerait $1{,}05^{n-1}\geq\dfrac{2}{1{,}05}$ : $n$ est toujours dans l'exposant."><span class="m">\fct{z/1{,}05}</span></button>
+      <button type="button" data-v="ok" data-r="Oui : $\ln(1{,}05^n)=n\ln(1{,}05)$, l'exposant descend. Et $\ln$ est croissante, donc le sens est conservé. On va trouver $n\geq14{,}2$ : il faut 15 ans."><span class="m">\fct{\ln z}</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -397,8 +397,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="12 et 15">
   <div class="num">2 · L'idée</div>
-  <h2>Exponentielle et logarithme se défont l'une l'autre</h2>
-  <p>La courbe de <span class="m">\ln</span> est le reflet de celle de <span class="m">e^x</span> dans le miroir <span class="m">y=x</span>&nbsp;: échanger <span class="m">x</span> et <span class="m">y</span>, c'est passer à la réciproque. Déplacez le point.</p>
+  <h2>L'exponentielle et le logarithme sont deux fonctions réciproques</h2>
+  <p>Le logarithme défait l'exponentielle, et l'exponentielle défait le logarithme. La courbe de <span class="m">\ln</span> et la courbe de <span class="m">e^x</span> sont symétriques par rapport à la droite <span class="m">y=x</span>, comme dans un miroir. Quand on échange <span class="m">x</span> et <span class="m">y</span>, on passe d'une courbe à l'autre. Déplacez le point.</p>
   <div class="scene">
     <svg class="graphe" id="m-svg" role="img" aria-label="Courbes de l'exponentielle et du logarithme, symétriques par rapport à la droite y = x"></svg>
     <div class="curseur"><label for="r-a"><span class="m">a</span>&nbsp;=</label><input id="r-a" type="range" min="-2" max="1.6" step="0.05" value="1"><b id="v-a">1</b></div>
@@ -409,20 +409,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="md">\begin{gathered} \ln(e^x)=x, \qquad e^{\ln y}=y, \\ \ln y=x\iff y=e^x. \end{gathered}</div>
     <p><strong>Règles du logarithme</strong> (pour <span class="m">a,b>0</span>)&nbsp;:</p>
     <div class="md">\begin{aligned} \ln(ab)&=\ln a+\ln b \\ \ln\Big(\frac ab\Big)&=\ln a-\ln b \\ \ln(a^n)&=\op{n}\ln a \\ \ln 1&=0 \end{aligned}</div>
-    <p>La règle <span class="m">\ln(a^n)=n\ln a</span> «&nbsp;descend l'exposant&nbsp;». <span class="m">e^x</span> et <span class="m">\ln</span> sont <strong>strictement croissantes</strong>&nbsp;: elles conservent le sens des inégalités. Attention&nbsp;: <span class="m">\ln</span> n'existe que pour des nombres <strong>strictement positifs</strong>.</p>
+    <p>Avec la règle <span class="m">\ln(a^n)=n\ln a</span>, l'exposant «&nbsp;descend&nbsp;» devant le logarithme. <span class="m">e^x</span> et <span class="m">\ln</span> sont <strong>strictement croissantes</strong>&nbsp;: elles conservent le sens des inégalités. Attention&nbsp;: on peut calculer <span class="m">\ln</span> seulement pour des nombres <strong>strictement positifs</strong>.</p>
   </div>
 </section>
 
 <!-- =============== 3. MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="11 (e et f), 12 et 15">
   <div class="num">3 · La méthode</div>
-  <h2>Libérer une inconnue en exposant</h2>
+  <h2>Trouver une inconnue qui est dans un exposant</h2>
   <div class="encadre">
     <ol>
       <li>Isoler la puissance (ou l'exponentielle) d'un côté.</li>
       <li>Appliquer <span class="m">\ln</span> aux deux membres (ils doivent être <strong>strictement positifs</strong>)&nbsp;: l'exposant descend.</li>
-      <li>Diviser par le logarithme qui reste. <strong>Attention à son signe</strong>&nbsp;: <span class="m">\ln q&lt;0</span> si <span class="m">0&lt;q&lt;1</span>, et alors le sens d'une inégalité s'inverse.</li>
-      <li>À l'inverse, pour défaire un <span class="m">\ln</span>, on applique <span class="m">z\mapsto e^z</span>.</li>
+      <li>Diviser par le logarithme qui reste. <strong>Attention à son signe</strong>&nbsp;: si <span class="m">0&lt;q&lt;1</span>, alors <span class="m">\ln q&lt;0</span>. Dans ce cas, le sens d'une inégalité s'inverse.</li>
+      <li>Si l'inconnue est dans un <span class="m">\ln</span>, on défait le logarithme&nbsp;: on applique <span class="m">z\mapsto e^z</span>.</li>
     </ol>
   </div>
 
@@ -430,26 +430,26 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="scene etapes">
     <div class="etape">
       <div class="md">\begin{aligned} & 1{,}05^n\geq2 \\ \iff{}& \ln(1{,}05^n)\geq\ln2 \\ \iff{}& n\ln(1{,}05)\geq\ln2 \end{aligned}</div>
-      <p>On applique <span class="m">\fct{\ln z}</span>, croissante&nbsp;: le sens est conservé. Puis <span class="m">\ln(a^n)=n\ln a</span> fait descendre l'exposant.</p>
+      <p>On applique <span class="m">\fct{\ln z}</span>. Cette fonction est croissante, donc le sens est conservé. Ensuite, la règle <span class="m">\ln(a^n)=n\ln a</span> fait descendre l'exposant.</p>
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">On divise par <span class="m">\ln(1{,}05)\approx0{,}0488</span>. Le sens&nbsp;?</p>
+        <p class="question">On divise par <span class="m">\ln(1{,}05)\approx0{,}0488</span>. Que devient le sens&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="ok" data-r="Oui : $1{,}05>1$, donc $\ln(1{,}05)>0$ : le sens est conservé."><span>conservé&nbsp;: <span class="m">n\geq\dfrac{\ln2}{\ln1{,}05}</span></span></button>
-          <button type="button" data-v="non" data-r="$\ln(1{,}05)$ est positif (car $1{,}05>1$) : diviser par un positif conserve le sens."><span>inversé&nbsp;: <span class="m">n\leq\dfrac{\ln2}{\ln1{,}05}</span></span></button>
+          <button type="button" data-v="non" data-r="$\ln(1{,}05)$ est positif (car $1{,}05>1$) : diviser par un nombre positif conserve le sens."><span>inversé&nbsp;: <span class="m">n\leq\dfrac{\ln2}{\ln1{,}05}</span></span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">n\geq\dfrac{\ln2}{\ln1{,}05}\approx14{,}21</div>
-      <p><span class="inc">n</span> est un nombre entier d'années&nbsp;: il faut <strong>15 ans</strong>. Contrôle&nbsp;: <span class="m">1{,}05^{14}\approx1{,}980&lt;2</span> et <span class="m">1{,}05^{15}\approx2{,}079\geq2</span> <span class="m">\okc{\checkmark}</span>.</p>
+      <p><span class="inc">n</span> est un nombre entier d'années, donc il faut <strong>15 ans</strong>. Contrôle&nbsp;: <span class="m">1{,}05^{14}\approx1{,}980&lt;2</span> et <span class="m">1{,}05^{15}\approx2{,}079\geq2</span> <span class="m">\okc{\checkmark}</span>.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
 
-  <h3>Exemple 2 · Une machine qui se déprécie (à vous)</h3>
+  <h3>Exemple 2 · Une machine qui perd de la valeur (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
       <p>Une machine perd 10&nbsp;% de sa valeur chaque année&nbsp;: sa valeur est multipliée par <span class="m">0{,}9</span>. Après combien d'années vaut-elle moins de la moitié de son prix d'achat&nbsp;?</p>
@@ -457,8 +457,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <div class="qcm">
         <p class="question">On divise par <span class="m">\ln(0{,}9)\approx-0{,}105</span>. Que devient l'inégalité&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="$\ln(0{,}9)$ est <strong>négatif</strong> (car $0{,}9<1$) : diviser par un négatif inverse le sens."><span class="m">n\leq\dfrac{\ln0{,}5}{\ln0{,}9}</span></button>
-          <button type="button" data-v="ok" data-r="Oui : $\ln(0{,}9)<0$, le sens s'inverse."><span class="m">n\geq\dfrac{\ln0{,}5}{\ln0{,}9}</span></button>
+          <button type="button" data-v="non" data-r="$\ln(0{,}9)$ est <strong>négatif</strong> (car $0{,}9<1$) : diviser par un nombre négatif inverse le sens."><span class="m">n\leq\dfrac{\ln0{,}5}{\ln0{,}9}</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $\ln(0{,}9)<0$, donc le sens s'inverse."><span class="m">n\geq\dfrac{\ln0{,}5}{\ln0{,}9}</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -467,8 +467,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <div class="md">n\geq\dfrac{\ln0{,}5}{\ln0{,}9}\approx6{,}58</div>
       <div class="saisie" data-reponse="7" data-ok="Exact : il faut 7 ans. Contrôle : $0{,}9^6\approx0{,}531>0{,}5$ et $0{,}9^7\approx0{,}478\leq0{,}5$."
            data-non="Pas tout à fait : $n$ est un nombre entier d'années, au moins égal à $6{,}58$."
-           data-aide="Le plus petit entier supérieur ou égal à $6{,}58$.">
-        <p class="question">Combien d'années entières faut-il au minimum&nbsp;?</p>
+           data-aide="Cherchez le premier nombre entier plus grand que $6{,}58$.">
+        <p class="question">Combien d'années faut-il au minimum (nombre entier)&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Nombre d'années</label><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -478,9 +478,9 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div data-rappel-equation>
     <p>Le <span class="m">\ln</span> s'applique à <strong>tout</strong> le membre. Il faut donc d'abord isoler l'exponentielle&nbsp;:</p>
     <div class="md">\begin{aligned} & 3e^x+2=14 \\ \iff{}& 3e^x=12 \quad (\fct{z-2}) \\ \iff{}& e^x=4 \quad (\fct{z/3}) \\ \iff{}& x=\ln4 \quad (\fct{\ln z}) \end{aligned}</div>
-    <p>Erreur classique&nbsp;: écrire <span class="m">\ln(3e^x+2)=\ln3+x+\ln2</span>. Le logarithme ne se découpe pas sur une somme.</p>
+    <p>Une erreur fréquente est d'écrire <span class="m">\ln(3e^x+2)=\ln3+x+\ln2</span>. C'est faux&nbsp;: on ne peut pas couper le logarithme d'une somme en plusieurs morceaux.</p>
   </div>
-  <p>Le tableau de la notion 8, complété&nbsp;:</p>
+  <p>Voici le tableau de la notion 8, avec l'exponentielle et le logarithme en plus&nbsp;:</p>
   <div data-reciproques="ajout,produit,exp,ln,expa,puiss"></div>
 </section>
 
@@ -488,22 +488,22 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="application" data-exercices="27">
   <div class="num">4 · Application</div>
   <h2>Budget publicitaire et rendements décroissants</h2>
-  <p>Une enseigne estime que <span class="m">x</span> euros de publicité lui apportent <span class="m">N(x)=150\ln\big(1+\frac{x}{2\,000}\big)</span> nouveaux clients. Déplacez le budget&nbsp;: chaque tranche de 2&nbsp;000&nbsp;€ rapporte <strong>moins</strong> que la précédente.</p>
+  <p>Un magasin fait de la publicité. Avec un budget de <span class="m">x</span> euros, il pense gagner <span class="m">N(x)=150\ln\big(1+\frac{x}{2\,000}\big)</span> nouveaux clients. Déplacez le budget. Chaque fois qu'on ajoute 2&nbsp;000&nbsp;€, on gagne <strong>moins</strong> de clients que la fois d'avant&nbsp;: on parle de rendements décroissants.</p>
   <div class="scene">
     <svg class="graphe" id="p-svg" role="img" aria-label="Courbe du nombre de clients en fonction du budget"></svg>
     <div class="curseur"><label for="r-p">Budget&nbsp;:</label><input id="r-p" type="range" min="0" max="18000" step="500" value="4000"><b id="v-p"></b></div>
     <p class="mesure" id="m-p" aria-live="polite"></p>
   </div>
-  <h3>Quel budget pour au moins 240 nouveaux clients&nbsp;? (guidé)</h3>
+  <h3>Quel budget faut-il pour gagner au moins 240 nouveaux clients&nbsp;? (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
       <div class="md">\begin{aligned} & 150\ln\Big(1+\frac{x}{2\,000}\Big)\geq240 \\ \iff{}& \ln\Big(1+\frac{x}{2\,000}\Big)\geq1{,}6 \end{aligned}</div>
-      <p>On a appliqué <span class="m">\fct{z/150}</span>, croissante.</p>
+      <p>On a appliqué <span class="m">\fct{z/150}</span>, qui est croissante.</p>
       <div class="qcm">
         <p class="question">Comment défaire le <span class="m">\ln</span>&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : $e^z$ défait $\ln$, et elle est croissante : le sens est conservé."><span><span class="m">\fct{e^z}</span>, sens conservé</span></button>
-          <button type="button" data-v="non" data-r="$\ln$ ne se défait pas avec $\ln$ : c'est son contraire, l'exponentielle, qui le défait."><span><span class="m">\fct{\ln z}</span></span></button>
+          <button type="button" data-v="ok" data-r="Oui : $e^z$ défait $\ln$. L'exponentielle est croissante, donc le sens est conservé."><span><span class="m">\fct{e^z}</span>, sens conservé</span></button>
+          <button type="button" data-v="non" data-r="On ne défait pas $\ln$ avec $\ln$. On utilise sa réciproque, l'exponentielle."><span><span class="m">\fct{\ln z}</span></span></button>
           <button type="button" data-v="non" data-r="L'exponentielle est croissante : le sens est conservé."><span><span class="m">\fct{e^z}</span>, sens inversé</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -511,7 +511,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="md">\begin{aligned} &\iff 1+\frac{x}{2\,000}\geq e^{1{,}6} && (\fct{e^z}) \\ &\iff x\geq2\,000\,(e^{1{,}6}-1)\approx7\,906 && (\fct{2\,000(z-1)}) \end{aligned}</div>
-      <p>Il faut un budget d'au moins 7&nbsp;907&nbsp;€ environ. Contrôle&nbsp;: <span class="m">N(7\,907)\approx240{,}0</span> <span class="m">\okc{\checkmark}</span>.</p>
+      <p>Il faut un budget d'environ 7&nbsp;907&nbsp;€ au minimum. Contrôle&nbsp;: <span class="m">N(7\,907)\approx240{,}0</span> <span class="m">\okc{\checkmark}</span>.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -527,21 +527,21 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <div class="titre">Copie A · Simplifier <span class="m">\ln4+\ln(x+1)</span> (avec <span class="m">x&gt;-1</span>)</div>
       <button type="button" class="ligne" data-r="Juste : $\ln a+\ln b=\ln(ab)$."><span class="m">=\ln\big(4(x+1)\big)</span></button>
       <button type="button" class="ligne" data-r="Juste."><span class="m">=\ln(4x+4)</span></button>
-      <button type="button" class="ligne" data-faux="Le logarithme ne se découpe pas sur une somme : $\ln(4x+4)\neq\ln(4x)+\ln4$. Test avec $x=1$ : $\ln8\approx2{,}08$ mais $2\ln4\approx2{,}77$."><span class="m">=\ln(4x)+\ln4</span></button>
+      <button type="button" class="ligne" data-faux="On ne peut pas couper le logarithme d&#x27;une somme en deux : $\ln(4x+4)\neq\ln(4x)+\ln4$. Test avec $x=1$ : $\ln8\approx2{,}08$ mais $2\ln4\approx2{,}77$."><span class="m">=\ln(4x)+\ln4</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Résoudre <span class="m">e^{2x}=5</span></div>
       <button type="button" class="ligne" data-r="Juste : $\ln$ défait l&#x27;exponentielle."><span class="m">\iff 2x=\ln5 \quad (\fct{\ln z})</span></button>
       <button type="button" class="ligne" data-faux="On divise le &lt;em&gt;nombre&lt;/em&gt; $\ln5$ par 2 : $x=\dfrac{\ln5}{2}\approx0{,}80$, ce qui n&#x27;est pas $\ln\big(\dfrac52\big)\approx0{,}92$."><span class="m">\iff x=\ln\Big(\dfrac52\Big)</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">\approx0{,}92</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\approx0{,}92</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie C · Résoudre <span class="m">0{,}8^n\leq0{,}3</span></div>
-      <button type="button" class="ligne" data-faux="$\ln$ est croissante : à cette étape, le sens est &lt;em&gt;conservé&lt;/em&gt; ($\leq$). Il ne s&#x27;inverse qu&#x27;à l&#x27;étape suivante, en divisant par $\ln0{,}8&lt;0$ : $n\geq\dfrac{\ln0{,}3}{\ln0{,}8}\approx5{,}4$."><span class="m">\iff n\ln0{,}8\geq\ln0{,}3</span></button>
-      <button type="button" class="ligne" data-r="Juste à partir de la ligne précédente (on divise par un négatif). L&#x27;erreur est avant."><span class="m">\iff n\leq\dfrac{\ln0{,}3}{\ln0{,}8}</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">\approx5{,}4 :</span> au plus 5 ans</button>
+      <button type="button" class="ligne" data-faux="$\ln$ est croissante : à cette étape, le sens est &lt;em&gt;conservé&lt;/em&gt; ($\leq$). Il s&#x27;inverse seulement à l&#x27;étape suivante, quand on divise par $\ln0{,}8&lt;0$ : $n\geq\dfrac{\ln0{,}3}{\ln0{,}8}\approx5{,}4$."><span class="m">\iff n\ln0{,}8\geq\ln0{,}3</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste (on divise par un nombre négatif, donc le sens s&#x27;inverse), mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\iff n\leq\dfrac{\ln0{,}3}{\ln0{,}8}</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\approx5{,}4 :</span> au plus 5 ans</button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -551,7 +551,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="12 et 15">
   <div class="num">6 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Équations et inéquations avec exponentielle, logarithme et puissances. Les solutions sont données en valeur exacte.</p>
+  <p>Vous devez résoudre des équations et des inéquations avec des exponentielles, des logarithmes et des puissances. Les solutions sont données en valeur exacte (sans arrondir).</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -562,10 +562,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="memo">
     <ol>
       <li><span class="m">\ln</span> défait <span class="m">e^x</span>, <span class="m">e^x</span> défait <span class="m">\ln</span>. Les deux sont strictement croissantes.</li>
-      <li><span class="m">\ln(a^n)=n\ln a</span>&nbsp;: c'est ce qui libère une inconnue en exposant.</li>
+      <li><span class="m">\ln(a^n)=n\ln a</span>&nbsp;: cette règle sert à trouver une inconnue qui est dans un exposant.</li>
       <li><span class="m">a^x=b \iff x=\dfrac{\ln b}{\ln a}</span> (pour <span class="m">a,b>0</span>, <span class="m">a\neq1</span>).</li>
-      <li>Diviser par <span class="m">\ln q</span> avec <span class="m">0&lt;q&lt;1</span>&nbsp;: c'est un nombre négatif, le sens s'inverse.</li>
-      <li><span class="m">\ln</span> ne s'applique qu'à des nombres strictement positifs, et <span class="m">\ln(a+b)\neq\ln a+\ln b</span>.</li>
+      <li>Si <span class="m">0&lt;q&lt;1</span>, <span class="m">\ln q</span> est un nombre négatif. Quand on divise par ce nombre, le sens s'inverse.</li>
+      <li>On applique <span class="m">\ln</span> seulement à des nombres strictement positifs. Attention&nbsp;: <span class="m">\ln(a+b)\neq\ln a+\ln b</span>.</li>
     </ol>
   </div>
   <div class="suite">
@@ -707,7 +707,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -776,7 +776,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -861,7 +861,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1014,7 +1014,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1059,12 +1059,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1433,9 +1433,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1566,10 +1566,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1745,7 +1745,7 @@ const PAGE = "f1n10";
     R.point(a, ea, {couleur: "var(--op)"}); R.point(ea, a, {couleur: "var(--ok)"});
     R.texte(1.25, 4.6, "y = eˣ", {couleur: "var(--op)"}); R.texte(4.1, 1.9, "y = ln x", {couleur: "var(--ok)", ancre: "middle"}); R.texte(4.4, 4.9, "y = x", {couleur: "var(--doux)", ancre: "end"});
     $("#v-a").textContent = fr(a, 2);
-    mes.innerHTML = avecMaths(`$e^{${nt(a)}}\\approx${nt(Math.round(ea * 1000) / 1000)}$, donc $\\ln(${nt(Math.round(ea * 1000) / 1000)})\\approx${nt(a)}$ : le point $(${nt(a)}\\,;\\,${nt(Math.round(ea * 100) / 100)})$ de l'exponentielle devient $(${nt(Math.round(ea * 100) / 100)}\\,;\\,${nt(a)})$ sur le logarithme.`);
+    mes.innerHTML = avecMaths(`$e^{${nt(a)}}\\approx${nt(Math.round(ea * 1000) / 1000)}$, donc $\\ln(${nt(Math.round(ea * 1000) / 1000)})\\approx${nt(a)}$ : le point $(${nt(a)}\\,;\\,${nt(Math.round(ea * 100) / 100)})$ de la courbe de l'exponentielle devient le point $(${nt(Math.round(ea * 100) / 100)}\\,;\\,${nt(a)})$ sur la courbe du logarithme.`);
   }
   r.addEventListener("input", dessiner); addEventListener("resize", dessiner); dessiner();
 })();
@@ -1763,8 +1763,8 @@ const N = x => 150 * Math.log(1 + x / 2000);
     R.segment(x, y, x + 2000, y, {couleur: "var(--ok)", tirets: "none", epaisseur: 2}); R.segment(x + 2000, y, x + 2000, y + gain, {couleur: "var(--ok)", tirets: "none", epaisseur: 4});
     R.point(x, y);
     $("#v-p").textContent = fr(x, 0) + " €";
-    mes.innerHTML = `Avec ${fr(x, 0)}&nbsp;€, environ <strong>${fr(y, 0)} client${y >= 1.5 ? "s" : ""}</strong>. Les 2&nbsp;000&nbsp;€ suivants n'en apportent que <strong class="okc">${fr(gain, 1)}</strong>` +
-      (x === 0 ? " (les tout premiers euros sont les plus efficaces)." : ` (les 2&nbsp;000 premiers en apportaient ${fr(N(2000), 1)}).`);
+    mes.innerHTML = `Avec ${fr(x, 0)}&nbsp;€, on gagne environ <strong>${fr(y, 0)} client${y >= 1.5 ? "s" : ""}</strong>. Si on ajoute 2&nbsp;000&nbsp;€, on en gagne environ <strong class="okc">${fr(gain, 1)}</strong> de plus` +
+      (x === 0 ? " (ce sont les premiers euros qui rapportent le plus)." : `, alors que les 2&nbsp;000 premiers euros en font gagner ${fr(N(2000), 1)}.`);
   }
   r.addEventListener("input", dessiner); addEventListener("resize", dessiner); dessiner();
 })();
@@ -1777,16 +1777,16 @@ const MODELES = [
     const a = alea(2, 5), b = nonNul(-6, 6), c = choisir([2, 3, 5, 7, 10, 11]);
     return { consigne: "Résolvez", depart: `e^{${lin(a, b)}}=${c}`, sol: (Math.log(c) - b) / a, verifie: x => proches(Math.exp(a * x + b), c), cache: "x=\\inc{?}", etapes: [
       { question: "quelle fonction appliquer aux deux membres&nbsp;?", choix: "$\\fct{\\ln z}$", ok: "Oui : $\\ln$ défait l'exponentielle (les deux membres sont positifs).", indice: "Quelle fonction défait $e^z$ ?",
-        faux: [{choix: "$\\fct{e^z}$", v: "non", r: "On ajouterait une exponentielle au lieu de défaire celle qui est là."}, {choix: `$\\fct{z/${c}}$`, v: "non", r: "Diviser ne libère pas l'exposant."}],
+        faux: [{choix: "$\\fct{e^z}$", v: "non", r: "On ajouterait une exponentielle au lieu de défaire celle qui est là."}, {choix: `$\\fct{z/${c}}$`, v: "non", r: "Si on divise, l'inconnue reste dans l'exposant."}],
         ligne: `${lin(a, b)}=\\ln ${c}`, note: "\\fct{\\ln z}" },
       { question: "et maintenant&nbsp;?", choix: `$\\fct{z${mn(b)}}$`, ok: `Oui : on défait le $${sg(b)}$.`, indice: `Défaites le $${sg(b)}$.`,
-        faux: [{choix: `$\\fct{z/${a}}$`, v: "bof", r: "Possible, mais il faudrait diviser tout le membre : défaites d'abord l'addition."}], ligne: `${a}x=\\ln ${c}${mn(b)}`, note: `\\fct{z${mn(b)}}` },
+        faux: [{choix: `$\\fct{z/${a}}$`, v: "bof", r: "C'est possible, mais il faudrait diviser tout le membre. Il est plus simple de diviser à la fin."}], ligne: `${a}x=\\ln ${c}${mn(b)}`, note: `\\fct{z${mn(b)}}` },
       { question: "et enfin&nbsp;?", choix: `$\\fct{z/${a}}$`, ok: "Oui.", indice: `$x$ est multiplié par $${a}$.`,
         faux: [{choix: `$\\fct{z-${a}}$`, v: "non", r: `Le $${a}$ multiplie $x$ : on divise.`}], ligne: `x=\\dfrac{\\ln ${c}${mn(b)}}{${a}}`, note: `\\fct{z/${a}}` }],
       final: {question: "Dernière étape : quelle est la solution&nbsp;?", options: [
         {choix: `$x=\\dfrac{\\ln ${c}${mn(b)}}{${a}}$`, v: "ok", r: "Oui."},
-        {choix: `$x=\\dfrac{\\ln(${c}${mn(b)})}{${a}}$`, v: "non", r: `On retranche $${b}$ au nombre $\\ln ${c}$, pas à $${c}$ avant de prendre le logarithme.`},
-        {choix: `$x=\\ln\\Big(\\dfrac{${c}}{${a}}\\Big)${mn(b)}$`, v: "non", r: "L'ordre des opérations est inversé : on défait de l'extérieur vers l'intérieur."}]},
+        {choix: `$x=\\dfrac{\\ln(${c}${mn(b)})}{${a}}$`, v: "non", r: `On soustrait $${b}$ au nombre $\\ln ${c}$. Ici, on l'a soustrait à $${c}$, avant de prendre le logarithme.`},
+        {choix: `$x=\\ln\\Big(\\dfrac{${c}}{${a}}\\Big)${mn(b)}$`, v: "non", r: "Les opérations ne sont pas défaites dans le bon ordre : on commence toujours par la dernière opération."}]},
       resultat: `x=\\dfrac{\\ln ${c}${mn(b)}}{${a}}` };
   }},
   { nom: "ln(ax+b)=c", tirer() {
@@ -1797,7 +1797,7 @@ const MODELES = [
         faux: [{choix: "$\\fct{\\ln z}$", v: "non", r: "On ajouterait un logarithme : c'est l'exponentielle qui défait $\\ln$."}, {choix: `$\\fct{z/${nt(c, true)}}$`, v: "non", r: "Diviser ne fait pas disparaître le logarithme."}],
         ligne: `${lin(a, b)}=e^{${c}}`, note: "\\fct{e^z}" },
       { question: "et maintenant&nbsp;?", choix: `$\\fct{z${mn(b)}}$`, ok: "Oui.", indice: `Défaites le $${sg(b)}$.`,
-        faux: [{choix: `$\\fct{z${sg(b)}}$`, v: "non", r: "Elle refait l'opération au lieu de la défaire."}], ligne: `${a}x=e^{${c}}${mn(b)}`, note: `\\fct{z${mn(b)}}` },
+        faux: [{choix: `$\\fct{z${sg(b)}}$`, v: "non", r: "Cette fonction refait la même opération au lieu de la défaire."}], ligne: `${a}x=e^{${c}}${mn(b)}`, note: `\\fct{z${mn(b)}}` },
       { question: "et enfin&nbsp;?", choix: `$\\fct{z/${a}}$`, ok: "Oui.", indice: `$x$ est multiplié par $${a}$.`,
         faux: [{choix: `$\\fct{${a}z}$`, v: "non", r: "On multiplierait encore."}], ligne: `x=\\dfrac{e^{${c}}${mn(b)}}{${a}}`, note: `\\fct{z/${a}}` }],
       final: {question: "Dernière étape : quelle est la solution&nbsp;?", options: [
@@ -1805,14 +1805,14 @@ const MODELES = [
         // si c ≤ 0, « ln c » n'existe pas : on propose alors une erreur de signe
         c > 0 ? {choix: `$x=\\dfrac{\\ln ${c}${mn(b)}}{${a}}$`, v: "non", r: "C'est l'exponentielle qui défait $\\ln$, pas $\\ln$ lui-même."}
               : {choix: `$x=\\dfrac{e^{${c}}${sg(b)}}{${a}}$`, v: "non", r: `Pour défaire le $${sg(b)}$, on applique $z\\mapsto z${mn(b)}$ : attention au signe.`},
-        {choix: `$x=e^{\\frac{${c}${mn(b)}}{${a}}}$`, v: "non", r: "L'exponentielle s'applique au nombre " + c + " seul, puis on défait le reste."}]},
+        {choix: `$x=e^{\\frac{${c}${mn(b)}}{${a}}}$`, v: "non", r: "On applique l'exponentielle seulement au nombre " + c + ". Ensuite, on défait les autres opérations."}]},
       resultat: `x=\\dfrac{e^{${c}}${mn(b)}}{${a}}` };
   }},
   { nom: "a^x=b", tirer() {
     let a, b; do { a = choisir([2, 3, 5, 10, 1.5]); b = choisir([3, 5, 7, 10, 20, 100]); } while (a === b);
     return { consigne: "Résolvez", depart: `${nt(a)}^x=${b}`, sol: Math.log(b) / Math.log(a), verifie: x => proches(a ** x, b), cache: "x=\\inc{?}", etapes: [
       { question: "quelle fonction appliquer aux deux membres&nbsp;?", choix: "$\\fct{\\ln z}$", ok: "Oui : l'exposant descend, $\\ln(a^x)=x\\ln a$.", indice: "Quelle fonction fait descendre un exposant ?",
-        faux: [{choix: `$\\fct{z/${nt(a)}}$`, v: "non", r: "$x$ resterait en exposant."}, {choix: "$\\fct{\\sqrt z}$", v: "non", r: "La racine ne défait que le carré."}],
+        faux: [{choix: `$\\fct{z/${nt(a)}}$`, v: "non", r: "$x$ resterait dans l'exposant."}, {choix: "$\\fct{\\sqrt z}$", v: "non", r: "La racine défait seulement le carré."}],
         ligne: `x\\ln ${nt(a)}=\\ln ${b}`, note: "\\fct{\\ln z}" },
       { question: "et maintenant&nbsp;?", choix: `$\\fct{z/\\ln ${nt(a)}}$`, ok: `Oui : $\\ln ${nt(a)}\\neq0$, on peut diviser.`, indice: `$x$ est multiplié par le nombre $\\ln ${nt(a)}$.`,
         faux: [{choix: `$\\fct{z-\\ln ${nt(a)}}$`, v: "non", r: `$\\ln ${nt(a)}$ multiplie $x$ : on divise.`}], ligne: `x=\\dfrac{\\ln ${b}}{\\ln ${nt(a)}}`, note: `\\fct{z/\\ln ${nt(a)}}` }],
@@ -1827,14 +1827,14 @@ const MODELES = [
     const decr = q < 1, s2 = decr ? (s === "\\geq" ? "\\leq" : "\\geq") : s, autre = s2 === "\\geq" ? "\\leq" : "\\geq";
     const rel = (u, v, t) => t === "\\geq" ? u >= v - 1e-12 : u <= v + 1e-12, borne = Math.log(r) / Math.log(q);
     return { consigne: "Résolvez (n réel)", depart: `${nt(q)}^n${s}${nt(r)}`, ineq: n => rel(q ** n, r, s), borne, etapes: [
-      { question: "première fonction, et son effet&nbsp;?", choix: "$\\fct{\\ln z}$, sens conservé", ok: "Oui : $\\ln$ est croissante.", indice: "Faites descendre l'exposant. $\\ln$ est-elle croissante ?",
+      { question: "quelle fonction appliquer en premier, et que devient le sens&nbsp;?", choix: "$\\fct{\\ln z}$, sens conservé", ok: "Oui : $\\ln$ est croissante.", indice: "Faites descendre l'exposant. $\\ln$ est-elle croissante ?",
         faux: [{choix: "$\\fct{\\ln z}$, sens inversé", v: "non", r: "$\\ln$ est croissante : elle conserve le sens."}], ligne: `n\\ln ${nt(q)}${s}\\ln ${nt(r)}`, note: "\\fct{\\ln z}" },
-      { question: `on divise par $\\ln ${nt(q)}$ : le sens&nbsp;?`, choix: decr ? "inversé" : "conservé", ok: decr ? `Oui : $${nt(q)}<1$, donc $\\ln ${nt(q)}<0$.` : `Oui : $${nt(q)}>1$, donc $\\ln ${nt(q)}>0$.`, indice: `$${nt(q)}$ est-il plus petit ou plus grand que 1 ?`,
+      { question: `on divise par $\\ln ${nt(q)}$ : que devient le sens&nbsp;?`, choix: decr ? "inversé" : "conservé", ok: decr ? `Oui : $${nt(q)}<1$, donc $\\ln ${nt(q)}<0$.` : `Oui : $${nt(q)}>1$, donc $\\ln ${nt(q)}>0$.`, indice: `$${nt(q)}$ est-il plus petit ou plus grand que 1 ?`,
         faux: [{choix: decr ? "conservé" : "inversé", v: "non", r: decr ? `$\\ln ${nt(q)}$ est négatif, car $${nt(q)}<1$ : le sens s'inverse.` : `$\\ln ${nt(q)}$ est positif, car $${nt(q)}>1$.`}],
         ligne: `n${s2}\\dfrac{\\ln ${nt(r)}}{\\ln ${nt(q)}}`, note: `\\fct{z/\\ln ${nt(q)}}` }],
-      final: {question: "Dernière étape : ensemble des solutions&nbsp;?", options: [
+      final: {question: "Dernière étape : quelles sont les solutions&nbsp;?", options: [
         {choix: `$n${s2}\\dfrac{\\ln ${nt(r)}}{\\ln ${nt(q)}}$`, v: "ok", r: `Oui, avec $\\dfrac{\\ln ${nt(r)}}{\\ln ${nt(q)}}\\approx${nt(Math.round(borne * 100) / 100)}$.`, rel: s2},
-        {choix: `$n${autre}\\dfrac{\\ln ${nt(r)}}{\\ln ${nt(q)}}$`, v: "non", r: decr ? "Le sens s'inverse : on divise par un négatif." : "Le sens est conservé : on divise par un positif.", rel: autre},
+        {choix: `$n${autre}\\dfrac{\\ln ${nt(r)}}{\\ln ${nt(q)}}$`, v: "non", r: decr ? "Le sens s'inverse, car on divise par un nombre négatif." : "Le sens est conservé, car on divise par un nombre positif.", rel: autre},
         {choix: `$n${s2}\\ln\\Big(\\dfrac{${nt(r)}}{${nt(q)}}\\Big)$`, v: "non", r: "$\\dfrac{\\ln r}{\\ln q}$ n'est pas $\\ln\\Big(\\dfrac rq\\Big)$.", rel: s2, borne2: Math.log(r / q)}]},
       resultat: `n${s2}\\dfrac{\\ln ${nt(r)}}{\\ln ${nt(q)}}` };
   }},
@@ -1851,7 +1851,7 @@ const annees = (k, cible) => Math.ceil(Math.log(cible) / Math.log(k) - 1e-12); /
 const QCM = [
   () => { const a = choisir([2, 3, 5, 10]); let b; do b = choisir([3, 5, 6, 7, 11, 13]); while (b === a);
     return qExact({enonce: `Résolvez $${a}^x=${b}$.`, verifie: x => proches(a ** x, b), juste: `\\dfrac{\\ln ${b}}{\\ln ${a}}`,
-      faux: [{t: `\\ln\\Big(\\dfrac{${b}}{${a}}\\Big)`, r: "On divise par le <strong>nombre</strong> $\\ln " + a + "$ : $\\frac{\\ln b}{\\ln a}\\neq\\ln\\frac ba$."}, {t: `\\dfrac{${b}}{${a}}`, r: "Diviser par $" + a + "$ ne fait pas descendre l'exposant : on applique $\\ln$ aux deux membres."}, {t: `\\ln ${b}-\\ln ${a}`, r: "Après $\\ln$ : $x\\ln" + a + "=\\ln" + b + "$, puis on divise par $\\ln" + a + "$."}],
+      faux: [{t: `\\ln\\Big(\\dfrac{${b}}{${a}}\\Big)`, r: "On divise par le <strong>nombre</strong> $\\ln " + a + "$ : $\\frac{\\ln b}{\\ln a}\\neq\\ln\\frac ba$."}, {t: `\\dfrac{${b}}{${a}}`, r: "Diviser par $" + a + "$ ne fait pas descendre l'exposant : on applique $\\ln$ aux deux membres."}, {t: `\\ln ${b}-\\ln ${a}`, r: "Quand on a appliqué $\\ln$, on obtient $x\\ln" + a + "=\\ln" + b + "$. Ensuite, on divise par $\\ln" + a + "$."}],
       corr: ali(`${a}^x=${b}`, [`x\\ln ${a}=\\ln ${b}`, "\\ln z"], [`x=\\dfrac{\\ln ${b}}{\\ln ${a}}`, `z/\\ln ${a}`])}); },
   () => { let k, b; do { k = alea(2, 5); b = choisir([3, 5, 7, 10, 12]); } while (k === b);
     return qExact({enonce: `Résolvez $e^{${k}x}=${b}$.`, verifie: x => proches(Math.exp(k * x), b), juste: `\\dfrac{\\ln ${b}}{${k}}`,
@@ -1859,20 +1859,20 @@ const QCM = [
       corr: ali(`e^{${k}x}=${b}`, [`${k}x=\\ln ${b}`, "\\ln z"], [`x=\\dfrac{\\ln ${b}}{${k}}`, `z/${k}`])}); },
   () => { const c = nonNul(-5, 6), d = alea(2, 4);
     return qExact({enonce: `Résolvez $\\ln(x${sg(-c)})=${d}$.`, verifie: x => x > c && proches(Math.log(x - c), d), juste: `e^{${d}}${sg(c)}`,
-      faux: [{t: `e^{${d}${sg(c)}}`, r: `On applique d'abord $\\fct{e^z}$ (défait le $\\ln$), puis $\\fct{z${sg(c)}}$ : le $${sg(c)}$ n'entre pas dans l'exposant.`}, {t: `\\ln ${d}${sg(c)}`, r: "C'est l'exponentielle qui défait le logarithme."}, {t: `${d + c}`, r: `$\\ln(x${sg(-c)})=${d}$ ne veut pas dire $x${sg(-c)}=${d}$.`}],
-      corr: ali(`\\ln(x${sg(-c)})=${d}`, [`x${sg(-c)}=e^{${d}}`, "e^z"], [`x=e^{${d}}${sg(c)}`, `z${sg(c)}`]) + `<p>Domaine : $x>${nt(c)}$ ; la solution y est bien.</p>`}); },
+      faux: [{t: `e^{${d}${sg(c)}}`, r: `On applique d'abord $\\fct{e^z}$ pour défaire le $\\ln$, puis $\\fct{z${sg(c)}}$. Le $${sg(c)}$ n'est donc pas dans l'exposant.`}, {t: `\\ln ${d}${sg(c)}`, r: "C'est l'exponentielle qui défait le logarithme."}, {t: `${d + c}`, r: `$\\ln(x${sg(-c)})=${d}$ ne veut pas dire $x${sg(-c)}=${d}$.`}],
+      corr: ali(`\\ln(x${sg(-c)})=${d}`, [`x${sg(-c)}=e^{${d}}`, "e^z"], [`x=e^{${d}}${sg(c)}`, `z${sg(c)}`]) + `<p>Domaine : $x>${nt(c)}$. La solution est bien dans ce domaine.</p>`}); },
   () => { const m = alea(2, 5), p = alea(1, 9); let q; do q = alea(2, 9); while (m === 2 && q === 2); // ln(4)/2 = ln 2 : distracteur juste
     const n = m * q + p;
     return qExact({enonce: `Résolvez $${m}e^x+${p}=${n}$.`, verifie: x => proches(m * Math.exp(x) + p, n), juste: `\\ln ${q}`,
-      faux: [{t: `\\ln\\Big(\\dfrac{${n}}{${m}}\\Big)-${p}`, r: `On défait d'abord la dernière opération, le $+${p}$, des deux côtés.`}, {t: `\\dfrac{\\ln ${n - p}}{${m}}`, r: `Le $${m}$ multiplie $e^x$, pas $x$ : on divise par $${m}$ <strong>avant</strong> d'appliquer $\\ln$.`}, {t: `\\ln ${n}-\\ln ${m}-\\ln ${p}`, r: "Le logarithme ne se découpe pas sur une somme : isolez d'abord $e^x$."}],
+      faux: [{t: `\\ln\\Big(\\dfrac{${n}}{${m}}\\Big)-${p}`, r: `On défait d'abord la dernière opération, le $+${p}$, des deux côtés.`}, {t: `\\dfrac{\\ln ${n - p}}{${m}}`, r: `Le $${m}$ multiplie $e^x$, pas $x$ : on divise par $${m}$ <strong>avant</strong> d'appliquer $\\ln$.`}, {t: `\\ln ${n}-\\ln ${m}-\\ln ${p}`, r: "On ne peut pas couper le logarithme d'une somme en plusieurs morceaux : isolez d'abord $e^x$."}],
       corr: ali(`${m}e^x+${p}=${n}`, [`${m}e^x=${n - p}`, `z-${p}`], [`e^x=${q}`, `z/${m}`], [`x=\\ln ${q}`, "\\ln z"])}); },
   () => { const t = choisir([5, 8, 10, 12, 15, 20, 25]), k = 1 - t / 100, n = annees(k, .5), lin = [50, 100].map(v => Math.ceil(v / t)).find(v => v !== n && v !== n - 1);
-    return qValeur({enonce: `Une machine perd ${t}&nbsp;% de sa valeur chaque année. Au bout de combien d'années entières vaut-elle au plus la moitié de son prix d'achat&nbsp;?`, juste: n, calcul: n, unite: "&nbsp;ans",
-      faux: [{v: n - 1, r: `$\\frac{\\ln0{,}5}{\\ln${nt(k)}}\\approx${nbTeX(Math.log(.5) / Math.log(k)).replace("\\approx ", "")}$ : il faut l'entier <strong>suivant</strong>.`}, {v: lin, r: "Les pertes ne s'additionnent pas : la valeur est multipliée par $" + nt(k) + "$ chaque année."}, {v: lin === n + 2 ? n + 3 : n + 2, r: "Recalculez $\\frac{\\ln0{,}5}{\\ln" + nt(k) + "}$."}],
+    return qValeur({enonce: `Une machine perd ${t}&nbsp;% de sa valeur chaque année. Après combien d'années vaut-elle au plus la moitié de son prix d'achat&nbsp;? (Donnez un nombre entier.)`, juste: n, calcul: n, unite: "&nbsp;ans",
+      faux: [{v: n - 1, r: `$\\frac{\\ln0{,}5}{\\ln${nt(k)}}\\approx${nbTeX(Math.log(.5) / Math.log(k)).replace("\\approx ", "")}$ : il faut l'entier <strong>suivant</strong>.`}, {v: lin, r: "On n'additionne pas les pertes : la valeur est multipliée par $" + nt(k) + "$ chaque année."}, {v: lin === n + 2 ? n + 3 : n + 2, r: "Recalculez $\\frac{\\ln0{,}5}{\\ln" + nt(k) + "}$."}],
       corr: `$$\\begin{aligned} & ${nt(k)}^n\\leq0{,}5 \\\\ \\iff{}& n\\ln${nt(k)}\\leq\\ln0{,}5 \\quad (\\fct{\\ln z}) \\\\ \\iff{}& n\\geq\\frac{\\ln0{,}5}{\\ln${nt(k)}} \\quad (\\fct{z/\\ln${nt(k)}}) \\end{aligned}$$<p>$\\ln${nt(k)}<0$ : le sens s'inverse. $\\frac{\\ln0{,}5}{\\ln${nt(k)}}\\approx${nt(Math.round(Math.log(.5) / Math.log(k) * 100) / 100)}$, donc ${n} ans.</p>`}); },
   () => { const a = alea(2, 9); let b; do b = alea(2, 9); while (b === a);
     return { enonce: `$\\ln ${a}+\\ln ${b}$ est égal à&nbsp;:`,
-      choix: [{t: `$\\ln ${a * b}$`, ok: true}, {t: `$\\ln ${a + b}$`, r: "$\\ln a+\\ln b=\\ln(ab)$, pas $\\ln(a+b)$."}, {t: `$\\ln ${a}\\times\\ln ${b}$`, r: "La somme des logarithmes est le logarithme du produit."}],
+      choix: [{t: `$\\ln ${a * b}$`, ok: true}, {t: `$\\ln ${a + b}$`, r: "$\\ln a+\\ln b=\\ln(ab)$, pas $\\ln(a+b)$."}, {t: `$\\ln ${a}\\times\\ln ${b}$`, r: "La somme de deux logarithmes est le logarithme du produit : on ne multiplie pas les logarithmes."}],
       corr: `<p>$\\ln a+\\ln b=\\ln(ab)$ : $\\ln${a}+\\ln${b}=\\ln${a * b}$.</p>`,
       controle: () => proches(Math.log(a) + Math.log(b), Math.log(a * b)) && !proches(Math.log(a) + Math.log(b), Math.log(a + b)) ? [] : ["faux"] }; },
   () => { const a = choisir([2, 3, 5, 7]), n = alea(3, 9);
@@ -1881,7 +1881,7 @@ const QCM = [
       corr: `<p>$\\ln(a^n)=n\\ln a$ : l'exposant «&nbsp;descend&nbsp;».</p>`,
       controle: () => proches(Math.log(a ** n), n * Math.log(a)) ? [] : ["faux"] }; },
   () => { const t = choisir([2, 3, 4, 5, 6, 8]), k = 1 + t / 100, n = annees(k, 2);
-    return qValeur({enonce: `Un capital est placé à ${t}&nbsp;% par an (intérêts composés). Au bout de combien d'années entières aura-t-il au moins doublé&nbsp;?`, juste: n, calcul: n, unite: "&nbsp;ans",
+    return qValeur({enonce: `On place un capital à ${t}&nbsp;% par an, à intérêts composés. Après combien d'années aura-t-il au moins doublé&nbsp;? (Donnez un nombre entier.)`, juste: n, calcul: n, unite: "&nbsp;ans",
       faux: [{v: Math.round(100 / t), r: "Les intérêts sont composés : le capital est multiplié par $" + nt(k) + "$ chaque année."}, {v: n - 1, r: "Il faut l'entier suivant : au bout de " + (n - 1) + " ans, le capital n'a pas encore doublé."}],
       corr: `<p>$${nt(k)}^n\\geq2\\iff n\\geq\\frac{\\ln2}{\\ln${nt(k)}}\\approx${nt(Math.round(Math.log(2) / Math.log(k) * 1000) / 1000)}$ ($\\fct{\\ln z}$ puis $\\fct{z/\\ln${nt(k)}}$, $\\ln${nt(k)}>0$). Donc ${n} ans.</p>`}); },
 ];

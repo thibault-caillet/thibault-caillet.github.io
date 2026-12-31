@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 4 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Indépendance&nbsp;: quand l'information ne change rien</h1>
-  <p class="chapeau">Deux événements sont indépendants quand connaître l'un ne change pas la probabilité de l'autre. Une seule égalité permet de le vérifier.</p>
+  <p class="chapeau">Deux événements sont indépendants si l'un n'a pas d'effet sur l'autre. Même si on sait que le premier est arrivé, la probabilité du deuxième ne change pas. Sur cette page, vous apprenez à le vérifier avec un calcul.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Deux serveurs</h2>
-<p>Un site web utilise deux serveurs qui tombent en panne indépendamment l'un de l'autre. Chaque jour, le premier est en panne avec la probabilité 0,05 et le second avec la probabilité 0,1. Le site ne s'arrête que si <strong>les deux</strong> sont en panne.</p>
+<p>Un site web utilise deux serveurs. Chaque jour, la probabilité que le premier serveur soit en panne est 0,05. Pour le deuxième serveur, la probabilité est 0,1. Les pannes sont indépendantes. Le site s'arrête seulement si <strong>les deux</strong> serveurs sont en panne.</p>
 <div class="qcm">
-  <p class="question">Quelle est la probabilité que le site s'arrête un jour donné&nbsp;?</p>
+  <p class="question">Pour une journée, quelle est la probabilité que le site s'arrête&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="$0{,}05+0{,}1$ compterait les jours où l&#x27;un &lt;strong&gt;ou&lt;/strong&gt; l&#x27;autre est en panne."><span>0,15</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $0{,}05\times0{,}1\text{.}$ Un jour sur 200, au lieu d&#x27;un jour sur 20 avec le premier serveur seul."><span>0,005</span></button>
-    <button type="button" data-v="non" data-r="Ce serait la moyenne des deux&nbsp;: elle n&#x27;a pas de sens ici."><span>0,075</span></button>
+    <button type="button" data-v="non" data-r="Il ne faut pas additionner $0{,}05+0{,}1\text{.}$ Le site s&#x27;arrête si le premier &lt;strong&gt;et&lt;/strong&gt; le deuxième serveur sont en panne&nbsp;: il faut multiplier."><span>0,15</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $0{,}05\times0{,}1\text{.}$ Le site s&#x27;arrête en moyenne 1 jour sur 200. Avec le premier serveur seul, il s&#x27;arrêterait 1 jour sur 20."><span>0,005</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la moyenne des deux probabilités. Ici, il ne faut pas calculer une moyenne."><span>0,075</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="6">
 <div class="num">2 · L'idée</div>
-<h2>Le rectangle</h2>
-<p>Le carré représente tous les clients. À gauche, ceux qui sont abonnés <span class="m">\text{(}A\text{).}</span> En jaune, ceux qui achètent <span class="m">\text{(}B\text{).}</span> Réglez la part d'acheteurs dans chaque groupe.</p>
+<h2>Comparer deux groupes de clients</h2>
+<p>Le carré représente tous les clients d'un magasin. À gauche, il y a les clients abonnés <span class="m">\text{(}A\text{).}</span> En jaune, il y a les clients qui achètent <span class="m">\text{(}B\text{).}</span> Avec les curseurs, choisissez la part des acheteurs dans chaque groupe.</p>
 <div class="scene">
 <div class="curseur"><label for="r-pa"><span class="m">\P(A)</span></label><input id="r-pa" type="range" min="0.1" max="0.9" step="0.05" value="0.4"><b id="v-r-pa"></b></div>
 <div class="curseur"><label for="r-qa"><span class="m">\P(B\mid A)</span></label><input id="r-qa" type="range" min="0" max="1" step="0.05" value="0.7"><b id="v-r-qa"></b></div>
@@ -458,33 +458,33 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="encadre cle">
 <p><span class="m">A</span> et <span class="m">B</span> sont <strong>indépendants</strong> si <div class="md">\P(A\cap B)=\P(A)\times\P(B)</div></p>
-<p>C'est la même chose que <span class="m">\P(B\mid A)=\P(B)</span>&nbsp;: savoir que <span class="m">A</span> est réalisé ne change rien à la probabilité de <span class="m">B\text{.}</span></p>
+<p>C'est la même chose que <span class="m">\P(B\mid A)=\P(B)</span>&nbsp;: même si on sait que <span class="m">A</span> est arrivé, la probabilité de <span class="m">B</span> reste la même.</p>
 </div>
 <div class="encadre attention">
-<p>Ne pas confondre avec <strong>incompatibles</strong> <span class="m">\text{(}A\cap B=\emptyset\text{).}</span> Si deux événements de probabilités non nulles sont incompatibles, la réalisation de l'un interdit l'autre&nbsp;: ils ne sont donc <strong>pas</strong> indépendants.</p>
+<p>Attention, «&nbsp;indépendants&nbsp;» ne veut pas dire <strong>incompatibles</strong> <span class="m">\text{(}A\cap B=\emptyset\text{).}</span> Deux événements sont incompatibles s'ils ne peuvent pas arriver en même temps. Si l'un arrive, l'autre devient impossible. Si leurs probabilités ne sont pas égales à 0, ils ne sont donc <strong>pas</strong> indépendants.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="6 et 7">
 <div class="num">3 · La méthode</div>
-<h2>Calculer les deux membres, puis comparer</h2>
+<h2>Faire deux calculs, puis comparer</h2>
 <div class="encadre">
 <ol>
 <li>Trouver <span class="m">\P(A\cap B)\text{.}</span> Si l'énoncé donne l'union&nbsp;: <span class="m">\P(A\cap B)=\P(A)+\P(B)-\P(A\cup B)\text{.}</span></li>
-<li>Calculer séparément le produit <span class="m">\P(A)\times\P(B)\text{.}</span></li>
-<li>Comparer, puis conclure par une phrase.</li>
-<li>Si l'indépendance est <strong>donnée</strong>&nbsp;: multiplier, y compris avec les contraires.</li>
+<li>De l'autre côté, calculer le produit <span class="m">\P(A)\times\P(B)\text{.}</span></li>
+<li>Comparer les deux nombres. S'ils sont égaux, les événements sont indépendants. Conclure par une phrase.</li>
+<li>Si l'énoncé <strong>dit</strong> que les événements sont indépendants, on peut multiplier leurs probabilités. On peut aussi le faire avec les contraires.</li>
 </ol>
 </div>
-<h3>Exemple 1 · Tester l'indépendance (guidé)</h3>
+<h3>Exemple 1 · Vérifier si deux événements sont indépendants (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Dans une clientèle, <span class="m">\P(A)=0{,}4</span> (abonné), <span class="m">\P(B)=0{,}35</span> (achète chaque semaine) et <span class="m">\P(A\cup B)=0{,}61\text{.}</span></p>
+<p>On choisit au hasard un client d'un magasin. On note <span class="m">A</span> l'événement «&nbsp;le client est abonné&nbsp;» et <span class="m">B</span> l'événement «&nbsp;le client achète chaque semaine&nbsp;». On sait que <span class="m">\P(A)=0{,}4\text{,}</span> <span class="m">\P(B)=0{,}35</span> et <span class="m">\P(A\cup B)=0{,}61\text{.}</span> Les événements <span class="m">A</span> et <span class="m">B</span> sont-ils indépendants&nbsp;?</p>
 <div class="qcm">
-  <p class="question">Que calculer d'abord&nbsp;?</p>
+  <p class="question">Que faut-il calculer d'abord&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: le test porte sur l&#x27;intersection."><span><span class="m">\P(A\cap B)=0{,}4+0{,}35-0{,}61</span></span></button>
-    <button type="button" data-v="non" data-r="0,61 est la probabilité de l&#x27;union, pas de l&#x27;intersection."><span><span class="m">\P(A)\times\P(B)</span> et le comparer à 0,61</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: pour vérifier l&#x27;indépendance, on a besoin de l&#x27;intersection."><span><span class="m">\P(A\cap B)=0{,}4+0{,}35-0{,}61</span></span></button>
+    <button type="button" data-v="non" data-r="0,61 est la probabilité de l&#x27;union, pas de l&#x27;intersection."><span><span class="m">\P(A)\times\P(B)\text{,}</span> puis comparer ce nombre à 0,61</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -493,37 +493,37 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="md">\P(A\cap B)=0{,}14</div>
 </div>
 <div class="etape">
-<p>D'un autre côté&nbsp;:</p>
+<p>On calcule maintenant le produit&nbsp;:</p>
 <div class="md">\P(A)\times\P(B)=0{,}4\times0{,}35=0{,}14</div>
 </div>
 <div class="etape">
-<p>Les deux valeurs sont égales&nbsp;: <span class="m">A</span> et <span class="m">B</span> sont indépendants. Être abonné n'a pas de lien avec le fait d'acheter chaque semaine.</p>
+<p>Les deux valeurs sont égales&nbsp;: <span class="m">A</span> et <span class="m">B</span> sont indépendants. La probabilité d'acheter chaque semaine est la même pour un client abonné et pour un client non abonné.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Trois machines indépendantes (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Trois machines fonctionnent indépendamment. Chacune tombe en panne dans la journée avec la probabilité 0,2.</p>
-<div class="saisie" data-reponse="0.512" data-ok="Exact&nbsp;: $0{,}8^3=0{,}512\text{.}$" data-non="Chaque machine fonctionne avec la probabilité 0,8. Les contraires sont aussi indépendants." data-aide="$0{,}8\times0{,}8\times0{,}8\text{.}$">
-  <p class="question">Probabilité qu'<strong>aucune</strong> ne tombe en panne&nbsp;?</p>
+<p>Une usine a trois machines. Pour chaque machine, la probabilité de tomber en panne dans la journée est 0,2. Les pannes sont indépendantes.</p>
+<div class="saisie" data-reponse="0.512" data-ok="Exact&nbsp;: $0{,}8^3=0{,}512\text{.}$" data-non="Pour chaque machine, la probabilité de ne pas tomber en panne est 0,8. Les contraires sont aussi indépendants, donc on multiplie." data-aide="$0{,}8\times0{,}8\times0{,}8\text{.}$">
+  <p class="question">Quelle est la probabilité qu'<strong>aucune</strong> machine ne tombe en panne&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.488" data-ok="Exact&nbsp;: $1-0{,}512=0{,}488\text{.}$" data-non="Passez par le contraire." data-aide="$1-0{,}512\text{.}$">
-  <p class="question">Probabilité qu'<strong>au moins une</strong> tombe en panne&nbsp;?</p>
+<div class="saisie" data-reponse="0.488" data-ok="Exact&nbsp;: $1-0{,}512=0{,}488\text{.}$" data-non="Utilisez le contraire de «&nbsp;au moins une panne&nbsp;»&nbsp;: «&nbsp;aucune panne&nbsp;»." data-aide="$1-0{,}512\text{.}$">
+  <p class="question">Quelle est la probabilité qu'<strong>au moins une</strong> machine tombe en panne&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Un collègue propose <span class="m">3\times0{,}2=0{,}6\text{.}</span> Qu'en pensez-vous&nbsp;?</p>
+  <p class="question">Pour cette question, un collègue a calculé <span class="m">3\times0{,}2=0{,}6\text{.}</span> Son calcul est-il juste&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: on n&#x27;additionne que des événements incompatibles."><span>Il compte plusieurs fois les jours avec plusieurs pannes</span></button>
-    <button type="button" data-v="non" data-r="Avec 6 machines, son calcul donnerait 1,2&nbsp;: impossible."><span>Il a raison</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on peut additionner les probabilités seulement si les événements sont incompatibles."><span>Non, il compte plusieurs fois les jours avec plusieurs pannes</span></button>
+    <button type="button" data-v="non" data-r="Avec 6 machines, ce calcul donnerait 1,2. C&#x27;est impossible, car une probabilité n&#x27;est jamais plus grande que 1."><span>Oui, son calcul est juste</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -540,21 +540,21 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="copie">
   <div class="titre">Copie A · <span class="m">\P(A)=0{,}5\text{,}</span> <span class="m">\P(B)=0{,}6\text{,}</span> <span class="m">\P(A\cup B)=0{,}8</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(A)\times\P(B)=0{,}3</span></button>
-  <button type="button" class="ligne" data-faux="On compare avec l&#x27;intersection, pas avec l&#x27;union&nbsp;: $\P(A\cap B)=0{,}5+0{,}6-0{,}8=0{,}3\text{.}$ Ils sont indépendants."><span class="m">0{,}3\neq0{,}8\text{,}</span> donc <span class="m">A</span> et <span class="m">B</span> ne sont pas indépendants</button>
+  <button type="button" class="ligne" data-faux="Il faut comparer avec l&#x27;intersection, pas avec l&#x27;union. On trouve $\P(A\cap B)=0{,}5+0{,}6-0{,}8=0{,}3\text{.}$ Les événements sont donc indépendants."><span class="m">0{,}3\neq0{,}8\text{,}</span> donc <span class="m">A</span> et <span class="m">B</span> ne sont pas indépendants</button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(\overline{A})=0{,}5</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Un dé&nbsp;: <span class="m">A</span> «&nbsp;obtenir 1 ou 2&nbsp;», <span class="m">B</span> «&nbsp;obtenir 5 ou 6&nbsp;»</div>
+  <div class="titre">Copie B · On lance un dé. <span class="m">A</span>&nbsp;: «&nbsp;obtenir 1 ou 2&nbsp;», <span class="m">B</span>&nbsp;: «&nbsp;obtenir 5 ou 6&nbsp;»</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(A)=\P(B)=\frac13</span></button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: ils sont incompatibles."><span class="m">A\cap B=\emptyset</span></button>
-  <button type="button" class="ligne" data-faux="$\P(A\cap B)=0$ alors que $\P(A)\times\P(B)=\frac19\text{.}$ Si $A$ se réalise, $B$ devient impossible.">Ils n'ont rien en commun, donc ils sont indépendants</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: les deux événements sont incompatibles."><span class="m">A\cap B=\emptyset</span></button>
+  <button type="button" class="ligne" data-faux="$\P(A\cap B)=0$ alors que $\P(A)\times\P(B)=\frac19\text{.}$ Si $A$ arrive, $B$ devient impossible."><span class="m">A</span> et <span class="m">B</span> n'ont rien en commun, donc ils sont indépendants</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Deux alarmes indépendantes, efficaces à 90&nbsp;% et 80&nbsp;%. Au moins une se déclenche</div>
-  <button type="button" class="ligne" data-r="Juste.">Aucune&nbsp;: <span class="m">0{,}1\times0{,}2=0{,}02</span></button>
-  <button type="button" class="ligne" data-faux="C&#x27;est la probabilité que les &lt;strong&gt;deux&lt;/strong&gt; se déclenchent. Au moins une&nbsp;: $1-0{,}02=0{,}98\text{.}$">Au moins une&nbsp;: <span class="m">0{,}9\times0{,}8=0{,}72</span></button>
+  <div class="titre">Copie C · Un magasin a deux alarmes indépendantes. En cas de vol, la première sonne dans 90&nbsp;% des cas et la deuxième dans 80&nbsp;% des cas. Quelle est la probabilité qu'au moins une alarme sonne&nbsp;?</div>
+  <button type="button" class="ligne" data-r="Juste.">Aucune alarme ne sonne&nbsp;: <span class="m">0{,}1\times0{,}2=0{,}02</span></button>
+  <button type="button" class="ligne" data-faux="C&#x27;est la probabilité que les &lt;strong&gt;deux&lt;/strong&gt; alarmes sonnent. Pour «&nbsp;au moins une&nbsp;», on calcule $1-0{,}02=0{,}98\text{.}$">Au moins une alarme sonne&nbsp;: <span class="m">0{,}9\times0{,}8=0{,}72</span></button>
   <button type="button" class="ligne" data-r="Juste.">Les contraires sont aussi indépendants</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -564,35 +564,35 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="6 et 7">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Deux types d'exercices&nbsp;: tester l'indépendance, ou l'utiliser.</p>
+<p>Il y a deux types d'exercices. Soit vous devez vérifier si deux événements sont indépendants. Soit l'énoncé dit qu'ils sont indépendants, et vous utilisez cette information.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
 <section class="bloc" id="plus" data-exercices="17">
 <div class="num">6 · Pour aller plus loin</div>
-<h2>Deux à deux ne suffit pas</h2>
-<p class="doux">Cette partie n'est pas reprise dans le QCM.</p>
-<p>Une boîte contient 4 bons d'achat&nbsp;: un bon <strong>bleu</strong>, un <strong>jaune</strong>, un <strong>rouge</strong>, et un bon qui porte les <strong>trois couleurs</strong>. On en tire un au hasard. On note <span class="m">B\text{,}</span> <span class="m">J</span> et <span class="m">R</span> les événements «&nbsp;le bon porte du bleu&nbsp;», «&nbsp;du jaune&nbsp;», «&nbsp;du rouge&nbsp;».</p>
+<h2>Indépendance de trois événements</h2>
+<p class="doux">Il n'y a pas de question sur cette partie dans le QCM.</p>
+<p>Une boîte contient 4 bons d'achat&nbsp;: un bon <strong>bleu</strong>, un <strong>jaune</strong>, un <strong>rouge</strong>, et un bon avec les <strong>trois couleurs</strong>. On tire un bon au hasard. On note <span class="m">B</span> l'événement «&nbsp;il y a du bleu sur le bon&nbsp;», <span class="m">J</span> l'événement «&nbsp;il y a du jaune sur le bon&nbsp;» et <span class="m">R</span> l'événement «&nbsp;il y a du rouge sur le bon&nbsp;».</p>
 <div class="scene etapes">
 <div class="etape">
-<p>Deux bons sur quatre portent du bleu&nbsp;: <span class="m">\P(B)=\frac24=\frac12\text{.}</span> De même pour <span class="m">J</span> et <span class="m">R\text{.}</span></p>
-<p>Un seul bon porte à la fois du bleu et du jaune&nbsp;: <div class="md">\P(B\cap J)=\frac14=\P(B)\times\P(J)</div></p>
-<p>Les événements sont donc indépendants <strong>deux à deux</strong>.</p>
+<p>Il y a du bleu sur deux bons sur quatre&nbsp;: <span class="m">\P(B)=\frac24=\frac12\text{.}</span> C'est pareil pour <span class="m">J</span> et <span class="m">R\text{.}</span></p>
+<p>Un seul bon a du bleu et du jaune à la fois&nbsp;: <div class="md">\P(B\cap J)=\frac14=\P(B)\times\P(J)</div></p>
+<p>C'est pareil pour les autres couples. On dit que les événements sont indépendants <strong>deux à deux</strong>.</p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Que vaut <span class="m">\P(B\cap J\cap R)</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: le bon tricolore, un sur quatre."><span><span class="m">\frac14</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est le produit $\frac12\times\frac12\times\frac12\text{.}$ Comptez plutôt les bons."><span><span class="m">\frac18</span></span></button>
-    <button type="button" data-v="non" data-r="Le bon tricolore porte les trois couleurs."><span><span class="m">0</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: un seul bon sur quatre a les trois couleurs."><span><span class="m">\frac14</span></span></button>
+    <button type="button" data-v="non" data-r="Vous avez calculé $\frac12\times\frac12\times\frac12\text{.}$ Comptez plutôt les bons qui ont les trois couleurs."><span><span class="m">\frac18</span></span></button>
+    <button type="button" data-v="non" data-r="Il y a un bon avec les trois couleurs, donc la probabilité n&#x27;est pas égale à 0."><span><span class="m">0</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">\begin{gathered}\P(B\cap J\cap R)=\frac14\\ \P(B)\times\P(J)\times\P(R)=\frac18\end{gathered}</div>
-<p>Si l'on sait que le bon porte du bleu et du jaune, il porte forcément du rouge&nbsp;! Les trois événements ne sont pas <strong>mutuellement</strong> indépendants&nbsp;: il faut vérifier les couples <strong>et</strong> l'intersection des trois.</p>
+<p>Si on sait qu'il y a du bleu et du jaune sur le bon, il y a forcément du rouge aussi&nbsp;! On dit que les trois événements ne sont pas <strong>mutuellement</strong> indépendants. Pour être mutuellement indépendants, il faut vérifier l'égalité pour chaque couple <strong>et</strong> pour l'intersection des trois.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -603,11 +603,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Test&nbsp;: <span class="m">\P(A\cap B)</span> d'un côté, <span class="m">\P(A)\times\P(B)</span> de l'autre, puis on compare.</li>
-<li>Indépendants&nbsp;: <span class="m">\P(B\mid A)=\P(B)\text{.}</span></li>
-<li>Indépendants n'est pas incompatibles.</li>
+<li>Pour vérifier l'indépendance, on calcule <span class="m">\P(A\cap B)</span> d'un côté et <span class="m">\P(A)\times\P(B)</span> de l'autre, puis on compare.</li>
+<li>Si <span class="m">A</span> et <span class="m">B</span> sont indépendants&nbsp;: <span class="m">\P(B\mid A)=\P(B)\text{.}</span></li>
+<li>«&nbsp;Indépendants&nbsp;» et «&nbsp;incompatibles&nbsp;» ne veulent pas dire la même chose.</li>
 <li>Si <span class="m">A</span> et <span class="m">B</span> sont indépendants, <span class="m">\overline{A}</span> et <span class="m">\overline{B}</span> le sont aussi.</li>
-<li>Au moins un, avec des événements indépendants&nbsp;: <span class="m">1-</span> produit des probabilités des contraires.</li>
+<li>Pour «&nbsp;au moins un&nbsp;» avec des événements indépendants, on multiplie les probabilités des contraires, puis on calcule 1 moins ce produit.</li>
 </ol>
 </div>
 <div class="suite">
@@ -748,7 +748,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -817,7 +817,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -902,7 +902,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1055,7 +1055,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1100,12 +1100,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1474,9 +1474,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1607,10 +1607,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1998,7 +1998,7 @@ const PAGE = "pr2n4";
     const pb = a * q1 + (1 - a) * q2; add("line", {x1: x0 - 8, y1: y0 + S * (1 - pb), x2: x0 + S + 8, y2: y0 + S * (1 - pb), stroke: "var(--pg)", "stroke-width": 2, "stroke-dasharray": "6 4"});
     nomEv(add, "A", {x: x0 + S * a / 2, y: y0 + S + 22, "text-anchor": "middle", fill: "var(--op)", style: "font-size:17px"}); nomEv(add, "!A", {x: x0 + S * (1 + a) / 2, y: y0 + S + 22, "text-anchor": "middle", fill: "var(--op)", style: "font-size:17px"});
     const ind = Math.abs(q1 - q2) < 1e-9;
-    $("#m-carre").innerHTML = tex(`\\begin{gathered}\\P(B)${eg(pb)}\\\\ \\P(A\\cap B)${eg(a * q1)}\\\\ \\P(A)\\times\\P(B)${eg(a * pb)}\\end{gathered}`, true) + (ind ? "<strong class='okc'>Indépendants</strong>&nbsp;: la part d'acheteurs est la même dans les deux groupes." : "<strong class='pg'>Pas indépendants</strong>&nbsp;: les deux hauteurs sont différentes. En pointillés, la part d'acheteurs dans l'ensemble.");
+    $("#m-carre").innerHTML = tex(`\\begin{gathered}\\P(B)${eg(pb)}\\\\ \\P(A\\cap B)${eg(a * q1)}\\\\ \\P(A)\\times\\P(B)${eg(a * pb)}\\end{gathered}`, true) + (ind ? "<strong class='okc'>Indépendants</strong>&nbsp;: la part des acheteurs est la même dans les deux groupes." : "<strong class='pg'>Pas indépendants</strong>&nbsp;: la part des acheteurs n'est pas la même dans les deux groupes. La ligne en pointillés indique la part des acheteurs parmi tous les clients.");
   }
   [ra, r1, r2].forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
 })();
@@ -2010,28 +2010,28 @@ function tirerInd() {
     if (!ind) { do i = rond(prod + choisir([-.04, -.03, .03, .05]), 6); while (i <= 0 || i >= Math.min(a, b)); }
     const u = rond(a + b - i, 6);
     return { consigne: `$\\P(A)=${p4(a)}$, $\\P(B)=${p4(b)}$ et $\\P(A\\cup B)=${p4(u)}$. $A$ et $B$ sont-ils indépendants ?`, empile: true, depart: "\\P(A\\cap B)=\\P(A)\\times\\P(B)\\ ?", brut: {val: ind ? 1 : 0, calc: Math.abs((a + b - u) - a * b) < 1e-9 ? 1 : 0, texte: true},
-      etapes: [pas("quelle probabilité faut-il d'abord trouver ?", [`$\\P(A\\cap B)=${p4(a)}+${p4(b)}-${p4(u)}=${p4(i)}$`, "Oui : le test d'indépendance porte sur l'intersection."], "Formule de l'union, à l'envers.", [[`$\\P(A\\cap B)=${p4(u)}$`, "C'est la probabilité de l'union."], [`$\\P(A\\cap B)=${p4(a)}\\times${p4(b)}$`, "Ce serait supposer l'indépendance, alors qu'on veut la tester."]], `\\P(A\\cap B)=${p4(i)}`, "\\text{Intersection}"),
-        pas("à quoi la comparer ?", [`$${p4(a)}\\times${p4(b)}=${p4(prod)}$`, "Oui : le produit des deux probabilités."], "La définition de l'indépendance.", [[`$${p4(a)}+${p4(b)}=${p4(a + b)}$`, "C'est un produit."], ["$0$", "Zéro sert à tester l'incompatibilité."]], `\\P(A)\\times\\P(B)=${p4(prod)}`, "\\text{Produit}")],
-      final: {question: "Que conclure ?", options: [{choix: ind ? "Indépendants : les deux valeurs sont égales" : "Pas indépendants : les deux valeurs sont différentes", v: "ok", r: "Oui."}, {choix: ind ? "Pas indépendants, car $A\\cap B$ n'est pas vide" : "Indépendants, car $A\\cap B$ n'est pas vide", v: "non", r: "Le fait que l'intersection soit vide ou non ne dit rien de l'indépendance."}, {choix: "Incompatibles", v: "non", r: "$\\P(A\\cap B)$ n'est pas nulle."}]}, verif: `$${p4(i)}${ind ? "=" : "\\neq"}${p4(prod)}$.` };
+      etapes: [pas("quelle probabilité faut-il d'abord trouver ?", [`$\\P(A\\cap B)=${p4(a)}+${p4(b)}-${p4(u)}=${p4(i)}$`, "Oui : pour vérifier l'indépendance, on a besoin de l'intersection."], "On cherche l'intersection. Utilisez la formule de l'union.", [[`$\\P(A\\cap B)=${p4(u)}$`, "C'est la probabilité de l'union."], [`$\\P(A\\cap B)=${p4(a)}\\times${p4(b)}$`, "Cette formule est vraie seulement si $A$ et $B$ sont indépendants. C'est ce qu'on veut vérifier."]], `\\P(A\\cap B)=${p4(i)}`, "\\text{Intersection}"),
+        pas("à quel nombre faut-il comparer $\\P(A\\cap B)$ ?", [`$${p4(a)}\\times${p4(b)}=${p4(prod)}$`, "Oui : c'est le produit des deux probabilités."], "Relisez la définition de l'indépendance.", [[`$${p4(a)}+${p4(b)}=${p4(a + b)}$`, "Il faut multiplier les probabilités, pas les additionner."], ["$0$", "On compare à 0 pour savoir si les événements sont incompatibles, pas indépendants."]], `\\P(A)\\times\\P(B)=${p4(prod)}`, "\\text{Produit}")],
+      final: {question: "Quelle est la conclusion ?", options: [{choix: ind ? "Indépendants : les deux valeurs sont égales" : "Pas indépendants : les deux valeurs sont différentes", v: "ok", r: "Oui."}, {choix: ind ? "Pas indépendants, car $A\\cap B$ n'est pas vide" : "Indépendants, car $A\\cap B$ n'est pas vide", v: "non", r: "Pour savoir si $A$ et $B$ sont indépendants, il faut comparer $\\P(A\\cap B)$ et $\\P(A)\\times\\P(B)$."}, {choix: "Incompatibles", v: "non", r: "$\\P(A\\cap B)$ n'est pas égale à 0, donc $A$ et $B$ peuvent arriver en même temps."}]}, verif: `$${p4(i)}${ind ? "=" : "\\neq"}${p4(prod)}$.` };
   }
-  const n = alea(2, 4), p = choisir([.05, .1, .2, .3]), [t, u] = choisir([["livreurs", "est en retard"], ["ascenseurs", "tombe en panne"], ["fournisseurs", "ne livre pas à temps"]]), val = rond(1 - (1 - p) ** n, 9);
-  return { consigne: `${n} ${t} travaillent indépendamment. Chacun ${u} avec la probabilité ${fr(p)}. Probabilité que cela arrive à <strong>au moins un</strong> ?`, empile: true, depart: "\\P(\\text{au moins un})=\\ ?", brut: {val, calc: rond(sommeDe(1, n, k => pBin(n, p, k)), 9)},
-    etapes: [pas("comment commencer ?", ["passer par le contraire : aucun", "Oui : c'est un seul cas à calculer."], "« Au moins un » : penser au contraire.", [[`additionner : $${n}\\times${p4(p)}$`, "Les cas où cela arrive à plusieurs seraient comptés plusieurs fois."], [`multiplier : $${p4(p)}^{${n}}$`, "C'est la probabilité que cela arrive à tous."]], "1-\\P(\\text{aucun})", "\\text{Contraire}"),
-      pas("que vaut $\\P(\\text{aucun})$ ?", [`$${p4(1 - p)}^{${n}}$`, "Oui : les contraires sont aussi indépendants."], `Pour un seul, la probabilité que cela n'arrive pas est $${p4(1 - p)}$.`, [[`$${p4(p)}^{${n}}$`, "C'est la probabilité que cela arrive à tous."], [`$${n}\\times${p4(1 - p)}$`, "Événements indépendants : on multiplie les probabilités."]], `1-${p4(1 - p)}^{${n}}`, "\\text{Produit}")],
-    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[1 - val, "C'est la probabilité que cela n'arrive à aucun."], [n * p, "On ne peut pas additionner : ces événements ne sont pas incompatibles."], [1 - p ** n, "C'est la probabilité que cela n'arrive pas à tous."]])}, verif: `$1-${p4(1 - p)}^{${n}}${eg(val)}$.` };
+  const n = alea(2, 4), p = choisir([.05, .1, .2, .3]), [t, t1, u, s] = choisir([["livreurs", "livreur", "d'être en retard", "soit en retard"], ["ascenseurs", "ascenseur", "de tomber en panne", "tombe en panne"], ["fournisseurs", "fournisseur", "de ne pas livrer à temps", "ne livre pas à temps"]]), val = rond(1 - (1 - p) ** n, 9);
+  return { consigne: `Une entreprise a ${n} ${t}. Pour chaque ${t1}, la probabilité ${u} est ${fr(p)}. Ces événements sont indépendants. Quelle est la probabilité qu'<strong>au moins un</strong> ${t1} ${s} ?`, empile: true, depart: "\\P(\\text{au moins un})=\\ ?", brut: {val, calc: rond(sommeDe(1, n, k => pBin(n, p, k)), 9)},
+    etapes: [pas("par quoi faut-il commencer ?", ["chercher la probabilité du contraire : aucun", "Oui : avec le contraire, il y a un seul cas à calculer."], "Quel est le contraire de « au moins un » ?", [[`additionner : $${n}\\times${p4(p)}$`, "Avec une addition, on compte plusieurs fois certains cas (par exemple quand cela arrive aux deux premiers)."], [`multiplier : $${p4(p)}^{${n}}$`, "C'est la probabilité que cela arrive à tous."]], "1-\\P(\\text{aucun})", "\\text{Contraire}"),
+      pas("que vaut $\\P(\\text{aucun})$ ?", [`$${p4(1 - p)}^{${n}}$`, "Oui : les contraires sont aussi indépendants."], `Pour un seul ${t1}, la probabilité que cela n'arrive pas est $${p4(1 - p)}$.`, [[`$${p4(p)}^{${n}}$`, "C'est la probabilité que cela arrive à tous."], [`$${n}\\times${p4(1 - p)}$`, "Il faut multiplier la probabilité par elle-même, pas par le nombre d'événements."]], `1-${p4(1 - p)}^{${n}}`, "\\text{Produit}")],
+    final: {question: "Quelle est la probabilité d'avoir « au moins un », arrondie à $10^{-4}$ ?", options: choixP(val, [[1 - val, "C'est la probabilité que cela n'arrive à aucun."], [n * p, "On ne peut pas additionner, car ces événements peuvent arriver en même temps."], [1 - p ** n, "C'est le contraire de « tous », pas le contraire de « aucun »."]])}, verif: `$1-${p4(1 - p)}^{${n}}${eg(val)}$.` };
 }
 guide(tirerInd, "les exercices 6 et 7 de la feuille 2");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const a = choisir([.2, .3, .4, .6]), b = choisir([.15, .25, .5, .7]); return qNum({enonce: `$A$ et $B$ sont indépendants, $\\P(A)=${p4(a)}$ et $\\P(B)=${p4(b)}$. Que vaut $\\P(A\\cap B)$ ?`, juste: a * b, calcul: b * a, faux: [[a + b, "On multiplie."], [0, "Ce serait vrai s'ils étaient incompatibles."], [a + b - a * b, "C'est la probabilité de l'union."]], corr: `<p>$${p4(a)}\\times${p4(b)}=${p4(a * b)}$.</p>`}); },
-  () => { const a = choisir([.2, .3, .4, .6]), b = choisir([.15, .25, .5, .7]); return qNum({enonce: `$A$ et $B$ sont indépendants, $\\P(A)=${p4(a)}$ et $\\P(B)=${p4(b)}$. Que vaut $\\P(A\\cup B)$ ?`, juste: a + b - a * b, calcul: 1 - (1 - a) * (1 - b), faux: [[a + b, "Il faut retirer l'intersection."], [a * b, "C'est l'intersection."], [1 - a * b, "C'est la probabilité de ne pas avoir les deux."]], corr: `<p>$${p4(a)}+${p4(b)}-${p4(a * b)}=${p4(a + b - a * b)}$.</p>`}); },
-  () => { const a = choisir([.3, .4, .5]), b = choisir([.2, .6]), i = rond(a * b + choisir([.04, -.05]), 4); return qTexte(`$\\P(A)=${p4(a)}$, $\\P(B)=${p4(b)}$ et $\\P(A\\cap B)=${p4(i)}$. Que peut-on dire ?`, `ils ne sont pas indépendants, car $${p4(a)}\\times${p4(b)}\\neq${p4(i)}$`, [[`ils sont indépendants, car $\\P(A\\cap B)\\neq0$`, "Il faut comparer au produit, pas à zéro."], ["ils sont incompatibles, car $\\P(A)\\neq\\P(B)$", "Incompatibles voudrait dire que l'intersection est vide."], ["on ne peut rien dire sans connaître $\\P(A\\cup B)$", "Les trois données suffisent pour faire le test."]], `<p>$${p4(a)}\\times${p4(b)}=${p4(a * b)}\\neq${p4(i)}$.</p>`, () => Math.abs(a * b - i) > 1e-6 ? [] : ["indépendants"]); },
-  () => { const n = alea(2, 4), p = choisir([.1, .2, .4]); return qNum({enonce: `${n} commerciaux prospectent indépendamment. Chacun signe un contrat avec la probabilité $${p4(p)}$. Probabilité qu'au moins un contrat soit signé ?`, juste: 1 - (1 - p) ** n, calcul: sommeDe(1, n, k => pBin(n, p, k)), faux: [[p ** n, "C'est la probabilité que tous signent."], [(1 - p) ** n, "C'est la probabilité qu'aucun ne signe."], [n * p, "On ne peut pas additionner ces probabilités."]], corr: `<p>$1-${p4(1 - p)}^{${n}}${eg(1 - (1 - p) ** n)}$.</p>`}); },
-  () => qTexte("$A$ et $B$ sont incompatibles, avec des probabilités non nulles. Sont-ils indépendants ?", "non : si l'un se réalise, l'autre devient impossible", [["oui : ils n'ont rien en commun", "Ne rien avoir en commun, c'est être incompatibles."], ["oui : la probabilité de l'intersection est connue", "Elle vaut 0, alors que le produit n'est pas nul."], ["cela dépend des valeurs de leurs probabilités", "Dès que les deux probabilités ne sont pas nulles, la réponse est la même."]], "<p>$\\P(A\\cap B)=0\\neq\\P(A)\\times\\P(B)$.</p>"),
-  () => { const b = choisir([.2, .35, .6]), a = .5; return qNum({enonce: `$A$ et $B$ sont indépendants, $\\P(A)=0{,}5$ et $\\P(B)=${p4(b)}$. Que vaut $\\P(B\\mid A)$ ?`, juste: b, calcul: a * b / a, faux: [[a * b, "C'est l'intersection."], [b / a, "Il n'y a rien à diviser : $A$ ne change pas la probabilité de $B$."], [a, "C'est $\\P(A)$."]], corr: `<p>Indépendants : $\\P(B\\mid A)=\\P(B)=${p4(b)}$.</p>`}); },
-  () => { const a = choisir([.1, .2, .3]), b = choisir([.4, .5, .25]); return qNum({enonce: `Deux retards $A$ et $B$ sont indépendants, avec $\\P(A)=${p4(a)}$ et $\\P(B)=${p4(b)}$. Probabilité qu'<strong>aucun</strong> des deux ne se produise ?`, juste: (1 - a) * (1 - b), calcul: 1 - (a + b - a * b), faux: [[1 - a * b, "C'est la probabilité de ne pas avoir les deux."], [1 - a - b, "Il manque le terme $\\P(A\\cap B)$, retiré deux fois."], [a * b, "C'est la probabilité d'avoir les deux."]], corr: `<p>$${p4(1 - a)}\\times${p4(1 - b)}=${p4((1 - a) * (1 - b))}$.</p>`}); },
-  () => { const N = 200, a = choisir([80, 100, 120]), b = choisir([50, 60, 90]), i = a * b / N; return qNum({enonce: `Sur ${N} clients, ${a} sont abonnés et ${b} ont acheté ce mois-ci. Combien d'abonnés ont acheté si les deux événements sont indépendants ?`, juste: i, calcul: N * (a / N) * (b / N), faux: [[b, "Cela voudrait dire que tous les acheteurs sont abonnés."], [Math.abs(a - b), "La différence ne donne pas l'intersection."], [a + b, "C'est la somme des deux groupes, pas leur partie commune."]], corr: `<p>$${N}\\times\\frac{${a}}{${N}}\\times\\frac{${b}}{${N}}=${i}$.</p>`}); },
+  () => { const a = choisir([.2, .3, .4, .6]), b = choisir([.15, .25, .5, .7]); return qNum({enonce: `$A$ et $B$ sont indépendants, $\\P(A)=${p4(a)}$ et $\\P(B)=${p4(b)}$. Que vaut $\\P(A\\cap B)$ ?`, juste: a * b, calcul: b * a, faux: [[a + b, "Il faut multiplier, pas additionner."], [0, "Ce serait vrai si $A$ et $B$ étaient incompatibles."], [a + b - a * b, "C'est la probabilité de l'union."]], corr: `<p>$${p4(a)}\\times${p4(b)}=${p4(a * b)}$.</p>`}); },
+  () => { const a = choisir([.2, .3, .4, .6]), b = choisir([.15, .25, .5, .7]); return qNum({enonce: `$A$ et $B$ sont indépendants, $\\P(A)=${p4(a)}$ et $\\P(B)=${p4(b)}$. Que vaut $\\P(A\\cup B)$ ?`, juste: a + b - a * b, calcul: 1 - (1 - a) * (1 - b), faux: [[a + b, "Il faut retirer l'intersection."], [a * b, "C'est la probabilité de l'intersection. On demande l'union."], [1 - a * b, "C'est la probabilité de ne pas avoir les deux."]], corr: `<p>$${p4(a)}+${p4(b)}-${p4(a * b)}=${p4(a + b - a * b)}$.</p>`}); },
+  () => { const a = choisir([.3, .4, .5]), b = choisir([.2, .6]), i = rond(a * b + choisir([.04, -.05]), 4); return qTexte(`$\\P(A)=${p4(a)}$, $\\P(B)=${p4(b)}$ et $\\P(A\\cap B)=${p4(i)}$. Que peut-on dire ?`, `ils ne sont pas indépendants, car $${p4(a)}\\times${p4(b)}\\neq${p4(i)}$`, [[`ils sont indépendants, car $\\P(A\\cap B)\\neq0$`, "Il faut comparer $\\P(A\\cap B)$ au produit $\\P(A)\\times\\P(B)$, pas à zéro."], ["ils sont incompatibles, car $\\P(A)\\neq\\P(B)$", "« Incompatibles » veut dire que l'intersection est vide. Ce n'est pas le cas ici."], ["on ne peut rien dire sans connaître $\\P(A\\cup B)$", "On connaît déjà $\\P(A)$, $\\P(B)$ et $\\P(A\\cap B)$ : cela suffit pour répondre."]], `<p>$${p4(a)}\\times${p4(b)}=${p4(a * b)}\\neq${p4(i)}$.</p>`, () => Math.abs(a * b - i) > 1e-6 ? [] : ["indépendants"]); },
+  () => { const n = alea(2, 4), p = choisir([.1, .2, .4]); return qNum({enonce: `${n} commerciaux ont chacun un rendez-vous avec un client. Pour chaque commercial, la probabilité de signer un contrat est $${p4(p)}$. Ces événements sont indépendants. Quelle est la probabilité qu'au moins un contrat soit signé ?`, juste: 1 - (1 - p) ** n, calcul: sommeDe(1, n, k => pBin(n, p, k)), faux: [[p ** n, "C'est la probabilité que tous les commerciaux signent."], [(1 - p) ** n, "C'est la probabilité qu'aucun commercial ne signe."], [n * p, "On ne peut pas additionner, car plusieurs commerciaux peuvent signer."]], corr: `<p>$1-${p4(1 - p)}^{${n}}${eg(1 - (1 - p) ** n)}$.</p>`}); },
+  () => qTexte("$A$ et $B$ sont incompatibles. Leurs probabilités ne sont pas égales à 0. Sont-ils indépendants ?", "non : si l'un arrive, l'autre devient impossible", [["oui : ils n'ont rien en commun", "S'ils n'ont rien en commun, ils sont incompatibles, pas indépendants."], ["oui : la probabilité de l'intersection est connue", "L'intersection a une probabilité de 0, mais le produit des deux probabilités n'est pas égal à 0."], ["cela dépend des valeurs de leurs probabilités", "Si les deux probabilités ne sont pas égales à 0, la réponse est toujours la même."]], "<p>$\\P(A\\cap B)=0\\neq\\P(A)\\times\\P(B)$.</p>"),
+  () => { const b = choisir([.2, .35, .6]), a = .5; return qNum({enonce: `$A$ et $B$ sont indépendants, $\\P(A)=0{,}5$ et $\\P(B)=${p4(b)}$. Que vaut $\\P(B\\mid A)$ ?`, juste: b, calcul: a * b / a, faux: [[a * b, "C'est la probabilité de l'intersection."], [b / a, "Il ne faut pas diviser : même si on sait que $A$ est arrivé, la probabilité de $B$ ne change pas."], [a, "C'est $\\P(A)$."]], corr: `<p>$A$ et $B$ sont indépendants, donc $\\P(B\\mid A)=\\P(B)=${p4(b)}$.</p>`}); },
+  () => { const a = choisir([.1, .2, .3]), b = choisir([.4, .5, .25]); return qNum({enonce: `Deux bus peuvent être en retard. On note $A$ l'événement « le premier bus est en retard » et $B$ l'événement « le deuxième bus est en retard ». Ces événements sont indépendants, avec $\\P(A)=${p4(a)}$ et $\\P(B)=${p4(b)}$. Quelle est la probabilité qu'<strong>aucun</strong> bus ne soit en retard ?`, juste: (1 - a) * (1 - b), calcul: 1 - (a + b - a * b), faux: [[1 - a * b, "C'est la probabilité de ne pas avoir deux retards. Il peut encore y avoir un retard."], [1 - a - b, "On a retiré $\\P(A\\cap B)$ deux fois : il faut l'ajouter une fois."], [a * b, "C'est la probabilité que les deux bus soient en retard."]], corr: `<p>$${p4(1 - a)}\\times${p4(1 - b)}=${p4((1 - a) * (1 - b))}$.</p>`}); },
+  () => { const N = 200, a = choisir([80, 100, 120]), b = choisir([50, 60, 90]), i = a * b / N; return qNum({enonce: `Sur ${N} clients, ${a} sont abonnés et ${b} ont acheté ce mois-ci. Les événements « être abonné » et « avoir acheté » sont indépendants. Combien d'abonnés ont acheté ce mois-ci ?`, juste: i, calcul: N * (a / N) * (b / N), faux: [[b, "Cela voudrait dire que tous les acheteurs sont abonnés."], [Math.abs(a - b), "On ne trouve pas l'intersection avec une soustraction."], [a + b, "Vous avez additionné les deux groupes. On cherche les clients qui sont dans les deux groupes à la fois."]], corr: `<p>$${N}\\times\\frac{${a}}{${N}}\\times\\frac{${b}}{${N}}=${i}$.</p>`}); },
 ]);
 demarrerP();
 </script>

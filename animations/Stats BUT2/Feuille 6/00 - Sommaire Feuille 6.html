@@ -391,23 +391,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">BUT 2 GEA · Statistiques · Semestre 4</div>
   <h1>Feuille 6&nbsp;: tests d'hypothèses et khi-deux</h1>
-  <p class="chapeau">Une page par notion, à travailler seul, dans l'ordre de la feuille de TD. Le fil rouge&nbsp;: décider à partir d'un échantillon, en connaissant le risque de se tromper.</p>
+  <p class="chapeau">Il y a une page par notion. Vous pouvez travailler seul, dans l'ordre de la feuille de TD. Le but de toute la feuille&nbsp;: prendre une décision avec un échantillon, et connaître le risque de se tromper.</p>
 </div>
 
 <section class="bloc" id="mode">
   <h2>Mode d'emploi</h2>
   <div class="encadre">
     <ol>
-      <li>Suivez l'ordre&nbsp;: la notion 1 donne le vocabulaire des tests, à lire en premier. Les notions 2 et 3 testent une proportion ou une moyenne. Les notions 4 et 5 testent un lien ou une répartition. La notion 6 aide à choisir la bonne méthode, dans tout le cours.</li>
+      <li>Suivez l'ordre. Lisez d'abord la notion 1&nbsp;: elle explique le vocabulaire des tests. Avec les notions 2 et 3, vous testez une proportion ou une moyenne. Avec la notion 4, vous testez s'il y a un lien entre deux variables. Avec la notion 5, vous testez une répartition. La notion 6 vous aide à choisir la bonne méthode, parmi toutes les méthodes du cours.</li>
       <li>Sur chaque page, faites les animations et les exemples <strong>avant</strong> les exercices. Gardez un brouillon et une calculatrice.</li>
-      <li>Entraînez-vous jusqu'à <strong>5 réussites d'affilée</strong> dans la partie «&nbsp;À vous&nbsp;».</li>
-      <li>Puis faites les exercices de la feuille, sur papier, avec la rédaction attendue. Chaque partie d'une page indique les exercices qui lui correspondent (pastille «&nbsp;ex.&nbsp;» en haut de l'écran).</li>
-      <li>Terminez chaque page par son <strong>QCM d'entraînement</strong> (8 questions, avec correction détaillée)&nbsp;: les valeurs changent à chaque fois, refaites-le autant que vous voulez.</li>
+      <li>Entraînez-vous jusqu'à avoir <strong>5 bonnes réponses de suite</strong> dans la partie «&nbsp;À vous&nbsp;».</li>
+      <li>Puis faites les exercices de la feuille sur papier, en rédigeant vos réponses. Sur chaque page, la pastille «&nbsp;ex.&nbsp;» en haut de l'écran indique les exercices que vous pouvez faire.</li>
+      <li>Terminez chaque page par son <strong>QCM d'entraînement</strong> (8 questions, avec correction détaillée). Les nombres changent à chaque fois. Vous pouvez refaire le QCM autant de fois que vous voulez.</li>
     </ol>
     <p class="doux" style="font-size:15px">Les liens ci-dessous fonctionnent si toutes les pages sont dans le même dossier (téléchargez le dossier entier du Drive).</p>
   </div>
   <div class="carte" id="rappels" hidden>
-    <p><strong>Besoin d'un rappel&nbsp;?</strong> Ces pages servent ici&nbsp;:</p>
+    <p><strong>Besoin d'un rappel&nbsp;?</strong> Ces pages peuvent vous aider&nbsp;:</p>
     <ul class="rappels" id="l-rappels"></ul>
   </div>
 </section>
@@ -542,7 +542,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -611,7 +611,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -696,7 +696,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });

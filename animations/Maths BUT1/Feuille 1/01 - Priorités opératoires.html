@@ -392,7 +392,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 1 · environ 7 minutes, plus les exercices et le QCM</div>
   <h1>Priorités opératoires et signes</h1>
-  <p class="chapeau">Dans quel ordre faire les calculs, et pourquoi <span class="m">-3^2</span> ne vaut pas 9. Une calculatrice applique ces règles sans vous demander votre avis&nbsp;: il faut les connaître pour taper le bon calcul.</p>
+  <p class="chapeau">Cette page explique dans quel ordre faire les calculs, et pourquoi <span class="m">-3^2</span> ne vaut pas 9. La calculatrice suit toujours ces règles&nbsp;: il faut les connaître pour taper le bon calcul.</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
@@ -407,12 +407,12 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
       <tr class="total"><td>À payer</td><td>?</td></tr>
     </table>
   </div>
-  <p>Deux employés tapent le calcul sur leur calculatrice. Léa tape <span class="m">4\times5-3</span> et obtient 17. Hugo tape <span class="m">4\times(5-3)</span> et obtient 8. Les nombres sont les mêmes, seules les parenthèses changent.</p>
+  <p>Un client achète 4 articles à 5&nbsp;€ et donne un bon de réduction de 3&nbsp;€. Deux employés calculent le prix à payer avec leur calculatrice. Léa tape <span class="m">4\times5-3</span> et obtient 17. Hugo tape <span class="m">4\times(5-3)</span> et obtient 8. Les nombres sont les mêmes, seules les parenthèses changent.</p>
   <div class="qcm">
-    <p class="question">Le bon de 3&nbsp;€ s'applique une seule fois, sur le total. Quel calcul est le bon&nbsp;?</p>
+    <p class="question">On enlève 3&nbsp;€ une seule fois, sur le prix total. Quel calcul est juste&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="Ce calcul enlève 3 € à <em>chaque</em> article : $4\times(5-3)=4\times2=8$, soit 12 € de remise au lieu de 3 €."><span class="m">4\times(5-3)</span></button>
-      <button type="button" data-v="ok" data-r="Oui : on calcule d'abord le prix des 4 articles ($4\times5=20$), puis on retire le bon : $20-3=17$ €. La multiplication passe avant la soustraction, sans parenthèses."><span class="m">4\times5-3</span></button>
+      <button type="button" data-v="non" data-r="Ce calcul enlève 3 € à <em>chaque</em> article : $4\times(5-3)=4\times2=8$. Le client aurait 12 € de réduction au lieu de 3 €."><span class="m">4\times(5-3)</span></button>
+      <button type="button" data-v="ok" data-r="Oui : on calcule d'abord le prix des 4 articles ($4\times5=20$), puis on enlève le bon : $20-3=17$ €. Les parenthèses sont inutiles, car la multiplication passe avant la soustraction."><span class="m">4\times5-3</span></button>
       <button type="button" data-v="non" data-r="Non : $4\times5-3=17$ mais $4\times(5-3)=8$. Les parenthèses changent l'ordre des calculs, donc le résultat."><span>Les deux donnent le même résultat</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
@@ -422,8 +422,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="1">
   <div class="num">2 · L'idée</div>
-  <h2>Un calcul se réduit morceau par morceau, dans un ordre fixé</h2>
-  <p>À chaque étape, on calcule <strong>un seul morceau</strong>&nbsp;: celui qui est prioritaire (en couleur), puis on recopie le reste. Choisissez une expression et faites-la avancer.</p>
+  <h2>On calcule morceau par morceau, dans un ordre précis</h2>
+  <p>À chaque étape, on calcule <strong>un seul morceau</strong>&nbsp;: celui qui est prioritaire (en couleur). On recopie le reste. Choisissez une expression, puis cliquez sur le bouton pour voir chaque étape.</p>
   <div class="scene">
     <div class="puces" id="puces"></div>
     <div class="reducteur"><div class="md" id="r-expr" data-manuel></div></div>
@@ -438,17 +438,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>L'ordre des priorités</h2>
   <div class="encadre cle">
     <ol class="priorites">
-      <li><span><strong>Les parenthèses</strong>, en commençant par les plus intérieures. Le numérateur et le dénominateur d'une fraction comptent comme des parenthèses&nbsp;: <span class="m">\dfrac{12}{2+4}=\dfrac{12}{6}</span>.</span></li>
+      <li><span><strong>Les parenthèses</strong>, en commençant par celles qui sont à l'intérieur des autres. On calcule le numérateur et le dénominateur d'une fraction comme s'ils étaient entre parenthèses&nbsp;: <span class="m">\dfrac{12}{2+4}=\dfrac{12}{6}</span>.</span></li>
       <li><span><strong>Les puissances</strong>&nbsp;: <span class="m">2\times3^2=2\times9</span>.</span></li>
       <li><span><strong>Les multiplications et les divisions</strong>, de gauche à droite.</span></li>
       <li><span><strong>Les additions et les soustractions</strong>, de gauche à droite&nbsp;: <span class="m">10-4+2=6+2=8</span>, et non <span class="m">10-6</span>.</span></li>
     </ol>
   </div>
   <h3>Le signe moins et les puissances</h3>
-  <p>Un signe moins devant un nombre revient à le multiplier par <span class="m">-1</span>. La puissance passe donc <strong>avant</strong> lui, sauf si une parenthèse l'enferme dans la puissance&nbsp;:</p>
+  <p>Mettre un signe moins devant un nombre, c'est multiplier ce nombre par <span class="m">-1</span>. On calcule donc la puissance <strong>avant</strong> de mettre le signe moins. C'est différent si le signe moins est dans une parenthèse mise au carré&nbsp;:</p>
   <div class="md">\begin{gathered} -3^2=-(3^2)=\pg{-9} \\ \text{mais}\quad (-3)^2=(-3)\times(-3)=\okc{9} \end{gathered}</div>
   <h3>Le signe moins devant une parenthèse</h3>
-  <p>Retrancher une parenthèse, c'est retrancher <strong>tout</strong> son contenu. Si on enlève les parenthèses, tous les signes à l'intérieur changent&nbsp;:</p>
+  <p>Soustraire une parenthèse, c'est soustraire <strong>tout</strong> ce qu'elle contient. Si on enlève les parenthèses, tous les signes à l'intérieur changent&nbsp;:</p>
   <div class="md">\begin{gathered} 7-(2-5)=7-2+5=10 \\ 7-(-3)=7+3=10 \end{gathered}</div>
 
   <h3>Exemple 1 · Guidé</h3>
@@ -463,19 +463,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
         <div class="choix">
           <button type="button" data-v="non" data-r="La soustraction passe en dernier : on ne peut pas commencer par $5-2$."><span class="m">5-2</span></button>
           <button type="button" data-v="ok" data-r="Oui : la parenthèse passe avant tout le reste."><span class="m">1-4</span></button>
-          <button type="button" data-v="non" data-r="Le carré porte sur toute la parenthèse et passe avant la multiplication : on ne peut pas multiplier par 2 tout de suite."><span class="m">2\times(1-4)</span></button>
+          <button type="button" data-v="non" data-r="Le carré s'applique à toute la parenthèse, et il passe avant la multiplication. On ne peut donc pas multiplier par 2 tout de suite."><span class="m">2\times(1-4)</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md">=5-2\times(\op{-3})^2</div>
-      <p><span class="m">1-4=-3</span>. On garde la parenthèse autour de <span class="m">-3</span>&nbsp;: c'est tout le nombre <span class="m">-3</span> qui est élevé au carré.</p>
+      <p><span class="m">1-4=-3</span>. On garde la parenthèse autour de <span class="m">-3</span>&nbsp;: on met au carré le nombre <span class="m">-3</span> entier, avec son signe.</p>
       <div class="qcm">
         <p class="question">Et ensuite&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="ok" data-r="Oui : la puissance passe avant la multiplication. $(-3)^2=(-3)\times(-3)=9$."><span class="m">(-3)^2</span></button>
-          <button type="button" data-v="non" data-r="La puissance passe avant la multiplication : le carré porte sur $-3$ seul."><span class="m">2\times(-3)</span></button>
+          <button type="button" data-v="non" data-r="La puissance passe avant la multiplication : le carré s'applique seulement à $-3$."><span class="m">2\times(-3)</span></button>
           <button type="button" data-v="non" data-r="La soustraction passe en dernier."><span class="m">5-2</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -483,10 +483,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="md">=5-\op{2\times9}=5-18=-13</div>
-      <p>Le carré d'un nombre négatif est positif. Puis la multiplication avant la soustraction&nbsp;: <span class="m">2\times9=18</span>, et enfin <span class="m">5-18=-13</span>.</p>
+      <p>Le carré d'un nombre négatif est positif. Ensuite, on fait la multiplication&nbsp;: <span class="m">2\times9=18</span>. On finit par la soustraction&nbsp;: <span class="m">5-18=-13</span>.</p>
     </div>
     <div class="etape">
-      <p><strong>Sur votre copie</strong>, une étape par ligne&nbsp;:</p>
+      <p><strong>Sur votre copie</strong>, écrivez une étape par ligne&nbsp;:</p>
       <div class="carte"><div class="md">\begin{aligned} 5-2\times(1-4)^2 &= 5-2\times(-3)^2 \\ &= 5-2\times 9 \\ &= 5-18 \\ &= -13 \end{aligned}</div></div>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
@@ -500,7 +500,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
         <p class="question">Que calcule-t-on en premier&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="ok" data-r="Oui : la parenthèse d'abord. $6-9=-3$."><span class="m">6-9</span></button>
-          <button type="button" data-v="bof" data-r="C'est permis : $2^2$ et la parenthèse sont deux morceaux indépendants. Mais prenez l'habitude de commencer par les parenthèses."><span class="m">2^2</span></button>
+          <button type="button" data-v="bof" data-r="C'est permis, car on n'a pas besoin de la parenthèse pour calculer $2^2$. Mais prenez l'habitude de commencer par les parenthèses."><span class="m">2^2</span></button>
           <button type="button" data-v="non" data-r="Le $9$ est dans la parenthèse : on calcule d'abord $6-9$ en entier."><span class="m">9-2^2</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
@@ -512,7 +512,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
         <p class="question">Combien vaut <span class="m">-2^2</span> dans cette expression&nbsp;?</p>
         <div class="choix">
           <button type="button" data-v="non" data-r="Le signe moins n'est pas dans la puissance : $-2^2=-(2^2)=-4$."><span class="m">+4</span></button>
-          <button type="button" data-v="ok" data-r="Oui : la puissance porte sur 2 seul, $2^2=4$, puis on retranche."><span class="m">-4</span></button>
+          <button type="button" data-v="ok" data-r="Oui : la puissance s'applique seulement à 2. On calcule $2^2=4$, puis on met le signe moins."><span class="m">-4</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -520,7 +520,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="etape">
       <div class="md">=-(-3)-4</div>
       <div class="saisie" data-reponse="-1" data-ok="Exact : $-(-3)=3$, puis $3-4=-1$."
-           data-non="Pas tout à fait. Retrancher $-3$, c'est ajouter $3$ : $-(-3)=3$."
+           data-non="Pas tout à fait. Soustraire $-3$, c'est ajouter $3$ : $-(-3)=3$."
            data-aide="$-(-3)-4=3-4$. Combien cela fait-il ?">
         <p class="question">À vous&nbsp;: quel est le résultat&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Résultat</label><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
@@ -543,22 +543,22 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="copie">
       <div class="titre">Copie A · Calculer <span class="m">12-4\times2+6\div3</span></div>
       <button type="button" class="ligne" data-r="Juste : la multiplication est faite en premier."><span class="m">=12-8+6\div3</span></button>
-      <button type="button" class="ligne" data-r="Juste : $12-8=4$, et $6\div3$ est un terme à part, qu&#x27;on peut garder pour plus tard."><span class="m">=4+6\div3</span></button>
-      <button type="button" class="ligne" data-faux="La division passe avant l&#x27;addition : $4+6\div3=4+2=6$. Ici on a additionné $4+6$ d&#x27;abord."><span class="m">=10\div3</span></button>
+      <button type="button" class="ligne" data-r="Juste : $12-8=4$, et on peut calculer $6\div3$ plus tard."><span class="m">=4+6\div3</span></button>
+      <button type="button" class="ligne" data-faux="La division passe avant l&#x27;addition : $4+6\div3=4+2=6$. Ici, on a fait l&#x27;addition $4+6$ d&#x27;abord."><span class="m">=10\div3</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Calculer <span class="m">-3^2+(-2)^3</span></div>
-      <button type="button" class="ligne" data-faux="Sans parenthèses, la puissance ne porte que sur 3 : $-3^2=-9$. Le résultat juste est $-9-8=-17$."><span class="m">=9+(-2)^3</span></button>
-      <button type="button" class="ligne" data-r="Juste à partir de la ligne précédente : $(-2)^3=-8$, puissance impaire d&#x27;un négatif."><span class="m">=9-8</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">=1</span></button>
+      <button type="button" class="ligne" data-faux="Sans parenthèses, la puissance s&#x27;applique seulement à 3 : $-3^2=-9$. Le résultat juste est $-9-8=-17$."><span class="m">=9+(-2)^3</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste ($(-2)^3=-8$), mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">=9-8</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">=1</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie C · Calculer <span class="m">5-(3-2\times4)</span></div>
-      <button type="button" class="ligne" data-r="Juste : dans la parenthèse, la multiplication d&#x27;abord."><span class="m">=5-(3-8)</span></button>
-      <button type="button" class="ligne" data-faux="En retirant une parenthèse précédée d&#x27;un moins, tous ses signes changent : $5-(3-8)=5-(-5)=10$."><span class="m">=5-3-8</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle correctement de la ligne précédente. L&#x27;erreur est avant."><span class="m">=-6</span></button>
+      <button type="button" class="ligne" data-r="Juste : dans la parenthèse, on fait la multiplication d&#x27;abord."><span class="m">=5-(3-8)</span></button>
+      <button type="button" class="ligne" data-faux="Quand on enlève une parenthèse qui a un signe moins devant, tous les signes à l&#x27;intérieur changent : $5-(3-8)=5-(-5)=10$."><span class="m">=5-3-8</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">=-6</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -569,7 +569,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="1">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous sur des calculs tirés au hasard</h2>
-  <p>À chaque étape, choisissez le morceau à calculer en premier&nbsp;: la page écrit la ligne obtenue. À la fin, donnez le résultat.</p>
+  <p>À chaque étape, choisissez le morceau à calculer en premier. La page écrit alors la ligne suivante. À la fin, donnez le résultat.</p>
   <p>Objectif&nbsp;: <strong>5 réussites d'affilée</strong>, sans erreur et sans regarder la correction.</p>
   <div class="scene exo" id="exo"></div>
 </section>
@@ -581,10 +581,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="memo">
     <ol>
       <li>Ordre&nbsp;: <strong>parenthèses</strong>, <strong>puissances</strong>, <strong>× et ÷</strong>, puis <strong>+ et −</strong> (de gauche à droite à chaque niveau).</li>
-      <li>Une barre de fraction met des parenthèses invisibles autour du numérateur et du dénominateur.</li>
+      <li>On calcule le numérateur et le dénominateur d'une fraction comme s'ils étaient entre parenthèses.</li>
       <li><span class="m">-a^2=-(a^2)</span> est négatif&nbsp;; <span class="m">(-a)^2</span> est positif.</li>
-      <li>Retrancher une parenthèse change tous ses signes&nbsp;: <span class="m">-(b-c)=-b+c</span>.</li>
-      <li>Un calcul par ligne&nbsp;: on recopie ce qui n'a pas encore été calculé.</li>
+      <li>Quand on soustrait une parenthèse, tous ses signes changent&nbsp;: <span class="m">-(b-c)=-b+c</span>.</li>
+      <li>Faites un seul calcul par ligne, et recopiez ce qui n'est pas encore calculé.</li>
     </ol>
   </div>
   <div class="suite">
@@ -726,7 +726,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -795,7 +795,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -880,7 +880,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1033,7 +1033,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1078,12 +1078,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1452,9 +1452,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1585,10 +1585,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1673,9 +1673,9 @@ const EXPRESSIONS = [
   ["20\\div2+3", [["\\op{20\\div2}+3", "La division passe avant l'addition."], ["\\op{10+3}", "Il ne reste qu'une addition."], ["13", "Résultat : 13."]]],
   ["\\dfrac{20}{2+3}", [["\\dfrac{20}{\\op{2+3}}", "Le dénominateur se calcule en entier, comme une parenthèse."], ["\\op{\\dfrac{20}{5}}", "Il ne reste qu'une division."], ["4", "Résultat : 4."]]],
   ["2\\times3^2", [["2\\times\\op{3^2}", "La puissance passe avant la multiplication."], ["\\op{2\\times9}", "Il ne reste qu'une multiplication."], ["18", "Résultat : 18, et non $6^2=36$."]]],
-  ["-3^2", [["-\\op{3^2}", "La puissance ne porte que sur 3 : on la calcule d'abord, le signe moins vient après."], ["-9", "Résultat : $-9$."]]],
+  ["-3^2", [["-\\op{3^2}", "La puissance s'applique seulement à 3 : on la calcule d'abord, puis on met le signe moins."], ["-9", "Résultat : $-9$."]]],
   ["(-3)^2", [["\\op{(-3)^2}", "La parenthèse met le signe moins dans la puissance : $(-3)\\times(-3)$."], ["9", "Résultat : 9."]]],
-  ["8-(5-9)", [["8-(\\op{5-9})", "La parenthèse d'abord : $5-9=-4$."], ["\\op{8-(-4)}", "Retrancher $-4$, c'est ajouter 4."], ["12", "Résultat : 12."]]],
+  ["8-(5-9)", [["8-(\\op{5-9})", "La parenthèse d'abord : $5-9=-4$."], ["\\op{8-(-4)}", "Soustraire $-4$, c'est ajouter 4."], ["12", "Résultat : 12."]]],
 ];
 (() => {
   const puces = $("#puces"), expr = $("#r-expr"), regle = $("#r-regle"), bS = $("#r-suivant");
@@ -1735,7 +1735,7 @@ const MODELES = [
   { nom: "-a^2+b", tirer() {
     const a = alea(2, 9), b = alea(1, 90), v = -a * a + b;
     return { depart: `-${a}^2+${b}`, valeur: v, etapes: [
-      { choix: `$${a}^2$, puis le signe moins`, ok: `Oui : la puissance ne porte que sur $${a}$, le signe moins s'applique ensuite.`,
+      { choix: `$${a}^2$, puis le signe moins`, ok: `Oui : la puissance s'applique seulement à $${a}$. On met le signe moins après.`,
         indice: "Le signe moins est-il dans la puissance ? Il n'y a pas de parenthèse.",
         faux: [{choix: `$(-${a})^2$`, v: "non", r: `Sans parenthèses, le signe moins n'est pas dans la puissance : $-${a}^2=-(${a}^2)=-${a * a}$.`},
                {choix: `$-${a}+${b}$`, v: "non", r: "La puissance passe avant l'addition."}],
@@ -1744,9 +1744,9 @@ const MODELES = [
   { nom: "a/(b+c)-d", tirer() {
     const b = alea(2, 6), c = alea(1, 6), s = b + c, q = alea(2, 9), a = q * s, d = alea(1, 15), v = q - d;
     return { depart: `\\dfrac{${a}}{${b}+${c}}-${d}`, valeur: v, etapes: [
-      { choix: `$${b}+${c}$`, ok: "Oui : le dénominateur se calcule en entier, comme une parenthèse.", indice: "La barre de fraction met des parenthèses invisibles.",
-        faux: [{choix: `$\\dfrac{${a}}{${b}}$`, v: "non", r: `Le dénominateur est $${b}+${c}$ tout entier : on ne divise pas par $${b}$ seul.`},
-               {choix: `$${c}-${d}$`, v: "non", r: `Le $${c}$ est sous la barre de fraction : il ne se mélange pas avec le $-${d}$.`}],
+      { choix: `$${b}+${c}$`, ok: "Oui : le dénominateur se calcule en entier, comme une parenthèse.", indice: "On calcule le dénominateur comme s'il était entre parenthèses.",
+        faux: [{choix: `$\\dfrac{${a}}{${b}}$`, v: "non", r: `On divise par tout le dénominateur, $${b}+${c}$, et pas seulement par $${b}$.`},
+               {choix: `$${c}-${d}$`, v: "non", r: `Le $${c}$ est sous la barre de fraction : on ne peut pas le calculer avec $-${d}$.`}],
         ligne: `\\dfrac{${a}}{${s}}-${d}`, note: "\\text{dénominateur}" },
       { choix: `$\\dfrac{${a}}{${s}}$`, ok: "Oui : la division passe avant la soustraction.", indice: "Il reste une division et une soustraction.",
         faux: [{choix: `$${s}-${d}$`, v: "non", r: "La division passe avant la soustraction."}],
@@ -1757,14 +1757,14 @@ const MODELES = [
     const v = a - (b - c);
     return { depart: `${a}-(${b}-${c})`, valeur: v, etapes: [
       { choix: `$${b}-${c}$`, ok: "Oui : la parenthèse d'abord.", indice: "Commencez par ce qui est entre parenthèses.",
-        faux: [{choix: `$${a}-${b}$`, v: "non", r: `On ne peut pas casser la parenthèse : $${a}-(${b}-${c})$ retranche tout le nombre $${b}-${c}$.`}],
+        faux: [{choix: `$${a}-${b}$`, v: "non", r: `On calcule d'abord la parenthèse : dans $${a}-(${b}-${c})$, on soustrait tout le nombre $${b}-${c}$.`}],
         ligne: `${a}-${p(b - c)}`, note: "\\text{parenthèse}" }] };
   }},
   { nom: "a-b+c", tirer() {
     const a = alea(5, 20), b = alea(1, 15), c = alea(1, 15), v = a - b + c;
     return { depart: `${a}-${b}+${c}`, valeur: v, etapes: [
-      { choix: `$${a}-${b}$`, ok: "Oui : additions et soustractions se font de gauche à droite.", indice: "Même niveau de priorité : dans quel sens lit-on ?",
-        faux: [{choix: `$${b}+${c}$`, v: "non", r: `De gauche à droite : $${a}-${b}+${c}$ n'est pas $${a}-(${b}+${c})$.`}],
+      { choix: `$${a}-${b}$`, ok: "Oui : les additions et les soustractions se font de gauche à droite.", indice: "L'addition et la soustraction ont la même priorité. Dans quel sens faut-il calculer ?",
+        faux: [{choix: `$${b}+${c}$`, v: "non", r: `On calcule de gauche à droite : $${a}-${b}+${c}$ n'est pas égal à $${a}-(${b}+${c})$.`}],
         ligne: `${nt(a - b)}+${c}`, note: "\\text{de gauche à droite}" }] };
   }},
 ];
@@ -1790,39 +1790,39 @@ const qCalcul = (expr, juste, faux, corr) => ({
 const QCM = [
   () => { const a = alea(10, 30), b = alea(2, 6), c = alea(2, 6);
     return qCalcul(`${a}-${b}\\times${c}`, a - b * c,
-      [{v: (a - b) * c, r: "La multiplication passe avant la soustraction."}, {v: a - b - c, r: `Le $${b}$ et le $${c}$ se multiplient, ils ne se soustraient pas.`}, {v: b * c - a, r: "Attention à l'ordre de la soustraction."}],
+      [{v: (a - b) * c, r: "La multiplication passe avant la soustraction."}, {v: a - b - c, r: `Il faut multiplier $${b}$ et $${c}$, pas les soustraire.`}, {v: b * c - a, r: "La soustraction est faite à l'envers."}],
       `<p>La multiplication d'abord : $${a}-${b}\\times${c}=${a}-${b * c}=${nt(a - b * c)}$.</p>`); },
   () => { const a = alea(2, 7), b = alea(1, 30);
     return qCalcul(`-${a}^2+${b}`, b - a * a,
-      [{v: b + a * a, r: `Sans parenthèses, la puissance ne porte que sur $${a}$ : $-${a}^2=-${a * a}$.`}, {v: -(a + b), r: "La puissance passe avant tout le reste."}, {v: (b - a) ** 2, r: "On ne met pas tout au carré."}],
+      [{v: b + a * a, r: `Sans parenthèses, la puissance s'applique seulement à $${a}$ : $-${a}^2=-${a * a}$.`}, {v: -(a + b), r: "La puissance passe avant tout le reste."}, {v: (b - a) ** 2, r: "On ne met pas tout au carré."}],
       `<p>$-${a}^2=-(${a}^2)=-${a * a}$, donc $-${a}^2+${b}=${nt(b - a * a)}$.</p>`); },
   () => { const a = alea(2, 5), n = choisir([2, 3, 4]), v = (-a) ** n;
     return qCalcul(`(-${a})^${n}`, v,
-      [{v: -v, r: `Puissance ${n % 2 ? "impaire" : "paire"} d'un négatif : le résultat est ${n % 2 ? "négatif" : "positif"}.`}, {v: -a * n, r: `Une puissance n'est pas une multiplication par $${n}$ : $(-${a})^${n}$ multiplie $-${a}$ par lui-même ${n} fois.`}],
-      `<p>$(-${a})^${n}=${Array(n).fill(`(-${a})`).join("\\times")}=${nt(v)}$ : ${n} facteurs négatifs, ${n % 2 ? "le signe reste moins" : "les signes moins s'annulent par paires"}.</p>`); },
+      [{v: -v, r: `Quand la puissance d'un nombre négatif est ${n % 2 ? "impaire" : "paire"}, le résultat est ${n % 2 ? "négatif" : "positif"}.`}, {v: -a * n, r: `Une puissance n'est pas une multiplication par $${n}$ : dans $(-${a})^${n}$, on écrit ${n} fois le facteur $-${a}$.`}],
+      `<p>$(-${a})^${n}=${Array(n).fill(`(-${a})`).join("\\times")}=${nt(v)}$. Il y a ${n} facteurs négatifs, donc ${n % 2 ? "le résultat est négatif" : "le résultat est positif : les signes moins s'annulent deux par deux"}.</p>`); },
   () => { const a = alea(1, 15); let b, c; do { b = alea(1, 12); c = alea(1, 15); } while (b === c);
     return qCalcul(`${a}-(${b}-${c})`, a - b + c,
-      [{v: a - b - c, r: "Retrancher une parenthèse change <strong>tous</strong> ses signes : $-(b-c)=-b+c$."}, {v: a + b - c, r: "Le premier terme de la parenthèse change de signe lui aussi."}],
+      [{v: a - b - c, r: "Quand on soustrait une parenthèse, <strong>tous</strong> ses signes changent : $-(b-c)=-b+c$."}, {v: a + b - c, r: "Le premier terme de la parenthèse change de signe lui aussi."}],
       `<p>$${a}-(${b}-${c})=${a}-${nt(b - c, true)}=${nt(a - b + c)}$, ou $${a}-${b}+${c}$.</p>`); },
   () => { const b = alea(1, 6), c = alea(1, 6), q = alea(2, 9), a = q * (b + c); let d; do d = alea(1, 12); while (d === b + c);
     return qCalcul(`\\dfrac{${a}}{${b}+${c}}-${d}`, q - d,
-      [{v: a / b + c - d, r: `Le dénominateur est $${b}+${c}$ tout entier : la barre de fraction met des parenthèses invisibles.`}, {v: a / (b + c - d), r: `Le $-${d}$ n'est pas sous la barre de fraction.`}],
+      [{v: a / b + c - d, r: `Il faut diviser par tout le dénominateur, $${b}+${c}$, comme s'il était entre parenthèses.`}, {v: a / (b + c - d), r: `Le $-${d}$ n'est pas sous la barre de fraction.`}],
       `<p>$\\dfrac{${a}}{${b}+${c}}-${d}=\\dfrac{${a}}{${b + c}}-${d}=${q}-${d}=${nt(q - d)}$.</p>`); },
   () => { const a = alea(1, 20), b = alea(2, 5), c = alea(2, 5);
     return qCalcul(`${a}+${b}\\times${c}^2`, a + b * c * c,
-      [{v: a + (b * c) ** 2, r: `La puissance ne porte que sur $${c}$ : $${b}\\times${c}^2=${b}\\times${c * c}$.`}, {v: (a + b) * c * c, r: "L'addition passe en dernier."}, {v: a + 2 * b * c, r: "$c^2$ veut dire $c\\times c$, pas $2c$."}],
-      `<p>Puissance, puis multiplication, puis addition : $${a}+${b}\\times${c * c}=${a}+${b * c * c}=${a + b * c * c}$.</p>`); },
+      [{v: a + (b * c) ** 2, r: `La puissance s'applique seulement à $${c}$ : $${b}\\times${c}^2=${b}\\times${c * c}$.`}, {v: (a + b) * c * c, r: "L'addition passe en dernier."}, {v: a + 2 * b * c, r: "$c^2$ veut dire $c\\times c$, pas $2c$."}],
+      `<p>On calcule la puissance, puis la multiplication, puis l'addition : $${a}+${b}\\times${c * c}=${a}+${b * c * c}=${a + b * c * c}$.</p>`); },
   () => { const p = alea(20, 90), q = alea(2, 6), r = alea(2, 6);
     return { enonce: `Pour calculer $\\dfrac{${p}}{${q}+${r}}$ sur une calculatrice, que faut-il taper&nbsp;?`,
       choix: [{t: `$${p}\\div(${q}+${r})$`, ok: true},
         {t: `$${p}\\div${q}+${r}$`, r: `La calculatrice divise d'abord : elle calcule $\\frac{${p}}{${q}}+${r}$.`},
-        {t: `$${p}\\div${q}+${p}\\div${r}$`, r: `C'est $\\frac{${p}}{${q}}+\\frac{${p}}{${r}}$ : on ne sépare pas une somme au dénominateur.`}],
-      corr: `<p>Le dénominateur entier doit être entre parenthèses : $${p}\\div(${q}+${r})$.</p>` };
+        {t: `$${p}\\div${q}+${p}\\div${r}$`, r: `Ce calcul donne $\\frac{${p}}{${q}}+\\frac{${p}}{${r}}$. On ne peut pas couper le dénominateur en deux.`}],
+      corr: `<p>Il faut mettre tout le dénominateur entre parenthèses : $${p}\\div(${q}+${r})$.</p>` };
   },
   () => { const a = alea(10, 25), b = alea(2, 9), c = alea(2, 9);
     return qCalcul(`${a}-${b}+${c}`, a - b + c,
-      [{v: a - b - c, r: `De gauche à droite : $${a}-${b}+${c}$ n'est pas $${a}-(${b}+${c})$.`}, {v: a + b + c, r: "Le signe moins devant $" + b + "$ compte."}],
-      `<p>Additions et soustractions se font de gauche à droite : $${a}-${b}=${a - b}$, puis $${a - b}+${c}=${a - b + c}$.</p>`); },
+      [{v: a - b - c, r: `On calcule de gauche à droite : $${a}-${b}+${c}$ n'est pas égal à $${a}-(${b}+${c})$.`}, {v: a + b + c, r: "Il y a un signe moins devant $" + b + "$."}],
+      `<p>Les additions et les soustractions se font de gauche à droite : $${a}-${b}=${a - b}$, puis $${a - b}+${c}=${a - b + c}$.</p>`); },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

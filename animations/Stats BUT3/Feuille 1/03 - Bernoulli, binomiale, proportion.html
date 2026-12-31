@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 3 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Bernoulli, binomiale et proportion</h1>
-  <p class="chapeau">Satisfait ou non, en retard ou non, conforme ou non&nbsp;: beaucoup de données de gestion sont des oui et des non. En les codant par 1 et 0, une proportion devient une moyenne.</p>
+  <p class="chapeau">Le client est-il satisfait&nbsp;? La livraison est-elle en retard&nbsp;? En gestion, la réponse est souvent oui ou non. On écrit 1 pour oui et 0 pour non. La moyenne de ces 1 et de ces 0 est alors une proportion.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Neuf livraisons sur dix</h2>
-<p>Un transporteur livre à l'heure 9 fois sur 10. On suit 50 livraisons, indépendantes les unes des autres.</p>
+<p>Un transporteur livre à l'heure 9 fois sur 10. On observe 50 livraisons. Elles sont indépendantes&nbsp;: un retard sur une livraison ne change rien pour les autres.</p>
 <div class="qcm">
-  <p class="question">Combien de livraisons à l'heure va-t-on observer&nbsp;?</p>
+  <p class="question">Parmi ces 50 livraisons, combien vont arriver à l'heure&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="45 est le nombre attendu &lt;strong&gt;en moyenne&lt;/strong&gt;. On peut très bien en observer 43 ou 47."><span>45, exactement</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $50\times0{,}9=45$ en moyenne. Le nombre exact dépend du hasard."><span>Autour de 45, mais cela varie</span></button>
-    <button type="button" data-v="non" data-r="Tous ces nombres sont possibles, mais observer 10 livraisons à l&#x27;heure serait extraordinaire."><span>N'importe quel nombre entre 0 et 50, sans préférence</span></button>
+    <button type="button" data-v="non" data-r="45 est le nombre &lt;strong&gt;moyen&lt;/strong&gt; de livraisons à l&#x27;heure. On peut aussi en avoir 43 ou 47."><span>45, exactement</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $50\times0{,}9=45$ en moyenne. Le nombre exact dépend du hasard."><span>Environ 45, un peu plus ou un peu moins</span></button>
+    <button type="button" data-v="non" data-r="Tous ces nombres sont possibles, mais ils n&#x27;ont pas la même probabilité. Par exemple, il est presque impossible d&#x27;avoir seulement 10 livraisons à l&#x27;heure."><span>Tous les nombres entre 0 et 50 ont la même probabilité</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee" data-exercices="3 (questions 1 à 3)">
 <div class="num">2 · L'idée</div>
-<h2>Compter des 1</h2>
-<p>On code 1 pour «&nbsp;à l'heure&nbsp;» et 0 pour «&nbsp;en retard&nbsp;». La somme des 0 et des 1 est le nombre de succès <span class="m">K</span>&nbsp;; leur moyenne est la proportion <span class="m">\widehat P=\frac Kn\text{.}</span> Réglez <span class="m">n</span> et <span class="m">p\text{,}</span> puis passez de <span class="m">K</span> à <span class="m">\widehat P\text{.}</span></p>
+<h2>Écrire 1 pour oui et 0 pour non</h2>
+<p>On écrit 1 si la livraison est à l'heure (c'est un succès) et 0 si elle est en retard. La somme des 0 et des 1 est le nombre de succès <span class="m">K\text{.}</span> La moyenne des 0 et des 1 est la proportion de succès <span class="m">\widehat P=\frac Kn\text{.}</span> Avec les curseurs, changez <span class="m">n</span> (le nombre de livraisons) et <span class="m">p</span> (la probabilité d'un succès). Avec les boutons, passez de <span class="m">K</span> à <span class="m">\widehat P\text{.}</span></p>
 <div class="scene">
 <div class="puces" id="p-kp" role="group"><button type="button" data-k="0">Nombre <span class="m">K</span></button><button type="button" data-k="1">Proportion <span class="m">\widehat P</span></button></div>
 <svg class="graphe" id="g-bin" role="img" aria-label="Loi du nombre de succès ou de la proportion observée"></svg>
@@ -457,45 +457,45 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="curseur"><label for="r-p"><span class="m">p</span></label><input id="r-p" type="range" min="0.05" max="0.95" step="0.05" value="0.9"><b id="v-r-p"></b></div>
 </div>
 <div class="encadre cle">
-<p><strong>Bernoulli</strong> <span class="m">X\sim\cB(p)</span>&nbsp;: une seule réponse, 1 ou 0.</p>
+<p><strong>Bernoulli</strong> <span class="m">X\sim\cB(p)</span>&nbsp;: il y a une seule réponse, 1 ou 0. Elle vaut 1 avec la probabilité <span class="m">p\text{.}</span></p>
 <div class="md">\E(X)=p\qquad \Var(X)=p(1-p)</div>
-<p><strong>Binomiale</strong> <span class="m">K\sim\cB(n,p)</span>&nbsp;: nombre de succès en <span class="m">n</span> essais <strong>indépendants</strong>, de <strong>même probabilité</strong> <span class="m">p\text{.}</span></p>
+<p><strong>Binomiale</strong> <span class="m">K\sim\cB(n,p)</span>&nbsp;: on compte les succès dans <span class="m">n</span> essais. Les essais sont <strong>indépendants</strong> et ils ont tous la <strong>même probabilité</strong> <span class="m">p</span> de succès.</p>
 <div class="md">\E(K)=np\qquad \Var(K)=np(1-p)</div>
 </div>
 <div class="encadre cle">
 <p><strong>Proportion observée</strong> <span class="m">\widehat P=\frac Kn</span>&nbsp;:</p>
 <div class="md">\E(\widehat P)=p\qquad \Var(\widehat P)=\frac{p(1-p)}{n}</div>
-<p>En moyenne, <span class="m">\widehat P</span> tombe sur <span class="m">p\text{.}</span> Et plus <span class="m">n</span> est grand, moins elle varie.</p>
+<p>En moyenne, <span class="m">\widehat P</span> est égale à <span class="m">p\text{.}</span> Plus <span class="m">n</span> est grand, moins <span class="m">\widehat P</span> varie.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="3">
 <div class="num">3 · La méthode</div>
-<h2>De la réponse à la proportion</h2>
+<h2>Calculer l'espérance et la variance</h2>
 <div class="encadre">
 <ol>
-<li>Dire ce que valent 1 et 0, et donner <span class="m">p\text{.}</span></li>
-<li>Vérifier&nbsp;: essais indépendants, même probabilité à chaque fois.</li>
+<li>Dire ce que veulent dire 1 et 0, et donner <span class="m">p\text{.}</span></li>
+<li>Vérifier que les essais sont indépendants et qu'ils ont tous la même probabilité de succès.</li>
 <li>Calculer <span class="m">np</span> et <span class="m">np(1-p)</span> pour le nombre de succès.</li>
-<li>Diviser par <span class="m">n</span> pour passer à la proportion&nbsp;: l'espérance est divisée par <span class="m">n\text{,}</span> la variance par <span class="m">n^2\text{.}</span></li>
+<li>Pour la proportion, diviser l'espérance par <span class="m">n</span> et la variance par <span class="m">n^2\text{.}</span></li>
 </ol>
 </div>
 <h3>Exemple 1 · Un centre d'appels (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Chaque appel aboutit avec la probabilité <span class="m">p=0{,}75\text{.}</span> On passe 40 appels indépendants. <span class="m">X_i</span> vaut 1 si l'appel <span class="m">i</span> aboutit, 0 sinon.</p>
+<p>Un centre d'appels téléphone à des clients. La probabilité qu'un client réponde est <span class="m">p=0{,}75\text{.}</span> On passe 40 appels indépendants. Pour chaque appel <span class="m">i\text{,}</span> on note <span class="m">X_i=1</span> si le client répond et <span class="m">X_i=0</span> sinon.</p>
 <div class="qcm">
   <p class="question">Que vaut <span class="m">\Var(X_i)</span>&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: $p(1-p)\text{.}$"><span><span class="m">0{,}75\times0{,}25=0{,}1875</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est l&#x27;espérance."><span><span class="m">0{,}75</span></span></button>
-    <button type="button" data-v="non" data-r="On multiplie $p$ par $1-p\text{.}$"><span><span class="m">0{,}75^2</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est l&#x27;espérance, pas la variance."><span><span class="m">0{,}75</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut multiplier $p$ par $1-p\text{,}$ pas par $p\text{.}$"><span><span class="m">0{,}75^2</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Le nombre d'appels aboutis est <span class="m">K=X_1+\cdots+X_{40}\text{,}</span> donc <span class="m">K\sim\cB(40\,;\,0{,}75)\text{.}</span></p>
+<p>Le nombre de clients qui répondent est <span class="m">K=X_1+\cdots+X_{40}\text{,}</span> donc <span class="m">K\sim\cB(40\,;\,0{,}75)\text{.}</span></p>
 <div class="md">\E(K)=40\times0{,}75=30</div>
 <div class="md">\Var(K)=40\times0{,}1875=7{,}5</div>
 </div>
@@ -504,15 +504,15 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="md">\begin{aligned}\E(\widehat P)&amp;=\frac{30}{40}=0{,}75\\ \Var(\widehat P)&amp;=\frac{7{,}5}{40^2}\approx0{,}0047\end{aligned}</div>
 </div>
 <div class="etape">
-<p>On observe finalement 33 appels aboutis&nbsp;: <span class="m">\hat p=\frac{33}{40}=0{,}825\text{.}</span> L'écart avec 0,75 n'a rien d'anormal&nbsp;: <span class="m">\widehat P</span> varie d'une série d'appels à l'autre.</p>
+<p>On passe les 40 appels, et 33 clients répondent. La proportion observée est <span class="m">\hat p=\frac{33}{40}=0{,}825\text{.}</span> Ce n'est pas exactement 0,75, et c'est normal&nbsp;: <span class="m">\widehat P</span> change quand on recommence avec 40 autres appels.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Probabilité que les deux premiers appels aboutissent&nbsp;?</p>
+  <p class="question">Quelle est la probabilité que les deux premiers clients répondent&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: on multiplie, parce que les appels sont indépendants."><span><span class="m">0{,}75\times0{,}75=0{,}5625</span></span></button>
-    <button type="button" data-v="non" data-r="On obtient 1,5&nbsp;: une probabilité ne dépasse pas 1."><span><span class="m">0{,}75+0{,}75</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est la part de ces deux appels dans la série, pas une probabilité de réussite."><span><span class="m">\frac{2}{40}</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: les appels sont indépendants, donc on multiplie les probabilités."><span><span class="m">0{,}75\times0{,}75=0{,}5625</span></span></button>
+    <button type="button" data-v="non" data-r="Le résultat est 1,5. C&#x27;est impossible&nbsp;: une probabilité ne dépasse jamais 1."><span><span class="m">0{,}75+0{,}75</span></span></button>
+    <button type="button" data-v="non" data-r="Ce calcul dit que 2 appels sur 40 sont les premiers. Il ne donne pas la probabilité que les clients répondent."><span><span class="m">\frac{2}{40}</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -522,22 +522,22 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h3>Exemple 2 · Les paniers abandonnés (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Sur un site, 30&nbsp;% des paniers sont abandonnés. On observe 100 paniers indépendants. <span class="m">K</span> est le nombre d'abandons.</p>
-<div class="saisie" data-reponse="30" data-ok="Exact&nbsp;: $100\times0{,}3=30\text{.}$" data-non="$\E(K)=np\text{.}$" data-aide="$100\times0{,}3\text{.}$">
+<p>Sur un site de vente en ligne, 30&nbsp;% des paniers sont abandonnés&nbsp;: le client part sans payer. On observe 100 paniers indépendants. On note <span class="m">K</span> le nombre de paniers abandonnés.</p>
+<div class="saisie" data-reponse="30" data-ok="Exact&nbsp;: $100\times0{,}3=30\text{.}$" data-non="Utilisez la formule $\E(K)=np\text{.}$" data-aide="$100\times0{,}3\text{.}$">
   <p class="question">Que vaut <span class="m">\E(K)</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\E(K)=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="21" data-ok="Exact&nbsp;: $100\times0{,}3\times0{,}7=21\text{.}$" data-non="$\Var(K)=np(1-p)\text{.}$" data-aide="$100\times0{,}3\times0{,}7\text{.}$">
+<div class="saisie" data-reponse="21" data-ok="Exact&nbsp;: $100\times0{,}3\times0{,}7=21\text{.}$" data-non="Utilisez la formule $\Var(K)=np(1-p)\text{.}$" data-aide="$100\times0{,}3\times0{,}7\text{.}$">
   <p class="question">Que vaut <span class="m">\Var(K)</span>&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">\Var(K)=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.0021" data-ok="Exact&nbsp;: $\frac{0{,}21}{100}=0{,}0021\text{.}$" data-non="$\frac{p(1-p)}{n}\text{.}$" data-aide="$\frac{0{,}3\times0{,}7}{100}\text{.}$">
+<div class="saisie" data-reponse="0.0021" data-ok="Exact&nbsp;: $\frac{0{,}21}{100}=0{,}0021\text{.}$" data-non="Utilisez la formule $\frac{p(1-p)}{n}\text{.}$" data-aide="$\frac{0{,}3\times0{,}7}{100}\text{.}$">
   <p class="question">Que vaut <span class="m">\Var(\widehat P)</span>&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><span class="m">\Var(\widehat P)=</span><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -545,10 +545,10 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Un même client crée 20 des 100 paniers. Que devient le modèle binomial&nbsp;?</p>
+  <p class="question">Parmi les 100 paniers, 20 sont au même client. Peut-on encore utiliser la loi binomiale&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: si ce client abandonne souvent, ses 20 paniers se ressemblent."><span>Il n'est plus justifié&nbsp;: les paniers ne sont plus indépendants</span></button>
-    <button type="button" data-v="non" data-r="Le nombre d&#x27;essais ne suffit pas&nbsp;: il faut des essais indépendants."><span>Il reste valable, car il y a toujours 100 paniers</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: ces 20 paniers dépendent des habitudes d&#x27;une seule personne. Si ce client abandonne souvent, beaucoup de ses paniers sont abandonnés."><span>Non, car les paniers ne sont plus indépendants</span></button>
+    <button type="button" data-v="non" data-r="Avoir 100 paniers ne suffit pas&nbsp;: il faut aussi que les paniers soient indépendants."><span>Oui, car il y a toujours 100 paniers</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -563,24 +563,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · 60 dossiers, chacun complet avec la probabilité 0,8</div>
+  <div class="titre">Copie A · On reçoit 60 dossiers. Chaque dossier est complet avec la probabilité 0,8. <span class="m">K</span> est le nombre de dossiers complets.</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">K\sim\cB(60\,;\,0{,}8)</span> si les dossiers sont indépendants</button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\E(K)=60\times0{,}8=48</span></button>
-  <button type="button" class="ligne" data-faux="On multiplie par $1-p$&nbsp;: $60\times0{,}8\times0{,}2=9{,}6\text{.}$"><span class="m">\Var(K)=60\times0{,}8^2=38{,}4</span></button>
+  <button type="button" class="ligne" data-faux="Il faut multiplier par $1-p\text{,}$ pas par $p$ une deuxième fois&nbsp;: $60\times0{,}8\times0{,}2=9{,}6\text{.}$"><span class="m">\Var(K)=60\times0{,}8^2=38{,}4</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · <span class="m">K\sim\cB(50\,;\,0{,}4)</span> et <span class="m">\widehat P=\frac{K}{50}</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\Var(K)=50\times0{,}24=12</span></button>
-  <button type="button" class="ligne" data-faux="Diviser une variable par 50 divise sa variance par $50^2$&nbsp;: $\frac{12}{2500}=0{,}0048\text{.}$"><span class="m">\Var(\widehat P)=\frac{12}{50}=0{,}24</span></button>
+  <button type="button" class="ligne" data-faux="On divise $K$ par 50, donc il faut diviser la variance par $50^2$&nbsp;: $\frac{12}{2500}=0{,}0048\text{.}$"><span class="m">\Var(\widehat P)=\frac{12}{50}=0{,}24</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\E(\widehat P)=0{,}4</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · <span class="m">p=0{,}5\text{,}</span> on observe 27 succès sur 50</div>
+  <div class="titre">Copie C · La probabilité d'un succès est <span class="m">p=0{,}5\text{.}</span> On observe 27 succès sur 50 essais.</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\hat p=\frac{27}{50}=0{,}54</span></button>
-  <button type="button" class="ligne" data-r="Juste.">On en attendait 25 en moyenne</button>
-  <button type="button" class="ligne" data-faux="0,54 est une estimation. Un écart de 2 succès sur 50 est tout à fait ordinaire quand $p=0{,}5\text{.}$">Donc <span class="m">p</span> vaut 0,54 et non 0,5</button>
+  <button type="button" class="ligne" data-r="Juste.">On attendait 25 succès en moyenne</button>
+  <button type="button" class="ligne" data-faux="0,54 est seulement une estimation. Avec 50 essais, avoir 2 succès de plus que la moyenne est tout à fait normal quand $p=0{,}5\text{.}$">Donc <span class="m">p</span> vaut 0,54 et non 0,5</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -589,7 +589,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="3">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Des réponses par oui ou non. Trouvez la loi, l'espérance et la variance.</p>
+<p>On compte des succès. Trouvez la bonne loi, puis faites le calcul demandé.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -598,17 +598,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Une réponse codée 1 ou 0&nbsp;: <span class="m">\E(X)=p</span> et <span class="m">\Var(X)=p(1-p)\text{.}</span></li>
-<li>Nombre de succès en <span class="m">n</span> essais indépendants de même probabilité&nbsp;: <span class="m">K\sim\cB(n,p)\text{.}</span></li>
+<li>Pour une seule réponse (1 ou 0)&nbsp;: <span class="m">\E(X)=p</span> et <span class="m">\Var(X)=p(1-p)\text{.}</span></li>
+<li>Si les <span class="m">n</span> essais sont indépendants et ont la même probabilité, le nombre de succès suit une loi binomiale&nbsp;: <span class="m">K\sim\cB(n,p)\text{.}</span></li>
 <li><span class="m">\E(K)=np</span> et <span class="m">\Var(K)=np(1-p)\text{.}</span></li>
-<li>Proportion observée&nbsp;: <span class="m">\E(\widehat P)=p</span> et <span class="m">\Var(\widehat P)=\frac{p(1-p)}{n}\text{.}</span></li>
+<li>Pour la proportion observée&nbsp;: <span class="m">\E(\widehat P)=p</span> et <span class="m">\Var(\widehat P)=\frac{p(1-p)}{n}\text{.}</span></li>
 <li>Une proportion est la moyenne de 0 et de 1.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 1</b>Exercice 3.</div>
   <div class="carte"><b>Dans le cours</b>Parties 2.4 et 3.4.</div>
-  <div class="carte"><b>Notion suivante</b>La loi normale, qui apparaît déjà dans la forme des barres.</div>
+  <div class="carte"><b>Notion suivante</b>La loi normale. Sa courbe ressemble à la forme des barres de cette page.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 3 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -743,7 +743,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -812,7 +812,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -897,7 +897,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1050,7 +1050,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1095,12 +1095,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1469,9 +1469,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1602,10 +1602,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2042,8 +2042,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2135,8 +2135,8 @@ const PAGE = "st1n3";
     const m = n * p, s = Math.sqrt(n * p * (1 - p)), max = Math.max(...suiteN(Math.max(0, Math.floor(m) - 1), Math.min(n, Math.ceil(m) + 1)).map(k => pb(k)));
     const pts = suiteN(0, n).map(k => [mode ? k / n : k, pb(k)]);
     barresS($("#g-bin"), {pts, xmin: mode ? -.02 : -.02 * n, xmax: mode ? 1.02 : 1.02 * n, ymax: max * 1.25, pasX: mode ? .2 : n <= 20 ? 2 : n <= 60 ? 10 : n <= 120 ? 20 : 40, larg: (mode ? 1 / n : 1) * .86, marques: [[mode ? p : m, mode ? "p = " + fr(p) : "np = " + fr(rond(m, 2)), "var(--inc)"]]});
-    $("#m-bin").innerHTML = avecTypo(mode ? `$\\E(\\widehat P)=${p4(p)}$ et $\\Var(\\widehat P)=\\frac{${p4(p)}\\times${p4(1 - p)}}{${n}}${eg(p * (1 - p) / n, 5)}$, soit un écart-type ${exactA(s / n, 3) ? "de" : "d'environ"} ${fr(rond(s / n, 3), 3)}. Augmentez $n$ : la courbe se resserre autour de $p$.`
-      : `$\\E(K)=${n}\\times${p4(p)}=${p4(m)}$ et $\\Var(K)=${n}\\times${p4(p)}\\times${p4(1 - p)}=${p4(n * p * (1 - p))}$, soit un écart-type ${exactA(s, 2) ? "de" : "d'environ"} ${fr(rond(s, 2), 2)}.`);
+    $("#m-bin").innerHTML = avecTypo(mode ? `$\\E(\\widehat P)=${p4(p)}$ et $\\Var(\\widehat P)=\\frac{${p4(p)}\\times${p4(1 - p)}}{${n}}${eg(p * (1 - p) / n, 5)}$. L'écart-type est ${exactA(s / n, 3) ? "de" : "d'environ"} ${fr(rond(s / n, 3), 3)}. Augmentez $n$ : les barres se rapprochent de $p$.`
+      : `$\\E(K)=${n}\\times${p4(p)}=${p4(m)}$ et $\\Var(K)=${n}\\times${p4(p)}\\times${p4(1 - p)}=${p4(n * p * (1 - p))}$. L'écart-type est ${exactA(s, 2) ? "de" : "d'environ"} ${fr(rond(s, 2), 2)}.`);
   }
   const pb = k => Math.exp(lnG(n + 1) - lnG(k + 1) - lnG(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
   pucesS("#p-kp", k => { mode = k; dessiner(); }); curseursS(["r-n", "r-p"], (a, b) => { n = a; p = b; dessiner(); });
@@ -2147,29 +2147,29 @@ const OUI = [["commandes", "commande", "est livrée à l'heure", "livrées à l'
 const tirBin = () => { const n = choisir([10, 20, 25, 40, 50, 80, 100, 200]), p = choisir([.05, .1, .2, .25, .3, .4, .5, .6, .7, .8, .9]); return {n, p}; };
 function tirerBin() {
   let t; do t = tirBin(); while (t.p === .5); // p = 1 − p : une mauvaise réponse serait juste
-  const {n, p} = t, q = rond(1 - p), [x, u, ev, evs] = choisir(OUI), type = alea(0, 2), F = type === 1, C = `Chaque ${u} ${ev} avec la probabilité $${p4(p)}$. On observe ${n} ${x}, de façon indépendante. `;
-  const loi = pas(`quelle est la loi du nombre $K$ de ${x} ${evs} ?`, [`$\\cB(${n}\\,;\\,${p4(p)})$`, "Oui : essais indépendants, même probabilité."], "On compte des succès parmi un nombre fixé d'essais.", [[`$\\cB(${p4(p)})$`, "C'est la loi d'une seule réponse, 1 ou 0."], [`$\\cN(${n}\\,;\\,${p4(p)})$`, "La loi normale décrit une mesure, pas un comptage."]], `K\\sim\\cB(${n}\\,;\\,${p4(p)})`, "\\text{Loi}");
-  const vk = pas("comment calculer $\\Var(K)$ ?", [`$${n}\\times${p4(p)}\\times${p4(q)}$`, "Oui : $np(1-p)$."], "$\\Var(K)=np(1-p)$.", [[`$${n}\\times${p4(p)}$`, "C'est l'espérance de $K$."], [`$${n}\\times${p4(p)}^2$`, "On multiplie $p$ par $1-p$."]], `\\Var(K)=${n}\\times${p4(p)}\\times${p4(q)}`, "\\text{Variance}");
+  const {n, p} = t, q = rond(1 - p), [x, u, ev, evs] = choisir(OUI), type = alea(0, 2), F = type === 1, C = `Chaque ${u} ${ev} avec la probabilité $${p4(p)}$. On observe ${n} ${x}. ${x === "clients" ? "Ils sont indépendants" : "Elles sont indépendantes"} les ${x === "clients" ? "uns des autres" : "unes des autres"}. `;
+  const loi = pas(`quelle est la loi du nombre $K$ de ${x} ${evs} ?`, [`$\\cB(${n}\\,;\\,${p4(p)})$`, "Oui : les essais sont indépendants et ils ont la même probabilité."], "On compte les succès, et on connaît le nombre d'essais.", [[`$\\cB(${p4(p)})$`, "C'est la loi d'une seule réponse, 1 ou 0."], [`$\\cN(${n}\\,;\\,${p4(p)})$`, "Ici, on compte des succès. La loi normale sert plutôt quand on mesure."]], `K\\sim\\cB(${n}\\,;\\,${p4(p)})`, "\\text{Loi}");
+  const vk = pas("comment calculer $\\Var(K)$ ?", [`$${n}\\times${p4(p)}\\times${p4(q)}$`, "Oui : $np(1-p)$."], "$\\Var(K)=np(1-p)$.", [[`$${n}\\times${p4(p)}$`, "C'est l'espérance de $K$, pas sa variance."], [`$${n}\\times${p4(p)}^2$`, "Il faut multiplier $p$ par $1-p$."]], `\\Var(K)=${n}\\times${p4(p)}\\times${p4(q)}`, "\\text{Variance}");
   const V = rond(n * p * q, 6);
-  if (type === 0) return {consigne: C + "Calculez $\\Var(K)$.", empile: true, depart: "\\Var(K)=\\ ?", brut: {val: V, calc: n * p - n * p * p}, etapes: [loi, vk], question: "Quelle est la valeur exacte ?", inconnue: "\\Var(K)", reponse: V, retourFaux: v => egaux(v, n * p) ? "C'est l'espérance." : "Reprenez le produit des trois facteurs.", aideFinale: `$${p4(n * p)}\\times${p4(q)}$.`, verif: `Écart-type : $\\sqrt{${p4(V)}}${eg3(Math.sqrt(V))}$.`};
-  if (type === 1) { const val = p * q / n; return {consigne: C + "On note $\\widehat P$ la proportion observée. Calculez $\\Var(\\widehat P)$.", empile: true, depart: "\\Var(\\widehat P)=\\ ?", brut: {val, calc: V / n ** 2}, etapes: [loi, {...vk, ligne: `\\Var(K)=${p4(V)}`}, pas(`$\\widehat P=\\frac{K}{${n}}$. Que devient la variance ?`, [`on la divise par $${n}^2$`, "Oui : $\\Var(aX)=a^2\\,\\Var(X)$."], "Un coefficient sort de la variance au carré.", [[`on la divise par $${n}$`, "Le coefficient est élevé au carré."], ["elle ne change pas", "Une proportion varie bien moins qu'un nombre de succès."]], `\\Var(\\widehat P)=\\dfrac{${p4(V)}}{${n}^2}`, "\\text{Diviser par } n")],
-    final: {question: `Quelle est la valeur${exactA(val, 5) ? "" : ", arrondie à $10^{-5}$"} ?`, options: choixP(val, [[V / n, `Il faut diviser par $${n}^2$.`], [Math.sqrt(val), "C'est l'écart-type."], [p * p / n, "On multiplie $p$ par $1-p$."]], 5)}, verif: `C'est aussi $\\dfrac{${p4(p)}\\times${p4(q)}}{${n}}$.`}; }
-  const r = alea(2, 3), val = p ** r; return {consigne: C + `Probabilité que les ${r === 2 ? "deux" : "trois"} premières observations soient des succès ?`, empile: true, depart: "\\P(\\text{que des succès})=\\ ?", brut: {val, calc: r === 2 ? p - p * q : p - p * q - p * p * q},
-    etapes: [pas("quelle opération ?", ["multiplier les probabilités", "Oui, grâce à l'indépendance."], "« Et » entre des événements indépendants.", [["additionner les probabilités", "La somme pourrait dépasser 1."], ["prendre la moyenne des probabilités", "On cherche la probabilité que tout se réalise à la fois."]], `${Array(r).fill(p4(p)).join("\\times")}`, "\\text{Indépendance}")],
-    final: {question: "Quelle est la valeur ?", options: choixP(val, [[p, "C'est la probabilité d'un seul succès."], [r * p, "On multiplie, on n'additionne pas."], [1 - q ** r, "C'est la probabilité d'avoir au moins un succès."], [q ** r, "C'est la probabilité de n'avoir que des échecs."]], 6)}, verif: `$${p4(p)}^${r}=${p4(val, 6)}$. Sans indépendance, ce produit n'aurait pas de sens.`};
+  if (type === 0) return {consigne: C + "Calculez $\\Var(K)$.", empile: true, depart: "\\Var(K)=\\ ?", brut: {val: V, calc: n * p - n * p * p}, etapes: [loi, vk], question: "Quelle est la valeur exacte de $\\Var(K)$ ?", inconnue: "\\Var(K)", reponse: V, retourFaux: v => egaux(v, n * p) ? "C'est l'espérance, pas la variance." : "Refaites la multiplication des trois nombres.", aideFinale: `$${p4(n * p)}\\times${p4(q)}$.`, verif: `Écart-type : $\\sqrt{${p4(V)}}${eg3(Math.sqrt(V))}$.`};
+  if (type === 1) { const val = p * q / n; return {consigne: C + "On note $\\widehat P$ la proportion observée. Calculez $\\Var(\\widehat P)$.", empile: true, depart: "\\Var(\\widehat P)=\\ ?", brut: {val, calc: V / n ** 2}, etapes: [loi, {...vk, ligne: `\\Var(K)=${p4(V)}`}, pas(`$\\widehat P=\\frac{K}{${n}}$. Que devient la variance ?`, [`on la divise par $${n}^2$`, "Oui : $\\Var(aX)=a^2\\,\\Var(X)$."], "$\\widehat P$ est $K$ multiplié par un nombre. Dans la variance, il faut mettre ce nombre au carré.", [[`on la divise par $${n}$`, "Il faut mettre ce nombre au carré."], ["elle ne change pas", "On divise $K$ par un nombre, donc la variance change aussi."]], `\\Var(\\widehat P)=\\dfrac{${p4(V)}}{${n}^2}`, "\\text{Diviser par } n")],
+    final: {question: `Quelle est la valeur de $\\Var(\\widehat P)$${exactA(val, 5) ? "" : ", arrondie à $10^{-5}$"} ?`, options: choixP(val, [[V / n, `Il faut diviser par $${n}^2$.`], [Math.sqrt(val), "C'est l'écart-type, pas la variance."], [p * p / n, "Il faut multiplier $p$ par $1-p$."]], 5)}, verif: `On trouve le même résultat avec la formule $\\frac{p(1-p)}{n}$ : $\\dfrac{${p4(p)}\\times${p4(q)}}{${n}}$.`}; }
+  const r = alea(2, 3), val = p ** r; return {consigne: C + `Il y a un succès quand ${u === "client" ? "le client" : `la ${u}`} ${ev}. Quelle est la probabilité que les ${r === 2 ? "deux" : "trois"} premières observations soient des succès ?`, empile: true, depart: "\\P(\\text{que des succès})=\\ ?", brut: {val, calc: r === 2 ? p - p * q : p - p * q - p * p * q},
+    etapes: [pas("quel calcul faut-il faire ?", ["multiplier les probabilités", "Oui, car les observations sont indépendantes."], "On veut un succès à chaque fois, et les observations sont indépendantes.", [["additionner les probabilités", "C'est faux : la somme peut dépasser 1, et une probabilité ne dépasse jamais 1."], ["prendre la moyenne des probabilités", "On ne cherche pas une moyenne. On veut un succès à chaque fois."]], `${Array(r).fill(p4(p)).join("\\times")}`, "\\text{Indépendance}")],
+    final: {question: "Quelle est cette probabilité ?", options: choixP(val, [[p, "C'est la probabilité d'un seul succès."], [r * p, "Il faut multiplier, pas additionner."], [1 - q ** r, "C'est la probabilité d'avoir au moins un succès."], [q ** r, "C'est la probabilité d'avoir seulement des échecs."]], 6)}, verif: `$${p4(p)}^${r}=${p4(val, 6)}$. On peut multiplier seulement parce que les observations sont indépendantes.`};
 }
 guide(tirerBin, "l'exercice 3 de la feuille 1");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {n, p} = tirBin(); return qNum({enonce: `$K\\sim\\cB(${n}\\,;\\,${p4(p)})$. Que vaut $\\E(K)$ ?`, juste: n * p, calcul: n - n * (1 - p), faux: [[n * p * (1 - p), "C'est la variance."], [p, "C'est l'espérance d'une seule réponse."], [n * (1 - p), "C'est le nombre moyen d'échecs."]], corr: `<p>$${n}\\times${p4(p)}=${p4(n * p)}$.</p>`}); },
-  () => { const {n, p} = tirBin(); return qNum({enonce: `$K\\sim\\cB(${n}\\,;\\,${p4(p)})$. Que vaut $\\Var(K)$ ?`, juste: n * p * (1 - p), calcul: n * p - n * p * p, faux: [[n * p, "C'est l'espérance."], [n * p * p, "On multiplie $p$ par $1-p$."], [p * (1 - p), "C'est la variance d'une seule réponse."], [p * (1 - p) / n, "C'est la variance de la proportion."]], corr: `<p>$${n}\\times${p4(p)}\\times${p4(1 - p)}=${p4(n * p * (1 - p))}$.</p>`}); },
-  () => { const p = choisir([.15, .2, .35, .4, .6, .85, .9]); return qNum({enonce: `$X$ vaut 1 si un client est satisfait, 0 sinon, et $p=${p4(p)}$. Que vaut $\\Var(X)$ ?`, juste: p * (1 - p), calcul: p - p * p, faux: [[p, "C'est l'espérance."], [p * p, "On multiplie $p$ par $1-p$."], [1 - p, "C'est la probabilité de l'échec."]], corr: `<p>$${p4(p)}\\times${p4(1 - p)}=${p4(p * (1 - p))}$.</p>`}); },
-  () => { const n = choisir([50, 100, 200, 400]), p = choisir([.1, .2, .4, .5, .8]); return qNum({d: 5, enonce: `On observe ${n} réponses indépendantes avec $p=${p4(p)}$. Que vaut $\\Var(\\widehat P)$ ?`, juste: p * (1 - p) / n, calcul: n * p * (1 - p) / n / n, faux: [[n * p * (1 - p), "C'est la variance du nombre de succès."], [p / n, "Il manque le facteur $1-p$."], [p * (1 - p), "C'est la variance d'une seule réponse."]], corr: `<p>$\\dfrac{${p4(p)}\\times${p4(1 - p)}}{${n}}${eg(p * (1 - p) / n, 5)}$.</p>`}); },
-  () => { const n = choisir([40, 50, 80, 200]), k = Math.round(n * alea(30, 90) / 100); return qNum({enonce: `Sur ${n} colis, ${k} sont arrivés à l'heure. Quelle proportion $\\hat p$ a-t-on observée ?`, juste: k / n, calcul: 1 - (n - k) / n, faux: [[k, "C'est le nombre de succès."], [1 - k / n, "C'est la proportion de retards."], [k / n ** 2, "On divise une seule fois par $n$."]], corr: `<p>$\\frac{${k}}{${n}}=${p4(k / n)}$.</p>`}); },
-  () => { const [bon, ok] = choisir([["nombre de clients satisfaits parmi 80 clients tirés au hasard", 1], ["nombre de pièces défectueuses parmi 200 pièces indépendantes", 1], ["nombre de factures payées à temps parmi 60 factures indépendantes", 1]]); return qTexte("Laquelle de ces variables suit une loi binomiale ?", bon, [["durée d'attente d'un client au guichet", "C'est une mesure, pas un nombre de succès."], ["nombre d'appels à passer avant d'obtenir une vente", "Le nombre d'essais n'est pas fixé à l'avance."], ["montant moyen des achats de 50 clients", "C'est une moyenne de montants, pas un nombre de succès."]], "<p>Nombre d'essais fixé, essais indépendants, même probabilité, et l'on compte les succès.</p>"); },
-  () => { const p = choisir([.5, .6, .7, .8, .9]), r = alea(2, 3); return qNum({enonce: `Chaque appel aboutit avec la probabilité $${p4(p)}$, indépendamment des autres. Probabilité que les ${r === 2 ? "deux" : "trois"} premiers appels aboutissent ?`, juste: p ** r, calcul: Math.exp(r * Math.log(p)), faux: [[p, "C'est la probabilité d'un seul succès."], [1 - (1 - p) ** r, "C'est la probabilité d'au moins un succès."], [(1 - p) ** r, "C'est la probabilité que tous échouent."]], corr: `<p>$${p4(p)}^${r}=${p4(p ** r)}$.</p>`}); },
-  () => { const n = choisir([50, 100, 200]), f = choisir([4, 9]); return qTexte(`On passe d'un échantillon de ${n} à un échantillon de ${f * n} personnes. Que devient $\\Var(\\widehat P)$ ?`, `elle est divisée par ${f}`, [[`elle est multipliée par ${f}`, "$n$ est au dénominateur."], [`elle est divisée par ${Math.sqrt(f)}`, "C'est ce qui arrive à l'écart-type."], ["elle ne change pas", "Plus l'échantillon est grand, moins la proportion varie."]], `<p>$\\Var(\\widehat P)=\\frac{p(1-p)}{n}$ : $n$ est multiplié par ${f}, la variance est divisée par ${f}.</p>`); },
+  () => { const {n, p} = tirBin(); return qNum({enonce: `$K\\sim\\cB(${n}\\,;\\,${p4(p)})$. Que vaut $\\E(K)$ ?`, juste: n * p, calcul: n - n * (1 - p), faux: [[n * p * (1 - p), "C'est la variance, pas l'espérance."], [p, "C'est l'espérance d'une seule réponse."], [n * (1 - p), "C'est le nombre moyen d'échecs."]], corr: `<p>$${n}\\times${p4(p)}=${p4(n * p)}$.</p>`}); },
+  () => { const {n, p} = tirBin(); return qNum({enonce: `$K\\sim\\cB(${n}\\,;\\,${p4(p)})$. Que vaut $\\Var(K)$ ?`, juste: n * p * (1 - p), calcul: n * p - n * p * p, faux: [[n * p, "C'est l'espérance, pas la variance."], [n * p * p, "Il faut multiplier $p$ par $1-p$."], [p * (1 - p), "C'est la variance d'une seule réponse."], [p * (1 - p) / n, "C'est la variance de la proportion, pas celle de $K$."]], corr: `<p>$${n}\\times${p4(p)}\\times${p4(1 - p)}=${p4(n * p * (1 - p))}$.</p>`}); },
+  () => { const p = choisir([.15, .2, .35, .4, .6, .85, .9]); return qNum({enonce: `$X$ vaut 1 si un client est satisfait, 0 sinon, et $p=${p4(p)}$. Que vaut $\\Var(X)$ ?`, juste: p * (1 - p), calcul: p - p * p, faux: [[p, "C'est l'espérance, pas la variance."], [p * p, "Il faut multiplier $p$ par $1-p$."], [1 - p, "C'est la probabilité que le client ne soit pas satisfait."]], corr: `<p>$${p4(p)}\\times${p4(1 - p)}=${p4(p * (1 - p))}$.</p>`}); },
+  () => { const n = choisir([50, 100, 200, 400]), p = choisir([.1, .2, .4, .5, .8]); return qNum({d: 5, enonce: `On observe ${n} réponses indépendantes. Chaque réponse est un succès avec la probabilité $p=${p4(p)}$. Que vaut $\\Var(\\widehat P)$ ?`, juste: p * (1 - p) / n, calcul: n * p * (1 - p) / n / n, faux: [[n * p * (1 - p), "C'est la variance du nombre de succès."], [p / n, "Vous avez oublié de multiplier par $1-p$."], [p * (1 - p), "C'est la variance d'une seule réponse."]], corr: `<p>$\\dfrac{${p4(p)}\\times${p4(1 - p)}}{${n}}${eg(p * (1 - p) / n, 5)}$.</p>`}); },
+  () => { const n = choisir([40, 50, 80, 200]), k = Math.round(n * alea(30, 90) / 100); return qNum({enonce: `Sur ${n} colis, ${k} sont arrivés à l'heure. Quelle proportion $\\hat p$ a-t-on observée ?`, juste: k / n, calcul: 1 - (n - k) / n, faux: [[k, "C'est le nombre de colis à l'heure, pas une proportion."], [1 - k / n, "C'est la proportion de colis en retard."], [k / n ** 2, "Il faut diviser une seule fois par $n$."]], corr: `<p>$\\frac{${k}}{${n}}=${p4(k / n)}$.</p>`}); },
+  () => { const [bon, ok] = choisir([["nombre de clients satisfaits parmi 80 clients tirés au hasard", 1], ["nombre de pièces avec un défaut parmi 200 pièces indépendantes", 1], ["nombre de factures payées à temps parmi 60 factures indépendantes", 1]]); return qTexte("Laquelle de ces variables suit une loi binomiale ?", bon, [["durée d'attente d'un client au guichet", "On mesure un temps. On ne compte pas des succès."], ["nombre d'appels à passer avant d'obtenir une vente", "On ne connaît pas le nombre d'appels à l'avance."], ["montant moyen des achats de 50 clients", "C'est une moyenne de montants, pas un nombre de succès."]], "<p>Pour une loi binomiale, on connaît le nombre d'essais, les essais sont indépendants et ils ont la même probabilité. La variable est le nombre de succès.</p>"); },
+  () => { const p = choisir([.5, .6, .7, .8, .9]), r = alea(2, 3); return qNum({enonce: `On téléphone à des clients. Chaque client répond avec la probabilité $${p4(p)}$. Les appels sont indépendants. Quelle est la probabilité que les ${r === 2 ? "deux" : "trois"} premiers clients répondent ?`, juste: p ** r, calcul: Math.exp(r * Math.log(p)), faux: [[p, "C'est la probabilité qu'un seul client réponde quand on passe un seul appel."], [1 - (1 - p) ** r, "C'est la probabilité qu'au moins un client réponde."], [(1 - p) ** r, "C'est la probabilité qu'aucun client ne réponde."]], corr: `<p>$${p4(p)}^${r}=${p4(p ** r)}$.</p>`}); },
+  () => { const n = choisir([50, 100, 200]), f = choisir([4, 9]); return qTexte(`On interrogeait ${n} personnes. Maintenant, on interroge ${f * n} personnes. Que devient $\\Var(\\widehat P)$ ?`, `elle est divisée par ${f}`, [[`elle est multipliée par ${f}`, "C'est l'inverse : dans la formule, on divise par $n$."], [`elle est divisée par ${Math.sqrt(f)}`, "C'est vrai pour l'écart-type, pas pour la variance."], ["elle ne change pas", "Plus l'échantillon est grand, moins la proportion varie."]], `<p>$\\Var(\\widehat P)=\\frac{p(1-p)}{n}$ : $n$ est multiplié par ${f}, donc la variance est divisée par ${f}.</p>`); },
 ]);
 demarrerS();
 </script>

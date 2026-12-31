@@ -427,20 +427,20 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 2 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Espérance, variance et écart-type</h1>
-  <p class="chapeau">Le nombre de réclamations de demain est inconnu. Mais on peut dire combien on en attend en moyenne, et si cette moyenne est fiable ou très variable.</p>
+  <p class="chapeau">Combien de clients vont se plaindre demain&nbsp;? On ne peut pas le savoir. Mais on peut calculer combien de réclamations il y a en moyenne par jour. On peut aussi dire si ce nombre change beaucoup d'un jour à l'autre.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Combien de réclamations par jour&nbsp;?</h2>
-<p>Un service client a observé que le nombre <span class="m">X</span> de réclamations par jour suit cette loi.</p>
+<p>Un service client reçoit entre 0 et 3 réclamations par jour. On note <span class="m">X</span> le nombre de réclamations en un jour. Le tableau donne la loi de <span class="m">X</span>&nbsp;: la probabilité de chaque valeur.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th><span class="m">x</span></th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><th><span class="m">\P(X=x)</span></th><td class="">0,3</td><td class="">0,4</td><td class="">0,2</td><td class="">0,1</td></tr></tbody></table></div>
 <div class="qcm">
-  <p class="question">Sur un très grand nombre de jours, quelle sera la moyenne par jour&nbsp;?</p>
+  <p class="question">On compte les réclamations pendant un très grand nombre de jours. Combien y en a-t-il en moyenne par jour&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Les quatre valeurs n&#x27;ont pas la même probabilité&nbsp;: 0 et 1 sont bien plus fréquents que 3."><span>1,5, la moyenne de 0, 1, 2 et 3</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $0\times0{,}3+1\times0{,}4+2\times0{,}2+3\times0{,}1=1{,}1\text{.}$ Chaque valeur est pondérée par sa probabilité."><span>1,1</span></button>
-    <button type="button" data-v="non" data-r="La valeur la plus probable n&#x27;est pas la moyenne&nbsp;: les jours à 2 ou 3 réclamations la tirent vers le haut."><span>1, la valeur la plus probable</span></button>
+    <button type="button" data-v="non" data-r="Les quatre valeurs n&#x27;ont pas la même probabilité&nbsp;: il y a beaucoup plus souvent 0 ou 1 réclamation que 3."><span>1,5, la moyenne de 0, 1, 2 et 3</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $0\times0{,}3+1\times0{,}4+2\times0{,}2+3\times0{,}1=1{,}1\text{.}$ On multiplie chaque valeur par sa probabilité, puis on additionne."><span>1,1</span></button>
+    <button type="button" data-v="non" data-r="La valeur la plus probable n&#x27;est pas la moyenne. Il y a aussi des jours avec 2 ou 3 réclamations, donc la moyenne est un peu plus grande que 1."><span>1, la valeur la plus probable</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -449,50 +449,50 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="idee" data-exercices="2">
 <div class="num">2 · L'idée</div>
 <h2>La moyenne à long terme</h2>
-<p>Observez des journées au hasard. En bleu&nbsp;: les fréquences observées. En jaune&nbsp;: les probabilités de la loi.</p>
+<p>Cliquez pour observer des jours au hasard. Les barres bleues sont les fréquences observées. Les traits jaunes sont les probabilités de la loi.</p>
 <div class="scene">
 <div class="boutons"><button type="button" class="principal" id="b-j1">1 jour</button><button type="button" class="" id="b-j10">10 jours</button><button type="button" class="" id="b-j500">500 jours</button><button type="button" class="" id="b-raz">Recommencer</button></div>
 <svg class="graphe" id="g-jours" role="img" aria-label="Fréquences observées et probabilités du nombre de réclamations"></svg>
 <div class="mesure" id="m-jours" aria-live="polite"></div>
 </div>
 <div class="encadre cle">
-<p><strong>Espérance</strong>&nbsp;: moyenne théorique, celle vers laquelle on tend.</p>
+<p>L'<strong>espérance</strong> est la moyenne théorique. Avec un très grand nombre d'observations, la moyenne observée est proche de l'espérance.</p>
 <div class="md">\E(X)=\sum_x x\,\P(X=x)</div>
-<p><strong>Variance</strong>&nbsp;: dispersion autour de cette moyenne. <strong>Écart-type</strong>&nbsp;: sa racine carrée, dans la même unité que <span class="m">X\text{.}</span></p>
+<p>La <strong>variance</strong> mesure la dispersion&nbsp;: les valeurs sont-elles proches ou loin de l'espérance&nbsp;? L'<strong>écart-type</strong> est la racine carrée de la variance. Il a la même unité que <span class="m">X\text{.}</span></p>
 <div class="md">\begin{gathered}\Var(X)=\E(X^2)-\bigl(\E(X)\bigr)^2\\ \sigma=\sqrt{\Var(X)}\end{gathered}</div>
 </div>
-<p>L'espérance n'est pas forcément une valeur possible&nbsp;: aucun jour ne compte 1,1 réclamation.</p>
+<p>L'espérance n'est pas toujours une valeur possible. Ici, elle vaut 1,1, mais il n'y a jamais 1,1 réclamation dans une journée.</p>
 </section>
 
 <section class="bloc" id="methode" data-exercices="2">
 <div class="num">3 · La méthode</div>
-<h2>Un tableau, trois lignes</h2>
+<h2>Les calculs dans l'ordre</h2>
 <div class="encadre">
 <ol>
-<li>Vérifier la loi&nbsp;: probabilités positives, de somme 1.</li>
-<li><span class="m">\E(X)</span>&nbsp;: multiplier chaque valeur par sa probabilité, puis additionner.</li>
-<li><span class="m">\E(X^2)</span>&nbsp;: même calcul avec les <strong>carrés des valeurs</strong>. Les probabilités ne changent pas.</li>
-<li><span class="m">\Var(X)=\E(X^2)-\E(X)^2\text{,}</span> puis <span class="m">\sigma=\sqrt{\Var(X)}\text{.}</span></li>
+<li>Vérifier la loi&nbsp;: les probabilités sont positives et leur somme est égale à 1.</li>
+<li>Calculer <span class="m">\E(X)</span>&nbsp;: on multiplie chaque valeur par sa probabilité, puis on additionne.</li>
+<li>Calculer <span class="m">\E(X^2)</span>&nbsp;: on fait le même calcul avec les <strong>carrés des valeurs</strong>. Les probabilités ne changent pas.</li>
+<li>Calculer <span class="m">\Var(X)=\E(X^2)-\E(X)^2\text{,}</span> puis <span class="m">\sigma=\sqrt{\Var(X)}\text{.}</span></li>
 </ol>
 </div>
 <h3>Exemple 1 · Les articles abîmés (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Le nombre <span class="m">X</span> d'articles abîmés dans un colis suit la loi ci-dessous.</p>
+<p>Une entreprise envoie des colis. On note <span class="m">X</span> le nombre d'articles abîmés dans un colis. Voici la loi de <span class="m">X</span>&nbsp;:</p>
 <div class="table-defile"><table class="loi"><thead><tr><th><span class="m">x</span></th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><th><span class="m">\P(X=x)</span></th><td class="">0,6</td><td class="">0,3</td><td class="">0,1</td></tr></tbody></table></div>
-<p>Somme des probabilités&nbsp;: <span class="m">0{,}6+0{,}3+0{,}1=1\text{.}</span> C'est bien une loi.</p>
+<p>On vérifie la somme des probabilités&nbsp;: <span class="m">0{,}6+0{,}3+0{,}1=1\text{.}</span> C'est bien une loi de probabilité.</p>
 </div>
 <div class="etape">
 <div class="md">\begin{aligned}\E(X)&amp;=0\times0{,}6+1\times0{,}3+2\times0{,}1\\&amp;=0{,}5\end{aligned}</div>
-<p>En moyenne, un demi-article abîmé par colis.</p>
+<p>Il y a en moyenne 0,5 article abîmé par colis, c'est-à-dire un article abîmé pour deux colis.</p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Comment calculer <span class="m">\E(X^2)</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: on élève les valeurs au carré, pas les probabilités."><span><span class="m">1^2\times0{,}3+2^2\times0{,}1</span></span></button>
-    <button type="button" data-v="non" data-r="On garde les probabilités telles quelles."><span><span class="m">1\times0{,}3^2+2\times0{,}1^2</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est $\E(X)^2$&nbsp;: le carré de la moyenne n&#x27;est pas la moyenne des carrés."><span><span class="m">0{,}5^2</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on met les valeurs au carré, pas les probabilités."><span><span class="m">1^2\times0{,}3+2^2\times0{,}1</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut mettre les valeurs au carré. Les probabilités ne changent pas."><span><span class="m">1\times0{,}3^2+2\times0{,}1^2</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est $\E(X)^2\text{,}$ le carré de l&#x27;espérance. Ce n&#x27;est pas la même chose que $\E(X^2)\text{.}$"><span><span class="m">0{,}5^2</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -501,9 +501,9 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="md">\begin{aligned}\E(X^2)&amp;=0{,}3+0{,}4=0{,}7\\ \Var(X)&amp;=0{,}7-0{,}5^2=0{,}45\\ \sigma&amp;=\sqrt{0{,}45}\approx0{,}671\end{aligned}</div>
 </div>
 <div class="etape">
-<p>Traiter un colis coûte 5&nbsp;€ fixes, plus 3&nbsp;€ par article abîmé&nbsp;: <span class="m">C=3X+5\text{.}</span></p>
+<p>Chaque colis coûte 5&nbsp;€ à l'entreprise. Chaque article abîmé coûte 3&nbsp;€ de plus. Le coût d'un colis est donc <span class="m">C=3X+5\text{.}</span></p>
 <div class="md">\begin{aligned}\E(C)&amp;=3\times0{,}5+5=6{,}50\text{ €}\\ \Var(C)&amp;=3^2\times0{,}45=4{,}05\end{aligned}</div>
-<p>Les 5&nbsp;€ fixes décalent toutes les valeurs&nbsp;: ils ne changent pas la dispersion.</p>
+<p>On ajoute 5&nbsp;€ à tous les coûts. Les écarts entre les coûts restent les mêmes, donc la variance ne change pas à cause de ces 5&nbsp;€.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -514,15 +514,15 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="table-defile"><table class="loi"><thead><tr><th><span class="m">x</span></th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><th><span class="m">\P(X=x)</span></th><td class="">0,2</td><td class="">0,5</td><td class="">0,3</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
-<p><span class="m">X</span> est le nombre de nuits d'une réservation d'hôtel.</p>
-<div class="saisie" data-reponse="2.1" data-ok="Exact&nbsp;: $0{,}2+1+0{,}9=2{,}1$ nuits." data-non="Pondérez chaque valeur par sa probabilité." data-aide="$1\times0{,}2+2\times0{,}5+3\times0{,}3\text{.}$">
+<p>Un client réserve une chambre d'hôtel. On note <span class="m">X</span> le nombre de nuits réservées. Voici la loi de <span class="m">X</span>&nbsp;:</p>
+<div class="saisie" data-reponse="2.1" data-ok="Exact&nbsp;: $0{,}2+1+0{,}9=2{,}1$ nuits." data-non="Multipliez chaque valeur par sa probabilité, puis additionnez." data-aide="$1\times0{,}2+2\times0{,}5+3\times0{,}3\text{.}$">
   <p class="question">Que vaut <span class="m">\E(X)</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\E(X)=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="4.9" data-ok="Exact&nbsp;: $0{,}2+2+2{,}7=4{,}9\text{.}$" data-non="Élevez les valeurs au carré&nbsp;: 1, 4 et 9." data-aide="$1\times0{,}2+4\times0{,}5+9\times0{,}3\text{.}$">
+<div class="saisie" data-reponse="4.9" data-ok="Exact&nbsp;: $0{,}2+2+2{,}7=4{,}9\text{.}$" data-non="Mettez les valeurs au carré&nbsp;: 1, 4 et 9. Les probabilités ne changent pas." data-aide="$1\times0{,}2+4\times0{,}5+9\times0{,}3\text{.}$">
   <p class="question">Que vaut <span class="m">\E(X^2)</span>&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">\E(X^2)=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -536,8 +536,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="178" data-ok="Exact&nbsp;: $80\times2{,}1+10=178$&nbsp;€." data-non="Appliquez $\E(aX+b)=a\,\E(X)+b\text{.}$" data-aide="$80\times2{,}1+10\text{.}$">
-  <p class="question">Une nuit coûte 80&nbsp;€, avec 10&nbsp;€ de frais de dossier. Quel est le prix moyen d'une réservation&nbsp;?</p>
+<div class="saisie" data-reponse="178" data-ok="Exact&nbsp;: $80\times2{,}1+10=178$&nbsp;€." data-non="Utilisez la formule $\E(aX+b)=a\,\E(X)+b\text{.}$" data-aide="$80\times2{,}1+10\text{.}$">
+  <p class="question">Une nuit coûte 80&nbsp;€. Pour chaque réservation, le client paie aussi 10&nbsp;€ de frais de dossier. Quel est le prix moyen d'une réservation&nbsp;?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -554,7 +554,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="copie">
   <div class="titre">Copie A · <span class="m">X</span> vaut 0, 1 ou 4 avec les probabilités 0,5, 0,3 et 0,2</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\E(X)=0{,}3+0{,}8=1{,}1</span></button>
-  <button type="button" class="ligne" data-faux="On élève les &lt;strong&gt;valeurs&lt;/strong&gt; au carré&nbsp;: $1\times0{,}3+16\times0{,}2=3{,}5\text{.}$"><span class="m">\E(X^2)=0{,}3^2+0{,}8^2=0{,}73</span></button>
+  <button type="button" class="ligne" data-faux="Il faut mettre au carré les &lt;strong&gt;valeurs&lt;/strong&gt;, pas les produits&nbsp;: $1\times0{,}3+16\times0{,}2=3{,}5\text{.}$"><span class="m">\E(X^2)=0{,}3^2+0{,}8^2=0{,}73</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: la formule est bonne."><span class="m">\Var(X)=\E(X^2)-1{,}1^2</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -562,14 +562,14 @@ window.ANIM_SITE = "../../../index.html#but-3";
   <div class="titre">Copie B · <span class="m">\E(X)=4\text{,}</span> <span class="m">\Var(X)=2\text{,}</span> et <span class="m">C=5X+10</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\E(C)=5\times4+10=30</span></button>
   <button type="button" class="ligne" data-r="Juste.">La constante 10 ne change pas la variance</button>
-  <button type="button" class="ligne" data-faux="Le coefficient est élevé au carré&nbsp;: $5^2\times2=50\text{.}$"><span class="m">\Var(C)=5\times2=10</span></button>
+  <button type="button" class="ligne" data-faux="Il faut mettre le coefficient 5 au carré&nbsp;: $5^2\times2=50\text{.}$"><span class="m">\Var(C)=5\times2=10</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Un délai de moyenne 12 jours et de variance 9</div>
-  <button type="button" class="ligne" data-faux="La variance s&#x27;exprime en jours carrés. L&#x27;écart-type est $\sqrt9=3$ jours.">Écart-type&nbsp;: 9 jours</button>
-  <button type="button" class="ligne" data-r="Juste.">Le délai moyen théorique est de 12 jours</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: l&#x27;espérance n&#x27;est qu&#x27;une moyenne.">Un dossier particulier peut prendre 15 jours</button>
+  <div class="titre">Copie C · Un délai de livraison a une espérance de 12 jours et une variance de 9</div>
+  <button type="button" class="ligne" data-faux="9 est la variance. L'écart-type est la racine carrée de la variance&nbsp;: $\sqrt9=3$ jours.">Écart-type&nbsp;: 9 jours</button>
+  <button type="button" class="ligne" data-r="Juste.">En moyenne, une livraison prend 12 jours</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: l&#x27;espérance est une moyenne. Certaines livraisons sont plus longues, d&#x27;autres plus courtes.">Une livraison peut prendre 15 jours</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -578,7 +578,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="2">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une loi, un tableau. Choisissez le bon calcul à chaque ligne.</p>
+<p>Le tableau donne la loi de <span class="m">X\text{.}</span> À chaque étape, choisissez le bon calcul.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -587,17 +587,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">\E(X)</span>&nbsp;: chaque valeur multipliée par sa probabilité, puis la somme.</li>
-<li><span class="m">\Var(X)=\E(X^2)-\E(X)^2\text{.}</span> Au carré&nbsp;: les valeurs, jamais les probabilités.</li>
-<li>Écart-type&nbsp;: <span class="m">\sigma=\sqrt{\Var(X)}\text{,}</span> dans l'unité de <span class="m">X\text{.}</span></li>
+<li>Pour <span class="m">\E(X)\text{,}</span> on multiplie chaque valeur par sa probabilité, puis on additionne.</li>
+<li><span class="m">\Var(X)=\E(X^2)-\E(X)^2\text{.}</span> On met au carré les valeurs, jamais les probabilités.</li>
+<li>L'écart-type est <span class="m">\sigma=\sqrt{\Var(X)}\text{.}</span> Il a la même unité que <span class="m">X\text{.}</span></li>
 <li><span class="m">\E(aX+b)=a\,\E(X)+b</span> et <span class="m">\Var(aX+b)=a^2\,\Var(X)\text{.}</span></li>
-<li>Une variance négative signale une erreur de calcul.</li>
+<li>Une variance n'est jamais négative. Si vous trouvez un nombre négatif, il y a une erreur de calcul.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 1</b>Exercice 2.</div>
   <div class="carte"><b>Dans le cours</b>Parties 2.2 et 2.3.</div>
-  <div class="carte"><b>Notion suivante</b>Les réponses par oui ou non&nbsp;: Bernoulli et binomiale.</div>
+  <div class="carte"><b>Notion suivante</b>Les lois de Bernoulli et binomiale, pour les réponses par oui ou non.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 3 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -732,7 +732,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -801,7 +801,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -886,7 +886,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1039,7 +1039,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1084,12 +1084,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1458,9 +1458,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1591,10 +1591,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2031,8 +2031,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2125,7 +2125,7 @@ const PAGE = "st1n2";
     const n = somme(C), m = n ? somme(C.map((c, k) => c * k)) / n : null;
     const R = barresS($("#g-jours"), {pts: C.map((c, k) => [k, n ? c / n : 0]), xmin: -.6, xmax: 3.6, ymax: n && n < 10 ? 1.1 : .62, pasX: 1, larg: .5, nomX: "réclamations", marques: m === null ? [] : [[m, "moyenne " + fr(rond(m, 2), 2), "var(--texte)"]]});
     P.forEach((p, k) => R.segment(k - .32, p, k + .32, p, {couleur: "var(--inc)", epaisseur: 4, tirets: "none"}));
-    $("#m-jours").innerHTML = avecTypo(n ? `${n} ${plur(n, "jour observé", "jours observés")}, en moyenne ${exactA(m, 3) ? "" : "environ "}$${n3(m)}$ ${uniteV("réclamations", m)} par jour. ` + (n === 1 ? `Un seul jour : ${dernier} ${plur(dernier, "réclamation")}. ` : "") + (n >= 500 ? "<strong>La moyenne observée est proche de $\\E(X)=1{,}1$.</strong>" : "Continuez : la moyenne se stabilise peu à peu.") : "Cliquez pour observer une journée.");
+    $("#m-jours").innerHTML = avecTypo(n ? `${n} ${plur(n, "jour observé", "jours observés")}, en moyenne ${exactA(m, 3) ? "" : "environ "}$${n3(m)}$ ${uniteV("réclamations", m)} par jour. ` + (n === 1 ? `Ce jour-là, il y a eu ${dernier} ${plur(dernier, "réclamation")}. ` : "") + (n >= 500 ? "<strong>La moyenne observée est proche de $\\E(X)=1{,}1$.</strong>" : "Continuez : avec plus de jours, la moyenne change de moins en moins.") : "Cliquez sur un bouton pour observer des jours.");
   }
   const ajoute = k => () => { for (let i = 0; i < k; i++) jour(); dessiner(); };
   $("#b-j1").addEventListener("click", ajoute(1)); $("#b-j10").addEventListener("click", ajoute(10)); $("#b-j500").addEventListener("click", ajoute(500));
@@ -2141,27 +2141,27 @@ const varBis = L => somme(L.v.map((x, i) => (x - espL(L)) ** 2 * L.q[i])) / 10; 
 const prodL = (L, f = x => nt(x)) => L.v.map((x, i) => `${f(x)}\\times${p4(L.p[i])}`).join("+");
 function tirerLoi() {
   const L = loiP(), S = choisir(LOIS), E = espL(L), E2 = e2L(L), V = varL(L), a = alea(S[2], S[3]), b = alea(1, 9) * 5, lin = Math.random() < .4, carre = x => `${x}^2`;
-  const e = {consigne: `$X$ est ${S[0]}. Sa loi :<br>${tabLoi(L)}` + (lin ? `${S[4]} ${b} €, plus ${a} € par ${S[5]} : $C=${a}X+${b}$. Calculez $\\Var(C)$.` : `Calculez $\\Var(X)$.`), empile: true, depart: lin ? "\\Var(C)=\\ ?" : "\\Var(X)=\\ ?",
-    etapes: [pas("comment calculer $\\E(X)$ ?", [`$${prodL(L)}$`, `Oui : $\\E(X)=${p4(E)}$.`], "Chaque valeur, multipliée par sa probabilité.", [[`$\\dfrac{${L.v.join("+")}}{3}$`, "Les valeurs n'ont pas toutes la même probabilité."], [`$${L.p.map(x => p4(x)).join("+")}$`, "Cette somme vaut toujours 1."]], `\\E(X)=${p4(E)}`, "\\text{Espérance}"),
-      pas("et $\\E(X^2)$ ?", [`$${prodL(L, carre)}$`, `Oui : $\\E(X^2)=${p4(E2)}$.`], "Seules les valeurs sont élevées au carré.", [[`$${L.v.map((x, i) => `${x}\\times${p4(L.p[i])}^2`).join("+")}$`, "Les probabilités ne s'élèvent pas au carré."], [`$${p4(E)}^2$`, "C'est le carré de l'espérance."]], `\\E(X^2)=${p4(E2)}`, "\\text{Espérance du carré}"),
-      pas("comment obtenir la variance ?", [`$${p4(E2)}-${p4(E)}^2$`, `Oui : $\\Var(X)=${p4(V)}$.`], "La moyenne des carrés, moins le carré de la moyenne.", [[`$${p4(E2)}-${p4(E)}$`, "Il faut le carré de l'espérance."], [`$${p4(E)}^2-${p4(E2)}$`, "Dans cet ordre, le résultat serait négatif."]], lin ? `\\Var(X)=${p4(V)}` : `\\Var(X)=${p4(E2)}-${p4(E)}^2`, "\\text{Variance}")]};
-  if (!lin) return {...e, brut: {val: V, calc: varBis(L)}, question: "Calculez $\\Var(X)$ (valeur exacte).", inconnue: "\\Var(X)", reponse: V, retourFaux: v => egaux(v, rond(Math.sqrt(V), 4)) ? "C'est l'écart-type." : "Reprenez la soustraction.", aideFinale: `$${p4(E2)}-${p4(rond(E * E, 6), 6)}$.`, verif: `Écart-type : $\\sigma=\\sqrt{${p4(V)}}${eg3(Math.sqrt(V))}$.`};
-  e.etapes.push(pas("quel effet a le passage à $C$ ?", [`$${a}^2\\times${p4(V)}$`, "Oui : le coefficient au carré, et la constante disparaît."], "$\\Var(aX+b)=a^2\\,\\Var(X)$.", [[`$${a}\\times${p4(V)}$`, "Le coefficient doit être élevé au carré."], [`$${a}^2\\times${p4(V)}+${b}$`, "Une constante ne change pas la dispersion."]], `\\Var(C)=${a}^2\\times${p4(V)}`, "\\text{Règle } a^2"));
-  const val = rond(a * a * V, 6); return {...e, brut: {val, calc: somme(L.v.map((x, i) => (a * x + b - (a * E + b)) ** 2 * L.q[i])) / 10}, question: "Calculez $\\Var(C)$ (valeur exacte).", inconnue: "\\Var(C)", reponse: val, retourFaux: v => egaux(v, rond(a * V, 6)) ? "Le coefficient doit être élevé au carré." : "Reprenez le produit.", aideFinale: `$${a * a}\\times${p4(V)}$.`, verif: `Au passage, $\\E(C)=${a}\\times${p4(E)}+${b}=${p4(a * E + b)}$ €.`};
+  const e = {consigne: `On note $X$ ${S[0]}. Voici la loi de $X$ :<br>${tabLoi(L)}` + (lin ? `${S[4]} ${b} €, plus ${a} € par ${S[5]}. Le total est $C=${a}X+${b}$. Calculez $\\Var(C)$.` : `Calculez $\\Var(X)$.`), empile: true, depart: lin ? "\\Var(C)=\\ ?" : "\\Var(X)=\\ ?",
+    etapes: [pas("comment calculer $\\E(X)$ ?", [`$${prodL(L)}$`, `Oui : $\\E(X)=${p4(E)}$.`], "On multiplie chaque valeur par sa probabilité, puis on additionne.", [[`$\\dfrac{${L.v.join("+")}}{3}$`, "Les valeurs n'ont pas toutes la même probabilité."], [`$${L.p.map(x => p4(x)).join("+")}$`, "C'est la somme des probabilités : elle vaut toujours 1."]], `\\E(X)=${p4(E)}`, "\\text{Espérance}"),
+      pas("comment calculer $\\E(X^2)$ ?", [`$${prodL(L, carre)}$`, `Oui : $\\E(X^2)=${p4(E2)}$.`], "On met au carré les valeurs, pas les probabilités.", [[`$${L.v.map((x, i) => `${x}\\times${p4(L.p[i])}^2`).join("+")}$`, "Il ne faut pas mettre les probabilités au carré."], [`$${p4(E)}^2$`, "C'est $\\E(X)^2$, le carré de l'espérance."]], `\\E(X^2)=${p4(E2)}`, "\\text{Espérance du carré}"),
+      pas("comment calculer la variance ?", [`$${p4(E2)}-${p4(E)}^2$`, `Oui : $\\Var(X)=${p4(V)}$.`], "La formule est $\\Var(X)=\\E(X^2)-\\E(X)^2$.", [[`$${p4(E2)}-${p4(E)}$`, "Il faut enlever le carré de l'espérance, pas l'espérance."], [`$${p4(E)}^2-${p4(E2)}$`, "C'est dans le mauvais ordre : le résultat serait négatif."]], lin ? `\\Var(X)=${p4(V)}` : `\\Var(X)=${p4(E2)}-${p4(E)}^2`, "\\text{Variance}")]};
+  if (!lin) return {...e, brut: {val: V, calc: varBis(L)}, question: "Calculez $\\Var(X)$ (valeur exacte).", inconnue: "\\Var(X)", reponse: V, retourFaux: v => egaux(v, rond(Math.sqrt(V), 4)) ? "C'est l'écart-type, pas la variance." : "Refaites la soustraction.", aideFinale: `$${p4(E2)}-${p4(rond(E * E, 6), 6)}$.`, verif: `Écart-type : $\\sigma=\\sqrt{${p4(V)}}${eg3(Math.sqrt(V))}$.`};
+  e.etapes.push(pas("comment calculer $\\Var(C)$ ?", [`$${a}^2\\times${p4(V)}$`, "Oui : on met le coefficient au carré, et la constante disparaît."], "$\\Var(aX+b)=a^2\\,\\Var(X)$.", [[`$${a}\\times${p4(V)}$`, "Il faut mettre le coefficient au carré."], [`$${a}^2\\times${p4(V)}+${b}$`, "Quand on ajoute une constante, la variance ne change pas."]], `\\Var(C)=${a}^2\\times${p4(V)}`, "\\text{Règle } a^2"));
+  const val = rond(a * a * V, 6); return {...e, brut: {val, calc: somme(L.v.map((x, i) => (a * x + b - (a * E + b)) ** 2 * L.q[i])) / 10}, question: "Calculez $\\Var(C)$ (valeur exacte).", inconnue: "\\Var(C)", reponse: val, retourFaux: v => egaux(v, rond(a * V, 6)) ? "Il faut mettre le coefficient au carré." : "Refaites la multiplication.", aideFinale: `$${a * a}\\times${p4(V)}$.`, verif: `On peut aussi calculer le total moyen : $\\E(C)=${a}\\times${p4(E)}+${b}=${p4(a * E + b)}$ €.`};
 }
 guide(tirerLoi, "l'exercice 2 de la feuille 1");
 
 /* ================= QCM final ================= */
-const enL = L => `La loi de $X$ :<br>${tabLoi(L)}`;
+const enL = L => `Voici la loi de $X$ :<br>${tabLoi(L)}`;
 qcmP([
-  () => { let L; do L = loiP(); while (L.q.filter(k => k === Math.max(...L.q)).length > 1); const E = espL(L); return qNum({enonce: enL(L) + "Que vaut $\\E(X)$ ?", juste: E, calcul: somme(L.v.map((x, i) => x * L.q[i])) / 10, faux: [[rond(somme(L.v) / 3), "Il faut pondérer par les probabilités."], [e2L(L), "C'est $\\E(X^2)$."], [L.v[L.p.indexOf(Math.max(...L.p))], "C'est la valeur la plus probable, pas la moyenne."], [rond(E / 3), "On ne divise pas : les probabilités jouent déjà ce rôle."]], corr: `<p>$${prodL(L)}=${p4(E)}$.</p>`}); },
-  () => { const L = loiP(), E = e2L(L); return qNum({enonce: enL(L) + "Que vaut $\\E(X^2)$ ?", juste: E, calcul: varBis(L) + espL(L) ** 2, faux: [[espL(L) ** 2, "C'est le carré de l'espérance."], [somme(L.v.map((x, i) => x * L.p[i] ** 2)), "On élève les valeurs au carré, pas les probabilités."], [varL(L), "C'est la variance."]], corr: `<p>$${prodL(L, x => x + "^2")}=${p4(E)}$.</p>`}); },
-  () => { const E = alea(10, 40) / 10, V = alea(5, 40) / 10, E2 = rond(E * E + V, 6); return qNum({enonce: `$\\E(X)=${p4(E)}$ et $\\E(X^2)=${p4(E2)}$. Que vaut $\\Var(X)$ ?`, juste: V, calcul: E2 - E * E, faux: [[E2 - E, "Il faut retrancher le carré de l'espérance."], [rond(Math.sqrt(V)), "C'est l'écart-type."], [E2 + E * E, "On soustrait."]], corr: `<p>$${p4(E2)}-${p4(E)}^2=${p4(V)}$.</p>`}); },
-  () => { const a = alea(2, 9), b = alea(1, 9) * 10, E = alea(5, 60) / 10; return qNum({enonce: `$\\E(X)=${p4(E)}$ et $C=${a}X+${b}$. Que vaut $\\E(C)$ ?`, juste: a * E + b, calcul: b + E * a, faux: [[a * E, "Il manque la constante."], [a * a * E + b, "Le carré ne concerne que la variance."], [a * (E + b), "Le coefficient ne multiplie que $X$."]], corr: `<p>$${a}\\times${p4(E)}+${b}=${p4(a * E + b)}$.</p>`}); },
-  () => { const a = alea(2, 9), b = alea(1, 9) * 10, V = alea(5, 60) / 10; return qNum({enonce: `$\\Var(X)=${p4(V)}$ et $C=${a}X+${b}$. Que vaut $\\Var(C)$ ?`, juste: a * a * V, calcul: V * a * a, faux: [[a * V, "Le coefficient est élevé au carré."], [a * a * V + b, "Une constante ne change pas la dispersion."], [a * V + b, "C'est la règle de l'espérance."]], corr: `<p>$${a}^2\\times${p4(V)}=${p4(a * a * V)}$.</p>`}); },
-  () => { const s = alea(2, 12), [q, u] = choisir([["Un délai", "jours"], ["Un montant", "euros"], ["Une durée", "minutes"]]); return qTexte(`${q} a une variance de ${s * s} (en ${u} ${u === "minutes" ? "carrées" : "carrés"}). Quel est son écart-type ?`, `${s} ${u}`, [[`${s * s} ${u}`, "C'est la valeur de la variance."], [`${fr(s * s / 2)} ${u}`, "On prend la racine carrée, pas la moitié."], [`${s ** 4} ${u}`, "On prend la racine carrée, pas le carré."]], `<p>$\\sqrt{${s * s}}=${s}$ ${u}.</p>`); },
-  () => { const a = alea(1, 4), b = alea(1, 4), v = (10 - a - b) / 10; return qNum({enonce: `$X$ prend les valeurs 0, 1 et 2. $\\P(X=0)=${p4(a / 10)}$ et $\\P(X=1)=${p4(b / 10)}$. Que vaut $\\P(X=2)$ ?`, juste: v, calcul: 1 - a / 10 - b / 10, faux: [[(a + b) / 10, "C'est la somme des deux autres."], [a * b / 100, "Les probabilités ont pour somme 1."], [.5, "Rien n'indique cette valeur."]], corr: `<p>$1-${p4(a / 10)}-${p4(b / 10)}=${p4(v)}$.</p>`}); },
-  () => { const e = choisir([.7, 1.3, 2.4, .4]); return qTexte(`Le nombre de colis abîmés par livraison a une espérance de ${fr(e)}. Que signifie ce nombre ?`, `sur beaucoup de livraisons, la moyenne est proche de ${fr(e)}`, [[`chaque livraison contient exactement ${fr(e)} colis abîmé${e >= 2 ? "s" : ""}`, "Un nombre de colis est entier : 0, 1, 2…"], [`la livraison la plus fréquente contient ${fr(e)} colis abîmé${e >= 2 ? "s" : ""}`, "L'espérance n'est pas la valeur la plus probable."], [`il y a ${fr(e)} % de colis abîmés dans chaque livraison`, "C'est un nombre moyen de colis, pas un pourcentage."]], "<p>L'espérance est une moyenne théorique, à long terme.</p>"); },
+  () => { let L; do L = loiP(); while (L.q.filter(k => k === Math.max(...L.q)).length > 1); const E = espL(L); return qNum({enonce: enL(L) + "Que vaut $\\E(X)$ ?", juste: E, calcul: somme(L.v.map((x, i) => x * L.q[i])) / 10, faux: [[rond(somme(L.v) / 3), "Il faut multiplier chaque valeur par sa probabilité."], [e2L(L), "C'est $\\E(X^2)$."], [L.v[L.p.indexOf(Math.max(...L.p))], "C'est la valeur la plus probable, pas la moyenne."], [rond(E / 3), "Il ne faut pas diviser par 3 : on a déjà multiplié par les probabilités."]], corr: `<p>$${prodL(L)}=${p4(E)}$.</p>`}); },
+  () => { const L = loiP(), E = e2L(L); return qNum({enonce: enL(L) + "Que vaut $\\E(X^2)$ ?", juste: E, calcul: varBis(L) + espL(L) ** 2, faux: [[espL(L) ** 2, "C'est $\\E(X)^2$, le carré de l'espérance."], [somme(L.v.map((x, i) => x * L.p[i] ** 2)), "Il faut mettre au carré les valeurs, pas les probabilités."], [varL(L), "C'est la variance."]], corr: `<p>$${prodL(L, x => x + "^2")}=${p4(E)}$.</p>`}); },
+  () => { const E = alea(10, 40) / 10, V = alea(5, 40) / 10, E2 = rond(E * E + V, 6); return qNum({enonce: `On sait que $\\E(X)=${p4(E)}$ et $\\E(X^2)=${p4(E2)}$. Que vaut $\\Var(X)$ ?`, juste: V, calcul: E2 - E * E, faux: [[E2 - E, "Il faut enlever le carré de l'espérance, pas l'espérance."], [rond(Math.sqrt(V)), "C'est l'écart-type, pas la variance."], [E2 + E * E, "Il faut soustraire, pas additionner."]], corr: `<p>$${p4(E2)}-${p4(E)}^2=${p4(V)}$.</p>`}); },
+  () => { const a = alea(2, 9), b = alea(1, 9) * 10, E = alea(5, 60) / 10; return qNum({enonce: `On sait que $\\E(X)=${p4(E)}$ et $C=${a}X+${b}$. Que vaut $\\E(C)$ ?`, juste: a * E + b, calcul: b + E * a, faux: [[a * E, "Vous avez oublié d'ajouter la constante."], [a * a * E + b, "On met le coefficient au carré pour la variance, pas pour l'espérance."], [a * (E + b), "Le coefficient multiplie $X$, pas la constante."]], corr: `<p>$${a}\\times${p4(E)}+${b}=${p4(a * E + b)}$.</p>`}); },
+  () => { const a = alea(2, 9), b = alea(1, 9) * 10, V = alea(5, 60) / 10; return qNum({enonce: `On sait que $\\Var(X)=${p4(V)}$ et $C=${a}X+${b}$. Que vaut $\\Var(C)$ ?`, juste: a * a * V, calcul: V * a * a, faux: [[a * V, "Il faut mettre le coefficient au carré."], [a * a * V + b, "Quand on ajoute une constante, la variance ne change pas."], [a * V + b, "C'est la formule pour l'espérance, pas pour la variance."]], corr: `<p>$${a}^2\\times${p4(V)}=${p4(a * a * V)}$.</p>`}); },
+  () => { const s = alea(2, 12), [q, u] = choisir([["Un délai", "jours"], ["Un montant", "euros"], ["Une durée", "minutes"]]); return qTexte(`${q} a une variance de ${s * s} (en ${u} ${u === "minutes" ? "carrées" : "carrés"}). Quel est son écart-type ?`, `${s} ${u}`, [[`${s * s} ${u}`, "C'est la valeur de la variance."], [`${fr(s * s / 2)} ${u}`, "Il faut prendre la racine carrée, pas la moitié."], [`${s ** 4} ${u}`, "Il faut prendre la racine carrée, pas le carré."]], `<p>$\\sqrt{${s * s}}=${s}$ ${u}.</p>`); },
+  () => { const a = alea(1, 4), b = alea(1, 4), v = (10 - a - b) / 10; return qNum({enonce: `$X$ prend les valeurs 0, 1 et 2. $\\P(X=0)=${p4(a / 10)}$ et $\\P(X=1)=${p4(b / 10)}$. Que vaut $\\P(X=2)$ ?`, juste: v, calcul: 1 - a / 10 - b / 10, faux: [[(a + b) / 10, "C'est la somme des deux autres probabilités."], [a * b / 100, "Il ne faut pas multiplier. La somme des trois probabilités est égale à 1."], [.5, "Il faut faire un calcul : la somme des trois probabilités est égale à 1."]], corr: `<p>$1-${p4(a / 10)}-${p4(b / 10)}=${p4(v)}$.</p>`}); },
+  () => { const e = choisir([.7, 1.3, 2.4, .4]); return qTexte(`Le nombre de colis abîmés par livraison a une espérance de ${fr(e)}. Que signifie ce nombre ?`, `avec beaucoup de livraisons, la moyenne est proche de ${fr(e)}`, [[`chaque livraison contient exactement ${fr(e)} colis abîmé${e >= 2 ? "s" : ""}`, "C'est impossible : le nombre de colis est un nombre entier (0, 1, 2…)."], [`la livraison la plus fréquente contient ${fr(e)} colis abîmé${e >= 2 ? "s" : ""}`, "L'espérance n'est pas la valeur la plus probable."], [`il y a ${fr(e)} % de colis abîmés dans chaque livraison`, "C'est un nombre moyen de colis, pas un pourcentage."]], "<p>L'espérance est une moyenne théorique : on s'en approche quand on observe beaucoup de livraisons.</p>"); },
 ]);
 demarrerS();
 </script>

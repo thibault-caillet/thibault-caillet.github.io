@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 5 · environ 15 minutes, plus les exercices et le QCM</div>
   <h1>Indices de Laspeyres, Paasche et Fisher</h1>
-  <p class="chapeau">Plusieurs prix augmentent, chacun à son rythme. Pour les résumer par un seul nombre, on garde le même panier et on compare son coût à deux dates.</p>
+  <p class="chapeau">Plusieurs prix augmentent, mais pas tous du même pourcentage. On veut résumer ces hausses avec un seul nombre. Pour cela, on garde le même panier (les mêmes produits, avec les mêmes quantités) et on compare son coût à deux dates.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Deux hausses, une seule facture</h2>
-<p>Chaque année, un garage achète pour 90000 € de pièces détachées et pour 10000 € d'huile moteur. Le prix des pièces augmente de 10 %, celui de l'huile de 50 %. Le garage achète les mêmes quantités qu'avant.</p>
+<h2>Deux prix augmentent : quelle est la hausse totale ?</h2>
+<p>Chaque année, un garage achète pour 90000 € de pièces détachées et pour 10000 € d'huile moteur. Le prix des pièces augmente de 10 % et le prix de l'huile augmente de 50 %. Le garage achète les mêmes quantités qu'avant.</p>
 <div class="qcm">
   <p class="question">De quel pourcentage le coût total de ses achats augmente-t-il ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : les pièces coûtent 9000 € de plus, l'huile 5000 € de plus. Cela fait 14000 € de plus pour 100000 €. Les pièces pèsent plus lourd dans la facture."><span>14 %</span></button>
-    <button type="button" data-v="non" data-r="C'est la moyenne de 10 et de 50. Elle fait comme si le garage dépensait autant en huile qu'en pièces."><span>30 %</span></button>
-    <button type="button" data-v="non" data-r="Les deux hausses ne portent pas sur le même montant : on ne les additionne pas."><span>60 %</span></button>
+    <button type="button" data-v="ok" data-r="Oui : les pièces coûtent 9000 € de plus, l'huile 5000 € de plus. Cela fait 14000 € de plus pour 100000 €. La hausse des pièces compte plus, car le garage dépense beaucoup plus pour les pièces."><span>14 %</span></button>
+    <button type="button" data-v="non" data-r="C'est la moyenne de 10 et de 50. Elle est juste seulement si le garage dépense autant pour l'huile que pour les pièces."><span>30 %</span></button>
+    <button type="button" data-v="non" data-r="On n'additionne pas les deux hausses : elles ne sont pas calculées sur le même montant."><span>60 %</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Un même panier, deux dates</h2>
-<p>Un restaurant d'entreprise achète trois produits au kilo. Les prix sont en euros par kilo, les quantités en kilos. Entre 2024 et 2026, le bœuf augmente de 40 %, le poulet de 20 %, et le prix des lentilles ne change pas. Choisissez le panier à garder. Puis changez les achats de 2026 : quand il prend moins de bœuf, le restaurant prend plus de lentilles.</p>
+<h2>Le même panier à deux dates</h2>
+<p>Un restaurant d'entreprise achète du bœuf, du poulet et des lentilles. Les prix sont en euros par kilo et les quantités sont en kilos. Entre 2024 et 2026, le prix du bœuf augmente de 40 % et le prix du poulet augmente de 20 %. Le prix des lentilles ne change pas. Choisissez d'abord le panier que l'on garde. Déplacez ensuite le curseur pour changer les achats de 2026. Quand le restaurant achète moins de bœuf, il achète plus de lentilles.</p>
 <div class="scene">
 <div class="puces" id="p-k"><button type="button">panier de 2024</button><button type="button">panier de 2026</button></div>
 <div class="curseur" style="flex-wrap:wrap"><label for="r-b" style="flex:1 1 100%">Bœuf acheté en 2026</label><input id="r-b" type="range" min="40" max="280" step="20" value="200"><b id="v-r-b"></b></div>
@@ -458,49 +458,49 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="mesure" id="m-lp" aria-live="polite"></div>
 </div>
 <div class="qcm">
-  <p class="question">Imaginez l'inverse : en 2026, le restaurant achète plus de bœuf et moins de lentilles qu'en 2024. Où se place l'indice du panier de 2026 ?</p>
+  <p class="question">Cette fois, le restaurant achète plus de bœuf et moins de lentilles en 2026 qu'en 2024. Que peut-on dire de l'indice du panier de 2026 ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : ce panier contient plus du produit qui a le plus augmenté. Vérifiez en réglant le bœuf au-dessus de 200 kg."><span>au-dessus de l'indice du panier de 2024</span></button>
-    <button type="button" data-v="non" data-r="C'est le cas quand le restaurant fuit les hausses. Ici, il achète davantage du produit qui a le plus augmenté."><span>au-dessous de l'indice du panier de 2024</span></button>
-    <button type="button" data-v="non" data-r="Les prix sont les mêmes, mais pas les quantités : chaque hausse ne pèse plus autant."><span>au même niveau que l'indice du panier de 2024</span></button>
+    <button type="button" data-v="ok" data-r="Oui : dans ce panier, il y a plus de bœuf, le produit qui a le plus augmenté. Vérifiez avec le curseur : mettez le bœuf au-dessus de 200 kg."><span>il est plus grand que l'indice du panier de 2024</span></button>
+    <button type="button" data-v="non" data-r="C'est vrai quand le restaurant achète moins de bœuf. Ici, il achète plus de bœuf, le produit qui a le plus augmenté."><span>il est plus petit que l'indice du panier de 2024</span></button>
+    <button type="button" data-v="non" data-r="Les prix sont les mêmes, mais les quantités sont différentes. La hausse du bœuf compte donc plus dans le panier de 2026."><span>il est égal à l'indice du panier de 2024</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p>On note $p_0$ et $q_0$ les prix et les quantités de départ, $p_1$ et $q_1$ ceux d'arrivée. Le signe $\sum$ veut dire : faire le calcul pour chaque produit, puis tout additionner.</p>
-<p><strong>Laspeyres</strong> garde les quantités de <strong>départ</strong> :</p>
+<p>On note $p_0$ et $q_0$ les prix et les quantités de départ. On note $p_1$ et $q_1$ les prix et les quantités d'arrivée. Le signe $\sum$ veut dire : on fait le calcul pour chaque produit, puis on additionne tout.</p>
+<p>Avec l'indice de <strong>Laspeyres</strong>, on garde les quantités de <strong>départ</strong> :</p>
 <div class="md">L=100\times\frac{\sum p_1q_0}{\sum p_0q_0}</div>
-<p><strong>Paasche</strong> garde les quantités d'<strong>arrivée</strong> :</p>
+<p>Avec l'indice de <strong>Paasche</strong>, on garde les quantités d'<strong>arrivée</strong> :</p>
 <div class="md">P=100\times\frac{\sum p_1q_1}{\sum p_0q_1}</div>
-<p><strong>Fisher</strong> est un compromis entre les deux : $\sqrt{L\times P}$.</p>
+<p>L'indice de <strong>Fisher</strong> est entre les deux. On le calcule avec $L$ et $P$ : $\sqrt{L\times P}$.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="7">
 <div class="num">3 · La méthode</div>
-<h2>Fixer le panier, changer les prix</h2>
+<h2>Garder le panier, changer les prix</h2>
 <div class="encadre">
 <ol>
-<li>Choisir les quantités : celles de départ pour Laspeyres, celles d'arrivée pour Paasche.</li>
+<li>Choisir les quantités : les quantités de départ pour Laspeyres, les quantités d'arrivée pour Paasche.</li>
 <li>Calculer le coût de ce panier avec les nouveaux prix, puis avec les anciens prix.</li>
 <li>Diviser : nouveaux prix en haut, anciens prix en bas. Multiplier par 100.</li>
-<li>Interpréter : l'indice 108 veut dire « ce panier coûte 8 % de plus ».</li>
-<li>Quantités inconnues, mais dépenses de départ et hausses connues : multiplier chaque dépense par le coefficient de son prix, puis additionner. On obtient le coût du panier de départ aux nouveaux prix, donc Laspeyres.</li>
+<li>Expliquer le résultat. Par exemple, l'indice 108 veut dire « ce panier coûte 8 % de plus ».</li>
+<li>Parfois, on ne connaît pas les quantités, mais on connaît les dépenses de départ et les hausses de prix. On multiplie alors chaque dépense par le coefficient de la hausse, puis on additionne. On obtient le coût du panier de départ avec les nouveaux prix. On peut donc calculer l'indice de Laspeyres.</li>
 <li>Pour Fisher : multiplier les deux indices, puis prendre la racine carrée. Le résultat est toujours entre $L$ et $P$.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les achats d'un fleuriste (guidé)</h3>
-<p>Un fleuriste achète des roses et des tulipes, à la botte. Les prix sont en euros.</p>
+<p>Un fleuriste achète des bottes de roses et des bottes de tulipes. Les prix sont en euros par botte.</p>
 <div data-pq="fleurs"></div>
 <div class="scene etapes">
 <div class="etape">
 <p>En 2024, il dépense $5\times400+4\times500=4000$ €. On cherche d'abord l'indice de Laspeyres.</p>
 <div class="qcm">
-  <p class="question">Combien coûterait le panier de 2024 aux prix de 2026 ?</p>
+  <p class="question">Combien coûte le panier de 2024 aux prix de 2026, c'est-à-dire avec les prix de 2026 ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : les prix sont nouveaux, les quantités restent celles de 2024."><span>$6\times400+4{,}20\times500=4500$ €</span></button>
-    <button type="button" data-v="non" data-r="C'est la dépense de 2026 : les quantités ont changé en même temps que les prix."><span>$6\times320+4{,}20\times800=5280$ €</span></button>
-    <button type="button" data-v="non" data-r="Ce sont les anciens prix avec les nouvelles quantités : c'est l'inverse."><span>$5\times320+4\times800=4800$ €</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on prend les nouveaux prix et on garde les quantités de 2024."><span>$6\times400+4{,}20\times500=4500$ €</span></button>
+    <button type="button" data-v="non" data-r="C'est la dépense de 2026. Vous avez changé les prix et aussi les quantités."><span>$6\times320+4{,}20\times800=5280$ €</span></button>
+    <button type="button" data-v="non" data-r="C'est l'inverse : vous avez pris les anciens prix et les nouvelles quantités."><span>$5\times320+4\times800=4800$ €</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -510,37 +510,37 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Que veut dire cet indice de 112,5 ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : mêmes bottes de fleurs, nouveaux prix."><span>Le panier de 2024 coûte 12,5 % de plus aux prix de 2026</span></button>
-    <button type="button" data-v="non" data-r="Sa dépense passe de 4000 € à 5280 €, car il achète aussi d'autres quantités. L'indice ne regarde que les prix."><span>Le fleuriste dépense 12,5 % de plus en 2026 qu'en 2024</span></button>
-    <button type="button" data-v="non" data-r="Les roses augmentent de 20 % et les tulipes de 5 %. L'indice résume les deux hausses."><span>Le prix de chaque fleur a augmenté de 12,5 % depuis 2024</span></button>
+    <button type="button" data-v="ok" data-r="Oui : ce sont les mêmes bottes de fleurs, avec les nouveaux prix."><span>Le panier de 2024 coûte 12,5 % de plus aux prix de 2026</span></button>
+    <button type="button" data-v="non" data-r="Sa dépense passe de 4000 € à 5280 €, car les quantités changent aussi. L'indice mesure seulement la hausse des prix."><span>Le fleuriste dépense 12,5 % de plus en 2026 qu'en 2024</span></button>
+    <button type="button" data-v="non" data-r="Les roses augmentent de 20 % et les tulipes de 5 %. L'indice résume ces deux hausses avec un seul nombre."><span>Le prix de chaque fleur a augmenté de 12,5 % depuis 2024</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Passons à Paasche : on garde les quantités de 2026. Aux prix de 2026, ce panier coûte 5280 €. Aux prix de 2024, il aurait coûté 4800 €.</p>
+<p>On calcule maintenant l'indice de Paasche. On garde les quantités de 2026. Aux prix de 2026, ce panier coûte 5280 €. Aux prix de 2024, ce panier coûte 4800 €.</p>
 <div class="qcm">
   <p class="question">Quel est l'indice de Paasche ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : le même panier en haut et en bas, seuls les prix changent."><span>$100\times\frac{5280}{4800}=110$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on a le même panier en haut et en bas. Seuls les prix changent."><span>$100\times\frac{5280}{4800}=110$</span></button>
     <button type="button" data-v="non" data-r="C'est l'indice de la dépense : le panier n'est pas le même en haut et en bas."><span>$100\times\frac{5280}{4000}=132$</span></button>
-    <button type="button" data-v="non" data-r="Le quotient est à l'envers : les nouveaux prix vont en haut."><span>$100\times\frac{4800}{5280}\approx90{,}9$</span></button>
+    <button type="button" data-v="non" data-r="Vous avez inversé le quotient : les nouveaux prix doivent être en haut."><span>$100\times\frac{4800}{5280}\approx90{,}9$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <p>L'indice de Fisher est $\sqrt{112{,}5\times110}\approx111{,}2$. Il est bien entre 110 et 112,5.</p>
-<p>Paasche est plus petit que Laspeyres. En effet, le fleuriste a acheté plus de tulipes, dont le prix a peu augmenté, et moins de roses.</p>
+<p>L'indice de Paasche est plus petit que l'indice de Laspeyres. Pourquoi ? En 2026, le fleuriste a acheté moins de roses et plus de tulipes. Or le prix des tulipes a peu augmenté.</p>
 </div>
 <div class="etape">
-<p>Dernière question : a-t-il acheté plus de fleurs ? Pour le savoir, on garde les prix de 2024 dans les deux calculs.</p>
+<p>Dernière question : le fleuriste a-t-il acheté plus de fleurs ? Pour le savoir, on garde les prix de 2024 dans les deux calculs.</p>
 <div class="qcm">
-  <p class="question">Aux prix de 2024, de quel pourcentage ses achats ont-ils augmenté ?</p>
+  <p class="question">Aux prix de 2024, de quel pourcentage les achats du fleuriste ont-ils augmenté ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : les prix sont les mêmes en haut et en bas. Seules les quantités changent."><span>$\frac{4800}{4000}-1=20\,\%$</span></button>
-    <button type="button" data-v="non" data-r="Ce calcul mélange la hausse des prix et celle des quantités."><span>$\frac{5280}{4000}-1=32\,\%$</span></button>
-    <button type="button" data-v="non" data-r="Ici, le panier est le même. Ce sont les prix qui changent."><span>$\frac{5280}{4800}-1=10\,\%$</span></button>
+    <button type="button" data-v="non" data-r="Dans ce calcul, on mélange la hausse des prix et la hausse des quantités."><span>$\frac{5280}{4000}-1=32\,\%$</span></button>
+    <button type="button" data-v="non" data-r="Dans ce calcul, le panier est le même et les prix changent. C'est la hausse des prix."><span>$\frac{5280}{4800}-1=10\,\%$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -551,13 +551,13 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Les frais d'un cabinet comptable (à vous)</h3>
-<p>Un cabinet comptable suit deux dépenses : le papier, à la ramette, et la sous-traitance, à l'heure. Les prix sont en euros. En 2024, il dépense $4\times300+20\times140=4000$ €. Notez bien chaque total.</p>
+<h3>Exemple 2 · Les dépenses d'un cabinet comptable (à vous)</h3>
+<p>Un cabinet comptable a deux dépenses. Il achète des paquets de papier. Il paie aussi une autre entreprise à l'heure pour une partie du travail : c'est la sous-traitance. Les prix sont en euros, par paquet ou par heure. En 2024, le cabinet dépense $4\times300+20\times140=4000$ €. Notez vos résultats : vous en aurez besoin pour les questions suivantes.</p>
 <div data-pq="cabinet"></div>
 <div class="scene etapes">
 <div class="etape">
 <div class="saisie" data-reponse="4580" data-ok="Exact : $5\times300+22\times140=4580$ €." data-non="Prenez les quantités de 2024 et les prix de 2026." data-aide="Papier : $5\times300=1500$ €. Sous-traitance : $22\times140=3080$ €. Additionnez.">
-  <p class="question">Combien coûterait, en euros, le panier de 2024 aux prix de 2026 ?</p>
+  <p class="question">Combien coûte le panier de 2024 aux prix de 2026, en euros ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -577,15 +577,15 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="113.5" data-ok="Exact : $\sqrt{114{,}5\times112{,}5}\approx113{,}5$." data-non="Multipliez les deux indices, puis prenez la racine carrée." data-aide="$114{,}5\times112{,}5=12881{,}25$. Prenez la racine carrée, puis arrondissez au dixième.">
+<div class="saisie" data-reponse="113.5" data-ok="Exact : $\sqrt{114{,}5\times112{,}5}\approx113{,}5$." data-non="Multipliez les deux indices, puis prenez la racine carrée." data-aide="$114{,}5\times112{,}5=12881{,}25$. Calculez la racine carrée de ce nombre, puis arrondissez au dixième.">
   <p class="question">Quel est l'indice de Fisher, arrondi au dixième ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="-10" data-ok="Exact : $\frac{3600}{4000}-1=-10\,\%$. Le cabinet achète moins. Voilà pourquoi sa dépense augmente à peine, de 4000 € à 4050 €, alors que les prix montent." data-non="Comparez les deux paniers aux prix de 2024 : 3600 € et 4000 €." data-aide="Calculez $\frac{3600}{4000}-1$. C'est une baisse : le résultat est négatif.">
-  <p class="question">Aux prix de 2024, de quel pourcentage les quantités achetées ont-elles évolué ? (une baisse s'écrit avec un signe moins)</p>
+<div class="saisie" data-reponse="-10" data-ok="Exact : $\frac{3600}{4000}-1=-10\,\%$. Le cabinet achète moins. C'est pourquoi sa dépense augmente très peu (de 4000 € à 4050 €), même si les prix augmentent." data-non="Comparez les deux paniers aux prix de 2024 : 3600 € et 4000 €." data-aide="Calculez $\frac{3600}{4000}-1$. C'est une baisse : le résultat est négatif.">
+  <p class="question">Aux prix de 2024, de quel pourcentage les quantités achetées ont-elles changé ? (pour une baisse, on met un signe moins)</p>
   <div class="champ"><label for="s5" class="sr">Réponse</label><input id="s5" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -600,23 +600,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Une épicerie achète du miel (4 € puis 5 € le pot ; 100 puis 120 pots) et du thé (6 € puis 7 € la boîte ; 100 puis 80 boîtes)</div>
-  <button type="button" class="ligne" data-r="Juste : anciens prix, anciennes quantités.">Dépense de départ : $4\times100+6\times100=1000$ €</button>
-  <button type="button" class="ligne" data-r="Juste : nouveaux prix, nouvelles quantités.">Dépense d'arrivée : $5\times120+7\times80=1160$ €</button>
-  <button type="button" class="ligne" data-faux="C'est l'indice de la <strong>dépense</strong> : les quantités ont changé aussi. Laspeyres garde 100 pots et 100 boîtes : $100\times\frac{1200}{1000}=120$.">Indice de prix de Laspeyres : $100\times\frac{1160}{1000}=116$</button>
+  <div class="titre">Copie A · Une épicerie achète 100 pots de miel à 4 € et 100 boîtes de thé à 6 €. L'année suivante, elle achète 120 pots de miel à 5 € et 80 boîtes de thé à 7 €</div>
+  <button type="button" class="ligne" data-r="Juste : on prend les anciens prix et les anciennes quantités.">Dépense de départ : $4\times100+6\times100=1000$ €</button>
+  <button type="button" class="ligne" data-r="Juste : on prend les nouveaux prix et les nouvelles quantités.">Dépense d'arrivée : $5\times120+7\times80=1160$ €</button>
+  <button type="button" class="ligne" data-faux="C'est l'indice de la <strong>dépense</strong>, car les quantités ont changé aussi. Pour Laspeyres, on garde 100 pots et 100 boîtes : $100\times\frac{1200}{1000}=120$.">Indice de prix de Laspeyres : $100\times\frac{1160}{1000}=116$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Une clinique achète pour 8000 € de draps et 2000 € de savon ; les draps augmentent de 5 %, le savon de 25 %</div>
-  <button type="button" class="ligne" data-faux="Cette moyenne oublie que la clinique dépense quatre fois plus pour les draps que pour le savon. Pour le même panier, la hausse est de $\frac{10900}{10000}-1=9\,\%$.">Hausse des prix pour ce panier : $\frac{5+25}2=15$, soit 15 %</button>
-  <button type="button" class="ligne" data-r="Juste : chaque dépense suit son propre prix.">Nouveau coût : $8000\times1{,}05+2000\times1{,}25=10900$ €</button>
-  <button type="button" class="ligne" data-r="Juste : même panier, nouveaux prix en haut.">Indice de Laspeyres : $100\times\frac{10900}{10000}=109$</button>
+  <div class="titre">Copie B · Une clinique achète pour 8000 € de draps et pour 2000 € de savon. Le prix des draps augmente de 5 % et le prix du savon augmente de 25 %</div>
+  <button type="button" class="ligne" data-faux="On ne peut pas faire cette moyenne, car la clinique dépense quatre fois plus pour les draps que pour le savon. Pour le même panier, la hausse est de $\frac{10900}{10000}-1=9\,\%$.">Hausse des prix pour ce panier : $\frac{5+25}2=15$, soit 15 %</button>
+  <button type="button" class="ligne" data-r="Juste : on multiplie chaque dépense par le coefficient de la hausse de son prix.">Nouveau coût : $8000\times1{,}05+2000\times1{,}25=10900$ €</button>
+  <button type="button" class="ligne" data-r="Juste : c'est le même panier, avec les nouveaux prix en haut.">Indice de Laspeyres : $100\times\frac{10900}{10000}=109$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Fournitures d'une école, base 100 en 2024 : en 2026, l'indice de Laspeyres vaut 110 et celui de Paasche 106</div>
-  <button type="button" class="ligne" data-r="Juste : Laspeyres garde le panier de départ.">Le panier de 2024 coûte 10 % de plus en 2026</button>
-  <button type="button" class="ligne" data-faux="On ne peut pas le conclure. La dépense dépend aussi des quantités achetées en 2026, et l'indice de Laspeyres ne les regarde pas.">Donc l'école dépense 10 % de plus en 2026</button>
+  <div class="titre">Copie C · On étudie les prix des fournitures d'une école, base 100 en 2024. En 2026, l'indice de Laspeyres est de 110 et l'indice de Paasche est de 106</div>
+  <button type="button" class="ligne" data-r="Juste : avec Laspeyres, on garde le panier de départ.">Le panier de 2024 coûte 10 % de plus en 2026</button>
+  <button type="button" class="ligne" data-faux="On ne peut pas le savoir. La dépense dépend aussi des quantités achetées en 2026. Ces quantités ne sont pas dans l'indice de Laspeyres.">Donc l'école dépense 10 % de plus en 2026</button>
   <button type="button" class="ligne" data-r="Juste : le résultat est entre 106 et 110.">L'indice de Fisher vaut $\sqrt{110\times106}\approx108{,}0$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -626,7 +626,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="7">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Avant de calculer, dites ce qui reste fixe : les quantités ou les prix ?</p>
+<p>Avant de calculer, demandez-vous ce qui ne change pas : les quantités ou les prix ?</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -635,17 +635,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Un indice de prix compare le coût d'un <strong>même panier</strong> à deux dates.</li>
-<li>Laspeyres garde les quantités de départ, Paasche celles d'arrivée. Les nouveaux prix sont toujours en haut.</li>
-<li>Fisher vaut $\sqrt{L\times P}$, entre les deux indices.</li>
-<li>Diviser les deux dépenses mélange les prix et les quantités : ce n'est pas un indice de prix.</li>
-<li>La moyenne simple des hausses est fausse : un produit très acheté compte plus.</li>
+<li>Avec un indice de prix, on compare le coût du <strong>même panier</strong> à deux dates.</li>
+<li>Pour Laspeyres, on garde les quantités de départ. Pour Paasche, on garde les quantités d'arrivée. Les nouveaux prix sont toujours en haut.</li>
+<li>L'indice de Fisher est $\sqrt{L\times P}$. Il est entre les deux autres indices.</li>
+<li>Si on divise les deux dépenses, on mélange les prix et les quantités. Ce n'est pas un indice de prix.</li>
+<li>Il ne faut pas faire la moyenne simple des hausses. Un produit pour lequel on dépense beaucoup compte plus.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 2</b>Exercice 7.</div>
   <div class="carte"><b>Dans le cours</b>Partie II.4.</div>
-  <div class="carte"><b>Notion suivante</b>Un salaire augmente, les prix aussi. Peut-on acheter plus qu'avant ? Valeur réelle et pouvoir d'achat.</div>
+  <div class="carte"><b>Notion suivante</b>Un salaire augmente et les prix augmentent aussi. Peut-on acheter plus qu'avant ? On calcule la valeur réelle et le pouvoir d'achat.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -780,7 +780,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -849,7 +849,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -934,7 +934,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1087,7 +1087,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1132,12 +1132,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1506,9 +1506,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1639,10 +1639,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2079,8 +2079,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2386,13 +2386,13 @@ $$("[data-pq]").forEach(e => { e.innerHTML = tabPQ(EX[e.dataset.pq]); });
       for (let v = 100; v <= 135; v += 10) { add("line", {x1: X(v), y1: 4, x2: X(v), y2: 98, stroke: "var(--trait)", opacity: .7}); add("text", {x: X(v), y: 115, "text-anchor": "middle", class: "graduation"}, fr(v)); }
       add("line", {x1: X(L), y1: 26, x2: X(L), y2: 98, stroke: "var(--doux)", "stroke-width": 1.5, "stroke-dasharray": "4 4"});
       [["Laspeyres", L], ["Paasche", P]].forEach(([n, v], i) => { const y = 16 + 47 * i, c = i === k ? "var(--inc)" : "var(--doux)"; add("text", {x: X(100) + 6, y, class: "etiquette", fill: i === k ? "var(--inc)" : "var(--texte)", style: HALO}, `${n}${NBSP}: ${fr(rond(v, 1), 1)}`); add("rect", {x: X(100), y: y + 9, width: X(v) - X(100), height: 14, fill: c, opacity: .8}); }); }
-    $("#m-lp").innerHTML = avecTypo(k ? `<strong>Paasche</strong> : on garde le panier de 2026. $P=100\\times\\frac{${z}}{${a}}${eg1(P)}$. ` + (b < 200 ? "Le restaurant a remplacé du bœuf par des lentilles, dont le prix n'a pas bougé : Paasche passe sous Laspeyres." : b > 200 ? "Le restaurant a acheté plus de bœuf, le produit qui augmente le plus : Paasche dépasse Laspeyres." : "Les deux paniers sont identiques, donc les deux indices aussi. Déplacez le curseur.")
-      : `<strong>Laspeyres</strong> : on garde le panier de 2024. $L=100\\times\\frac{${z}}{${a}}${eg1(L)}$. ` + (b === 200 ? "Déplacez le curseur : que devient cet indice ?" : "Les achats de 2026 ont changé, mais cet indice ne bouge pas : il ne les regarde pas."));
+    $("#m-lp").innerHTML = avecTypo(k ? `<strong>Paasche</strong> : on garde le panier de 2026. $P=100\\times\\frac{${z}}{${a}}${eg1(P)}$. ` + (b < 200 ? "Le restaurant a remplacé du bœuf par des lentilles. Le prix des lentilles n'a pas changé, donc Paasche est plus petit que Laspeyres." : b > 200 ? "Le restaurant a acheté plus de bœuf, le produit qui augmente le plus. Paasche est donc plus grand que Laspeyres." : "Les deux paniers sont les mêmes, donc les deux indices sont égaux. Déplacez le curseur.")
+      : `<strong>Laspeyres</strong> : on garde le panier de 2024. $L=100\\times\\frac{${z}}{${a}}${eg1(L)}$. ` + (b === 200 ? "Déplacez le curseur : est-ce que cet indice change ?" : "Les achats de 2026 ont changé, mais cet indice ne change pas : on n'utilise pas les quantités de 2026."));
   }, {"r-b": v => v + " kg"});
 })();
 
 /* ================= Générateur ================= */
-const CTX = [["Un hôtel achète des tasses et des rideaux", ["Tasses", "Rideaux"]], ["Une école achète des cahiers et des manuels", ["Cahiers", "Manuels"]], ["Un paysagiste achète des plants et du gravier (en sacs)", ["Plants", "Gravier"]], ["Un menuisier achète de la colle et du vernis (en pots)", ["Colle", "Vernis"]], ["Un centre de loisirs achète des goûters et des billets de musée", ["Goûters", "Billets"]]];
+const CTX = [["Un hôtel achète des tasses et des rideaux", ["Tasses", "Rideaux"]], ["Une école achète des cahiers et des manuels", ["Cahiers", "Manuels"]], ["Un jardinier achète des plantes et des sacs de gravier", ["Plantes", "Gravier"]], ["Un menuisier achète des pots de colle et des pots de vernis", ["Colle", "Vernis"]], ["Un centre de loisirs achète des goûters et des billets de musée", ["Goûters", "Billets"]]];
 const loin = (L, e) => L.every((a, i) => L.every((b, j) => i >= j || Math.abs(a - b) >= e)); // valeurs deux à deux distinctes
 function tirPanier() { // deux produits ; les quatre coûts et tous les indices possibles sont différents
   for (;;) {
@@ -2408,32 +2408,32 @@ const varie = r => `${n1(Math.abs(r)).replace("{,}", ",")} % de ${r > 0 ? "plus"
 function tirerIndice() { // Laspeyres ou Paasche
   const T = tirPanier(), l = Math.random() < .5, q = l ? T.q0 : T.q1, autre = l ? T.q1 : T.q0, I = l ? T.L : T.P, J = l ? T.P : T.L, an = l ? 2024 : 2026, an2 = l ? 2026 : 2024, haut = l ? T.B : T.D, bas = l ? T.A : T.C, nom = l ? "Laspeyres" : "Paasche";
   return {consigne: `${T.t}. Les prix sont en euros.${tabPQ(T)}Calculez l'indice de prix de <strong>${nom}</strong>, base 100 en 2024.`, empile: true, depart: `\\text{${nom}, base 100 en 202{4}}`, brut: {val: I, calc: l ? lasp2(T) : paas2(T)},
-    etapes: [pas("quelles quantités garde-t-on ?", [`celles de ${an} aux deux dates : ${q[0]} et ${q[1]}`, `Oui : ${nom} garde le panier ${l ? "de départ" : "d'arrivée"}.`], l ? "Laspeyres garde le panier de départ." : "Paasche garde le panier d'arrivée.", [[`celles de ${an2} aux deux dates : ${autre[0]} et ${autre[1]}`, `Ce serait l'indice de ${l ? "Paasche" : "Laspeyres"}.`], ["celles de 2024 en 2024, puis celles de 2026 en 2026", "On mesurerait la dépense, pas les prix : le panier doit rester le même."]], `\\text{quantités : }${q[0]}\\text{ et }${q[1]}`, `\\text{Panier de 202{${an % 10}}}`),
-      pas("combien coûte ce panier aux prix de 2026 ?", [calcC(T.p1, q), "Oui : nouveaux prix, quantités inchangées."], `Prenez les prix de 2026 et les quantités ${q[0]} et ${q[1]}.`, [[calcC(T.p1, autre), `Ces quantités sont celles de ${an2}.`], [calcC(T.p0, q), "Ce sont les prix de 2024."]], `${ecritC(T.p1, q)}=${haut}`, "\\text{Aux prix de 202{6}}"),
-      pas("et aux prix de 2024 ?", [calcC(T.p0, q), "Oui : le même panier, avec les anciens prix."], "Gardez les mêmes quantités. Seuls les prix changent.", [[calcC(T.p0, autre), "Vous avez changé de panier."], [calcC(T.p1, autre), `Ce sont les prix de 2026 et les quantités de ${an2}.`]], `${ecritC(T.p0, q)}=${bas}`, "\\text{Aux prix de 202{4}}")],
-    final: {question: "Quel est l'indice, au dixième ?", options: choixP(I, [[1e4 / I, "Le quotient est à l'envers : les nouveaux prix vont en haut."], [T.V, "C'est l'indice de la dépense : le panier n'est pas le même en haut et en bas."], [J, `C'est l'indice de ${l ? "Paasche" : "Laspeyres"}.`]], 1)}, verif: `$100\\times\\frac{${haut}}{${bas}}${eg1(I)}$. Le panier de ${an} coûte ${varie(I - 100)} aux prix de 2026 qu'aux prix de 2024.`};
+    etapes: [pas("quelles quantités garde-t-on ?", [`les quantités de ${an} aux deux dates : ${q[0]} et ${q[1]}`, `Oui : pour ${nom}, on garde le panier ${l ? "de départ" : "d'arrivée"}.`], l ? "Pour Laspeyres, on garde le panier de départ." : "Pour Paasche, on garde le panier d'arrivée.", [[`les quantités de ${an2} aux deux dates : ${autre[0]} et ${autre[1]}`, `Avec ces quantités, on calcule l'indice de ${l ? "Paasche" : "Laspeyres"}.`], ["les quantités de 2024 en 2024, puis les quantités de 2026 en 2026", "Avec ce calcul, on compare les dépenses, pas les prix. Le panier doit rester le même."]], `\\text{quantités : }${q[0]}\\text{ et }${q[1]}`, `\\text{Panier de 202{${an % 10}}}`),
+      pas("combien coûte ce panier aux prix de 2026 ?", [calcC(T.p1, q), "Oui : on prend les nouveaux prix et on garde les mêmes quantités."], `Prenez les prix de 2026 et les quantités ${q[0]} et ${q[1]}.`, [[calcC(T.p1, autre), `Ce sont les quantités de ${an2}.`], [calcC(T.p0, q), "Ce sont les prix de 2024."]], `${ecritC(T.p1, q)}=${haut}`, "\\text{Aux prix de 202{6}}"),
+      pas("combien coûte ce panier aux prix de 2024 ?", [calcC(T.p0, q), "Oui : c'est le même panier, avec les anciens prix."], "Gardez les mêmes quantités. Seuls les prix changent.", [[calcC(T.p0, autre), "Vous avez changé les quantités. Il faut garder le même panier."], [calcC(T.p1, autre), `Ce sont les prix de 2026 et les quantités de ${an2}.`]], `${ecritC(T.p0, q)}=${bas}`, "\\text{Aux prix de 202{4}}")],
+    final: {question: "Quel est l'indice, au dixième ?", options: choixP(I, [[1e4 / I, "Vous avez inversé le quotient : les nouveaux prix doivent être en haut."], [T.V, "C'est l'indice de la dépense : le panier n'est pas le même en haut et en bas."], [J, `C'est l'indice de ${l ? "Paasche" : "Laspeyres"}.`]], 1)}, verif: `$100\\times\\frac{${haut}}{${bas}}${eg1(I)}$. Le panier de ${an} coûte ${varie(I - 100)} aux prix de 2026 qu'aux prix de 2024.`};
 }
 function tirerQuantites() { // évolution des quantités, à prix constants
   const T = tirPanier(), r = T.Q - 100;
-  return {consigne: `${T.t}. Les prix sont en euros.${tabPQ(T)}Aux prix de 2024, de quel pourcentage les <strong>quantités</strong> achetées ont-elles évolué ?`, empile: true, depart: "\\text{évolution des quantités}", brut: {val: r, calc: vol2(T) - 100},
-    etapes: [pas("quels prix utiliser ?", ["ceux de 2024, pour les deux paniers", "Oui : si les prix ne bougent pas, seules les quantités font varier le total."], "Pour isoler les quantités, les prix doivent rester fixes.", [["ceux de 2024, puis ceux de 2026", "On mesurerait la dépense : les prix et les quantités changeraient ensemble."], ["ceux de 2026, pour les deux paniers", "L'énoncé demande un calcul aux prix de 2024."]], `\\text{prix : }${T.p0[0]}\\text{ et }${T.p0[1]}`, "\\text{Prix de 202{4}}"),
-      pas("combien coûte le panier de 2026 à ces prix ?", [calcC(T.p0, T.q1), "Oui : nouvelles quantités, anciens prix."], "Prenez les quantités de 2026 et les prix de 2024.", [[calcC(T.p1, T.q1), "Ce sont les prix de 2026."], [calcC(T.p1, T.q0), "Vous avez échangé les deux dates : ici, les prix sont nouveaux et les quantités anciennes."]], `${ecritC(T.p0, T.q1)}=${T.C}`, "\\text{Panier de 202{6}}"),
-      pas("et le panier de 2024 ?", [calcC(T.p0, T.q0), "Oui : c'est la dépense de 2024."], "Prenez les quantités de 2024, toujours aux prix de 2024.", [[calcC(T.p1, T.q0), "Les prix doivent rester ceux de 2024."], [calcC(T.p1, T.q1), "C'est la dépense de 2026."]], `${ecritC(T.p0, T.q0)}=${T.A}`, "\\text{Panier de 202{4}}")],
-    final: {question: "Quelle est l'évolution des quantités, au dixième ? (une baisse s'écrit avec un signe moins)", options: choixP(r, [[T.V - 100, "C'est l'évolution de la dépense, prix compris."], [T.P - 100, "C'est la hausse des prix (indice de Paasche)."], [100 * T.A / T.C - 100, "Le quotient est à l'envers."]], 1, " %")}, verif: `$\\frac{${T.C}}{${T.A}}-1${egP(r / 100)}$ : à prix constants, les achats ${r > 0 ? "augmentent" : "diminuent"}.`};
+  return {consigne: `${T.t}. Les prix sont en euros.${tabPQ(T)}Aux prix de 2024, de quel pourcentage les <strong>quantités</strong> achetées ont-elles changé ?`, empile: true, depart: "\\text{évolution des quantités}", brut: {val: r, calc: vol2(T) - 100},
+    etapes: [pas("quels prix faut-il utiliser ?", ["les prix de 2024 pour les deux paniers", "Oui : si on garde les mêmes prix, le total change seulement à cause des quantités."], "On veut voir seulement le changement des quantités. Les prix doivent donc rester les mêmes.", [["les prix de 2024, puis les prix de 2026", "Avec ce calcul, on compare les dépenses : les prix et les quantités changent en même temps."], ["les prix de 2026 pour les deux paniers", "L'énoncé demande un calcul aux prix de 2024."]], `\\text{prix : }${T.p0[0]}\\text{ et }${T.p0[1]}`, "\\text{Prix de 202{4}}"),
+      pas("combien coûte le panier de 2026 aux prix de 2024 ?", [calcC(T.p0, T.q1), "Oui : on prend les nouvelles quantités et les anciens prix."], "Prenez les quantités de 2026 et les prix de 2024.", [[calcC(T.p1, T.q1), "Ce sont les prix de 2026."], [calcC(T.p1, T.q0), "C'est l'inverse : vous avez pris les nouveaux prix et les anciennes quantités."]], `${ecritC(T.p0, T.q1)}=${T.C}`, "\\text{Panier de 202{6}}"),
+      pas("combien coûte le panier de 2024 aux prix de 2024 ?", [calcC(T.p0, T.q0), "Oui : c'est la dépense de 2024."], "Prenez les quantités de 2024 et les prix de 2024.", [[calcC(T.p1, T.q0), "Il faut garder les prix de 2024."], [calcC(T.p1, T.q1), "C'est la dépense de 2026."]], `${ecritC(T.p0, T.q0)}=${T.A}`, "\\text{Panier de 202{4}}")],
+    final: {question: "De quel pourcentage les quantités ont-elles changé, au dixième ? (pour une baisse, on met un signe moins)", options: choixP(r, [[T.V - 100, "C'est l'évolution de la dépense. Elle contient aussi la hausse des prix."], [T.P - 100, "C'est la hausse des prix (indice de Paasche)."], [100 * T.A / T.C - 100, "Vous avez inversé le quotient."]], 1, " %")}, verif: `$\\frac{${T.C}}{${T.A}}-1${egP(r / 100)}$. Avec les mêmes prix, on voit que les quantités ${r > 0 ? "augmentent" : "baissent"}.`};
 }
 guide(() => (Math.random() < .65 ? tirerIndice : tirerQuantites)(), "l'exercice 7 de la feuille 2");
 
 /* ================= QCM final ================= */
-const qIndice = l => { const T = tirPanier(), n = l ? "Laspeyres" : "Paasche", I = l ? T.L : T.P, q = l ? T.q0 : T.q1; return qNum({enonce: `${T.t}. Les prix sont en euros.${tabPQ(T)}Quel est l'indice de prix de ${n}, base 100 en 2024 ?`, juste: I, calcul: l ? lasp2(T) : paas2(T), d: 1, faux: [[l ? T.P : T.L, `C'est l'indice de ${l ? "Paasche" : "Laspeyres"} : vous avez pris les quantités de ${l ? 2026 : 2024}.`], [T.V, "Vous avez divisé les deux dépenses : les quantités changent aussi."], [T.M, "C'est la moyenne simple des deux hausses, sans tenir compte des quantités."]], corr: `<p>On garde les quantités de ${l ? 2024 : 2026}, ${q[0]} et ${q[1]} :</p><p>$100\\times\\frac{${ecritC(T.p1, q)}}{${ecritC(T.p0, q)}}${eg1(I)}$.</p>`}); };
+const qIndice = l => { const T = tirPanier(), n = l ? "Laspeyres" : "Paasche", I = l ? T.L : T.P, q = l ? T.q0 : T.q1; return qNum({enonce: `${T.t}. Les prix sont en euros.${tabPQ(T)}Quel est l'indice de prix de ${n}, base 100 en 2024 ?`, juste: I, calcul: l ? lasp2(T) : paas2(T), d: 1, faux: [[l ? T.P : T.L, `C'est l'indice de ${l ? "Paasche" : "Laspeyres"} : vous avez pris les quantités de ${l ? 2026 : 2024}.`], [T.V, "Vous avez divisé les deux dépenses. Mais il faut garder les mêmes quantités en haut et en bas."], [T.M, "C'est la moyenne simple des deux hausses. Il faut aussi utiliser les quantités."]], corr: `<p>On garde les quantités de ${l ? 2024 : 2026}, ${q[0]} et ${q[1]} :</p><p>$100\\times\\frac{${ecritC(T.p1, q)}}{${ecritC(T.p0, q)}}${eg1(I)}$.</p>`}); };
 qcmP([
   () => qIndice(true),
   () => qIndice(false),
-  () => { const A = 1000 * alea(2, 9), l = choisir([4, 6, 8, 12, 15]), v = choisir([-4, -2, 3, 5, 9, 11, 18, 20]), B = rond(A * (1 + l / 100), 2), D = rond(A * (1 + v / 100), 2), q = choisir(["Un club de sport", "Un laboratoire", "Une crèche", "Un syndic d'immeubles"]); return qNum({enonce: `${q} a dépensé ${A} € en 2024 et ${D} € en 2026 pour ses fournitures. Aux prix de 2026, les quantités de 2024 auraient coûté ${B} €. Quel est l'indice de Laspeyres, base 100 en 2024 ?`, juste: 100 + l, calcul: 100 * B / A, d: 1, faux: [[100 + v, "C'est l'indice de la dépense : les quantités ne sont plus celles de 2024."], [100 * D / B, "Les prix sont les mêmes en haut et en bas : ce quotient compare des quantités."], [100 * A / B, "Le quotient est à l'envers."]], corr: `<p>Même panier, celui de 2024, à deux dates : $100\\times\\frac{${B}}{${A}}=${100 + l}$.</p>`}); },
-  () => { const [L, P] = choisir([[145, 110], [140, 105], [150, 112], [152, 118], [160, 120], [155, 115]]), F = Math.sqrt(L * P); return qNum({enonce: `Pour les achats d'énergie d'une usine, l'indice de Laspeyres vaut ${L} et celui de Paasche ${P}. Quel est l'indice de Fisher ?`, juste: F, calcul: 10 ** ((Math.log10(L) + Math.log10(P)) / 2), d: 1, faux: [[(L + P) / 2, "C'est la moyenne ordinaire. Fisher utilise la racine carrée du produit."], [L * P / 100, "Il manque la racine carrée : l'indice de Fisher est entre les deux autres."], [L + P - 100, "On n'additionne pas les deux hausses."]], corr: `<p>$\\sqrt{${L}\\times${P}}${eg1(F)}$, entre ${P} et ${L}.</p>`}); },
-  () => { const a = choisir([70, 75, 80, 90]), b = 100 - a, x = choisir([2, 4, 5, 6]), y = choisir([20, 30, 40]), r = (a * x + b * y) / 100, [A, dA, B, dB] = choisir([["au loyer", "du loyer", "au chauffage", "du chauffage"], ["au transport", "du transport", "à l'emballage", "de l'emballage"], ["à la viande", "de la viande", "aux épices", "des épices"], ["au bois", "du bois", "à la colle", "de la colle"]]); return qNum({enonce: `Sur 100 € dépensés en 2024, une entreprise en consacre ${a} ${A} et ${b} ${B}. Entre 2024 et 2026, le prix ${dA} augmente de ${x} %, celui ${dB} de ${y} %. Quel est l'indice de prix de Laspeyres en 2026, base 100 en 2024 ?`, juste: 100 + r, calcul: a * (1 + x / 100) + b * (1 + y / 100), d: 1, faux: [[100 + (x + y) / 2, "Cette moyenne donne le même poids aux deux dépenses."], [100 + x + y, "On n'additionne pas deux hausses qui portent sur des montants différents."], [100 + (a * y + b * x) / 100, "Vous avez échangé les poids des deux dépenses."]], corr: `<p>Chaque dépense suit son propre prix. Le panier qui coûtait 100 € en 2024 coûte en 2026 : $${a}\\times${nt(1 + x / 100)}+${b}\\times${nt(1 + y / 100)}${eg(100 + r, 2)}$ €.${exactA(r, 1) ? "" : ` L'indice, arrondi au dixième, est ${fr(rond(100 + r, 1))}.`}</p>`}); },
-  () => { const h = choisir([4, 7, 9, 12]), l = Math.random() < .5, a = l ? 2024 : 2026, n = l ? "Laspeyres" : "Paasche"; return qTexte(`Pour les achats d'une mairie, l'indice de prix de ${n} vaut ${100 + h} en 2026, base 100 en 2024. Que faut-il comprendre ?`, `Le panier de ${a} coûte ${h} % de plus aux prix de 2026 qu'à ceux de 2024`, [[`La mairie a dépensé ${h} % de plus en 2026 qu'en 2024 pour ses achats`, "La dépense dépend aussi des quantités achetées."], [`Le prix de chaque produit acheté a augmenté de ${h} % entre 2024 et 2026`, "L'indice résume des hausses différentes."], [`Le panier de ${l ? 2026 : 2024} coûte ${h} % de plus aux prix de 2026 qu'à ceux de 2024`, `${n} garde le panier de ${a}.`]], `<p>${n} compare le coût du panier de ${a}, ${l ? "celui de départ" : "celui d'arrivée"}, à deux dates.</p>`); },
-  () => { const l = Math.random() < .5; return qTexte(`On calcule l'indice de prix de ${l ? "Laspeyres" : "Paasche"} pour 2026, base 100 en 2024. Quelle information est inutile ?`, `les quantités achetées en ${l ? 2026 : 2024}`, [[`les quantités achetées en ${l ? 2024 : 2026}`, `C'est justement le panier que l'on garde.`], ["les prix pratiqués en 2024", "Ils servent au dénominateur."], ["les prix pratiqués en 2026", "Ils servent au numérateur."]], `<p>${l ? "Laspeyres garde le panier de départ. Il n'est donc pas nécessaire de relever les quantités de 2026" : "Paasche garde le panier d'arrivée. Il faut donc les quantités de 2026, pas celles de 2024"}.</p>`); },
-  () => { const [a, b] = choisir([["le café", "le thé"], ["le train", "l'autocar"], ["le verre", "le carton"], ["le coton", "le lin"]]), fuit = Math.random() < .5; return qTexte(`Entre 2024 et 2026, le prix augmente de 30 % pour ${a} et de 5 % pour ${b}. Une entreprise achète ces deux produits. En 2026, elle achète ${fuit ? "moins du premier et plus du second" : "plus du premier et moins du second"}. Comment se placent les deux indices de prix ?`, `Paasche est ${fuit ? "inférieur" : "supérieur"} à Laspeyres`, [[`Paasche est ${fuit ? "supérieur" : "inférieur"} à Laspeyres`, `Le panier de 2026 contient ${fuit ? "moins" : "plus"} du produit qui a le plus augmenté.`], ["Paasche est égal à Laspeyres", "Les prix sont les mêmes, mais les paniers sont différents."], ["Les deux indices valent 100", "Les deux prix augmentent : chaque indice dépasse 100."]], `<p>Le panier d'arrivée donne ${fuit ? "moins" : "plus"} de poids à la hausse de 30 %.</p>`, () => { const f = q => (1.3 * q + 1.05 * (100 - q)) / 100; return (f(fuit ? 40 : 60) < f(50)) === fuit ? [] : ["sens faux"]; }); },
+  () => { const A = 1000 * alea(2, 9), l = choisir([4, 6, 8, 12, 15]), v = choisir([-4, -2, 3, 5, 9, 11, 18, 20]), B = rond(A * (1 + l / 100), 2), D = rond(A * (1 + v / 100), 2), q = choisir(["Un club de sport", "Un laboratoire", "Une crèche", "Un syndic d'immeubles"]); return qNum({enonce: `${q} a dépensé ${A} € en 2024 et ${D} € en 2026 pour ses fournitures. Aux prix de 2026, les quantités de 2024 coûtent ${B} €. Quel est l'indice de Laspeyres, base 100 en 2024 ?`, juste: 100 + l, calcul: 100 * B / A, d: 1, faux: [[100 + v, "C'est l'indice de la dépense. Pour Laspeyres, il faut garder les quantités de 2024."], [100 * D / B, "Dans ce quotient, les prix sont les mêmes en haut et en bas. On compare donc les quantités, pas les prix."], [100 * A / B, "Vous avez inversé le quotient."]], corr: `<p>On garde le panier de 2024 et on compare son coût aux deux dates : $100\\times\\frac{${B}}{${A}}=${100 + l}$.</p>`}); },
+  () => { const [L, P] = choisir([[145, 110], [140, 105], [150, 112], [152, 118], [160, 120], [155, 115]]), F = Math.sqrt(L * P); return qNum({enonce: `Pour les achats d'énergie d'une usine, l'indice de Laspeyres est de ${L} et l'indice de Paasche est de ${P}. Quel est l'indice de Fisher ?`, juste: F, calcul: 10 ** ((Math.log10(L) + Math.log10(P)) / 2), d: 1, faux: [[(L + P) / 2, "C'est la moyenne simple. Pour Fisher, il faut multiplier les deux indices, puis prendre la racine carrée."], [L * P / 100, "Vous avez oublié la racine carrée. L'indice de Fisher doit être entre les deux autres."], [L + P - 100, "Il ne faut pas additionner les deux hausses."]], corr: `<p>$\\sqrt{${L}\\times${P}}${eg1(F)}$. Ce résultat est bien entre ${P} et ${L}.</p>`}); },
+  () => { const a = choisir([70, 75, 80, 90]), b = 100 - a, x = choisir([2, 4, 5, 6]), y = choisir([20, 30, 40]), r = (a * x + b * y) / 100, [A, dA, B, dB] = choisir([["au loyer", "du loyer", "au chauffage", "du chauffage"], ["au transport", "du transport", "à l'emballage", "de l'emballage"], ["à la viande", "de la viande", "aux épices", "des épices"], ["au bois", "du bois", "à la colle", "de la colle"]]); return qNum({enonce: `En 2024, quand une entreprise dépense 100 €, ${a} € vont ${A} et ${b} € vont ${B}. Entre 2024 et 2026, le prix ${dA} augmente de ${x} % et le prix ${dB} augmente de ${y} %. Quel est l'indice de prix de Laspeyres en 2026, base 100 en 2024 ?`, juste: 100 + r, calcul: a * (1 + x / 100) + b * (1 + y / 100), d: 1, faux: [[100 + (x + y) / 2, "C'est la moyenne simple. Elle est juste seulement si les deux dépenses sont égales."], [100 + x + y, "On n'additionne pas les deux hausses : elles ne sont pas calculées sur le même montant."], [100 + (a * y + b * x) / 100, "Vous avez échangé les montants des deux dépenses."]], corr: `<p>On multiplie chaque dépense par le coefficient de la hausse de son prix. Le panier coûte 100 € en 2024. En 2026, il coûte $${a}\\times${nt(1 + x / 100)}+${b}\\times${nt(1 + y / 100)}${eg(100 + r, 2)}$ €.${exactA(r, 1) ? "" : ` L'indice, arrondi au dixième, est ${fr(rond(100 + r, 1))}.`}</p>`}); },
+  () => { const h = choisir([4, 7, 9, 12]), l = Math.random() < .5, a = l ? 2024 : 2026, n = l ? "Laspeyres" : "Paasche"; return qTexte(`Pour les achats d'une mairie, l'indice de prix de ${n} est de ${100 + h} en 2026, base 100 en 2024. Qu'est-ce que cela veut dire ?`, `Le panier de ${a} coûte ${h} % de plus aux prix de 2026 qu'aux prix de 2024`, [[`La mairie a dépensé ${h} % de plus en 2026 qu'en 2024 pour ses achats`, "La dépense dépend aussi des quantités achetées."], [`Le prix de chaque produit acheté a augmenté de ${h} % entre 2024 et 2026`, "Les produits n'ont pas tous la même hausse. L'indice résume toutes ces hausses avec un seul nombre."], [`Le panier de ${l ? 2026 : 2024} coûte ${h} % de plus aux prix de 2026 qu'aux prix de 2024`, `Pour ${n}, on garde le panier de ${a}.`]], `<p>Pour ${n}, on garde le panier de ${a} (${l ? "le panier de départ" : "le panier d'arrivée"}) et on compare son coût aux deux dates.</p>`); },
+  () => { const l = Math.random() < .5; return qTexte(`On calcule l'indice de prix de ${l ? "Laspeyres" : "Paasche"} pour 2026, base 100 en 2024. De quelle information n'a-t-on pas besoin ?`, `les quantités achetées en ${l ? 2026 : 2024}`, [[`les quantités achetées en ${l ? 2024 : 2026}`, `On en a besoin : c'est le panier que l'on garde.`], ["les prix de 2024", "On a besoin de ces prix pour calculer le dénominateur."], ["les prix de 2026", "On a besoin de ces prix pour calculer le numérateur."]], `<p>${l ? "Pour Laspeyres, on garde le panier de départ. On n'a donc pas besoin des quantités de 2026" : "Pour Paasche, on garde le panier d'arrivée. On n'a donc pas besoin des quantités de 2024"}.</p>`); },
+  () => { const [a, b] = choisir([["le café", "le thé"], ["le train", "l'autocar"], ["le verre", "le carton"], ["le coton", "le lin"]]), fuit = Math.random() < .5; return qTexte(`Entre 2024 et 2026, le prix augmente de 30 % pour ${a} et de 5 % pour ${b}. Une entreprise achète ces deux produits. En 2026, elle achète ${fuit ? "moins du premier et plus du second" : "plus du premier et moins du second"}. Comparez les deux indices de prix. Quelle phrase est juste ?`, `Paasche est plus ${fuit ? "petit" : "grand"} que Laspeyres`, [[`Paasche est plus ${fuit ? "grand" : "petit"} que Laspeyres`, `Le panier de 2026 contient ${fuit ? "moins" : "plus"} du produit qui a le plus augmenté.`], ["Paasche est égal à Laspeyres", "Les prix sont les mêmes, mais les paniers sont différents."], ["Les deux indices valent 100", "Les deux prix augmentent, donc les deux indices sont plus grands que 100."]], `<p>Dans le panier d'arrivée, la hausse de 30 % compte ${fuit ? "moins" : "plus"}.</p>`, () => { const f = q => (1.3 * q + 1.05 * (100 - q)) / 100; return (f(fuit ? 40 : 60) < f(50)) === fuit ? [] : ["sens faux"]; }); },
 ]);
 
 demarrerD({nombres: () => { const I = ({p0, q0, p1, q1}) => [100 * cout(p1, q0) / cout(p0, q0), 100 * cout(p1, q1) / cout(p0, q1)], F = EX.fleurs, C = EX.cabinet, [lf, pf] = I(F), [lc, pc2] = I(C), A = {p0: [4, 6], q0: [100, 100], p1: [5, 7], q1: [120, 80]};

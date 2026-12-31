@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 8 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>Lois continues&nbsp;: une probabilité est une aire</h1>
-  <p class="chapeau">Une durée, un poids, un montant peuvent prendre toutes les valeurs d'un intervalle. On ne dresse plus un tableau&nbsp;: on dessine une courbe, et les probabilités sont des aires.</p>
+  <p class="chapeau">Une durée ou un poids peut prendre toutes les valeurs d'un intervalle, par exemple 2,37 minutes. Il y a trop de valeurs pour faire un tableau. On dessine donc une courbe, et les probabilités sont des aires sous cette courbe.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Attendre exactement deux minutes</h2>
-<p>Un métro passe toutes les 6 minutes. Vous arrivez à un instant quelconque.</p>
+<p>Un métro passe toutes les 6 minutes. Vous arrivez au hasard, sans regarder l'heure.</p>
 <div class="qcm">
-  <p class="question">Quelle est la probabilité d'attendre <strong>exactement</strong> 2 minutes, à la fraction de seconde près&nbsp;?</p>
+  <p class="question">Quelle est la probabilité d'attendre <strong>exactement</strong> 2 minutes, pas une fraction de seconde de plus ou de moins&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Ce serait la probabilité d&#x27;attendre entre 2 et 3 minutes, par exemple."><span><span class="m">\frac16</span></span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est par exemple la probabilité d&#x27;attendre entre 2 et 3 minutes."><span><span class="m">\frac16</span></span></button>
     <button type="button" data-v="non" data-r="C&#x27;est la probabilité d&#x27;attendre &lt;strong&gt;au plus&lt;/strong&gt; 2 minutes."><span><span class="m">\frac13</span></span></button>
-    <button type="button" data-v="ok" data-r="Oui. Il y a une infinité de durées possibles&nbsp;: chacune a une probabilité nulle. Seuls les intervalles ont une probabilité."><span>0</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Il y a une infinité de durées possibles (2,001 minutes, 2,002 minutes…). La probabilité d&#x27;une durée exacte est donc 0. On calcule seulement la probabilité d&#x27;un intervalle."><span>0</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="18 (questions 1 à 3)">
 <div class="num">2 · L'idée</div>
-<h2>Colorier une aire</h2>
-<p>La courbe est la <strong>densité</strong>. L'aire totale vaut 1. Déplacez les deux bornes, et changez de densité.</p>
+<h2>Une probabilité est une aire</h2>
+<p>La courbe s'appelle la <strong>densité</strong>. L'aire totale sous la courbe est égale à 1. L'aire colorée est la probabilité que l'attente soit entre les deux bornes. Déplacez les deux curseurs, puis choisissez l'autre densité.</p>
 <div class="scene">
 <div class="puces" id="p-dens" role="group"><button type="button" data-k="0">Uniforme sur [0&nbsp;; 6]</button><button type="button" data-k="1">Densité croissante</button></div>
 <svg class="graphe" id="g-aire" role="img" aria-label="Densité et aire entre deux bornes"></svg>
@@ -457,11 +457,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-d">À</label><input id="r-d" type="range" min="0" max="6" step="0.5" value="4"><b id="v-r-d"></b></div>
 </div>
 <div class="encadre cle">
-<p><span class="m">X</span> a pour <strong>densité</strong> <span class="m">f</span>&nbsp;: <span class="m">f</span> est positive, l'aire totale sous la courbe vaut 1, et <span class="m">\P(c\le X\le d)</span> est l'<strong>aire</strong> sous la courbe entre <span class="m">c</span> et <span class="m">d\text{.}</span></p>
-<p><span class="m">\P(X=c)=0</span>&nbsp;: on peut donc remplacer <span class="m">\le</span> par <span class="m">&lt;</span> sans rien changer.</p>
+<p>Une <strong>densité</strong> <span class="m">f</span> n'est jamais négative, et l'aire totale sous sa courbe est égale à 1. Si <span class="m">X</span> a pour densité <span class="m">f\text{,}</span> alors <span class="m">\P(c\le X\le d)</span> est l'<strong>aire</strong> sous la courbe entre <span class="m">c</span> et <span class="m">d\text{.}</span></p>
+<p><span class="m">\P(X=c)=0</span>&nbsp;: on peut donc écrire <span class="m">\le</span> ou <span class="m">&lt;\text{,}</span> la probabilité est la même.</p>
 </div>
 <div class="encadre cle">
-<p><strong>Loi uniforme</strong> <span class="m">\mathcal{U}[a,b]</span>&nbsp;: densité constante <span class="m">\frac{1}{b-a}</span> sur <span class="m">[a,b]\text{.}</span></p>
+<p><strong>Loi uniforme</strong> <span class="m">\mathcal{U}[a,b]</span>&nbsp;: aucune partie de l'intervalle <span class="m">[a,b]</span> n'est plus probable qu'une autre. La densité est la même partout sur l'intervalle&nbsp;: <span class="m">\frac{1}{b-a}\text{.}</span></p>
 <div class="md">\P(c\le X\le d)=\frac{d-c}{b-a}</div>
 <div class="md">\E(X)=\frac{a+b}{2}</div>
 <div class="md">\Var(X)=\frac{(b-a)^2}{12}</div>
@@ -470,25 +470,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="methode" data-exercices="18">
 <div class="num">3 · La méthode</div>
-<h2>Longueur cherchée sur longueur totale</h2>
+<h2>Diviser une longueur par la longueur totale</h2>
 <div class="encadre">
 <ol>
-<li>Reconnaître&nbsp;: une grandeur continue, «&nbsp;à un instant quelconque&nbsp;», sans préférence.</li>
-<li>Donner l'intervalle&nbsp;: <span class="m">X\sim\mathcal{U}[a,b]\text{,}</span> dans une seule unité.</li>
-<li>Probabilité&nbsp;: longueur favorable divisée par <span class="m">b-a\text{.}</span> L'intervalle demandé doit rester dans <span class="m">[a,b]\text{.}</span></li>
-<li>Avec une information en plus&nbsp;: diviser par la probabilité de cette information.</li>
+<li>Reconnaître la loi. L'énoncé dit «&nbsp;loi uniforme&nbsp;», ou «&nbsp;on arrive au hasard&nbsp;»&nbsp;: aucune partie de l'intervalle n'est plus probable.</li>
+<li>Écrire l'intervalle&nbsp;: <span class="m">X\sim\mathcal{U}[a,b]\text{.}</span> Utiliser la même unité partout (tout en minutes, par exemple).</li>
+<li>Calculer la longueur de la partie demandée. Diviser cette longueur par la longueur totale <span class="m">b-a\text{.}</span> Attention&nbsp;: la partie demandée doit rester dans <span class="m">[a,b]\text{.}</span></li>
+<li>Si on connaît une information en plus (par exemple «&nbsp;<span class="m">X</span> est plus grand que 25&nbsp;»), garder seulement les valeurs encore possibles. Diviser par la longueur de ce nouvel intervalle.</li>
 </ol>
 </div>
-<h3>Exemple 1 · La durée d'un contrôle (guidé)</h3>
+<h3>Exemple 1 · La durée d'une réunion (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>La durée d'un contrôle, en minutes, suit la loi uniforme sur <span class="m">[10,40]\text{.}</span> La densité vaut <span class="m">\frac{1}{30}\text{.}</span></p>
+<p><span class="m">X</span> est la durée d'une réunion, en minutes. <span class="m">X</span> suit la loi uniforme sur <span class="m">[10,40]\text{.}</span> La longueur de l'intervalle est 30. La densité est donc <span class="m">\frac{1}{30}\text{.}</span></p>
 <div class="qcm">
   <p class="question">Que vaut <span class="m">\P(X\le16)</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: les durées commencent à 10."><span><span class="m">\frac{16-10}{30}=0{,}2</span></span></button>
-    <button type="button" data-v="non" data-r="L&#x27;intervalle commence à 10, pas à 0."><span><span class="m">\frac{16}{30}\approx0{,}5333</span></span></button>
-    <button type="button" data-v="non" data-r="La longueur totale est $40-10=30\text{.}$"><span><span class="m">\frac{16}{40}=0{,}4</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: l&#x27;intervalle commence à 10. La longueur demandée est donc $16-10\text{.}$"><span><span class="m">\frac{16-10}{30}=0{,}2</span></span></button>
+    <button type="button" data-v="non" data-r="L&#x27;intervalle commence à 10, pas à 0. Il faut prendre la longueur de 10 à 16."><span><span class="m">\frac{16}{30}\approx0{,}5333</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut utiliser des longueurs. La longueur totale est $40-10=30\text{,}$ et la réunion dure au moins 10 minutes."><span><span class="m">\frac{16}{40}=0{,}4</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -501,33 +501,33 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="md">\sigma(X)=\sqrt{\frac{30^2}{12}}\approx8{,}66\text{ min}</div>
 </div>
 <div class="etape">
-<p>Le contrôle dure déjà depuis 25 minutes. Probabilité qu'il finisse avant 35 minutes&nbsp;?</p>
+<p>La réunion a commencé il y a 25 minutes et elle n'est pas finie. Quelle est la probabilité qu'elle dure moins de 35 minutes en tout&nbsp;?</p>
 <div class="md">\P(X\le35\mid X&gt;25)=\frac{10/30}{15/30}</div>
 <div class="md">\frac{10}{15}\approx0{,}6667</div>
-<p>On raisonne sur ce qui reste possible&nbsp;: l'intervalle <span class="m">[25,40]\text{.}</span></p>
+<p>Les durées encore possibles sont dans l'intervalle <span class="m">[25,40]\text{,}</span> de longueur 15. La partie demandée va de 25 à 35&nbsp;: sa longueur est 10.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Un tram toutes les 12 minutes (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>On arrive à l'arrêt à un instant quelconque. <span class="m">X</span> est l'attente en minutes.</p>
-<div class="saisie" data-reponse="0.25" data-ok="Exact&nbsp;: $\frac{3}{12}=0{,}25\text{.}$" data-non="$X\sim\mathcal{U}[0,12]\text{.}$" data-aide="$\frac{3}{12}\text{.}$">
-  <p class="question">Probabilité d'attendre moins de 3 minutes&nbsp;?</p>
+<p>On arrive à l'arrêt au hasard. <span class="m">X</span> est le temps d'attente, en minutes.</p>
+<div class="saisie" data-reponse="0.25" data-ok="Exact&nbsp;: $\frac{3}{12}=0{,}25\text{.}$" data-non="L&#x27;attente est entre 0 et 12 minutes&nbsp;: $X\sim\mathcal{U}[0,12]\text{.}$ Divisez la longueur demandée par la longueur totale." data-aide="$\frac{3}{12}\text{.}$">
+  <p class="question">Quelle est la probabilité d'attendre moins de 3 minutes&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="6" data-ok="Exact&nbsp;: le milieu de $[0,12]\text{.}$" data-non="Le milieu de l&#x27;intervalle." data-aide="$\frac{0+12}{2}\text{.}$">
-  <p class="question">Attente moyenne, en minutes&nbsp;?</p>
+<div class="saisie" data-reponse="6" data-ok="Exact&nbsp;: c&#x27;est le milieu de $[0,12]\text{.}$" data-non="C&#x27;est le milieu de l&#x27;intervalle $[0,12]\text{.}$" data-aide="$\frac{0+12}{2}\text{.}$">
+  <p class="question">Quel est le temps d'attente moyen, en minutes&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">\E(X)=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.5" data-ok="Exact&nbsp;: $\frac{3}{6}=0{,}5\text{.}$ Il reste entre 0 et 6 minutes." data-non="L&#x27;attente est maintenant uniforme sur $[6,12]\text{.}$" data-aide="$\frac{12-9}{12-6}\text{.}$">
-  <p class="question">Vous attendez déjà depuis 6 minutes. Probabilité d'attendre au total plus de 9 minutes&nbsp;?</p>
+<div class="saisie" data-reponse="0.5" data-ok="Exact&nbsp;: $\frac{3}{6}=0{,}5\text{.}$ On cherche entre 9 et 12, et les valeurs possibles vont de 6 à 12." data-non="Vous attendez déjà depuis 6 minutes. L&#x27;attente totale est donc dans l&#x27;intervalle $[6,12]\text{.}$ Quelle partie demande-t-on&nbsp;?" data-aide="$\frac{12-9}{12-6}\text{.}$">
+  <p class="question">Vous attendez déjà depuis 6 minutes. Quelle est la probabilité d'attendre plus de 9 minutes en tout&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -543,21 +543,21 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="copies">
 <div class="copie">
   <div class="titre">Copie A · <span class="m">X\sim\mathcal{U}[5,25]</span></div>
-  <button type="button" class="ligne" data-r="Juste.">La densité vaut <span class="m">\frac{1}{20}=0{,}05</span></button>
-  <button type="button" class="ligne" data-faux="L&#x27;intervalle commence à 5&nbsp;: $\frac{10-5}{20}=0{,}25\text{.}$"><span class="m">\P(X\le10)=\frac{10}{20}=0{,}5</span></button>
-  <button type="button" class="ligne" data-r="Juste."><span class="m">\E(X)=15</span></button>
+  <button type="button" class="ligne" data-r="Juste.">La densité est <span class="m">\frac{1}{20}=0{,}05</span></button>
+  <button type="button" class="ligne" data-faux="L&#x27;intervalle commence à 5, pas à 0&nbsp;: $\P(X\le10)=\frac{10-5}{20}=0{,}25\text{.}$"><span class="m">\P(X\le10)=\frac{10}{20}=0{,}5</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: c&#x27;est le milieu de l&#x27;intervalle."><span class="m">\E(X)=15</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Même loi</div>
+  <div class="titre">Copie B · Avec la même loi</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X=12)=0</span></button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: la différence est $\P(X=12)=0\text{.}$"><span class="m">\P(X&lt;12)=\P(X\le12)</span></button>
-  <button type="button" class="ligne" data-faux="$X$ ne dépasse pas 25&nbsp;: l&#x27;intervalle utile est $[20,25]\text{,}$ soit $\frac{5}{20}=0{,}25\text{.}$"><span class="m">\P(20\le X\le30)=\frac{10}{20}=0{,}5</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $\P(X=12)=0\text{,}$ donc $&lt;$ ou $\le\text{,}$ c&#x27;est pareil."><span class="m">\P(X&lt;12)=\P(X\le12)</span></button>
+  <button type="button" class="ligne" data-faux="$X$ ne peut pas être plus grand que 25. Il faut donc prendre la longueur de $[20,25]\text{,}$ qui est 5&nbsp;: $\frac{5}{20}=0{,}25\text{.}$"><span class="m">\P(20\le X\le30)=\frac{10}{20}=0{,}5</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Une densité vaut 2 sur <span class="m">[0\,;0{,}5]</span> et 0 ailleurs</div>
-  <button type="button" class="ligne" data-faux="Une densité n&#x27;est pas une probabilité. L&#x27;aire totale vaut $2\times0{,}5=1$&nbsp;: c&#x27;est bien une densité.">C'est impossible&nbsp;: une probabilité ne dépasse pas 1</button>
+  <div class="titre">Copie C · La densité de <span class="m">X</span> est égale à 2 sur <span class="m">[0\,;0{,}5]</span> et à 0 ailleurs</div>
+  <button type="button" class="ligne" data-faux="Une densité n&#x27;est pas une probabilité&nbsp;: elle peut être plus grande que 1. Ici, l&#x27;aire totale est $2\times0{,}5=1\text{.}$ C&#x27;est donc bien une densité.">C'est impossible, car une probabilité n'est jamais plus grande que 1</button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\P(X\le0{,}25)=2\times0{,}25=0{,}5</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">X</span> suit la loi uniforme sur <span class="m">[0\,;0{,}5]</span></button>
   <p class="retour" aria-live="polite"></p>
@@ -568,7 +568,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="18">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un intervalle, une question&nbsp;: cherchez les longueurs.</p>
+<p>Cherchez la longueur de la partie demandée et la longueur totale. Puis calculez la probabilité.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -577,11 +577,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Loi continue&nbsp;: une probabilité est une <strong>aire</strong> sous la densité.</li>
-<li><span class="m">\P(X=c)=0</span>&nbsp;: <span class="m">\le</span> ou <span class="m">&lt;\text{,}</span> c'est pareil.</li>
-<li><span class="m">\mathcal{U}[a,b]</span>&nbsp;: longueur favorable divisée par <span class="m">b-a\text{.}</span></li>
+<li>Pour une loi continue, une probabilité est une <strong>aire</strong> sous la courbe de la densité.</li>
+<li><span class="m">\P(X=c)=0</span>&nbsp;: écrire <span class="m">\le</span> ou <span class="m">&lt;\text{,}</span> c'est pareil.</li>
+<li><span class="m">\mathcal{U}[a,b]</span>&nbsp;: on divise la longueur de la partie demandée par la longueur totale <span class="m">b-a\text{.}</span></li>
 <li><span class="m">\E(X)=\frac{a+b}{2}</span> et <span class="m">\Var(X)=\frac{(b-a)^2}{12}\text{.}</span></li>
-<li>Information en plus&nbsp;: on raccourcit l'intervalle.</li>
+<li>Si on a une information en plus, on garde seulement les valeurs encore possibles&nbsp;: l'intervalle est plus court.</li>
 </ol>
 </div>
 <div class="suite">
@@ -722,7 +722,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -791,7 +791,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -876,7 +876,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1029,7 +1029,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1074,12 +1074,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1448,9 +1448,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1581,10 +1581,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1967,43 +1967,43 @@ const PAGE = "pr3n8";
     let c = +rc.value, d = +rd.value; if (c > d) [c, d] = [d, c]; $("#v-r-c").textContent = rc.value.replace(".", ","); $("#v-r-d").textContent = rd.value.replace(".", ",");
     aireD($("#g-aire"), f[k], {xmin: -.5, xmax: 6.5, ymax: .4, a: c, b: d, pasX: 1, nomX: "minutes"}); $$("#p-dens button").forEach((b, i) => b.classList.toggle("choisi", i === k));
     const P = F[k](d) - F[k](c);
-    $("#m-aire").innerHTML = k === 0 ? tex(`\\P(${nt(c)}\\le X\\le${nt(d)})=\\dfrac{${nt(d)}-${nt(c)}}{6}${eg(P)}`, true) + (c === d ? "Un seul point&nbsp;: une aire nulle." : avecMaths(`Un rectangle de largeur ${fr(d - c)} et de hauteur $\\frac16$.`)) : tex(`\\P(${nt(c)}\\le X\\le${nt(d)})${eg(P)}`, true) + "Même largeur ne veut plus dire même probabilité&nbsp;: les grandes valeurs sont ici plus probables. L'aire totale vaut toujours 1.";
+    $("#m-aire").innerHTML = k === 0 ? tex(`\\P(${nt(c)}\\le X\\le${nt(d)})=\\dfrac{${nt(d)}-${nt(c)}}{6}${eg(P)}`, true) + (c === d ? "Les deux bornes sont égales&nbsp;: l'aire est égale à 0." : avecMaths(`L'aire colorée est un rectangle de largeur ${fr(d - c)} et de hauteur $\\frac16$.`)) : tex(`\\P(${nt(c)}\\le X\\le${nt(d)})${eg(P)}`, true) + "Avec cette densité, les grandes valeurs sont plus probables. Deux intervalles de même largeur n'ont donc pas la même probabilité. L'aire totale est toujours égale à 1.";
   }
   $$("#p-dens button").forEach((b, i) => b.addEventListener("click", () => { k = i; dessiner(); })); [rc, rd].forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
 })();
 
 /* ================= Générateur ================= */
-const UNI = [["La durée $X$ d'une réunion", "minutes"], ["Le délai $X$ de réponse d'un service", "heures"], ["Le montant $X$ d'un panier", "euros"], ["Le poids $X$ d'un colis", "kilogrammes"]];
+const UNI = [["$X$ est la durée d'une réunion", "minutes"], ["$X$ est le temps de réponse d'un service client", "heures"], ["$X$ est l'argent dépensé par un client", "euros"], ["$X$ est le poids d'un colis", "kilogrammes"]];
 function unif() { const L = choisir([10, 20, 25, 40, 50]), a = choisir([0, 5, 10, 15, 20, 30]), b = a + L, g = L === 25 ? 5 : L / 10, c = a + g * alea(1, Math.round(L / g) - 4), d = c + g * alea(2, Math.round((b - c) / g) - 1); return {a, b, L, c, d, S: choisir(UNI)}; }
 const integ = (U, u, v) => simpson(x => x >= U.a - 1e-9 && x <= U.b + 1e-9 ? 1 / U.L : 0, Math.max(u, U.a), Math.min(v, U.b));
 function tirerUni() {
   const type = alea(0, 3); let U, f, t; // f : longueur favorable, t : longueur totale ; si f = t / 2 ou f = c, une mauvaise longueur serait juste
   do { U = unif(); f = type === 0 ? U.d - U.a : type === 1 ? U.b - U.c : U.d - U.c; t = type === 3 ? U.b - U.c : U.L; } while (2 * f === t || type === 1 && f === U.c);
-  const {a, b, L, c, d, S} = U, C = `${S[0]}, en ${S[1]}, suit la loi uniforme sur $[${a},${b}]$. `, F = (p, q) => `\\dfrac{${p}}{${q}}`;
-  const e1 = pas("que vaut la densité sur l'intervalle ?", [`$\\frac{1}{${L}}$`, "Oui : l'aire du rectangle vaut 1."], `La longueur de $[${a},${b}]$.`, [[`$\\frac{1}{${b}}$`, `La longueur est $${b}-${a}=${L}$.`, a === 0 ? "bof" : "non"], [`$${L}$`, "C'est la longueur. La densité est son inverse."], [`$\\frac{1}{2}$`, "La hauteur dépend de la longueur de l'intervalle."]], `b-a=${b}-${a}=${L}`, "\\text{Longueur totale}");
-  const Q3 = [[`\\P(X\\le${d})`, (d - a) / L, `${d}-${a}`, d - a, integ(U, a, d), [[d / L, `L'intervalle commence à ${a}.`], [(b - d) / L, `C'est $\\P(X>${d})$.`], [d / b, "Il faut diviser par la longueur de l'intervalle."], [(d - a) / L / 2, "On divise par la longueur totale, une seule fois."]]],
-    [`\\P(X>${c})`, (b - c) / L, `${b}-${c}`, b - c, integ(U, c, b), [[(c - a) / L, `C'est $\\P(X\\le${c})$.`], [c / L, "Cherchez la longueur favorable."], [(b - c) / b, "Il faut diviser par la longueur de l'intervalle."], [1 / L, "C'est la densité."]]],
-    [`\\P(${c}\\le X\\le${d})`, (d - c) / L, `${d}-${c}`, d - c, integ(U, c, d), [[(d - a) / L, `Il faut partir de ${c}.`], [(d - c) / b, "Il faut diviser par la longueur de l'intervalle."], [1 - (d - c) / L, "C'est le contraire."], [d / L, "Cherchez la longueur favorable."]]]][type];
+  const {a, b, L, c, d, S} = U, C = `${S[0]}, en ${S[1]}. $X$ suit la loi uniforme sur $[${a},${b}]$. `, F = (p, q) => `\\dfrac{${p}}{${q}}`;
+  const e1 = pas("que vaut la densité sur l'intervalle ?", [`$\\frac{1}{${L}}$`, "Oui : l'aire du rectangle est alors égale à 1."], `Calculez la longueur de $[${a},${b}]$. La densité est 1 divisé par cette longueur.`, [[`$\\frac{1}{${b}}$`, `Il faut utiliser la longueur de l'intervalle : $${b}-${a}=${L}$.`, a === 0 ? "bof" : "non"], [`$${L}$`, `C'est la longueur. La densité est 1 divisé par la longueur : $\\frac{1}{${L}}$.`], [`$\\frac{1}{2}$`, "La hauteur dépend de la longueur de l'intervalle."]], `b-a=${b}-${a}=${L}`, "\\text{Longueur totale}");
+  const Q3 = [[`\\P(X\\le${d})`, (d - a) / L, `${d}-${a}`, d - a, integ(U, a, d), [[d / L, `L'intervalle commence à ${a}, pas à 0.`], [(b - d) / L, `C'est $\\P(X>${d})$.`], [d / b, "Il faut diviser une longueur par la longueur totale de l'intervalle."], [(d - a) / L / 2, "Il ne faut pas diviser encore par 2."]]],
+    [`\\P(X>${c})`, (b - c) / L, `${b}-${c}`, b - c, integ(U, c, b), [[(c - a) / L, `C'est $\\P(X\\le${c})$.`], [c / L, `${c} est une borne. Il faut la longueur de ${c} à ${b}.`], [(b - c) / b, `Il faut diviser par la longueur totale, $${b}-${a}$.`], [1 / L, "C'est la densité, pas une probabilité."]]],
+    [`\\P(${c}\\le X\\le${d})`, (d - c) / L, `${d}-${c}`, d - c, integ(U, c, d), [[(d - a) / L, `La partie demandée commence à ${c}, pas à ${a}.`], [(d - c) / b, `Il faut diviser par la longueur totale, $${b}-${a}$.`], [1 - (d - c) / L, "C'est la probabilité du contraire."], [d / L, `${d} est une borne. Il faut la longueur de ${c} à ${d}.`]]]][type];
   if (type < 3) return { consigne: C + `Calculez $${Q3[0]}$.`, empile: true, depart: `${Q3[0]}=\\ ?`, brut: {val: Q3[1], calc: Q3[4]},
-    etapes: [e1, pas("quelle est la longueur favorable ?", [`$${Q3[2]}=${Q3[3]}$`, "Oui."], "Dessinez l'intervalle et la partie demandée.", [[`$${type === 0 ? d : type === 1 ? c : d}$`, type === 0 && a === 0 ? "Écrivez la différence des bornes." : "Il faut une longueur : la différence de deux bornes.", type === 0 && a === 0 ? "bof" : "non"], [`$${L - Q3[3]}$`, "C'est la longueur du reste."]], `${Q3[0]}=${F(Q3[3], L)}`, "\\text{Longueur favorable}")],
+    etapes: [e1, pas("quelle est la longueur de la partie demandée ?", [`$${Q3[2]}=${Q3[3]}$`, "Oui."], "Dessinez l'intervalle et la partie demandée.", [[`$${type === 0 ? d : type === 1 ? c : d}$`, type === 0 && a === 0 ? "Le résultat est juste, mais écrivez la soustraction des deux bornes." : "C'est une borne. Pour avoir une longueur, il faut soustraire les deux bornes.", type === 0 && a === 0 ? "bof" : "non"], [`$${L - Q3[3]}$`, "C'est la longueur de l'autre partie, celle qu'on ne demande pas."]], `${Q3[0]}=${F(Q3[3], L)}`, "\\text{Longueur favorable}")],
     question: "Quelle est la probabilité ? (valeur exacte)", inconnue: Q3[0], reponse: Q3[1], aideFinale: `$\\frac{${Q3[3]}}{${L}}$.`, verif: `$\\frac{${Q3[3]}}{${L}}=${p4(Q3[1])}$.` };
   const val = (d - c) / (b - c);
-  return { consigne: C + `On sait que $X$ dépasse ${c}. Calculez $\\P(X\\le${d}\\mid X>${c})$.`, empile: true, depart: `\\P(X\\le${d}\\mid X>${c})=\\ ?`, brut: {val, calc: integ(U, c, d) / integ(U, c, b)},
-    etapes: [pas("quelles valeurs restent possibles ?", [`de ${c} à ${b}`, `Oui : une longueur de ${b - c}.`], `On sait que $X>${c}$.`, [[`de ${a} à ${b}`, `Les valeurs inférieures à ${c} sont exclues.`], [`de ${a} à ${c}`, "C'est la partie exclue."]], `[${c},${b}]\\quad\\text{longueur }${b - c}`, "\\text{Nouvel intervalle}"), pas("quelle est la longueur favorable ?", [`$${d}-${c}=${d - c}$`, "Oui."], `De ${c} à ${d}.`, [[`$${d}-${a}=${d - a}$`, `Il faut partir de ${c}.`], [`$${b}-${d}=${b - d}$`, "C'est la longueur du reste."]], `\\P(X\\le${d}\\mid X>${c})=${F(d - c, b - c)}`, "\\text{Longueur favorable}")],
-    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[(d - c) / L, `C'est $\\P(${c}<X\\le${d})$, sans utiliser l'information.`], [(d - a) / L, `C'est $\\P(X\\le${d})$.`], [1 - val, "C'est le contraire."]])}, verif: `$\\frac{${d - c}}{${b - c}}${eg(val)}$.` };
+  return { consigne: C + `On sait que $X$ est plus grand que ${c}. Calculez $\\P(X\\le${d}\\mid X>${c})$.`, empile: true, depart: `\\P(X\\le${d}\\mid X>${c})=\\ ?`, brut: {val, calc: integ(U, c, d) / integ(U, c, b)},
+    etapes: [pas("quelles valeurs sont encore possibles ?", [`de ${c} à ${b}`, `Oui : la longueur de cet intervalle est ${b - c}.`], `On sait que $X>${c}$.`, [[`de ${a} à ${b}`, `On sait que $X>${c}$. Les valeurs plus petites que ${c} ne sont plus possibles.`], [`de ${a} à ${c}`, "Ce sont les valeurs qui ne sont plus possibles."]], `[${c},${b}]\\quad\\text{longueur }${b - c}`, "\\text{Nouvel intervalle}"), pas("quelle est la longueur de la partie demandée ?", [`$${d}-${c}=${d - c}$`, "Oui."], `La partie demandée va de ${c} à ${d}.`, [[`$${d}-${a}=${d - a}$`, `Il faut commencer à ${c}, car $X>${c}$.`], [`$${b}-${d}=${b - d}$`, "C'est la longueur de l'autre partie, celle qu'on ne demande pas."]], `\\P(X\\le${d}\\mid X>${c})=${F(d - c, b - c)}`, "\\text{Longueur favorable}")],
+    final: {question: "Quelle est la valeur, arrondie à $10^{-4}$ ?", options: choixP(val, [[(d - c) / L, `C'est $\\P(${c}<X\\le${d})$. On n'a pas utilisé l'information : il faut diviser par ${b - c}.`], [(d - a) / L, `C'est $\\P(X\\le${d})$.`], [1 - val, "C'est la probabilité du contraire."]])}, verif: `$\\frac{${d - c}}{${b - c}}${eg(val)}$.` };
 }
 guide(tirerUni, "l'exercice 18 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const U = unif(); return qNum({enonce: `$X\\sim\\mathcal{U}[${U.a},${U.b}]$. Que vaut $\\P(${U.c}\\le X\\le${U.d})$ ?`, juste: (U.d - U.c) / U.L, calcul: integ(U, U.c, U.d), faux: [[(U.d - U.c) / U.b, "Il faut diviser par la longueur de l'intervalle."], [1 - (U.d - U.c) / U.L, "C'est le contraire."], [U.d / U.L, "La longueur favorable est une différence."]], corr: `<p>$\\dfrac{${U.d - U.c}}{${U.L}}${eg((U.d - U.c) / U.L)}$.</p>`}); },
-  () => { const U = unif(); return qNum({enonce: `$X\\sim\\mathcal{U}[${U.a},${U.b}]$. Que vaut $\\P(X>${U.c})$ ?`, juste: (U.b - U.c) / U.L, calcul: 1 - integ(U, U.a, U.c), faux: [[(U.c - U.a) / U.L, `C'est $\\P(X\\le${U.c})$.`], [U.c / U.L, "Cherchez la longueur favorable."], [(U.b - U.c) / U.b, "Il faut diviser par la longueur de l'intervalle."]], corr: `<p>$\\dfrac{${U.b}-${U.c}}{${U.L}}${eg((U.b - U.c) / U.L)}$.</p>`}); },
-  () => { const U = unif(); return qNum({enonce: `$X\\sim\\mathcal{U}[${U.a},${U.b}]$. Que vaut $\\E(X)$ ?`, juste: (U.a + U.b) / 2, calcul: simpson(x => x / U.L, U.a, U.b), faux: [[U.L / 2, `L'intervalle commence à ${U.a}.`], [U.L, "C'est la longueur de l'intervalle."], [1 / U.L, "C'est la densité."]], corr: `<p>$\\dfrac{${U.a}+${U.b}}{2}=${nt((U.a + U.b) / 2)}$.</p>`}); },
-  () => { const L = choisir([6, 12, 24, 30]), a = alea(0, 10); return qNum({enonce: `$X\\sim\\mathcal{U}[${a},${a + L}]$. Que vaut $\\Var(X)$ ?`, juste: L * L / 12, calcul: simpson(x => (x - a - L / 2) ** 2 / L, a, a + L), faux: [[L / 12, "La longueur doit être élevée au carré."], [L * L / 2, "On divise par 12."], [Math.sqrt(L * L / 12), "C'est l'écart-type."]], corr: `<p>$\\dfrac{${L}^2}{12}=${nt(L * L / 12)}$.</p>`}); },
-  () => { const c = alea(3, 9); return qTexte(`$X\\sim\\mathcal{U}[0,20]$. Que vaut $\\P(X=${c})$ ?`, "$0$", [["$\\frac{1}{20}$", "C'est la densité, pas une probabilité."], ["$\\frac{1}{21}$", "$X$ ne prend pas seulement des valeurs entières."], [`$\\frac{${c}}{20}$`, `C'est $\\P(X\\le${c})$.`]], "<p>Pour une loi continue, chaque valeur isolée a une probabilité nulle.</p>"); },
-  () => { const T = choisir([10, 15, 20, 30]), t = T / 5; return qNum({enonce: `Une navette passe toutes les ${T} minutes. Vous arrivez à un instant quelconque. Probabilité d'attendre plus de ${t} minutes ?`, juste: (T - t) / T, calcul: 1 - t / T, faux: [[t / T, `C'est la probabilité d'attendre moins de ${t} minutes.`], [1 / T, "C'est la densité."], [.5, "Comparez les longueurs."]], corr: `<p>$\\dfrac{${T}-${t}}{${T}}=${p4((T - t) / T)}$.</p>`}); },
-  () => { const U = unif(), v = (U.d - U.c) / (U.b - U.c); return qNum({enonce: `$X\\sim\\mathcal{U}[${U.a},${U.b}]$. On sait que $X>${U.c}$. Probabilité que $X\\le${U.d}$ ?`, juste: v, calcul: integ(U, U.c, U.d) / integ(U, U.c, U.b), faux: [[(U.d - U.c) / U.L, "Il faut tenir compte de l'information : diviser par la longueur restante."], [(U.d - U.a) / U.L, `Les valeurs inférieures à ${U.c} sont exclues.`], [1 - v, "C'est le contraire."]], corr: `<p>$\\dfrac{${U.d - U.c}}{${U.b - U.c}}${eg(v)}$.</p>`}); },
-  () => qTexte("Que faut-il pour qu'une fonction soit une densité ?", "être positive, et avoir une aire totale égale à 1", [["être positive, et ne jamais dépasser 1", "Une densité peut dépasser 1 sur un petit intervalle."], ["être croissante, et finir à 1", "C'est plutôt le comportement d'une fonction de répartition."], ["être constante sur un intervalle", "C'est seulement le cas de la loi uniforme."]], "<p>Les probabilités sont des aires : aire totale 1.</p>"),
+  () => { const U = unif(); return qNum({enonce: `$X\\sim\\mathcal{U}[${U.a},${U.b}]$. Que vaut $\\P(${U.c}\\le X\\le${U.d})$ ?`, juste: (U.d - U.c) / U.L, calcul: integ(U, U.c, U.d), faux: [[(U.d - U.c) / U.b, `Il faut diviser par la longueur totale, $${U.b}-${U.a}$.`], [1 - (U.d - U.c) / U.L, "C'est la probabilité du contraire."], [U.d / U.L, `${U.d} est une borne. Il faut la longueur de ${U.c} à ${U.d}.`]], corr: `<p>$\\dfrac{${U.d - U.c}}{${U.L}}${eg((U.d - U.c) / U.L)}$.</p>`}); },
+  () => { const U = unif(); return qNum({enonce: `$X\\sim\\mathcal{U}[${U.a},${U.b}]$. Que vaut $\\P(X>${U.c})$ ?`, juste: (U.b - U.c) / U.L, calcul: 1 - integ(U, U.a, U.c), faux: [[(U.c - U.a) / U.L, `C'est $\\P(X\\le${U.c})$.`], [U.c / U.L, `${U.c} est une borne. Il faut la longueur de ${U.c} à ${U.b}.`], [(U.b - U.c) / U.b, `Il faut diviser par la longueur totale, $${U.b}-${U.a}$.`]], corr: `<p>$\\dfrac{${U.b}-${U.c}}{${U.L}}${eg((U.b - U.c) / U.L)}$.</p>`}); },
+  () => { const U = unif(); return qNum({enonce: `$X\\sim\\mathcal{U}[${U.a},${U.b}]$. Que vaut $\\E(X)$ ?`, juste: (U.a + U.b) / 2, calcul: simpson(x => x / U.L, U.a, U.b), faux: [[U.L / 2, `L'intervalle commence à ${U.a}, pas à 0.`], [U.L, "C'est la longueur de l'intervalle."], [1 / U.L, "C'est la densité, pas l'espérance."]], corr: `<p>$\\dfrac{${U.a}+${U.b}}{2}=${nt((U.a + U.b) / 2)}$.</p>`}); },
+  () => { const L = choisir([6, 12, 24, 30]), a = alea(0, 10); return qNum({enonce: `$X\\sim\\mathcal{U}[${a},${a + L}]$. Que vaut $\\Var(X)$ ?`, juste: L * L / 12, calcul: simpson(x => (x - a - L / 2) ** 2 / L, a, a + L), faux: [[L / 12, "Il faut mettre la longueur au carré."], [L * L / 2, "Il faut diviser par 12, pas par 2."], [Math.sqrt(L * L / 12), "C'est l'écart-type."]], corr: `<p>$\\dfrac{${L}^2}{12}=${nt(L * L / 12)}$.</p>`}); },
+  () => { const c = alea(3, 9); return qTexte(`$X\\sim\\mathcal{U}[0,20]$. Que vaut $\\P(X=${c})$ ?`, "$0$", [["$\\frac{1}{20}$", "C'est la densité, pas une probabilité."], ["$\\frac{1}{21}$", "$X$ peut aussi prendre des valeurs à virgule, pas seulement 0, 1, 2, …, 20."], [`$\\frac{${c}}{20}$`, `C'est $\\P(X\\le${c})$.`]], "<p>Pour une loi continue, la probabilité d'une seule valeur est toujours égale à 0.</p>"); },
+  () => { const T = choisir([10, 15, 20, 30]), t = T / 5; return qNum({enonce: `Une navette passe toutes les ${T} minutes. Vous arrivez au hasard. Quelle est la probabilité d'attendre plus de ${t} minutes ?`, juste: (T - t) / T, calcul: 1 - t / T, faux: [[t / T, `C'est la probabilité d'attendre moins de ${t} minutes.`], [1 / T, "C'est la densité, pas une probabilité."], [.5, `Ce n'est pas une chance sur deux. Comparez la longueur de ${t} à ${T} avec la longueur totale.`]], corr: `<p>$\\dfrac{${T}-${t}}{${T}}=${p4((T - t) / T)}$.</p>`}); },
+  () => { const U = unif(), v = (U.d - U.c) / (U.b - U.c); return qNum({enonce: `$X\\sim\\mathcal{U}[${U.a},${U.b}]$. On sait que $X>${U.c}$. Quelle est la probabilité que $X\\le${U.d}$ ?`, juste: v, calcul: integ(U, U.c, U.d) / integ(U, U.c, U.b), faux: [[(U.d - U.c) / U.L, `On sait que $X>${U.c}$. Il faut diviser par la longueur encore possible, $${U.b}-${U.c}$.`], [(U.d - U.a) / U.L, `On sait que $X>${U.c}$. Les valeurs plus petites que ${U.c} ne sont plus possibles.`], [1 - v, "C'est la probabilité du contraire."]], corr: `<p>$\\dfrac{${U.d - U.c}}{${U.b - U.c}}${eg(v)}$.</p>`}); },
+  () => qTexte("Quelle phrase est vraie pour toutes les densités ?", "la densité est positive et l'aire totale est égale à 1", [["la densité est positive et n'est jamais plus grande que 1", "Une densité peut être plus grande que 1 sur un petit intervalle."], ["la densité est croissante et finit à 1", "C'est vrai pour une fonction de répartition, pas pour une densité."], ["la densité est la même partout sur l'intervalle", "C'est vrai seulement pour la loi uniforme."]], "<p>Les probabilités sont des aires. La probabilité totale est 1, donc l'aire totale est égale à 1.</p>"),
 ]);
 demarrerP();
 </script>

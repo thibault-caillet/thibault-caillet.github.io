@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 3 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Valeur critique et région de rejet</h1>
-  <p class="chapeau">Comment décider qu'un écart est trop grand pour venir du hasard&nbsp;? On le mesure en erreurs-types, puis on le compare à une borne fixée à l'avance.</p>
+  <p class="chapeau">Comment savoir si un écart est trop grand pour être dû au hasard&nbsp;? On calcule combien d'erreurs-types il y a dans cet écart. Puis on compare ce nombre à une borne, la valeur critique.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Un écart de deux points, c'est beaucoup&nbsp;?</h2>
-<p>Deux enquêtes trouvent 2 points de plus que la référence. La première a une erreur-type de 4 points. La seconde a une erreur-type de 0,5 point.</p>
+<h2>Un écart de 2 points, est-ce beaucoup&nbsp;?</h2>
+<p>Une entreprise connaît une valeur de référence. Elle fait deux enquêtes. Dans les deux enquêtes, le résultat est 2 points au-dessus de la référence. L'erreur-type est de 4 points dans la première enquête et de 0,5 point dans la deuxième.</p>
 <div class="qcm">
-  <p class="question">Quel écart est le plus surprenant&nbsp;?</p>
+  <p class="question">Dans quelle enquête l'écart est-il le plus surprenant&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. On mesure toujours un écart en nombre d'erreurs-types&nbsp;: $\frac2{0{,}5}=4\text{,}$ contre $\frac24=0{,}5\text{.}$"><span>celui de la seconde&nbsp;: il représente 4 erreurs-types</span></button>
-    <button type="button" data-v="non" data-r="Dans la première enquête, un écart de 2 points est banal."><span>ils sont égaux&nbsp;: 2 points dans les deux cas</span></button>
-    <button type="button" data-v="non" data-r="Moins une enquête est précise, plus les écarts sont banals."><span>celui de la première&nbsp;: elle est moins précise</span></button>
+    <button type="button" data-v="ok" data-r="Oui. On compte toujours l'écart en erreurs-types. Dans la deuxième enquête, on trouve $\frac2{0{,}5}=4\text{.}$ Dans la première, on trouve seulement $\frac24=0{,}5\text{.}$"><span>dans la deuxième&nbsp;: l'écart est de 4 erreurs-types</span></button>
+    <button type="button" data-v="non" data-r="Dans la première enquête, l'erreur-type est grande. Un écart de 2 points est donc habituel."><span>c'est pareil&nbsp;: l'écart est de 2 points dans les deux</span></button>
+    <button type="button" data-v="non" data-r="C'est le contraire&nbsp;: quand une enquête est peu précise, les écarts sont habituels."><span>dans la première&nbsp;: elle est moins précise</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Une frontière sur l'axe</h2>
-<p>La <strong>statistique de test</strong> compte les erreurs-types entre l'observation et la référence. La zone rouge est la région de rejet. Changez le sens du test, puis déplacez la valeur observée.</p>
+<h2>La région de rejet</h2>
+<p>La <strong>statistique de test</strong> est le nombre d'erreurs-types entre le résultat observé et la référence. La zone rouge est la <strong>région de rejet</strong>&nbsp;: si la statistique est dans cette zone, on rejette <span class="m">H_0\text{.}</span> Changez le sens du test, puis déplacez le curseur.</p>
 <div class="scene">
 <div class="puces" id="p-s"><button type="button">à droite, 5&nbsp;%</button><button type="button">à gauche, 5&nbsp;%</button><button type="button">bilatéral, 5&nbsp;%</button><button type="button">bilatéral, 1&nbsp;%</button></div>
 <svg class="graphe" id="g-rj" role="img" aria-label="Région de rejet"></svg>
@@ -456,17 +456,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="curseur"><label for="r-z">Valeur observée</label><input id="r-z" type="range" min="-3.5" max="3.5" step="0.1" value="1.8"><b id="v-r-z"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Avec 1,8, le test à droite rejette <span class="m">H_0\text{,}</span> mais pas le test bilatéral. Pourquoi&nbsp;?</p>
+  <p class="question">La valeur observée est 1,8. Au seuil de 5&nbsp;%, on rejette <span class="m">H_0</span> avec le test à droite, mais pas avec le test bilatéral. Pourquoi&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 1,96 au lieu de 1,645."><span>en bilatéral, les 5&nbsp;% sont partagés entre les deux côtés&nbsp;: la borne est plus loin</span></button>
-    <button type="button" data-v="non" data-r="Les deux respectent le seuil de 5&nbsp;%."><span>le test bilatéral est moins fiable</span></button>
-    <button type="button" data-v="non" data-r="Elle vaut 1,8 dans les deux cas. C'est la borne qui change."><span>la valeur observée change</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il y a 2,5&nbsp;% de chaque côté. La borne est 1,96, pas 1,645."><span>en bilatéral, on partage les 5&nbsp;% entre les deux côtés&nbsp;: la borne est plus loin</span></button>
+    <button type="button" data-v="non" data-r="Non, les deux tests ont le même risque de fausse alerte&nbsp;: 5&nbsp;%."><span>le test bilatéral est moins fiable</span></button>
+    <button type="button" data-v="non" data-r="Non, la valeur observée est 1,8 dans les deux cas. C'est la borne qui change."><span>la valeur observée change</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
 <div class="md">\text{statistique}=\frac{\text{estimation}-\text{référence}}{\text{erreur-type sous }H_0}</div>
-<p>La <strong>valeur critique</strong> <span class="m">c</span> est la frontière de la région de rejet. Elle est donnée dans l'énoncé.</p>
+<p>La <strong>valeur critique</strong> <span class="m">c</span> est la borne de la région de rejet. L'énoncé donne toujours les valeurs dont vous avez besoin.</p>
 </div>
 </section>
 
@@ -477,23 +477,23 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="encadre">
 <ol>
 <li>Lire le sens du test dans <span class="m">H_1</span> et le seuil dans l'énoncé.</li>
-<li>Choisir la valeur critique&nbsp;: à 5&nbsp;%, 1,645 pour un seul côté, 1,96 pour deux côtés.</li>
-<li>Écrire la région de rejet <strong>avant</strong> de comparer.</li>
-<li>Comparer, puis écrire «&nbsp;on rejette&nbsp;» ou «&nbsp;on ne rejette pas <span class="m">H_0</span>&nbsp;».</li>
+<li>Choisir la valeur critique. Au seuil de 5&nbsp;%, c'est 1,645 pour un test d'un seul côté et 1,96 pour un test bilatéral.</li>
+<li>Écrire la région de rejet (dans quel cas on rejette <span class="m">H_0</span>) <strong>avant</strong> de comparer.</li>
+<li>Comparer, puis écrire «&nbsp;on rejette <span class="m">H_0</span>&nbsp;» ou «&nbsp;on ne rejette pas <span class="m">H_0</span>&nbsp;».</li>
 </ol>
 </div>
-<h3>Exemple 1 · À gauche (guidé)</h3>
+<h3>Exemple 1 · Un test à gauche (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un test unilatéral à gauche au seuil de 5&nbsp;% donne <span class="m">z_{\text{obs}}=-1{,}9\text{.}</span> On donne <span class="m">z_{0{,}95}=1{,}645</span> et <span class="m">z_{0{,}975}=1{,}96\text{.}</span></p>
+<p>On fait un test unilatéral à gauche au seuil de 5&nbsp;%. La statistique de test est <span class="m">z_{\text{obs}}=-1{,}9\text{.}</span> On donne <span class="m">z_{0{,}95}=1{,}645</span> et <span class="m">z_{0{,}975}=1{,}96\text{.}</span></p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Quelle est la région de rejet&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: un seul côté, à gauche."><span><span class="m">z_{\text{obs}}\leq-1{,}645</span></span></button>
-    <button type="button" data-v="non" data-r="1,96 sert pour un test bilatéral."><span><span class="m">z_{\text{obs}}\leq-1{,}96</span></span></button>
-    <button type="button" data-v="non" data-r="C'est la région d'un test à droite."><span><span class="m">z_{\text{obs}}\geq1{,}645</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: le test est d'un seul côté, à gauche."><span><span class="m">z_{\text{obs}}\leq-1{,}645</span></span></button>
+    <button type="button" data-v="non" data-r="1,96 est la borne d'un test bilatéral. Ici, le test est d'un seul côté."><span><span class="m">z_{\text{obs}}\leq-1{,}96</span></span></button>
+    <button type="button" data-v="non" data-r="C'est la région de rejet d'un test à droite. Ici, le test est à gauche."><span><span class="m">z_{\text{obs}}\geq1{,}645</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -502,36 +502,36 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="qcm">
   <p class="question">Quelle est la décision&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span>on rejette <span class="m">H_0\text{,}</span> car <span class="m">-1{,}9\leq-1{,}645</span></span></button>
-    <button type="button" data-v="non" data-r="La borne est $-1{,}645\text{.}$"><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">-1{,}9&lt;1{,}645</span></span></button>
-    <button type="button" data-v="non" data-r="Dans un test à gauche, ce sont les valeurs négatives qui conduisent au rejet."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">-1{,}9</span> est négatif</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: la statistique est dans la région de rejet."><span>on rejette <span class="m">H_0\text{,}</span> car <span class="m">-1{,}9\leq-1{,}645</span></span></button>
+    <button type="button" data-v="non" data-r="Le test est à gauche&nbsp;: il faut comparer avec $-1{,}645\text{,}$ pas avec $1{,}645\text{.}$"><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">-1{,}9&lt;1{,}645</span></span></button>
+    <button type="button" data-v="non" data-r="C'est le contraire&nbsp;: dans un test à gauche, on rejette $H_0$ quand la statistique est très négative."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">-1{,}9</span> est négatif</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Du mauvais côté (à vous)</h3>
+<h3>Exemple 2 · Un test à droite, puis un test bilatéral (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un test unilatéral à droite au seuil de 5&nbsp;% donne <span class="m">z_{\text{obs}}=-2{,}8\text{.}</span></p>
+<p>On fait un test unilatéral à droite au seuil de 5&nbsp;%. La statistique de test est <span class="m">z_{\text{obs}}=-2{,}8\text{.}</span></p>
 <div class="qcm">
   <p class="question">Quelle est la décision&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. L'écart est grand, mais dans le sens opposé à $H_1\text{.}$"><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">-2{,}8&lt;1{,}645</span></span></button>
-    <button type="button" data-v="non" data-r="On ne prend pas la valeur absolue dans un test unilatéral."><span>on rejette <span class="m">H_0\text{,}</span> car <span class="m">2{,}8\geq1{,}645</span></span></button>
-    <button type="button" data-v="non" data-r="Le sens compte&nbsp;: l'écart va à l'opposé de $H_1\text{.}$"><span>on rejette <span class="m">H_0\text{,}</span> car l'écart est grand</span></button>
+    <button type="button" data-v="ok" data-r="Oui. L'écart est grand, mais il est à gauche. Le test est à droite, donc on rejette $H_0$ seulement si $z_{\text{obs}}\geq1{,}645\text{.}$"><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">-2{,}8&lt;1{,}645</span></span></button>
+    <button type="button" data-v="non" data-r="On utilise la valeur absolue seulement dans un test bilatéral. Ici, le test est à droite."><span>on rejette <span class="m">H_0\text{,}</span> car <span class="m">2{,}8\geq1{,}645</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut aussi regarder le côté. Ici, l'écart est à gauche, mais $H_1$ est à droite."><span>on rejette <span class="m">H_0\text{,}</span> car l'écart est grand</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Même valeur, mais test bilatéral au seuil de 1&nbsp;%, avec <span class="m">z_{0{,}995}=2{,}576\text{.}</span></p>
+<p>On garde la même valeur <span class="m">z_{\text{obs}}=-2{,}8\text{.}</span> Mais maintenant, le test est bilatéral au seuil de 1&nbsp;%. On donne <span class="m">z_{0{,}995}=2{,}576\text{.}</span></p>
 <div class="qcm">
-  <p class="question">Et cette fois&nbsp;?</p>
+  <p class="question">Quelle est la décision maintenant&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span>on rejette <span class="m">H_0\text{,}</span> car <span class="m">|-2{,}8|\geq2{,}576</span></span></button>
-    <button type="button" data-v="non" data-r="En bilatéral, on compare la valeur absolue."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">-2{,}8&lt;2{,}576</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: dans un test bilatéral, on utilise la valeur absolue."><span>on rejette <span class="m">H_0\text{,}</span> car <span class="m">|-2{,}8|\geq2{,}576</span></span></button>
+    <button type="button" data-v="non" data-r="Dans un test bilatéral, il faut comparer la valeur absolue, 2,8, avec la borne."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">-2{,}8&lt;2{,}576</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -546,24 +546,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Test à droite, seuil 5&nbsp;%, <span class="m">z_{\text{obs}}=1{,}7</span></div>
+  <div class="titre">Copie A · On fait un test à droite au seuil de 5&nbsp;%. On trouve <span class="m">z_{\text{obs}}=1{,}7</span></div>
   <button type="button" class="ligne" data-r="Juste.">La valeur critique est 1,645</button>
-  <button type="button" class="ligne" data-faux="Le seuil est une probabilité. On compare la statistique à la valeur critique&nbsp;: $1{,}7\geq1{,}645\text{.}$">On compare 1,7 à 0,05</button>
+  <button type="button" class="ligne" data-faux="0,05 est le seuil, une probabilité. Il faut comparer la statistique à la valeur critique&nbsp;: $1{,}7\geq1{,}645\text{.}$">On compare 1,7 à 0,05</button>
   <button type="button" class="ligne" data-r="Juste.">On rejette <span class="m">H_0</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Test bilatéral, seuil 5&nbsp;%, <span class="m">z_{\text{obs}}=-2{,}2</span></div>
+  <div class="titre">Copie B · On fait un test bilatéral au seuil de 5&nbsp;%. On trouve <span class="m">z_{\text{obs}}=-2{,}2</span></div>
   <button type="button" class="ligne" data-r="Juste.">On rejette si <span class="m">|z_{\text{obs}}|\geq1{,}96</span></button>
-  <button type="button" class="ligne" data-faux="Il faut la valeur absolue&nbsp;: $2{,}2\geq1{,}96\text{.}$ On rejette."><span class="m">-2{,}2&lt;1{,}96\text{,}</span> donc on ne rejette pas <span class="m">H_0</span></button>
-  <button type="button" class="ligne" data-r="Juste.">Les deux côtés contiennent chacun 2,5&nbsp;%</button>
+  <button type="button" class="ligne" data-faux="Il faut utiliser la valeur absolue&nbsp;: $2{,}2\geq1{,}96\text{.}$ Donc on rejette $H_0\text{.}$"><span class="m">-2{,}2&lt;1{,}96\text{,}</span> donc on ne rejette pas <span class="m">H_0</span></button>
+  <button type="button" class="ligne" data-r="Juste.">Il y a 2,5&nbsp;% de chaque côté</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Test bilatéral, <span class="m">z_{\text{obs}}=1{,}8\text{,}</span> non-rejet à 5&nbsp;%</div>
+  <div class="titre">Copie C · On fait un test bilatéral au seuil de 5&nbsp;%. On trouve <span class="m">z_{\text{obs}}=1{,}8\text{,}</span> donc on ne rejette pas <span class="m">H_0</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">1{,}8&lt;1{,}96</span></button>
-  <button type="button" class="ligne" data-faux="Le sens se fixe avant de voir le résultat. Sinon, le risque réel dépasse 5&nbsp;%.">On refait un test à droite pour pouvoir rejeter</button>
-  <button type="button" class="ligne" data-r="Juste.">Les données ne mettent pas d'écart en évidence</button>
+  <button type="button" class="ligne" data-faux="Il faut choisir le sens du test avant de voir le résultat. Sinon, le vrai risque de fausse alerte est plus grand que 5&nbsp;%.">On refait un test à droite pour pouvoir rejeter</button>
+  <button type="button" class="ligne" data-r="Juste.">Les données ne montrent pas d'écart significatif</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -572,7 +572,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="2">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Sens, région, comparaison, décision. Dans cet ordre.</p>
+<p>Trouvez le sens du test, puis la valeur critique, puis la région de rejet. À la fin, comparez et donnez la décision.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -581,11 +581,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>La statistique de test compte les erreurs-types d'écart avec la référence.</li>
-<li>À droite&nbsp;: <span class="m">z_{\text{obs}}\geq c\text{.}</span> À gauche&nbsp;: <span class="m">z_{\text{obs}}\leq-c\text{.}</span> Bilatéral&nbsp;: <span class="m">|z_{\text{obs}}|\geq c\text{.}</span></li>
-<li>À 5&nbsp;%, loi normale&nbsp;: 1,645 pour un côté, 1,96 pour deux.</li>
+<li>La statistique de test est le nombre d'erreurs-types entre le résultat observé et la référence.</li>
+<li>Pour un test à droite, on rejette <span class="m">H_0</span> si <span class="m">z_{\text{obs}}\geq c\text{.}</span> Pour un test à gauche, si <span class="m">z_{\text{obs}}\leq-c\text{.}</span> Pour un test bilatéral, si <span class="m">|z_{\text{obs}}|\geq c\text{.}</span></li>
+<li>Au seuil de 5&nbsp;%, avec la loi normale, la valeur critique est 1,645 pour un test d'un seul côté et 1,96 pour un test bilatéral.</li>
 <li>On compare la statistique à la valeur critique, jamais au seuil.</li>
-<li>La valeur absolue ne sert qu'en bilatéral.</li>
+<li>On utilise la valeur absolue seulement dans un test bilatéral.</li>
 </ol>
 </div>
 <div class="suite">
@@ -726,7 +726,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -795,7 +795,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -880,7 +880,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1033,7 +1033,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1078,12 +1078,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1452,9 +1452,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1585,10 +1585,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2025,8 +2025,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2115,7 +2115,7 @@ const PAGE = "st3n3";
 (() => {
   const L = [["d", .95, "à droite"], ["g", .95, "à gauche"], ["b", .975, "bilatéral"], ["b", .995, "bilatéral"]]; let k = 0, maj = () => {}; pucesS("#p-s", i => { k = i; maj(); });
   maj = curseursS(["r-z"], z => { z = rond(z, 1); const [s, q] = L[k], c = zq(q), r = rejette(z, c, s); rejetS($("#g-rj"), {c, sens: s, obs: z, hauteur: 250});
-    $("#m-rj").innerHTML = avecTypo(`Rejet si $${regleTeX("\\zobs", c, s)}$. Ici, $${compTeX(z, c, s)}$ : ${r ? "<strong>on rejette $H_0$</strong>." : "on ne rejette pas $H_0$."}`); });
+    $("#m-rj").innerHTML = avecTypo(`On rejette $H_0$ si $${regleTeX("\\zobs", c, s)}$. Ici, $${compTeX(z, c, s)}$ : ${r ? "<strong>on rejette $H_0$</strong>." : "on ne rejette pas $H_0$."}`); });
 })();
 
 /* ================= Générateur ================= */
@@ -2124,24 +2124,24 @@ function tirerRj() {
   const s = choisir(["d", "g", "b"]), al = choisir([.05, .05, .01]), c = zq(s === "b" ? 1 - al / 2 : 1 - al), c2 = zq(s === "b" ? 1 - al : 1 - al / 2), z = alea(8, 32) / 10 * (Math.random() < .8 ? (s === "g" ? -1 : s === "d" ? 1 : choisir([-1, 1])) : (s === "g" ? 1 : -1)), rej = rejette(z, c, s), A = Math.round(al * 100), o = {d: "g", g: "d", b: "d"}[s], N = NOMSENS[s];
   if (Math.abs(Math.abs(z) - c) < .02) return tirerRj();
   const g = (w, k, t) => regleTeX("\\zobs", k, t), cmp = compTeX(z, c, s), par = choisir(["p", "\\mu"]);
-  return {consigne: `Un test normal donne $\\zobs=${p4(z)}$. Le seuil est de ${A} %. On donne $z_{${QT[1 - al]}}=${p4(zq(1 - al))}$ et $z_{${QT[1 - al / 2]}}=${p4(zq(1 - al / 2))}$. Quelle est la décision ?`, empile: true, depart: `H_1:${par}${{d: ">", g: "<", b: "\\neq "}[s]}${par}_0\\qquad\\zobs=${p4(z)}`, brut: {val: z, calc: z, texte: true, rej, pv: pvN(z, s), alpha: al},
+  return {consigne: `On fait un test avec la loi normale. La statistique de test est $\\zobs=${p4(z)}$. Le seuil est de ${A} %. On donne $z_{${QT[1 - al]}}=${p4(zq(1 - al))}$ et $z_{${QT[1 - al / 2]}}=${p4(zq(1 - al / 2))}$. Quelle est la décision ?`, empile: true, depart: `H_1:${par}${{d: ">", g: "<", b: "\\neq "}[s]}${par}_0\\qquad\\zobs=${p4(z)}`, brut: {val: z, calc: z, texte: true, rej, pv: pvN(z, s), alpha: al},
     etapes: [pas("quel est le sens du test ?", [N, "Oui."], "Regardez le signe dans $H_1$.", Object.keys(NOMSENS).filter(k => k !== s).map(k => [NOMSENS[k], "Regardez le signe dans $H_1$."]), `\\text{Test ${N}}`, "\\text{Sens}"),
-      pas("quelle valeur critique choisir ?", [`$c=${p4(c)}$`, s === "b" ? "Oui : le seuil est partagé entre les deux côtés." : "Oui : tout le seuil est d'un seul côté."], s === "b" ? `Il reste ${fr(A / 2)} % de chaque côté.` : `Les ${A} % sont d'un seul côté.`, [[`$c=${p4(c2)}$`, s === "b" ? "Cette valeur sert pour un seul côté." : "Cette valeur sert pour un test bilatéral."], [`$c=${p4(al)}$`, "C'est le seuil, une probabilité, pas une borne."]], `c=${p4(c)}`, "\\text{Borne}"),
-      pas("quelle est la région de rejet ?", [`$${g(z, c, s)}$`, "Oui."], "À droite, à gauche, ou des deux côtés.", [[`$${g(z, c, o)}$`, "Vérifiez le sens."], [`$${g(z, c, s === "b" ? "g" : "b")}$`, s === "b" ? "Un test bilatéral rejette des deux côtés." : "La valeur absolue ne sert qu'en bilatéral."]], g(z, c, s), "\\text{Rejet si}")],
-    final: {question: "Quelle est la décision ?", options: finalTest(rej, "l'écart est mis en évidence", "l'écart n'est pas mis en évidence", cmp)}, verif: `$${cmp}$.`};
+      pas("quelle valeur critique faut-il choisir ?", [`$c=${p4(c)}$`, s === "b" ? "Oui : on partage le seuil entre les deux côtés." : "Oui : tout le seuil est d'un seul côté."], s === "b" ? `Il reste ${fr(A / 2)} % de chaque côté.` : `Les ${A} % sont d'un seul côté.`, [[`$c=${p4(c2)}$`, s === "b" ? "Cette valeur est pour un test d'un seul côté. Ici, le test est bilatéral." : "Cette valeur est pour un test bilatéral. Ici, le test est d'un seul côté."], [`$c=${p4(al)}$`, "C'est le seuil. Ce n'est pas la valeur critique."]], `c=${p4(c)}`, "\\text{Borne}"),
+      pas("quelle est la région de rejet ?", [`$${g(z, c, s)}$`, "Oui."], "Le test est-il à droite, à gauche ou des deux côtés ?", [[`$${g(z, c, o)}$`, "Ce n'est pas le bon sens : regardez encore le signe dans $H_1$."], [`$${g(z, c, s === "b" ? "g" : "b")}$`, s === "b" ? "Dans un test bilatéral, on peut rejeter des deux côtés, pas seulement à gauche." : "On utilise la valeur absolue seulement dans un test bilatéral."]], g(z, c, s), "\\text{Rejet si}")],
+    final: {question: "Quelle est la décision ?", options: finalTest(rej, "les données montrent un écart significatif", "les données ne montrent pas d'écart significatif", cmp)}, verif: `$${cmp}$.`};
 }
 guide(tirerRj, "l'exercice 2 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const s = choisir(["d", "g", "b"]), c = zq(s === "b" ? .975 : .95); return qTexte(`Test ${NOMSENS[s]} au seuil de 5 %. Quelle est la région de rejet ? ($z_{0{,}95}=1{,}645$ ; $z_{0{,}975}=1{,}96$)`, `$${regleTeX("\\zobs", c, s)}$`, [[`$${regleTeX("\\zobs", s === "b" ? 1.645 : 1.96, s)}$`, "Vérifiez la borne : un côté ou deux côtés ?"], [`$${regleTeX("\\zobs", c, {d: "g", g: "d", b: "d"}[s])}$`, "Vérifiez le sens."], ["$\\zobs\\leq0{,}05$", "0,05 est une probabilité, pas une borne."]], "<p>Un seul côté : 1,645. Deux côtés : 1,96.</p>"); },
-  () => { const s = choisir(["d", "g"]), z = (s === "d" ? 1 : -1) * alea(17, 19) / 10; return qTexte(`$\\zobs=${p4(z)}$. Au seuil de 5 %, le test ${NOMSENS[s]} et le test bilatéral donnent-ils la même décision ? On donne $z_{0{,}95}=1{,}645$ et $z_{0{,}975}=1{,}96$.`, `non : seul le test ${NOMSENS[s]} rejette $H_0$`, [["oui : les deux rejettent $H_0$", `En bilatéral, $${p4(Math.abs(z))}<1{,}96$.`], ["oui : aucun ne rejette $H_0$", `$${p4(Math.abs(z))}\\geq1{,}645$ : le test d'un seul côté rejette.`], ["non : seul le test bilatéral rejette $H_0$", "La borne bilatérale est plus loin, donc plus difficile à atteindre."]], "<p>La borne est 1,645 pour un côté et 1,96 pour deux.</p>", () => rejette(z, 1.645, s) && !rejette(z, 1.96, "b") ? [] : ["décision fausse"]); },
-  () => { const e = alea(2, 9), r = choisir([.5, 1, 2, 4]), v = e / r; return qNum({enonce: `L'écart avec la référence est de ${e} points, et l'erreur-type sous $H_0$ est de ${fr(r)} ${r >= 2 ? "points" : "point"}. Que vaut la statistique de test ?`, juste: v, calcul: e * (1 / r), faux: [[e * r, "On divise par l'erreur-type."], [r / e, "Le quotient est inversé."], [e - r, "On divise, on ne soustrait pas."]], corr: `<p>$\\frac{${e}}{${nt(r)}}=${p4(v)}$ ${v < 2 ? "erreur-type" : "erreurs-types"}.</p>`}); },
-  () => { const z = -alea(20, 34) / 10; return qTexte(`Test unilatéral à droite, $c=1{,}645$, $\\zobs=${p4(z)}$. Quelle est la décision ?`, "on ne rejette pas $H_0$ : l'écart est du mauvais côté", [["on rejette $H_0$ : la valeur absolue dépasse 1,645", "La valeur absolue ne sert qu'en bilatéral."], ["on rejette $H_0$ : l'écart est très grand", "Il est grand, mais opposé à $H_1$."], ["le test est impossible : la statistique est négative", "Une statistique peut être négative."]], `<p>$${p4(z)}<1{,}645$ : pas de rejet.</p>`, () => rejette(z, 1.645, "d") ? ["décision fausse"] : []); },
-  () => { const z = alea(20, 25) / 10; return qTexte(`Test bilatéral avec $\\zobs=${p4(z)}$. On donne $z_{0{,}975}=1{,}96$ et $z_{0{,}995}=2{,}576$. Quelle est la décision ?`, "rejet à 5 %, mais pas à 1 %", [["rejet à 5 % et à 1 %", `$${p4(z)}<2{,}576$.`], ["rejet à 1 %, mais pas à 5 %", "Rejeter à 1 % entraîne toujours le rejet à 5 %."], ["aucun rejet", `$${p4(z)}\\geq1{,}96$.`]], "<p>Plus le seuil est faible, plus la borne est loin.</p>", () => rejette(z, 1.96, "b") && !rejette(z, 2.576, "b") ? [] : ["décision fausse"]); },
-  () => { const c = choisir([1.645, 1.96]), z = alea(5, 14) / 10; return qTexte(`La valeur critique est ${fr(c, 3)} et $\\zobs=${p4(z)}$, dans un test à droite. Quelle conclusion écrire ?`, "les données ne mettent pas en évidence l'écart recherché", [["l'hypothèse $H_0$ est démontrée", "Ne pas rejeter n'est pas prouver."], ["les données mettent en évidence l'écart recherché", `$${p4(z)}<${p4(c, 3)}$ : pas de rejet.`], ["il faut baisser la valeur critique", "La borne est fixée à l'avance."]], "<p>On ne rejette pas $H_0$ : les données ne suffisent pas.</p>"); },
-  () => qTexte("Pourquoi la borne est-elle plus grande en bilatéral (1,96) que d'un seul côté (1,645), au même seuil de 5 % ?", "parce que les 5 % sont partagés en deux fois 2,5 %", [["parce que l'échantillon est plus grand", "La taille ne change pas la borne normale."], ["parce que le risque est de 10 %", "Le risque total reste de 5 %."], ["parce que la loi n'est pas la même", "C'est la même loi normale."]], "<p>Chaque extrémité est plus petite, donc plus éloignée du centre.</p>", () => Math.abs(1 - Phi(1.96) - .025) < 1e-4 ? [] : ["quantile faux"]),
-  () => { const s = choisir(["d", "g"]), n = s === "d" ? "à droite" : "à gauche"; return qTexte(`Avant l'étude, on a choisi un test bilatéral. On observe un écart ${s === "d" ? "positif" : "négatif"}, juste sous la borne. Peut-on passer à un test ${n} ?`, "non : le test se choisit avant de voir le résultat", [[`oui : l'écart est ${s === "d" ? "positif" : "négatif"}`, "Le sens vient de la question, pas du résultat."], ["oui, si on garde le seuil de 5 %", "Le risque réel dépasserait 5 %."], ["non : un test unilatéral est toujours faux", "Il est valable s'il est choisi à l'avance."]], "<p>Changer de test après coup fausse le risque annoncé.</p>"); },
+  () => { const s = choisir(["d", "g", "b"]), c = zq(s === "b" ? .975 : .95); return qTexte(`On fait un test ${NOMSENS[s]} au seuil de 5 %. Quelle est la région de rejet ? ($z_{0{,}95}=1{,}645$ ; $z_{0{,}975}=1{,}96$)`, `$${regleTeX("\\zobs", c, s)}$`, [[`$${regleTeX("\\zobs", s === "b" ? 1.645 : 1.96, s)}$`, "Ce n'est pas la bonne borne. Le test est-il d'un seul côté ou des deux côtés ?"], [`$${regleTeX("\\zobs", c, {d: "g", g: "d", b: "d"}[s])}$`, "Ce n'est pas le bon sens : relisez le type du test."], ["$\\zobs\\leq0{,}05$", "0,05 est le seuil. Il faut comparer la statistique à la valeur critique."]], "<p>La borne est 1,645 pour un test d'un seul côté et 1,96 pour un test bilatéral.</p>"); },
+  () => { const s = choisir(["d", "g"]), z = (s === "d" ? 1 : -1) * alea(17, 19) / 10; return qTexte(`On trouve $\\zobs=${p4(z)}$. Le seuil est de 5 %. A-t-on la même décision avec un test ${NOMSENS[s]} et avec un test bilatéral ? On donne $z_{0{,}95}=1{,}645$ et $z_{0{,}975}=1{,}96$.`, `non : on rejette $H_0$ seulement avec le test ${NOMSENS[s]}`, [["oui : on rejette $H_0$ avec les deux tests", `Avec le test bilatéral, $${p4(Math.abs(z))}<1{,}96$, donc on ne rejette pas $H_0$.`], ["oui : on ne rejette $H_0$ avec aucun des deux tests", `Avec le test d'un seul côté, on compare à 1,645 : $${p4(Math.abs(z))}\\geq1{,}645$, donc on rejette $H_0$.`], ["non : on rejette $H_0$ seulement avec le test bilatéral", "C'est le contraire : avec le test bilatéral, la borne est plus loin, donc on rejette moins facilement."]], "<p>La borne est 1,645 pour un test d'un seul côté et 1,96 pour un test bilatéral.</p>", () => rejette(z, 1.645, s) && !rejette(z, 1.96, "b") ? [] : ["décision fausse"]); },
+  () => { const e = alea(2, 9), r = choisir([.5, 1, 2, 4]), v = e / r; return qNum({enonce: `L'écart entre le résultat observé et la référence est de ${e} points. L'erreur-type sous $H_0$ est de ${fr(r)} ${r >= 2 ? "points" : "point"}. Que vaut la statistique de test ?`, juste: v, calcul: e * (1 / r), faux: [[e * r, "Il faut diviser par l'erreur-type, pas multiplier."], [r / e, "La division est à l'envers : il faut diviser l'écart par l'erreur-type."], [e - r, "Il faut diviser, pas soustraire."]], corr: `<p>$\\frac{${e}}{${nt(r)}}=${p4(v)}$ ${v < 2 ? "erreur-type" : "erreurs-types"}.</p>`}); },
+  () => { const z = -alea(20, 34) / 10; return qTexte(`On fait un test unilatéral à droite. La valeur critique est $c=1{,}645$ et on trouve $\\zobs=${p4(z)}$. Quelle est la décision ?`, "on ne rejette pas $H_0$ : l'écart est du mauvais côté", [["on rejette $H_0$ : la valeur absolue est supérieure à 1,645", "On utilise la valeur absolue seulement dans un test bilatéral."], ["on rejette $H_0$ : l'écart est très grand", "L'écart est grand, mais il est à gauche. Le test est à droite."], ["on ne peut pas faire le test : la statistique est négative", "Si, on peut : la statistique de test est parfois négative."]], `<p>$${p4(z)}<1{,}645$, donc on ne rejette pas $H_0$.</p>`, () => rejette(z, 1.645, "d") ? ["décision fausse"] : []); },
+  () => { const z = alea(20, 25) / 10; return qTexte(`On fait un test bilatéral et on trouve $\\zobs=${p4(z)}$. On donne $z_{0{,}975}=1{,}96$ et $z_{0{,}995}=2{,}576$. Quelle est la décision ?`, "on rejette $H_0$ à 5 %, mais pas à 1 %", [["on rejette $H_0$ à 5 % et à 1 %", `$${p4(z)}<2{,}576$, donc on ne rejette pas $H_0$ à 1 %.`], ["on rejette $H_0$ à 1 %, mais pas à 5 %", "C'est impossible : si on rejette à 1 %, on rejette aussi à 5 %."], ["on ne rejette $H_0$ ni à 5 %, ni à 1 %", `$${p4(z)}\\geq1{,}96$, donc on rejette $H_0$ à 5 %.`]], "<p>Plus le seuil est petit, plus la borne est loin.</p>", () => rejette(z, 1.96, "b") && !rejette(z, 2.576, "b") ? [] : ["décision fausse"]); },
+  () => { const c = choisir([1.645, 1.96]), z = alea(5, 14) / 10; return qTexte(`On fait un test à droite. La valeur critique est ${fr(c, 3)} et on trouve $\\zobs=${p4(z)}$. Quelle est la conclusion ?`, "les données ne montrent pas d'écart significatif", [["les données prouvent que $H_0$ est vraie", "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."], ["les données montrent un écart significatif", `$${p4(z)}<${p4(c, 3)}$, donc on ne rejette pas $H_0$.`], ["il faut choisir une valeur critique plus petite", "On choisit la valeur critique avant de voir le résultat. On ne la change pas après."]], "<p>On ne rejette pas $H_0$ : les données ne suffisent pas pour conclure $H_1$.</p>"); },
+  () => qTexte("Le seuil est de 5 %. La borne est 1,96 pour un test bilatéral et 1,645 pour un test d'un seul côté. Pourquoi 1,96 est-il plus grand ?", "parce qu'on partage les 5 % en deux fois 2,5 %", [["parce que l'échantillon est plus grand", "La taille de l'échantillon ne change pas ces bornes."], ["parce que le risque est de 10 %", "Non, le risque total est toujours de 5 %."], ["parce que la loi n'est pas la même", "Si, c'est la même loi normale."]], "<p>De chaque côté, la zone de rejet est plus petite. Elle commence donc plus loin du centre.</p>", () => Math.abs(1 - Phi(1.96) - .025) < 1e-4 ? [] : ["quantile faux"]),
+  () => { const s = choisir(["d", "g"]), n = s === "d" ? "à droite" : "à gauche"; return qTexte(`Avant l'étude, on a choisi un test bilatéral. On observe un écart ${s === "d" ? "positif" : "négatif"}, un peu trop petit pour rejeter $H_0$. Peut-on maintenant faire un test ${n} ?`, "non : il faut choisir le test avant de voir le résultat", [[`oui : l'écart est ${s === "d" ? "positif" : "négatif"}`, "On choisit le sens avec la question, pas avec le résultat."], ["oui, si on garde le seuil de 5 %", "Non : le vrai risque de fausse alerte devient plus grand que 5 %."], ["non : un test unilatéral est toujours faux", "Un test unilatéral est juste si on le choisit avant de voir le résultat."]], "<p>Si on change de test après avoir vu le résultat, le vrai risque d'erreur n'est plus celui qu'on a choisi.</p>"); },
 ]);
 demarrerS();
 </script>

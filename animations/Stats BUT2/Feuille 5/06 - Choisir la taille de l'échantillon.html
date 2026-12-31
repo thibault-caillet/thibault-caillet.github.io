@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 6 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Choisir la taille de l'échantillon</h1>
-  <p class="chapeau">Avant de lancer une enquête, une question revient toujours : combien de personnes faut-il interroger ? La réponse dépend de la précision voulue, et elle fixe le budget.</p>
+  <p class="chapeau">On prépare une enquête. Combien de personnes faut-il interroger ? Cela dépend de la marge d'erreur que l'on veut. Avec ce nombre, on peut ensuite calculer le prix de l'enquête.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Deux fois plus précis, à quel prix ?</h2>
-<p>Une association culturelle veut connaître la part de ses adhérents prêts à payer un abonnement. Avec 267 réponses, la marge d'erreur est d'environ 6 points. Chaque réponse coûte 5 €, soit 1335 € en tout. Le bureau voudrait une marge de 3 points.</p>
+<h2>Combien coûte une enquête deux fois plus précise ?</h2>
+<p>Une association culturelle fait une enquête. Elle veut savoir quelle proportion de ses adhérents veut bien payer un abonnement. Elle a 267 réponses, et la marge d'erreur est d'environ 6 points. Chaque réponse coûte 5 €, donc l'enquête a coûté 1335 €. La directrice veut maintenant une marge de 3 points.</p>
 <div class="qcm">
-  <p class="question">Quel budget faut-il prévoir ?</p>
+  <p class="question">Combien coûte une enquête avec une marge de 3 points ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. La marge d'erreur contient $\sqrt n$ : pour la diviser par 2, il faut 4 fois plus de réponses."><span>environ 5340 €, soit quatre fois plus</span></button>
-    <button type="button" data-v="non" data-r="C'est la réponse la plus tentante. Mais avec deux fois plus de réponses, la marge d'erreur est divisée par $\sqrt2\approx1{,}4$ seulement."><span>environ 2670 €, soit deux fois plus</span></button>
-    <button type="button" data-v="non" data-r="Les premières réponses apportent beaucoup de précision, les suivantes de moins en moins."><span>environ 2000 €, soit une fois et demie</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Dans la formule de la marge, on divise par $\sqrt n$. Pour diviser la marge par 2, il faut donc 4 fois plus de réponses."><span>environ 5340 €, c'est quatre fois plus</span></button>
+    <button type="button" data-v="non" data-r="Avec deux fois plus de réponses, la marge d'erreur est seulement divisée par $\sqrt2\approx1{,}4$."><span>environ 2670 €, c'est deux fois plus</span></button>
+    <button type="button" data-v="non" data-r="Ce n'est pas assez. Même avec deux fois plus de réponses, la marge est encore plus grande que 3 points."><span>environ 2000 €, c'est 1,5 fois plus</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,7 +448,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
 <h2>La précision coûte de plus en plus cher</h2>
-<p>La courbe donne le nombre de réponses nécessaires selon la marge d'erreur voulue (en points), à 95 %. Déplacez la marge. Le point bleu montre ce qu'il faudrait pour une marge deux fois plus petite.</p>
+<p>La courbe montre combien de réponses il faut selon la marge d'erreur (en points), à 95 %. Avec le curseur, changez la marge. Le point bleu montre combien de réponses il faut pour une marge deux fois plus petite.</p>
 <div class="scene">
 <svg class="graphe" id="g-n" role="img" aria-label="Nombre de réponses nécessaires selon la marge d'erreur voulue"></svg>
 <div class="mesure" id="m-n" aria-live="polite"></div>
@@ -456,42 +456,42 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-c">Prix (€)</label><input id="r-c" type="range" min="1" max="10" step="1" value="5"><b id="v-r-c"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Le bureau accepte seulement de doubler le budget. La marge était de 6 points. Que devient-elle ?</p>
+  <p class="question">La marge était de 6 points. La directrice veut bien payer deux fois plus, mais pas quatre fois plus. Quelle est la nouvelle marge ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $\frac6{\sqrt2}\approx4{,}2$. On paie deux fois plus pour gagner moins de 2 points."><span>environ 4,2 points</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $\frac6{\sqrt2}\approx4{,}2$. On paie deux fois plus, mais la marge baisse de moins de 2 points."><span>environ 4,2 points</span></button>
     <button type="button" data-v="non" data-r="Pour 3 points, il faut quatre fois plus de réponses, pas deux fois plus."><span>environ 3 points</span></button>
-    <button type="button" data-v="non" data-r="Deux fois plus de réponses donnent bien une marge plus petite : elle est divisée par $\sqrt2$."><span>toujours 6 points</span></button>
+    <button type="button" data-v="non" data-r="Avec deux fois plus de réponses, la marge est plus petite : elle est divisée par $\sqrt2$."><span>toujours 6 points</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p>On veut une marge d'erreur d'au plus $e$, au niveau de confiance de 95 %.</p>
-<p><strong>Pour une proportion</strong>, avec $e$ en nombre décimal (6 points : $e=0{,}06$) :</p>
+<p>On veut une marge d'erreur inférieure ou égale à $e$, au niveau de confiance de 95 %. Combien de réponses faut-il ?</p>
+<p><strong>Pour une proportion</strong>, on écrit $e$ en nombre décimal (pour 6 points, $e=0{,}06$). La formule est :</p>
 <div class="md">n\geq\left(\frac{1{,}96}{2e}\right)^2</div>
-<p><strong>Pour une moyenne</strong>, avec $e$ et $\sigma$ dans la même unité :</p>
+<p><strong>Pour une moyenne</strong>, on écrit $e$ et l'écart-type $\sigma$ dans la même unité. La formule est :</p>
 <div class="md">n\geq\left(\frac{1{,}96\,\sigma}{e}\right)^2</div>
 <p>On arrondit toujours à l'entier <strong>supérieur</strong>. Si le calcul donne déjà un entier, on le garde.</p>
 </div>
-<h3>Et si l'on ne connaît ni $p$, ni $\sigma$ ?</h3>
-<p>C'est normal : l'enquête n'a pas encore eu lieu. Pour une proportion, la formule prend le cas le plus défavorable. Le produit $p(1-p)$ ne dépasse jamais $\frac14$ :</p>
+<h3>Que faire si on ne connaît pas $p$ ou $\sigma$ ?</h3>
+<p>C'est normal : on n'a pas encore fait l'enquête. Pour une proportion, la formule utilise la plus grande valeur possible de $p(1-p)$. Cette valeur est $\frac14$ :</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>$p$</th><td>0,1</td><td>0,3</td><td class="on">0,5</td><td>0,7</td><td>0,9</td></tr><tr><th>$p(1-p)$</th><td>0,09</td><td>0,21</td><td class="on">0,25</td><td>0,21</td><td>0,09</td></tr></tbody></table></div>
-<p>Pour une moyenne, on remplace $\sigma$ par l'écart-type trouvé dans une enquête précédente.</p>
+<p>Pour une moyenne, on utilise l'écart-type d'une ancienne enquête à la place de $\sigma$.</p>
 </section>
 
 <section class="bloc" id="methode" data-exercices="10">
 <div class="num">3 · La méthode</div>
-<h2>Préparer une enquête</h2>
+<h2>Les étapes pour préparer une enquête</h2>
 <div class="encadre">
 <ol>
 <li>Dire ce que l'on veut estimer : une proportion ou une moyenne ?</li>
 <li>Écrire la marge voulue $e$ : en nombre décimal pour une proportion, dans l'unité de $\sigma$ pour une moyenne.</li>
-<li>Appliquer la formule, puis arrondir à l'entier supérieur : c'est le nombre de <strong>réponses</strong>.</li>
+<li>Faire le calcul avec la formule, puis arrondir à l'entier supérieur. On trouve le nombre de <strong>réponses</strong>.</li>
 <li>Calculer le coût : nombre de réponses $\times$ prix d'une réponse.</li>
 <li>Si tout le monde ne répond pas, diviser le nombre de réponses par le taux de réponse. On obtient le nombre de personnes à contacter.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Des cours en ligne (guidé)</h3>
-<p>Un club de sport veut connaître la part de ses adhérents intéressés par des cours en ligne, à 8 points près, au niveau de confiance de 95 %. Chaque réponse coûte 6 €.</p>
+<p>Un club de sport veut savoir quelle proportion de ses adhérents veut suivre des cours en ligne. Il veut une marge d'erreur de 8 points maximum, au niveau de confiance de 95 %. Chaque réponse coûte 6 €.</p>
 <div class="scene etapes">
 <div class="etape">
 <p>On estime une proportion, avec $e=0{,}08$ :</p>
@@ -501,52 +501,52 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Combien de réponses faut-il ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on arrondit toujours au-dessus, même quand le nombre est tout près de 150."><span>151 réponses</span></button>
-    <button type="button" data-v="non" data-r="Avec 150 réponses, la marge d'erreur peut dépasser 8 points, de très peu. On veut 8 points <strong>au plus</strong>."><span>150 réponses</span></button>
-    <button type="button" data-v="non" data-r="Un nombre de réponses est un entier."><span>150,0625 réponses</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on arrondit toujours à l'entier supérieur, même si le résultat est très proche de 150."><span>151 réponses</span></button>
+    <button type="button" data-v="non" data-r="Avec 150 réponses, la marge d'erreur peut être un tout petit peu plus grande que 8 points. On veut 8 points <strong>maximum</strong>."><span>150 réponses</span></button>
+    <button type="button" data-v="non" data-r="Le nombre de réponses doit être un nombre entier."><span>150,0625 réponses</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Coût de l'enquête : $151\times6=906$ €.</p>
+<p>L'enquête coûte $151\times6=906$ €.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Seulement 30 % des adhérents contactés répondent. Combien faut-il en contacter ?</p>
+  <p class="question">Seulement 30 % des adhérents contactés répondent. Combien d'adhérents faut-il contacter ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : 30 % des contacts doivent donner 151 réponses. On divise, puis on arrondit au-dessus."><span>504, car $\frac{151}{0{,}30}\approx503{,}3$</span></button>
-    <button type="button" data-v="non" data-r="On contacterait moins de personnes que l'on ne veut de réponses."><span>46, car $151\times0{,}30=45{,}3$</span></button>
-    <button type="button" data-v="non" data-r="30 % de 197 personnes donnent environ 59 réponses : ce n'est pas assez."><span>197, car $151\times1{,}30=196{,}3$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on veut 151 réponses, et c'est 30 % des personnes contactées. On divise par 0,30, puis on arrondit à l'entier supérieur."><span>504, car $\frac{151}{0{,}30}\approx503{,}3$</span></button>
+    <button type="button" data-v="non" data-r="C'est impossible : avec 46 personnes contactées, on ne peut pas avoir 151 réponses."><span>46, car $151\times0{,}30=45{,}3$</span></button>
+    <button type="button" data-v="non" data-r="Si on contacte 197 personnes, 30 % répondent : cela fait environ 59 réponses. Ce n'est pas assez."><span>197, car $151\times1{,}30=196{,}3$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>Attention.</strong> On aura le bon nombre de réponses, mais pas forcément un résultat fiable. Les 30 % qui répondent sont peut-être les plus intéressés. Ce <strong>biais</strong> n'est pas compté dans la marge d'erreur.</p>
+<p><strong>Attention.</strong> On a le bon nombre de réponses, mais le résultat n'est peut-être pas fiable. Les adhérents qui répondent sont peut-être ceux qui veulent le plus des cours en ligne. C'est un <strong>biais</strong> : une erreur qui va toujours dans le même sens. La marge d'erreur ne mesure pas ce biais.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · La boutique d'un musée (à vous)</h3>
-<p>Un musée veut estimer la dépense moyenne d'un visiteur à la boutique, à 2 € près et au niveau de confiance de 95 %. L'enquête de l'an dernier donnait un écart-type d'environ 15 €.</p>
+<p>Un musée veut savoir combien un visiteur dépense en moyenne à la boutique. Il veut une marge d'erreur de 2 € maximum, au niveau de confiance de 95 %. Dans l'enquête de l'an dernier, l'écart-type était d'environ 15 €.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="14.7" data-ok="Exact : $\frac{1{,}96\times15}2=14{,}7$. Il reste à mettre ce nombre au carré." data-non="C'est une moyenne : multipliez $1{,}96$ par l'écart-type, puis divisez par la marge voulue." data-aide="Calculez $\frac{1{,}96\times15}2$.">
-  <p class="question">Que vaut $\frac{1{,}96\,\sigma}e$ ?</p>
+<div class="saisie" data-reponse="14.7" data-ok="Exact : $\frac{1{,}96\times15}2=14{,}7$. Il faut encore mettre ce nombre au carré." data-non="Multipliez $1{,}96$ par l'écart-type, puis divisez par la marge voulue." data-aide="Calculez $\frac{1{,}96\times15}2$.">
+  <p class="question">Combien vaut $\frac{1{,}96\,\sigma}e$ ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="217" data-ok="Exact : $14{,}7^2=216{,}09$, donc 217 visiteurs." data-non="Mettez $14{,}7$ au carré, puis arrondissez à l'entier supérieur." data-aide="$14{,}7^2=216{,}09$. Avec 216 visiteurs, la marge dépasserait encore 2 €, de très peu.">
+<div class="saisie" data-reponse="217" data-ok="Exact : $14{,}7^2=216{,}09$, donc 217 visiteurs." data-non="Mettez $14{,}7$ au carré, puis arrondissez à l'entier supérieur." data-aide="$14{,}7^2=216{,}09$. Avec 216 visiteurs, la marge est encore un tout petit peu plus grande que 2 €.">
   <p class="question">Combien de visiteurs faut-il interroger au minimum ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="865" data-ok="Exact : $\left(\frac{1{,}96\times15}1\right)^2=29{,}4^2=864{,}36$, donc 865 visiteurs. C'est environ quatre fois plus." data-non="Refaites le calcul avec $e=1$, puis arrondissez à la fin seulement." data-aide="$1{,}96\times15=29{,}4$. Mettez ce nombre au carré, puis arrondissez au-dessus.">
-  <p class="question">Et pour une marge de 1 € ?</p>
+<div class="saisie" data-reponse="865" data-ok="Exact : $\left(\frac{1{,}96\times15}1\right)^2=29{,}4^2=864{,}36$, donc 865 visiteurs. C'est environ quatre fois plus." data-non="Refaites le calcul avec $e=1$. Arrondissez seulement à la fin." data-aide="$1{,}96\times15=29{,}4$. Mettez ce nombre au carré, puis arrondissez à l'entier supérieur.">
+  <p class="question">Combien de visiteurs faut-il interroger pour une marge de 1 € ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -561,25 +561,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Estimer une proportion à 10 points près, au niveau de 95 %</div>
-  <button type="button" class="ligne" data-r="Juste : 10 points s'écrivent 0,10.">$e=0{,}10$</button>
+  <div class="titre">Copie A · On estime une proportion. On veut une marge de 10 points, au niveau de confiance de 95 %</div>
+  <button type="button" class="ligne" data-r="Juste : on écrit 10 points en nombre décimal, donc 0,10.">$e=0{,}10$</button>
   <button type="button" class="ligne" data-r="Juste.">$n\geq\left(\frac{1{,}96}{2\times0{,}10}\right)^2=96{,}04$</button>
-  <button type="button" class="ligne" data-faux="On arrondit toujours <strong>au-dessus</strong> : il faut 97 réponses. Avec 96, la marge d'erreur peut dépasser 10 points.">96,04 est très proche de 96 : il suffit de 96 réponses</button>
-  <button type="button" class="ligne" data-r="Juste : la marge est divisée par 2, donc le nombre de réponses est multiplié par $2^2=4$.">Pour 5 points, il faudrait environ 4 fois plus de réponses</button>
+  <button type="button" class="ligne" data-faux="On arrondit toujours à l'entier <strong>supérieur</strong> : il faut 97 réponses. Avec 96, la marge d'erreur peut dépasser 10 points.">96,04 est très proche de 96, donc 96 réponses suffisent</button>
+  <button type="button" class="ligne" data-r="Juste : la marge est divisée par 2, donc le nombre de réponses est multiplié par $2^2=4$.">Pour une marge de 5 points, il faut environ 4 fois plus de réponses</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Avec 200 tickets, la marge d'erreur sur le panier moyen est de 3 €. On veut 1 €.</div>
+  <div class="titre">Copie B · Un magasin estime le montant moyen d'un ticket de caisse. Avec 200 tickets, la marge d'erreur est de 3 €. On veut une marge de 1 €.</div>
   <button type="button" class="ligne" data-r="Juste : $\frac31=3$.">Il faut diviser la marge d'erreur par 3</button>
-  <button type="button" class="ligne" data-faux="La marge contient $\sqrt n$ : pour la diviser par 3, il faut multiplier $n$ par $3^2=9$, soit $200\times9=1800$ tickets.">Il faut donc $200\times3=600$ tickets</button>
-  <button type="button" class="ligne" data-r="Juste : seul le nombre de tickets change.">On garde le même niveau de confiance</button>
+  <button type="button" class="ligne" data-faux="Dans la formule de la marge, on divise par $\sqrt n$. Pour diviser la marge par 3, il faut donc multiplier $n$ par $3^2=9$. Il faut $200\times9=1800$ tickets.">Il faut donc $200\times3=600$ tickets</button>
+  <button type="button" class="ligne" data-r="Juste : on change seulement le nombre de tickets.">On garde le même niveau de confiance</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Estimer une proportion à 12 points près, au niveau de 95 %</div>
-  <button type="button" class="ligne" data-faux="12 points s'écrivent $e=0{,}12$. On trouve $n\geq\left(\frac{1{,}96}{2\times0{,}12}\right)^2\approx66{,}7$, donc 67 réponses. Un résultat plus petit que 1 doit alerter.">$n\geq\left(\frac{1{,}96}{2\times12}\right)^2\approx0{,}007$</button>
-  <button type="button" class="ligne" data-r="Juste : c'est le cas le plus défavorable.">On ne connaît pas $p$, donc on prend $p(1-p)=\frac14$</button>
-  <button type="button" class="ligne" data-r="Juste : une réponse pour cinq contacts.">Si une personne sur cinq répond, on contacte 5 fois plus de personnes que de réponses voulues</button>
+  <div class="titre">Copie C · On estime une proportion. On veut une marge de 12 points, au niveau de confiance de 95 %</div>
+  <button type="button" class="ligne" data-faux="Pour 12 points, il faut écrire $e=0{,}12$. On trouve $n\geq\left(\frac{1{,}96}{2\times0{,}12}\right)^2\approx66{,}7$, donc 67 réponses. Un nombre de réponses plus petit que 1 est impossible.">$n\geq\left(\frac{1{,}96}{2\times12}\right)^2\approx0{,}007$</button>
+  <button type="button" class="ligne" data-r="Juste : c'est la plus grande valeur possible de $p(1-p)$.">On ne connaît pas $p$, donc on prend $p(1-p)=\frac14$</button>
+  <button type="button" class="ligne" data-r="Juste : quand on contacte cinq personnes, on a une seule réponse.">Si une personne sur cinq répond, il faut contacter 5 fois plus de personnes</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -588,7 +588,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="10">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Proportion ou moyenne ? Première enquête ou enquête à améliorer ? Lisez bien ce que l'on demande à la fin : des réponses, des contacts ou des euros.</p>
+<p>Regardez d'abord si on estime une proportion ou une moyenne. Lisez aussi la question jusqu'au bout. On peut demander un nombre de réponses, un nombre de personnes à contacter ou un prix.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -597,18 +597,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Pour une proportion : $n\geq\left(\frac{1{,}96}{2e}\right)^2$, avec $e$ en nombre décimal.</li>
-<li>Pour une moyenne : $n\geq\left(\frac{1{,}96\,\sigma}e\right)^2$, avec $\sigma$ tiré d'une enquête précédente.</li>
+<li>Pour une proportion, il faut $n\geq\left(\frac{1{,}96}{2e}\right)^2$, avec $e$ en nombre décimal.</li>
+<li>Pour une moyenne, il faut $n\geq\left(\frac{1{,}96\,\sigma}e\right)^2$. On prend l'écart-type $\sigma$ d'une ancienne enquête.</li>
 <li>On arrondit toujours à l'entier supérieur.</li>
-<li>Diviser la marge d'erreur par 2 multiplie le nombre de réponses, et le coût, par 4.</li>
-<li>Le calcul donne un nombre de réponses. On le divise par le taux de réponse pour obtenir les contacts.</li>
-<li>Un grand échantillon ne corrige pas un biais.</li>
+<li>Pour diviser la marge d'erreur par 2, il faut 4 fois plus de réponses. L'enquête coûte donc 4 fois plus cher.</li>
+<li>Le calcul donne un nombre de réponses. Pour trouver le nombre de personnes à contacter, on divise par le taux de réponse.</li>
+<li>S'il y a un biais, un grand échantillon ne le corrige pas.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 5</b>Exercice 10.</div>
   <div class="carte"><b>Dans le cours</b>Partie VI.4.</div>
-  <div class="carte"><b>Notion suivante</b>Feuille 6 : les tests d'hypothèses et le khi-deux. Un taux d'impayés plus élevé, est-ce un vrai changement ou le hasard ?</div>
+  <div class="carte"><b>Notion suivante</b>Feuille 6 : les tests d'hypothèses et le khi-deux. Il y a plus de factures impayées qu'avant : est-ce un vrai changement ou le hasard ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -743,7 +743,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -812,7 +812,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -897,7 +897,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1050,7 +1050,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1095,12 +1095,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1469,9 +1469,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1602,10 +1602,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2042,8 +2042,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2336,55 +2336,55 @@ curseursS(["r-e", "r-c"], (E, c) => {
   R.courbe(f, {couleur: "var(--texte)", epaisseur: 2.6, a: 1.9, b: 10.5});
   const lire = (x, y, k) => { R.lecture(x, y, `var(--${k})`); R.point(x, y, {couleur: `var(--${k})`}); R.texte(x, y, fr(y), {couleur: `var(--${k})`, dx: 9, dy: -8}).setAttribute("style", HALO); };
   if (m <= 2700) lire(E / 2, m, "op"); lire(E, n, "inc");
-  $("#m-n").innerHTML = avecTypo(`Marge de ${fr(E)} points : $\\left(\\frac{1{,}96}{2\\times${p4(E / 100)}}\\right)^2${eg2(f(E))}$, donc <span class="inc">${n} réponses</span>, pour ${n * c} €. Marge de ${fr(E / 2)} ${plur(E / 2 >= 2 ? 2 : 1, "point")} : <span class="op">${m} réponses</span>, pour ${m * c} €. ${m === 4 * n ? "C'est" : "C'est environ"} quatre fois plus${m > 2700 ? " : le point bleu sort du dessin" : ""}.`);
+  $("#m-n").innerHTML = avecTypo(`Pour une marge de ${fr(E)} points : $\\left(\\frac{1{,}96}{2\\times${p4(E / 100)}}\\right)^2${eg2(f(E))}$, donc il faut <span class="inc">${n} réponses</span>. Cela coûte ${n * c} €. Pour une marge de ${fr(E / 2)} ${plur(E / 2 >= 2 ? 2 : 1, "point")}, il faut <span class="op">${m} réponses</span>. Cela coûte ${m * c} €. ${m === 4 * n ? "C'est" : "C'est environ"} quatre fois plus.${m > 2700 ? " Le point bleu est trop haut : on ne le voit pas sur le dessin." : ""}`);
 }, {"r-e": v => fr(v, 1)});
 
 /* ================= Générateur ================= */
-const CTXP = [["Un cinéma", "d'abonnés satisfaits des horaires"], ["Une banque en ligne", "de clients prêts à payer une option"], ["Un festival", "de spectateurs venus en train"], ["Une enseigne de bricolage", "de clients qui lisent les promotions"], ["Un syndicat", "de salariés favorables au télétravail"]];
+const CTXP = [["Un cinéma", "d'abonnés contents des horaires"], ["Une banque en ligne", "de clients qui veulent bien payer une option"], ["Un festival", "de spectateurs venus en train"], ["Un magasin de bricolage", "de clients qui lisent les promotions"], ["Un syndicat", "de salariés qui sont pour le télétravail"]];
 // [qui, moyenne à estimer, unité, écarts-types, marges, individus]
 const CTXM = [["Une agence d'intérim", "la durée moyenne d'une mission", "jours", [6, 9, 12], [1, 2], "missions"], ["Un supermarché", "le montant moyen d'un ticket", "euros", [18, 24, 30], [2, 3, 4], "tickets"], ["Un atelier", "la durée moyenne d'une réparation", "minutes", [12, 16, 20], [2, 3, 4], "réparations"], ["Un hôtel", "la dépense moyenne d'un client au bar", "euros", [8, 10, 12], [1, 2], "clients"]];
 const uE = (v, u) => v < 2 ? u.replace(/s$/, "") : u; // 1,5 euro, 2 euros
 const tirP = () => { const E = choisir([3, 4.5, 5.5, 6, 6.5, 7.5, 8, 9, 12]), e = E / 100, v = brutP(e); return {c: choisir(CTXP), E, e, v, n: sup(v)}; };
 function tirM() { for (;;) { const c = choisir(CTXM), s = choisir(c[3]), e = choisir(c[4]), v = brutM(s, e); if (Math.abs(v - Math.round(v)) > .01) return {c, s, e, v, n: sup(v)}; } }
 const fP = e => `\\left(\\frac{1{,}96}{2\\times${p4(e)}}\\right)^2`, fM = (s, e) => `\\left(\\frac{1{,}96\\times${s}}{${p4(e)}}\\right)^2`;
-const pasArrondi = (v, n, quoi) => pas(`combien ${quoi} faut-il ?`, [`$${n}$`, "Oui : l'entier supérieur."], "La marge d'erreur ne doit pas dépasser la valeur voulue.", [[`$${n - 1}$`, "Avec ce nombre, la marge d'erreur peut encore dépasser la valeur voulue."], [`$${n2(v)}$`, "Il faut un nombre entier."]], `n=${n}`, "\\text{Arrondi au-dessus}");
+const pasArrondi = (v, n, quoi) => pas(`combien ${quoi} faut-il ?`, [`$${n}$`, "Oui : on arrondit à l'entier supérieur."], "La marge d'erreur ne doit pas dépasser la valeur voulue. Il faut donc arrondir à l'entier supérieur.", [[`$${n - 1}$`, "Avec ce nombre, la marge d'erreur peut encore dépasser la valeur voulue."], [`$${n2(v)}$`, "Il faut un nombre entier."]], `n=${n}`, "\\text{Arrondi au-dessus}");
 function tirerT() {
   const type = alea(0, 3);
   if (type <= 1) {
     const {c, E, e, v, n} = tirP(), cout = type === 0, x = cout ? alea(2, 9) : choisir([20, 25, 40, 50, 60]), val = cout ? n * x : sup(100 * n / x), ess = nParEssais(.5, e);
-    return {consigne: `${c[0]} veut estimer la proportion ${c[1]}, à ${fr(E)} points près, au niveau de confiance de 95 %. ${cout ? `Chaque réponse coûte ${x} €. Quel est le coût minimal de l'enquête ?` : `D'habitude, ${x} % des personnes contactées répondent. Combien de personnes faut-il contacter ?`}`, empile: true, depart: `e=${fr(E)}\\text{ points}`.replace(",", "{,}"), brut: {val, calc: cout ? ess * x : (() => { let k = ess; while (k * x < 100 * ess) k++; return k; })()},
-      etapes: [pas("quelle valeur de $e$ mettre dans la formule ?", [`$e=${p4(e)}$`, "Oui : les points s'écrivent en nombre décimal."], "Un point de pourcentage, c'est $0{,}01$.", [[`$e=${p4(E)}$`, "Il faut diviser les points par 100."], ["$e=0{,}05$", "5 %, c'est le complément du niveau de confiance. La marge voulue est autre chose."]], `e=${p4(e)}`, "\\text{Marge voulue}"),
-        pas("quel calcul faut-il faire ?", [`$${fP(e)}${eg2(v)}$`, "Oui."], "C'est une proportion : la formule contient $2e$ au dénominateur, et un carré.", [[`$\\left(\\frac{1{,}96}{${p4(e)}}\\right)^2${eg2(4 * v)}$`, "Il manque le 2 au dénominateur."], [`$\\frac{1{,}96}{2\\times${p4(e)}}${eg2(Math.sqrt(v))}$`, "Il manque le carré."]], `n\\geq${n2(v)}`, "\\text{Formule}"),
+    return {consigne: `${c[0]} veut estimer la proportion ${c[1]}. La marge d'erreur doit être de ${fr(E)} points maximum, au niveau de confiance de 95 %. ${cout ? `Chaque réponse coûte ${x} €. Combien coûte l'enquête, au minimum ?` : `D'habitude, ${x} % des personnes contactées répondent. Combien de personnes faut-il contacter ?`}`, empile: true, depart: `e=${fr(E)}\\text{ points}`.replace(",", "{,}"), brut: {val, calc: cout ? ess * x : (() => { let k = ess; while (k * x < 100 * ess) k++; return k; })()},
+      etapes: [pas("quelle valeur de $e$ faut-il mettre dans la formule ?", [`$e=${p4(e)}$`, "Oui : on écrit la marge en nombre décimal."], "Un point de pourcentage, c'est $0{,}01$.", [[`$e=${p4(E)}$`, "Il faut diviser les points par 100."], ["$e=0{,}05$", "5 %, c'est 100 % moins le niveau de confiance. Ce n'est pas la marge voulue."]], `e=${p4(e)}`, "\\text{Marge voulue}"),
+        pas("quel calcul faut-il faire ?", [`$${fP(e)}${eg2(v)}$`, "Oui."], "On estime une proportion. Dans la formule, il y a $2e$ au dénominateur, et un carré.", [[`$\\left(\\frac{1{,}96}{${p4(e)}}\\right)^2${eg2(4 * v)}$`, "Vous avez oublié le 2 au dénominateur."], [`$\\frac{1{,}96}{2\\times${p4(e)}}${eg2(Math.sqrt(v))}$`, "Vous avez oublié le carré."]], `n\\geq${n2(v)}`, "\\text{Formule}"),
         pasArrondi(v, n, "de réponses")],
-      question: cout ? "Quel est le coût minimal, en euros ?" : "Combien de personnes faut-il contacter ? (entier supérieur)", reponse: val, retourFaux: w => cout ? "Multipliez le nombre de réponses par le prix d'une réponse." : w < n ? "Il faut contacter plus de personnes que l'on n'attend de réponses." : "Divisez le nombre de réponses par le taux de réponse, puis arrondissez au-dessus.", aideFinale: cout ? `Calculez $${n}\\times${x}$.` : `Calculez $\\frac{${n}}{${p4(x / 100)}}$, puis arrondissez au-dessus.`,
-      verif: cout ? `$${n}\\times${x}=${val}$ €.` : `$\\frac{${n}}{${p4(x / 100)}}${eg1(100 * n / x)}$. Mais si les absents ont un autre avis, un biais reste possible.`};
+      question: cout ? "Combien coûte l'enquête au minimum, en euros ?" : "Combien de personnes faut-il contacter ? (entier supérieur)", reponse: val, retourFaux: w => cout ? "Multipliez le nombre de réponses par le prix d'une réponse." : w < n ? "Tout le monde ne répond pas. Il faut donc contacter plus de personnes." : "Divisez le nombre de réponses par le taux de réponse, puis arrondissez à l'entier supérieur.", aideFinale: cout ? `Calculez $${n}\\times${x}$.` : `Calculez $\\frac{${n}}{${p4(x / 100)}}$, puis arrondissez à l'entier supérieur.`,
+      verif: cout ? `$${n}\\times${x}=${val}$ €.` : `$\\frac{${n}}{${p4(x / 100)}}${eg1(100 * n / x)}$. Attention : si les personnes qui ne répondent pas ont un avis différent, il y a un biais.`};
   }
   if (type === 2) {
     const {c, s, e, v, n} = tirM();
-    return {consigne: `${c[0]} veut estimer ${c[1]}, à ${fr(e)} ${uE(e, c[2])} près, au niveau de confiance de 95 %. Une étude précédente donne un écart-type d'environ ${s} ${c[2]}. Combien de ${c[5]} faut-il observer ?`, empile: true, depart: `e=${p4(e)}\\qquad\\sigma\\approx${s}`, brut: {val: n, calc: nParEssais(s, e)},
-      etapes: [pas("quelle formule utiliser ?", ["$n\\geq\\left(\\frac{1{,}96\\,\\sigma}e\\right)^2$", "Oui : on estime une moyenne."], "Cherche-t-on une proportion ou une moyenne ?", [["$n\\geq\\left(\\frac{1{,}96}{2e}\\right)^2$", "C'est la formule pour une proportion. Ici, on estime une moyenne."], ["$n\\geq\\left(\\frac{1{,}96\\,e}\\sigma\\right)^2$", "La marge voulue est au dénominateur : plus elle est petite, plus $n$ est grand."]], "n\\geq\\left(\\dfrac{1{,}96\\,\\sigma}e\\right)^2", "\\text{Moyenne}"),
-        pas("que donne le calcul ?", [`$${fM(s, e)}${eg2(v)}$`, "Oui."], "N'oubliez pas le carré, à la fin.", [[`$\\frac{1{,}96\\times${s}}{${p4(e)}}${eg2(Math.sqrt(v))}$`, "Il manque le carré."], [`$\\frac{1{,}96\\times${s}^2}{${p4(e)}}${eg2(1.96 * s * s / e)}$`, "Le carré porte sur toute la fraction."]].filter(f => !f[0].includes("NaN")), `n\\geq${n2(v)}`, "\\text{Calcul}")],
-      question: `Combien de ${c[5]} faut-il observer au minimum ?`, inconnue: "n", reponse: n, retourFaux: w => egaux(w, n - 1) ? "Arrondissez au-dessus : sinon, la marge d'erreur peut dépasser la valeur voulue." : "Prenez le résultat du calcul et arrondissez-le à l'entier supérieur.", aideFinale: `Le calcul donne environ ${fr(rond(v, 2))}.`, verif: `${n} ${c[5]} suffisent, si l'écart-type est bien d'environ ${s} ${c[2]}.`};
+    return {consigne: `${c[0]} veut estimer ${c[1]}. La marge d'erreur doit être de ${fr(e)} ${uE(e, c[2])} maximum, au niveau de confiance de 95 %. Dans une ancienne étude, l'écart-type était d'environ ${s} ${c[2]}. Combien de ${c[5]} faut-il étudier ?`, empile: true, depart: `e=${p4(e)}\\qquad\\sigma\\approx${s}`, brut: {val: n, calc: nParEssais(s, e)},
+      etapes: [pas("quelle formule faut-il utiliser ?", ["$n\\geq\\left(\\frac{1{,}96\\,\\sigma}e\\right)^2$", "Oui : on estime une moyenne."], "Est-ce qu'on estime une proportion ou une moyenne ?", [["$n\\geq\\left(\\frac{1{,}96}{2e}\\right)^2$", "C'est la formule pour une proportion. Ici, on estime une moyenne."], ["$n\\geq\\left(\\frac{1{,}96\\,e}\\sigma\\right)^2$", "La marge voulue $e$ doit être au dénominateur : plus $e$ est petit, plus $n$ est grand."]], "n\\geq\\left(\\dfrac{1{,}96\\,\\sigma}e\\right)^2", "\\text{Moyenne}"),
+        pas("quel est le bon calcul ?", [`$${fM(s, e)}${eg2(v)}$`, "Oui."], "N'oubliez pas le carré, à la fin.", [[`$\\frac{1{,}96\\times${s}}{${p4(e)}}${eg2(Math.sqrt(v))}$`, "Vous avez oublié le carré."], [`$\\frac{1{,}96\\times${s}^2}{${p4(e)}}${eg2(1.96 * s * s / e)}$`, "Il faut mettre toute la fraction au carré, pas seulement l'écart-type."]].filter(f => !f[0].includes("NaN")), `n\\geq${n2(v)}`, "\\text{Calcul}")],
+      question: `Combien de ${c[5]} faut-il étudier au minimum ?`, inconnue: "n", reponse: n, retourFaux: w => egaux(w, n - 1) ? "Il faut arrondir à l'entier supérieur. Sinon, la marge d'erreur peut dépasser la valeur voulue." : "Prenez le résultat du calcul et arrondissez-le à l'entier supérieur.", aideFinale: `Le calcul donne environ ${fr(rond(v, 2))}.`, verif: `${n} ${c[5]} suffisent, si l'écart-type est bien d'environ ${s} ${c[2]}.`};
   }
   let k, n0, m; do { k = alea(2, 5); n0 = 20 * alea(4, 15); m = alea(2, 6) / 2; } while (k * m > 98 / Math.sqrt(n0) || k * m < 58.8 / Math.sqrt(n0)); // marge possible avec n0 réponses (au plus 98/√n0 points)
   const px = alea(2, 6), C0 = n0 * px, val = C0 * k * k;
-  return {consigne: `Une enquête de ${n0} réponses a coûté ${C0} €. La marge d'erreur est de ${fr(k * m)} points. On veut ${fr(m)} ${plur(m >= 2 ? 2 : 1, "point")}, au même niveau de confiance et au même prix par réponse. Combien coûterait la nouvelle enquête ?`, empile: true, depart: `${n0}\\text{ réponses}\\qquad ${C0}\\text{ €}`, brut: {val, calc: (Math.sqrt(n0) * (k * m) / m) ** 2 * px},
-    etapes: [pas("par combien divise-t-on la marge d'erreur ?", [`par ${k}`, "Oui."], `Comparez ${fr(k * m)} et ${fr(m)}.`, [[`par ${k + 1}`, "Calculez l'ancienne marge divisée par la nouvelle."], [`par ${k * k}`, "Calculez l'ancienne marge divisée par la nouvelle, sans carré."]], `\\dfrac{${p4(k * m)}}{${p4(m)}}=${k}`, "\\text{Rapport des marges}"),
-      pas("par combien multiplie-t-on le nombre de réponses ?", [`par $${k}^2=${k * k}$`, "Oui : la marge contient $\\sqrt n$."], "La marge contient $\\frac1{\\sqrt n}$.", [[`par ${k}`, "La marge contient $\\sqrt n$, pas $n$ : il faut le carré."], [`par $\\sqrt{${k}}${eg2(Math.sqrt(k))}$`, "C'est l'inverse : il faut le carré, pas la racine."]], `n=${n0}\\times${k * k}=${n0 * k * k}`, "\\text{Nouvelle taille}")],
-    question: "Quel serait le coût, en euros ?", reponse: val, retourFaux: w => egaux(w, C0 * k) ? `Le nombre de réponses est multiplié par ${k * k}, pas par ${k}.` : "Le coût est multiplié par le même nombre que les réponses.", aideFinale: `Calculez $${C0}\\times${k * k}$.`, verif: `Une marge ${k} fois plus petite coûte ${k * k} fois plus cher.`};
+  return {consigne: `Une entreprise a fait une enquête. Elle a payé ${C0} € pour ${n0} réponses, et la marge d'erreur est de ${fr(k * m)} points. Elle veut une nouvelle enquête avec une marge de ${fr(m)} ${plur(m >= 2 ? 2 : 1, "point")}. Le niveau de confiance et le prix d'une réponse ne changent pas. Combien coûte la nouvelle enquête ?`, empile: true, depart: `${n0}\\text{ réponses}\\qquad ${C0}\\text{ €}`, brut: {val, calc: (Math.sqrt(n0) * (k * m) / m) ** 2 * px},
+    etapes: [pas("par combien faut-il diviser la marge d'erreur ?", [`par ${k}`, "Oui."], `La marge passe de ${fr(k * m)} à ${fr(m)}. Divisez l'ancienne marge par la nouvelle.`, [[`par ${k + 1}`, "Calculez l'ancienne marge divisée par la nouvelle."], [`par ${k * k}`, "Calculez l'ancienne marge divisée par la nouvelle. Il n'y a pas de carré ici."]], `\\dfrac{${p4(k * m)}}{${p4(m)}}=${k}`, "\\text{Rapport des marges}"),
+      pas("par combien faut-il multiplier le nombre de réponses ?", [`par $${k}^2=${k * k}$`, "Oui : il faut le carré, car il y a $\\sqrt n$ dans la formule de la marge."], "Dans la formule de la marge, on divise par $\\sqrt n$.", [[`par ${k}`, "Dans la formule de la marge, il y a $\\sqrt n$, pas $n$. Il faut donc le carré."], [`par $\\sqrt{${k}}${eg2(Math.sqrt(k))}$`, "C'est le contraire : il faut le carré, pas la racine carrée."]], `n=${n0}\\times${k * k}=${n0 * k * k}`, "\\text{Nouvelle taille}")],
+    question: "Combien coûte la nouvelle enquête, en euros ?", reponse: val, retourFaux: w => egaux(w, C0 * k) ? `Le nombre de réponses est multiplié par ${k * k}, pas par ${k}.` : "Le coût est multiplié par le même nombre que les réponses.", aideFinale: `Calculez $${C0}\\times${k * k}$.`, verif: `Pour une marge ${k} fois plus petite, l'enquête coûte ${k * k} fois plus cher.`};
 }
 guide(tirerT, "l'exercice 10 de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {c, E, e, v, n} = tirP(); return qNum({enonce: `On veut estimer la proportion ${c[1]}, à ${fr(E)} points près et à 95 %. Combien de réponses faut-il au minimum ?`, juste: n, calcul: nParEssais(.5, e), d: 0, faux: [[n - 1, "On arrondit toujours au-dessus : avec ce nombre, la marge peut dépasser la valeur voulue."], [sup(4 * v), "Il manque le 2 au dénominateur."], [sup(Math.sqrt(v)), "Il manque le carré."]], corr: `<p>$${fP(e)}${eg2(v)}$, donc ${n} réponses.</p>`}); },
-  () => { const {c, s, e, v, n} = tirM(); return qNum({enonce: `On veut estimer ${c[1]} à ${fr(e)} ${uE(e, c[2])} près, à 95 %. L'écart-type est d'environ ${s} ${c[2]}. Combien de ${c[5]} faut-il observer au minimum ?`, juste: n, calcul: nParEssais(s, e), d: 0, faux: [[n - 1, "On arrondit toujours au-dessus : avec ce nombre, la marge peut dépasser la valeur voulue."], [sup(Math.sqrt(v)), "Il manque le carré."], [sup(v / 4), "Le 2 au dénominateur sert pour une proportion. Ici, on estime une moyenne."]], corr: `<p>$${fM(s, e)}${eg2(v)}$, donc ${n} ${c[5]}.</p>`}); },
-  () => { const k = alea(2, 5), n = 20 * alea(5, 20); return qNum({enonce: `Une enquête compte ${n} réponses. Combien en faut-il pour diviser la marge d'erreur par ${k}, au même niveau de confiance ?`, juste: n * k * k, calcul: (Math.sqrt(n) * k) ** 2, d: 0, faux: [[n * k, "La marge contient $\\sqrt n$, pas $n$."], [n + k * k, "On multiplie le nombre de réponses, on n'ajoute pas."], [n * k ** 3, "Le carré suffit."]], corr: `<p>$${n}\\times${k}^2=${n * k * k}$.</p>`}); },
-  () => { const t = choisir([20, 25, 40, 50, 80]), n = 20 * alea(8, 40), v = 100 * n / t; return qNum({enonce: `Un calcul de précision demande ${n} réponses. On sait que ${t} % des personnes contactées répondent. Combien de personnes faut-il contacter ?`, juste: v, calcul: n / (t / 100), d: 0, faux: [[n * t / 100, "On contacterait moins de personnes que l'on ne veut de réponses."], [n * (1 + t / 100), "On n'ajoute pas un pourcentage : on divise par le taux de réponse."], [n, "Tout le monde ne répond pas."]], corr: `<p>$\\frac{${n}}{${p4(t / 100)}}=${p4(v)}$.</p>`}); },
-  () => { const {c} = tirP(); return qTexte(`On prépare une enquête sur la proportion ${c[1]}. Pourquoi la formule remplace-t-elle $p(1-p)$ par $\\frac14$ ?`, "parce que c'est la plus grande valeur possible de ce produit", [["parce que la moitié des personnes contactées ne répond pas", "Le taux de réponse n'intervient pas dans cette formule."], ["parce que c'est la valeur que l'on observe le plus souvent", "On ne suppose rien sur le résultat : on se place dans le cas le plus défavorable."], ["parce que cela donne le plus petit nombre de réponses", "C'est le contraire : on prévoit assez de réponses, quelle que soit la valeur de $p$."]], "<p>$p(1-p)$ est maximal pour $p=0{,}5$. Dans tous les autres cas, la marge d'erreur sera plus petite que prévu.</p>"); },
-  () => { const k = choisir([2, 3, 4, 9]), r = Math.sqrt(k), ex = Number.isInteger(r), M = choisir([4, 6, 8]), d = ex ? `par ${r}` : `par environ ${fr(rond(r, 1))}`; return qTexte(`Un directeur multiplie par ${k} le budget d'une enquête, donc le nombre de réponses. Que devient la marge d'erreur ?`, `elle est divisée ${d}`, [[`elle est divisée par ${k * k}`, "C'est l'inverse : pour diviser la marge par un nombre, il faut multiplier les réponses par son carré."], [`elle est divisée ${ex ? `par ${k}` : `par ${k} exactement`}`, "La marge contient $\\sqrt n$, pas $n$."], [`elle est multipliée ${d}`, "Plus de réponses donnent une marge plus petite."]], `<p>$\\sqrt{${k}}${eg1(r)}$ : par exemple, une marge de ${M} points devient ${ex && exactA(M / r, 1) ? "" : "environ "}${fr(rond(M / r, 1))} ${plur(M / r >= 2 ? 2 : 1, "point")}.</p>`); },
-  () => { const a = choisir([20000, 50000, 80000]), k = choisir([2, 5, 10]); return qTexte(`Deux villes veulent la même précision. L'une compte ${a} habitants, l'autre ${a * k}. Combien de réponses faut-il dans la plus grande ?`, "à peu près autant que dans la plus petite", [[`${k} fois plus que dans la plus petite`, "La formule ne contient pas la taille de la population. Seul le nombre de réponses compte."], [k === 2 ? "4 fois plus que dans la plus petite" : `environ ${fr(rond(Math.sqrt(k), 1))} fois plus que dans la plus petite`, "Le carré et la racine relient $n$ et la marge. La taille de la population n'intervient pas."], [`${k} fois moins que dans la plus petite`, "Rien ne justifie d'interroger moins de monde : la précision voulue est la même."]], "<p>Le nombre de réponses dépend de la marge voulue et du niveau de confiance, pas du nombre d'habitants, si l'échantillon est une petite part de la population.</p>"); },
-  () => { const n = choisir([400, 600, 1100]), t = choisir([8, 10, 12]); return qTexte(`Une entreprise obtient ${n} réponses, comme prévu par son calcul. Mais seulement ${t} % des clients contactés ont répondu. Que faut-il craindre ?`, "un biais, que la marge d'erreur ne mesure pas", [["une marge d'erreur beaucoup trop grande", `La marge dépend du nombre de réponses, et les ${n} réponses prévues sont là.`], [`un niveau de confiance qui tombe à ${t} %`, "Le taux de réponse n'est pas le niveau de confiance."], ["rien, car le nombre de réponses est suffisant", "Ceux qui répondent n'ont peut-être pas le même avis que les autres."]], "<p>Les clients qui répondent peuvent être plus mécontents, ou plus satisfaits, que les autres.</p>"); },
+  () => { const {c, E, e, v, n} = tirP(); return qNum({enonce: `On veut estimer la proportion ${c[1]}. La marge d'erreur doit être de ${fr(E)} points maximum, au niveau de confiance de 95 %. Combien de réponses faut-il au minimum ?`, juste: n, calcul: nParEssais(.5, e), d: 0, faux: [[n - 1, "Il faut arrondir à l'entier supérieur. Avec ce nombre, la marge peut dépasser la valeur voulue."], [sup(4 * v), "Vous avez oublié le 2 au dénominateur."], [sup(Math.sqrt(v)), "Vous avez oublié le carré."]], corr: `<p>$${fP(e)}${eg2(v)}$, donc ${n} réponses.</p>`}); },
+  () => { const {c, s, e, v, n} = tirM(); return qNum({enonce: `On veut estimer ${c[1]}. La marge d'erreur doit être de ${fr(e)} ${uE(e, c[2])} maximum, au niveau de confiance de 95 %. L'écart-type est d'environ ${s} ${c[2]}. Combien de ${c[5]} faut-il étudier au minimum ?`, juste: n, calcul: nParEssais(s, e), d: 0, faux: [[n - 1, "Il faut arrondir à l'entier supérieur. Avec ce nombre, la marge peut dépasser la valeur voulue."], [sup(Math.sqrt(v)), "Vous avez oublié le carré."], [sup(v / 4), "Le 2 au dénominateur est dans la formule d'une proportion. Ici, on estime une moyenne."]], corr: `<p>$${fM(s, e)}${eg2(v)}$, donc ${n} ${c[5]}.</p>`}); },
+  () => { const k = alea(2, 5), n = 20 * alea(5, 20); return qNum({enonce: `Dans une enquête, il y a ${n} réponses. On veut diviser la marge d'erreur par ${k}, avec le même niveau de confiance. Combien de réponses faut-il ?`, juste: n * k * k, calcul: (Math.sqrt(n) * k) ** 2, d: 0, faux: [[n * k, "Dans la formule de la marge, il y a $\\sqrt n$, pas $n$. Il faut donc le carré."], [n + k * k, "Il faut multiplier le nombre de réponses, pas ajouter."], [n * k ** 3, `C'est trop : il faut multiplier par $${k}^2$ seulement.`]], corr: `<p>$${n}\\times${k}^2=${n * k * k}$.</p>`}); },
+  () => { const t = choisir([20, 25, 40, 50, 80]), n = 20 * alea(8, 40), v = 100 * n / t; return qNum({enonce: `Pour une enquête, il faut ${n} réponses. On sait que ${t} % des personnes contactées répondent. Combien de personnes faut-il contacter ?`, juste: v, calcul: n / (t / 100), d: 0, faux: [[n * t / 100, `C'est impossible : il faut contacter plus de ${n} personnes pour avoir ${n} réponses.`], [n * (1 + t / 100), "Il ne faut pas ajouter un pourcentage. Il faut diviser par le taux de réponse."], [n, "Tout le monde ne répond pas : il faut contacter plus de personnes."]], corr: `<p>$\\frac{${n}}{${p4(t / 100)}}=${p4(v)}$.</p>`}); },
+  () => { const {c} = tirP(); return qTexte(`On prépare une enquête sur la proportion ${c[1]}. Dans la formule, pourquoi utilise-t-on $\\frac14$ à la place de $p(1-p)$ ?`, "parce que c'est la plus grande valeur possible de ce produit", [["parce que la moitié des personnes contactées ne répond pas", "On n'utilise pas le taux de réponse dans cette formule."], ["parce que c'est la valeur que l'on trouve le plus souvent", "Avant l'enquête, on ne connaît pas le résultat. On prend donc la plus grande valeur possible."], ["parce que cela donne le plus petit nombre de réponses", "C'est le contraire : cela donne le plus grand nombre de réponses. On est donc sûr d'en avoir assez."]], "<p>La plus grande valeur de $p(1-p)$ est $\\frac14$, pour $p=0{,}5$. Si $p$ est différent, la marge d'erreur est plus petite que prévu.</p>"); },
+  () => { const k = choisir([2, 3, 4, 9]), r = Math.sqrt(k), ex = Number.isInteger(r), M = choisir([4, 6, 8]), d = ex ? `par ${r}` : `par environ ${fr(rond(r, 1))}`; return qTexte(`Un directeur multiplie par ${k} le budget d'une enquête. Il a donc ${k} fois plus de réponses. Comment change la marge d'erreur ?`, `elle est divisée ${d}`, [[`elle est divisée par ${k * k}`, "Il ne faut pas le carré ici : quand on multiplie $n$ par un nombre, la marge est divisée par la racine carrée de ce nombre."], [`elle est divisée ${ex ? `par ${k}` : `par ${k} exactement`}`, "Dans la formule de la marge, il y a $\\sqrt n$, pas $n$."], [`elle est multipliée ${d}`, "Quand il y a plus de réponses, la marge est plus petite."]], `<p>On divise la marge par $\\sqrt{${k}}${eg1(r)}$. Par exemple, une marge de ${M} points devient ${ex && exactA(M / r, 1) ? "" : "environ "}${fr(rond(M / r, 1))} ${plur(M / r >= 2 ? 2 : 1, "point")}.</p>`); },
+  () => { const a = choisir([20000, 50000, 80000]), k = choisir([2, 5, 10]); return qTexte(`Deux villes font la même enquête et veulent la même marge d'erreur. La première ville a ${a} habitants. La deuxième ville a ${a * k} habitants. Combien de réponses faut-il dans la plus grande ville ?`, "à peu près autant que dans la plus petite", [[`${k} fois plus que dans la plus petite`, "Dans la formule, il n'y a pas la taille de la population."], [k === 2 ? "4 fois plus que dans la plus petite" : `environ ${fr(rond(Math.sqrt(k), 1))} fois plus que dans la plus petite`, "On utilise la racine et le carré entre $n$ et la marge d'erreur, pas avec la taille de la population."], [`${k} fois moins que dans la plus petite`, "Les deux villes veulent la même marge d'erreur. Il n'y a donc pas de raison d'interroger moins de personnes."]], "<p>Le nombre de réponses dépend de la marge voulue et du niveau de confiance, pas du nombre d'habitants. C'est vrai quand on interroge seulement une petite partie de la population.</p>"); },
+  () => { const n = choisir([400, 600, 1100]), t = choisir([8, 10, 12]); return qTexte(`Une entreprise a besoin de ${n} réponses, et elle a bien reçu ${n} réponses. Mais seulement ${t} % des clients contactés ont répondu. Quel est le risque ?`, "un biais, et la marge d'erreur ne mesure pas ce biais", [["une marge d'erreur beaucoup trop grande", `La marge dépend du nombre de réponses, et l'entreprise a bien ses ${n} réponses.`], [`un niveau de confiance de ${t} % seulement`, "Le taux de réponse n'est pas le niveau de confiance."], ["aucun risque, car il y a assez de réponses", "Ceux qui répondent n'ont peut-être pas le même avis que les autres."]], "<p>Les clients qui répondent peuvent être plus mécontents, ou plus satisfaits, que les autres.</p>"); },
 ]);
 
 demarrerD({nombres: () => [["6 points", sup(brutP(.06)), 267], ["3 points", sup(brutP(.03)), 1068], ["6 points par essais", nParEssais(.5, .06), 267], ["budget 6 points", 267 * 5, 1335], ["budget 3 points", 1068 * 5, 5340], ["budget double", 1335 * 2, 2670], ["marge à budget double", 98 / Math.sqrt(534), 4.2, 1], ["8 points", brutP(.08), 150.0625], ["8 points par essais", nParEssais(.5, .08), 151], ["coût", 151 * 6, 906], ["contacts", sup(151 / .3), 504],

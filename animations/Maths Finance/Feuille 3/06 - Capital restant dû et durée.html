@@ -399,19 +399,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 6 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Capital restant dû et durée d'un emprunt</h1>
-  <p class="chapeau">Combien reste-t-il à rembourser en cours de route&nbsp;? Et avec un paiement choisi d'avance, combien d'échéances faut-il&nbsp;? Deux questions, une même idée&nbsp;: la dette est la valeur des paiements <strong>qui restent</strong>.</p>
+  <p class="chapeau">On a déjà fait quelques paiements. Combien doit-on encore&nbsp;? C'est le capital restant dû. Autre question&nbsp;: si on choisit le montant à payer chaque année, combien de paiements faut-il faire&nbsp;? Pour répondre, on utilise la même idée&nbsp;: la dette est la valeur des paiements <strong>qui restent</strong> à faire.</p>
 </div>
 
 <!-- =============== 1. LA SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="14">
 <div class="num">1 · La situation</div>
 <h2>Rembourser avant la fin</h2>
-<p>Un emprunt de 25&nbsp;000&nbsp;€ sur 5 ans à 3&nbsp;% se rembourse par annuités d'environ 5&nbsp;458,86&nbsp;€. Juste après le 2ᵉ paiement, l'entreprise veut tout solder.</p><div class="qcm">
-  <p class="question">Combien doit-elle verser ce jour-là&nbsp;?</p>
+<p>Une entreprise emprunte 25&nbsp;000&nbsp;€ sur 5 ans, à 3&nbsp;% par an. Chaque année, elle paie environ 5&nbsp;458,86&nbsp;€ (annuités constantes). Juste après le 2ᵉ paiement, elle veut rembourser tout ce qu'elle doit encore.</p><div class="qcm">
+  <p class="question">Combien doit-elle payer ce jour-là&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="$\dfrac{3}{5}$ du capital : ce serait vrai avec des amortissements constants. Avec des annuités constantes, on rembourse moins de capital au début."><span>15&nbsp;000&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="$3\times5\,458{,}86$ : ces trois paiements contiennent des intérêts futurs, qui ne sont pas dus si l'on rembourse aujourd'hui."><span>≈&nbsp;16&nbsp;376,59&nbsp;€</span></button>
-    <button type="button" data-v="ok" data-r="Oui : la valeur, à cette date, des trois paiements qui restent."><span>≈&nbsp;15&nbsp;441,01&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="Vous avez pris $\dfrac{3}{5}$ du capital. C'est vrai avec des amortissements constants. Mais avec des annuités constantes, on rembourse moins de capital au début."><span>15&nbsp;000&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="Vous avez calculé $3\times5\,458{,}86$. Ces trois paiements contiennent les intérêts des prochaines années. Si on rembourse aujourd'hui, on ne doit pas payer ces intérêts."><span>≈&nbsp;16&nbsp;376,59&nbsp;€</span></button>
+    <button type="button" data-v="ok" data-r="Oui : c'est la valeur, à cette date, des trois paiements qui restent."><span>≈&nbsp;15&nbsp;441,01&nbsp;€</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -421,20 +421,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee" data-exercices="12 et 14">
 <div class="num">2 · L'idée</div>
 <h2>La dette, c'est la valeur des paiements restants</h2>
-<p>Même emprunt&nbsp;: 25&nbsp;000&nbsp;€ sur 5 ans à 3&nbsp;%. Avancez dans le temps&nbsp;: les paiements déjà faits disparaissent, les autres sont actualisés à la date choisie.</p>
+<p>On garde le même emprunt&nbsp;: 25&nbsp;000&nbsp;€ sur 5 ans, à 3&nbsp;% par an. Choisissez le nombre de paiements déjà faits. Ces paiements disparaissent. Les paiements qui restent sont actualisés à la date choisie.</p>
 <div class="scene">
   <div class="curseur"><label for="r-k">Paiements faits</label><input id="r-k" type="range" min="0" max="5" step="1" value="2"><b id="v-k"></b></div>
   <svg class="graphe" id="g-frise" role="img" aria-label="Frise : les paiements restants actualisés à la date choisie"></svg>
   <p class="mesure" id="m-frise" aria-live="polite"></p>
   <svg class="graphe" id="g-dette" role="img" aria-label="Capital restant dû en fonction du temps"></svg>
-  <p class="doux" style="font-size:15px;margin:4px 0 0">Capital restant dû (en euros) selon le nombre de paiements faits.</p>
+  <p class="doux" style="font-size:15px;margin:4px 0 0">Ce graphique montre le capital restant dû (en euros) après chaque paiement.</p>
 </div>
 <div class="encadre cle">
-<p><strong>Capital restant dû</strong> juste après le <span class="m">k</span>-ième paiement&nbsp;: il reste <span class="m">n-k</span> paiements.</p>
+<p>Le <strong>capital restant dû</strong>, c'est la dette qui reste. Juste après le <span class="m">k</span>-ième paiement, il reste <span class="m">n-k</span> paiements à faire. Le capital restant dû est&nbsp;:</p>
 <div class="md">C_k=a\,\dfrac{1-(1+\tau)^{-(n-k)}}{\tau}</div>
 <p>C'est la formule de la valeur actuelle, avec <span class="m">n-k</span> à la place de <span class="m">n</span>.</p>
 </div><div class="encadre cle">
-<p><strong>Nombre de paiements</strong> <span class="m">x</span> quand l'annuité <span class="m">a</span> est choisie, avec <span class="m">a&gt;C_0\tau</span>&nbsp;:</p>
+<p><strong>Nombre de paiements.</strong> On choisit l'annuité <span class="m">a</span>. Elle doit être plus grande que les intérêts de la première année&nbsp;: <span class="m">a&gt;C_0\tau</span>. Le nombre de paiements <span class="m">x</span> est&nbsp;:</p>
 <div class="md">x=-\dfrac{\ln\!\left(1-\dfrac{C_0\tau}{a}\right)}{\ln(1+\tau)}</div>
 <p>Si <span class="m">x</span> n'est pas entier, le dernier paiement est <strong>plus petit</strong> que les autres.</p>
 </div>
@@ -443,62 +443,62 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 3. LA MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="12 et 14">
 <div class="num">3 · La méthode</div>
-<h2>Compter les paiements, pas les années écoulées</h2>
+<h2>Compter les paiements qui restent</h2>
 <div class="encadre">
   <ol>
-    <li><strong>Dette à une date</strong>&nbsp;: compter les paiements restants, <span class="m">n-k</span>, puis actualiser à la date <span class="m">k</span>. Pour <span class="m">k=1</span> ou <span class="m">2</span>, le tableau va aussi vite.</li>
-    <li><strong>Durée</strong>&nbsp;: isoler <span class="m">(1+\tau)^{-x}</span>, prendre le logarithme.</li>
-    <li><span class="m">x</span> non entier&nbsp;: arrondir au-dessus pour le nombre de paiements, puis calculer le dernier avec la dette restante&nbsp;: <span class="m">(1+\tau)\times</span> dette.</li>
+    <li><strong>Pour trouver la dette à une date</strong>&nbsp;: compter les paiements qui restent, <span class="m">n-k</span>, puis les actualiser à la date <span class="m">k</span>. Si <span class="m">k=1</span> ou <span class="m">2</span>, on peut aussi faire le tableau&nbsp;: c'est aussi rapide.</li>
+    <li><strong>Pour trouver le nombre de paiements</strong>&nbsp;: isoler <span class="m">(1+\tau)^{-x}</span>, puis utiliser le logarithme.</li>
+    <li>Si <span class="m">x</span> n'est pas entier, arrondir à l'entier au-dessus&nbsp;: c'est le nombre de paiements. Le dernier paiement est égal à <span class="m">(1+\tau)\times</span> la dette qui reste.</li>
   </ol>
 
 </div><h3>Exemple 1 · Deux méthodes, une même dette (guidé)</h3><div class="scene etapes">
 <div class="etape">
-<p>10&nbsp;000&nbsp;€ sur 4 ans à 5&nbsp;%&nbsp;: annuité <span class="m">a\approx2\,820{,}12</span>&nbsp;€. Dette après le premier paiement&nbsp;?</p><div class="md">\begin{gathered} \text{Par le tableau :} \\ m_1=a-500 \\ C_1=10\,000-m_1\approx7\,679{,}88 \end{gathered}</div>
+<p>On emprunte 10&nbsp;000&nbsp;€ sur 4 ans, à 5&nbsp;% par an. L'annuité est <span class="m">a\approx2\,820{,}12</span>&nbsp;€. On cherche la dette après le premier paiement.</p><div class="md">\begin{gathered} \text{Avec le tableau :} \\ m_1=a-500 \\ C_1=10\,000-m_1\approx7\,679{,}88 \end{gathered}</div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Par l'actualisation&nbsp;: combien de paiements reste-t-il&nbsp;?</p>
+  <p class="question">On peut aussi actualiser les paiements qui restent. Combien de paiements reste-t-il&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui : $4-1=3$."><span>3</span></button>
-    <button type="button" data-v="non" data-r="Le premier vient d'être fait."><span>4</span></button>
+    <button type="button" data-v="non" data-r="On vient de faire le premier paiement. On ne le compte plus."><span>4</span></button>
     <button type="button" data-v="non" data-r="C'est le nombre de paiements déjà faits."><span>1</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="md">C_1=a\times\dfrac{1-1{,}05^{-3}}{0{,}05}\approx7\,679{,}88</div><p>Même résultat. L'actualisation devient plus rapide que le tableau quand <span class="m">k</span> est grand.</p>
+<div class="md">C_1=a\times\dfrac{1-1{,}05^{-3}}{0{,}05}\approx7\,679{,}88</div><p>On trouve le même résultat. Quand <span class="m">k</span> est grand, l'actualisation est plus rapide que le tableau.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div><h3>Exemple 2 · Quelle durée&nbsp;? (à vous)</h3><div class="scene etapes">
 <div class="etape">
-<p>8&nbsp;000&nbsp;€ empruntés à 6&nbsp;%, avec des paiements de 2&nbsp;000&nbsp;€ en fin d'année.</p><div class="saisie" data-reponse="480" data-ok="Exact : $480$ €. C'est moins que 2 000 € : la dette va baisser, l'emprunt se termine un jour." data-non="Taux × capital." data-aide="$0{,}06\times8\,000$.">
-  <p class="question">Intérêts de la première année&nbsp;?</p>
+<p>On emprunte 8&nbsp;000&nbsp;€ à 6&nbsp;% par an. On paie 2&nbsp;000&nbsp;€ à la fin de chaque année. Combien de paiements faut-il pour tout rembourser&nbsp;?</p><div class="saisie" data-reponse="480" data-ok="Exact : $480$ €. C'est moins que les 2 000 € payés. La dette baisse donc chaque année, et on finira par tout rembourser." data-non="Calculez le taux × le capital emprunté." data-aide="$0{,}06\times8\,000$.">
+  <p class="question">Quels sont les intérêts de la première année&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">I_1=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">\begin{aligned} & 2\,000=\dfrac{480}{1-1{,}06^{-x}} \\ \iff{}& 1-1{,}06^{-x}=0{,}24 \\ \iff{}& 1{,}06^{-x}=0{,}76 \\ \iff{}& -x\ln(1{,}06)=\ln(0{,}76) \\ \iff{}& x\approx4{,}71 \end{aligned}</div><div class="qcm">
-  <p class="question">Que conclure&nbsp;?</p>
+  <p class="question">Quels paiements faut-il faire&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="non" data-r="Après 4 paiements, il reste encore une dette."><span>4 paiements de 2&nbsp;000&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="Le cinquième dépasserait ce qui est dû."><span>5 paiements de 2&nbsp;000&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="Au cinquième paiement, il reste moins de 2 000 € à payer."><span>5 paiements de 2&nbsp;000&nbsp;€</span></button>
     <button type="button" data-v="ok" data-r="Oui : $4&lt;x&lt;5$."><span>4 paiements de 2&nbsp;000&nbsp;€, puis un cinquième plus petit</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Dettes successives, avec <span class="m">C_k=1{,}06\,C_{k-1}-2\,000</span>&nbsp;:</p><div class="md">\begin{gathered} C_1=6\,480 \quad C_2=4\,868{,}80 \\ C_3\approx3\,160{,}93 \quad C_4\approx1\,350{,}58 \end{gathered}</div><div class="saisie" data-reponse="1431.62" data-ok="Exact : $1{,}06\times1\,350{,}58\ldots\approx1\,431{,}62$ €, moins que 2 000 €." data-non="La dette restante produit encore une année d'intérêts." data-aide="$1{,}06\times1\,350{,}5837$.">
-  <p class="question">Dernier paiement, au centime&nbsp;?</p>
+<p>On calcule la dette après chaque paiement, avec <span class="m">C_k=1{,}06\,C_{k-1}-2\,000</span>&nbsp;:</p><div class="md">\begin{gathered} C_1=6\,480 \quad C_2=4\,868{,}80 \\ C_3\approx3\,160{,}93 \quad C_4\approx1\,350{,}58 \end{gathered}</div><div class="saisie" data-reponse="1431.62" data-ok="Exact : $1{,}06\times1\,350{,}58\ldots\approx1\,431{,}62$ €. C'est bien moins que 2 000 €." data-non="Il faut payer la dette qui reste, et encore une année d'intérêts sur cette dette." data-aide="$1{,}06\times1\,350{,}5837$.">
+  <p class="question">Quel est le dernier paiement, au centime&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">a_5=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>&nbsp;€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<div data-rappel-equation><p>Dans <span class="m">2\,000=\dfrac{480}{1-1{,}06^{-x}}</span>, on isole d'abord toute la parenthèse <span class="m">1-1{,}06^{-x}=\dfrac{480}{2\,000}</span>, puis la puissance, et <strong>seulement ensuite</strong> on applique le logarithme aux deux membres.</p></div>
+<div data-rappel-equation><p>Dans <span class="m">2\,000=\dfrac{480}{1-1{,}06^{-x}}</span>, on isole d'abord tout le dénominateur&nbsp;: <span class="m">1-1{,}06^{-x}=\dfrac{480}{2\,000}</span>. Ensuite, on isole la puissance. On utilise le logarithme <strong>seulement à la fin</strong>, sur les deux membres.</p></div>
 </section>
 
 <!-- =============== 4. ERREURS FRÉQUENTES =============== -->
@@ -508,24 +508,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · 15&nbsp;000&nbsp;€ sur 5 ans à 4&nbsp;% (annuité ≈&nbsp;3&nbsp;369,41&nbsp;€)&nbsp;: dette après 2 paiements</div>
+  <div class="titre">Copie A · On emprunte 15&nbsp;000&nbsp;€ sur 5 ans, à 4&nbsp;% par an. L'annuité est ≈&nbsp;3&nbsp;369,41&nbsp;€. On cherche la dette après 2 paiements.</div>
   <button type="button" class="ligne" data-r="Juste : $5-2$.">paiements restants&nbsp;: 3</button>
-  <button type="button" class="ligne" data-faux="Ces paiements sont futurs : on les actualise. $C_2=a\times\dfrac{1-1{,}04^{-3}}{0{,}04}\approx9\,350{,}41$ €."><span class="m">C_2\approx3\times3\,369{,}41=10\,108{,}23</span></button>
-  <button type="button" class="ligne" data-r="Juste, mais ce contrôle ne suffit pas à repérer l'erreur.">c'est moins que 15&nbsp;000&nbsp;€</button>
+  <button type="button" class="ligne" data-faux="On fera ces paiements plus tard, donc il faut les actualiser. $C_2=a\times\dfrac{1-1{,}04^{-3}}{0{,}04}\approx9\,350{,}41$ €."><span class="m">C_2\approx3\times3\,369{,}41=10\,108{,}23</span></button>
+  <button type="button" class="ligne" data-r="Juste. Mais cette vérification ne suffit pas pour voir l'erreur.">c'est moins que 15&nbsp;000&nbsp;€</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · 5&nbsp;000&nbsp;€ à 5&nbsp;%, paiements de 200&nbsp;€ par an&nbsp;: durée&nbsp;?</div>
+  <div class="titre">Copie B · On emprunte 5&nbsp;000&nbsp;€ à 5&nbsp;% par an, et on paie 200&nbsp;€ par an. En combien de temps rembourse-t-on&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste : $0{,}05\times5\,000$.">intérêts de la première année&nbsp;: <span class="m">250</span></button>
-  <button type="button" class="ligne" data-faux="Les paiements ne couvrent même pas les intérêts : la dette &lt;strong&gt;augmente&lt;/strong&gt; chaque année. L'emprunt ne se rembourse jamais."><span class="m">x=\dfrac{5\,000}{200}=25</span> ans</button>
-  <button type="button" class="ligne" data-r="Juste, et cela montre le problème.">dette après un an&nbsp;: <span class="m">5\,000+250-200=5\,050</span></button>
+  <button type="button" class="ligne" data-faux="On paie moins que les intérêts, donc la dette &lt;strong&gt;augmente&lt;/strong&gt; chaque année. On ne finira jamais de rembourser."><span class="m">x=\dfrac{5\,000}{200}=25</span> ans</button>
+  <button type="button" class="ligne" data-r="Juste. On voit ici le problème : après un an, la dette a augmenté.">dette après un an&nbsp;: <span class="m">5\,000+250-200=5\,050</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · 20&nbsp;000&nbsp;€ à 4&nbsp;%, paiements de 3&nbsp;000&nbsp;€ par an</div>
+  <div class="titre">Copie C · On emprunte 20&nbsp;000&nbsp;€ à 4&nbsp;% par an, et on paie 3&nbsp;000&nbsp;€ par an. Combien de paiements faut-il&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">1{,}04^{-x}=1-\dfrac{800}{3\,000}\approx0{,}7333</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">x=-\dfrac{\ln(0{,}7333)}{\ln(1{,}04)}\approx7{,}91</span></button>
-  <button type="button" class="ligne" data-faux="7 paiements de 3 000 €, puis un huitième plus petit : après 7 paiements il reste environ 2 623,75 €, donc $1{,}04\times2\,623{,}75\approx2\,728{,}70$ €.">8 paiements de 3&nbsp;000&nbsp;€</button>
+  <button type="button" class="ligne" data-faux="Il faut 7 paiements de 3 000 €, puis un huitième paiement plus petit. Après 7 paiements, la dette est d'environ 2 623,75 €. Le dernier paiement est donc $1{,}04\times2\,623{,}75\approx2\,728{,}70$ €.">8 paiements de 3&nbsp;000&nbsp;€</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -535,7 +535,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="12 et 14">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une dette en cours d'emprunt, ou un nombre de paiements. Calculatrice nécessaire.</p>
+<p>Il faut calculer la dette qui reste après quelques paiements, ou le nombre de paiements. Prenez une calculatrice.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -545,11 +545,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
   <ol>
-    <li>Dette juste après le <span class="m">k</span>-ième paiement&nbsp;: valeur, à la date <span class="m">k</span>, des <span class="m">n-k</span> paiements restants.</li>
+    <li>La dette juste après le <span class="m">k</span>-ième paiement est la valeur, à la date <span class="m">k</span>, des <span class="m">n-k</span> paiements qui restent.</li>
     <li><span class="m">C_k=a\,\dfrac{1-(1+\tau)^{-(n-k)}}{\tau}</span>.</li>
-    <li>Si <span class="m">a\leq C_0\tau</span>, les paiements ne couvrent que les intérêts, ou moins&nbsp;: la dette ne baisse jamais.</li>
-    <li>Durée&nbsp;: isoler <span class="m">(1+\tau)^{-x}</span>, puis logarithme.</li>
-    <li>Durée non entière&nbsp;: le dernier paiement solde la dette, il est plus petit.</li>
+    <li>Si <span class="m">a\leq C_0\tau</span>, on paie seulement les intérêts, ou même moins. La dette ne baisse jamais.</li>
+    <li>Pour trouver le nombre de paiements, on isole <span class="m">(1+\tau)^{-x}</span>, puis on utilise le logarithme.</li>
+    <li>Si le nombre trouvé n'est pas entier, le dernier paiement est plus petit que les autres. Il rembourse ce qui reste.</li>
   </ol>
 </div>
 <div class="suite">
@@ -691,7 +691,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -760,7 +760,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -845,7 +845,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -998,7 +998,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1043,12 +1043,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1417,9 +1417,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1550,10 +1550,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1876,7 +1876,7 @@ const PAGE = "mf3n6";
   function dessiner() {
     const k = +r.value, S = friseE(svg, {n, flux: [1, 2, 3, 4, 5].map(d => ({d, v: a})), date: k, t, actif: f => f.d > k});
     $("#v-k").textContent = k + " sur 5";
-    $("#m-frise").innerHTML = k === n ? "Plus aucun paiement à venir&nbsp;: la dette est <strong>nulle</strong>." : `Valeur à la date ${k} des ${n - k} paiement${n - k > 1 ? "s" : ""} restant${n - k > 1 ? "s" : ""}&nbsp;: <strong>${euT(S)}&nbsp;€</strong>. C'est exactement la dette du tableau${k ? ` (ligne ${k})` : " au départ"}&nbsp;: ${euT(k ? L[k - 1].ap : C0)}&nbsp;€.`;
+    $("#m-frise").innerHTML = k === n ? "Il ne reste plus de paiement à faire&nbsp;: la dette est égale à <strong>zéro</strong>." : `Valeur à la date ${k} des ${n - k} paiement${n - k > 1 ? "s" : ""} restant${n - k > 1 ? "s" : ""}&nbsp;: <strong>${euT(S)}&nbsp;€</strong>. C'est exactement la dette du tableau${k ? ` (ligne ${k})` : " au départ"}&nbsp;: ${euT(k ? L[k - 1].ap : C0)}&nbsp;€.`;
     const R = repere(g2, {xmin: 0, xmax: 5.3, ymin: 0, ymax: 28000, pasX: 1, pasY: 5000, margeG: 52, hauteur: 230, format: v => fr(v, 0)});
     R.axes(); R.courbe(D, {a: 0, b: n});
     for (let j = 0; j <= n; j++) R.point(j, D(j), {couleur: "var(--op)", r: 4});
@@ -1890,21 +1890,21 @@ function tirerRestant() {
   if (Math.random() < .55) {
     const C0 = 1000 * choisir([8, 10, 12, 15, 20, 25, 30]), t = choisir([.02, .03, .04, .05]), n = alea(5, 10), k = alea(2, n - 2), a = cent(annuite(C0, t, n)), D = a * (1 - (1 + t) ** -(n - k)) / t, f = fAct(a, t, n - k);
     let s = 0; for (let j = 0; j < n - k; j++) s = (s + a) / (1 + t);
-    return { consigne: `Un emprunt se rembourse par ${n} annuités de ${euT(a)}&nbsp;€, à ${pct(t)}. Dette juste après le ${k}ᵉ paiement (arrondie au centime)&nbsp;?`, depart: `a=${mo(a)}\\qquad n=${n}\\qquad k=${k}`, empile: true, brut: {val: D, calc: s, f},
-      etapes: [{ question: "combien de paiements reste-t-il&nbsp;?", choix: `${n - k}`, ok: `Oui : $${n}-${k}=${n - k}$.`, indice: "Paiements prévus, moins paiements déjà faits.", faux: [{choix: `${n - k + 1}`, v: "non", r: `Le ${k}ᵉ paiement vient d'être fait : il ne compte plus.`}, {choix: `${n}`, v: "non", r: `${k} paiements sont déjà faits.`}], ligne: `\\text{paiements restants : }${n - k}`, note: "\\text{Compter}" },
-        { question: "quelle formule&nbsp;?", choix: `$${f}$`, ok: `Oui : valeur, à la date ${k}, des paiements restants.`, indice: "Valeur actuelle, avec le nombre de paiements restants.", faux: [{choix: `$${n - k}\\times${mo(a)}$`, v: "non", r: "Ces paiements futurs contiennent des intérêts qui ne sont pas encore dus."}, {choix: `$${fAct(a, t, n)}$`, v: "non", r: "C'est la dette au départ, avec tous les paiements."}], ligne: `C_{${k}}=${f}`, note: "\\text{Formule}" }],
-      final: {question: "Dernière étape&nbsp;: la dette, au centime&nbsp;?", options: choixE(D, [[(n - k) * a, "Il faut actualiser les paiements restants."], [C0 * (n - k) / n, "Ce serait la dette avec des amortissements constants."], [a * (1 - (1 + t) ** -k) / t, `L'exposant est le nombre de paiements restants, ${n - k}.`]])},
-      verif: `$C_{${k}}${moEg(D)}$ €, moins que les ${euT((n - k) * a)} € de paiements à venir.` };
+    return { consigne: `On rembourse un emprunt avec ${n} annuités de ${euT(a)}&nbsp;€, à ${pct(t)} par an. Quelle est la dette juste après le ${k}ᵉ paiement (arrondie au centime)&nbsp;?`, depart: `a=${mo(a)}\\qquad n=${n}\\qquad k=${k}`, empile: true, brut: {val: D, calc: s, f},
+      etapes: [{ question: "combien de paiements reste-t-il&nbsp;?", choix: `${n - k}`, ok: `Oui : $${n}-${k}=${n - k}$.`, indice: "Prenez le nombre total de paiements et retirez les paiements déjà faits.", faux: [{choix: `${n - k + 1}`, v: "non", r: `On vient de faire le ${k}ᵉ paiement : on ne le compte plus.`}, {choix: `${n}`, v: "non", r: `On a déjà fait ${k} paiements : il faut les retirer.`}], ligne: `\\text{paiements restants : }${n - k}`, note: "\\text{Compter}" },
+        { question: "quelle formule faut-il utiliser&nbsp;?", choix: `$${f}$`, ok: `Oui : c'est la valeur, à la date ${k}, des paiements qui restent.`, indice: "Utilisez la formule de la valeur actuelle, avec le nombre de paiements qui restent.", faux: [{choix: `$${n - k}\\times${mo(a)}$`, v: "non", r: "Ces paiements contiennent les intérêts des prochaines années. Il faut les actualiser."}, {choix: `$${fAct(a, t, n)}$`, v: "non", r: "C'est la dette au départ, avec tous les paiements."}], ligne: `C_{${k}}=${f}`, note: "\\text{Formule}" }],
+      final: {question: "Dernière étape&nbsp;: quelle est la dette, au centime&nbsp;?", options: choixE(D, [[(n - k) * a, "Il faut actualiser les paiements qui restent."], [C0 * (n - k) / n, "C'est la dette avec des amortissements constants, pas avec des annuités constantes."], [a * (1 - (1 + t) ** -k) / t, `En exposant, il faut le nombre de paiements qui restent : ${n - k}.`]])},
+      verif: `$C_{${k}}${moEg(D)}$ €. C'est moins que le total des paiements qui restent, ${euT((n - k) * a)} €.` };
   }
   for (;;) {
     const C0 = 1000 * alea(4, 25), t = choisir([.03, .04, .05, .06]), a = 500 * alea(2, 12), I = arrondi(C0 * t), x = -Math.log(1 - I / a) / Math.log(1 + t);
     if (!(a > 1.6 * I) || x < 3 || x > 12 || x % 1 < .08 || x % 1 > .92) continue;
     const N = Math.ceil(x), r = arrondi(I / a); if (String(r).length > 6 || r === .5) continue; // r = 0,5 : 1 − r = r, l'oubli du « 1− » ne se verrait pas
     let D = C0, j = 0; while (D > 1e-9 && j < 50) { D = D * (1 + t); D = D > a ? D - a : 0; j++; }
-    return { consigne: `Emprunt de ${euT(C0)}&nbsp;€ à ${pct(t)}, remboursé par des paiements de ${euT(a)}&nbsp;€ en fin d'année (le dernier est adapté). Combien de paiements&nbsp;?`, depart: `${mo(a)}=\\dfrac{${mo(I)}}{1-${qDe(t)}^{-x}}`, empile: true, brut: {val: N, calc: j},
-      etapes: [{ question: "comment isoler la puissance&nbsp;?", choix: `$${qDe(t)}^{-x}=1-\\dfrac{${mo(I)}}{${mo(a)}}=${nt(arrondi(1 - r))}$`, ok: "Oui : on isole d'abord $1-(1+\\tau)^{-x}$, puis la puissance.", indice: "$1-(1+\\tau)^{-x}=\\frac{C_0\\tau}{a}$.", faux: [{choix: `$${qDe(t)}^{-x}=\\dfrac{${mo(I)}}{${mo(a)}}=${nt(r)}$`, v: "non", r: "Vous avez oublié le « $1-$ »."}, {choix: `$${qDe(t)}^{-x}=\\dfrac{${mo(a)}}{${mo(I)}}-1$`, v: "non", r: "La fraction est inversée : la parenthèse vaut $\\frac{C_0\\tau}{a}$."}], ligne: `${qDe(t)}^{-x}=${nt(arrondi(1 - r))}`, note: "\\text{Isoler la puissance}" },
-        { question: "et maintenant&nbsp;?", choix: `$x=-\\dfrac{\\ln(${nt(arrondi(1 - r))})}{\\ln(${qDe(t)})}$`, ok: "Oui : le logarithme fait descendre l'exposant $-x$.", indice: "L'inconnue est en exposant.", faux: [{choix: `$x=\\dfrac{${nt(arrondi(1 - r))}}{${qDe(t)}}$`, v: "non", r: "Une puissance ne se défait pas par une division."}, {choix: `$x=\\dfrac{\\ln(${nt(arrondi(1 - r))})}{\\ln(${qDe(t)})}$`, v: "non", r: "L'exposant est $-x$ : sans le signe moins, la durée serait négative."}], ligne: `x=-\\dfrac{\\ln(${nt(arrondi(1 - r))})}{\\ln(${qDe(t)})}\\approx${nt(Math.round(x * 100) / 100)}`, note: "\\text{Logarithme}" }],
-      question: "Dernière étape : combien de paiements en tout, dernier compris ?", inconnue: "N", reponse: N, retourFaux: v => egaux(v, N - 1) ? `Après ${N - 1} paiements, il reste encore une dette.` : "Un nombre de paiements est entier : le premier entier au-dessus de $x$.", aideFinale: "Arrondissez $x$ à l'entier supérieur.", verif: `$x\\approx${nt(Math.round(x * 100) / 100)}$ : ${N - 1} paiements de ${euT(a)} €, puis un ${N}ᵉ plus petit.` };
+    return { consigne: `On emprunte ${euT(C0)}&nbsp;€ à ${pct(t)} par an. On paie ${euT(a)}&nbsp;€ à la fin de chaque année. Le dernier paiement peut être plus petit. Combien de paiements faut-il faire&nbsp;?`, depart: `${mo(a)}=\\dfrac{${mo(I)}}{1-${qDe(t)}^{-x}}`, empile: true, brut: {val: N, calc: j},
+      etapes: [{ question: "comment isoler la puissance&nbsp;?", choix: `$${qDe(t)}^{-x}=1-\\dfrac{${mo(I)}}{${mo(a)}}=${nt(arrondi(1 - r))}$`, ok: "Oui : on isole d'abord $1-(1+\\tau)^{-x}$, puis la puissance.", indice: "Commencez par écrire $1-(1+\\tau)^{-x}=\\frac{C_0\\tau}{a}$.", faux: [{choix: `$${qDe(t)}^{-x}=\\dfrac{${mo(I)}}{${mo(a)}}=${nt(r)}$`, v: "non", r: "Vous avez oublié le « $1-$ »."}, {choix: `$${qDe(t)}^{-x}=\\dfrac{${mo(a)}}{${mo(I)}}-1$`, v: "non", r: "Vous avez inversé la fraction : $1-(1+\\tau)^{-x}$ est égal à $\\frac{C_0\\tau}{a}$."}], ligne: `${qDe(t)}^{-x}=${nt(arrondi(1 - r))}`, note: "\\text{Isoler la puissance}" },
+        { question: "comment trouve-t-on $x$ ensuite&nbsp;?", choix: `$x=-\\dfrac{\\ln(${nt(arrondi(1 - r))})}{\\ln(${qDe(t)})}$`, ok: "Oui : le logarithme fait descendre l'exposant $-x$.", indice: "L'inconnue est en exposant.", faux: [{choix: `$x=\\dfrac{${nt(arrondi(1 - r))}}{${qDe(t)}}$`, v: "non", r: "$x$ est en exposant. Pour le faire descendre, il faut un logarithme, pas une division."}, {choix: `$x=\\dfrac{\\ln(${nt(arrondi(1 - r))})}{\\ln(${qDe(t)})}$`, v: "non", r: "L'exposant est $-x$. Vous avez oublié le signe moins : avec cette formule, on trouve un nombre négatif."}], ligne: `x=-\\dfrac{\\ln(${nt(arrondi(1 - r))})}{\\ln(${qDe(t)})}\\approx${nt(Math.round(x * 100) / 100)}`, note: "\\text{Logarithme}" }],
+      question: "Dernière étape : combien de paiements faut-il en tout, avec le dernier ?", inconnue: "N", reponse: N, retourFaux: v => egaux(v, N - 1) ? `Après ${N - 1} paiements, il reste encore une dette.` : "Il faut un nombre entier de paiements. Prenez le premier entier au-dessus de $x$.", aideFinale: "Arrondissez $x$ à l'entier supérieur.", verif: `$x\\approx${nt(Math.round(x * 100) / 100)}$. Il faut ${N - 1} paiements de ${euT(a)} €, puis un ${N}ᵉ paiement plus petit.` };
   }
 }
 exerciceGuide($("#exo"), {tirer: tirerRestant, cle: PAGE, suite: "les exercices 12 et 14 de la feuille 3"});
@@ -1912,21 +1912,21 @@ exerciceGuide($("#exo"), {tirer: tirerRestant, cle: PAGE, suite: "les exercices 
 /* ================= QCM final noté ================= */
 const QCM = [
   () => { const n = alea(6, 12), k = alea(2, 4);
-    return { enonce: `Emprunt à ${n} annuités constantes. Pour la dette juste après le ${k}ᵉ paiement, on actualise combien de paiements&nbsp;?`, choix: [{t: `$${n - k}$`, ok: true}, {t: `$${n - k + 1}$`, r: `Le ${k}ᵉ vient d'être fait.`}, {t: `$${k}$`, r: "Ce sont les paiements déjà faits."}, {t: `$${n}$`, r: "Seulement ceux qui restent."}].filter((c, i, L) => L.findIndex(x => x.t === c.t) === i), corr: `<p>$${n}-${k}=${n - k}$.</p>` }; },
+    return { enonce: `On rembourse un emprunt avec ${n} annuités constantes. On cherche la dette juste après le ${k}ᵉ paiement. Combien de paiements faut-il actualiser&nbsp;?`, choix: [{t: `$${n - k}$`, ok: true}, {t: `$${n - k + 1}$`, r: `On vient de faire le ${k}ᵉ paiement : on ne le compte plus.`}, {t: `$${k}$`, r: "Ce sont les paiements déjà faits."}, {t: `$${n}$`, r: "On actualise seulement les paiements qui restent."}].filter((c, i, L) => L.findIndex(x => x.t === c.t) === i), corr: `<p>$${n}-${k}=${n - k}$.</p>` }; },
   () => { const a = choisir([1500, 2000, 3000]), t = choisir([.03, .04, .05]), r = alea(3, 6), v = a * (1 - (1 + t) ** -r) / t;
-    return qEuro({enonce: `Il reste ${r} annuités de ${euT(a)}&nbsp;€ à payer, la prochaine dans un an, à ${pct(t)}. Capital restant dû aujourd'hui&nbsp;?`, juste: v, calcul: valActuelle(Array(r).fill(a), t), faux: [{v: r * a, r: "Il faut actualiser."}, {v: a * ((1 + t) ** r - 1) / t, r: "C'est leur valeur à la fin, pas aujourd'hui."}, {v: r * a / (1 + t) ** r, r: "Les paiements n'arrivent pas tous à la dernière date."}], corr: `$$${fAct(a, t, r)}${moEg(v)}$$`}); },
+    return qEuro({enonce: `Pour finir de rembourser un emprunt à ${pct(t)} par an, il reste ${r} annuités de ${euT(a)}&nbsp;€. On paiera la prochaine dans un an. Quel est le capital restant dû aujourd'hui&nbsp;?`, juste: v, calcul: valActuelle(Array(r).fill(a), t), faux: [{v: r * a, r: "Il faut actualiser les paiements avant de les additionner."}, {v: a * ((1 + t) ** r - 1) / t, r: "C'est la valeur des paiements à la dernière date, pas aujourd'hui."}, {v: r * a / (1 + t) ** r, r: "On ne fait pas tous les paiements à la dernière date."}], corr: `$$${fAct(a, t, r)}${moEg(v)}$$`}); },
   () => { const C0 = 1000 * alea(5, 12), t = choisir([.04, .05]), a = C0 * t + choisir([800, 1200]), v = C0 * (1 + t) - a;
-    return qEuro({enonce: `Dette de ${euT(C0)}&nbsp;€ à ${pct(t)}, paiement de ${euT(a)}&nbsp;€ dans un an. Dette juste après&nbsp;?`, juste: v, calcul: C0 - (a - C0 * t), faux: [{v: C0 - a, r: "Il faut d'abord ajouter les intérêts."}, {v: (C0 - a) * (1 + t), r: "Le paiement a lieu après le calcul des intérêts."}, {v: C0 * (1 + t), r: "Il reste à retirer le paiement."}], corr: `<p>$${qDe(t)}\\times${mo(C0)}-${mo(a)}=${mo(v)}$ €.</p>`}); },
+    return qEuro({enonce: `On a une dette de ${euT(C0)}&nbsp;€, à ${pct(t)} par an. Dans un an, on paiera ${euT(a)}&nbsp;€. Quelle sera la dette juste après ce paiement&nbsp;?`, juste: v, calcul: C0 - (a - C0 * t), faux: [{v: C0 - a, r: "Vous avez oublié les intérêts. Il faut les ajouter à la dette avant de retirer le paiement."}, {v: (C0 - a) * (1 + t), r: "On paie à la fin de l'année. On ajoute donc les intérêts avant de retirer le paiement."}, {v: C0 * (1 + t), r: "Il faut encore retirer le paiement."}], corr: `<p>$${qDe(t)}\\times${mo(C0)}-${mo(a)}=${mo(v)}$ €.</p>`}); },
   () => { const x = choisir([4.7, 6.3, 8.2, 9.6]), N = Math.ceil(x);
-    return { enonce: `Le calcul de la durée donne $x\\approx${nt(x)}$ paiements. En pratique&nbsp;:`, choix: [{t: `${N - 1} paiements égaux, puis un dernier plus petit`, ok: true}, {t: `${N} paiements égaux`, r: "Le dernier dépasserait la dette restante."}, {t: `${N - 1} paiements égaux, et c'est fini`, r: "Il resterait une dette."}, {t: `${N} paiements égaux, puis un dernier plus petit`, r: `Cela ferait ${N + 1} paiements.`}], corr: `<p>$${N - 1}<x<${N}$ : ${N} paiements, dont le dernier est ajusté.</p>` }; },
+    return { enonce: `On cherche combien de paiements il faut pour rembourser un emprunt. Le calcul donne $x\\approx${nt(x)}$. On doit donc faire&nbsp;:`, choix: [{t: `${N - 1} paiements égaux, puis un dernier plus petit`, ok: true}, {t: `${N} paiements égaux`, r: "Le dernier paiement serait trop grand : il reste une dette plus petite."}, {t: `${N - 1} paiements égaux, et c'est tout`, r: "Après ces paiements, il reste encore une dette."}, {t: `${N} paiements égaux, puis un dernier plus petit`, r: `Cela fait ${N + 1} paiements en tout : c'est un de trop.`}], corr: `<p>$${N - 1}<x<${N}$. Il faut ${N} paiements, et le dernier est plus petit.</p>` }; },
   () => { const t = choisir([.04, .05]), C0 = choisir([10000, 20000]), I = C0 * t, a = I - 100;
-    return { enonce: `${euT(C0)}&nbsp;€ empruntés à ${pct(t)}, avec des paiements de ${euT(a)}&nbsp;€ par an. Que se passe-t-il&nbsp;?`, choix: [{t: "la dette augmente chaque année", ok: true}, {t: "la dette baisse lentement", r: `Les intérêts de la première année, ${euT(I)} €, dépassent le paiement.`}, {t: "la dette reste constante", r: "Il faudrait un paiement exactement égal aux intérêts."}], corr: `<p>Intérêts : $${mo(I)}$ € &gt; $${mo(a)}$ €.</p>` }; },
+    return { enonce: `On emprunte ${euT(C0)}&nbsp;€ à ${pct(t)} par an, et on paie ${euT(a)}&nbsp;€ par an. Que se passe-t-il&nbsp;?`, choix: [{t: "la dette augmente chaque année", ok: true}, {t: "la dette baisse lentement", r: `Les intérêts de la première année sont de ${euT(I)} €. C'est plus que le paiement.`}, {t: "la dette reste constante", r: "C'est vrai seulement si le paiement est égal aux intérêts."}], corr: `<p>Les intérêts de la première année sont de $${mo(I)}$ €. On paie seulement $${mo(a)}$ €, donc la dette augmente.</p>` }; },
   () => { const t = choisir([.03, .05]), r = choisir([.2, .25, .4]);
-    return { enonce: `Résoudre $1-${qDe(t)}^{-x}=${nt(r)}$.`, choix: [{t: `$x=-\\dfrac{\\ln(${nt(1 - r)})}{\\ln(${qDe(t)})}$`, ok: true}, {t: `$x=-\\dfrac{\\ln(${nt(r)})}{\\ln(${qDe(t)})}$`, r: "Il faut d'abord isoler la puissance : elle vaut $1-" + nt(r) + "$."}, {t: `$x=\\dfrac{\\ln(${nt(1 - r)})}{\\ln(${qDe(t)})}$`, r: "L'exposant est $-x$ : cette valeur serait négative."}], corr: `<p>$${qDe(t)}^{-x}=${nt(1 - r)}$, donc $-x\\ln(${qDe(t)})=\\ln(${nt(1 - r)})$.</p>`,
+    return { enonce: `Résoudre $1-${qDe(t)}^{-x}=${nt(r)}$.`, choix: [{t: `$x=-\\dfrac{\\ln(${nt(1 - r)})}{\\ln(${qDe(t)})}$`, ok: true}, {t: `$x=-\\dfrac{\\ln(${nt(r)})}{\\ln(${qDe(t)})}$`, r: "Il faut d'abord isoler la puissance. Elle est égale à $1-" + nt(r) + "$."}, {t: `$x=\\dfrac{\\ln(${nt(1 - r)})}{\\ln(${qDe(t)})}$`, r: "L'exposant est $-x$. Vous avez oublié le signe moins : avec cette formule, on trouve un nombre négatif."}], corr: `<p>$${qDe(t)}^{-x}=${nt(1 - r)}$, donc $-x\\ln(${qDe(t)})=\\ln(${nt(1 - r)})$.</p>`,
       controle: () => { const x = -Math.log(1 - r) / Math.log(1 + t); return proches(1 - (1 + t) ** -x, r) ? [] : ["solution fausse"]; } }; },
   () => { const D = choisir([900, 1300, 1750]), t = choisir([.04, .06]);
-    return qEuro({enonce: `Après l'avant-dernier paiement, il reste ${euT(D)}&nbsp;€ de dette, à ${pct(t)}. Montant du dernier paiement, un an plus tard&nbsp;?`, juste: D * (1 + t), calcul: D + D * t, faux: [{v: D, r: "La dette produit encore une année d'intérêts."}, {v: D / (1 + t), r: "On va vers le futur : on multiplie."}, {v: D * t, r: "Ce sont seulement les intérêts."}], corr: `<p>$${qDe(t)}\\times${mo(D)}=${mo(D * (1 + t))}$ €.</p>`}); },
-  () => ({ enonce: "À mi-parcours d'un emprunt à annuités constantes (taux positif), la dette restante est&nbsp;:", choix: [{t: "supérieure à la moitié du capital", ok: true}, {t: "égale à la moitié du capital", r: "Ce serait le cas avec des amortissements constants."}, {t: "inférieure à la moitié du capital", r: "Au début, les paiements contiennent plus d'intérêts et moins de capital."}], corr: "<p>Les amortissements augmentent : on rembourse moins de capital dans la première moitié.</p>" }),
+    return qEuro({enonce: `Il reste un seul paiement à faire, dans un an. Aujourd'hui, la dette est de ${euT(D)}&nbsp;€, à ${pct(t)} par an. Quel sera le montant du dernier paiement&nbsp;?`, juste: D * (1 + t), calcul: D + D * t, faux: [{v: D, r: "Il faut aussi payer une année d'intérêts sur cette dette."}, {v: D / (1 + t), r: "On paie dans un an, donc on ajoute des intérêts : on multiplie."}, {v: D * t, r: "Ce sont seulement les intérêts. Il faut aussi rembourser la dette."}], corr: `<p>$${qDe(t)}\\times${mo(D)}=${mo(D * (1 + t))}$ €.</p>`}); },
+  () => ({ enonce: "On rembourse un emprunt avec des annuités constantes (taux positif). On a fait la moitié des paiements. La dette qui reste est&nbsp;:", choix: [{t: "plus grande que la moitié du capital", ok: true}, {t: "égale à la moitié du capital", r: "C'est vrai avec des amortissements constants, pas avec des annuités constantes."}, {t: "plus petite que la moitié du capital", r: "Au début, les paiements contiennent plus d'intérêts et moins de capital."}], corr: "<p>Les amortissements augmentent chaque année. On rembourse donc moins de capital au début qu'à la fin.</p>" }),
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

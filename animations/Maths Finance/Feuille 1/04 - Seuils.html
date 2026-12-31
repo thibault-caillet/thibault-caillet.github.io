@@ -381,14 +381,14 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 1. SITUATION =============== -->
 <section class="bloc" id="situation" data-exercices="6">
   <div class="num">1 · La situation</div>
-  <h2>Une salle de sport vise 3&nbsp;100 abonnés</h2>
-  <p>Une salle de sport compte 2&nbsp;400 abonnés et en gagne 150 de plus chaque année&nbsp;: <span class="m">u_n=2\,400+150n</span> après <span class="m">n</span> années. Objectif&nbsp;: <strong>au moins</strong> 3&nbsp;100 abonnés.</p>
+  <h2>Une salle de sport veut 3&nbsp;100 abonnés</h2>
+  <p>Une salle de sport a 2&nbsp;400 abonnés. Chaque année, elle gagne 150 abonnés. Après <span class="m">n</span> années, le nombre d'abonnés est donc <span class="m">u_n=2\,400+150n</span>. La salle veut avoir <strong>au moins</strong> 3&nbsp;100 abonnés.</p>
   <div class="qcm">
-    <p class="question">Combien d'années faut-il&nbsp;?</p>
+    <p class="question">Après combien d'années a-t-elle au moins 3&nbsp;100 abonnés&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="$\dfrac{700}{150}\approx4{,}67$ est la solution réelle, mais $n$ compte des années entières : $u_n$ n'existe que pour $n$ entier."><span>4,67 ans</span></button>
-      <button type="button" data-v="non" data-r="$u_4=2\,400+600=3\,000$ : il manque encore 100 abonnés."><span>4 ans</span></button>
-      <button type="button" data-v="ok" data-r="Oui : $n\geq4{,}67$ et $n$ entier donne $n=5$. Vérification : $u_4=3\,000<3\,100$ et $u_5=3\,150\geq3\,100$."><span>5 ans</span></button>
+      <button type="button" data-v="non" data-r="$\dfrac{700}{150}\approx4{,}67$ est bien la solution du calcul. Mais $n$ est un nombre d'années : il doit être entier."><span>4,67 ans</span></button>
+      <button type="button" data-v="non" data-r="$u_4=2\,400+600=3\,000$ : après 4 ans, il manque encore 100 abonnés."><span>4 ans</span></button>
+      <button type="button" data-v="ok" data-r="Oui : il faut $n\geq4{,}67$, et $n$ est entier, donc $n=5$. Vérification : $u_4=3\,000<3\,100$ et $u_5=3\,150\geq3\,100$."><span>5 ans</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -397,8 +397,8 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="6">
   <div class="num">2 · L'idée</div>
-  <h2>La suite saute d'un entier à l'autre</h2>
-  <p>Les points sont les termes de la suite. Déplacez le seuil (ligne jaune) et choisissez la question posée&nbsp;: la borne réelle (en pointillés) tombe souvent entre deux entiers.</p>
+  <h2>L'indice est toujours un nombre entier</h2>
+  <p>Les points sont les termes de la suite. La ligne jaune est le seuil, c'est-à-dire la valeur qu'on veut atteindre ou dépasser. Déplacez le seuil et choisissez une question. Les pointillés montrent la solution du calcul, qu'on appelle la borne. Souvent, la borne est entre deux nombres entiers.</p>
   <div class="scene">
     <div class="puces" id="p-suite"><button type="button" data-s="ar">+150 par an</button><button type="button" data-s="ge">+5&nbsp;% par an</button></div>
     <div class="puces" id="p-rel"><button type="button" data-r="eq">atteindre (=)</button><button type="button" data-r="ge">au moins (≥)</button><button type="button" data-r="gt">dépasser (&gt;)</button></div>
@@ -407,7 +407,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <p class="mesure" id="m-seuil" aria-live="polite"></p>
   </div>
   <div class="encadre cle">
-    <p><strong>Traduire la question.</strong> «&nbsp;atteindre&nbsp;» donne <span class="m">u_n=S</span> (il peut n'y avoir aucune solution entière)&nbsp;; «&nbsp;au moins&nbsp;» donne <span class="m">u_n\geq S</span>&nbsp;; «&nbsp;dépasser&nbsp;» donne <span class="m">u_n&gt;S</span>&nbsp;; «&nbsp;passer sous&nbsp;» donne <span class="m">u_n&lt;S</span>. Quand la borne est un entier, <span class="m">\geq</span> et <span class="m">&gt;</span> ne donnent pas le même indice.</p>
+    <p><strong>Du texte à la formule.</strong> On note <span class="m">S</span> le seuil. «&nbsp;Atteindre exactement&nbsp;» s'écrit <span class="m">u_n=S</span> (parfois, aucun indice entier n'est possible). «&nbsp;Au moins&nbsp;» s'écrit <span class="m">u_n\geq S</span>. «&nbsp;Dépasser&nbsp;» s'écrit <span class="m">u_n&gt;S</span>. «&nbsp;Passer en dessous&nbsp;» s'écrit <span class="m">u_n&lt;S</span>. Attention&nbsp;: quand la borne est un nombre entier, on ne trouve pas le même indice avec <span class="m">\geq</span> et avec <span class="m">&gt;</span>.</p>
   </div>
 </section>
 
@@ -417,53 +417,53 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>Quatre étapes</h2>
   <div class="encadre">
     <ol>
-      <li><strong>Traduire</strong> la question en (in)équation, et vérifier que le seuil peut être atteint (sens de variation).</li>
-      <li><strong>Résoudre</strong> comme une équation&nbsp;: même opération des deux côtés. Suite géométrique&nbsp;: isoler la puissance, appliquer <span class="m">\ln</span> (croissante, le sens est conservé), puis diviser par <span class="m">\ln q</span>&nbsp;: <strong>si <span class="m">0&lt;q&lt;1</span>, <span class="m">\ln q&lt;0</span> et le sens s'inverse</strong>.</li>
-      <li><strong>Prendre le premier entier</strong> qui vérifie l'inégalité obtenue (pas l'arrondi le plus proche).</li>
-      <li><strong>Vérifier</strong> à cet indice et au précédent.</li>
+      <li><strong>Écrire</strong> l'équation ou l'inéquation. Regarder si la suite est croissante ou décroissante&nbsp;: peut-elle arriver jusqu'au seuil&nbsp;?</li>
+      <li><strong>Résoudre</strong> comme une équation&nbsp;: on fait la même opération des deux côtés. Si la suite est géométrique, on isole la puissance. On applique <span class="m">\ln</span> (le sens de l'inégalité ne change pas). Puis on divise par <span class="m">\ln q</span>. <strong>Si <span class="m">0&lt;q&lt;1</span>, alors <span class="m">\ln q&lt;0</span> et il faut changer le sens de l'inégalité</strong>.</li>
+      <li><strong>Prendre le premier nombre entier</strong> qui vérifie l'inégalité. Il ne faut pas arrondir au plus proche.</li>
+      <li><strong>Vérifier</strong> avec deux calculs&nbsp;: le terme de cet indice et le terme juste avant.</li>
     </ol>
   </div>
 
   <h3>Exemple 1 · Arithmétique (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Avec <span class="m">u_n=2\,000+150n</span>, premier <span class="m">n</span> tel que <span class="m">u_n\geq3\,000</span>&nbsp;?</p>
+      <p>On donne la suite <span class="m">u_n=2\,000+150n</span>. On cherche le premier <span class="m">n</span> pour lequel <span class="m">u_n\geq3\,000</span>.</p>
       <div class="md">\begin{aligned} & 2\,000+150n\geq3\,000 \\ \underset{\fct{z-2\,000}}{\iff}{}& 150n\geq1\,000 \\ \underset{\fct{z/150}}{\iff}{}& n\geq\tfrac{1\,000}{150}\approx6{,}67 \end{aligned}</div>
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Premier entier qui convient&nbsp;?</p>
+        <p class="question">Quel est le premier <span class="m">n</span> possible&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="$6<6{,}67$ : $n=6$ ne vérifie pas $n\geq6{,}67$. On ne prend pas l'arrondi le plus proche."><span class="m">n=6</span></button>
-          <button type="button" data-v="ok" data-r="Oui : le premier entier supérieur ou égal à $6{,}67$."><span class="m">n=7</span></button>
-          <button type="button" data-v="non" data-r="$n$ est un indice : un entier."><span class="m">n=6{,}67</span></button>
+          <button type="button" data-v="non" data-r="Il faut $n\geq6{,}67$, et 6 est plus petit que $6{,}67$. $n=6$ est donc trop petit."><span class="m">n=6</span></button>
+          <button type="button" data-v="ok" data-r="Oui : c'est le premier nombre entier plus grand que $6{,}67$."><span class="m">n=7</span></button>
+          <button type="button" data-v="non" data-r="$n$ est un indice : c'est toujours un nombre entier."><span class="m">n=6{,}67</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
-      <p>Vérification&nbsp;: <span class="m">u_6=2\,900&lt;3\,000</span> et <span class="m">u_7=3\,050\geq3\,000</span> ✓. Il faut 7 années.</p>
+      <p>Vérification&nbsp;: <span class="m">u_6=2\,900&lt;3\,000</span> et <span class="m">u_7=3\,050\geq3\,000</span> ✓. Le premier indice est donc 7.</p>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
 
-  <h3>Exemple 2 · Un placement qui dépasse un seuil (à vous)</h3>
+  <h3>Exemple 2 · Un placement (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Un capital <span class="m">C_n=5\,000\times1{,}03^n</span>. Premier <span class="m">n</span> tel que <span class="m">C_n&gt;6\,000</span>&nbsp;?</p>
+      <p>On place 5&nbsp;000&nbsp;€ à 3&nbsp;% par an. Après <span class="m">n</span> années, on a <span class="m">C_n=5\,000\times1{,}03^n</span> euros. On cherche la première année où on dépasse 6&nbsp;000&nbsp;€&nbsp;: <span class="m">C_n&gt;6\,000</span>.</p>
       <div class="md">\begin{aligned} & 5\,000\times1{,}03^n&gt;6\,000 \\ \underset{\fct{z/5\,000}}{\iff}{}& 1{,}03^n&gt;1{,}2 \\ \underset{\fct{\ln z}}{\iff}{}& n\ln1{,}03&gt;\ln1{,}2 \end{aligned}</div>
       <div class="qcm">
-        <p class="question">On divise par <span class="m">\ln1{,}03\approx0{,}0296</span>. Le sens&nbsp;?</p>
+        <p class="question">On divise maintenant par <span class="m">\ln1{,}03\approx0{,}0296</span>. Faut-il changer le sens de l'inégalité&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : $1{,}03>1$, donc $\ln1{,}03>0$ : diviser par un positif conserve le sens. $n>\dfrac{\ln1{,}2}{\ln1{,}03}\approx6{,}17$."><span>conservé</span></button>
-          <button type="button" data-v="non" data-r="$\ln1{,}03$ est positif, car $1{,}03>1$."><span>inversé</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $1{,}03>1$, donc $\ln1{,}03>0$. Quand on divise par un nombre positif, le sens ne change pas. On trouve $n>\dfrac{\ln1{,}2}{\ln1{,}03}\approx6{,}17$."><span>non, le sens ne change pas</span></button>
+          <button type="button" data-v="non" data-r="$\ln1{,}03$ est positif, car $1{,}03>1$."><span>oui, il faut changer le sens</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
-      <div class="saisie" data-reponse="7" data-ok="Exact : $n>6{,}17$ donne $n=7$. Vérification : $C_6\approx5\,970{,}26<6\,000$ et $C_7\approx6\,149{,}37>6\,000$ ✓." data-non="Le premier entier strictement supérieur à $6{,}17$." data-aide="Ce n'est pas 6 : $6<6{,}17$.">
-        <p class="question">Premier <span class="m">n</span>&nbsp;?</p>
+      <div class="saisie" data-reponse="7" data-ok="Exact : il faut $n>6{,}17$, donc $n=7$. Vérification : $C_6\approx5\,970{,}26<6\,000$ et $C_7\approx6\,149{,}37>6\,000$ ✓." data-non="Cherchez le premier nombre entier plus grand que $6{,}17$." data-aide="Ce n'est pas 6, car $6<6{,}17$.">
+        <p class="question">Quel est le premier <span class="m">n</span> possible&nbsp;?</p>
         <div class="champ"><label for="ex2" class="sr">Premier indice</label><span class="m">n=</span><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -474,20 +474,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h3>Exemple 3 · Une valeur qui baisse (à vous)</h3>
   <div class="scene etapes">
     <div class="etape">
-      <p>Une machine vaut <span class="m">V_n=8\,000\times0{,}85^n</span> euros après <span class="m">n</span> années. Premier <span class="m">n</span> tel que <span class="m">V_n&lt;3\,000</span>&nbsp;?</p>
+      <p>Une machine vaut <span class="m">V_n=8\,000\times0{,}85^n</span> euros après <span class="m">n</span> années. On cherche le premier <span class="m">n</span> pour lequel elle vaut moins de 3&nbsp;000&nbsp;€&nbsp;: <span class="m">V_n&lt;3\,000</span>.</p>
       <div class="md">\begin{aligned} & 8\,000\times0{,}85^n&lt;3\,000 \\ \underset{\fct{z/8\,000}}{\iff}{}& 0{,}85^n&lt;0{,}375 \\ \underset{\fct{\ln z}}{\iff}{}& n\ln0{,}85&lt;\ln0{,}375 \end{aligned}</div>
       <div class="qcm">
-        <p class="question">On divise par <span class="m">\ln0{,}85\approx-0{,}1625</span>. On obtient&nbsp;:</p>
+        <p class="question">On divise maintenant par <span class="m">\ln0{,}85\approx-0{,}1625</span>. Qu'obtient-on&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="non" data-r="$\ln0{,}85$ est <strong>négatif</strong> (car $0{,}85<1$) : diviser par un négatif inverse le sens."><span class="m">n&lt;\dfrac{\ln0{,}375}{\ln0{,}85}</span></button>
-          <button type="button" data-v="ok" data-r="Oui : le sens s'inverse. $\dfrac{\ln0{,}375}{\ln0{,}85}\approx6{,}04$."><span class="m">n&gt;\dfrac{\ln0{,}375}{\ln0{,}85}</span></button>
+          <button type="button" data-v="non" data-r="$\ln0{,}85$ est <strong>négatif</strong> (car $0{,}85<1$). Quand on divise par un nombre négatif, il faut changer le sens de l'inégalité."><span class="m">n&lt;\dfrac{\ln0{,}375}{\ln0{,}85}</span></button>
+          <button type="button" data-v="ok" data-r="Oui : on a divisé par un nombre négatif, donc le sens change. $\dfrac{\ln0{,}375}{\ln0{,}85}\approx6{,}04$."><span class="m">n&gt;\dfrac{\ln0{,}375}{\ln0{,}85}</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
-      <div class="saisie" data-reponse="7" data-ok="Exact : $n>6{,}04$ donne $n=7$. Vérification : $V_6\approx3\,017{,}20$ € (pas encore sous 3 000) et $V_7\approx2\,564{,}62$ € ✓." data-non="Premier entier strictement supérieur à $6{,}04$." data-aide="$6<6{,}04$ : 6 ne convient pas.">
-        <p class="question">Premier <span class="m">n</span>&nbsp;?</p>
+      <div class="saisie" data-reponse="7" data-ok="Exact : il faut $n>6{,}04$, donc $n=7$. Vérification : $V_6\approx3\,017{,}20$ € (c'est encore plus de 3 000 €) et $V_7\approx2\,564{,}62$ € ✓." data-non="Cherchez le premier nombre entier plus grand que $6{,}04$." data-aide="Ce n'est pas 6, car $6<6{,}04$.">
+        <p class="question">Quel est le premier <span class="m">n</span> possible&nbsp;?</p>
         <div class="champ"><label for="ex3" class="sr">Premier indice</label><span class="m">n=</span><input id="ex3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -496,11 +496,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   </div>
 
   <div class="encadre attention">
-    <p><strong>Le seuil peut-il être atteint&nbsp;?</strong> La suite <span class="m">100\times0{,}9^n</span> part de 100 et diminue&nbsp;: elle n'atteindra <strong>jamais</strong> 120. Le calcul «&nbsp;à l'aveugle&nbsp;» donnerait <span class="m">n\leq\frac{\ln1{,}2}{\ln0{,}9}\approx-1{,}73</span>&nbsp;: aucun entier naturel. Regarder le sens de variation d'abord évite ce piège.</p>
+    <p><strong>La suite peut-elle arriver jusqu'au seuil&nbsp;?</strong> La suite <span class="m">100\times0{,}9^n</span> commence à 100 et elle diminue. Elle n'arrivera <strong>jamais</strong> à 120. Si on fait quand même le calcul, on trouve <span class="m">n\leq\frac{\ln1{,}2}{\ln0{,}9}\approx-1{,}73</span>&nbsp;: c'est impossible, car un indice n'est jamais négatif. Regardez donc d'abord si la suite augmente ou diminue.</p>
   </div>
 
   <div data-rappel-equation>
-    <p>Une inéquation se résout avec la même règle qu'une équation, plus une précaution&nbsp;: multiplier ou diviser les deux membres par un nombre <strong>négatif</strong> inverse le sens. Dans <span class="m">n\ln0{,}85&lt;\ln0{,}375</span>, on divise par <span class="m">\ln0{,}85&lt;0</span>&nbsp;: <span class="m">n&gt;\frac{\ln0{,}375}{\ln0{,}85}</span>.</p>
+    <p>On résout une inéquation comme une équation, avec une règle en plus&nbsp;: quand on multiplie ou divise les deux membres par un nombre <strong>négatif</strong>, il faut changer le sens de l'inégalité. Dans <span class="m">n\ln0{,}85&lt;\ln0{,}375</span>, on divise par <span class="m">\ln0{,}85&lt;0</span>, donc on obtient <span class="m">n&gt;\frac{\ln0{,}375}{\ln0{,}85}</span>.</p>
   </div>
 </section>
 
@@ -511,24 +511,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <p>Chaque copie contient <strong>une</strong> ligne fausse parmi les trois. Cliquez dessus.</p>
   <div class="copies">
     <div class="copie">
-      <div class="titre">Copie A · Premier <span class="m">n</span> tel que <span class="m">u_n=500+40n</span> dépasse 700</div>
-      <button type="button" class="ligne" data-r="Juste : «&nbsp;dépasser&nbsp;» donne $>$."><span class="m">500+40n&gt;700</span></button>
+      <div class="titre">Copie A · On cherche le premier <span class="m">n</span> pour lequel <span class="m">u_n=500+40n</span> dépasse 700</div>
+      <button type="button" class="ligne" data-r="Juste : «&nbsp;dépasser&nbsp;» s'écrit avec $>$."><span class="m">500+40n&gt;700</span></button>
       <button type="button" class="ligne" data-r="Juste : $40n>200$, puis on divise par 40."><span class="m">\iff n&gt;5</span></button>
-      <button type="button" class="ligne" data-faux="$n>5$ est strict : $n=5$ ne convient pas ($u_5=700$ ne dépasse pas 700). Le premier indice est 6 ($u_6=740$)."><span>premier indice&nbsp;: <span class="m">n=5</span></span></button>
+      <button type="button" class="ligne" data-faux="Il faut $n>5$, donc 5 n'est pas possible : $u_5=700$ est égal à 700, il ne dépasse pas 700. Le premier indice est 6 ($u_6=740$)."><span>premier indice&nbsp;: <span class="m">n=5</span></span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie B · Premier <span class="m">n</span> tel que <span class="m">2\,000\times0{,}9^n&lt;1\,000</span></div>
+      <div class="titre">Copie B · On cherche le premier <span class="m">n</span> pour lequel <span class="m">2\,000\times0{,}9^n&lt;1\,000</span></div>
       <button type="button" class="ligne" data-r="Juste : on divise par 2 000."><span class="m">0{,}9^n&lt;0{,}5</span></button>
-      <button type="button" class="ligne" data-faux="On divise par $\ln0{,}9<0$ : le sens s'inverse, $n>\dfrac{\ln0{,}5}{\ln0{,}9}\approx6{,}58$. Premier indice : 7."><span class="m">\iff n&lt;\dfrac{\ln0{,}5}{\ln0{,}9}\approx6{,}58</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant : la valeur diminue, elle ne peut pas être sous 1 000 au début et au-dessus ensuite."><span>donc <span class="m">n\in\{0,1,\dots,6\}</span></span></button>
+      <button type="button" class="ligne" data-faux="On divise par $\ln0{,}9<0$, donc il faut changer le sens : $n>\dfrac{\ln0{,}5}{\ln0{,}9}\approx6{,}58$. Le premier indice est 7."><span class="m">\iff n&lt;\dfrac{\ln0{,}5}{\ln0{,}9}\approx6{,}58</span></button>
+      <button type="button" class="ligne" data-r="Cette ligne est logique après la ligne d&#x27;avant, mais la ligne d&#x27;avant est fausse. L&#x27;erreur est plus haut. On pouvait la voir : la suite commence à 2 000 et diminue. Elle ne peut pas être en dessous de 1 000 dès le début."><span>donc <span class="m">n\in\{0,1,\dots,6\}</span></span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
-      <div class="titre">Copie C · Premier <span class="m">n</span> tel que <span class="m">1\,500\times1{,}04^n\geq2\,000</span></div>
-      <button type="button" class="ligne" data-faux="$1\,500$ <strong>multiplie</strong> la puissance : on divise, $1{,}04^n\geq\frac{2\,000}{1\,500}\approx1{,}3333$. Puis $n\geq\frac{\ln(4/3)}{\ln1{,}04}\approx7{,}33$ : 8 ans."><span class="m">1{,}04^n\geq2\,000-1\,500=500</span></button>
-      <button type="button" class="ligne" data-r="Ce calcul découle de la ligne précédente. L&#x27;erreur est avant."><span class="m">\iff n\geq\dfrac{\ln500}{\ln1{,}04}\approx158{,}5</span></button>
-      <button type="button" class="ligne" data-r="Cohérent avec la ligne précédente… 159 ans pour gagner un tiers à 4 % par an doit alerter."><span>premier indice&nbsp;: <span class="m">n=159</span></span></button>
+      <div class="titre">Copie C · On cherche le premier <span class="m">n</span> pour lequel <span class="m">1\,500\times1{,}04^n\geq2\,000</span></div>
+      <button type="button" class="ligne" data-faux="$1\,500$ <strong>multiplie</strong> la puissance. Il faut donc diviser, pas soustraire : $1{,}04^n\geq\frac{2\,000}{1\,500}\approx1{,}3333$. On trouve ensuite $n\geq\frac{\ln(4/3)}{\ln1{,}04}\approx7{,}33$. Le premier indice est 8."><span class="m">1{,}04^n\geq2\,000-1\,500=500</span></button>
+      <button type="button" class="ligne" data-r="Le calcul de cette ligne est juste, mais il part d&#x27;une ligne fausse. L&#x27;erreur est plus haut."><span class="m">\iff n\geq\dfrac{\ln500}{\ln1{,}04}\approx158{,}5</span></button>
+      <button type="button" class="ligne" data-r="Cette ligne est logique après la ligne d'avant, mais l'erreur est plus haut. On pouvait la voir : avec une hausse de 4 % par an, il ne faut pas 159 ans pour passer de 1 500 à 2 000."><span>premier indice&nbsp;: <span class="m">n=159</span></span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -538,7 +538,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="6">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Résolvez l'inéquation pas à pas, puis donnez le premier indice. Calculatrice nécessaire pour les logarithmes.</p>
+  <p>Résolvez l'inéquation étape par étape, puis donnez le premier indice. Il faut une calculatrice pour les logarithmes.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -548,17 +548,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li>«&nbsp;Au moins&nbsp;» : <span class="m">\geq</span>&nbsp;; «&nbsp;dépasser&nbsp;» : <span class="m">&gt;</span>&nbsp;; «&nbsp;atteindre&nbsp;» : <span class="m">=</span>, qui peut n'avoir aucune solution entière.</li>
-      <li>D'abord le sens de variation&nbsp;: le seuil est-il atteignable&nbsp;?</li>
-      <li>Géométrique&nbsp;: isoler <span class="m">q^n</span>, appliquer <span class="m">\ln</span>, diviser par <span class="m">\ln q</span>&nbsp;; si <span class="m">0&lt;q&lt;1</span>, le sens s'inverse.</li>
-      <li>Premier entier qui vérifie l'inégalité (pas l'arrondi le plus proche)&nbsp;; si la borne est entière, «&nbsp;&gt;&nbsp;» demande l'entier suivant.</li>
-      <li>Vérifier à l'indice trouvé et au précédent.</li>
+      <li>«&nbsp;Au moins&nbsp;» s'écrit <span class="m">\geq</span>. «&nbsp;Dépasser&nbsp;» s'écrit <span class="m">&gt;</span>. «&nbsp;Atteindre exactement&nbsp;» s'écrit <span class="m">=</span>, et parfois aucun indice n'est possible.</li>
+      <li>On regarde d'abord si la suite augmente ou diminue. Peut-elle arriver jusqu'au seuil&nbsp;?</li>
+      <li>Pour une suite géométrique, on isole <span class="m">q^n</span>, on applique <span class="m">\ln</span>, puis on divise par <span class="m">\ln q</span>. Si <span class="m">0&lt;q&lt;1</span>, il faut changer le sens de l'inégalité.</li>
+      <li>On prend le premier nombre entier qui vérifie l'inégalité. On n'arrondit pas au plus proche. Avec «&nbsp;&gt;&nbsp;», si la borne est un nombre entier, on prend l'entier suivant.</li>
+      <li>On vérifie en calculant le terme de l'indice trouvé et le terme juste avant.</li>
     </ol>
   </div>
   <div class="suite">
     <div class="carte"><b>Sur la feuille 1</b>Exercice 6 (partie II), puis la question de seuil de l'exercice 7.</div>
     <div class="carte"><b>Dans le cours</b>Le logarithme comme outil de résolution (I.2), «&nbsp;Prévoir le sens de variation&nbsp;» (II.2).</div>
-    <div class="carte"><b>Notion suivante</b>Modéliser une évolution&nbsp;: de la phrase à la suite.</div>
+    <div class="carte"><b>Notion suivante</b>Modéliser&nbsp;: passer d'un texte à une suite.</div>
   </div>
   <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques financières · Thibault Caillet</p>
 </section>
@@ -694,7 +694,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -763,7 +763,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -848,7 +848,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1001,7 +1001,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1046,12 +1046,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1420,9 +1420,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1553,10 +1553,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1748,10 +1748,10 @@ const app2 = v => nt(Math.round(v * 100) / 100);
     if (premier !== null) R.texte(premier, f(premier), `n = ${premier}`, {couleur: "var(--ok)", ancre: premier > 7 ? "end" : "start", dx: premier > 7 ? -10 : 10, dy: -10});
     const eq = suite === "ar" ? `2&nbsp;400 + 150<i>n</i>` : `2&nbsp;400 × 1,05<sup><i>n</i></sup>`, sym = {eq: "=", ge: "≥", gt: "&gt;"}[rel];
     const entier = Math.abs(b - Math.round(b)) < 1e-9;
-    mes.innerHTML = `${eq} ${sym} ${fr(S)}&nbsp;: borne réelle ${egal(b) === "=" ? "" : "≈\u00a0"}${fr(b, 2)}${entier ? " (un entier)" : ""}. ` +
-      (rel === "eq" ? (entier ? `<span class="okc">Solution : <i>n</i> = ${Math.round(b)}.</span>` : `<span class="pg">Aucun indice : la suite saute par-dessus ${fr(S)}.</span>`)
-        : premier === null ? "Aucun indice entre 0 et 10." : `<span class="okc">Premier indice : <i>n</i> = ${premier}</span> (<i>u</i><sub>${premier}</sub> ${egal(f(premier))} ${fr(f(premier), 2)}${premier > 0 ? `, alors que <i>u</i><sub>${premier - 1}</sub> ${egal(f(premier - 1))} ${fr(f(premier - 1), 2)}` : ""}).` +
-          (rel === "gt" && entier ? " La borne est entière : «&nbsp;dépasser&nbsp;» demande l'entier suivant." : ""));
+    mes.innerHTML = `${eq} ${sym} ${fr(S)}&nbsp;: la borne est ${egal(b) === "=" ? "" : "≈\u00a0"}${fr(b, 2)}${entier ? " (un entier)" : ""}. ` +
+      (rel === "eq" ? (entier ? `<span class="okc">Solution : <i>n</i> = ${Math.round(b)}.</span>` : `<span class="pg">Aucun indice n'est possible : aucun terme n'est égal à ${fr(S)}.</span>`)
+        : premier === null ? "Il n'y a pas de solution entre 0 et 10." : `<span class="okc">Premier indice : <i>n</i> = ${premier}</span> (<i>u</i><sub>${premier}</sub> ${egal(f(premier))} ${fr(f(premier), 2)}${premier > 0 ? `, alors que <i>u</i><sub>${premier - 1}</sub> ${egal(f(premier - 1))} ${fr(f(premier - 1), 2)}` : ""}).` +
+          (rel === "gt" && entier ? " La borne est un nombre entier : pour «&nbsp;dépasser&nbsp;», il faut prendre l'entier suivant." : ""));
   }
   r.addEventListener("input", dessiner);
   $("#p-suite").addEventListener("click", ev => { const x = ev.target.closest("button"); if (x) { suite = x.dataset.s; dessiner(); } });
@@ -1770,18 +1770,18 @@ function tirerAr4() {
     const b = (S - a) / r, rel2 = hausse ? rel : R4[rel], n = premier4(rel2, b), entier = Number.isInteger(arrondi(b));
     const bTeX = entier ? nt(arrondi(b)) : `${fracTeX(S - a, r)}${fracTeX(S - a, r).includes("frac") ? "\\approx" + app2(b) : ""}`;
     const f = k => a + r * k;
-    return { consigne: `Avec $u_n=${ent4(a)}${sg(r)}n$, trouvez le premier $n$ tel que $u_n${rel}${ent4(S)}$.`, depart: `${ent4(a)}${sg(r)}n${rel}${ent4(S)}`, brut: {f, rel, S, n},
+    return { consigne: `On donne la suite $u_n=${ent4(a)}${sg(r)}n$. Trouvez le premier $n$ pour lequel $u_n${rel}${ent4(S)}$.`, depart: `${ent4(a)}${sg(r)}n${rel}${ent4(S)}`, brut: {f, rel, S, n},
       etapes: [
-        { question: "première opération&nbsp;?", choix: `$\\fct{z-${ent4(a)}}$`, ok: `Oui : on retire $${ent4(a)}$ des deux côtés ; le sens ne change pas.`, indice: `Isolez $${r}n$ : retirez $${ent4(a)}$.`,
-          faux: [{choix: `$\\fct{z/${nt(r, true)}}$`, v: "non", r: `Il faudrait diviser <strong>tout</strong> le membre : retirez d'abord $${ent4(a)}$.`}, {choix: `$\\fct{z+${ent4(a)}}$`, v: "non", r: "Pour faire disparaître $+" + ent4(a) + "$, on retire."}],
+        { question: "quelle opération faut-il faire en premier&nbsp;?", choix: `$\\fct{z-${ent4(a)}}$`, ok: `Oui : on enlève $${ent4(a)}$ des deux côtés. Le sens ne change pas.`, indice: `À côté de $${r}n$, il y a $${ent4(a)}$. Il faut d'abord enlever ce nombre.`,
+          faux: [{choix: `$\\fct{z/${nt(r, true)}}$`, v: "non", r: `Pour diviser, il faudrait diviser <strong>tout</strong> le membre. C'est plus simple d'enlever d'abord $${ent4(a)}$.`}, {choix: `$\\fct{z+${ent4(a)}}$`, v: "non", r: "Pour faire disparaître $+" + ent4(a) + "$, il faut soustraire, pas ajouter."}],
           ligne: `${r}n${rel}${ent4(S - a)}`, note: `\\fct{z-${ent4(a)}}` },
-        { question: `on divise par $${r}$ : le sens&nbsp;?`, choix: hausse ? "conservé" : "inversé", ok: hausse ? `Oui : $${r}>0$.` : `Oui : $${r}<0$, diviser par un négatif inverse le sens.`, indice: `$${r}$ est-il positif ou négatif ?`,
-          faux: [{choix: hausse ? "inversé" : "conservé", v: "non", r: hausse ? `$${r}$ est positif : le sens est conservé.` : `$${r}$ est négatif : le sens s'inverse.`}],
+        { question: `on divise par $${r}$. Faut-il changer le sens de l'inégalité&nbsp;?`, choix: hausse ? "non, le sens ne change pas" : "oui, il faut changer le sens", ok: hausse ? `Oui : on divise par un nombre positif, donc le sens ne change pas.` : `Oui : on divise par un nombre négatif, donc le sens change.`, indice: `$${r}$ est-il positif ou négatif ?`,
+          faux: [{choix: hausse ? "oui, il faut changer le sens" : "non, le sens ne change pas", v: "non", r: hausse ? `$${r}$ est positif : le sens ne change pas.` : `$${r}$ est négatif : il faut changer le sens.`}],
           ligne: `n${rel2}${bTeX}`, note: `\\fct{z/${nt(r, true)}}` }],
-      question: "Dernière étape : le premier indice $n$ qui convient.", inconnue: "n", reponse: n,
-      retourFaux: v => egaux(v, n - 1) ? `$n=${n - 1}$ ne vérifie pas $n${rel2}${app2(b)}$${entier && rel2 === ">" ? " : l'inégalité est stricte" : ""}. Vérifiez : $u_{${n - 1}}=${ent4(f(n - 1))}$.` : !Number.isInteger(v) ? "Un indice est un entier." : "Ce n'est pas le premier indice qui convient.",
-      aideFinale: `Le premier entier ${rel2 === ">" ? "strictement supérieur" : "supérieur ou égal"} à $${app2(b)}$.`,
-      verif: `Vérification : $u_{${n - 1}}=${ent4(f(n - 1))}$ ne convient pas, $u_{${n}}=${ent4(f(n))}$ convient ✓.` };
+      question: "Dernière étape : quel est le premier indice $n$ possible ?", inconnue: "n", reponse: n,
+      retourFaux: v => egaux(v, n - 1) ? `Il faut $n${rel2}${app2(b)}$, donc $n=${n - 1}$ n'est pas possible${entier && rel2 === ">" ? " : $n$ doit être plus grand, pas égal" : ""}. Vérifiez : $u_{${n - 1}}=${ent4(f(n - 1))}$.` : !Number.isInteger(v) ? "Un indice est toujours un nombre entier." : "Ce n'est pas le premier indice possible.",
+      aideFinale: `Cherchez le premier nombre entier ${rel2 === ">" ? "plus grand que" : "plus grand que ou égal à"} $${app2(b)}$.`,
+      verif: `Vérification : pour $n=${n - 1}$, $u_{${n - 1}}=${ent4(f(n - 1))}$, l'inégalité est fausse. Pour $n=${n}$, $u_{${n}}=${ent4(f(n))}$, l'inégalité est vraie ✓.` };
   }
 }
 const CAS4 = [[1.02, [1.1, 1.2, 1.25, 1.5]], [1.03, [1.2, 1.25, 1.5, 2]], [1.04, [1.2, 1.5, 2]], [1.05, [1.25, 1.5, 2, 3]], [1.1, [1.5, 2, 3]], [1.2, [2, 3, 5]], [.9, [.5, .4, .25]], [.85, [.5, .3, .4]], [.8, [.5, .2, .25]], [.95, [.75, .5, .6]]];
@@ -1791,21 +1791,21 @@ function tirerGe4() {
     const rel = hausse ? choisir(["\\geq", ">"]) : choisir(["\\leq", "<"]), rel2 = hausse ? rel : R4[rel], b = Math.log(K) / Math.log(q);
     if (b - Math.floor(b) < .04 || Math.ceil(b) - b < .04) continue; // borne trop proche d'un entier : ambiguë à la calculatrice
     const n = premier4(rel2, b), f = k => a * q ** k;
-    return { consigne: `Avec $u_n=${ent4(a)}\\times${nt(q)}^n$, trouvez le premier $n$ tel que $u_n${rel}${ent4(S)}$.`, depart: `${ent4(a)}\\times${nt(q)}^n${rel}${ent4(S)}`, brut: {f, rel, S, n},
+    return { consigne: `On donne la suite $u_n=${ent4(a)}\\times${nt(q)}^n$. Trouvez le premier $n$ pour lequel $u_n${rel}${ent4(S)}$.`, depart: `${ent4(a)}\\times${nt(q)}^n${rel}${ent4(S)}`, brut: {f, rel, S, n},
       etapes: [
-        { question: "première opération&nbsp;?", choix: `$\\fct{z/${ent4(a)}}$`, ok: "Oui : on isole la puissance ($" + ent4(a) + ">0$, le sens est conservé).", indice: "Isolez d'abord la puissance.",
-          faux: [{choix: `$\\fct{z-${ent4(a)}}$`, v: "non", r: `$${ent4(a)}$ <strong>multiplie</strong> la puissance : on divise.`}, {choix: "$\\fct{\\ln z}$", v: "bof", r: "C'est possible, mais il faudrait développer $\\ln(" + ent4(a) + "\\times" + nt(q) + "^n)$. Isolez d'abord la puissance : c'est plus court."}],
+        { question: "quelle opération faut-il faire en premier&nbsp;?", choix: `$\\fct{z/${ent4(a)}}$`, ok: "Oui : on isole la puissance. $" + ent4(a) + "$ est positif, donc le sens ne change pas.", indice: "Il faut d'abord isoler la puissance. Par quel nombre est-elle multipliée ?",
+          faux: [{choix: `$\\fct{z-${ent4(a)}}$`, v: "non", r: `$${ent4(a)}$ <strong>multiplie</strong> la puissance : il faut diviser, pas soustraire.`}, {choix: "$\\fct{\\ln z}$", v: "bof", r: "C'est possible, mais plus long : il faut ensuite développer $\\ln(" + ent4(a) + "\\times" + nt(q) + "^n)$. C'est plus simple d'isoler d'abord la puissance."}],
           ligne: `${nt(q)}^n${rel}${nt(K)}`, note: `\\fct{z/${ent4(a)}}` },
-        { question: "pour faire descendre l'exposant&nbsp;?", choix: "$\\fct{\\ln z}$, sens conservé", ok: "Oui : $\\ln$ est croissante, et $\\ln(q^n)=n\\ln q$.", indice: "Quelle fonction fait descendre un exposant ? Est-elle croissante ?",
-          faux: [{choix: "$\\fct{\\ln z}$, sens inversé", v: "non", r: "$\\ln$ est croissante : elle conserve le sens."}, {choix: `$\\fct{z/${nt(q)}}$`, v: "non", r: "Diviser par $" + nt(q) + "$ ne fait pas descendre l'exposant."}],
+        { question: "comment faire descendre l'exposant $n$&nbsp;?", choix: "$\\fct{\\ln z}$, sans changer le sens", ok: "Oui : la fonction $\\ln$ est croissante, donc le sens ne change pas. Et $\\ln(q^n)=n\\ln q$.", indice: "Quelle fonction fait descendre un exposant ? Est-elle croissante ?",
+          faux: [{choix: "$\\fct{\\ln z}$, en changeant le sens", v: "non", r: "La fonction $\\ln$ est croissante : le sens ne change pas."}, {choix: `$\\fct{z/${nt(q)}}$`, v: "non", r: "Quand on divise par $" + nt(q) + "$, l'exposant ne descend pas."}],
           ligne: `n\\ln ${nt(q)}${rel}\\ln ${nt(K)}`, note: "\\fct{\\ln z}" },
-        { question: `on divise par $\\ln ${nt(q)}$ : le sens&nbsp;?`, choix: hausse ? "conservé" : "inversé", ok: hausse ? `Oui : $${nt(q)}>1$, donc $\\ln ${nt(q)}>0$.` : `Oui : $${nt(q)}<1$, donc $\\ln ${nt(q)}<0$.`, indice: `$${nt(q)}$ est-il plus petit ou plus grand que 1 ?`,
-          faux: [{choix: hausse ? "inversé" : "conservé", v: "non", r: hausse ? `$\\ln ${nt(q)}$ est positif, car $${nt(q)}>1$.` : `$\\ln ${nt(q)}$ est négatif, car $${nt(q)}<1$ : le sens s'inverse.`}],
+        { question: `on divise par $\\ln ${nt(q)}$. Faut-il changer le sens de l'inégalité&nbsp;?`, choix: hausse ? "non, le sens ne change pas" : "oui, il faut changer le sens", ok: hausse ? `Oui : $${nt(q)}>1$, donc $\\ln ${nt(q)}>0$. Le sens ne change pas.` : `Oui : $${nt(q)}<1$, donc $\\ln ${nt(q)}<0$. Le sens change.`, indice: `$${nt(q)}$ est-il plus petit ou plus grand que 1 ?`,
+          faux: [{choix: hausse ? "oui, il faut changer le sens" : "non, le sens ne change pas", v: "non", r: hausse ? `$\\ln ${nt(q)}$ est positif, car $${nt(q)}>1$. Le sens ne change donc pas.` : `$\\ln ${nt(q)}$ est négatif, car $${nt(q)}<1$. Il faut donc changer le sens.`}],
           ligne: `n${rel2}\\dfrac{\\ln ${nt(K)}}{\\ln ${nt(q)}}\\approx${app2(b)}`, note: `\\fct{z/\\ln ${nt(q)}}` }],
-      question: "Dernière étape : le premier indice $n$ qui convient.", inconnue: "n", reponse: n,
-      retourFaux: v => egaux(v, n - 1) ? `$n=${n - 1}$ ne vérifie pas $n${rel2}${app2(b)}$ : on ne prend pas l'arrondi le plus proche. $u_{${n - 1}}${egTeX(f(n - 1))}$.` : !Number.isInteger(v) ? "Un indice est un entier." : "Ce n'est pas le premier indice qui convient.",
-      aideFinale: `Le premier entier supérieur à $${app2(b)}$.`,
-      verif: `Vérification : $u_{${n - 1}}${egTeX(f(n - 1))}$ ne convient pas, $u_{${n}}${egTeX(f(n))}$ convient ✓.` };
+      question: "Dernière étape : quel est le premier indice $n$ possible ?", inconnue: "n", reponse: n,
+      retourFaux: v => egaux(v, n - 1) ? `Il faut $n${rel2}${app2(b)}$, donc $n=${n - 1}$ est trop petit. Vérifiez : $u_{${n - 1}}${egTeX(f(n - 1))}$.` : !Number.isInteger(v) ? "Un indice est toujours un nombre entier." : "Ce n'est pas le premier indice possible.",
+      aideFinale: `Cherchez le premier nombre entier plus grand que $${app2(b)}$.`,
+      verif: `Vérification : pour $n=${n - 1}$, $u_{${n - 1}}${egTeX(f(n - 1))}$, l'inégalité est fausse. Pour $n=${n}$, $u_{${n}}${egTeX(f(n))}$, l'inégalité est vraie ✓.` };
   }
 }
 const tirerExo = () => Math.random() < .4 ? tirerAr4() : tirerGe4();
@@ -1815,34 +1815,34 @@ exerciceGuide($("#exo"), {tirer: tirerExo, cle: PAGE, suite: "l'exercice 6 de la
 const qN4 = (enonce, n, faux, corr, controle) => ({enonce, corr, controle, choix: [{t: `$n=${n}$`, ok: true}, ...faux.map(([t, r]) => ({t: typeof t === "number" ? `$n=${t}$` : t, r}))]});
 const QCM = [
   () => { const a = choisir([500, 1000, 1200]), r = choisir([30, 40, 60, 70, 80]), n0 = alea(4, 12), S = a + r * n0 + alea(1, r - 1), b = (S - a) / r, n = Math.ceil(b);
-    return qN4(`Avec $u_n=${ent4(a)}+${r}n$, quel est le premier $n$ tel que $u_n\\geq${ent4(S)}$&nbsp;?`, n, [[n - 1, `$n\\geq${app2(b)}$ : ${n - 1} est trop petit ($u_{${n - 1}}=${ent4(a + r * (n - 1))}$).`], [`$n${egTeX(b)}$`, "Un indice est un entier."], [n + 1, `$u_{${n}}=${ent4(a + r * n)}$ convient déjà.`]],
-      `<p>$${r}n\\geq${S - a}\\iff n\\geq\\frac{${S - a}}{${r}}${egTeX(b)}$ : premier entier ${n}. $u_{${n - 1}}=${ent4(a + r * (n - 1))}$, $u_{${n}}=${ent4(a + r * n)}$.</p>`,
+    return qN4(`On donne la suite $u_n=${ent4(a)}+${r}n$. Quel est le premier $n$ pour lequel $u_n\\geq${ent4(S)}$&nbsp;?`, n, [[n - 1, `Il faut $n\\geq${app2(b)}$, donc ${n - 1} est trop petit ($u_{${n - 1}}=${ent4(a + r * (n - 1))}$).`], [`$n${egTeX(b)}$`, "Un indice est toujours un nombre entier."], [n + 1, `$u_{${n}}=${ent4(a + r * n)}$ est déjà assez grand. On cherche le <strong>premier</strong> indice.`]],
+      `<p>$${r}n\\geq${S - a}\\iff n\\geq\\frac{${S - a}}{${r}}${egTeX(b)}$. Le premier entier possible est ${n}. Vérification : $u_{${n - 1}}=${ent4(a + r * (n - 1))}$, $u_{${n}}=${ent4(a + r * n)}$.</p>`,
       () => a + r * n >= S && a + r * (n - 1) < S ? [] : ["faux"]); },
   () => { const a = choisir([300, 500, 900]), r = choisir([20, 25, 40, 50]), n0 = alea(4, 15), S = a + r * n0;
-    return qN4(`Avec $u_n=${a}+${r}n$, quel est le premier $n$ tel que $u_n$ <strong>dépasse</strong> ${ent4(S)}&nbsp;?`, n0 + 1, [[n0, `$u_{${n0}}=${ent4(S)}$ est égal au seuil : il ne le dépasse pas.`], [n0 - 1, "Trop petit."]],
-      `<p>$${a}+${r}n>${ent4(S)}\\iff n>${n0}$ (inégalité stricte) : premier entier ${n0 + 1}. $u_{${n0}}=${ent4(S)}$ ne dépasse pas.</p>`,
+    return qN4(`On donne la suite $u_n=${a}+${r}n$. Quel est le premier $n$ pour lequel $u_n$ <strong>dépasse</strong> ${ent4(S)}&nbsp;?`, n0 + 1, [[n0, `$u_{${n0}}=${ent4(S)}$ est égal au seuil : il ne le dépasse pas.`], [n0 - 1, `$u_{${n0 - 1}}=${ent4(S - r)}$ est plus petit que le seuil.`]],
+      `<p>$${a}+${r}n>${ent4(S)}\\iff n>${n0}$. Le premier entier possible est ${n0 + 1}, car $u_{${n0}}=${ent4(S)}$ est égal au seuil : il ne le dépasse pas.</p>`,
       () => a + r * (n0 + 1) > S && !(a + r * n0 > S) ? [] : ["faux"]); },
   () => { const a = choisir([100, 250, 400]), r = choisir([6, 7, 8, 9, 12]), n0 = alea(5, 15), S = a + r * n0 + alea(1, r - 1), b = (S - a) / r;
-    return { enonce: `Avec $u_n=${a}+${r}n$, pour quel $n$ a-t-on $u_n=${S}$&nbsp;?`, choix: [{t: "aucun indice", ok: true}, {t: `l'indice $n=${Math.ceil(b)}$`, r: `$u_{${Math.ceil(b)}}=${a + r * Math.ceil(b)}\\neq${S}$.`}, {t: `l'indice $n=${Math.floor(b)}$`, r: `$u_{${Math.floor(b)}}=${a + r * Math.floor(b)}\\neq${S}$.`}, {t: `l'indice $n${egTeX(b)}$`, r: "Un indice est un entier."}],
-      corr: `<p>$n=\\frac{${S - a}}{${r}}${egTeX(b)}$ n'est pas entier : la suite passe de $u_{${Math.floor(b)}}=${a + r * Math.floor(b)}$ à $u_{${Math.ceil(b)}}=${a + r * Math.ceil(b)}$ sans valoir ${S}.</p>`,
+    return { enonce: `On donne la suite $u_n=${a}+${r}n$. Pour quel $n$ a-t-on $u_n=${S}$&nbsp;?`, choix: [{t: "aucun indice n'est possible", ok: true}, {t: `l'indice $n=${Math.ceil(b)}$`, r: `$u_{${Math.ceil(b)}}=${a + r * Math.ceil(b)}\\neq${S}$.`}, {t: `l'indice $n=${Math.floor(b)}$`, r: `$u_{${Math.floor(b)}}=${a + r * Math.floor(b)}\\neq${S}$.`}, {t: `l'indice $n${egTeX(b)}$`, r: "Un indice est toujours un nombre entier."}],
+      corr: `<p>$n=\\frac{${S - a}}{${r}}${egTeX(b)}$ n'est pas un nombre entier. La suite passe de $u_{${Math.floor(b)}}=${a + r * Math.floor(b)}$ à $u_{${Math.ceil(b)}}=${a + r * Math.ceil(b)}$. Aucun terme n'est égal à ${S}.</p>`,
       controle: () => Number.isInteger(arrondi(b)) ? ["b entier"] : [] }; },
   () => { const [q, K] = choisir([[1.03, 1.5], [1.04, 2], [1.05, 1.5], [1.02, 1.3], [1.06, 2], [1.08, 1.5], [1.1, 3]]), a = choisir([1000, 2000, 5000]), b = Math.log(K) / Math.log(q), n = Math.ceil(b);
-    return qN4(`Un capital $C_n=${ent4(a)}\\times${nt(q)}^n$. Premier $n$ tel que $C_n\\geq${ent4(a * K)}$&nbsp;?`, n, [[Math.floor(b), `$n\\geq${app2(b)}$ : on prend l'entier <strong>supérieur</strong>.`], [Math.ceil(arrondi((K - 1) / (q - 1))), "Le capital ne croît pas d'une somme fixe : il faut un logarithme."], [Math.round(Math.log(K) / q), `On divise par $\\ln ${nt(q)}$, pas par $${nt(q)}$.`]],
-      `<p>$${nt(q)}^n\\geq${nt(K)}\\iff n\\geq\\frac{\\ln ${nt(K)}}{\\ln ${nt(q)}}\\approx${app2(b)}$ ($\\ln ${nt(q)}>0$) : $n=${n}$.</p>`,
+    return qN4(`Après $n$ années, un placement vaut $C_n=${ent4(a)}\\times${nt(q)}^n$ euros. Quel est le premier $n$ pour lequel $C_n\\geq${ent4(a * K)}$&nbsp;?`, n, [[Math.floor(b), `Il faut $n\\geq${app2(b)}$, donc ${Math.floor(b)} est trop petit : on prend l'entier <strong>au-dessus</strong>.`], [Math.ceil(arrondi((K - 1) / (q - 1))), "Le capital n'augmente pas de la même somme chaque année. Il faut utiliser un logarithme."], [Math.round(Math.log(K) / q), `Il faut diviser par $\\ln ${nt(q)}$, pas par $${nt(q)}$.`]],
+      `<p>$${nt(q)}^n\\geq${nt(K)}\\iff n\\geq\\frac{\\ln ${nt(K)}}{\\ln ${nt(q)}}\\approx${app2(b)}$ (le sens ne change pas, car $\\ln ${nt(q)}>0$). Donc $n=${n}$.</p>`,
       () => a * q ** n >= a * K && a * q ** (n - 1) < a * K ? [] : ["faux"]); },
   () => { const [q, K] = choisir([[.9, .5], [.8, .3], [.85, .4], [.95, .6], [.9, .3], [.8, .5]]), a = choisir([2000, 10000, 20000]), b = Math.log(K) / Math.log(q), n = Math.ceil(b);
-    return qN4(`Une valeur $V_n=${ent4(a)}\\times${nt(q)}^n$. Premier $n$ tel que $V_n<${ent4(arrondi(a * K))}$&nbsp;?`, n, [["aucun : la solution est $n<" + app2(b) + "$", `On divise par $\\ln ${nt(q)}<0$ : le sens s'inverse.`], [Math.floor(b), "Trop petit : on prend l'entier supérieur."]],
-      `<p>$${nt(q)}^n<${nt(K)}\\iff n\\ln ${nt(q)}<\\ln ${nt(K)}\\iff n>\\frac{\\ln ${nt(K)}}{\\ln ${nt(q)}}\\approx${app2(b)}$ (sens inversé : $\\ln ${nt(q)}<0$). Donc $n=${n}$.</p>`,
+    return qN4(`Après $n$ années, une machine vaut $V_n=${ent4(a)}\\times${nt(q)}^n$ euros. Quel est le premier $n$ pour lequel $V_n<${ent4(arrondi(a * K))}$&nbsp;?`, n, [["aucun : la solution est $n<" + app2(b) + "$", `On divise par $\\ln ${nt(q)}<0$ : il faut changer le sens de l'inégalité.`], [Math.floor(b), "C'est trop petit : il faut prendre l'entier au-dessus."]],
+      `<p>$${nt(q)}^n<${nt(K)}\\iff n\\ln ${nt(q)}<\\ln ${nt(K)}\\iff n>\\frac{\\ln ${nt(K)}}{\\ln ${nt(q)}}\\approx${app2(b)}$ (on change le sens, car $\\ln ${nt(q)}<0$). Donc $n=${n}$.</p>`,
       () => a * q ** n < a * K && a * q ** (n - 1) >= a * K ? [] : ["faux"]); },
   () => { const S = choisir([5000, 10000, 15000]);
-    return { enonce: `«&nbsp;Le premier mois où le capital dépasse ${fr(S)}&nbsp;€&nbsp;» se traduit par&nbsp;:`, choix: [{t: `$C_n>${ent4(S)}$`, ok: true}, {t: `$C_n\\geq${ent4(S)}$`, r: "« Dépasser » est strict ; $\\geq$ traduit « au moins »."}, {t: `$C_n=${ent4(S)}$`, r: "Le capital peut sauter par-dessus la valeur exacte."}, {t: `$C_n<${ent4(S)}$`, r: "Ce serait « rester sous »."}],
-      corr: "<p>«&nbsp;Dépasser&nbsp;» : strictement plus grand. «&nbsp;Au moins&nbsp;» : $\\geq$.</p>" }; },
+    return { enonce: `On note $C_n$ le capital après $n$ mois. On cherche «&nbsp;le premier mois où le capital dépasse ${fr(S)}&nbsp;€&nbsp;». Quelle inégalité faut-il écrire&nbsp;?`, choix: [{t: `$C_n>${ent4(S)}$`, ok: true}, {t: `$C_n\\geq${ent4(S)}$`, r: "$\\geq$ veut dire « au moins ». « Dépasser » veut dire « être plus grand », pas « être égal »."}, {t: `$C_n=${ent4(S)}$`, r: "Le capital ne sera peut-être jamais exactement égal à cette somme."}, {t: `$C_n<${ent4(S)}$`, r: "$<$ veut dire « être plus petit ». C'est le contraire."}],
+      corr: "<p>«&nbsp;Dépasser&nbsp;» s'écrit avec $>$. «&nbsp;Au moins&nbsp;» s'écrit avec $\\geq$.</p>" }; },
   () => { const a = choisir([100, 500, 1000]), q = choisir([.8, .9, .95]), k = choisir([1.2, 1.5, 2]);
-    return { enonce: `La suite $u_n=${a}\\times${nt(q)}^n$ atteint-elle un jour au moins ${fr(a * k)}&nbsp;?`, choix: [{t: "Non, jamais", ok: true}, {t: "Oui, dès $n=0$", r: `$u_0=${a}<${fr(a * k)}$.`}, {t: `Oui, pour $n\\geq${Math.ceil(Math.log(k) / Math.log(1 / q))}$`, r: "La suite diminue : elle s'éloigne du seuil."}],
-      corr: `<p>$u_0=${a}$ et $0<q=${nt(q)}<1$ : la suite est décroissante, tous les termes sont au plus ${a} : jamais ${fr(a * k)}.</p>` }; },
+    return { enonce: `On donne la suite $u_n=${a}\\times${nt(q)}^n$. Un de ses termes est-il plus grand que ou égal à ${fr(a * k)}&nbsp;?`, choix: [{t: "Non, jamais", ok: true}, {t: "Oui, dès $n=0$", r: `$u_0=${a}$ est plus petit que ${fr(a * k)}.`}, {t: `Oui, pour $n\\geq${Math.ceil(Math.log(k) / Math.log(1 / q))}$`, r: "La suite diminue. Ses termes sont de plus en plus petits."}],
+      corr: `<p>$u_0=${a}$ et $0<q=${nt(q)}<1$ : la suite est décroissante. Aucun terme n'est plus grand que ${a}. La suite n'arrive donc jamais à ${fr(a * k)}.</p>` }; },
   () => { const b = alea(3, 15) + choisir([.17, .32, .58, .81]), n = Math.ceil(b);
-    return { enonce: `On a trouvé $n>${nt(b)}$ pour une suite croissante. Quels termes calculer pour vérifier le premier indice&nbsp;?`, choix: [{t: `$u_{${n - 1}}$ et $u_{${n}}$`, ok: true}, {t: `$u_{${nt(b)}}$`, r: "Un indice est un entier."}, {t: `$u_0$ et $u_{${n}}$`, r: "C'est l'indice précédent qui montre que " + n + " est bien le premier."}, {t: `$u_{${n}}$ et $u_{${n + 1}}$`, r: "Il faut montrer que l'indice précédent ne convient pas."}],
-      corr: `<p>Premier entier : ${n}. On vérifie que $u_{${n}}$ convient et que $u_{${n - 1}}$ ne convient pas.</p>` }; },
+    return { enonce: `Une suite est croissante. On cherche le premier indice où elle dépasse un seuil. Le calcul donne $n>${nt(b)}$. Quels termes faut-il calculer pour vérifier le premier indice&nbsp;?`, choix: [{t: `$u_{${n - 1}}$ et $u_{${n}}$`, ok: true}, {t: `$u_{${nt(b)}}$`, r: "Un indice est toujours un nombre entier."}, {t: `$u_0$ et $u_{${n}}$`, r: "Il faut calculer le terme juste avant, pas $u_0$, pour montrer que " + n + " est bien le premier indice."}, {t: `$u_{${n}}$ et $u_{${n + 1}}$`, r: "Il faut calculer le terme juste avant, pour montrer qu'il ne dépasse pas encore le seuil."}],
+      corr: `<p>Le premier entier possible est ${n}. On vérifie que $u_{${n}}$ dépasse le seuil et que $u_{${n - 1}}$ ne le dépasse pas.</p>` }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

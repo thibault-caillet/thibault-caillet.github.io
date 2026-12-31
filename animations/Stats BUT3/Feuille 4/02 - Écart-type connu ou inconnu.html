@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 4 · Notion 2 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Écart-type connu ou inconnu&nbsp;?</h1>
-  <p class="chapeau">Deux tests pour une moyenne, et une seule question pour choisir&nbsp;: d'où vient l'écart-type&nbsp;? Il faut aussi savoir reconnaître les cas où aucun des deux ne convient.</p>
+  <p class="chapeau">Pour tester une moyenne, il y a deux tests&nbsp;: un avec la loi normale, un avec la loi de Student. Pour choisir, il faut se demander d'où vient l'écart-type. Parfois, on ne peut faire aucun de ces deux tests.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Même calcul, deux bornes</h2>
-<p>Deux analystes obtiennent la même statistique&nbsp;: 2,1. Le premier connaît l'écart-type de la population. Le second l'a estimé sur 10 valeurs. Leur test est bilatéral, au seuil de 5&nbsp;%.</p>
+<h2>Le même calcul, mais deux bornes différentes</h2>
+<p>Deux personnes font un test bilatéral au seuil de 5&nbsp;%. Elles trouvent la même statistique de test&nbsp;: 2,1. La première connaît l'écart-type de la population. La deuxième ne le connaît pas&nbsp;: elle l'a estimé avec 10 valeurs.</p>
 <div class="qcm">
-  <p class="question">Prennent-ils la même décision&nbsp;?</p>
+  <p class="question">Ces deux personnes prennent-elles la même décision&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Sa borne est 1,96. Celle du second est 2,262&nbsp;: il doit être plus prudent."><span>non&nbsp;: seul le premier rejette <span class="m">H_0</span></span></button>
-    <button type="button" data-v="non" data-r="La borne dépend de la loi de référence."><span>oui&nbsp;: la statistique est la même</span></button>
-    <button type="button" data-v="non" data-r="Le second a moins d'informations. Sa borne est plus loin."><span>non&nbsp;: seul le second rejette <span class="m">H_0</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. La borne de la première personne est 1,96 et 2,1 est plus grand. La borne de la deuxième est 2,262 et 2,1 est plus petit."><span>non&nbsp;: seule la première rejette <span class="m">H_0</span></span></button>
+    <button type="button" data-v="non" data-r="La statistique est la même, mais la borne est différente&nbsp;: elle dépend de la loi de référence."><span>oui&nbsp;: la statistique est la même</span></button>
+    <button type="button" data-v="non" data-r="C'est le contraire. La deuxième personne a moins d'informations, donc sa borne est plus grande."><span>non&nbsp;: seule la deuxième rejette <span class="m">H_0</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>La prudence diminue avec <span class="m">n</span></h2>
-<p>Voici la borne de la loi normale et celle de Student. La statistique observée vaut 2,1. Augmentez la taille de l'échantillon.</p>
+<h2>Que se passe-t-il quand <span class="m">n</span> augmente&nbsp;?</h2>
+<p>Voici la borne de la loi normale et celle de Student. La statistique de test est 2,1. Avec le curseur, augmentez la taille de l'échantillon.</p>
 <div class="scene">
 <svg class="graphe" id="g-2" role="img" aria-label="Bornes normale et de Student"></svg>
 <div class="mesure" id="m-2" aria-live="polite"></div>
@@ -457,41 +457,41 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="qcm">
   <p class="question">Pour <span class="m">n=100\text{,}</span> peut-on dire que <span class="m">\sigma</span> est connu&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. C'est toujours Student, même si le résultat change peu."><span>non, mais les deux bornes sont presque égales</span></button>
-    <button type="button" data-v="bof" data-r="$\sigma$ reste estimé. Un grand échantillon l'estime mieux, c'est tout."><span>oui&nbsp;: l'échantillon est grand</span></button>
-    <button type="button" data-v="non" data-r="Elles valent environ 1,98 et 1,96."><span>non, et les deux bornes sont très différentes</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Il faut toujours utiliser la loi de Student, même si le résultat est presque le même."><span>non, mais les deux bornes sont presque égales</span></button>
+    <button type="button" data-v="bof" data-r="Non. Avec un grand échantillon, l'estimation de $\sigma$ est meilleure, mais c'est toujours une estimation."><span>oui&nbsp;: l'échantillon est grand</span></button>
+    <button type="button" data-v="non" data-r="Non, les deux bornes sont très proches&nbsp;: environ 1,98 et 1,96."><span>non, et les deux bornes sont très différentes</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong><span class="m">\sigma</span> connu</strong>&nbsp;: <span class="m">z_{\text{obs}}=\frac{\bar x-\mu_0}{\sigma/\sqrt n}\text{,}</span> loi normale.</p>
-<p><strong><span class="m">\sigma</span> inconnu</strong>&nbsp;: <span class="m">t_{\text{obs}}=\frac{\bar x-\mu_0}{s/\sqrt n}\text{,}</span> Student à <span class="m">n-1</span> degrés de liberté.</p>
-<p>C'est la connaissance de <span class="m">\sigma</span> qui décide, pas la taille de l'échantillon.</p>
+<p><strong><span class="m">\sigma</span> connu</strong>&nbsp;: <span class="m">z_{\text{obs}}=\frac{\bar x-\mu_0}{\sigma/\sqrt n}\text{,}</span> avec la loi normale.</p>
+<p><strong><span class="m">\sigma</span> inconnu</strong>&nbsp;: <span class="m">t_{\text{obs}}=\frac{\bar x-\mu_0}{s/\sqrt n}\text{,}</span> avec la loi de Student à <span class="m">n-1</span> degrés de liberté.</p>
+<p>Pour choisir la loi, on se demande si <span class="m">\sigma</span> est connu. On ne regarde pas la taille de l'échantillon.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="4 et 6">
 <div class="num">3 · La méthode</div>
-<h2>Trois questions avant de calculer</h2>
+<h2>Trois questions à se poser avant de calculer</h2>
 <div class="encadre">
 <ol>
 <li>Compare-t-on <strong>une</strong> moyenne à une valeur de référence&nbsp;? Sinon, il faut un autre test.</li>
-<li>La méthode est-elle justifiée&nbsp;? Observations indépendantes, population normale ou grand échantillon.</li>
+<li>A-t-on le droit de faire le test&nbsp;? Il faut des observations indépendantes. Il faut aussi une population qui suit une loi normale, ou un grand échantillon.</li>
 <li>L'écart-type donné est-il celui de la population <span class="m">\text{(}\sigma\text{)}</span> ou celui de l'échantillon <span class="m">\text{(}s\text{)}</span>&nbsp;?</li>
 </ol>
 </div>
-<h3>Exemple 1 · Une machine bien connue (guidé)</h3>
+<h3>Exemple 1 · Une machine qui remplit des sachets (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une machine remplit des sachets. L'écart-type de la production est connu depuis des années&nbsp;: <span class="m">\sigma=15</span> g. Les masses sont normales. Sur 36 sachets, <span class="m">\bar x=204</span> g. La moyenne diffère-t-elle de 200 g&nbsp;?</p>
+<p>Une machine remplit des sachets. On connaît depuis des années l'écart-type de la masse des sachets&nbsp;: <span class="m">\sigma=15</span> g. Les masses suivent une loi normale. On pèse 36 sachets et on trouve <span class="m">\bar x=204</span> g. La masse moyenne des sachets est-elle différente de 200 g&nbsp;?</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quelle loi utiliser&nbsp;?</p>
+  <p class="question">Quelle loi faut-il utiliser&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui."><span>la loi normale&nbsp;: <span class="m">\sigma</span> est connu</span></button>
-    <button type="button" data-v="non" data-r="Student sert quand $\sigma$ est estimé par $s\text{.}$"><span>Student à 35 degrés de liberté</span></button>
-    <button type="button" data-v="bof" data-r="La bonne loi, mais pas la bonne raison."><span>la loi normale&nbsp;: 36 est supérieur à 30</span></button>
+    <button type="button" data-v="non" data-r="On utilise la loi de Student quand on ne connaît pas $\sigma\text{.}$ Ici, on connaît $\sigma\text{.}$"><span>la loi de Student à 35 degrés de liberté</span></button>
+    <button type="button" data-v="bof" data-r="C'est la bonne loi, mais pas la bonne raison. On choisit la loi normale parce que $\sigma$ est connu."><span>la loi normale&nbsp;: 36 est supérieur à 30</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -505,8 +505,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
   <p class="question">Quelle est la décision au seuil de 5&nbsp;%&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">|1{,}6|&lt;1{,}96</span></span></button>
-    <button type="button" data-v="bof" data-r="La décision est la même ici, mais ce n'est pas la bonne borne."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">|1{,}6|&lt;2{,}030</span></span></button>
-    <button type="button" data-v="non" data-r="Il faut comparer la statistique à la borne."><span>on rejette <span class="m">H_0\text{,}</span> car <span class="m">204\neq200</span></span></button>
+    <button type="button" data-v="bof" data-r="Ici, la décision est la même, mais ce n'est pas la bonne borne. Il faut utiliser celle de la loi normale."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">|1{,}6|&lt;2{,}030</span></span></button>
+    <button type="button" data-v="non" data-r="Cela ne suffit pas&nbsp;: un petit écart peut être dû au hasard. Il faut comparer la statistique à la borne."><span>on rejette <span class="m">H_0\text{,}</span> car <span class="m">204\neq200</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -517,33 +517,33 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
-  <p class="question">On compare la durée moyenne d'attente dans deux agences, à partir de deux échantillons.</p>
+  <p class="question">Une banque veut savoir si on attend plus longtemps dans l'agence A que dans l'agence B. Elle a un échantillon de clients dans chaque agence. Peut-on faire un des deux tests&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Ici, aucune des deux moyennes n'est une référence fixée."><span>non&nbsp;: c'est une comparaison de deux moyennes, il faut un autre test</span></button>
-    <button type="button" data-v="non" data-r="La moyenne d'une agence est elle-même une estimation."><span>oui&nbsp;: Student, avec une des agences comme référence</span></button>
-    <button type="button" data-v="non" data-r="Il y a deux échantillons."><span>oui&nbsp;: loi normale</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Ici, il n'y a pas de valeur de référence&nbsp;: les deux moyennes sont des estimations."><span>non&nbsp;: c'est une comparaison de deux moyennes, il faut un autre test</span></button>
+    <button type="button" data-v="non" data-r="La moyenne d'une agence est une estimation. Ce n'est pas une valeur de référence."><span>oui&nbsp;: la loi de Student, avec la moyenne d'une agence comme référence</span></button>
+    <button type="button" data-v="non" data-r="Non. Il y a deux échantillons, et ce test est fait pour un seul échantillon."><span>oui&nbsp;: la loi normale</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">On mesure la productivité des mêmes salariés avant et après une formation.</p>
+  <p class="question">Une entreprise compte les dossiers traités par chaque salarié avant une formation. Elle compte aussi les dossiers traités par les mêmes salariés après la formation. Peut-on faire un des deux tests directement&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les deux séries ne sont pas indépendantes."><span>non&nbsp;: les mesures vont par paires, il faut une méthode adaptée</span></button>
-    <button type="button" data-v="non" data-r="Ce sont les mêmes personnes."><span>oui&nbsp;: on a deux séries de mesures indépendantes</span></button>
-    <button type="button" data-v="non" data-r="Un test tient compte du hasard."><span>oui&nbsp;: il suffit de comparer les deux moyennes à l'œil</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Ce sont les mêmes salariés, donc les deux séries de mesures ne sont pas indépendantes."><span>non&nbsp;: il y a deux mesures par salarié, il faut une autre méthode</span></button>
+    <button type="button" data-v="non" data-r="Non, elles ne sont pas indépendantes&nbsp;: ce sont les mêmes personnes."><span>oui&nbsp;: on a deux séries de mesures indépendantes</span></button>
+    <button type="button" data-v="non" data-r="Cela ne suffit pas&nbsp;: la différence peut être due au hasard."><span>oui&nbsp;: il suffit de regarder quelle moyenne est la plus grande</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">On compare à 12 jours la moyenne de 20 durées normales. L'écart-type est calculé sur ces durées.</p>
+  <p class="question">On mesure 20 durées. Elles suivent une loi normale. On calcule leur moyenne et leur écart-type. La durée moyenne est-elle différente de 12 jours&nbsp;? Peut-on faire un des deux tests&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: une moyenne, une référence, $\sigma$ inconnu."><span>oui&nbsp;: Student à 19 degrés de liberté</span></button>
-    <button type="button" data-v="non" data-r="L'écart-type est estimé."><span>oui&nbsp;: loi normale</span></button>
-    <button type="button" data-v="non" data-r="Avec une population normale, 20 suffisent."><span>non&nbsp;: il faut au moins 30 durées</span></button>
+    <button type="button" data-v="ok" data-r="Oui. On compare une seule moyenne à une référence, et on ne connaît pas $\sigma\text{.}$"><span>oui&nbsp;: la loi de Student à 19 degrés de liberté</span></button>
+    <button type="button" data-v="non" data-r="Non. L'écart-type est calculé sur l'échantillon, donc il faut la loi de Student."><span>oui&nbsp;: la loi normale</span></button>
+    <button type="button" data-v="non" data-r="Non. La population suit une loi normale, donc 20 durées suffisent."><span>non&nbsp;: il faut au moins 30 durées</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -558,24 +558,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · «&nbsp;Sur 50 colis, l'écart-type est de 0,8 kg&nbsp;»</div>
+  <div class="titre">Copie A · «&nbsp;On pèse 50 colis. On calcule un écart-type de 0,8 kg.&nbsp;»</div>
   <button type="button" class="ligne" data-r="Juste.">L'écart-type vient de l'échantillon</button>
-  <button type="button" class="ligne" data-faux="C'est la connaissance de $\sigma$ qui décide. Ici, Student à 49 degrés de liberté.">On utilise la loi normale, car <span class="m">n\geq30</span></button>
+  <button type="button" class="ligne" data-faux="La taille de l'échantillon ne compte pas. Ici, on ne connaît pas $\sigma\text{,}$ donc il faut la loi de Student à 49 degrés de liberté.">On utilise la loi normale, car <span class="m">n\geq30</span></button>
   <button type="button" class="ligne" data-r="Juste.">L'erreur-type est <span class="m">\frac{0{,}8}{\sqrt{50}}</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · <span class="m">\sigma=10</span> connu, <span class="m">n=4\text{,}</span> population normale</div>
-  <button type="button" class="ligne" data-faux="Pas de degrés de liberté&nbsp;: avec $\sigma$ connu, on utilise la loi normale."><span class="m">\nu=3</span></button>
+  <div class="titre">Copie B · On connaît <span class="m">\sigma=10\text{.}</span> On a <span class="m">n=4</span> et la population suit une loi normale</div>
+  <button type="button" class="ligne" data-faux="On connaît $\sigma\text{,}$ donc on utilise la loi normale. Avec cette loi, il n'y a pas de degrés de liberté."><span class="m">\nu=3</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $\frac{10}{\sqrt4}\text{.}$">L'erreur-type est de 5</button>
-  <button type="button" class="ligne" data-r="Juste, car la population est normale.">Le petit effectif n'empêche pas le test</button>
+  <button type="button" class="ligne" data-r="Juste, car la population suit une loi normale.">On peut faire le test, même avec un petit échantillon</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · 8 durées très asymétriques, une valeur extrême</div>
+  <div class="titre">Copie C · On a mesuré 8 durées. Une des durées est beaucoup plus grande que les autres</div>
   <button type="button" class="ligne" data-r="Juste.">L'échantillon est petit</button>
-  <button type="button" class="ligne" data-r="Juste.">Rien ne justifie une population normale</button>
-  <button type="button" class="ligne" data-faux="La condition de normalité n'est pas crédible. Il faut une autre méthode.">On fait un test de Student avec <span class="m">\nu=7</span></button>
+  <button type="button" class="ligne" data-r="Juste.">On n'a aucune raison de penser que la population suit une loi normale</button>
+  <button type="button" class="ligne" data-faux="Avec un petit échantillon, il faut une population qui suit une loi normale. Ce n'est sans doute pas le cas ici. Il faut une autre méthode.">On fait un test de Student avec <span class="m">\nu=7</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -584,7 +584,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="4">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Les deux valeurs critiques sont données. À vous de choisir la bonne.</p>
+<p>L'énoncé donne deux valeurs critiques&nbsp;: une pour la loi normale, une pour la loi de Student. Choisissez la bonne.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -593,11 +593,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li><span class="m">\sigma</span> connu&nbsp;: loi normale. <span class="m">\sigma</span> estimé par <span class="m">s</span>&nbsp;: Student à <span class="m">n-1</span> degrés de liberté.</li>
-<li>La taille de l'échantillon ne suffit pas pour choisir.</li>
-<li>Student est plus prudent&nbsp;: sa borne est plus loin.</li>
-<li>Deux groupes, ou des mesures avant et après&nbsp;: il faut d'autres tests.</li>
-<li>Petit échantillon non normal&nbsp;: ces tests ne sont pas justifiés.</li>
+<li><span class="m">\sigma</span> connu&nbsp;: on utilise la loi normale. <span class="m">\sigma</span> estimé par <span class="m">s</span>&nbsp;: on utilise la loi de Student à <span class="m">n-1</span> degrés de liberté.</li>
+<li>On ne choisit pas la loi avec la taille de l'échantillon.</li>
+<li>La borne de Student est plus grande que celle de la loi normale. Il faut donc un écart plus grand pour rejeter <span class="m">H_0\text{.}</span></li>
+<li>Pour comparer deux groupes, ou des mesures avant et après, il faut d'autres tests.</li>
+<li>Avec un petit échantillon, si la population ne suit pas une loi normale, on ne peut pas faire ces tests.</li>
 </ol>
 </div>
 <div class="suite">
@@ -738,7 +738,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -807,7 +807,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -892,7 +892,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1045,7 +1045,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1090,12 +1090,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1464,9 +1464,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1597,10 +1597,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2037,8 +2037,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2125,9 +2125,9 @@ function demarrerS({N = 2500, controle = () => [], autres = () => []} = {}) {
 const PAGE = "st4n2";
 /* ================= Tests sur une moyenne : tirage commun ================= */
 const MT = [
-  {s: "d", m: [20, 30, 45], t: m => `Un service veut établir que la durée moyenne de ses entretiens dépasse ${m} minutes.`, o: "entretiens", u: "minutes", c: m => `la durée moyenne des entretiens dépasse ${m} minutes`},
-  {s: "g", m: [12, 18, 25], t: m => `Un atelier veut établir que son temps moyen de montage est inférieur à ${m} minutes.`, o: "montages", u: "minutes", c: m => `le temps moyen de montage est inférieur à ${m} minutes`},
-  {s: "b", m: [35, 50, 60], t: m => `La dépense moyenne par client était de ${m} €. A-t-elle changé ?`, o: "clients", u: "euros", c: m => `la dépense moyenne n'est plus de ${m} €`}];
+  {s: "d", m: [20, 30, 45], t: m => `Un service veut montrer que ses entretiens durent en moyenne plus de ${m} minutes.`, o: "entretiens", u: "minutes", c: m => `les entretiens durent en moyenne plus de ${m} minutes`},
+  {s: "g", m: [12, 18, 25], t: m => `Un atelier monte des meubles. Il veut montrer que le montage dure en moyenne moins de ${m} minutes.`, o: "montages", u: "minutes", c: m => `le montage dure en moyenne moins de ${m} minutes`},
+  {s: "b", m: [35, 50, 60], t: m => `Avant, un client dépensait ${m} € en moyenne. La dépense moyenne a-t-elle changé ?`, o: "clients", u: "euros", c: m => `la dépense moyenne n'est plus de ${m} €`}];
 const QT = {.95: "0{,}95", .975: "0{,}975", .99: "0{,}99", .995: "0{,}995"};
 function tirT({T = choisir(MT), connu = false, al = choisir([.05, .05, .01])} = {}) {
   for (;;) {
@@ -2137,7 +2137,7 @@ function tirT({T = choisir(MT), connu = false, al = choisir([.05, .05, .01])} = 
     return {T, s0: T.s, m, n, r, s, se, nu, al, A: Math.round(al * 100), q, z, tc, c, x, w, connu, rej: rejette(w, c, T.s), pv: connu ? pvN(w, T.s) : pvT(w, nu, T.s), nom: connu ? "\\zobs" : "\\tobs"};
   }
 }
-const OUI = c => `les données mettent en évidence que ${c}`, NON = c => `les données ne permettent pas d'établir que ${c}`;
+const OUI = c => `les données montrent que ${c}`, NON = c => `les données ne permettent pas de dire que ${c}`;
 const ligneM = (v, s) => `${H0T("\\mu", v, s)}\\quad ${H1T("\\mu", v, s)}`;
 
 /* ================= Animation : deux bornes ================= */
@@ -2153,24 +2153,24 @@ const ligneM = (v, s) => `${H0T("\\mu", v, s)}\\quad ${H1T("\\mu", v, s)}`;
 /* ================= Générateur ================= */
 function tirerCx() {
   const connu = Math.random() < .5, S = tirT({connu}); if (S.n > 25) return tirerCx(); const {T, s0, m, n, r, s, nu, A, q, z, tc, c, x, w, rej, pv, al, nom} = S, k = connu ? tc : z;
-  return {consigne: `${T.t(m)} Sur ${n} ${T.o}, $\\bar x=${p4(x)}$ (en ${T.u}). ${connu ? `L'écart-type de la population est connu : $\\sigma=${s}$` : `L'écart-type corrigé de l'échantillon est $s=${s}$`}. La population est normale. Seuil : ${A} %. On donne $z_{${QT[q]}}=${n3(z)}$ et $t_{${QT[q]}\\,;\\,${nu}}=${n3(tc)}$.`, empile: true, depart: `n=${n}\\qquad\\bar x=${p4(x)}\\qquad ${connu ? "\\sigma" : "s"}=${s}`, brut: {val: rond(w, 8), calc: rond(r * (x - m) / s, 8), texte: true, rej, pv, alpha: al},
-    etapes: [pas("d'où vient l'écart-type ?", connu ? ["de la population : $\\sigma$ est connu", "Oui."] : ["de l'échantillon : $\\sigma$ est inconnu", "Oui."], "Relisez la phrase sur l'écart-type.", [[connu ? "de l'échantillon : $\\sigma$ est inconnu" : "de la population : $\\sigma$ est connu", "Relisez la phrase sur l'écart-type."], ["peu importe, si $n$ est assez grand", "C'est l'information qui décide du test."]], connu ? "\\sigma\\text{ connu}" : "\\sigma\\text{ inconnu, estimé par }s", "\\text{Écart-type}"),
-      pas("quelle valeur critique choisir ?", [`$${n3(c)}$, ${connu ? "loi normale" : `Student à ${nu} degrés de liberté`}`, "Oui."], connu ? "$\\sigma$ connu : loi normale." : "$\\sigma$ inconnu : Student.", [[`$${n3(k)}$, ${connu ? `Student à ${nu} degrés de liberté` : "loi normale"}`, connu ? "Student sert quand $\\sigma$ est estimé." : "La loi normale suppose $\\sigma$ connu."], [`$${p4(al)}$, le seuil`, "Le seuil est une probabilité, pas une borne."]], `c=${n3(c)}`, "\\text{Borne}"),
-      pas("que vaut la statistique ?", [`$${nom}${eg3(w)}$`, "Oui."], "Observé moins référence, divisé par l'erreur-type.", [[`$${nom}${eg3((x - m) / s)}$`, "Il manque $\\sqrt n$."], [`$${nom}${eg3(-w)}$`, "Observé <strong>moins</strong> référence."]], `${nom}=\\frac{${p4(x)}-${m}}{${s}/${r}}${eg3(w)}`, "\\text{Statistique}")],
-    final: {question: `On rejette si $${regleTeX(nom, c, s0)}$. Que faut-il conclure ?`, options: finalTest(rej, OUI(T.c(m)), NON(T.c(m)), compTeX(rond(w, 3), c, s0))}, verif: rejette(w, k, s0) !== rej ? "Attention : avec l'autre borne, la décision aurait été différente." : "Ici, l'autre borne aurait donné la même décision, mais la justification serait fausse."};
+  return {consigne: `${T.t(m)} Sur ${n} ${T.o}, on trouve $\\bar x=${p4(x)}$ (en ${T.u}). ${connu ? `On connaît l'écart-type de la population : $\\sigma=${s}$` : `L'écart-type corrigé de l'échantillon est $s=${s}$`}. On suppose que la population suit une loi normale. On fait le test au seuil de ${A} %. On donne $z_{${QT[q]}}=${n3(z)}$ et $t_{${QT[q]}\\,;\\,${nu}}=${n3(tc)}$.`, empile: true, depart: `n=${n}\\qquad\\bar x=${p4(x)}\\qquad ${connu ? "\\sigma" : "s"}=${s}`, brut: {val: rond(w, 8), calc: rond(r * (x - m) / s, 8), texte: true, rej, pv, alpha: al},
+    etapes: [pas("d'où vient l'écart-type ?", connu ? ["de la population : $\\sigma$ est connu", "Oui."] : ["de l'échantillon : $\\sigma$ est inconnu", "Oui."], "Relisez la phrase de l'énoncé qui donne l'écart-type.", [[connu ? "de l'échantillon : $\\sigma$ est inconnu" : "de la population : $\\sigma$ est connu", "Relisez la phrase de l'énoncé qui donne l'écart-type."], ["ce n'est pas important si $n$ est assez grand", "Si, c'est important : c'est avec cette information qu'on choisit le test."]], connu ? "\\sigma\\text{ connu}" : "\\sigma\\text{ inconnu, estimé par }s", "\\text{Écart-type}"),
+      pas("quelle valeur critique faut-il choisir ?", [`$${n3(c)}$, ${connu ? "loi normale" : `loi de Student à ${nu} degrés de liberté`}`, "Oui."], connu ? "On connaît $\\sigma$ : il faut la loi normale." : "On ne connaît pas $\\sigma$ : il faut la loi de Student.", [[`$${n3(k)}$, ${connu ? `loi de Student à ${nu} degrés de liberté` : "loi normale"}`, connu ? "On utilise la loi de Student quand on ne connaît pas $\\sigma$. Ici, on connaît $\\sigma$." : "On utilise la loi normale quand on connaît $\\sigma$. Ici, on ne le connaît pas."], [`$${p4(al)}$, le seuil`, "C'est le seuil, pas la valeur critique."]], `c=${n3(c)}`, "\\text{Borne}"),
+      pas("que vaut la statistique ?", [`$${nom}${eg3(w)}$`, "Oui."], "Calculez la moyenne observée moins la référence, puis divisez par l'erreur-type.", [[`$${nom}${eg3((x - m) / s)}$`, "Vous avez oublié $\\sqrt n$ dans l'erreur-type."], [`$${nom}${eg3(-w)}$`, "Il y a une erreur de signe : il faut calculer la moyenne observée <strong>moins</strong> la référence."]], `${nom}=\\frac{${p4(x)}-${m}}{${s}/${r}}${eg3(w)}`, "\\text{Statistique}")],
+    final: {question: `On rejette $H_0$ si $${regleTeX(nom, c, s0)}$. Quelle est la conclusion ?`, options: finalTest(rej, OUI(T.c(m)), NON(T.c(m)), compTeX(rond(w, 3), c, s0))}, verif: rejette(w, k, s0) !== rej ? "Attention : avec l'autre borne, on aurait trouvé une autre décision, et elle serait fausse." : "Ici, avec l'autre borne, on aurait trouvé la même décision. Mais il faut quand même utiliser la bonne borne."};
 }
 guide(tirerCx, "les exercices 4 et 6 de la feuille 4");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const n = choisir([12, 40, 80, 150]), s = alea(2, 9); return qTexte(`« Sur ${n} colis, la masse moyenne est de 5 kg et l'écart-type corrigé de ${s}00 g. » Quelle loi pour tester la moyenne ?`, `Student à ${n - 1} degrés de liberté`, [["la loi normale : l'écart-type est donné", "Il est calculé sur l'échantillon."], [`Student à ${n} degrés de liberté`, "$\\nu=n-1$."], ["la loi du khi-deux", "Elle sert pour des effectifs, pas pour une moyenne."]], "<p>L'écart-type vient de l'échantillon : $\\sigma$ est inconnu.</p>"); },
-  () => { const n = choisir([5, 8, 10]), s = alea(2, 9); return qTexte(`Une machine a un écart-type de production connu, $\\sigma=${s}$ mm. Les mesures sont normales. On contrôle ${n} pièces. Quelle loi ?`, "la loi normale", [[`Student à ${n - 1} degrés de liberté`, "$\\sigma$ est connu : pas besoin de Student."], ["aucune : l'échantillon est trop petit", "La population est normale : le test est valable."], [`Student à ${n} degrés de liberté`, "$\\sigma$ est connu."]], "<p>$\\sigma$ connu et population normale : loi normale, même pour un petit échantillon.</p>"); },
-  () => { const {n, r, s, x, m, w} = tirT({connu: true}); return qNum({enonce: `$\\sigma=${s}$ est connu, $n=${n}$, $\\bar x=${p4(x)}$ et $\\mu_0=${m}$. Que vaut $\\zobs$ ?`, juste: w, calcul: (x - m) / Math.sqrt(s * s / n), d: 2, faux: [[(x - m) / s, "Il manque $\\sqrt n$."], [-w, "Observé moins référence."], [(x - m) * n / s, "On divise par $\\sigma/\\sqrt n$."]], corr: `<p>$\\frac{${p4(x)}-${m}}{${s}/${r}}${eg(w, 2)}$.</p>`}); },
-  () => { const nu = choisir([5, 8, 10, 15]), c = tq(.975, nu), w = rond((1.96 + c) / 2, 2); return qTexte(`Test bilatéral à 5 %, $\\sigma$ inconnu, $n=${nu + 1}$. On trouve ${fr(w)}. On donne $z_{0{,}975}=1{,}96$ et $t_{0{,}975\\,;\\,${nu}}=${n3(c)}$. Quelle est la décision ?`, `on ne rejette pas $H_0$ : $${p4(w)}<${n3(c)}$`, [[`on rejette $H_0$ : $${p4(w)}\\geq1{,}96$`, "$\\sigma$ est inconnu : il faut la borne de Student."], [`on rejette $H_0$ : $${p4(w)}\\geq0{,}05$`, "On ne compare pas la statistique au seuil."], ["on ne peut pas décider", "La borne de Student est donnée."]], "<p>$\\sigma$ inconnu : la borne est celle de Student.</p>", () => w > 1.96 && w < c ? [] : ["valeur mal placée"]); },
-  () => { const [t, r] = choisir([["On compare les paniers moyens de deux magasins, à partir de deux échantillons.", "non : il y a deux moyennes à comparer"], ["On compare les ventes des mêmes vendeurs avant et après une formation.", "non : les mesures vont par paires"]]), D = ["non : il y a deux moyennes à comparer", "non : les mesures vont par paires"].find(x => x !== r); return qTexte(`${t} Peut-on utiliser un test à un échantillon tel quel ?`, r, [[D, r.includes("deux moyennes") ? "Ce sont des clients différents dans chaque magasin." : "Ce sont les mêmes personnes dans les deux séries."], ["oui : test de Student", "Ce test compare une seule moyenne à une référence fixée."], ["oui : test normal", "Ce test compare une seule moyenne à une référence fixée."]], "<p>Les tests du cours comparent une moyenne à une valeur de référence.</p>"); },
-  () => qTexte("Quand la taille de l'échantillon augmente, que devient la borne de Student ?", "elle se rapproche de celle de la loi normale", [["elle s'en éloigne", "Avec plus de données, $s$ estime mieux $\\sigma$."], ["elle tend vers 0", "Elle tend vers 1,96 en bilatéral à 5 %."], ["elle ne change pas", "Elle dépend de $\\nu=n-1$."]], "<p>Pour $\\nu=120$, elle vaut 1,980.</p>", () => tq(.975, 120) < tq(.975, 10) ? [] : ["table fausse"]),
-  () => { const n = alea(6, 12); return qTexte(`On a ${n} montants très asymétriques, dont un énorme. L'écart-type est inconnu. Quel test choisir ?`, "aucun de ceux du cours : la condition de normalité n'est pas remplie", [[`Student à ${n - 1} degrés de liberté`, "Il suppose une population normale à petit effectif."], ["le test normal", "Il faut $\\sigma$ connu et une population normale."], ["Student, après avoir supprimé la valeur gênante", "On ne supprime pas une donnée parce qu'elle dérange."]], "<p>Il faut une méthode adaptée, ou plus de données.</p>"); },
-  () => { const n = choisir([36, 64, 100]); return qTexte(`Dans un énoncé, $\\sigma$ est connu et $n=${n}$. Pourquoi utilise-t-on la loi normale ?`, "parce que $\\sigma$ est connu", [[`parce que $n=${n}$ dépasse 30`, "Avec $\\sigma$ estimé, on utiliserait Student, même pour ce $n$."], ["parce que la moyenne est grande", "La valeur de la moyenne ne joue aucun rôle."], ["parce que le test est bilatéral", "Le sens change la borne, pas la loi."]], "<p>C'est l'information sur l'écart-type qui décide.</p>"); },
+  () => { const n = choisir([12, 40, 80, 150]), s = alea(2, 9); return qTexte(`On pèse ${n} colis. La masse moyenne est de 5 kg et l'écart-type corrigé est de ${s}00 g. Quelle loi faut-il utiliser pour tester la moyenne ?`, `la loi de Student à ${n - 1} degrés de liberté`, [["la loi normale : l'écart-type est donné", "Cet écart-type est calculé sur l'échantillon. Ce n'est pas $\\sigma$."], [`la loi de Student à ${n} degrés de liberté`, "Il faut retirer 1 : $\\nu=n-1$."], ["la loi du khi-deux", "On utilise la loi du khi-deux pour des effectifs, pas pour une moyenne."]], "<p>L'écart-type est calculé sur l'échantillon. On ne connaît donc pas $\\sigma$.</p>"); },
+  () => { const n = choisir([5, 8, 10]), s = alea(2, 9); return qTexte(`Une machine coupe des pièces en métal. On connaît l'écart-type de la longueur des pièces : $\\sigma=${s}$ mm. Les longueurs suivent une loi normale. On mesure ${n} pièces pour tester la longueur moyenne. Quelle loi faut-il utiliser ?`, "la loi normale", [[`la loi de Student à ${n - 1} degrés de liberté`, "On utilise la loi de Student quand on ne connaît pas $\\sigma$. Ici, on connaît $\\sigma$."], ["aucune : l'échantillon est trop petit", "La population suit une loi normale : on peut faire le test avec un petit échantillon."], [`la loi de Student à ${n} degrés de liberté`, "On utilise la loi de Student quand on ne connaît pas $\\sigma$. Ici, on connaît $\\sigma$."]], "<p>On connaît $\\sigma$ et la population suit une loi normale. On utilise donc la loi normale, même avec un petit échantillon.</p>"); },
+  () => { const {n, r, s, x, m, w} = tirT({connu: true}); return qNum({enonce: `$\\sigma=${s}$ est connu, $n=${n}$, $\\bar x=${p4(x)}$ et $\\mu_0=${m}$. Que vaut $\\zobs$ ?`, juste: w, calcul: (x - m) / Math.sqrt(s * s / n), d: 2, faux: [[(x - m) / s, "Vous avez oublié $\\sqrt n$ dans l'erreur-type."], [-w, "Observé moins référence."], [(x - m) * n / s, "On divise par $\\sigma/\\sqrt n$."]], corr: `<p>$\\frac{${p4(x)}-${m}}{${s}/${r}}${eg(w, 2)}$.</p>`}); },
+  () => { const nu = choisir([5, 8, 10, 15]), c = tq(.975, nu), w = rond((1.96 + c) / 2, 2); return qTexte(`On fait un test bilatéral au seuil de 5 %, avec $n=${nu + 1}$. On ne connaît pas $\\sigma$. La statistique de test est ${fr(w)}. On donne $z_{0{,}975}=1{,}96$ et $t_{0{,}975\\,;\\,${nu}}=${n3(c)}$. Quelle est la décision ?`, `on ne rejette pas $H_0$ : $${p4(w)}<${n3(c)}$`, [[`on rejette $H_0$ : $${p4(w)}\\geq1{,}96$`, "1,96 est la borne de la loi normale. On ne connaît pas $\\sigma$ : il faut la borne de Student."], [`on rejette $H_0$ : $${p4(w)}\\geq0{,}05$`, "Il ne faut pas comparer la statistique au seuil. Il faut la comparer à la valeur critique."], ["on ne peut pas décider", "Si, on peut décider : l'énoncé donne la borne de Student."]], "<p>On ne connaît pas $\\sigma$ : il faut comparer la statistique à la borne de Student.</p>", () => w > 1.96 && w < c ? [] : ["valeur mal placée"]); },
+  () => { const [t, r] = choisir([["On veut comparer la dépense moyenne des clients de deux magasins. On a un échantillon dans chaque magasin.", "non : il y a deux moyennes à comparer"], ["On veut comparer les ventes des mêmes vendeurs avant et après une formation.", "non : il y a deux mesures par personne"]]), D = ["non : il y a deux moyennes à comparer", "non : il y a deux mesures par personne"].find(x => x !== r); return qTexte(`${t} Peut-on utiliser directement un des deux tests de cette page ?`, r, [[D, r.includes("deux moyennes") ? "Ce sont des clients différents dans chaque magasin." : "Il y a un seul groupe de vendeurs : ce sont les mêmes personnes avant et après."], ["oui : le test de Student", "Avec ce test, on compare une seule moyenne à une valeur de référence."], ["oui : le test avec la loi normale", "Avec ce test, on compare une seule moyenne à une valeur de référence."]], "<p>Avec les deux tests de cette page, on compare une seule moyenne à une valeur de référence.</p>"); },
+  () => qTexte("On fait un test de Student. Quand la taille de l'échantillon augmente, que devient la borne ?", "elle se rapproche de la borne de la loi normale", [["elle s'éloigne de la borne de la loi normale", "C'est le contraire. Avec plus de données, $s$ estime mieux $\\sigma$."], ["elle se rapproche de 0", "Non. Pour un test bilatéral à 5 %, elle se rapproche de 1,96."], ["elle ne change pas", "Si, elle change : elle dépend de $\\nu=n-1$."]], "<p>Par exemple, pour un test bilatéral à 5 % avec $\\nu=120$, la borne de Student est 1,980. La borne de la loi normale est 1,96.</p>", () => tq(.975, 120) < tq(.975, 10) ? [] : ["table fausse"]),
+  () => { const n = alea(6, 12); return qTexte(`On a noté le montant de ${n} factures. Une facture est énorme, les autres sont petites. On ne connaît pas l'écart-type de la population. Quel test faut-il choisir ?`, "aucun des deux : la population ne suit sans doute pas une loi normale", [[`le test de Student à ${n - 1} degrés de liberté`, "Avec un petit échantillon, il faut une population qui suit une loi normale."], ["le test avec la loi normale", "Pour ce test, il faut connaître $\\sigma$ et avoir une population qui suit une loi normale."], ["le test de Student, après avoir supprimé la facture énorme", "On n'a pas le droit de supprimer une donnée parce qu'elle est gênante."]], "<p>Il faut utiliser une autre méthode, ou avoir plus de données.</p>"); },
+  () => { const n = choisir([36, 64, 100]); return qTexte(`Dans un exercice, on connaît $\\sigma$ et on a $n=${n}$. Pourquoi utilise-t-on la loi normale ?`, "parce que $\\sigma$ est connu", [[`parce que $n=${n}$ est supérieur à 30`, "Non. Si on ne connaissait pas $\\sigma$, on utiliserait la loi de Student, même avec cette valeur de $n$."], ["parce que la moyenne est grande", "La valeur de la moyenne ne compte pas pour choisir la loi."], ["parce que le test est bilatéral", "Le sens du test change la borne, mais pas la loi."]], "<p>Pour choisir la loi, on se demande seulement si on connaît l'écart-type de la population.</p>"); },
 ]);
 demarrerS({N: 1500});
 </script>

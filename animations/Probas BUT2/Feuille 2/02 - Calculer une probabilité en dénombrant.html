@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 2 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Calculer une probabilité en dénombrant</h1>
-  <p class="chapeau">Quand on prélève plusieurs éléments d'un coup, l'univers est l'ensemble des lots possibles. Les combinaisons de la feuille 1 servent alors deux fois&nbsp;: en haut et en bas de la fraction.</p>
+  <p class="chapeau">On choisit souvent plusieurs objets en même temps, par exemple 3 factures à contrôler. Ces objets choisis ensemble forment un lot. L'univers est alors l'ensemble des lots possibles. Pour calculer une probabilité, on utilise les combinaisons de la feuille 1 en haut et en bas de la fraction.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Un contrôle suffit-il&nbsp;?</h2>
-<p>Un lot de 12 colis en contient 3 abîmés. Un contrôleur en ouvre 3 au hasard, choisis ensemble.</p>
+<p>Une entreprise reçoit 12 colis. Dans ces colis, 3 sont abîmés, mais on ne sait pas lesquels. Un contrôleur choisit 3 colis au hasard, en même temps, et il les ouvre.</p>
 <div class="qcm">
-  <p class="question">Quelle est la probabilité qu'il ne voie <strong>aucun</strong> colis abîmé&nbsp;?</p>
+  <p class="question">Quelle est la probabilité que le contrôleur ne trouve <strong>aucun</strong> colis abîmé&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $\frac{\binom{9}{3}}{\binom{12}{3}}=\frac{84}{220}\approx0{,}3818\text{.}$ Plus d&#x27;une fois sur trois, le contrôle ne révèle rien."><span>Environ 38&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est beaucoup plus fréquent&nbsp;: il y a 9 colis intacts sur 12."><span>Environ 5&nbsp;%</span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est la probabilité qu&#x27;&lt;strong&gt;un&lt;/strong&gt; colis soit intact. Il en faut trois intacts à la fois."><span>75&nbsp;%</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $\frac{\binom{9}{3}}{\binom{12}{3}}=\frac{84}{220}\approx0{,}3818\text{.}$ Plus d&#x27;une fois sur trois, le contrôleur ne trouve aucun colis abîmé."><span>Environ 38&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="La probabilité est plus grande, car 9 colis sur 12 sont en bon état."><span>Environ 5&nbsp;%</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est la probabilité qu&#x27;&lt;strong&gt;un seul&lt;/strong&gt; colis soit en bon état. Ici, les trois colis doivent être en bon état."><span>75&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,18 +447,18 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="5">
 <div class="num">2 · L'idée</div>
-<h2>Lots favorables sur lots possibles</h2>
-<p>Un stock de 12 articles contient des défectueux. On en prélève quelques-uns ensemble. Le graphique donne la probabilité de trouver 0, 1, 2… défectueux.</p>
+<h2>Diviser les lots favorables par les lots possibles</h2>
+<p>Dans un stock de 12 articles, certains articles sont défectueux (ils ont un défaut). On choisit quelques articles en même temps. Le graphique indique la probabilité de trouver 0, 1, 2… articles défectueux.</p>
 <div class="scene">
-<div class="curseur"><label for="r-d">Défectueux parmi les 12</label><input id="r-d" type="range" min="1" max="8" step="1" value="3"><b id="v-r-d"></b></div>
-<div class="curseur"><label for="r-m">Articles prélevés</label><input id="r-m" type="range" min="1" max="6" step="1" value="3"><b id="v-r-m"></b></div>
+<div class="curseur"><label for="r-d">Articles défectueux parmi les 12</label><input id="r-d" type="range" min="1" max="8" step="1" value="3"><b id="v-r-d"></b></div>
+<div class="curseur"><label for="r-m">Articles choisis</label><input id="r-m" type="range" min="1" max="6" step="1" value="3"><b id="v-r-m"></b></div>
 <svg class="graphe" id="g-hyp" role="img" aria-label="Probabilité de chaque nombre de défectueux trouvés"></svg>
 <div class="mesure" id="m-hyp" aria-live="polite"></div>
 </div>
 <div class="encadre cle">
-<p>On prélève <span class="m">n</span> éléments parmi <span class="m">N\text{,}</span> <strong>simultanément</strong>. Il y a <span class="m">\binom{N}{n}</span> lots possibles, tous équiprobables. Avec <span class="m">D</span> défectueux dans le stock&nbsp;:</p>
+<p>On choisit <span class="m">n</span> articles parmi <span class="m">N\text{,}</span> <strong>en même temps</strong> (on dit aussi <strong>simultanément</strong>). Il y a <span class="m">\binom{N}{n}</span> lots possibles, et ils ont tous la même probabilité. On note <span class="m">D</span> le nombre d'articles défectueux dans le stock.</p>
 <div class="md">\P(\text{exactement }k)=\frac{\binom{D}{k}\times\binom{N-D}{n-k}}{\binom{N}{n}}</div>
-<p>En haut&nbsp;: on choisit les <span class="m">k</span> défectueux <strong>et</strong> les <span class="m">n-k</span> autres.</p>
+<p>En haut&nbsp;: on choisit les <span class="m">k</span> articles défectueux <strong>et</strong> les <span class="m">n-k</span> autres articles.</p>
 </div>
 </section>
 
@@ -467,25 +467,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>Trois nombres de combinaisons</h2>
 <div class="encadre">
 <ol>
-<li>Compter les lots possibles&nbsp;: <span class="m">|\Omega|=\binom{N}{n}\text{.}</span> «&nbsp;Au hasard&nbsp;» justifie l'équiprobabilité.</li>
-<li>Compter les lots favorables&nbsp;: défectueux choisis × autres choisis.</li>
-<li>Contrôler&nbsp;: les nombres du haut s'additionnent (<span class="m">D+(N-D)=N</span> et <span class="m">k+(n-k)=n\text{).}</span></li>
+<li>Compter les lots possibles&nbsp;: <span class="m">|\Omega|=\binom{N}{n}\text{.}</span> Si l'énoncé dit «&nbsp;au hasard&nbsp;», tous les lots ont la même probabilité.</li>
+<li>Compter les lots favorables. On compte les choix d'articles défectueux, puis les choix d'autres articles, et on multiplie.</li>
+<li>Vérifier les combinaisons&nbsp;: quand on additionne, on doit retrouver <span class="m">N</span> et <span class="m">n</span> (<span class="m">D+(N-D)=N</span> et <span class="m">k+(n-k)=n\text{).}</span></li>
 <li>«&nbsp;Au moins un&nbsp;»&nbsp;: <span class="m">1-\P(\text{aucun})\text{.}</span></li>
 </ol>
 </div>
 <h3>Exemple 1 · Contrôle de contrats (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un cabinet a 10 contrats, dont 4 non signés. Il en relit 3, choisis ensemble au hasard.</p>
+<p>Une entreprise a 10 contrats. 4 contrats ne sont pas signés. Le directeur choisit 3 contrats au hasard, en même temps, pour les vérifier. On compte d'abord les lots possibles&nbsp;:</p>
 <div class="md">|\Omega|=\binom{10}{3}=120</div>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Combien de lots contiennent <strong>exactement un</strong> contrat non signé&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 4 choix pour le non signé, 15 pour les deux signés."><span><span class="m">\binom{4}{1}\times\binom{6}{2}=60</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il y a 4 choix pour le contrat non signé et 15 choix pour les deux contrats signés."><span><span class="m">\binom{4}{1}\times\binom{6}{2}=60</span></span></button>
     <button type="button" data-v="non" data-r="Il faut aussi choisir les deux contrats signés."><span><span class="m">\binom{4}{1}=4</span></span></button>
-    <button type="button" data-v="non" data-r="On choisit les uns &lt;strong&gt;et&lt;/strong&gt; les autres&nbsp;: on multiplie."><span><span class="m">\binom{4}{1}+\binom{6}{2}=19</span></span></button>
+    <button type="button" data-v="non" data-r="On choisit un contrat non signé &lt;strong&gt;et&lt;/strong&gt; deux contrats signés&nbsp;: il faut multiplier."><span><span class="m">\binom{4}{1}+\binom{6}{2}=19</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -494,36 +494,36 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="md">\P(\text{exactement un})=\frac{60}{120}=0{,}5</div>
 </div>
 <div class="etape">
-<p>Aucun non signé&nbsp;: les trois sont pris parmi les 6 signés.</p>
+<p>On cherche maintenant la probabilité de n'avoir aucun contrat non signé. Les trois contrats sont alors choisis parmi les 6 contrats signés.</p>
 <div class="md">\P(\text{aucun})=\frac{\binom{6}{3}}{\binom{10}{3}}=\frac{20}{120}\approx0{,}1667</div>
 </div>
 <div class="etape">
-<p>Au moins un non signé&nbsp;:</p>
+<p>On peut donc calculer la probabilité d'avoir au moins un contrat non signé&nbsp;:</p>
 <div class="md">1-\frac{20}{120}=\frac{100}{120}\approx0{,}8333</div>
-<p>Relire 3 contrats sur 10 révèle un problème dans environ 83&nbsp;% des cas.</p>
+<p>Si le directeur vérifie 3 contrats sur 10, il trouve au moins un contrat non signé dans environ 83&nbsp;% des cas.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Des groupes qui se chevauchent (à vous)</h3>
+<h3>Exemple 2 · Deux groupes avec des éléments communs (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Sur 80 entreprises, 36 exportent <span class="m">\text{(}A\text{),}</span> 28 innovent <span class="m">\text{(}B\text{)}</span> et 14 font les deux. On en choisit <strong>une</strong> au hasard.</p>
-<div class="saisie" data-reponse="50" data-ok="Exact&nbsp;: $36+28-14=50\text{.}$" data-non="Les 14 sont comptées deux fois." data-aide="$36+28-14\text{.}$">
-  <p class="question">Combien exportent ou innovent&nbsp;?</p>
+<p>Sur 80 entreprises, 36 exportent <span class="m">\text{(}A\text{),}</span> 28 innovent <span class="m">\text{(}B\text{)}</span> et 14 font les deux. On choisit <strong>une</strong> entreprise au hasard.</p>
+<div class="saisie" data-reponse="50" data-ok="Exact&nbsp;: $36+28-14=50\text{.}$" data-non="Les 14 entreprises qui font les deux sont comptées deux fois." data-aide="$36+28-14\text{.}$">
+  <p class="question">Combien d'entreprises exportent ou innovent&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">|A\cup B|=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.375" data-ok="Exact&nbsp;: $\frac{80-50}{80}=0{,}375\text{.}$" data-non="Comptez les entreprises en dehors de l&#x27;union, puis divisez par 80." data-aide="$\frac{30}{80}\text{.}$">
-  <p class="question">Probabilité qu'elle n'exporte pas et n'innove pas&nbsp;?</p>
+<div class="saisie" data-reponse="0.375" data-ok="Exact&nbsp;: $\frac{80-50}{80}=0{,}375\text{.}$" data-non="Comptez les entreprises qui ne sont pas dans l&#x27;union, puis divisez par 80." data-aide="$\frac{30}{80}\text{.}$">
+  <p class="question">Quelle est la probabilité que l'entreprise choisie n'exporte pas et n'innove pas&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.45" data-ok="Exact&nbsp;: $\frac{50-14}{80}=\frac{36}{80}=0{,}45\text{.}$" data-non="Retirez de l&#x27;union celles qui font les deux." data-aide="$\frac{36}{80}\text{.}$">
-  <p class="question">Probabilité qu'elle fasse <strong>exactement une</strong> des deux choses&nbsp;?</p>
+<div class="saisie" data-reponse="0.45" data-ok="Exact&nbsp;: $\frac{50-14}{80}=\frac{36}{80}=0{,}45\text{.}$" data-non="Partez de l&#x27;union et retirez les entreprises qui font les deux." data-aide="$\frac{36}{80}\text{.}$">
+  <p class="question">Quelle est la probabilité que l'entreprise choisie fasse <strong>seulement une</strong> des deux choses&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -538,23 +538,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · 9 dossiers dont 2 urgents&nbsp;; on en prend 4 ensemble. Exactement un urgent</div>
+  <div class="titre">Copie A · Il y a 9 dossiers, dont 2 urgents. On choisit 4 dossiers en même temps. Quelle est la probabilité d'avoir exactement un dossier urgent&nbsp;?</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">|\Omega|=\binom{9}{4}=126</span></button>
   <button type="button" class="ligne" data-faux="Il faut aussi choisir les 3 dossiers non urgents&nbsp;: $\binom{2}{1}\times\binom{7}{3}=70\text{.}$">Cas favorables&nbsp;: <span class="m">\binom{2}{1}=2</span></button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: c&#x27;est ce qui manque au calcul.">Les 3 autres dossiers sont choisis parmi 7</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: la copie a oublié ces dossiers dans le calcul.">On choisit les 3 autres dossiers parmi 7</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Mêmes données&nbsp;: au moins un urgent</div>
-  <button type="button" class="ligne" data-r="Juste.">Contraire&nbsp;: aucun urgent</button>
+  <div class="titre">Copie B · Avec les mêmes dossiers, quelle est la probabilité d'avoir au moins un dossier urgent&nbsp;?</div>
+  <button type="button" class="ligne" data-r="Juste.">Le contraire est «&nbsp;aucun dossier urgent&nbsp;»</button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $\binom{7}{4}=35\text{.}$"><span class="m">\P(\text{aucun})=\dfrac{35}{126}\approx0{,}2778</span></button>
-  <button type="button" class="ligne" data-faux="Il reste à prendre le complément&nbsp;: $1-0{,}2778=0{,}7222\text{.}$"><span class="m">\P(\text{au moins un})\approx0{,}2778</span></button>
+  <button type="button" class="ligne" data-faux="C&#x27;est la probabilité du contraire. Il faut calculer $1-0{,}2778=0{,}7222\text{.}$"><span class="m">\P(\text{au moins un})\approx0{,}2778</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · 8 produits dont 3 en promotion&nbsp;; on en prend 2 ensemble. Deux en promotion</div>
-  <button type="button" class="ligne" data-faux="En bas avec ordre, en haut sans ordre&nbsp;: il faut le même modèle. $|\Omega|=\binom{8}{2}=28\text{.}$"><span class="m">|\Omega|=8\times7=56</span> et <span class="m">\binom{3}{2}=3</span> cas favorables</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: les deux modèles donnent le même résultat.">Avec ordre en haut et en bas&nbsp;: <span class="m">\dfrac{3\times2}{8\times7}</span></button>
+  <div class="titre">Copie C · Il y a 8 produits, dont 3 en promotion. On choisit 2 produits en même temps. Quelle est la probabilité d'avoir deux produits en promotion&nbsp;?</div>
+  <button type="button" class="ligne" data-faux="En bas, la copie compte avec l&#x27;ordre. En haut, elle compte sans l&#x27;ordre. Il faut compter de la même façon en haut et en bas. Sans ordre&nbsp;: $|\Omega|=\binom{8}{2}=28\text{.}$"><span class="m">|\Omega|=8\times7=56</span> et <span class="m">\binom{3}{2}=3</span> cas favorables</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: avec ordre ou sans ordre, on trouve le même résultat.">Si on compte avec l'ordre en haut et en bas&nbsp;: <span class="m">\dfrac{3\times2}{8\times7}</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\dfrac{6}{56}\approx0{,}1071</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -564,7 +564,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="5 et 10 (question 3)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un prélèvement simultané&nbsp;: lots possibles, lots favorables, quotient.</p>
+<p>On choisit plusieurs éléments en même temps. Comptez les lots possibles, puis les lots favorables, puis divisez.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -573,10 +573,10 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Tirage simultané&nbsp;: <span class="m">|\Omega|=\binom{N}{n}\text{.}</span></li>
-<li>Exactement <span class="m">k</span>&nbsp;: on choisit les <span class="m">k</span> éléments cherchés <strong>et</strong> les <span class="m">n-k</span> autres, on multiplie.</li>
+<li>Si on choisit tous les éléments en même temps (tirage simultané)&nbsp;: <span class="m">|\Omega|=\binom{N}{n}\text{.}</span></li>
+<li>Exactement <span class="m">k</span>&nbsp;: on choisit les <span class="m">k</span> éléments cherchés <strong>et</strong> les <span class="m">n-k</span> autres, puis on multiplie.</li>
 <li>Au moins un&nbsp;: <span class="m">1-\P(\text{aucun})\text{.}</span></li>
-<li>Même modèle (avec ou sans ordre) en haut et en bas de la fraction.</li>
+<li>On compte de la même façon (avec ordre ou sans ordre) en haut et en bas de la fraction.</li>
 </ol>
 </div>
 <div class="suite">
@@ -717,7 +717,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -786,7 +786,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -871,7 +871,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1024,7 +1024,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1069,12 +1069,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1443,9 +1443,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1576,10 +1576,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1962,8 +1962,8 @@ const hyp = (N, D, n, k) => binom(D, k) * binom(N - D, n - k) / binom(N, n);
   function dessiner() {
     const D = +rd.value, n = +rm.value; $("#v-r-d").textContent = D; $("#v-r-m").textContent = n;
     const x = suiteN(0, n), p = x.map(k => hyp(N, D, n, k));
-    barresP($("#g-hyp"), {x, p, coul: k => k === 0 ? "pale" : "inc", ymax: Math.max(.6, ...p) * 1.08, nomX: "défectueux trouvés"});
-    $("#m-hyp").innerHTML = tex(`\\P(\\text{aucun})=\\dfrac{\\binom{${N - D}}{${n}}}{\\binom{${N}}{${n}}}=\\dfrac{${binom(N - D, n)}}{${binom(N, n)}}${eg(p[0])}`, true) + avecMaths(`Au moins un défectueux (bâtons jaunes) : $1-\\P(\\text{aucun})${eg(1 - p[0])}$.`);
+    barresP($("#g-hyp"), {x, p, coul: k => k === 0 ? "pale" : "inc", ymax: Math.max(.6, ...p) * 1.08, nomX: "articles défectueux trouvés"});
+    $("#m-hyp").innerHTML = tex(`\\P(\\text{aucun})=\\dfrac{\\binom{${N - D}}{${n}}}{\\binom{${N}}{${n}}}=\\dfrac{${binom(N - D, n)}}{${binom(N, n)}}${eg(p[0])}`, true) + avecMaths(`La probabilité de trouver au moins un article défectueux (bâtons jaunes) est $1-\\P(\\text{aucun})${eg(1 - p[0])}$.`);
   }
   [rd, rm].forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
 })();
@@ -1973,29 +1973,29 @@ const PREL = [["factures", "contiennent une erreur", "facture avec erreur", "fac
 function lotP() { for (;;) { const N = alea(8, 15), D = alea(2, 5), n = alea(2, 4), k = alea(1, 2); if (k < n && N - D >= n && N - D !== n + 1 && k <= D) return {N, D, n, k, S: choisir(PREL)}; } } // k = n ou N − D = n + 1 : une mauvaise réponse serait juste
 const parEnum = (N, D, n, f) => { const L = combis(suiteN(1, N), n); return L.filter(c => f(c.filter(x => x <= D).length)).length / L.length; };
 function tirerLot() {
-  const {N, D, n, k, S} = lotP(), e = /^ampoule|^facture/.test(S[2]) ? "e" : "", T = binom(N, n), C = `${N} ${S[0]}, dont ${D} ${S[1]}. On en prélève ${n} ensemble, au hasard.<br>`;
-  const e1 = pas("combien de lots possibles ?", [`$${bin(N, n)}=${T}$`, "Oui : l'ordre ne compte pas."], `On choisit ${n} éléments parmi ${N}, ensemble.`, [[`$${N}\\times${n}=${N * n}$`, "Il faut un nombre de combinaisons."], [`$${bin(D, Math.min(n, D))}=${binom(D, Math.min(n, D))}$`, `On prélève parmi les ${N}, pas seulement parmi les ${D}.`], [`$${N}^{${n}}$`, "On ne prélève pas deux fois le même élément."]], `|\\Omega|=${T}`, "\\text{Lots possibles}");
+  const {N, D, n, k, S} = lotP(), e = /^ampoule|^facture/.test(S[2]) ? "e" : "", T = binom(N, n), C = `Parmi ${N} ${S[0]}, ${D} ${S[1]}. On choisit ${n} ${S[0]} au hasard, en même temps.<br>`;
+  const e1 = pas("combien y a-t-il de lots possibles ?", [`$${bin(N, n)}=${T}$`, "Oui : l'ordre ne compte pas."], `On choisit ${n} éléments parmi ${N}, en même temps.`, [[`$${N}\\times${n}=${N * n}$`, "Il ne suffit pas de multiplier : il faut calculer un nombre de combinaisons."], [`$${bin(D, Math.min(n, D))}=${binom(D, Math.min(n, D))}$`, `On choisit parmi les ${N} ${S[0]}, pas seulement parmi les ${D}.`], [`$${N}^{${n}}$`, "On ne peut pas choisir deux fois le même élément."]], `|\\Omega|=${T}`, "\\text{Lots possibles}");
   if (Math.random() < .5) { const f = binom(D, k) * binom(N - D, n - k), val = f / T;
-    return { consigne: C + `Probabilité d'obtenir <strong>exactement ${k}</strong> ${S[k > 1 ? 3 : 2]} ?`, empile: true, depart: `\\P(\\text{exactement }${k})=\\ ?`, brut: {val, calc: parEnum(N, D, n, j => j === k)},
-      etapes: [e1, pas("combien de lots favorables ?", [`$${bin(D, k)}\\times${bin(N - D, n - k)}=${f}$`, "Oui : on choisit les uns et les autres."], `${k} parmi les ${D}, et ${n - k} parmi les ${N - D} autres.`, [[`$${bin(D, k)}=${binom(D, k)}$`, `Il faut aussi choisir ${n - k === 1 ? "l'autre élément" : `les ${n - k} autres éléments`} du lot.`], [`$${bin(D, k)}+${bin(N - D, n - k)}=${binom(D, k) + binom(N - D, n - k)}$`, "« Et » : on multiplie."], [`$${bin(D, k)}\\times${bin(N - k, n - k)}=${binom(D, k) * binom(N - k, n - k)}$`, `Les autres doivent être pris parmi les ${N - D} qui ne conviennent pas.`]], `\\P=\\dfrac{${f}}{${T}}`, "\\text{Lots favorables}")],
-      final: {question: "Quelle est la probabilité, arrondie à $10^{-4}$ ?", options: choixP(val, [[binom(D, k) / T, "Il manque le choix du reste du lot."], [k / D, "Ce n'est pas la proportion cherchée."], [1 - val, "C'est la probabilité du contraire."], [D / N, `C'est la probabilité pour un seul élément.`]])}, verif: `$\\frac{${f}}{${T}}${eg(val)}$.` }; }
+    return { consigne: C + `Quelle est la probabilité d'avoir <strong>exactement ${k}</strong> ${S[k > 1 ? 3 : 2]} ?`, empile: true, depart: `\\P(\\text{exactement }${k})=\\ ?`, brut: {val, calc: parEnum(N, D, n, j => j === k)},
+      etapes: [e1, pas("combien y a-t-il de lots favorables ?", [`$${bin(D, k)}\\times${bin(N - D, n - k)}=${f}$`, `Oui : on choisit ${k} parmi les ${D} et ${n - k} parmi les autres, puis on multiplie.`], `On choisit ${k} parmi les ${D}, et ${n - k} parmi les ${N - D} autres.`, [[`$${bin(D, k)}=${binom(D, k)}$`, `Il faut aussi choisir ${n - k === 1 ? "l'autre élément" : `les ${n - k} autres éléments`} du lot.`], [`$${bin(D, k)}+${bin(N - D, n - k)}=${binom(D, k) + binom(N - D, n - k)}$`, "On fait un choix « et » un autre choix : il faut multiplier."], [`$${bin(D, k)}\\times${bin(N - k, n - k)}=${binom(D, k) * binom(N - k, n - k)}$`, `Pour compléter le lot, il faut choisir parmi les ${N - D} autres ${S[0]}.`]], `\\P=\\dfrac{${f}}{${T}}`, "\\text{Lots favorables}")],
+      final: {question: "Quelle est la probabilité, arrondie à $10^{-4}$ ?", options: choixP(val, [[binom(D, k) / T, "Il faut aussi compter le choix des autres éléments du lot."], [k / D, "Il faut diviser le nombre de lots favorables par le nombre de lots possibles."], [1 - val, "C'est la probabilité du contraire."], [D / N, `C'est la probabilité si on choisit un seul élément.`]])}, verif: `$\\frac{${f}}{${T}}${eg(val)}$.` }; }
   const f = binom(N - D, n), val = 1 - f / T;
-  return { consigne: C + `Probabilité d'obtenir <strong>au moins un${e}</strong> ${S[2]} ?`, empile: true, depart: `\\P(\\text{au moins un${e}})=1-\\P(\\text{aucun${e}})`, brut: {val, calc: parEnum(N, D, n, j => j > 0)},
-    etapes: [e1, pas(`combien de lots n'en contiennent aucun${e} ?`, [`$${bin(N - D, n)}=${f}$`, `Oui : tout le lot est pris parmi les ${N - D} autres.`], `Les ${n} éléments sont pris parmi les ${N - D} qui ne conviennent pas.`, [[`$${N - D}$`, `C'est le nombre d'éléments, pas le nombre de lots.`], [`$${bin(D, 1)}\\times${bin(N - 1, n - 1)}=${D * binom(N - 1, n - 1)}$`, `Ce calcul vise « au moins un${e} », et compte plusieurs fois les lots qui en contiennent deux.`]], `\\P(\\text{aucun${e}})=\\dfrac{${f}}{${T}}`, "\\text{Contraire}")],
-    final: {question: "Quelle est la probabilité cherchée, arrondie à $10^{-4}$ ?", options: choixP(val, [[f / T, `C'est la probabilité de n'en obtenir aucun${e}.`], [n * D / N, "On ne multiplie pas la proportion par le nombre de prélèvements."], [D / N, "C'est la probabilité pour un seul élément."]])}, verif: `$1-\\frac{${f}}{${T}}${eg(val)}$.` };
+  return { consigne: C + `Quelle est la probabilité d'avoir <strong>au moins un${e}</strong> ${S[2]} ?`, empile: true, depart: `\\P(\\text{au moins un${e}})=1-\\P(\\text{aucun${e}})`, brut: {val, calc: parEnum(N, D, n, j => j > 0)},
+    etapes: [e1, pas(`combien y a-t-il de lots sans aucun${e} ${S[2]} ?`, [`$${bin(N - D, n)}=${f}$`, `Oui : on choisit tout le lot parmi les ${N - D} autres ${S[0]}.`], `Il faut choisir les ${n} éléments du lot parmi les ${N - D} autres ${S[0]}.`, [[`$${N - D}$`, `C'est le nombre d'éléments, pas le nombre de lots.`], [`$${bin(D, 1)}\\times${bin(N - 1, n - 1)}=${D * binom(N - 1, n - 1)}$`, `Ici, on cherche les lots avec « aucun${e} », pas « au moins un${e} ». De plus, ce calcul compte certains lots plusieurs fois.`]], `\\P(\\text{aucun${e}})=\\dfrac{${f}}{${T}}`, "\\text{Contraire}")],
+    final: {question: `Quelle est la probabilité d'avoir au moins un${e} ${S[2]}, arrondie à $10^{-4}$ ?`, options: choixP(val, [[f / T, `C'est la probabilité de n'avoir aucun${e} ${S[2]}.`], [n * D / N, "Il ne faut pas multiplier la proportion par le nombre d'éléments choisis."], [D / N, "C'est la probabilité si on choisit un seul élément."]])}, verif: `$1-\\frac{${f}}{${T}}${eg(val)}$.` };
 }
 guide(tirerLot, "les exercices 5 et 10 (question 3) de la feuille 2");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {N, n} = lotP(); return qNum({enonce: `On prélève ensemble ${n} articles parmi ${N}. Combien de lots possibles ?`, juste: binom(N, n), calcul: combis(suiteN(1, N), n).length, faux: [[arrang(N, n), "L'ordre ne compte pas."], [N * n, "Il faut un nombre de combinaisons."], [N ** n, "On ne prélève pas deux fois le même article."]], corr: `<p>$${bin(N, n)}=${binom(N, n)}$.</p>`}); },
-  () => { const {N, D, n, S} = lotP(); return qNum({enonce: `${N} ${S[0]}, dont ${D} ${S[1]}. On en prélève ${n} ensemble. Probabilité qu'<strong>aucun</strong> élément du lot ne soit parmi ces ${D} ?`, juste: hyp(N, D, n, 0), calcul: parEnum(N, D, n, j => j === 0), faux: [[(N - D) / N, "C'est la probabilité pour un seul prélèvement."], [((N - D) / N) ** n, "Ce serait vrai en remettant chaque élément avant le tirage suivant."], [1 - hyp(N, D, n, 0), "C'est la probabilité d'en avoir au moins un."]], corr: `<p>$\\dfrac{\\binom{${N - D}}{${n}}}{\\binom{${N}}{${n}}}=\\dfrac{${binom(N - D, n)}}{${binom(N, n)}}${eg(hyp(N, D, n, 0))}$.</p>`}); },
-  () => { const {N, D, n, S} = lotP(), v = hyp(N, D, n, 1); return qNum({enonce: `${N} ${S[0]}, dont ${D} ${S[1]}. On en prélève ${n} ensemble. Probabilité d'en avoir <strong>exactement 1</strong> parmi ces ${D} ?`, juste: v, calcul: parEnum(N, D, n, j => j === 1), faux: [[D / binom(N, n), "Il faut aussi choisir les autres éléments du lot."], [1 - hyp(N, D, n, 0), "C'est « au moins un »."], [D / N, "C'est la probabilité pour un seul prélèvement."]], corr: `<p>$\\dfrac{${D}\\times${binom(N - D, n - 1)}}{${binom(N, n)}}${eg(v)}$.</p>`}); },
-  () => { const p = choisir([.2778, .3182, .1429, .4121]); return qNum({enonce: `La probabilité de ne trouver aucune erreur est environ $${p4(p)}$. Probabilité d'en trouver au moins une ?`, juste: 1 - p, calcul: 1 - p, faux: [[p, "C'est la probabilité de n'en trouver aucune."], [1 - p / 2, "Le contraire a pour probabilité $1-p$."], [p ** 2, "On n'élève pas au carré."]], corr: `<p>$1-${p4(p)}=${p4(1 - p)}$.</p>`}); },
-  () => { const {N, D, n} = lotP(), k = 1; return qTexte(`Un stock de ${N} articles en contient ${D} défectueux. On en prélève ${n + 1} ensemble. Quel calcul donne le nombre de lots avec <strong>exactement 1</strong> défectueux ?`, `$\\dbinom{${D}}{1}\\times\\dbinom{${N - D}}{${n}}$`, [[`$\\dbinom{${D}}{1}\\times\\dbinom{${N - 1}}{${n}}$`, `Les autres doivent être pris parmi les ${N - D} non défectueux.`], [`$\\dbinom{${D}}{1}+\\dbinom{${N - D}}{${n}}$`, "On choisit les deux : on multiplie."], [`$\\dbinom{${N}}{${n + 1}}$`, "C'est le nombre total de lots."]], `<p>1 défectueux parmi ${D}, et ${n} articles parmi les ${N - D} autres.</p>`); },
-  () => { const i = alea(8, 20), a = i + alea(10, 25), b = i + alea(10, 20), N = choisir([100, 200, 80]); return qNum({enonce: `Sur ${N} clients, ${a} ont la carte, ${b} ont l'application et ${i} les deux. On en choisit un au hasard. Probabilité qu'il ait au moins un des deux ?`, juste: (a + b - i) / N, calcul: ((a - i) + (b - i) + i) / N, faux: [[(a + b) / N, `Les ${i} clients qui ont les deux sont comptés deux fois.`], [i / N, "C'est la probabilité d'avoir les deux."], [1 - (a + b - i) / N, "C'est la probabilité de n'avoir ni l'un ni l'autre."]], corr: `<p>$\\dfrac{${a}+${b}-${i}}{${N}}=\\dfrac{${a + b - i}}{${N}}${eg((a + b - i) / N)}$.</p>`}); },
-  () => qTexte("On prélève 3 factures ensemble. Que peut-on utiliser pour l'univers ?", "les combinaisons de 3 factures", [["les listes de 3 factures avec répétition", "La même facture ne peut pas être prélevée deux fois."], ["les nombres possibles de factures erronées", "Ces nombres n'ont pas la même probabilité."], ["les factures erronées seulement", "On prélève parmi toutes les factures."]], "<p>Prélèvement simultané au hasard : tous les lots de 3 ont la même probabilité.</p>"),
-  () => { const N = alea(8, 12); return qNum({enonce: `Dans un groupe de ${N} personnes, on désigne ensemble 2 délégués au hasard. Probabilité que ce soit Awa et Jules ?`, juste: 1 / binom(N, 2), calcul: 2 / (N * (N - 1)), faux: [[2 / N, "C'est la probabilité qu'une personne donnée soit désignée."], [1 / (N * (N - 1)), "L'ordre ne compte pas : « Awa et Jules » et « Jules et Awa » sont le même duo."], [1 / N ** 2, "On ne peut pas désigner deux fois la même personne."]], corr: `<p>Un seul duo favorable sur $${bin(N, 2)}=${binom(N, 2)}$ : $${eg(1 / binom(N, 2)).replace(/^(=|\\approx)/, "$1")}$.</p>`.replace("$=", "$\\P=").replace("$\\approx", "$\\P\\approx")}); },
+  () => { const {N, n} = lotP(); return qNum({enonce: `On choisit ${n} articles parmi ${N}, en même temps. Combien y a-t-il de lots possibles ?`, juste: binom(N, n), calcul: combis(suiteN(1, N), n).length, faux: [[arrang(N, n), "L'ordre ne compte pas."], [N * n, "Il ne suffit pas de multiplier : il faut calculer un nombre de combinaisons."], [N ** n, "On ne peut pas choisir deux fois le même article."]], corr: `<p>$${bin(N, n)}=${binom(N, n)}$.</p>`}); },
+  () => { const {N, D, n, S} = lotP(); return qNum({enonce: `Parmi ${N} ${S[0]}, ${D} ${S[1]}. On choisit ${n} ${S[0]} au hasard, en même temps. Quelle est la probabilité de n'avoir <strong>aucun${/^ampoule|^facture/.test(S[2]) ? "e" : ""}</strong> ${S[2]} ?`, juste: hyp(N, D, n, 0), calcul: parEnum(N, D, n, j => j === 0), faux: [[(N - D) / N, "C'est la probabilité si on choisit un seul élément."], [((N - D) / N) ** n, "Ce serait vrai si on remettait chaque élément avant de choisir le suivant."], [1 - hyp(N, D, n, 0), "C'est la probabilité du contraire, « au moins un »."]], corr: `<p>$\\dfrac{\\binom{${N - D}}{${n}}}{\\binom{${N}}{${n}}}=\\dfrac{${binom(N - D, n)}}{${binom(N, n)}}${eg(hyp(N, D, n, 0))}$.</p>`}); },
+  () => { const {N, D, n, S} = lotP(), v = hyp(N, D, n, 1); return qNum({enonce: `Parmi ${N} ${S[0]}, ${D} ${S[1]}. On choisit ${n} ${S[0]} au hasard, en même temps. Quelle est la probabilité d'avoir <strong>exactement 1</strong> ${S[2]} ?`, juste: v, calcul: parEnum(N, D, n, j => j === 1), faux: [[D / binom(N, n), "Il faut aussi choisir les autres éléments du lot."], [1 - hyp(N, D, n, 0), "C'est la probabilité d'avoir « au moins un », pas « exactement 1 »."], [D / N, "C'est la probabilité si on choisit un seul élément."]], corr: `<p>$\\dfrac{${D}\\times${binom(N - D, n - 1)}}{${binom(N, n)}}${eg(v)}$.</p>`}); },
+  () => { const p = choisir([.2778, .3182, .1429, .4121]); return qNum({enonce: `On contrôle des factures. La probabilité de ne trouver aucune erreur est environ $${p4(p)}$. Quelle est la probabilité de trouver au moins une erreur ?`, juste: 1 - p, calcul: 1 - p, faux: [[p, "C'est la probabilité de ne trouver aucune erreur."], [1 - p / 2, "La probabilité du contraire est $1-p$ : il faut retirer toute la probabilité."], [p ** 2, "Il ne faut pas calculer un carré : il faut retirer cette probabilité de 1."]], corr: `<p>$1-${p4(p)}=${p4(1 - p)}$.</p>`}); },
+  () => { const {N, D, n} = lotP(), k = 1; return qTexte(`Dans un stock de ${N} articles, ${D} articles sont défectueux. On choisit ${n + 1} articles en même temps. Quel calcul donne le nombre de lots avec <strong>exactement 1</strong> article défectueux ?`, `$\\dbinom{${D}}{1}\\times\\dbinom{${N - D}}{${n}}$`, [[`$\\dbinom{${D}}{1}\\times\\dbinom{${N - 1}}{${n}}$`, `Il faut choisir les autres articles parmi les ${N - D} articles sans défaut.`], [`$\\dbinom{${D}}{1}+\\dbinom{${N - D}}{${n}}$`, "On fait les deux choix : il faut multiplier."], [`$\\dbinom{${N}}{${n + 1}}$`, "C'est le nombre total de lots."]], `<p>On choisit 1 article défectueux parmi ${D}, et ${n} articles parmi les ${N - D} autres.</p>`); },
+  () => { const i = alea(8, 20), a = i + alea(10, 25), b = i + alea(10, 20), N = choisir([100, 200, 80]); return qNum({enonce: `Sur ${N} clients, ${a} ont la carte, ${b} ont l'application et ${i} ont les deux. On choisit un client au hasard. Quelle est la probabilité que ce client ait au moins un des deux ?`, juste: (a + b - i) / N, calcul: ((a - i) + (b - i) + i) / N, faux: [[(a + b) / N, `Les ${i} clients qui ont les deux sont comptés deux fois.`], [i / N, "C'est la probabilité d'avoir les deux."], [1 - (a + b - i) / N, "C'est la probabilité de n'avoir ni l'un ni l'autre."]], corr: `<p>$\\dfrac{${a}+${b}-${i}}{${N}}=\\dfrac{${a + b - i}}{${N}}${eg((a + b - i) / N)}$.</p>`}); },
+  () => qTexte("On choisit 3 factures au hasard, en même temps. Quel univers peut-on utiliser ?", "les combinaisons de 3 factures", [["les listes de 3 factures avec répétition", "On ne peut pas choisir deux fois la même facture."], ["les nombres possibles de factures avec erreur", "Ces nombres n'ont pas la même probabilité."], ["les factures avec erreur seulement", "On choisit parmi toutes les factures."]], "<p>On choisit au hasard et en même temps : tous les lots de 3 factures ont la même probabilité.</p>"),
+  () => { const N = alea(8, 12); return qNum({enonce: `Dans un groupe de ${N} personnes, on choisit 2 délégués au hasard, en même temps. Awa et Jules sont dans ce groupe. Quelle est la probabilité que les délégués soient Awa et Jules ?`, juste: 1 / binom(N, 2), calcul: 2 / (N * (N - 1)), faux: [[2 / N, "C'est la probabilité qu'une seule personne, par exemple Awa, soit choisie."], [1 / (N * (N - 1)), "L'ordre ne compte pas : « Awa et Jules » et « Jules et Awa » sont le même duo."], [1 / N ** 2, "On ne peut pas choisir deux fois la même personne."]], corr: `<p>Il y a un seul duo favorable sur $${bin(N, 2)}=${binom(N, 2)}$ duos possibles : $${eg(1 / binom(N, 2)).replace(/^(=|\\approx)/, "$1")}$.</p>`.replace("$=", "$\\P=").replace("$\\approx", "$\\P\\approx")}); },
 ]);
 demarrerP();
 </script>

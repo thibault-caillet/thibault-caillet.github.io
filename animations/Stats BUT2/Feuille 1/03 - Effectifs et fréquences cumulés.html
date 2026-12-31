@@ -427,20 +427,20 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 3 · environ 12 minutes, plus les exercices et le QCM</div>
   <h1>Effectifs et fréquences cumulés</h1>
-  <p class="chapeau">« Au plus 2 », « au moins 2 », « plus de 2 » : trois questions différentes, une seule ligne à calculer. Il suffit de cumuler, puis de bien lire la question.</p>
+  <p class="chapeau">« Au plus 2 » veut dire 2 ou moins. « Au moins 2 » veut dire 2 ou plus. « Plus de 2 » veut dire 3, 4, 5… Pour répondre à ces trois questions, on calcule une seule ligne : les effectifs cumulés. Ensuite, il faut bien lire la question.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Combien de relances avant d'être payé ?</h2>
-<p>Le service comptable d'un grossiste reprend 60 factures réglées. Pour chacune, il note le nombre de relances envoyées avant le paiement.</p>
+<h2>Combien de rappels avant d'être payé ?</h2>
+<p>Quand un client ne paie pas sa facture, l'entreprise lui envoie une relance (un message pour rappeler de payer). Une entreprise regarde 60 factures payées. Pour chaque facture, elle note combien de relances elle a envoyées avant le paiement.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>Relances $x_i$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Factures $n_i$</th><td>24</td><td>15</td><td>9</td><td>9</td><td>3</td></tr></tbody></table></div>
 <div class="qcm">
-  <p class="question">Combien de factures ont été payées après au plus 2 relances ?</p>
+  <p class="question">Combien de factures ont été payées après au plus 2 relances (2 ou moins) ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on compte aussi celles qui n'ont demandé aucune relance, ou une seule."><span>$24+15+9=48$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on compte les factures payées après 0, 1 ou 2 relances."><span>$24+15+9=48$</span></button>
     <button type="button" data-v="non" data-r="Ce sont les factures payées après <strong>exactement</strong> 2 relances."><span>9 seulement</span></button>
-    <button type="button" data-v="non" data-r="Vous avez compté « au moins 2 relances »."><span>$9+9+3=21$</span></button>
+    <button type="button" data-v="non" data-r="Vous avez compté les factures payées après au moins 2 relances (2 ou plus)."><span>$9+9+3=21$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,8 +448,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Un compteur qui avance</h2>
-<p>On note $F(x)$ la part des factures payées après <strong>au plus</strong> $x$ relances. Déplacez $x$ : les bâtons déjà passés sont comptés. Changez ensuite la question.</p>
+<h2>Compter les valeurs de gauche à droite</h2>
+<p>On note $F(x)$ la part des factures payées après <strong>au plus</strong> $x$ relances. Déplacez $x$ vers la droite : on compte de plus en plus de bâtons. Les bâtons comptés sont en jaune. Choisissez ensuite une autre question : « plus de $x$ » ou « au moins $x$ ».</p>
 <div class="scene">
 <div class="puces" id="p-q"><button type="button">au plus x</button><button type="button">plus de x</button><button type="button">au moins x</button></div>
 <svg class="graphe" id="g-bat" role="img" aria-label="Diagramme en bâtons des fréquences, bâtons comptés en jaune"></svg>
@@ -458,96 +458,96 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-x">Valeur de x</label><input id="r-x" type="range" min="-0.5" max="4.5" step="0.5" value="2"><b id="v-r-x"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Entre $x=2$ et $x=3$, que fait la courbe de $F$ ?</p>
+  <p class="question">Regardez la courbe de $F$ entre $x=2$ et $x=3$. Que fait-elle ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : aucune facture n'a demandé 2,4 relances. La part ne change qu'en 3."><span>elle reste à la même hauteur</span></button>
-    <button type="button" data-v="non" data-r="Il faudrait des factures à 2,1 ou 2,5 relances. Il n'y en a pas."><span>elle monte en ligne droite</span></button>
-    <button type="button" data-v="non" data-r="$F(2{,}5)$ existe : c'est la part des factures payées après au plus 2,5 relances."><span>elle n'est pas définie</span></button>
+    <button type="button" data-v="ok" data-r="Oui : par exemple, 2,4 relances, c'est impossible. La part change seulement quand on arrive à 3."><span>elle reste à la même hauteur</span></button>
+    <button type="button" data-v="non" data-r="Pour cela, il faudrait des factures avec 2,1 ou 2,5 relances. C'est impossible."><span>elle monte en ligne droite</span></button>
+    <button type="button" data-v="non" data-r="$F(2{,}5)$ existe : c'est la part des factures payées après au plus 2,5 relances."><span>elle n'existe pas</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Effectif cumulé.</strong> $N_i=n_1+n_2+\dots+n_i$ est le nombre d'observations inférieures ou égales à $x_i$. <strong>Fréquence cumulée</strong> : $F_i=\frac{N_i}N$.</p>
-<p><strong>Fonction de répartition.</strong> $F(x)$ est la part des observations inférieures ou égales à $x$, pour tout nombre $x$. Son graphique est un escalier qui monte de 0 à 1. La hauteur d'une marche est une fréquence.</p>
+<p><strong>Effectif cumulé.</strong> Une observation est une valeur notée. $N_i=n_1+n_2+\dots+n_i$ est le nombre d'observations inférieures ou égales à $x_i$. <strong>Fréquence cumulée</strong> : $F_i=\frac{N_i}N$.</p>
+<p><strong>Fonction de répartition.</strong> $F(x)$ est la part des observations inférieures ou égales à $x$, pour tout nombre $x$. Son graphique est un escalier qui monte de 0 à 1. La hauteur d'une marche est la fréquence de la valeur.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="3">
 <div class="num">3 · La méthode</div>
-<h2>Cumuler, puis traduire la question</h2>
+<h2>Cumuler, puis bien lire la question</h2>
 <div class="encadre">
 <ol>
 <li>Ranger les valeurs dans l'ordre croissant et calculer le total $N$.</li>
-<li>Cumuler les effectifs de gauche à droite. Le dernier cumulé vaut $N$.</li>
-<li>Diviser par $N$ pour obtenir les fréquences cumulées.</li>
-<li>Traduire la question avec « au plus » :
-<br>plus de $k$ : tout, moins « au plus $k$ » ;
-<br>au moins $k$ : tout, moins ce qui est <strong>strictement</strong> avant $k$.</li>
+<li>Cumuler les effectifs : on les additionne un par un, de gauche à droite. Le dernier effectif cumulé doit être égal à $N$.</li>
+<li>Diviser chaque effectif cumulé par $N$ pour trouver les fréquences cumulées.</li>
+<li>Lire la question et choisir le bon calcul :
+<br>plus de $k$ : on part du total et on enlève « au plus $k$ » ;
+<br>au moins $k$ : on part du total et on enlève les valeurs <strong>strictement</strong> inférieures à $k$.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les pannes d'une machine (guidé)</h3>
-<p>Un atelier note chaque jour le nombre d'arrêts d'une machine, pendant 50 jours.</p>
+<p>Dans un atelier, une machine tombe parfois en panne et s'arrête. Pendant 50 jours, on note le nombre d'arrêts de la machine chaque jour.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="table-defile"><table class="loi"><tbody><tr><th>Arrêts $x_i$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Jours $n_i$</th><td>18</td><td>14</td><td>10</td><td>6</td><td>2</td></tr><tr><th>Cumulé $N_i$</th><td>18</td><td>32</td><td class="on">?</td><td></td><td></td></tr></tbody></table></div>
 <div class="qcm">
-  <p class="question">Quel est le cumulé suivant ?</p>
+  <p class="question">Quel est l'effectif cumulé suivant ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on ajoute 10 au cumulé précédent."><span>$32+10=42$</span></button>
-    <button type="button" data-v="non" data-r="Vous oubliez les 18 jours sans arrêt : on repart du cumulé, pas de l'effectif."><span>$14+10=24$</span></button>
-    <button type="button" data-v="non" data-r="C'est l'effectif du nombre 2, sans les jours précédents."><span>10</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on ajoute 10 à l'effectif cumulé précédent."><span>$32+10=42$</span></button>
+    <button type="button" data-v="non" data-r="Vous avez oublié les 18 jours sans arrêt. Il faut ajouter 10 à l'effectif cumulé 32, pas à l'effectif 14."><span>$14+10=24$</span></button>
+    <button type="button" data-v="non" data-r="C'est le nombre de jours avec exactement 2 arrêts. Il faut aussi compter les jours avec 0 ou 1 arrêt."><span>10</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>On termine, puis on divise chaque cumulé par 50. Le dernier vaut bien 50, puis 1.</p>
+<p>On termine la ligne des effectifs cumulés, puis on divise chaque effectif cumulé par 50. On vérifie la dernière colonne : l'effectif cumulé est bien 50 et la fréquence cumulée est bien 1.</p>
 <div class="table-defile"><table class="loi"><tbody><tr><th>$x_i$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>$N_i$</th><td>18</td><td>32</td><td>42</td><td>48</td><td>50</td></tr><tr><th>$F_i$</th><td>0,36</td><td>0,64</td><td>0,84</td><td>0,96</td><td>1</td></tr></tbody></table></div>
-<p>Lecture : $F_2=0{,}64$, donc 64 % des jours ont connu au plus 1 arrêt.</p>
+<p>Comment lire ce tableau ? Par exemple, $F_2=0{,}64$. Donc, pendant 64 % des jours, la machine a eu au plus 1 arrêt.</p>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Quelle est la part des jours avec au moins 2 arrêts ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on retire les jours à 0 ou 1 arrêt, donc $F(1)$."><span>$1-0{,}64=36\,\%$</span></button>
-    <button type="button" data-v="non" data-r="Vous retirez aussi les jours à 2 arrêts : c'est « plus de 2 »."><span>$1-0{,}84=16\,\%$</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on enlève les jours avec 0 ou 1 arrêt, c'est-à-dire $F(1)$."><span>$1-0{,}64=36\,\%$</span></button>
+    <button type="button" data-v="non" data-r="Vous avez enlevé aussi les jours avec 2 arrêts. C'est la part des jours avec « plus de 2 » arrêts."><span>$1-0{,}84=16\,\%$</span></button>
     <button type="button" data-v="non" data-r="C'est « au plus 2 arrêts »."><span>$0{,}84=84\,\%$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Et $F(1{,}5)$ ? Aucun jour n'a connu entre 1 et 1,5 arrêt. Donc $F(1{,}5)=F(1)=0{,}64$. Pour $x\geq4$, $F(x)=1$ : tous les jours sont comptés.</p>
+<p>Combien vaut $F(1{,}5)$ ? Le nombre d'arrêts est un nombre entier : il n'y a rien entre 1 et 1,5. Donc $F(1{,}5)=F(1)=0{,}64$. Pour $x\geq4$, on a $F(x)=1$, car tous les jours sont comptés.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Des commandes en ligne (à vous)</h3>
-<p>Une boutique relève le nombre d'articles de 80 commandes.</p>
+<p>Une boutique en ligne regarde 80 commandes. Pour chaque commande, elle note le nombre d'articles.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="table-defile"><table class="loi"><tbody><tr><th>Articles $x_i$</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Commandes $n_i$</th><td>20</td><td>28</td><td>16</td><td>12</td><td>4</td></tr></tbody></table></div>
 <div class="saisie" data-reponse="64" data-ok="Exact : $20+28+16=64$." data-non="Additionnez tous les effectifs jusqu'à la valeur 3." data-aide="$20+28=48$, puis on ajoute 16.">
-  <p class="question">Combien de commandes contiennent au plus 3 articles ?</p>
+  <p class="question">Combien de commandes ont au plus 3 articles ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.6" data-ok="Exact : $\frac{48}{80}=0{,}6$." data-non="$F(2)$ est une part : divisez l'effectif cumulé par 80." data-aide="L'effectif cumulé en 2 est $20+28=48$.">
+<div class="saisie" data-reponse="0.6" data-ok="Exact : $\frac{48}{80}=0{,}6$." data-non="$F(2)$ est la part des commandes avec au plus 2 articles : divisez l'effectif cumulé par 80." data-aide="L'effectif cumulé de la valeur 2 est $20+28=48$.">
   <p class="question">Que vaut $F(2)$ ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="40" data-ok="Exact : $1-0{,}6=40\,\%$." data-non="Au moins 3 articles, c'est 3, 4 ou 5 articles." data-aide="Retirez les commandes de 1 ou 2 articles : $F(2)=0{,}6$.">
-  <p class="question">Quel pourcentage des commandes contient au moins 3 articles ?</p>
+<div class="saisie" data-reponse="40" data-ok="Exact : $1-0{,}6=40\,\%$." data-non="Au moins 3 articles, c'est 3, 4 ou 5 articles." data-aide="Partez de 1 et enlevez la part des commandes de 1 ou 2 articles : $F(2)=0{,}6$.">
+  <p class="question">Quel pourcentage des commandes a au moins 3 articles ?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.8" data-ok="Exact : $F(3{,}7)=F(3)=\frac{64}{80}=0{,}8$." data-non="Quelles commandes ont au plus 3,7 articles ?" data-aide="Celles de 1, 2 ou 3 articles : il y en a 64 sur 80.">
+<div class="saisie" data-reponse="0.8" data-ok="Exact : $F(3{,}7)=F(3)=\frac{64}{80}=0{,}8$." data-non="Quelles commandes ont au plus 3,7 articles ?" data-aide="Ce sont les commandes de 1, 2 ou 3 articles. Il y a 64 commandes sur 80.">
   <p class="question">Que vaut $F(3{,}7)$ ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -563,24 +563,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Retard de 40 livraisons, en jours : valeurs 0, 1, 2, 3 ; effectifs 16, 12, 8, 4</div>
+  <div class="titre">Copie A · On note le retard de 40 livraisons. Les retards sont 0, 1, 2 et 3 jours. Leurs effectifs sont 16, 12, 8 et 4</div>
   <button type="button" class="ligne" data-r="Juste.">Effectifs cumulés : 16, 28, 36 et 40</button>
   <button type="button" class="ligne" data-r="Juste.">Au plus 1 jour de retard : $\frac{28}{40}=70\,\%$ des livraisons</button>
-  <button type="button" class="ligne" data-faux="Le contraire de « au moins 1 jour » est « 0 jour » : on retire $\frac{16}{40}=40\,\%$. La bonne réponse est 60 %.">Au moins 1 jour de retard : $100-70=30$, soit 30 %</button>
+  <button type="button" class="ligne" data-faux="« Au moins 1 jour », c'est 1, 2 ou 3 jours. Il faut donc enlever seulement les livraisons avec 0 jour de retard : $\frac{16}{40}=40\,\%$. La bonne réponse est 60 %.">Au moins 1 jour de retard : $100-70=30$, soit 30 %</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Valeurs 1, 2, 3, 4 ; fréquences 0,30 ; 0,45 ; 0,15 ; 0,10</div>
+  <div class="titre">Copie B · Les valeurs sont 1, 2, 3 et 4. Leurs fréquences sont 0,30 ; 0,45 ; 0,15 et 0,10</div>
   <button type="button" class="ligne" data-r="Juste.">$F(2)=0{,}30+0{,}45=0{,}75$</button>
-  <button type="button" class="ligne" data-faux="$F$ est plate entre 2 et 3 : aucune observation ne vaut 2,5. Donc $F(2{,}5)=F(2)=0{,}75$.">2,5 est au milieu de 2 et 3, donc $F(2{,}5)=\frac{0{,}75+0{,}90}2=0{,}825$</button>
-  <button type="button" class="ligne" data-r="Juste : tout est compté.">$F(4)=1$ et $F(10)=1$</button>
+  <button type="button" class="ligne" data-faux="La courbe de $F$ est plate entre 2 et 3, car il n'y a pas de valeur entre 2 et 3. Donc $F(2{,}5)=F(2)=0{,}75$.">2,5 est au milieu de 2 et 3, donc $F(2{,}5)=\frac{0{,}75+0{,}90}2=0{,}825$</button>
+  <button type="button" class="ligne" data-r="Juste : à partir de 4, toutes les valeurs sont comptées.">$F(4)=1$ et $F(10)=1$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Jours de télétravail par semaine : valeurs 0, 1, 2, 3 ; effectifs cumulés 9, 21, 27, 30</div>
-  <button type="button" class="ligne" data-faux="21 est un effectif <strong>cumulé</strong> : 21 salariés télétravaillent <strong>au plus</strong> 1 jour. Exactement 1 jour : $21-9=12$ salariés.">21 salariés télétravaillent exactement 1 jour</button>
-  <button type="button" class="ligne" data-r="Juste : le dernier cumulé est le total.">L'enquête porte sur 30 salariés</button>
-  <button type="button" class="ligne" data-r="Juste : l'effectif est la différence de deux cumulés.">$27-21=6$ salariés télétravaillent 2 jours</button>
+  <div class="titre">Copie C · On demande à des salariés leur nombre de jours de télétravail par semaine. Les réponses sont 0, 1, 2 et 3. Les effectifs cumulés sont 9, 21, 27 et 30</div>
+  <button type="button" class="ligne" data-faux="21 est un effectif <strong>cumulé</strong> : 21 salariés ont <strong>au plus</strong> 1 jour de télétravail. Les salariés avec exactement 1 jour sont $21-9=12$.">21 salariés ont exactement 1 jour de télétravail</button>
+  <button type="button" class="ligne" data-r="Juste : le dernier effectif cumulé est le total.">On a interrogé 30 salariés</button>
+  <button type="button" class="ligne" data-r="Juste : pour trouver l'effectif, on fait la différence entre deux effectifs cumulés.">$27-21=6$ salariés ont 2 jours de télétravail</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -589,7 +589,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="3">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Avant de calculer, dites à voix haute quelles valeurs vous comptez.</p>
+<p>Avant de calculer, demandez-vous quelles valeurs il faut compter.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -598,17 +598,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>L'effectif cumulé $N_i$ compte les observations inférieures ou <strong>égales</strong> à $x_i$. Le dernier vaut $N$.</li>
-<li>$F_i=\frac{N_i}N$, et $F(x)$ est la part des observations inférieures ou égales à $x$.</li>
-<li>Entre deux valeurs, $F$ est plate. Elle vaut 0 avant la plus petite, 1 à partir de la plus grande.</li>
-<li>Plus de $k$ : $1-F(k)$. Au moins $k$ : 1 moins la part des valeurs strictement inférieures à $k$.</li>
-<li>Un effectif s'obtient en soustrayant deux cumulés successifs.</li>
+<li>L'effectif cumulé $N_i$ est le nombre d'observations inférieures ou <strong>égales</strong> à $x_i$. Le dernier effectif cumulé est $N$.</li>
+<li>La fréquence cumulée est $F_i=\frac{N_i}N$. $F(x)$ est la part des observations inférieures ou égales à $x$.</li>
+<li>Entre deux valeurs, la courbe de $F$ est plate. $F$ vaut 0 avant la plus petite valeur, et 1 à partir de la plus grande valeur.</li>
+<li>Pour « plus de $k$ », on calcule $1-F(k)$. Pour « au moins $k$ », on calcule 1 moins la part des valeurs strictement inférieures à $k$.</li>
+<li>Pour retrouver un effectif, on soustrait deux effectifs cumulés qui se suivent.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 1</b>Exercice 3.</div>
   <div class="carte"><b>Dans le cours</b>Partie I.3.</div>
-  <div class="carte"><b>Notion suivante</b>Résumer la série par une valeur : moyenne, médiane ou quartile ?</div>
+  <div class="carte"><b>Notion suivante</b>Résumer une série avec un nombre : la moyenne, la médiane ou un quartile.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -743,7 +743,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -812,7 +812,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -897,7 +897,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1050,7 +1050,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1095,12 +1095,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1469,9 +1469,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1602,10 +1602,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2042,8 +2042,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2336,42 +2336,42 @@ const PAGE = "sb1n3";
     const R = escalierD($("#g-esc"), {x: S.x, F: S.F, xmin: -1, xmax: 5, hauteur: 230, nomX: "relances x", lu: q === 0 ? x : undefined});
     if (q && P) { const b = 1 - P; R.segment(Math.max(-1, Math.min(x, 4.9)), b, 4.9, b, {couleur: "var(--inc)", epaisseur: 2}); R.segment(4.9, b, 4.9, 1, {couleur: "var(--inc)", epaisseur: 6, tirets: "none"}); R.texte(4.9, (1 + b) / 2, pc(P).replace(" ", NBSP), {couleur: "var(--inc)", ancre: "end", dx: -9, dy: 5}).setAttribute("style", HALO); }
     const qui = L.length ? `On compte ${L.length === 1 ? `la valeur ${L[0]}` : `les valeurs ${L.slice(0, -1).join(", ")} et ${L[L.length - 1]}`}.` : "On ne compte aucune facture.", X = p4(x), avant = S.x.filter(v => v < x), av = somme(S.x.map((v, i) => v < x ? S.f[i] : 0));
-    $("#m-F").innerHTML = avecTypo(q === 0 ? `$F(${X})=${n2(P)}$ : ${pc(P)} des factures ont demandé au plus ${fr(x)} relance${x >= 2 ? "s" : ""}. ${qui}`
-      : q === 1 ? `$1-F(${X})=1-${n2(1 - P)}=${n2(P)}$ : ${pc(P)} des factures ont demandé plus de ${fr(x)} relance${x >= 2 ? "s" : ""}. ${qui}`
-      : `Au moins ${fr(x)} : ${avant.length ? `on retire les valeurs strictement inférieures à ${fr(x)}` : "on ne retire rien"}. $1-${n2(av)}=${n2(P)}$, soit ${pc(P)}. ${qui}`);
+    $("#m-F").innerHTML = avecTypo(q === 0 ? `$F(${X})=${n2(P)}$ : ${pc(P)} des factures ont été payées après au plus ${fr(x)} relance${x >= 2 ? "s" : ""}. ${qui}`
+      : q === 1 ? `$1-F(${X})=1-${n2(1 - P)}=${n2(P)}$ : ${pc(P)} des factures ont été payées après plus de ${fr(x)} relance${x >= 2 ? "s" : ""}. ${qui}`
+      : `Au moins ${fr(x)} : ${avant.length ? `on enlève les valeurs strictement inférieures à ${fr(x)}` : "on n'enlève rien"}. $1-${n2(av)}=${n2(P)}$, soit ${pc(P)}. ${qui}`);
   });
 })();
 
 /* ================= Générateur ================= */
-const CTX = [["interventions", "le nombre de pièces changées", "pièce"], ["clients", "le nombre d'appels au service après-vente", "appel"], ["salariés", "le nombre de formations suivies dans l'année", "formation"], ["commandes", "le nombre d'articles retournés", "retour"], ["candidats", "le nombre d'entretiens passés avant l'embauche", "entretien"]];
+const CTX = [["réparations", "le nombre de pièces changées", "pièce", "a demandé"], ["clients", "le nombre d'appels au service après-vente", "appel", "a passé"], ["salariés", "le nombre de formations suivies dans l'année", "formation", "a suivi"], ["commandes", "le nombre d'articles retournés au magasin", "retour", "a eu"], ["candidats", "le nombre d'entretiens passés avant d'être embauché", "entretien", "a passé"]];
 const QU = {ap: ["au plus", (v, k) => v <= k], pl: ["plus de", (v, k) => v > k], am: ["au moins", (v, k) => v >= k], mo: ["moins de", (v, k) => v < k]};
 function tirCumul() { // cinq valeurs successives, fréquences exactes au centième ; parts cumulées et complémentaires toutes différentes (sinon deux propositions se valent)
   const x = choisir([[0, 1, 2, 3, 4], [1, 2, 3, 4, 5]]); let n; do { n = x.map(() => alea(2, 14)); } while (![20, 25, 50].includes(somme(n)) || n.some((v, i) => i && v === n[i - 1]) || new Set(cumul(n).slice(0, 4).flatMap(c => [c, somme(n) - c])).size < 8);
   return serie1(x, n);
 }
 function tirerC() {
-  const S = tirCumul(), [q, quoi, u] = choisir(CTX), c = choisir(Object.keys(QU)), i = alea(1, 3), k = S.x[i], [nom, f] = QU[c], G = v => somme(S.x.map((w, j) => f2(w, v) ? S.n[j] : 0)) / S.N, f2 = (w, v) => f(w, v);
+  const S = tirCumul(), [q, quoi, u, verbe] = choisir(CTX), c = choisir(Object.keys(QU)), i = alea(1, 3), k = S.x[i], [nom, f] = QU[c], G = v => somme(S.x.map((w, j) => f2(w, v) ? S.n[j] : 0)) / S.N, f2 = (w, v) => f(w, v);
   const P = G(k), cum = j => S.F[j], bon = {ap: `$F(${k})=${n2(cum(i))}$`, pl: `$1-F(${k})=1-${n2(cum(i))}$`, am: `$1-F(${k - 1})=1-${n2(cum(i - 1))}$`, mo: `$F(${k - 1})=${n2(cum(i - 1))}$`};
   const lignes = {ap: `F(${k})=${n2(cum(i))}`, pl: `1-F(${k})=1-${n2(cum(i))}`, am: `1-F(${k - 1})=1-${n2(cum(i - 1))}`, mo: `F(${k - 1})=${n2(cum(i - 1))}`}, raison = {ap: `C'est « au plus ${k} ».`, pl: `C'est « plus de ${k} » : la valeur ${k} n'est pas comptée.`, am: `C'est « au moins ${k} » : la valeur ${k} est comptée.`, mo: `C'est « moins de ${k} » : la valeur ${k} n'est pas comptée.`};
   const val = {ap: cum(i), pl: 1 - cum(i), am: 1 - cum(i - 1), mo: cum(i - 1)}, autres = Object.keys(QU).filter(a => a !== c), L = S.x.filter(v => f(v, k));
-  return {consigne: `Pour ${S.N} ${q}, on relève ${quoi}.${tabL([["$x_i$", ...S.x], ["$n_i$", ...S.n]])}Quel pourcentage des ${q} a ${nom} ${k} ${u}${k > 1 ? "s" : ""} ?`, empile: true, depart: `N=${S.N}`, brut: {val: 100 * P, calc: 100 * S.T.filter(v => f(v, k)).length / S.N},
-    etapes: [pas("quels sont les effectifs cumulés ?", [`$${S.cum.join("\\,;\\ ")}$`, `Oui : le dernier vaut bien ${S.N}.`], "On additionne de gauche à droite, en gardant tout ce qui précède.", [[`$${S.n.map((v, j) => j ? v + S.n[j - 1] : v).join("\\,;\\ ")}$`, "Chaque cumulé reprend tous les effectifs précédents, pas seulement le dernier."], [`$${S.n.map((_, j) => somme(S.n.slice(j))).join("\\,;\\ ")}$`, "On cumule de gauche à droite."]], `N_i:\\ ${S.cum.join("\\,;\\ ")}`, "\\text{Cumuls}"),
-      pas("quelles sont les fréquences cumulées ?", [`$${S.F.map(n2).join("\\,;\\ ")}$`, `Oui : on divise par ${S.N}.`], "On divise chaque cumulé par l'effectif total.", [[`$${S.f.map(n2).join("\\,;\\ ")}$`, "Ce sont les fréquences, sans cumuler."], [`$${S.cum.map(v => n2(v / 100)).join("\\,;\\ ")}$`, `On divise par ${S.N}, pas par 100.`]], `F_i:\\ ${S.F.map(n2).join("\\,;\\ ")}`, "\\text{Parts}"),
-      pas(`comment obtenir « ${nom} ${k} » ?`, [bon[c], `Oui : on compte ${L.length === 1 ? `la valeur ${L[0]}` : `les valeurs ${L.join(", ")}`}.`], c === "ap" || c === "mo" ? "Quelles valeurs faut-il garder ? Celles du début de la liste." : "Il est plus simple de retirer du total ce qui ne convient pas.", autres.map(a => [bon[a], raison[a]]), lignes[c], "\\text{Lecture}")],
-    final: {question: "Quel est le pourcentage ?", options: choixP(100 * P, [...autres.map(a => [100 * val[a], raison[a]]), [100 * S.f[i], `C'est « exactement ${k} ».`]], 1, " %")}, verif: `Soit ${fr(P * S.N)} ${q} sur ${S.N}.`};
+  return {consigne: `Pour ${S.N} ${q}, on note ${quoi}.${tabL([["$x_i$", ...S.x], ["$n_i$", ...S.n]])}Quel pourcentage des ${q} ${verbe} ${nom} ${k} ${u}${k > 1 ? "s" : ""} ?`, empile: true, depart: `N=${S.N}`, brut: {val: 100 * P, calc: 100 * S.T.filter(v => f(v, k)).length / S.N},
+    etapes: [pas("quels sont les effectifs cumulés ?", [`$${S.cum.join("\\,;\\ ")}$`, `Oui : le dernier effectif cumulé est bien ${S.N}.`], "On additionne de gauche à droite. À chaque fois, on ajoute l'effectif suivant au total déjà trouvé.", [[`$${S.n.map((v, j) => j ? v + S.n[j - 1] : v).join("\\,;\\ ")}$`, "Il faut additionner tous les effectifs précédents, pas seulement le dernier."], [`$${S.n.map((_, j) => somme(S.n.slice(j))).join("\\,;\\ ")}$`, "Vous avez cumulé de droite à gauche. Il faut cumuler de gauche à droite."]], `N_i:\\ ${S.cum.join("\\,;\\ ")}`, "\\text{Cumuls}"),
+      pas("quelles sont les fréquences cumulées ?", [`$${S.F.map(n2).join("\\,;\\ ")}$`, `Oui : on divise par ${S.N}.`], "On divise chaque effectif cumulé par l'effectif total.", [[`$${S.f.map(n2).join("\\,;\\ ")}$`, "Ce sont les fréquences simples. Il faut les fréquences cumulées."], [`$${S.cum.map(v => n2(v / 100)).join("\\,;\\ ")}$`, `Il faut diviser par ${S.N}, pas par 100.`]], `F_i:\\ ${S.F.map(n2).join("\\,;\\ ")}`, "\\text{Parts}"),
+      pas(`comment calculer « ${nom} ${k} » ?`, [bon[c], `Oui : on compte ${L.length === 1 ? `la valeur ${L[0]}` : `les valeurs ${L.join(", ")}`}.`], c === "ap" || c === "mo" ? "Quelles valeurs faut-il garder ? Celles du début de la liste." : "Le plus simple : partir du total et enlever les valeurs qu'on ne veut pas.", autres.map(a => [bon[a], raison[a]]), lignes[c], "\\text{Lecture}")],
+    final: {question: "Quel est le pourcentage demandé ?", options: choixP(100 * P, [...autres.map(a => [100 * val[a], raison[a]]), [100 * S.f[i], `C'est « exactement ${k} ».`]], 1, " %")}, verif: `Cela fait ${fr(P * S.N)} ${q} sur ${S.N}.`};
 }
 guide(tirerC, "l'exercice 3 de la feuille 1");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const S = tirCumul(), i = alea(2, 3); return qNum({enonce: `Effectifs : ${S.n.join(", ")}, pour des valeurs rangées. Quel est l'effectif cumulé de la ${["", "", "troisième", "quatrième"][i]} valeur ?`, juste: S.cum[i], calcul: S.N - somme(S.n.slice(i + 1)), d: 0, faux: [[S.n[i], "C'est l'effectif seul, sans cumuler."], [S.n[i] + S.n[i - 1], "On ajoute tous les effectifs précédents."], [S.N - S.cum[i], "C'est l'effectif des valeurs suivantes."], [S.cum[i - 1], "Il manque le dernier effectif."]], corr: `<p>$${S.n.slice(0, i + 1).join("+")}=${S.cum[i]}$.</p>`}); },
-  () => { const N = choisir([40, 50, 80]), c = alea(20, N - 8), k = alea(1, 3); return qTexte(`Une médiathèque relève le nombre de livres empruntés par ${N} abonnés. L'effectif cumulé de la valeur ${k} est ${c}. Que faut-il comprendre ?`, `${c} abonnés ont emprunté au plus ${k} livre${k > 1 ? "s" : ""}`, [[`${c} abonnés ont emprunté exactement ${k} livre${k > 1 ? "s" : ""}`, "Un effectif cumulé compte aussi les valeurs plus petites."], [`${c} abonnés ont emprunté au moins ${k} livre${k > 1 ? "s" : ""}`, "On cumule depuis la plus petite valeur."], [`les abonnés ont emprunté ${c} livres au total`, "On compte des abonnés, pas des livres."]], `<p>Le cumulé croissant compte les abonnés dont la valeur est inférieure ou égale à ${k}.</p>`); },
-  () => { const S = tirCumul(), i = alea(1, 3), d = choisir([.3, .5, .8]), t = S.x[i] + d; return qNum({enonce: `${tabL([["$x_i$", ...S.x], ["$F_i$", ...S.F]])}Que vaut $F(${p4(t)})$ ?`, juste: S.F[i], calcul: S.T.filter(v => v <= t).length / S.N, d: 3, faux: [[S.F[i + 1], `La valeur ${S.x[i + 1]} n'est pas encore atteinte.`], [S.F[i] + d * (S.F[i + 1] - S.F[i]), "La fonction est plate entre deux valeurs : on ne fait pas de proportion."], [S.f[i], "C'est la fréquence, sans cumuler."]], corr: `<p>Aucune observation entre ${S.x[i]} et ${p4(t).replace("{,}", ",")} : $F(${p4(t)})=F(${S.x[i]})=${n2(S.F[i])}$.</p>`}); },
-  () => { const S = tirCumul(), i = alea(1, 3), k = S.x[i], P = 1 - S.F[i - 1]; return qNum({enonce: `${tabL([["$x_i$", ...S.x], ["$F_i$", ...S.F]])}Quel pourcentage des observations vaut <strong>au moins</strong> ${k} ?`, juste: 100 * P, calcul: 100 * S.T.filter(v => v >= k).length / S.N, d: 1, unite: " %", faux: [[100 * (1 - S.F[i]), `La valeur ${k} doit être comptée.`], [100 * S.F[i], `C'est « au plus ${k} ».`], [100 * S.F[i - 1], `C'est « moins de ${k} ».`]], corr: `<p>On retire les valeurs strictement inférieures à ${k} : $1-F(${k - 1})=1-${n2(S.F[i - 1])}=${n2(P)}$.</p>`}); },
-  () => { const S = tirCumul(), i = alea(1, 3), k = S.x[i], P = 1 - S.F[i]; return qNum({enonce: `${tabL([["$x_i$", ...S.x], ["$n_i$", ...S.n]])}Combien d'observations valent <strong>plus de</strong> ${k} ?`, juste: S.N - S.cum[i], calcul: S.T.filter(v => v > k).length, d: 0, faux: [[S.N - S.cum[i - 1], `La valeur ${k} ne compte pas : « plus de » est strict.`], [S.cum[i], `C'est « au plus ${k} ».`], [S.n[i], `C'est « exactement ${k} ».`]], corr: i === 3 ? `<p>Il reste seulement la valeur ${S.x[4]}, observée ${S.n[4]} fois.</p>` : `<p>$${S.n.slice(i + 1).join("+")}=${S.N - S.cum[i]}$.</p>`}); },
-  () => { const S = tirCumul(), i = alea(2, 3); return qNum({enonce: `Valeurs ${S.x.join(", ")} ; effectifs cumulés ${S.cum.join(", ")}. Quel est l'effectif de la valeur ${S.x[i]} ?`, juste: S.n[i], calcul: S.T.filter(v => v === S.x[i]).length, d: 0, faux: [[S.cum[i], "C'est l'effectif cumulé."], [S.cum[i] + S.cum[i - 1], "On soustrait deux cumulés, on ne les ajoute pas."], [S.N - S.cum[i], "C'est le nombre de valeurs plus grandes."]], corr: `<p>$${S.cum[i]}-${S.cum[i - 1]}=${S.n[i]}$.</p>`}); },
-  () => { const a = alea(2, 4), b = a + alea(3, 5), haut = Math.random() < .5, t = haut ? b + alea(1, 5) : a - 1; return qTexte(`Les valeurs d'une série vont de ${a} à ${b}. Que vaut $F(${t})$ ?`, haut ? "1" : "0", [[haut ? "0" : "1", haut ? "Toutes les observations sont inférieures à ce nombre." : "Aucune observation n'est aussi petite."], ["on ne peut pas savoir", "Il suffit de comparer ce nombre aux valeurs extrêmes."], [`$\\frac{${t}}{${b}}${eg2(t / b)}$`, "Une fréquence cumulée se calcule avec des effectifs."]], haut ? `<p>Toutes les observations sont inférieures ou égales à ${t}.</p>` : `<p>Aucune observation n'est inférieure ou égale à ${t}.</p>`, () => []); },
-  () => { const k = alea(2, 4), f = choisir([15, 20, 25, 30]); return qTexte(`Sur le graphique de $F$, la marche située en $x=${k}$ a une hauteur de ${fr(f / 100)}. Que peut-on dire ?`, `${f} % des observations valent ${k}`, [[`${f} % des observations valent au plus ${k}`, "Ce serait la hauteur atteinte par la courbe, pas celle de la marche."], [`${f} % des observations dépassent ${k}`, "La marche ne concerne que la valeur où elle se trouve."], [`${k} % des observations valent ${f}`, "La valeur se lit en bas, la part se lit en hauteur."]], `<p>En $x=${k}$, la courbe monte d'un coup de la fréquence de la valeur ${k}.</p>`); },
+  () => { const S = tirCumul(), i = alea(2, 3); return qNum({enonce: `On a rangé les valeurs d'une série dans l'ordre croissant. Leurs effectifs sont, dans le même ordre, ${S.n.join(", ")}. Quel est l'effectif cumulé de la ${["", "", "troisième", "quatrième"][i]} valeur ?`, juste: S.cum[i], calcul: S.N - somme(S.n.slice(i + 1)), d: 0, faux: [[S.n[i], "C'est l'effectif simple. Il faut l'effectif cumulé."], [S.n[i] + S.n[i - 1], "Il faut ajouter tous les effectifs précédents, pas seulement un."], [S.N - S.cum[i], "C'est l'effectif des valeurs suivantes."], [S.cum[i - 1], "Vous avez oublié d'ajouter le dernier effectif."]], corr: `<p>$${S.n.slice(0, i + 1).join("+")}=${S.cum[i]}$.</p>`}); },
+  () => { const N = choisir([40, 50, 80]), c = alea(20, N - 8), k = alea(1, 3); return qTexte(`Une médiathèque a ${N} abonnés. Pour chacun, elle note le nombre de livres empruntés. L'effectif cumulé de la valeur ${k} est ${c}. Quelle phrase est juste ?`, `${c} abonnés ont emprunté au plus ${k} livre${k > 1 ? "s" : ""}`, [[`${c} abonnés ont emprunté exactement ${k} livre${k > 1 ? "s" : ""}`, "Dans un effectif cumulé, on compte aussi les valeurs plus petites."], [`${c} abonnés ont emprunté au moins ${k} livre${k > 1 ? "s" : ""}`, "On cumule en partant de la plus petite valeur. C'est donc « au plus », pas « au moins »."], [`les abonnés ont emprunté ${c} livres au total`, "Un effectif est ici un nombre d'abonnés, pas un nombre de livres."]], `<p>L'effectif cumulé est le nombre d'abonnés qui ont emprunté ${k} livre${k > 1 ? "s" : ""} ou moins.</p>`); },
+  () => { const S = tirCumul(), i = alea(1, 3), d = choisir([.3, .5, .8]), t = S.x[i] + d; return qNum({enonce: `${tabL([["$x_i$", ...S.x], ["$F_i$", ...S.F]])}Que vaut $F(${p4(t)})$ ?`, juste: S.F[i], calcul: S.T.filter(v => v <= t).length / S.N, d: 3, faux: [[S.F[i + 1], `On n'est pas encore arrivé à la valeur ${S.x[i + 1]}.`], [S.F[i] + d * (S.F[i + 1] - S.F[i]), "La courbe est plate entre deux valeurs : il ne faut pas faire de proportion."], [S.f[i], "C'est la fréquence simple. Il faut la fréquence cumulée."]], corr: `<p>Il n'y a pas d'observation entre ${S.x[i]} et ${p4(t).replace("{,}", ",")} : $F(${p4(t)})=F(${S.x[i]})=${n2(S.F[i])}$.</p>`}); },
+  () => { const S = tirCumul(), i = alea(1, 3), k = S.x[i], P = 1 - S.F[i - 1]; return qNum({enonce: `${tabL([["$x_i$", ...S.x], ["$F_i$", ...S.F]])}Quel est le pourcentage des observations égales à <strong>au moins</strong> ${k} ?`, juste: 100 * P, calcul: 100 * S.T.filter(v => v >= k).length / S.N, d: 1, unite: " %", faux: [[100 * (1 - S.F[i]), `Il faut aussi compter la valeur ${k}.`], [100 * S.F[i], `C'est « au plus ${k} ».`], [100 * S.F[i - 1], `C'est « moins de ${k} ».`]], corr: `<p>On enlève les valeurs strictement inférieures à ${k} : $1-F(${k - 1})=1-${n2(S.F[i - 1])}=${n2(P)}$.</p>`}); },
+  () => { const S = tirCumul(), i = alea(1, 3), k = S.x[i], P = 1 - S.F[i]; return qNum({enonce: `${tabL([["$x_i$", ...S.x], ["$n_i$", ...S.n]])}Combien d'observations valent <strong>plus de</strong> ${k} ?`, juste: S.N - S.cum[i], calcul: S.T.filter(v => v > k).length, d: 0, faux: [[S.N - S.cum[i - 1], `Il ne faut pas compter la valeur ${k} : « plus de ${k} » veut dire strictement supérieur à ${k}.`], [S.cum[i], `C'est « au plus ${k} ».`], [S.n[i], `C'est « exactement ${k} ».`]], corr: i === 3 ? `<p>Il reste seulement la valeur ${S.x[4]}, observée ${S.n[4]} fois.</p>` : `<p>$${S.n.slice(i + 1).join("+")}=${S.N - S.cum[i]}$.</p>`}); },
+  () => { const S = tirCumul(), i = alea(2, 3); return qNum({enonce: `Les valeurs d'une série sont ${S.x.join(", ")}. Leurs effectifs cumulés sont, dans le même ordre, ${S.cum.join(", ")}. Quel est l'effectif de la valeur ${S.x[i]} ?`, juste: S.n[i], calcul: S.T.filter(v => v === S.x[i]).length, d: 0, faux: [[S.cum[i], "C'est l'effectif cumulé. On cherche l'effectif simple."], [S.cum[i] + S.cum[i - 1], "Il faut soustraire les deux effectifs cumulés, pas les additionner."], [S.N - S.cum[i], "C'est le nombre d'observations plus grandes."]], corr: `<p>$${S.cum[i]}-${S.cum[i - 1]}=${S.n[i]}$.</p>`}); },
+  () => { const a = alea(2, 4), b = a + alea(3, 5), haut = Math.random() < .5, t = haut ? b + alea(1, 5) : a - 1; return qTexte(`Les valeurs d'une série vont de ${a} à ${b}. Que vaut $F(${t})$ ?`, haut ? "1" : "0", [[haut ? "0" : "1", haut ? "Toutes les observations sont inférieures à ce nombre." : "Aucune observation n'est aussi petite."], ["on ne peut pas savoir", "On peut savoir : comparez ce nombre à la plus petite et à la plus grande valeur."], [`$\\frac{${t}}{${b}}${eg2(t / b)}$`, "On calcule une fréquence cumulée avec des effectifs, pas avec des valeurs."]], haut ? `<p>Toutes les observations sont inférieures ou égales à ${t}.</p>` : `<p>Aucune observation n'est inférieure ou égale à ${t}.</p>`, () => []); },
+  () => { const k = alea(2, 4), f = choisir([15, 20, 25, 30]); return qTexte(`Sur le graphique de $F$, la marche au-dessus de $x=${k}$ a une hauteur de ${fr(f / 100)}. Quelle phrase est juste ?`, `${f} % des observations sont égales à ${k}`, [[`${f} % des observations sont inférieures ou égales à ${k}`, "Pour cela, il faut lire la hauteur de la courbe, pas la hauteur de la marche."], [`${f} % des observations sont supérieures à ${k}`, "La hauteur de la marche est la fréquence d'une seule valeur."], [`${k} % des observations sont égales à ${f}`, "On lit la valeur en bas, et la part sur l'axe vertical."]], `<p>En $x=${k}$, la courbe monte d'un coup. La hauteur de cette marche est la fréquence de la valeur ${k}.</p>`); },
 ]);
 
 demarrerD({nombres: () => { const A = serie1([0, 1, 2, 3, 4], [24, 15, 9, 9, 3]), B = serie1([0, 1, 2, 3, 4], [18, 14, 10, 6, 2]), C = serie1([1, 2, 3, 4, 5], [20, 28, 16, 12, 4]), D = serie1([0, 1, 2, 3], [16, 12, 8, 4]); return [["total des factures", A.N, 60], ["au plus 2 relances", A.cum[2], 48],

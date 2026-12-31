@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 1 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>Union, intersection, complémentaire</h1>
-  <p class="chapeau">Toutes les probabilités s'écrivent avec des ensembles. Cette page apprend à passer d'une phrase («&nbsp;les clients qui ont acheté en ligne mais pas en magasin&nbsp;») à une notation, puis à la liste des éléments.</p>
+  <p class="chapeau">En probabilités, on utilise toujours des ensembles. Sur cette page, vous apprenez à écrire une phrase («&nbsp;les clients qui ont acheté sur le site mais pas en magasin&nbsp;») avec une notation mathématique, puis à trouver la liste des éléments.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Dix clients, deux canaux de vente</h2>
-<p>Une boutique suit 10 clients, numérotés de 1 à 10. Cinq ont acheté sur le site&nbsp;: 1, 2, 3, 5 et 8. Quatre ont acheté en magasin&nbsp;: 3, 5, 6 et 9.</p>
+<h2>Dix clients, un site et un magasin</h2>
+<p>Une marque vend ses produits sur son site et dans son magasin. On s'intéresse à 10 clients, numérotés de 1 à 10. Cinq clients ont acheté sur le site&nbsp;: les clients 1, 2, 3, 5 et 8. Quatre clients ont acheté en magasin&nbsp;: les clients 3, 5, 6 et 9.</p>
 <div class="qcm">
   <p class="question">Combien de clients différents ont acheté <strong>sur le site ou en magasin</strong>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="$5+4$ compte deux fois les clients 3 et 5, présents dans les deux listes."><span>9</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: 1, 2, 3, 5, 6, 8 et 9. Les clients 3 et 5 ne comptent qu&#x27;une fois."><span>7</span></button>
-    <button type="button" data-v="non" data-r="Ce sont les clients présents dans les deux listes&nbsp;: c&#x27;est «&nbsp;et&nbsp;», pas «&nbsp;ou&nbsp;»."><span>2</span></button>
+    <button type="button" data-v="non" data-r="Avec $5+4$, on compte deux fois les clients 3 et 5, car ils sont dans les deux listes."><span>9</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: 1, 2, 3, 5, 6, 8 et 9. On compte les clients 3 et 5 une seule fois."><span>7</span></button>
+    <button type="button" data-v="non" data-r="Ce sont les clients qui ont acheté sur le site «&nbsp;et&nbsp;» en magasin. La question dit «&nbsp;ou&nbsp;»."><span>2</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,14 +448,14 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="idee" data-exercices="1">
 <div class="num">2 · L'idée</div>
 <h2>Une phrase, une zone, une notation</h2>
-<p>On note <span class="m">E</span> l'ensemble des 10 clients, <span class="m">A</span> ceux qui ont acheté sur le site et <span class="m">B</span> ceux qui ont acheté en magasin. Choisissez une phrase, ou touchez directement les zones du dessin.</p>
+<p>On note <span class="m">E</span> l'ensemble des 10 clients, <span class="m">A</span> l'ensemble des clients qui ont acheté sur le site et <span class="m">B</span> l'ensemble des clients qui ont acheté en magasin. Choisissez une phrase, ou touchez directement les zones du dessin.</p>
 <div class="scene">
 <div class="puces" id="p-ens" role="group"><button type="button" data-k="0"><span class="m">A</span> ou <span class="m">B</span></button><button type="button" data-k="1"><span class="m">A</span> et <span class="m">B</span></button><button type="button" data-k="2"><span class="m">A</span> mais pas <span class="m">B</span></button><button type="button" data-k="3">pas <span class="m">A</span></button><button type="button" data-k="4">ni <span class="m">A</span> ni <span class="m">B</span></button><button type="button" data-k="5">un seul des deux</button></div>
 <svg class="graphe" id="g-venn" role="img" aria-label="Diagramme de Venn des dix clients"></svg>
 <div class="mesure" id="m-ens" aria-live="polite"></div>
 </div>
 <div class="encadre cle">
-<p><strong>Les quatre opérations</strong>, pour deux parties <span class="m">A</span> et <span class="m">B</span> de <span class="m">E</span>&nbsp;:</p>
+<p><strong>Les quatre opérations</strong>, avec deux ensembles <span class="m">A</span> et <span class="m">B</span> contenus dans <span class="m">E</span>&nbsp;:</p>
 <ul>
 <li><span class="m">A\cup B</span> (union)&nbsp;: dans <span class="m">A</span> <strong>ou</strong> dans <span class="m">B\text{,}</span> ou dans les deux&nbsp;;</li>
 <li><span class="m">A\cap B</span> (intersection)&nbsp;: dans <span class="m">A</span> <strong>et</strong> dans <span class="m">B</span>&nbsp;;</li>
@@ -471,21 +471,21 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>Traduire, lister, compter</h2>
 <div class="encadre">
 <ol>
-<li>Repérer les mots&nbsp;: «&nbsp;ou&nbsp;» donne <span class="m">\cup\text{,}</span> «&nbsp;et&nbsp;» donne <span class="m">\cap\text{,}</span> «&nbsp;mais pas&nbsp;» donne <span class="m">\setminus\text{,}</span> «&nbsp;ne… pas&nbsp;» donne la barre.</li>
-<li>Lister les éléments, chacun <strong>une seule fois</strong>.</li>
+<li>Chercher les mots importants de la phrase&nbsp;: «&nbsp;ou&nbsp;» donne <span class="m">\cup\text{,}</span> «&nbsp;et&nbsp;» donne <span class="m">\cap\text{,}</span> «&nbsp;mais pas&nbsp;» donne <span class="m">\setminus\text{,}</span> «&nbsp;ne… pas&nbsp;» donne la barre.</li>
+<li>Écrire la liste des éléments. On écrit chaque élément <strong>une seule fois</strong>.</li>
 <li>Compter&nbsp;: <span class="m">|A\cup B|=|A|+|B|-|A\cap B|</span> et <span class="m">|\overline{A}|=|E|-|A|\text{.}</span></li>
 </ol>
 </div>
 <h3>Exemple 1 · Des produits numérotés (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un catalogue contient les produits <span class="m">E=\{1,2,\dots,8\}\text{.}</span> Les produits en promotion sont <span class="m">A=\{2,4,5,7\}\text{,}</span> les produits bio <span class="m">B=\{1,4,7,8\}\text{.}</span></p>
+<p>Un catalogue contient huit produits, numérotés de 1 à 8&nbsp;: <span class="m">E=\{1,2,\dots,8\}\text{.}</span> On note <span class="m">A=\{2,4,5,7\}</span> l'ensemble des produits en promotion et <span class="m">B=\{1,4,7,8\}</span> l'ensemble des produits bio.</p>
 <p>On cherche les produits <strong>en promotion et bio</strong>.</p>
 <div class="qcm">
-  <p class="question">Quelle notation&nbsp;?</p>
+  <p class="question">Quelle notation faut-il écrire&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: «&nbsp;et&nbsp;» demande d&#x27;être dans les deux ensembles."><span><span class="m">A\cap B</span></span></button>
-    <button type="button" data-v="non" data-r="C&#x27;est «&nbsp;ou&nbsp;»&nbsp;: il suffirait d&#x27;être dans l&#x27;un des deux."><span><span class="m">A\cup B</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: «&nbsp;et&nbsp;» veut dire que le produit est dans les deux ensembles."><span><span class="m">A\cap B</span></span></button>
+    <button type="button" data-v="non" data-r="Cette notation veut dire «&nbsp;ou&nbsp;»&nbsp;: le produit est dans au moins un des deux ensembles."><span><span class="m">A\cup B</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -495,22 +495,22 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="md">A\cap B=\{4,7\}\qquad |A\cap B|=2</div>
 </div>
 <div class="etape">
-<p>Produits <strong>en promotion ou bio</strong>&nbsp;: on réunit les deux listes, sans répéter 4 et 7.</p>
+<p>On cherche maintenant les produits <strong>en promotion ou bio</strong>. On réunit les deux listes, sans écrire 4 et 7 deux fois.</p>
 <div class="md">A\cup B=\{1,2,4,5,7,8\}</div>
-<p>Contrôle par la formule&nbsp;: <span class="m">|A\cup B|=4+4-2=6\text{.}</span> C'est bien le nombre d'éléments listés.</p>
+<p>On vérifie avec la formule&nbsp;: <span class="m">|A\cup B|=4+4-2=6\text{.}</span> Il y a bien 6 éléments dans la liste.</p>
 </div>
 <div class="etape">
-<p>Produits <strong>ni en promotion, ni bio</strong>&nbsp;: ceux qui restent.</p>
+<p>On cherche enfin les produits <strong>ni en promotion, ni bio</strong>. Ce sont les produits qui restent.</p>
 <div class="md">\overline{A\cup B}=\{3,6\}</div>
-<p>On peut aussi écrire <span class="m">\overline{A}\cap\overline{B}</span>&nbsp;: pas dans <span class="m">A</span> <strong>et</strong> pas dans <span class="m">B\text{.}</span> C'est une loi de De Morgan.</p>
+<p>On peut aussi écrire <span class="m">\overline{A}\cap\overline{B}</span>, c'est-à-dire pas dans <span class="m">A</span> <strong>et</strong> pas dans <span class="m">B\text{.}</span> Cette règle s'appelle une loi de De Morgan.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Un ensemble décrit par une propriété (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p><span class="m">A=\{x\in\mathbb{Z}\mid -3\leq x\leq 4\}</span> (les entiers de <span class="m">-3</span> à <span class="m">4\text{)}</span> et <span class="m">B</span> est l'ensemble des entiers multiples de 3.</p>
-<div class="saisie" data-reponse="8" data-ok="Exact&nbsp;: $4-(-3)+1=8\text{.}$ On n&#x27;oublie pas le zéro." data-non="Listez-les&nbsp;: $-3,-2,-1,0,\dots$" data-aide="Le nombre d&#x27;entiers de $a$ à $b$ est $b-a+1\text{.}$">
+<p>On note <span class="m">A=\{x\in\mathbb{Z}\mid -3\leq x\leq 4\}\text{.}</span> Ce sont tous les nombres entiers de <span class="m">-3</span> à <span class="m">4\text{.}</span> On note <span class="m">B</span> l'ensemble des multiples de 3.</p>
+<div class="saisie" data-reponse="8" data-ok="Exact&nbsp;: $4-(-3)+1=8\text{.}$ On n&#x27;oublie pas le zéro." data-non="Écrivez la liste de ces nombres&nbsp;: $-3,-2,-1,0,\dots$" data-aide="Le nombre d&#x27;entiers de $a$ à $b$ est $b-a+1\text{.}$">
   <p class="question">Combien <span class="m">A</span> a-t-il d'éléments&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">|A|=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -522,7 +522,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui&nbsp;: $0$ est un multiple de 3, car $0=3\times0\text{.}$"><span><span class="m">\{-3,0,3\}</span></span></button>
     <button type="button" data-v="non" data-r="Il manque $0=3\times0\text{,}$ qui est un multiple de 3."><span><span class="m">\{-3,3\}</span></span></button>
-    <button type="button" data-v="non" data-r="Les multiples négatifs comptent aussi."><span><span class="m">\{0,3\}</span></span></button>
+    <button type="button" data-v="non" data-r="Il manque $-3=3\times(-1)$&nbsp;: un multiple de 3 peut être négatif."><span><span class="m">\{0,3\}</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -552,17 +552,17 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Mêmes ensembles</div>
+  <div class="titre">Copie B · Avec les mêmes ensembles</div>
   <button type="button" class="ligne" data-r="Juste&nbsp;: les éléments de $E$ qui ne sont pas dans $A\text{.}$"><span class="m">\overline{A}=\{3,4,6\}</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\overline{B}=\{1,4,5,6\}</span></button>
-  <button type="button" class="ligne" data-faux="«&nbsp;Ni $A\text{,}$ ni $B$&nbsp;»&nbsp;: pas dans $A$ &lt;strong&gt;et&lt;/strong&gt; pas dans $B\text{.}$ $\overline{A\cup B}=\overline{A}\cap\overline{B}=\{4,6\}\text{.}$"><span class="m">\overline{A\cup B}=\overline{A}\cup\overline{B}=\{1,3,4,5,6\}</span></button>
+  <button type="button" class="ligne" data-faux="«&nbsp;Ni $A\text{,}$ ni $B$&nbsp;» veut dire&nbsp;: pas dans $A$ &lt;strong&gt;et&lt;/strong&gt; pas dans $B\text{.}$ $\overline{A\cup B}=\overline{A}\cap\overline{B}=\{4,6\}\text{.}$"><span class="m">\overline{A\cup B}=\overline{A}\cup\overline{B}=\{1,3,4,5,6\}</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie C · Les éléments de <span class="m">E</span> qui sont dans <span class="m">B</span> mais pas dans <span class="m">A</span></div>
   <button type="button" class="ligne" data-faux="L&#x27;ordre compte&nbsp;: «&nbsp;dans $B$ mais pas dans $A$&nbsp;» s&#x27;écrit $B\setminus A\text{.}$">Cela s'écrit <span class="m">A\setminus B</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: 2 est aussi dans $A\text{.}$">On retire de <span class="m">B=\{2,3\}</span> l'élément 2</button>
-  <button type="button" class="ligne" data-r="Juste.">Il reste <span class="m">\{3\}\text{,}</span> de cardinal 1</button>
+  <button type="button" class="ligne" data-r="Juste.">Il reste <span class="m">\{3\}\text{,}</span> donc le cardinal est 1</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -571,7 +571,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="1 à 3">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une phrase, sa notation, puis la liste&nbsp;: jusqu'au cardinal.</p>
+<p>On vous donne une phrase. Trouvez la notation, puis la liste des éléments, puis le cardinal.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -583,7 +583,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <li>«&nbsp;Ou&nbsp;»&nbsp;: <span class="m">A\cup B\text{,}</span> au moins un des deux. «&nbsp;Et&nbsp;»&nbsp;: <span class="m">A\cap B\text{,}</span> les deux à la fois.</li>
 <li>«&nbsp;Mais pas&nbsp;»&nbsp;: <span class="m">A\setminus B\text{.}</span> «&nbsp;Ne… pas&nbsp;»&nbsp;: <span class="m">\overline{A}\text{.}</span></li>
 <li>«&nbsp;Ni <span class="m">A\text{,}</span> ni <span class="m">B</span>&nbsp;»&nbsp;: <span class="m">\overline{A\cup B}=\overline{A}\cap\overline{B}\text{.}</span></li>
-<li><span class="m">|A\cup B|=|A|+|B|-|A\cap B|</span>&nbsp;: ne pas compter deux fois les éléments communs.</li>
+<li><span class="m">|A\cup B|=|A|+|B|-|A\cap B|</span>&nbsp;: il ne faut pas compter deux fois les éléments communs.</li>
 </ol>
 </div>
 <div class="suite">
@@ -724,7 +724,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -793,7 +793,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -878,7 +878,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1031,7 +1031,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1076,12 +1076,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1450,9 +1450,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1583,10 +1583,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1966,9 +1966,9 @@ const PAGE = "pr1n1";
 (() => {
   const A = [1, 2, 3, 5, 8], B = [3, 5, 6, 9], zone = i => (A.includes(i) ? 1 : 0) | (B.includes(i) ? 2 : 0);
   const PH = [[[1, 2, 3], "A\\cup B", "sur le site ou en magasin (ou les deux)"], [[3], "A\\cap B", "sur le site et en magasin"], [[1], "A\\setminus B", "sur le site mais pas en magasin"],
-    [[0, 2], "\\overline{A}", "pas sur le site"], [[0], "\\overline{A\\cup B}=\\overline{A}\\cap\\overline{B}", "ni sur le site, ni en magasin"], [[1, 2], "(A\\setminus B)\\cup(B\\setminus A)", "dans un seul des deux canaux"],
+    [[0, 2], "\\overline{A}", "pas sur le site"], [[0], "\\overline{A\\cup B}=\\overline{A}\\cap\\overline{B}", "ni sur le site, ni en magasin"], [[1, 2], "(A\\setminus B)\\cup(B\\setminus A)", "sur le site ou en magasin, mais pas les deux"],
     [[2], "B\\setminus A", "en magasin mais pas sur le site"], [[2, 3], "B", "en magasin"], [[1, 3], "A", "sur le site"], [[0, 1, 2, 3], "E", "tous les clients"], [[0, 1], "\\overline{B}", "pas en magasin"], [[], "\\emptyset", "aucune zone choisie"],
-    [[0, 3], "(A\\cap B)\\cup\\overline{A\\cup B}", "dans les deux canaux, ou dans aucun"], [[0, 1, 3], "A\\cup\\overline{B}", "sur le site, ou pas en magasin"], [[0, 2, 3], "\\overline{A}\\cup B", "pas sur le site, ou en magasin"], [[0, 1, 2], "\\overline{A\\cap B}", "pas dans les deux canaux à la fois"]];
+    [[0, 3], "(A\\cap B)\\cup\\overline{A\\cup B}", "sur le site et en magasin, ou bien ni l'un ni l'autre"], [[0, 1, 3], "A\\cup\\overline{B}", "sur le site, ou pas en magasin"], [[0, 2, 3], "\\overline{A}\\cup B", "pas sur le site, ou en magasin"], [[0, 1, 2], "\\overline{A\\cap B}", "tous, sauf ceux qui ont acheté sur le site et en magasin"]];
   let on = new Set([1, 2, 3]);
   function dessiner() {
     const cle = [...on].sort().join(), P = PH.find(p => p[0].slice().sort().join() === cle), L = suiteN(1, 10).filter(i => on.has(zone(i)));
@@ -1990,18 +1990,18 @@ function deuxEnsembles() {
   }
 }
 const OPS = [
-  ["dans $A$ ou dans $B$", "A\\cup B", "U", "« Ou » (l'un, l'autre ou les deux) est une union.", (a, b) => a || b],
-  ["dans $A$ et dans $B$", "A\\cap B", "I", "« Et » est une intersection.", (a, b) => a && b],
+  ["dans $A$ ou dans $B$", "A\\cup B", "U", "« Ou » veut dire l'un, l'autre ou les deux : c'est une union.", (a, b) => a || b],
+  ["dans $A$ et dans $B$", "A\\cap B", "I", "« Et » veut dire dans les deux à la fois : c'est une intersection.", (a, b) => a && b],
   ["dans $A$ mais pas dans $B$", "A\\setminus B", "DA", "On part de $A$ et on retire ce qui est dans $B$.", (a, b) => a && !b],
   ["dans $B$ mais pas dans $A$", "B\\setminus A", "DB", "On part de $B$ et on retire ce qui est dans $A$.", (a, b) => b && !a],
   ["ni dans $A$, ni dans $B$", "\\overline{A\\cup B}", "R", "Ce sont les éléments en dehors de l'union.", (a, b) => !a && !b],
 ];
 function tirerEns() {
   const D = deuxEnsembles(), o = choisir(OPS), L = D[o[2]], autres = OPS.filter(x => x !== o);
-  return { consigne: `Quels éléments sont ${o[0]} ?`, empile: true, depart: `\\begin{gathered}E=\\{1,\\dots,${D.n}\\}\\\\ A=${ensT(D.A)}\\\\ B=${ensT(D.B)}\\end{gathered}`,
+  return { consigne: `Quels éléments ${o[0].startsWith("ni") ? "ne sont" : "sont"} ${o[0]} ?`, empile: true, depart: `\\begin{gathered}E=\\{1,\\dots,${D.n}\\}\\\\ A=${ensT(D.A)}\\\\ B=${ensT(D.B)}\\end{gathered}`,
     brut: {val: L.length, calc: D.E.filter(x => o[4](D.A.includes(x), D.B.includes(x))).length, L, D, o},
-    etapes: [pas("quelle notation ?", [`$${o[1]}$`, o[3]], "« Ou » : union ; « et » : intersection ; « mais pas » : différence ; « ni… ni » : complémentaire de l'union.", melanger(autres.slice()).slice(0, 3).map(x => [`$${x[1]}$`, `Ce sont les éléments ${x[0]}.`]), o[1], "\\text{Notation}"),
-      pas("quelle liste ?", [`$${ensT(L)}$`, "Oui, chaque élément une seule fois."], "Passez en revue les éléments de $E$ un par un.", melanger(autres.slice()).slice(0, 3).map(x => [`$${ensT(D[x[2]])}$`, `C'est la liste des éléments ${x[0]}.`]), `${o[1]}=${ensT(L)}`, "\\text{Liste}")],
+    etapes: [pas("quelle notation faut-il écrire ?", [`$${o[1]}$`, o[3]], "« Ou » : union ; « et » : intersection ; « mais pas » : différence ; « ni… ni » : complémentaire de l'union.", melanger(autres.slice()).slice(0, 3).map(x => [`$${x[1]}$`, `Ce sont les éléments ${x[0]}.`]), o[1], "\\text{Notation}"),
+      pas("quelle est la liste des éléments ?", [`$${ensT(L)}$`, "Oui, et on écrit chaque élément une seule fois."], "Regardez les éléments de $E$ un par un.", melanger(autres.slice()).slice(0, 3).map(x => [`$${ensT(D[x[2]])}$`, `C'est la liste des éléments ${x[0]}.`]), `${o[1]}=${ensT(L)}`, "\\text{Liste}")],
     question: "Quel est le cardinal de cet ensemble ?", inconnue: `|${o[1]}|`, reponse: L.length, aideFinale: "Comptez les éléments de la liste.", verif: `${L.length} ${plur(L.length, "élément")}.` };
 }
 guide(tirerEns, "les exercices 1 à 3 de la feuille 1");
@@ -2012,15 +2012,15 @@ const qEns = (i, phrase) => () => { const D = deuxEnsembles(), o = OPS[i];
     () => D.E.filter(x => o[4](D.A.includes(x), D.B.includes(x))).join() === D[o[2]].join() ? [] : ["liste fausse"]); };
 qcmP([
   qEns(0, "Que vaut $A\\cup B$"), qEns(1, "Que vaut $A\\cap B$"), qEns(2, "Que vaut $A\\setminus B$"),
-  () => { const [a, b, ceux] = choisir([["les clients abonnés", "les clients de moins de 30 ans", "ceux"], ["les factures payées", "les factures de plus de 500 €", "celles"], ["les salariés à temps partiel", "les salariés du siège", "ceux"]]);
-    return qTexte(`$A$ : ${a} ; $B$ : ${b}. Comment noter ${ceux} qui ne sont <strong>ni</strong> dans $A$, <strong>ni</strong> dans $B$ ?`, "$\\overline{A}\\cap\\overline{B}$", [["$\\overline{A}\\cup\\overline{B}$", "Il suffirait alors de manquer dans un seul des deux ensembles."], ["$\\overline{A\\cap B}$", "C'est « pas dans les deux à la fois »."], ["$A\\setminus B$", "Ce sont des éléments de $A$."]], "<p>Pas dans $A$ <strong>et</strong> pas dans $B$ : $\\overline{A}\\cap\\overline{B}=\\overline{A\\cup B}$.</p>"); },
+  () => { const [a, b, ceux] = choisir([["des clients abonnés", "des clients de moins de 30 ans", "ceux"], ["des factures payées", "des factures de plus de 500 €", "celles"], ["des salariés à temps partiel", "des salariés qui travaillent au siège", "ceux"]]);
+    return qTexte(`On note $A$ l'ensemble ${a} et $B$ l'ensemble ${b}. Comment noter ${ceux} qui ne sont <strong>ni</strong> dans $A$, <strong>ni</strong> dans $B$ ?`, "$\\overline{A}\\cap\\overline{B}$", [["$\\overline{A}\\cup\\overline{B}$", "Cela veut dire : pas dans $A$ <strong>ou</strong> pas dans $B$. Il faut « et »."], ["$\\overline{A\\cap B}$", "Cela veut dire « pas dans les deux à la fois »."], ["$A\\setminus B$", "Ces éléments sont dans $A$."]], "<p>Pas dans $A$ <strong>et</strong> pas dans $B$ : $\\overline{A}\\cap\\overline{B}=\\overline{A\\cup B}$.</p>"); },
   () => { const a = alea(20, 60), b = alea(20, 60), i = alea(5, 18);
     return qNum({enonce: `$|A|=${a}$, $|B|=${b}$ et $|A\\cap B|=${i}$. Que vaut $|A\\cup B|$ ?`, juste: a + b - i, calcul: (a - i) + (b - i) + i, faux: [[a + b, "Les éléments communs sont comptés deux fois."], [a + b + i, "On retire l'intersection, on ne l'ajoute pas."], [a + b - 2 * i, "On retire l'intersection une seule fois : ses éléments sont bien dans l'union."]], corr: `<p>$${a}+${b}-${i}=${a + b - i}$.</p>`}); },
   () => { const a = -alea(1, 6), b = alea(2, 9);
-    return qNum({enonce: `Combien d'éléments contient $\\{x\\in\\mathbb{Z}\\mid ${a}\\leq x\\leq ${b}\\}$ ?`, juste: b - a + 1, calcul: suiteN(a, b).length, faux: [[b - a, "Les deux extrémités comptent : il faut ajouter 1."], [b - a - 1, "Les deux extrémités comptent."], [b - a + 2, "Un élément de trop."]], corr: `<p>$${b}-(${a})+1=${b - a + 1}$, zéro compris.</p>`}); },
+    return qNum({enonce: `Combien d'éléments contient $\\{x\\in\\mathbb{Z}\\mid ${a}\\leq x\\leq ${b}\\}$ ?`, juste: b - a + 1, calcul: suiteN(a, b).length, faux: [[b - a, "On compte aussi le premier et le dernier nombre : il faut ajouter 1."], [b - a - 1, "On compte aussi le premier et le dernier nombre."], [b - a + 2, "Il y a un élément de trop."]], corr: `<p>$${b}-(${a})+1=${b - a + 1}$. On compte aussi zéro.</p>`}); },
   () => { const n = alea(80, 200), a = alea(25, 70);
     return qNum({enonce: `Sur ${n} commandes, ${a} sont en retard ($R$). Que vaut $|\\overline{R}|$ ?`, juste: n - a, calcul: suiteN(1, n).filter(i => i > a).length, faux: [[a, "C'est $|R|$."], [n, "C'est le nombre total de commandes."], [n + a, "Le complémentaire est une partie de l'ensemble : il ne peut pas être plus grand."]], corr: `<p>$${n}-${a}=${n - a}$ commandes à l'heure.</p>`}); },
-  () => qTexte("Deux ensembles $A$ et $B$ sont disjoints. Quelle affirmation est toujours vraie ?", "$|A\\cup B|=|A|+|B|$", [["$A\\cup B=E$", "Il peut rester des éléments en dehors de $A$ et de $B$."], ["$\\overline{A}=B$", "Des éléments peuvent n'être ni dans $A$, ni dans $B$."], ["$|A\\cap B|=1$", "Disjoints : aucun élément commun."]], "<p>Aucun élément commun : $|A\\cap B|=0$, donc $|A\\cup B|=|A|+|B|$.</p>"),
+  () => qTexte("Deux ensembles $A$ et $B$ sont disjoints. Quelle affirmation est toujours vraie ?", "$|A\\cup B|=|A|+|B|$", [["$A\\cup B=E$", "Il peut rester des éléments en dehors de $A$ et de $B$."], ["$\\overline{A}=B$", "Des éléments peuvent n'être ni dans $A$, ni dans $B$."], ["$|A\\cap B|=1$", "« Disjoints » veut dire qu'il n'y a aucun élément commun."]], "<p>Il n'y a aucun élément commun : $|A\\cap B|=0$, donc $|A\\cup B|=|A|+|B|$.</p>"),
 ]);
 demarrerP({controle: (e, b) => b.L.join() === b.D.E.filter(x => b.o[4](b.D.A.includes(x), b.D.B.includes(x))).join() ? [] : ["liste fausse"]});
 </script>

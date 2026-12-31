@@ -428,19 +428,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 6 · Notion 3 · environ 15 minutes, plus les exercices et le QCM</div>
   <h1>Tester une moyenne</h1>
-  <p class="chapeau">Un délai moyen, une dépense moyenne, une durée moyenne ont-ils changé ? La démarche est la même que pour une proportion, avec la loi de Student. Reste une question que le test ne pose pas : l'écart compte-t-il vraiment ?</p>
+  <p class="chapeau">Une durée moyenne ou une dépense moyenne a-t-elle changé ? Pour répondre, on suit les mêmes étapes que pour une proportion, mais avec la loi de Student. Ensuite, il faut se poser une autre question : l'écart est-il important pour l'entreprise ?</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Trois secondes de moins</h2>
-<p>Dans un centre d'appels, un appel durait 360 secondes en moyenne. Un nouveau logiciel est essayé. Sur 2500 appels tirés au hasard, la durée moyenne est de 357 secondes. Un test conclut, au seuil de 5 %, que la durée moyenne a diminué.</p>
+<h2>Les appels durent 3 secondes de moins</h2>
+<p>Dans un centre d'appels, un appel durait 360 secondes en moyenne. L'entreprise essaie un nouveau logiciel. Sur 2500 appels tirés au hasard, la durée moyenne est maintenant de 357 secondes. On fait un test. Au seuil de 5 %, on conclut que la durée moyenne a diminué.</p>
 <div class="qcm">
   <p class="question">Faut-il acheter le logiciel ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Le test dit que le hasard explique mal la baisse. Il ne dit pas que 3 secondes par appel valent le prix du logiciel."><span>on ne le sait pas encore : la baisse est significative, mais petite</span></button>
-    <button type="button" data-v="non" data-r="« Significatif » veut dire « difficile à expliquer par le hasard ». Cela ne veut pas dire « important »."><span>oui, car le test est significatif, donc le gain est important</span></button>
-    <button type="button" data-v="non" data-r="Avec 2500 appels, l'erreur-type est très petite. Même un écart de 3 secondes s'explique mal par le hasard."><span>non, car un écart de 3 secondes vient forcément du hasard</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Le test dit que le hasard explique mal la baisse. Il ne dit pas si gagner 3 secondes par appel suffit pour payer le logiciel."><span>on ne le sait pas encore : la baisse est significative, mais petite</span></button>
+    <button type="button" data-v="non" data-r="« Significatif » veut dire que le hasard explique mal la baisse. Cela ne veut pas dire « important »."><span>oui : la baisse est significative, donc elle est importante</span></button>
+    <button type="button" data-v="non" data-r="Avec 2500 appels, l'erreur-type est très petite. Même pour un écart de 3 secondes, le hasard est une mauvaise explication."><span>non : un écart de 3 secondes est toujours dû au hasard</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -448,8 +448,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Une référence, un intervalle, un test</h2>
-<p>Un atelier chronomètre $n$ montages : $\bar x=50$ minutes et $s=8$ minutes. On suppose que la durée d'un montage suit une loi normale. La durée moyenne est-elle différente de la durée de référence $\mu_0$ ? Déplacez la référence. En haut, l'intervalle de confiance à 95 %. En bas, le test bilatéral au seuil de 5 %.</p>
+<h2>L'intervalle et le test donnent la même décision</h2>
+<p>Un atelier monte des meubles. On mesure la durée de $n$ montages et on trouve $\bar x=50$ minutes et $s=8$ minutes. On suppose que la durée d'un montage suit une loi normale. La durée moyenne est-elle différente de la valeur de référence $\mu_0$ ? Avec le curseur, changez la référence. En haut, vous voyez l'intervalle de confiance à 95 %. En bas, vous voyez le test bilatéral au seuil de 5 %.</p>
 <div class="scene">
 <div class="puces" id="p-n"><button type="button">n = 16</button><button type="button">n = 100</button><button type="button">n = 1600</button></div>
 <svg class="graphe" id="g-ic" role="img" aria-label="Intervalle de confiance à 95 % de la moyenne et valeur de référence"></svg>
@@ -458,21 +458,21 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-mu">Référence</label><input id="r-mu" type="range" min="44" max="56" step="0.5" value="47"><b id="v-r-mu"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Avec $n=1600$, le test rejette la référence de 50,5 minutes. Que faut-il en penser ?</p>
+  <p class="question">Avec $n=1600$ montages, le test rejette la référence de 50,5 minutes. Que peut-on dire ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Avec un très grand échantillon, le test détecte des écarts minuscules. C'est à l'entreprise de dire si une demi-minute compte."><span>l'écart existe sans doute, mais il est peut-être sans intérêt</span></button>
-    <button type="button" data-v="non" data-r="L'écart observé est d'une demi-minute sur 50. Il est rejeté parce que l'échantillon est grand, pas parce que l'écart est grand."><span>l'écart est important, puisque le test rejette $H_0$</span></button>
-    <button type="button" data-v="non" data-r="Le test fait bien son travail : il compare l'écart à l'erreur-type, ici 0,2 minute."><span>le test se trompe, car 50 est très proche de 50,5</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avec un très grand échantillon, même un écart très petit peut être significatif. C'est l'entreprise qui doit dire si une demi-minute est importante."><span>l'écart est significatif, mais peut-être sans importance</span></button>
+    <button type="button" data-v="non" data-r="Non. L'écart est seulement d'une demi-minute sur 50. On rejette $H_0$ parce que l'échantillon est très grand, pas parce que l'écart est grand."><span>l'écart est important, car le test rejette $H_0$</span></button>
+    <button type="button" data-v="non" data-r="Non, le test ne se trompe pas. Il compare l'écart à l'erreur-type. Ici, l'erreur-type est très petite : 0,2 minute."><span>le test se trompe, car 50 est très proche de 50,5</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
 <p><strong>Test d'une moyenne.</strong> Pour tester $H_0:\mu=\mu_0$, on calcule :</p>
 <div class="md">\tobs=\frac{\bar x-\mu_0}{s/\sqrt n}</div>
-<p><strong>Conditions.</strong> La variable suit une loi normale, ou $n\geq30$.</p>
-<p><strong>Valeur critique au seuil de 5 %</strong>, dans la table de Student, à la ligne $\nu=n-1$ :</p>
-<p>test bilatéral : on rejette $H_0$ si $|\tobs|\geq t_{0{,}975\,;\,n-1}$ ;<br>à droite : si $\tobs\geq t_{0{,}95\,;\,n-1}$ ;<br>à gauche : si $\tobs\leq-t_{0{,}95\,;\,n-1}$.</p>
-<p><strong>Lien avec l'intervalle.</strong> Le test bilatéral au seuil de 5 % ne rejette pas $\mu_0$ quand $\mu_0$ est à l'intérieur de l'intervalle de confiance à 95 %.</p>
+<p><strong>Condition.</strong> On peut faire ce test si la variable suit une loi normale, ou si $n\geq30$.</p>
+<p><strong>Valeur critique au seuil de 5 %.</strong> On la lit dans la table de Student, à la ligne $\nu=n-1$ :</p>
+<p>test bilatéral : on rejette $H_0$ si $|\tobs|\geq t_{0{,}975\,;\,n-1}$ ;<br>test à droite : on rejette $H_0$ si $\tobs\geq t_{0{,}95\,;\,n-1}$ ;<br>test à gauche : on rejette $H_0$ si $\tobs\leq-t_{0{,}95\,;\,n-1}$.</p>
+<p><strong>Lien avec l'intervalle.</strong> On fait un test bilatéral au seuil de 5 %. Si $\mu_0$ est dans l'intervalle de confiance à 95 %, on ne rejette pas $H_0$. Si $\mu_0$ est en dehors, on rejette $H_0$.</p>
 </div>
 </section>
 
@@ -481,54 +481,54 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>Tester, puis mesurer l'écart</h2>
 <div class="encadre">
 <ol>
-<li>Définir $\mu$, puis écrire $H_0$ et $H_1$ à partir de la question.</li>
-<li>Vérifier la condition : loi normale, ou $n\geq30$.</li>
+<li>Dire ce que représente $\mu$. Puis écrire $H_0$ et $H_1$ à partir de la question.</li>
+<li>Vérifier la condition : la variable suit une loi normale, ou $n\geq30$.</li>
 <li>Calculer $\tobs$, arrondie au centième. On divise par $\frac s{\sqrt n}$, pas par $s$.</li>
-<li>Lire la valeur critique à la ligne $n-1$, comparer, puis conclure par une phrase.</li>
-<li>Si l'écart est significatif, l'estimer, puis le traduire en temps ou en euros. Est-il intéressant ?</li>
+<li>Lire la valeur critique à la ligne $n-1$ de la table. La comparer à $\tobs$, puis conclure par une phrase.</li>
+<li>Si l'écart est significatif, calculer combien de temps ou d'argent l'entreprise gagne. Est-ce que cela suffit ?</li>
 </ol>
 </div>
 <div data-student></div>
 <h3>Exemple 1 · Les lecteurs de l'entrepôt (guidé)</h3>
-<p>Un entrepôt préparait une commande en 24 minutes en moyenne. Il s'équipe de lecteurs de codes-barres. Sur 100 commandes tirées au hasard, $\bar x=22{,}5$ minutes et $s=6$ minutes. On donne $t_{0{,}95\,;\,99}\approx1{,}660$ et $t_{0{,}975\,;\,99}\approx1{,}984$. La durée moyenne a-t-elle diminué ?</p>
+<p>Dans un entrepôt, il fallait 24 minutes en moyenne pour préparer une commande. L'entrepôt a acheté des lecteurs de codes-barres pour aller plus vite. Sur 100 commandes tirées au hasard, on trouve $\bar x=22{,}5$ minutes et $s=6$ minutes. On donne $t_{0{,}95\,;\,99}\approx1{,}660$ et $t_{0{,}975\,;\,99}\approx1{,}984$. La durée moyenne a-t-elle diminué ?</p>
 <div class="scene etapes">
 <div class="etape">
-<p>$\mu$ est la durée moyenne de préparation depuis le changement. On teste $H_0:\mu=24$ contre $H_1:\mu&lt;24$. Comme $n=100\geq30$, on peut utiliser le test.</p>
+<p>On note $\mu$ la durée moyenne de préparation avec les lecteurs. On teste $H_0:\mu=24$ contre $H_1:\mu&lt;24$. Comme $n=100\geq30$, on peut faire le test.</p>
 <div class="qcm">
-  <p class="question">Comment calculer la statistique de test ?</p>
+  <p class="question">Quel est le bon calcul de la statistique de test ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : l'écart est de 2,5 erreurs-types, au-dessous de la référence."><span>$\frac{22{,}5-24}{6/\sqrt{100}}=-2{,}5$</span></button>
-    <button type="button" data-v="non" data-r="$s=6$ mesure la dispersion des commandes. Pour une moyenne, on divise par $\frac s{\sqrt n}$."><span>$\frac{22{,}5-24}{6}=-0{,}25$</span></button>
-    <button type="button" data-v="non" data-r="On divise $s$ par la racine carrée de $n$, pas par $n$."><span>$\frac{22{,}5-24}{6/100}=-25$</span></button>
+    <button type="button" data-v="ok" data-r="Oui. La moyenne observée est 2,5 erreurs-types au-dessous de la référence."><span>$\frac{22{,}5-24}{6/\sqrt{100}}=-2{,}5$</span></button>
+    <button type="button" data-v="non" data-r="$s=6$ mesure les différences entre les commandes. Pour une moyenne, il faut diviser par $\frac s{\sqrt n}$."><span>$\frac{22{,}5-24}{6}=-0{,}25$</span></button>
+    <button type="button" data-v="non" data-r="Il faut diviser $s$ par la racine carrée de $n$, pas par $n$."><span>$\frac{22{,}5-24}{6/100}=-25$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que décide-t-on au seuil de 5 % ?</p>
+  <p class="question">Quelle est la décision au seuil de 5 % ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui. Au seuil de 5 %, les données montrent que la durée moyenne de préparation a diminué."><span>on rejette $H_0$, car $-2{,}5\leq-1{,}660$</span></button>
-    <button type="button" data-v="non" data-r="Le test est à gauche : la valeur critique est $-1{,}660$, et $-2{,}5$ est plus loin de 0."><span>on ne rejette pas $H_0$, car $-2{,}5&lt;1{,}660$</span></button>
-    <button type="button" data-v="non" data-r="La décision est la même ici, mais $1{,}984$ est la valeur critique d'un test bilatéral."><span>on rejette $H_0$, car $2{,}5\geq1{,}984$</span></button>
+    <button type="button" data-v="non" data-r="Le test est à gauche : il faut comparer avec $-1{,}660$, pas avec $1{,}660$. Comme $-2{,}5\leq-1{,}660$, on rejette $H_0$."><span>on ne rejette pas $H_0$, car $-2{,}5&lt;1{,}660$</span></button>
+    <button type="button" data-v="non" data-r="Ici, la décision est la même. Mais $1{,}984$ est la valeur critique d'un test bilatéral, et ce test est à gauche."><span>on rejette $H_0$, car $2{,}5\geq1{,}984$</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>De combien la durée a-t-elle baissé ?</strong> La baisse estimée est de $24-22{,}5=1{,}5$ minute. L'intervalle de confiance à 95 % donne la précision :</p>
+<p><strong>De combien la durée a-t-elle baissé ?</strong> La baisse estimée est de $24-22{,}5=1{,}5$ minute. Mais c'est une estimation. On calcule donc l'intervalle de confiance à 95 % de la nouvelle durée moyenne :</p>
 <div class="md">\begin{gathered}22{,}5\pm1{,}984\times0{,}6\\\text{soit environ }[21{,}31\,;\,23{,}69]\end{gathered}</div>
-<p>Au mieux, la durée moyenne est de 21,31 minutes : la baisse est alors de $24-21{,}31=2{,}69$ minutes.</p>
+<p>La plus petite durée de l'intervalle est 21,31 minutes. Avec cette durée, la baisse est de $24-21{,}31=2{,}69$ minutes.</p>
 </div>
 <div class="etape">
-<p>L'entrepôt prépare 30000 commandes par an. Une heure de travail coûte 24 €. Les lecteurs ont coûté 40000 €.</p>
+<p>L'entrepôt prépare 30000 commandes par an. Une heure de travail coûte 24 €. Les lecteurs ont coûté 40000 €. Avec une baisse de 1,5 minute par commande, l'entrepôt gagne en un an :</p>
 <div class="md">\begin{gathered}\frac{1{,}5\times30000}{60}=750\text{ heures}\\750\times24=18000\text{ €}\end{gathered}</div>
 <div class="qcm">
-  <p class="question">Avec la baisse la plus forte, 2,69 minutes, le gain annuel est de 32280 €. Que conclure ?</p>
+  <p class="question">Avec la plus grande baisse de l'intervalle, 2,69 minutes, l'entrepôt gagne 32280 € en un an. Quelle est la conclusion ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $32280&lt;40000$. La baisse est significative, mais elle ne rembourse pas les lecteurs en un an."><span>même au mieux, l'achat n'est pas remboursé en un an</span></button>
-    <button type="button" data-v="non" data-r="Le test parle du hasard, pas de l'argent. Comparez le gain au coût."><span>l'achat est rentable dès cette année, car $H_0$ est rejetée</span></button>
-    <button type="button" data-v="non" data-r="La baisse est bien établie au seuil de 5 %. C'est son montant qui est trop faible pour rembourser en un an."><span>la durée moyenne n'a pas baissé, car le gain est trop faible</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $32280&lt;40000$. La baisse est significative, mais elle ne suffit pas pour payer les lecteurs en un an."><span>même avec cette baisse, les lecteurs ne sont pas payés en un an</span></button>
+    <button type="button" data-v="non" data-r="Le test ne parle pas d'argent. Il faut comparer le gain et le prix des lecteurs."><span>les lecteurs sont payés en un an, car on a rejeté $H_0$</span></button>
+    <button type="button" data-v="non" data-r="Non, la baisse est significative au seuil de 5 %. Mais elle est trop petite pour payer les lecteurs en un an."><span>la durée moyenne n'a pas baissé, car le gain est trop petit</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -536,39 +536,39 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Le ménage des chambres (à vous)</h3>
-<p>Un hôtel prévoit 25 minutes en moyenne pour le ménage d'une chambre. Cette prévision est-elle bonne ? On chronomètre 9 chambres tirées au hasard. On suppose que la durée suit une loi normale. Durées, en minutes :</p>
+<p>Un hôtel prévoit 25 minutes en moyenne pour faire le ménage d'une chambre. On veut savoir si cette prévision est bonne. On mesure la durée du ménage dans 9 chambres tirées au hasard. On suppose que la durée suit une loi normale. Voici les durées, en minutes :</p>
 <p><strong>24 ; 26 ; 26 ; 27 ; 27 ; 28 ; 28 ; 28 ; 29</strong></p>
 <div class="scene etapes">
 <div class="etape">
-<p>On teste $H_0:\mu=25$ contre $H_1:\mu\neq25$ : une durée trop longue ou trop courte rendrait la prévision mauvaise.</p>
-<div class="saisie" data-reponse="1.5" data-ok="Exact : $\bar x=27$ et la somme des carrés des écarts est 18, donc $s=\sqrt{\frac{18}8}=1{,}5$ minute." data-non="$s$ est l'écart-type corrigé : on divise par $n-1$. À la calculatrice, c'est la touche $s_x$." data-aide="$\bar x=\frac{243}9=27$. La somme des carrés des écarts est 18. Calculez $\sqrt{\frac{18}8}$.">
+<p>On teste $H_0:\mu=25$ contre $H_1:\mu\neq25$. Le test est bilatéral, car la prévision est mauvaise si la durée moyenne est plus longue ou plus courte que 25 minutes.</p>
+<div class="saisie" data-reponse="1.5" data-ok="Exact : $\bar x=27$ et la somme des carrés des écarts est 18, donc $s=\sqrt{\frac{18}8}=1{,}5$ minute." data-non="$s$ est l'écart-type corrigé : il faut diviser par $n-1$. Sur la calculatrice, c'est la valeur $s_x$." data-aide="$\bar x=\frac{243}9=27$. La somme des carrés des écarts est 18. Calculez $\sqrt{\frac{18}8}$.">
   <p class="question">Quel est l'écart-type corrigé $s$, en minutes ? (1 décimale)</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="4" data-ok="Exact : $\tobs=\frac{27-25}{1{,}5/\sqrt9}=\frac2{0{,}5}=4$." data-non="Écart entre la moyenne observée et la référence, divisé par $\frac s{\sqrt n}$." data-aide="Erreur-type : $\frac{1{,}5}{\sqrt9}=0{,}5$. L'écart est $27-25=2$.">
+<div class="saisie" data-reponse="4" data-ok="Exact : $\tobs=\frac{27-25}{1{,}5/\sqrt9}=\frac2{0{,}5}=4$." data-non="Calculez la moyenne observée moins la référence. Puis divisez par $\frac s{\sqrt n}$." data-aide="L'erreur-type est $\frac{1{,}5}{\sqrt9}=0{,}5$. L'écart est $27-25=2$.">
   <p class="question">Que vaut $\tobs$ ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="2.306" data-ok="Exact : $t_{0{,}975\,;\,8}=2{,}306$. Comme $|4|\geq2{,}306$, on rejette $H_0$ : la durée moyenne n'est pas de 25 minutes." data-non="Test bilatéral : colonne $0{,}975$. Et la ligne est $\nu=n-1$." data-aide="Ouvrez la table de Student : ligne 8, colonne $t_{0{,}975\,;\,\nu}$.">
+<div class="saisie" data-reponse="2.306" data-ok="Exact : $t_{0{,}975\,;\,8}=2{,}306$. Comme $|4|\geq2{,}306$, on rejette $H_0$. Au seuil de 5 %, la durée moyenne est différente de 25 minutes." data-non="Le test est bilatéral : il faut la colonne $0{,}975$. La ligne est $\nu=n-1$." data-aide="Ouvrez la table de Student. Regardez la ligne 8 et la colonne $t_{0{,}975\,;\,\nu}$.">
   <p class="question">Quelle est la valeur critique au seuil de 5 % ? (3 décimales)</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Intervalle de confiance à 95 % : $27\pm2{,}306\times0{,}5$, soit environ $[25{,}85\,;\,28{,}15]$ minutes.</p>
+<p>On calcule l'intervalle de confiance à 95 % : $27\pm2{,}306\times0{,}5$, soit environ $[25{,}85\,;\,28{,}15]$ minutes.</p>
 <div class="qcm">
-  <p class="question">Un collègue propose une nouvelle prévision : 26 minutes. Que donnerait le test bilatéral au seuil de 5 % ?</p>
+  <p class="question">L'hôtel propose une nouvelle prévision : 26 minutes. On teste cette valeur avec un test bilatéral au seuil de 5 %. Quelle est la décision ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui, sans aucun calcul. Vérification : $\frac{27-26}{0{,}5}=2&lt;2{,}306$."><span>on ne rejette pas 26, car cette valeur est dans l'intervalle</span></button>
-    <button type="button" data-v="non" data-r="L'échantillon donne 27, mais la moyenne de toutes les chambres peut être un peu différente."><span>on rejette 26, car la moyenne observée est de 27</span></button>
-    <button type="button" data-v="non" data-r="27, 26,5 ou 28 sont aussi dans l'intervalle. Le test n'en choisit pas une."><span>on ne rejette pas 26, donc la moyenne est de 26 minutes</span></button>
+    <button type="button" data-v="ok" data-r="Oui. L'intervalle suffit pour répondre. On peut vérifier avec le test : $\frac{27-26}{0{,}5}=2&lt;2{,}306$."><span>on ne rejette pas 26, car cette valeur est dans l'intervalle</span></button>
+    <button type="button" data-v="non" data-r="Non. 27 est la moyenne de l'échantillon. La moyenne de toutes les chambres peut être un peu différente."><span>on rejette 26, car la moyenne observée est de 27</span></button>
+    <button type="button" data-v="non" data-r="On ne l'a pas prouvé. 26,5, 27 et 28 sont aussi dans l'intervalle : ces valeurs sont aussi plausibles."><span>on ne rejette pas 26, donc la moyenne est exactement de 26 minutes</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -583,26 +583,26 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · « La recette moyenne d'un stand, 500 €, a-t-elle changé ? » 25 stands (loi normale) : $\bar x=520$ €, $s=100$ €. Seuil de 5 %</div>
-  <button type="button" class="ligne" data-r="Juste : la question ne donne pas de sens.">$H_0:\mu=500$ contre $H_1:\mu\neq500$</button>
+  <div class="titre">Copie A · « Avant, un stand du marché gagnait 500 € par jour en moyenne. Cette moyenne a-t-elle changé ? » Pour 25 stands, on trouve $\bar x=520$ € et $s=100$ €. La variable suit une loi normale. Le seuil est de 5 %</div>
+  <button type="button" class="ligne" data-r="Juste : la question ne dit pas si la moyenne a augmenté ou diminué. Le test est bilatéral.">$H_0:\mu=500$ contre $H_1:\mu\neq500$</button>
   <button type="button" class="ligne" data-r="Juste : $\nu=n-1$.">On lit la ligne $\nu=24$ de la table</button>
-  <button type="button" class="ligne" data-faux="Il manque la racine de $n$. L'erreur-type est $\frac{100}{\sqrt{25}}=20$, donc $\tobs=\frac{20}{20}=1$.">$\tobs=\frac{520-500}{100}=0{,}2$</button>
-  <button type="button" class="ligne" data-r="Juste.">On rejettera $H_0$ si $|\tobs|\geq2{,}064$</button>
+  <button type="button" class="ligne" data-faux="Il faut diviser par l'erreur-type, pas par $s$. L'erreur-type est $\frac{100}{\sqrt{25}}=20$, donc $\tobs=\frac{20}{20}=1$.">$\tobs=\frac{520-500}{100}=0{,}2$</button>
+  <button type="button" class="ligne" data-r="Juste.">On rejette $H_0$ si $|\tobs|\geq2{,}064$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · « Le délai moyen de livraison, 8 jours, a-t-il augmenté ? » 16 livraisons (loi normale) : $\bar x=9$ jours, $s=2$ jours. Seuil de 5 %</div>
+  <div class="titre">Copie B · « Avant, une livraison prenait 8 jours en moyenne. Ce délai moyen a-t-il augmenté ? » Pour 16 livraisons, on trouve $\bar x=9$ jours et $s=2$ jours. La variable suit une loi normale. Le seuil est de 5 %</div>
   <button type="button" class="ligne" data-r="Juste.">$\tobs=\frac{9-8}{2/\sqrt{16}}=2$</button>
-  <button type="button" class="ligne" data-faux="« A augmenté » : le test est à droite, et les 5 % sont d'un seul côté. La valeur critique est $t_{0{,}95\,;\,15}=1{,}753$. Comme $2\geq1{,}753$, on rejette $H_0$.">$2&lt;t_{0{,}975\,;\,15}=2{,}131$, donc on ne rejette pas $H_0$</button>
+  <button type="button" class="ligne" data-faux="La question est « a-t-il augmenté ? », donc le test est à droite : les 5 % sont d'un seul côté. La valeur critique est $t_{0{,}95\,;\,15}=1{,}753$. Comme $2\geq1{,}753$, on rejette $H_0$.">$2&lt;t_{0{,}975\,;\,15}=2{,}131$, donc on ne rejette pas $H_0$</button>
   <button type="button" class="ligne" data-r="Juste.">$H_0:\mu=8$ contre $H_1:\mu>8$</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · « Le temps moyen d'attente, 300 secondes, a-t-il diminué ? » 1600 clients : $\bar x=297$ s, $s=60$ s. Seuil de 5 % ; valeur critique $-1{,}646$</div>
+  <div class="titre">Copie C · « Avant, les clients attendaient 300 secondes en moyenne. Ce temps moyen a-t-il diminué ? » Pour 1600 clients, on trouve $\bar x=297$ s et $s=60$ s. Le seuil est de 5 % et la valeur critique est $-1{,}646$</div>
   <button type="button" class="ligne" data-r="Juste.">$\tobs=\frac{297-300}{60/\sqrt{1600}}=-2$</button>
   <button type="button" class="ligne" data-r="Juste : $-2\leq-1{,}646$.">On rejette $H_0$ au seuil de 5 %</button>
   <button type="button" class="ligne" data-r="Juste.">La baisse estimée est de 3 secondes</button>
-  <button type="button" class="ligne" data-faux="Significatif ne veut pas dire important. Les clients ne remarquent sans doute pas 3 secondes sur 5 minutes. C'est la taille de l'échantillon qui permet de détecter un si petit écart.">La baisse est significative, donc elle est importante pour les clients</button>
+  <button type="button" class="ligne" data-faux="« Significatif » ne veut pas dire « important ». Pour les clients, 3 secondes de moins sur 5 minutes, c'est très peu. La baisse est significative parce que l'échantillon est très grand.">La baisse est significative, donc elle est importante pour les clients</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -611,7 +611,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="5 et 6">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un test complet, ou une hausse significative à comparer à son coût. Avant de calculer, dites si la question a un sens : plus, moins, ou différent.</p>
+<p>Il y a deux types d'exercices : faire un test complet, ou comparer un gain et un coût. Avant de faire un test, relisez la question. Demande-t-elle si la moyenne est plus grande, plus petite, ou seulement différente ?</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -621,16 +621,16 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="memo">
 <ol>
 <li>La statistique $\tobs$ est l'écart $\bar x-\mu_0$, divisé par $\frac s{\sqrt n}$.</li>
-<li>Condition : la variable suit une loi normale, ou $n\geq30$.</li>
-<li>La valeur critique se lit dans la table de Student, à la ligne $n-1$. Colonne $0{,}975$ pour un test bilatéral, $0{,}95$ pour un test d'un seul côté.</li>
-<li>Test bilatéral à 5 % : on rejette $\mu_0$ quand elle est hors de l'intervalle de confiance à 95 %.</li>
-<li>« Significatif » veut dire « difficile à expliquer par le hasard », pas « important ». On estime l'écart, puis on le compare à son coût.</li>
+<li>On peut faire ce test si la variable suit une loi normale, ou si $n\geq30$.</li>
+<li>On lit la valeur critique dans la table de Student, à la ligne $n-1$. Au seuil de 5 %, on prend la colonne $0{,}975$ pour un test bilatéral et la colonne $0{,}95$ pour un test unilatéral.</li>
+<li>Pour un test bilatéral au seuil de 5 %, on rejette $H_0$ quand $\mu_0$ est en dehors de l'intervalle de confiance à 95 %.</li>
+<li>« Significatif » veut dire que le hasard explique mal l'écart. Cela ne veut pas dire « important ». Pour savoir si l'écart est important, on calcule le gain et on le compare au coût.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 6</b>Exercices 5 et 6.</div>
   <div class="carte"><b>Dans le cours</b>Partie VII.2, et la table de Student à la fin.</div>
-  <div class="carte"><b>Notion suivante</b>Deux variables qualitatives sont-elles liées, ou l'écart vient-il du hasard ? C'est le test du khi-deux.</div>
+  <div class="carte"><b>Notion suivante</b>Y a-t-il un lien entre deux variables qualitatives, ou l'écart est-il dû au hasard ? On répond avec le test du khi-deux.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -765,7 +765,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -834,7 +834,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -919,7 +919,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1072,7 +1072,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1117,12 +1117,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1491,9 +1491,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1624,10 +1624,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2064,8 +2064,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2360,19 +2360,19 @@ const critT = (n, s) => GT[n] ? GT[n][s === "b" ? 1 : 0] : tq(s === "b" ? .975 :
     icS($("#g-ic"), {min: 43, max: 57, pas: 2, haut: 52, ref: {v: m, nom: `référence${NBSP}: ${fr(m)}`}, L: [{a: 50 - g, b: 50 + g, m: 50, nom: `${G2(50 - g)} à ${G2(50 + g)}`, coul: "var(--op)"}]});
     const R = rejetS($("#g-t"), {f, sens: "b", obs: w, nomObs: "t", hauteur: 210}); // valeur critique écrite du côté opposé à la statistique
     [1, -1].forEach(e => { const x = e * c, d = t * e >= c ? -e : e; R.entre(f, () => 0, Math.min(x, 4 * e), Math.max(x, 4 * e), {couleur: "var(--pg)", opacite: .5}); R.segment(x, 0, x, .34, {couleur: "var(--pg)", epaisseur: 2}); R.texte(x, .34, q3f(x).replace("-", "−"), {couleur: "var(--pg)", ancre: d > 0 ? "start" : "end", dx: d * 5, dy: 5}).setAttribute("style", HALO); R.texte(4 * e, .13, "rejet", {couleur: "var(--pg)", ancre: e > 0 ? "end" : "start"}).setAttribute("style", HALO); });
-    $("#m-t").innerHTML = avecTypo(`${fr(m)} est <strong>${r ? "hors de" : "dans"}</strong> l'intervalle. $\\tobs=\\frac{50-${p4(m)}}{8/\\sqrt{${n}}}${eg2(t)}$, et $${cmpZ(w, c, "b")}$ : <strong>${r ? "on rejette" : "on ne rejette pas"} $H_0$</strong>. ` + (r && Math.abs(50 - m) <= 1 ? "L'écart est pourtant très petit : c'est l'échantillon qui est grand." : "") + (Math.abs(t) > 4 ? " La statistique sort du graphique : elle est dessinée au bord." : ""));
+    $("#m-t").innerHTML = avecTypo(`${fr(m)} est <strong>${r ? "en dehors de" : "dans"}</strong> l'intervalle. $\\tobs=\\frac{50-${p4(m)}}{8/\\sqrt{${n}}}${eg2(t)}$, et $${cmpZ(w, c, "b")}$ : <strong>${r ? "on rejette" : "on ne rejette pas"} $H_0$</strong>. ` + (r && Math.abs(50 - m) <= 1 ? "Pourtant, l'écart est très petit. On rejette $H_0$ parce que l'échantillon est très grand." : "") + (Math.abs(t) > 4 ? " La statistique est trop loin de 0 pour le graphique : on la dessine au bord." : ""));
   }, {"r-mu": v => fr(v)});
 })();
 
 /* ================= Générateur ================= */
 // S : écarts-types plausibles pour ce contexte (3 à 8 si rien n'est précisé).
 const MT = [
-  {s: "d", m: [30, 45, 50], q: m => `Un cabinet passait en moyenne ${m} minutes sur une déclaration fiscale. Le formulaire a changé. La durée moyenne a-t-elle augmenté ?`, o: "déclarations tirées", u: "minutes", c: () => "la durée moyenne a augmenté"},
-  {s: "g", m: [20, 28, 36], q: m => `Un service après-vente répondait en ${m} heures en moyenne. L'équipe a été renforcée. Le délai moyen a-t-il diminué ?`, o: "demandes tirées", u: "heures", c: () => "le délai moyen de réponse a diminué"},
-  {s: "b", m: [48, 60, 75], S: [10, 12, 15], q: m => `Un restaurant prévoit une addition moyenne de ${m} € par table. Le montant moyen réel est-il différent ?`, o: "tables tirées", u: "euros", c: m => `l'addition moyenne est différente de ${m} €`},
-  {s: "b", m: [27, 30, 33], q: m => `Un transporteur prévoit une consommation moyenne de ${m} litres aux 100 km. La consommation moyenne réelle est-elle différente ?`, o: "camions tirés", u: "litres aux 100 km", c: m => `la consommation moyenne est différente de ${m} litres aux 100 km`},
-  {s: "g", m: [18, 24, 30], q: m => `Une imprimerie perdait en moyenne ${m} feuilles par commande. Une machine a été remplacée. Le nombre moyen de feuilles perdues a-t-il diminué ?`, o: "commandes tirées", u: "feuilles", c: () => "le nombre moyen de feuilles perdues a diminué"},
-  {s: "d", m: [38, 44, 52], S: [8, 10, 12], q: m => `L'âge moyen des abonnés d'une revue était de ${m} ans. A-t-il augmenté ?`, o: "abonnés tirés", u: "ans", c: () => "l'âge moyen des abonnés a augmenté"}];
+  {s: "d", m: [30, 45, 50], q: m => `Un cabinet comptable mettait en moyenne ${m} minutes pour remplir une déclaration d'impôts. Le formulaire a changé. La durée moyenne a-t-elle augmenté ?`, o: "déclarations tirées", u: "minutes", c: () => "la durée moyenne a augmenté"},
+  {s: "g", m: [20, 28, 36], q: m => `Un service après-vente répondait à une demande en ${m} heures en moyenne. L'entreprise a embauché des salariés pour répondre plus vite. Le délai moyen de réponse a-t-il diminué ?`, o: "demandes tirées", u: "heures", c: () => "le délai moyen de réponse a diminué"},
+  {s: "b", m: [48, 60, 75], S: [10, 12, 15], q: m => `Un restaurant pense que chaque table paie en moyenne ${m} €. En réalité, l'addition moyenne est-elle différente ?`, o: "tables tirées", u: "euros", c: m => `l'addition moyenne est différente de ${m} €`},
+  {s: "b", m: [27, 30, 33], q: m => `Un transporteur pense que ses camions consomment en moyenne ${m} litres aux 100 km. En réalité, la consommation moyenne est-elle différente ?`, o: "camions tirés", u: "litres aux 100 km", c: m => `la consommation moyenne est différente de ${m} litres aux 100 km`},
+  {s: "g", m: [18, 24, 30], q: m => `Une imprimerie perdait en moyenne ${m} feuilles par commande. Elle a acheté une nouvelle machine. Le nombre moyen de feuilles perdues a-t-il diminué ?`, o: "commandes tirées", u: "feuilles", c: () => "le nombre moyen de feuilles perdues a diminué"},
+  {s: "d", m: [38, 44, 52], S: [8, 10, 12], q: m => `Avant, les abonnés d'un magazine avaient en moyenne ${m} ans. Leur âge moyen a-t-il augmenté ?`, o: "abonnés tirés", u: "ans", c: () => "l'âge moyen des abonnés a augmenté"}];
 function tirT(T = choisir(MT)) {
   for (;;) {
     const m = choisir(T.m), n = choisir([9, 16, 25, 36, 49, 64, 81, 100]), r = Math.sqrt(n), s = choisir(T.S || [3, 4, 5, 6, 8]), se = s / r, nu = n - 1, c = critT(n, T.s), v = (.4 + 3 * Math.random()) * (T.s === "g" ? -1 : T.s === "d" ? 1 : choisir([-1, 1])), x = rond(m + v * se, 1), w = (x - m) / se;
@@ -2381,7 +2381,7 @@ function tirT(T = choisir(MT)) {
   }
 }
 // Hausse significative, intervalle connu : le gain annuel couvre-t-il le coût ?
-const GAIN = [["Une jardinerie envoie un catalogue à ses clients", "La dépense moyenne par passage en caisse", "passages en caisse", "Le catalogue"], ["Un institut de beauté forme son personnel à la vente", "Le montant moyen d'une visite", "visites", "La formation"], ["Une chaîne de pizzerias refait ses salles", "Le montant moyen d'un repas", "repas","La rénovation"], ["Un parc de loisirs change les produits de sa boutique", "La dépense moyenne par client de la boutique", "clients", "Le changement"]];
+const GAIN = [["Une jardinerie envoie un catalogue à ses clients", "La dépense moyenne par passage en caisse", "passages en caisse", "Le catalogue"], ["Un institut de beauté organise une formation à la vente pour ses employés", "Le montant moyen d'une visite", "visites", "La formation"], ["Une chaîne de pizzerias rénove ses restaurants", "Le montant moyen d'un repas", "repas","La rénovation"], ["Un parc de loisirs change les produits de sa boutique", "La dépense moyenne par client de la boutique", "clients", "Le changement"]];
 function tirG() {
   for (;;) {
     const C = choisir(GAIN), m0 = alea(12, 40), h = choisir([1, 1.5, 2, 2.5, 3]), e = choisir([.4, .5, .6, .8, 1, 1.2]), N = 1000 * choisir([10, 15, 20, 30, 40, 50]), t = choisir([20, 25, 30, 40, 50]), G = v => rond(v * N * t / 100, 6), bas = G(h - e), mil = G(h), haut = G(h + e), k = choisir([0, 1, 2]);
@@ -2392,35 +2392,35 @@ function tirG() {
 function tirerTM() {
   if (Math.random() < .35) {
     const {C, m0, h, e, N, t, bas, mil, haut, cout, k, x, a, b, G} = tirG(), pr = v => `$${p4(v)}\\times${N}\\times${p4(t / 100)}=${p4(rond(v * N * t / 100, 2))}$ €`;
-    const O = [`même au mieux, le gain annuel ne couvre pas le coût`, `le gain annuel couvre peut-être le coût, mais ce n'est pas sûr`, `même au plus bas, le gain annuel couvre le coût`], R = ["Comparez le coût au gain le plus haut.", "Comparez le coût aux deux gains extrêmes : est-il entre les deux ?", "Comparez le coût au gain le plus bas."];
-    return {consigne: `${C[0]}. ${C[1]} était de ${m0} €. Après cela, un échantillon donne ${fr(x)} € en moyenne, et le test montre une hausse. Intervalle de confiance à 95 % : $${icT(a, b, 2)}$ euros. Il y a ${N} ${C[2]} par an, et l'entreprise gagne ${t} % du montant des ventes. ${C[3]} a coûté ${cout} €.`, empile: true, depart: `\\mu_0=${m0}\\qquad\\bar x=${p4(x)}`, brut: {val: mil, calc: x * N * t / 100 - m0 * N * t / 100, texte: true},
-      etapes: [pas("quelle est la hausse estimée ?", [`$${p4(x)}-${m0}=${p4(h)}$ €`, "Oui : la moyenne observée, moins la référence."], "On compare la moyenne observée à l'ancienne moyenne.", [[`$${p4(b)}-${p4(a)}=${p4(2 * e)}$ €`, "C'est l'amplitude de l'intervalle, pas la hausse."], [`$${p4(x)}$ €`, "C'est la nouvelle moyenne, pas la hausse."]], `\\text{hausse}=${centimes(p4(h))}\\text{ €}`, "\\text{Écart}"),
-        pas("quel est le gain annuel estimé ?", [pr(h), `Oui : hausse $\\times$ nombre de ${C[2]} $\\times$ part gagnée.`], `Hausse $\\times$ nombre de ${C[2]} $\\times$ part gagnée.`, [[`$${p4(h)}\\times${N}=${p4(h * N)}$ €`, `C'est la hausse des ventes. L'entreprise n'en gagne que ${t} %.`], [pr(x), "Seule la hausse est due à l'action, pas toute la dépense."]], `\\text{gain estimé}=${p4(mil)}\\text{ €}`, "\\text{Gain}"),
-        pas("entre quels gains se situe-t-on, d'après l'intervalle ?", [`entre $${p4(bas)}$ € et $${p4(haut)}$ €`, `Oui : la hausse est entre $${p4(a)}-${m0}=${p4(h - e)}$ € et $${p4(b)}-${m0}=${p4(h + e)}$ €.`], `Refaites le calcul avec les deux bornes : hausses de $${p4(a)}-${m0}$ et de $${p4(b)}-${m0}$.`, [[`entre $${p4(rond(a * N * t / 100, 2))}$ € et $${p4(rond(b * N * t / 100, 2))}$ €`, `Il faut d'abord retirer ${m0} € à chaque borne : seule la hausse compte.`], [`exactement $${p4(mil)}$ €`, "C'est une estimation : l'intervalle donne sa précision."]], `${p4(bas)}\\leq\\text{gain}\\leq${p4(haut)}`, "\\text{Bornes}")],
-      final: {question: `Le coût est de ${cout} €. Que conclure pour la première année ?`, options: [...O.map((c, i) => ({choix: c, v: i === k ? "ok" : "non", r: i === k ? "Oui." : R[i]})), {choix: "le test suffit : une hausse significative est toujours rentable", v: "non", r: "Le test ne parle pas du coût. Significatif ne veut pas dire rentable."}]}, verif: "Une hausse significative n'est pas toujours rentable : il faut la chiffrer."};
+    const O = [`même avec la plus grande hausse, le gain d'un an est plus petit que le coût`, `le gain d'un an est peut-être plus grand que le coût, mais ce n'est pas sûr`, `même avec la plus petite hausse, le gain d'un an est plus grand que le coût`], R = ["Comparez le coût et le plus grand gain.", "Regardez le plus petit gain et le plus grand gain. Le coût est-il entre les deux ?", "Comparez le coût et le plus petit gain."];
+    return {consigne: `${C[0]}. ${C[1]} était de ${m0} €. Après, on trouve ${fr(x)} € en moyenne sur un échantillon, et le test montre que la hausse est significative. L'intervalle de confiance à 95 % de la nouvelle moyenne est $${icT(a, b, 2)}$ euros. Il y a ${N} ${C[2]} par an. L'entreprise gagne ${t} % du montant des ventes. ${C[3]} a coûté ${cout} €.`, empile: true, depart: `\\mu_0=${m0}\\qquad\\bar x=${p4(x)}`, brut: {val: mil, calc: x * N * t / 100 - m0 * N * t / 100, texte: true},
+      etapes: [pas("quelle est la hausse estimée ?", [`$${p4(x)}-${m0}=${p4(h)}$ €`, "Oui : c'est la moyenne observée moins l'ancienne moyenne."], "Calculez la moyenne observée moins l'ancienne moyenne.", [[`$${p4(b)}-${p4(a)}=${p4(2 * e)}$ €`, "C'est la largeur de l'intervalle, pas la hausse."], [`$${p4(x)}$ €`, "C'est la nouvelle moyenne, pas la hausse."]], `\\text{hausse}=${centimes(p4(h))}\\text{ €}`, "\\text{Écart}"),
+        pas("quel est le gain estimé pour un an ?", [pr(h), `Oui : on multiplie la hausse par le nombre de ${C[2]}, puis par le pourcentage que l'entreprise gagne.`], `Multipliez la hausse par le nombre de ${C[2]}. Puis multipliez par le pourcentage que l'entreprise gagne.`, [[`$${p4(h)}\\times${N}=${p4(h * N)}$ €`, `C'est la hausse des ventes. L'entreprise gagne seulement ${t} % de ce montant.`], [pr(x), "Vous avez utilisé toute la nouvelle moyenne. Il faut utiliser seulement la hausse."]], `\\text{gain estimé}=${p4(mil)}\\text{ €}`, "\\text{Gain}"),
+        pas("avec l'intervalle, entre quelles valeurs est le gain d'un an ?", [`entre $${p4(bas)}$ € et $${p4(haut)}$ €`, `Oui : la hausse est entre $${p4(a)}-${m0}=${p4(h - e)}$ € et $${p4(b)}-${m0}=${p4(h + e)}$ €.`], `Refaites le même calcul avec les deux bornes. Les hausses sont $${p4(a)}-${m0}$ et $${p4(b)}-${m0}$.`, [[`entre $${p4(rond(a * N * t / 100, 2))}$ € et $${p4(rond(b * N * t / 100, 2))}$ €`, `Il faut d'abord retirer ${m0} € à chaque borne, pour avoir seulement la hausse.`], [`exactement $${p4(mil)}$ €`, "C'est seulement une estimation. Il faut refaire le calcul avec les deux bornes de l'intervalle."]], `${p4(bas)}\\leq\\text{gain}\\leq${p4(haut)}`, "\\text{Bornes}")],
+      final: {question: `Le coût est de ${cout} €. Quelle est la conclusion pour la première année ?`, options: [...O.map((c, i) => ({choix: c, v: i === k ? "ok" : "non", r: i === k ? "Oui." : R[i]})), {choix: "la hausse est significative, donc le gain est toujours plus grand que le coût", v: "non", r: "Le test ne parle pas du coût. Il faut comparer le gain et le coût."}]}, verif: "Une hausse significative ne suffit pas toujours pour payer le coût : il faut calculer le gain."};
   }
   const {T, s0, m, n, r, s, se, nu, c, x, w, w2, rej, pv, petit} = tirT(), o = critT(n, s0 === "b" ? "d" : "b"), os = s0 === "b" ? "d" : "b", zc = zq(s0 === "b" ? .975 : .95), g = critT(n, "b") * se, dans = m > x - g && m < x + g, F = (d, v) => `$\\frac{${p4(x)}-${m}}{${d}}${eg2(v)}$`, val = (v, k) => `$${s0 === "g" ? "-" : ""}${k}${petit ? "=" : "\\approx"}${s0 === "g" ? "-" : ""}${q3(v)}$`;
   const table = petit ? tabL([["$\\nu$", "$t_{0{,}95\\,;\\,\\nu}$", "$t_{0{,}975\\,;\\,\\nu}$"], ...[nu, n].map(v => [v, q3f(tq(.95, v)), q3f(tq(.975, v))])], {tete: true}) : "";
-  return {consigne: `${T.q(m)} Sur ${n} ${T.o} au hasard, $\\bar x=${p4(x)}$ et $s=${s}$ (en ${T.u}). ${petit ? `On suppose une loi normale. Seuil : 5 %. Extrait de la table de Student :${table}` : `Seuil : 5 %. On donne $${nomT("d", nu)}\\approx${q3(critT(n, "d"))}$ et $${nomT("b", nu)}\\approx${q3(critT(n, "b"))}$.`}`, empile: true, depart: `n=${n}\\quad\\bar x=${p4(x)}\\quad s=${s}`, brut: {val: rond(w, 8), calc: rond((n * x - n * m) / Math.sqrt(n * s * s), 8), texte: true, rej, pv, alpha: .05},
-    etapes: [pas("quelles sont les hypothèses ?", [hyp2("\\mu", m, s0), "Oui."], "$H_0$ : la valeur de référence. $H_1$ : ce que l'on cherche à montrer.", [[hyp2("\\mu", m, CONTR[s0]), s0 === "b" ? "La question n'indique pas de sens." : "Relisez la question : c'est l'autre sens."], [hyp2("\\mu", m, s0 === "b" ? "g" : "b"), s0 === "b" ? "La question n'indique pas de sens." : "La question indique un sens."], [hyp2("\\bar x", m, s0), "Les hypothèses portent sur $\\mu$, dans la population."]], `${H0E("\\mu", m)}\\quad ${H1T("\\mu", m, s0)}`, "\\text{Hypothèses}"),
-      pas("pourquoi peut-on utiliser ce test ?", petit ? ["la variable suit une loi normale", "Oui : un petit échantillon convient alors."] : [`$n=${n}$ est au moins égal à 30`, "Oui : la loi normale de la variable n'est alors pas nécessaire."], "Condition : loi normale, ou $n\\geq30$.", [petit ? ["l'échantillon est assez grand", `$${n}<30$ : c'est la loi normale qui rend le test possible.`] : ["on suppose une loi normale", "L'énoncé ne le dit pas. C'est la taille de l'échantillon qui convient."], [`$${n}\\times${m}\\geq10$`, "Cette condition concerne une proportion."]], petit ? "\\text{Loi normale}" : `n=${n}\\geq30`, "\\text{Condition}"),
-      pas("que vaut la statistique de test ?", [F(`${s}/\\sqrt{${n}}`, w), "Oui : l'écart, en nombre d'erreurs-types."], "Moyenne observée moins référence, divisé par $\\frac s{\\sqrt n}$.", [[F(s, (x - m) / s), "$s$ mesure la dispersion des individus. Il faut diviser par $\\frac s{\\sqrt n}$."], [F(`${s}/${n}`, (x - m) * n / s), "On divise $s$ par $\\sqrt n$, pas par $n$."]], `\\tobs${eg2(w)}`, "\\text{Statistique}"),
-      pas("quelle est la valeur critique ?", [val(c, nomT(s0, nu)), s0 === "b" ? `Oui : ligne $n-1=${nu}$, avec 2,5 % de chaque côté.` : `Oui : ligne $n-1=${nu}$, avec les 5 % d'un seul côté.`], s0 === "b" ? "Test bilatéral : 2,5 % de chaque côté." : "Test d'un seul côté : les 5 % sont du même côté.", [[val(o, nomT(os, nu)), s0 === "b" ? "Cette colonne convient à un test d'un seul côté." : "Cette colonne convient à un test bilatéral."], petit ? [val(critT2(n, s0), nomT(s0, n)), `La ligne est $\\nu=n-1=${nu}$, pas $n$.`] : [`$${s0 === "g" ? "-" : ""}${q3(zc)}$, avec la loi normale`, "$\\sigma$ est inconnu et remplacé par $s$ : on utilise la loi de Student."]], `\\text{Rejet si }${avecQ3(regleTeX("\\tobs", c, s0), c)}`, "\\text{Règle}")],
-    final: {question: "Que faut-il conclure ?", options: finalTest(rej, `au seuil de 5 %, les données montrent que ${T.c(m)}`, `au seuil de 5 %, les données ne montrent pas que ${T.c(m)}`, cmpZ(w2, c, s0))}, verif: s0 === "b" ? `L'intervalle à 95 % est d'environ $${icT(x - g, x + g, 2)}$ : il ${dans ? "contient" : "ne contient pas"} ${m}. C'est cohérent.` : `L'écart observé est de ${fr(rond(Math.abs(x - m), 1))} (en ${T.u}).`};
+  return {consigne: `${T.q(m)} Sur ${n} ${T.o} au hasard, on trouve $\\bar x=${p4(x)}$ et $s=${s}$ (en ${T.u}). ${petit ? `On suppose que la variable suit une loi normale. On fait le test au seuil de 5 %. Voici un extrait de la table de Student :${table}` : `On fait le test au seuil de 5 %. On donne $${nomT("d", nu)}\\approx${q3(critT(n, "d"))}$ et $${nomT("b", nu)}\\approx${q3(critT(n, "b"))}$.`}`, empile: true, depart: `n=${n}\\quad\\bar x=${p4(x)}\\quad s=${s}`, brut: {val: rond(w, 8), calc: rond((n * x - n * m) / Math.sqrt(n * s * s), 8), texte: true, rej, pv, alpha: .05},
+    etapes: [pas("quelles sont les hypothèses ?", [hyp2("\\mu", m, s0), "Oui."], "Dans $H_0$, on écrit la valeur de référence. $H_1$ est ce qu'on veut montrer.", [[hyp2("\\mu", m, CONTR[s0]), s0 === "b" ? "La question ne dit pas si la moyenne est plus grande ou plus petite : il faut $\\neq$." : "Ce n'est pas le bon signe : relisez la question."], [hyp2("\\mu", m, s0 === "b" ? "g" : "b"), s0 === "b" ? "La question ne dit pas si la moyenne est plus grande ou plus petite : il faut $\\neq$." : "La question donne un seul côté : il faut $<$ ou $>$."], [hyp2("\\bar x", m, s0), "Dans les hypothèses, on écrit $\\mu$, la moyenne de la population, pas $\\bar x$."]], `${H0E("\\mu", m)}\\quad ${H1T("\\mu", m, s0)}`, "\\text{Hypothèses}"),
+      pas("pourquoi peut-on faire ce test ?", petit ? ["la variable suit une loi normale", "Oui : dans ce cas, on peut faire le test avec un petit échantillon."] : [`$n=${n}$ est supérieur ou égal à 30`, "Oui : dans ce cas, la variable peut suivre une autre loi."], "Il faut une variable qui suit une loi normale, ou $n\\geq30$.", [petit ? ["l'échantillon est assez grand", `Non : $${n}<30$. On peut faire le test parce que la variable suit une loi normale.`] : ["on suppose une loi normale", "L'énoncé ne le dit pas. On peut faire le test parce que l'échantillon est assez grand."], [`$${n}\\times${m}\\geq10$`, "C'est la condition pour tester une proportion, pas une moyenne."]], petit ? "\\text{Loi normale}" : `n=${n}\\geq30`, "\\text{Condition}"),
+      pas("que vaut la statistique de test ?", [F(`${s}/\\sqrt{${n}}`, w), "Oui : c'est l'écart, compté en erreurs-types."], "Calculez la moyenne observée moins la référence, puis divisez par $\\frac s{\\sqrt n}$.", [[F(s, (x - m) / s), "Vous avez divisé par $s$. Il faut diviser par $\\frac s{\\sqrt n}$."], [F(`${s}/${n}`, (x - m) * n / s), "Il faut diviser $s$ par $\\sqrt n$, pas par $n$."]], `\\tobs${eg2(w)}`, "\\text{Statistique}"),
+      pas("quelle est la valeur critique ?", [val(c, nomT(s0, nu)), s0 === "b" ? `Oui : c'est la ligne $n-1=${nu}$, et il y a 2,5 % de chaque côté.` : `Oui : c'est la ligne $n-1=${nu}$, et les 5 % sont d'un seul côté.`], s0 === "b" ? "Le test est bilatéral : il faut 2,5 % de chaque côté." : "Le test est unilatéral : les 5 % sont tous du même côté.", [[val(o, nomT(os, nu)), s0 === "b" ? "C'est la colonne pour un test unilatéral. Ici, le test est bilatéral." : "C'est la colonne pour un test bilatéral. Ici, le test est unilatéral."], petit ? [val(critT2(n, s0), nomT(s0, n)), `Ce n'est pas la bonne ligne. Il faut la ligne $\\nu=n-1=${nu}$, pas la ligne $n$.`] : [`$${s0 === "g" ? "-" : ""}${q3(zc)}$, avec la loi normale`, "On ne connaît pas $\\sigma$, on le remplace par $s$ : il faut la loi de Student."]], `\\text{Rejet si }${avecQ3(regleTeX("\\tobs", c, s0), c)}`, "\\text{Règle}")],
+    final: {question: "Quelle est la conclusion ?", options: finalTest(rej, `au seuil de 5 %, les données montrent que ${T.c(m)}`, `au seuil de 5 %, les données ne montrent pas que ${T.c(m)}`, cmpZ(w2, c, s0))}, verif: s0 === "b" ? `L'intervalle de confiance à 95 % est environ $${icT(x - g, x + g, 2)}$. Il ${dans ? "contient" : "ne contient pas"} ${m} : on trouve la même décision.` : `L'écart observé est de ${fr(rond(Math.abs(x - m), 1))} (en ${T.u}).`};
 }
 const critT2 = (n, s) => tq(s === "b" ? .975 : .95, n); // erreur de ligne : ν = n
 guide(tirerTM, "les exercices 5 et 6 de la feuille 6");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {m, n, s, x, w} = tirT(); return qNum({enonce: `Un échantillon de taille $n=${n}$ donne $\\bar x=${p4(x)}$ et $s=${s}$. On teste $H_0:\\mu=${m}$. Que vaut $\\tobs$, au centième ?`, juste: rond(w, 2), calcul: rond((n * x - n * m) / Math.sqrt(n * s * s), 2), d: 2, faux: [[rond((x - m) / s, 2), "Il faut diviser par $\\frac s{\\sqrt n}$, pas par $s$."], [rond(-w, 2), "C'est l'observé moins la référence : le signe compte."], [rond((x - m) * n / s, 2), "On divise $s$ par $\\sqrt n$, pas par $n$."]], corr: `<p>$\\frac{${p4(x)}-${m}}{${s}/\\sqrt{${n}}}${eg2(w)}$.</p>`}); },
-  () => { const n = alea(8, 28), nu = n - 1, bi = Math.random() < .5, c = tq(bi ? .975 : .95, nu); return qNum({enonce: `On veut savoir si une moyenne ${bi ? "a changé" : "a augmenté"}, à partir de ${n} valeurs (loi normale). Quelle est la valeur critique au seuil de 5 % ?${tabL([["$\\nu$", "$t_{0{,}95\\,;\\,\\nu}$", "$t_{0{,}975\\,;\\,\\nu}$"], ...[nu, n].map(v => [v, q3f(tq(.95, v)), q3f(tq(.975, v))])], {tete: true})}`, juste: c, calcul: tDe(bi ? .975 : .95, nu), d: 3, ecrire: v => `$${q3(v)}$`, faux: [[tq(bi ? .95 : .975, nu), bi ? "« A changé » : le test est bilatéral, il reste 2,5 % de chaque côté." : "« A augmenté » : les 5 % sont tous à droite."], [tq(bi ? .975 : .95, n), "La ligne est $\\nu=n-1$, pas $n$."], [tq(bi ? .95 : .975, n), "Ni la ligne, ni la colonne ne conviennent."]], corr: `<p>Test ${bi ? "bilatéral : colonne $0{,}975$" : "à droite : colonne $0{,}95$"}, ligne $${n}-1=${nu}$.</p>`}); },
-  () => { const a = alea(20, 60), l = alea(4, 9), b = a + l, d = Math.random() < .5, m = d ? choisir([a - 2, b + 1, b + 2]) : choisir([a + 1, b - 1]); return qTexte(`L'intervalle de confiance à 95 % d'une durée moyenne est $[${a}\\,;\\,${b}]$ minutes. On teste $H_0:\\mu=${m}$ contre $H_1:\\mu\\neq${m}$ au seuil de 5 %. Que décide-t-on ?`, d ? `on rejette $H_0$, car ${m} est hors de l'intervalle` : `on ne rejette pas $H_0$, car ${m} est dans l'intervalle`, [[d ? `on ne rejette pas $H_0$, car ${m} est hors de l'intervalle` : `on rejette $H_0$, car ${m} est dans l'intervalle`, "C'est l'inverse : l'intervalle contient les valeurs que le test ne rejette pas."], ["on ne peut rien dire sans calculer $\\tobs$", "Pour un test bilatéral au seuil de 5 %, l'intervalle à 95 % suffit."], d ? [`on rejette $H_0$ : la moyenne vaut ${p4((a + b) / 2).replace("{,}", ",")} minutes`, "C'est l'estimation, au centre de l'intervalle. La vraie moyenne reste inconnue."] : [`on accepte $H_0$ : la moyenne vaut ${m} minutes`, "Toutes les valeurs de l'intervalle sont possibles : rien n'est prouvé."]], `<p>${m} est ${d ? "hors de" : "dans"} l'intervalle : on ${d ? "rejette" : "ne rejette pas"} $H_0$.</p>`, () => (m < a || m > b) === d ? [] : ["position fausse"]); },
-  () => { const {T, s0, m, w, w2, c, nu, rej, pv} = tirT(); return qTexte(`${T.q(m)} On trouve $\\tobs${eg2(w)}$. La valeur critique est $${s0 === "g" ? "-" : ""}${nomT(s0, nu)}\\approx${s0 === "g" ? "-" : ""}${q3(c)}$. Que conclure au seuil de 5 % ?`, rej ? `les données montrent que ${T.c(m)}` : `les données ne montrent pas que ${T.c(m)}`, [[rej ? `les données ne montrent pas que ${T.c(m)}` : `les données montrent que ${T.c(m)}`, `$${cmpZ(w2, c, s0)}$.`], [`les données prouvent que la moyenne vaut encore exactement ${m}`, "Un test ne prouve jamais $H_0$."], ["il faut choisir un autre seuil pour pouvoir conclure", "Le seuil se choisit avant de voir les résultats."]], `<p>$${cmpZ(w2, c, s0)}$ : on ${rej ? "rejette" : "ne rejette pas"} $H_0$.</p>`, () => rej === (pv <= .05) && rejette(w2, c, s0) === rej ? [] : ["décision fausse"]); },
-  () => { const {C, m0, h, N, t, mil, x} = tirG(); return qNum({enonce: `${C[1]} est passé${/^La/.test(C[1]) ? "e" : ""} de ${m0} € à ${fr(x)} €, d'après un échantillon. Il y a ${N} ${C[2]} par an, et l'entreprise gagne ${t} % du montant des ventes. Quel est le gain annuel estimé, en euros ?`, juste: mil, calcul: N * t / 100 * x - N * t / 100 * m0, d: 0, faux: [[h * N, `C'est la hausse des ventes : l'entreprise n'en gagne que ${t} %.`], [rond(x * N * t / 100, 2), "Seule la hausse compte, pas toute la dépense."], [h * N * (1 - t / 100), `L'entreprise gagne ${t} % des ventes : on multiplie par ${fr(t / 100)}.`]], corr: `<p>$${p4(h)}\\times${N}\\times${p4(t / 100)}=${p4(mil)}$ €.</p>`}); },
-  () => { const [q, e, u] = choisir([["la durée moyenne d'un trajet de livraison a baissé", "10 secondes", "35 minutes"], ["le montant moyen d'une commande a augmenté", "20 centimes", "85 €"], ["le temps moyen passé sur un dossier a baissé", "15 secondes", "40 minutes"]]), n = 10000 * alea(4, 9); return qTexte(`Sur ${n} observations, un test montre que ${q}. L'écart estimé est de ${e}, pour une moyenne de ${u} environ. Que faut-il en penser ?`, "l'écart est significatif, mais sans doute trop petit pour compter", [["l'écart est significatif, donc il est important pour l'entreprise", "Significatif veut dire « difficile à expliquer par le hasard », pas « important »."], ["l'écart est trop petit, donc le test s'est sûrement trompé", "Un grand échantillon permet de détecter de très petits écarts."], ["l'écart vient du hasard, car il est très petit par rapport à la moyenne", "On compare l'écart à l'erreur-type, pas à la moyenne."]], "<p>Le test répond à la question du hasard. L'importance se juge avec le montant de l'écart.</p>"); },
-  () => { const k = alea(0, 2), n = alea(7, 15), N = 10 * alea(5, 15), D = [[`${n} valeurs, et la variable suit une loi normale`, "oui, car la loi normale suffit, même avec un petit échantillon"], [`${N} valeurs, et la loi de la variable est inconnue`, "oui, car l'échantillon compte au moins 30 valeurs"], [`${n} valeurs, et la répartition est très dissymétrique`, "non, car l'échantillon est petit et la loi n'est pas normale"]], [d, b] = D[k]; return qTexte(`On veut tester une moyenne. On dispose de ${d}. Peut-on utiliser le test de Student ?`, b, [k === 2 ? ["oui, car la loi de Student est faite pour les petits échantillons", "Seulement si la variable suit une loi normale."] : k ? ["non, car il faut toujours une loi normale pour ce test", "Avec au moins 30 valeurs, ce n'est plus nécessaire."] : ["non, car il faut toujours au moins 30 valeurs pour ce test", "Avec une loi normale, un petit échantillon convient."], ["non, car il faut connaître l'écart-type $\\sigma$ de la population", "On le remplace par $s$ : c'est pour cela que l'on utilise la loi de Student."], ["oui, car on peut toujours calculer $\\bar x$ et $s$", "On peut les calculer, mais le test a une condition."]], "<p>Condition : la variable suit une loi normale, ou $n\\geq30$.</p>"); },
-  () => { const nu = choisir([9, 11, 14, 15, 19]), a = tq(.95, nu), b = tq(.975, nu), t = rond((a + b) / 2, 2), bas = Math.random() < .5; return qTexte(`« Le poids moyen a-t-il changé ? » On trouve $\\tobs=${bas ? "-" : ""}${p4(t)}$, avec $${nomT("d", nu)}=${p4(a)}$ et $${nomT("b", nu)}=${p4(b)}$. Un collègue remarque que $\\bar x$ est ${bas ? "au-dessous" : "au-dessus"} de la référence. Il choisit $H_1:\\mu${bas ? "<" : ">"}\\mu_0$ et rejette $H_0$. Que lui répondre ?`, "le test est bilatéral : on ne rejette pas $H_0$ au seuil de 5 %", [["il a raison : le sens du test doit suivre les données observées", "Le sens vient de la question, et se choisit avant de voir les données."], ["il a raison, mais il fallait comparer $\\tobs$ à la loi normale", "$\\sigma$ est inconnu : la loi de Student convient. Le problème est le sens du test."], ["le test est bilatéral, et l'on rejette aussi $H_0$ au seuil de 5 %", `$${p4(t)}<${p4(b)}$ : en bilatéral, on ne rejette pas $H_0$.`]], `<p>« A changé » : test bilatéral, et $${p4(t)}<${p4(b)}$. Choisir le sens après coup double le risque de rejeter $H_0$ à tort.</p>`, () => t >= a && t < b ? [] : ["statistique mal placée"]); },
+  () => { const {m, n, s, x, w} = tirT(); return qNum({enonce: `Sur un échantillon de taille $n=${n}$, on trouve $\\bar x=${p4(x)}$ et $s=${s}$. On teste $H_0:\\mu=${m}$. Que vaut $\\tobs$, au centième près ?`, juste: rond(w, 2), calcul: rond((n * x - n * m) / Math.sqrt(n * s * s), 2), d: 2, faux: [[rond((x - m) / s, 2), "Il faut diviser par $\\frac s{\\sqrt n}$, pas par $s$."], [rond(-w, 2), "Il y a une erreur de signe : il faut calculer la moyenne observée moins la référence."], [rond((x - m) * n / s, 2), "Il faut diviser $s$ par $\\sqrt n$, pas par $n$."]], corr: `<p>$\\frac{${p4(x)}-${m}}{${s}/\\sqrt{${n}}}${eg2(w)}$.</p>`}); },
+  () => { const n = alea(8, 28), nu = n - 1, bi = Math.random() < .5, c = tq(bi ? .975 : .95, nu); return qNum({enonce: `On veut savoir si une moyenne ${bi ? "a changé" : "a augmenté"}. On a ${n} valeurs et la variable suit une loi normale. Quelle est la valeur critique au seuil de 5 % ?${tabL([["$\\nu$", "$t_{0{,}95\\,;\\,\\nu}$", "$t_{0{,}975\\,;\\,\\nu}$"], ...[nu, n].map(v => [v, q3f(tq(.95, v)), q3f(tq(.975, v))])], {tete: true})}`, juste: c, calcul: tDe(bi ? .975 : .95, nu), d: 3, ecrire: v => `$${q3(v)}$`, faux: [[tq(bi ? .95 : .975, nu), bi ? "On demande si la moyenne a changé : le test est bilatéral, avec 2,5 % de chaque côté." : "On demande si la moyenne a augmenté : le test est à droite, et les 5 % sont tous à droite."], [tq(bi ? .975 : .95, n), "Ce n'est pas la bonne ligne. Il faut la ligne $\\nu=n-1$, pas la ligne $n$."], [tq(bi ? .95 : .975, n), "Ce n'est pas la bonne ligne, et ce n'est pas la bonne colonne."]], corr: `<p>Le test est ${bi ? "bilatéral : on prend la colonne $0{,}975$" : "à droite : on prend la colonne $0{,}95$"} et la ligne $${n}-1=${nu}$.</p>`}); },
+  () => { const a = alea(20, 60), l = alea(4, 9), b = a + l, d = Math.random() < .5, m = d ? choisir([a - 2, b + 1, b + 2]) : choisir([a + 1, b - 1]); return qTexte(`L'intervalle de confiance à 95 % d'une durée moyenne est $[${a}\\,;\\,${b}]$ minutes. On teste $H_0:\\mu=${m}$ contre $H_1:\\mu\\neq${m}$ au seuil de 5 %. Quelle est la décision ?`, d ? `on rejette $H_0$, car ${m} est en dehors de l'intervalle` : `on ne rejette pas $H_0$, car ${m} est dans l'intervalle`, [[d ? `on ne rejette pas $H_0$, car ${m} est en dehors de l'intervalle` : `on rejette $H_0$, car ${m} est dans l'intervalle`, "C'est le contraire : le test ne rejette pas les valeurs qui sont dans l'intervalle."], ["on ne peut pas répondre sans calculer $\\tobs$", "Pour un test bilatéral au seuil de 5 %, l'intervalle à 95 % suffit."], d ? [`on rejette $H_0$ : la moyenne vaut ${p4((a + b) / 2).replace("{,}", ",")} minutes`, "C'est l'estimation, au centre de l'intervalle. On ne connaît pas la vraie moyenne."] : [`on accepte $H_0$ : la moyenne vaut ${m} minutes`, "Toutes les valeurs de l'intervalle sont plausibles. On n'a donc rien prouvé."]], `<p>${m} est ${d ? "hors de" : "dans"} l'intervalle : on ${d ? "rejette" : "ne rejette pas"} $H_0$.</p>`, () => (m < a || m > b) === d ? [] : ["position fausse"]); },
+  () => { const {T, s0, m, w, w2, c, nu, rej, pv} = tirT(); return qTexte(`${T.q(m)} On trouve $\\tobs${eg2(w)}$. La valeur critique est $${s0 === "g" ? "-" : ""}${nomT(s0, nu)}\\approx${s0 === "g" ? "-" : ""}${q3(c)}$. Quelle est la conclusion au seuil de 5 % ?`, rej ? `les données montrent que ${T.c(m)}` : `les données ne montrent pas que ${T.c(m)}`, [[rej ? `les données ne montrent pas que ${T.c(m)}` : `les données montrent que ${T.c(m)}`, `Comparez encore les deux nombres : $${cmpZ(w2, c, s0)}$.`], [`les données prouvent que la moyenne est exactement ${m}`, "Un test ne prouve jamais que $H_0$ est vraie."], ["il faut choisir un autre seuil pour pouvoir conclure", "Non. Il faut choisir le seuil avant de voir les résultats et ne plus le changer."]], `<p>$${cmpZ(w2, c, s0)}$ : on ${rej ? "rejette" : "ne rejette pas"} $H_0$.</p>`, () => rej === (pv <= .05) && rejette(w2, c, s0) === rej ? [] : ["décision fausse"]); },
+  () => { const {C, m0, h, N, t, mil, x} = tirG(); return qNum({enonce: `${C[1]} est passé${/^La/.test(C[1]) ? "e" : ""} de ${m0} € à ${fr(x)} €, selon un échantillon. Il y a ${N} ${C[2]} par an. L'entreprise gagne ${t} % du montant des ventes. Grâce à la hausse, combien d'euros gagne-t-elle en plus en un an ?`, juste: mil, calcul: N * t / 100 * x - N * t / 100 * m0, d: 0, faux: [[h * N, `C'est la hausse des ventes. L'entreprise gagne seulement ${t} % de ce montant.`], [rond(x * N * t / 100, 2), "Vous avez utilisé toute la nouvelle moyenne. Il faut utiliser seulement la hausse."], [h * N * (1 - t / 100), `L'entreprise gagne ${t} % des ventes : il faut multiplier par ${fr(t / 100)}.`]], corr: `<p>$${p4(h)}\\times${N}\\times${p4(t / 100)}=${p4(mil)}$ €.</p>`}); },
+  () => { const [q, e, u] = choisir([["la durée moyenne d'une livraison a baissé", "10 secondes", "35 minutes"], ["le montant moyen d'une commande a augmenté", "20 centimes", "85 €"], ["le temps moyen passé sur un dossier a baissé", "15 secondes", "40 minutes"]]), n = 10000 * alea(4, 9); return qTexte(`Sur ${n} observations, un test montre que ${q}. L'écart estimé est de ${e} et la moyenne est d'environ ${u}. Que peut-on dire ?`, "l'écart est significatif, mais sans doute trop petit pour être important", [["l'écart est significatif, donc il est important pour l'entreprise", "« Significatif » veut dire que le hasard explique mal l'écart. Cela ne veut pas dire « important »."], ["l'écart est trop petit, donc le test s'est sûrement trompé", "Non. Avec un très grand échantillon, même un écart très petit peut être significatif."], ["l'écart est dû au hasard, car il est très petit par rapport à la moyenne", "Il faut comparer l'écart à l'erreur-type, pas à la moyenne."]], "<p>Le test dit si le hasard explique mal l'écart. Pour savoir si l'écart est important, il faut regarder sa valeur.</p>"); },
+  () => { const k = alea(0, 2), n = alea(7, 15), N = 10 * alea(5, 15), D = [[`${n} valeurs, et la variable suit une loi normale`, "oui, car avec une loi normale, un petit échantillon suffit"], [`${N} valeurs, et on ne connaît pas la loi de la variable`, "oui, car l'échantillon a au moins 30 valeurs"], [`${n} valeurs, et la variable ne suit pas une loi normale`, "non, car l'échantillon est petit et la loi n'est pas normale"]], [d, b] = D[k]; return qTexte(`On veut tester une moyenne. On a ${d}. Peut-on utiliser le test de Student ?`, b, [k === 2 ? ["oui, car la loi de Student est faite pour les petits échantillons", "Avec un petit échantillon, on peut faire le test seulement si la variable suit une loi normale."] : k ? ["non, car il faut toujours une loi normale pour ce test", "Non. Avec au moins 30 valeurs, la variable peut suivre une autre loi."] : ["non, car il faut toujours au moins 30 valeurs pour ce test", "Non. Si la variable suit une loi normale, on peut faire le test avec un petit échantillon."], ["non, car il faut connaître l'écart-type $\\sigma$ de la population", "Non. On remplace $\\sigma$ par $s$. C'est pour cela qu'on utilise la loi de Student."], ["oui, car on peut toujours calculer $\\bar x$ et $s$", "On peut les calculer, mais cela ne suffit pas : il faut aussi vérifier la condition du test."]], "<p>On peut faire ce test si la variable suit une loi normale, ou si $n\\geq30$.</p>"); },
+  () => { const nu = choisir([9, 11, 14, 15, 19]), a = tq(.95, nu), b = tq(.975, nu), t = rond((a + b) / 2, 2), bas = Math.random() < .5; return qTexte(`La question est : « Le poids moyen des colis a-t-il changé ? » On trouve $\\tobs=${bas ? "-" : ""}${p4(t)}$, avec $${nomT("d", nu)}=${p4(a)}$ et $${nomT("b", nu)}=${p4(b)}$. Un étudiant voit que $\\bar x$ est ${bas ? "au-dessous" : "au-dessus"} de la référence. Il choisit $H_1:\\mu${bas ? "<" : ">"}\\mu_0$ et rejette $H_0$. A-t-il raison ?`, "non : le test est bilatéral, et on ne rejette pas $H_0$ au seuil de 5 %", [["oui : on choisit le sens du test avec les données observées", "Non. On choisit le sens du test avec la question, avant de voir les données."], ["oui, mais il fallait utiliser la loi normale", "On ne connaît pas $\\sigma$, donc la loi de Student est le bon choix. Le problème est le sens du test."], ["non : le test est bilatéral, mais on rejette aussi $H_0$ au seuil de 5 %", `Non : $${p4(t)}<${p4(b)}$. Avec le test bilatéral, on ne rejette pas $H_0$.`]], `<p>On demande si le poids moyen a changé : le test est bilatéral, et $${p4(t)}<${p4(b)}$. Si on choisit le sens après avoir vu les données, le risque de rejeter $H_0$ par erreur est deux fois plus grand.</p>`, () => t >= a && t < b ? [] : ["statistique mal placée"]); },
 ]);
 
 demarrerD({N: 1500, nombres: () => { const L = [24, 26, 26, 27, 27, 28, 28, 28, 29]; return [...Object.keys(GT).flatMap(n => [["t 0,95 ; " + (n - 1), tDe(.95, n - 1), GT[n][0]], ["t 0,975 ; " + (n - 1), tDe(.975, n - 1), GT[n][1]]]),

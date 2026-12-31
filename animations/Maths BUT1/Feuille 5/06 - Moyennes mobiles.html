@@ -429,19 +429,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 6 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Moyennes mobiles</h1>
-  <p class="chapeau">Comment voir la tendance derrière les saisons&nbsp;? On remplace chaque valeur par une moyenne de ses voisines. Si chaque saison y figure une fois, l'effet des saisons disparaît.</p>
+  <p class="chapeau">Les ventes montent et descendent à chaque saison. Comment voir la tendance&nbsp;? On remplace chaque valeur par une moyenne&nbsp;: la moyenne de cette valeur et de ses voisines. Si chaque saison compte une fois dans cette moyenne, l'effet des saisons disparaît.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Trois services par jour</h2>
-<p>Un restaurant compte ses clients&nbsp;: 20 le matin, 50 le midi, 35 le soir. Puis 23, 53 et 38 le lendemain.</p>
+<p>Un restaurant compte ses clients. Le premier jour, il a 20 clients le matin, 50 le midi et 35 le soir. Le lendemain, il a 23 clients le matin, 53 le midi et 38 le soir.</p>
 <div class="qcm">
-  <p class="question">Comment voir si la fréquentation augmente&nbsp;?</p>
+  <p class="question">Comment savoir si le nombre de clients augmente&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Le creux du matin et le pic de midi sont alors toujours présents."><span>en comparant des moyennes qui contiennent un matin, un midi et un soir</span></button>
-    <button type="button" data-v="non" data-r="On verrait surtout l'effet de l'heure."><span>en comparant chaque service au précédent</span></button>
-    <button type="button" data-v="non" data-r="C'est possible, mais on perd les deux tiers des données."><span>en gardant seulement les midis</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Dans chaque moyenne, il y a un moment calme (le matin) et un moment chargé (le midi). On peut donc comparer ces moyennes."><span>en comparant des moyennes qui contiennent un matin, un midi et un soir</span></button>
+    <button type="button" data-v="non" data-r="Il y a toujours plus de clients le midi que le matin. On verrait surtout l'effet de l'heure."><span>en comparant chaque service avec le service juste avant</span></button>
+    <button type="button" data-v="non" data-r="C'est possible, mais on n'utilise pas les données du matin et du soir."><span>en gardant seulement les midis</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -450,7 +450,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee" data-exercices="10 (question 1)">
 <div class="num">2 · L'idée</div>
 <h2>Une fenêtre qui glisse</h2>
-<p>Voici les ventes du loueur de vélos. Faites glisser la fenêtre&nbsp;: la moyenne des valeurs entourées donne un point jaune.</p>
+<p>Voici les ventes de l'entreprise de location de vélos, trimestre par trimestre. La bande jaune s'appelle la fenêtre. On calcule la moyenne des valeurs qui sont dans la fenêtre, et on obtient un point jaune&nbsp;: c'est la moyenne mobile. Déplacez la fenêtre avec le curseur.</p>
 <div class="scene">
 <div class="puces" id="p-o"><button type="button">ordre 4, centrée</button><button type="button">ordre 3</button></div>
 <svg class="graphe" id="g-mm" role="img" aria-label="Ventes, fenêtre et moyennes mobiles"></svg>
@@ -458,18 +458,18 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="curseur"><label for="r-t">Date <span class="m">t</span></label><input id="r-t" type="range" min="2" max="11" step="1" value="3"><b id="v-r-t"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Pourquoi l'ordre 3 laisse-t-il des vagues&nbsp;?</p>
+  <p class="question">Avec l'ordre 3, la courbe jaune a encore des vagues. Pourquoi&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Il faut un cycle complet&nbsp;: 4 trimestres."><span>il manque toujours une des quatre saisons dans la moyenne</span></button>
-    <button type="button" data-v="non" data-r="Pour un cycle de 3 périodes, l'ordre 3 est parfait."><span>3 valeurs, ce n'est pas assez précis</span></button>
-    <button type="button" data-v="non" data-r="L'ordre 4 donne une courbe presque droite."><span>les ventes de vélos sont imprévisibles</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Pour enlever l'effet des saisons, il faut une année complète&nbsp;: 4 trimestres."><span>il manque toujours une des quatre saisons dans la moyenne</span></button>
+    <button type="button" data-v="non" data-r="Le problème n'est pas la précision. Par exemple, pour les 3 services du restaurant, l'ordre 3 marche très bien."><span>3 valeurs, ce n'est pas assez précis</span></button>
+    <button type="button" data-v="non" data-r="Avec l'ordre 4, la courbe jaune est presque une droite. On peut donc voir la tendance."><span>on ne peut pas prévoir les ventes de cette entreprise</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p>Ordre 3, pour un cycle de 3 périodes&nbsp;:</p>
+<p>Moyenne mobile d'ordre 3, quand les saisons reviennent toutes les 3 valeurs (matin, midi, soir)&nbsp;:</p>
 <div class="md">M_t=\frac{y_{t-1}+y_t+y_{t+1}}3</div>
-<p>Centrée d'ordre 4, pour des trimestres&nbsp;:</p>
+<p>Moyenne mobile centrée d'ordre 4, pour des trimestres&nbsp;:</p>
 <div class="md">\frac{0{,}5\,y_{t-2}+y_{t-1}+y_t+y_{t+1}+0{,}5\,y_{t+2}}4</div>
 </div>
 </section>
@@ -479,27 +479,27 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>Calculer une moyenne mobile</h2>
 <div class="encadre">
 <ol>
-<li>Compter les saisons d'un cycle&nbsp;: c'est l'ordre.</li>
-<li>Placer la fenêtre autour de la date <span class="m">t\text{,}</span> avec autant de valeurs avant et après.</li>
-<li>Ordre 4&nbsp;: prendre 5 valeurs, avec un poids de 0,5 pour les deux extrêmes.</li>
-<li>Additionner, puis diviser par l'ordre&nbsp;: par 4 pour l'ordre 4, même si 5 valeurs entrent dans le calcul.</li>
-<li>Les premières et dernières dates n'ont pas de moyenne mobile.</li>
+<li>Choisir l'ordre&nbsp;: c'est le nombre de saisons d'un cycle. Un cycle est complet quand les saisons recommencent (3 services par jour, 4 trimestres par an).</li>
+<li>Placer la fenêtre autour de la date <span class="m">t\text{.}</span> Il faut le même nombre de valeurs avant et après <span class="m">t\text{.}</span></li>
+<li>Pour l'ordre 4, prendre 5 valeurs. La première et la dernière ont un poids de 0,5&nbsp;: on les multiplie par 0,5.</li>
+<li>Additionner, puis diviser par l'ordre. Pour l'ordre 4, on divise par 4, même si on a utilisé 5 valeurs.</li>
+<li>On ne peut pas calculer de moyenne mobile pour les premières et les dernières dates, car il manque des valeurs avant ou après.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Le restaurant (guidé)</h3>
 <div class="table-defile"><table class="loi"><thead><tr><th><span class="m">t</span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><th>Clients</th><td>20</td><td>50</td><td>35</td><td>23</td><td>53</td><td>38</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
-<p>Le cycle compte 3 services&nbsp;: on choisit l'ordre 3.</p>
+<p>Il y a 3 services par jour&nbsp;: on choisit l'ordre 3.</p>
 <div class="md">M_2=\frac{20+50+35}3=35</div>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Que vaut <span class="m">M_3</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: la fenêtre avance d'une case."><span><span class="m">\frac{50+35+23}3=36</span></span></button>
-    <button type="button" data-v="non" data-r="C'est $M_4$&nbsp;: la fenêtre doit être centrée sur $t=3\text{.}$"><span><span class="m">\frac{35+23+53}3=37</span></span></button>
-    <button type="button" data-v="non" data-r="Il faut 3 valeurs."><span><span class="m">\frac{20+50+35+23}4=32</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on déplace la fenêtre d'une case vers la droite."><span><span class="m">\frac{50+35+23}3=36</span></span></button>
+    <button type="button" data-v="non" data-r="C'est $M_4\text{.}$ Pour $M_3\text{,}$ la fenêtre doit être centrée sur $t=3\text{.}$"><span><span class="m">\frac{35+23+53}3=37</span></span></button>
+    <button type="button" data-v="non" data-r="Pour l'ordre 3, il faut prendre 3 valeurs, pas 4."><span><span class="m">\frac{20+50+35+23}4=32</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -509,11 +509,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que voit-on&nbsp;?</p>
+  <p class="question">Que montrent ces moyennes mobiles&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les pics de midi la cachaient."><span>une hausse régulière d'un client par service</span></button>
-    <button type="button" data-v="non" data-r="Les moyennes passent de 35 à 38."><span>une fréquentation stable</span></button>
-    <button type="button" data-v="non" data-r="Justement, il a disparu."><span>un pic à midi</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Avant, on ne voyait pas bien cette hausse, à cause des différences entre le matin, le midi et le soir."><span>une hausse régulière, d'un client de plus à chaque service</span></button>
+    <button type="button" data-v="non" data-r="Les moyennes passent de 35 à 38."><span>le nombre de clients ne change pas</span></button>
+    <button type="button" data-v="non" data-r="Avec les moyennes mobiles, on ne voit plus la différence entre le midi et les autres services."><span>il y a plus de clients le midi</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -521,28 +521,29 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Des trimestres (à vous)</h3>
+<p>Voici les ventes d'une entreprise pendant cinq trimestres.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th><span class="m">t</span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><th>Ventes</th><td>30</td><td>50</td><td>70</td><td>42</td><td>38</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quels poids utiliser pour <span class="m">M_3</span>&nbsp;?</p>
+  <p class="question">Quels poids faut-il utiliser pour calculer <span class="m">M_3</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les dates 1 et 5 sont la même saison&nbsp;: à elles deux, elles comptent une fois."><span>0,5&nbsp;; 1&nbsp;; 1&nbsp;; 1&nbsp;; 0,5</span></button>
-    <button type="button" data-v="non" data-r="La saison des dates 1 et 5 compterait deux fois."><span>1&nbsp;; 1&nbsp;; 1&nbsp;; 1&nbsp;; 1</span></button>
-    <button type="button" data-v="non" data-r="Il manquerait une saison."><span>0&nbsp;; 1&nbsp;; 1&nbsp;; 1&nbsp;; 0</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Les dates 1 et 5 sont la même saison. Avec le poids 0,5, cette saison compte une seule fois."><span>0,5&nbsp;; 1&nbsp;; 1&nbsp;; 1&nbsp;; 0,5</span></button>
+    <button type="button" data-v="non" data-r="Les dates 1 et 5 sont la même saison. Avec ces poids, cette saison compte deux fois."><span>1&nbsp;; 1&nbsp;; 1&nbsp;; 1&nbsp;; 1</span></button>
+    <button type="button" data-v="non" data-r="Avec ces poids, il manque une saison."><span>0&nbsp;; 1&nbsp;; 1&nbsp;; 1&nbsp;; 0</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="196" data-ok="Exact&nbsp;: $15+50+70+42+19\text{.}$" data-non="Multipliez les deux extrêmes par 0,5." data-aide="$0{,}5\times30+50+70+42+0{,}5\times38\text{.}$">
+<div class="saisie" data-reponse="196" data-ok="Exact&nbsp;: $15+50+70+42+19\text{.}$" data-non="Multipliez la première et la dernière valeur par 0,5, puis additionnez tout." data-aide="$0{,}5\times30+50+70+42+0{,}5\times38\text{.}$">
   <p class="question">Que vaut la somme avec ces poids&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="49" data-ok="Exact." data-non="Le total des poids est 4." data-aide="$\frac{196}4\text{.}$">
+<div class="saisie" data-reponse="49" data-ok="Exact." data-non="Pour l'ordre 4, il faut diviser la somme par 4." data-aide="$\frac{196}4\text{.}$">
   <p class="question">Que vaut <span class="m">M_3</span>&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -558,24 +559,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Ventes trimestrielles 40, 60, 80, 20, 44&nbsp;; calcul de <span class="m">M_3</span></div>
-  <button type="button" class="ligne" data-r="Juste.">Les extrêmes 40 et 44 comptent pour moitié</button>
+  <div class="titre">Copie A · Les ventes de cinq trimestres sont 40, 60, 80, 20 et 44. On calcule <span class="m">M_3\text{.}</span></div>
+  <button type="button" class="ligne" data-r="Juste.">On multiplie la première valeur (40) et la dernière (44) par 0,5</button>
   <button type="button" class="ligne" data-r="Juste.">La somme vaut <span class="m">20+60+80+20+22=202</span></button>
-  <button type="button" class="ligne" data-faux="Le total des poids est 4, pas 5&nbsp;: $\frac{202}4=50{,}5\text{.}$"><span class="m">M_3=\frac{202}5=40{,}4</span></button>
+  <button type="button" class="ligne" data-faux="Pour l'ordre 4, on divise par 4, pas par 5&nbsp;: $\frac{202}4=50{,}5\text{.}$"><span class="m">M_3=\frac{202}5=40{,}4</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · 8 trimestres, moyennes mobiles centrées d'ordre 4</div>
+  <div class="titre">Copie B · Avec 8 trimestres, on calcule les moyennes mobiles centrées d'ordre 4</div>
   <button type="button" class="ligne" data-r="Juste&nbsp;: il faut deux valeurs avant.">La première est <span class="m">M_3</span></button>
-  <button type="button" class="ligne" data-faux="On en obtient 4, de $M_3$ à $M_6\text{.}$ Il manque deux dates à chaque bout.">On obtient 8 moyennes mobiles</button>
+  <button type="button" class="ligne" data-faux="On obtient seulement 4 moyennes mobiles, de $M_3$ à $M_6\text{.}$ On ne peut pas les calculer pour les deux premières dates ni pour les deux dernières.">On obtient 8 moyennes mobiles</button>
   <button type="button" class="ligne" data-r="Juste.">La dernière est <span class="m">M_6</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Ventes du lundi au samedi, 6 jours par semaine</div>
-  <button type="button" class="ligne" data-r="Juste.">Le cycle compte 6 valeurs</button>
-  <button type="button" class="ligne" data-faux="Il faut un cycle complet&nbsp;: l'ordre 6.">Une moyenne mobile d'ordre 4 convient</button>
-  <button type="button" class="ligne" data-r="Juste.">Certains jours sont plus forts que d'autres</button>
+  <div class="titre">Copie C · Un magasin note ses ventes chaque jour, du lundi au samedi (6 jours par semaine)</div>
+  <button type="button" class="ligne" data-r="Juste.">Un cycle est une semaine, donc 6 valeurs</button>
+  <button type="button" class="ligne" data-faux="Il faut une semaine complète, donc l'ordre 6.">On choisit une moyenne mobile d'ordre 4</button>
+  <button type="button" class="ligne" data-r="Juste.">On vend plus certains jours que d'autres</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -584,7 +585,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="7">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Choisissez l'ordre, placez la fenêtre, calculez.</p>
+<p>Choisissez l'ordre, placez la fenêtre, puis calculez la moyenne mobile.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -593,17 +594,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>L'ordre est le nombre de saisons d'un cycle.</li>
-<li>Ordre 3&nbsp;: trois valeurs, divisées par 3.</li>
-<li>Ordre 4 centré&nbsp;: cinq valeurs, poids 0,5 aux extrêmes, divisées par 4.</li>
-<li>Pas de moyenne mobile aux deux bouts de la série.</li>
-<li>Ce qui reste montre la tendance.</li>
+<li>L'ordre est le nombre de saisons d'un cycle (4 pour des trimestres).</li>
+<li>Pour l'ordre 3, on additionne trois valeurs et on divise par 3.</li>
+<li>Pour l'ordre 4 centré, on prend cinq valeurs. On multiplie la première et la dernière par 0,5. On additionne, puis on divise par 4.</li>
+<li>On ne peut pas calculer de moyenne mobile au début ni à la fin de la série.</li>
+<li>Les moyennes mobiles montrent la tendance.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 5</b>Exercice 7, puis exercice 10, questions 1 et 2.</div>
   <div class="carte"><b>Dans le cours</b>Partie VI.2.</div>
-  <div class="carte"><b>Notion suivante</b>Mesurer l'effet de chaque saison, puis le retirer.</div>
+  <div class="carte"><b>Notion suivante</b>Mesurer l'effet de chaque saison, puis enlever cet effet.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques pour la gestion · Thibault Caillet</p>
 </section>
@@ -738,7 +739,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -807,7 +808,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -892,7 +893,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1045,7 +1046,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1090,12 +1091,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1464,9 +1465,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1597,10 +1598,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2037,8 +2038,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2142,7 +2143,7 @@ const mu = b => b < 0 ? `(${nt(b)})` : nt(b);
     const Y = VELO, lo = k ? 2 : 3, hi = k ? 11 : 10, t = Math.max(lo, Math.min(hi, t0)), f = k ? mm3 : mm4, d = k ? 1 : 2, R = serie($("#g-mm"), Y, {ymax: 240, pasY: 60}); R.bande(t - d - .35, t + d + .35, {couleur: "var(--inc)"});
     R.relie(Y.map((y, i) => [i + 1, y]), "var(--op)", 2); Y.forEach((y, i) => R.point(i + 1, y, {couleur: "var(--op)", r: 4.5})); const P = suiteN(lo, t).map(s => [s, f(Y, s)]); R.relie(P, "var(--inc)", 3); P.forEach(p => R.point(...p, {r: p[0] === t ? 7 : 4.5}));
     $("#v-r-t").textContent = t; const c = k ? `\\frac{${Y[t - 2]}+${Y[t - 1]}+${Y[t]}}3` : `\\frac{0{,}5\\times${Y[t - 3]}+${Y[t - 2]}+${Y[t - 1]}+${Y[t]}+0{,}5\\times${Y[t + 1]}}4`;
-    $("#m-mm").innerHTML = avecTypo(`$M_{${t}}=${c}$ $${eg(f(Y, t), 1)}$. ${t === hi ? (k ? "Les moyennes mobiles <strong>gardent des vagues</strong>." : "Les moyennes mobiles montrent une <strong>hausse régulière</strong>.") : ""}`);
+    $("#m-mm").innerHTML = avecTypo(`$M_{${t}}=${c}$ $${eg(f(Y, t), 1)}$. ${t === hi ? (k ? "La courbe des moyennes mobiles <strong>a encore des vagues</strong>." : "Les moyennes mobiles montrent une <strong>hausse régulière</strong>.") : ""}`);
   });
 })();
 
@@ -2155,24 +2156,24 @@ const tabT = (Y, nom) => `<div class="table-defile"><table class="loi"><tbody><t
 function tirerMM() {
   const {p, Y, t, M, calc} = tirMM(), q = p === 3, v = q ? [Y[t - 2], Y[t - 1], Y[t]] : [Y[t - 3], Y[t - 2], Y[t - 1], Y[t], Y[t + 1]], s = M * p, o3 = "ordre 3", o4 = "centrée d'ordre 4", dates = q ? [t - 1, t, t + 1] : [t - 2, t - 1, t, t + 1, t + 2];
   const L = d => d.join(", ").replace(/, (\d+)$/, " et $1"), S = q ? v.join("+") : `0{,}5\\times${v[0]}+${v[1]}+${v[2]}+${v[3]}+0{,}5\\times${v[4]}`;
-  return {consigne: `${q ? "Un atelier travaille en trois équipes par jour (matin, après-midi, nuit). Voici sa production :" : "Voici des ventes trimestrielles, en milliers d'euros :"}${tabT(Y, "$y_t$")}Calculez la moyenne mobile $M_{${t}}$ qui efface les saisons.`, empile: true, depart: `M_{${t}}=\\ ?`, brut: {val: M, calc, rel: true},
-    etapes: [pas("quelle moyenne mobile choisir ?", [q ? o3 : o4, "Oui : un cycle complet."], "Combien de périodes compte un cycle ?", [[q ? o4 : o3, "Une saison serait oubliée ou comptée en trop."], ["ordre 2", "Le cycle est plus long."]], q ? "\\text{Cycle de 3 : ordre 3}" : "\\text{Cycle de 4 : ordre 4 centré}", "\\text{Ordre}"),
-      pas("quelles dates utiliser ?", [L(dates), "Oui : autant avant qu'après."], `La fenêtre est centrée sur $t=${t}$.`, [[L(dates.map(d => d - (q ? 1 : 2)).map(d => Math.max(0, d) || d).filter(d => d > 0).length === dates.length ? dates.map(d => d - (q ? 1 : 2)) : dates.map(d => d + 1)), `Elle doit être centrée sur $t=${t}$.`], [q ? L([t - 1, t]) : L([t - 1, t, t + 1]), "Il manque une saison."]], `t=${dates.join(",\\ ")}`, "\\text{Fenêtre}"),
-      pas("quelle somme faut-il calculer ?", [`$${S}=${p4(s)}$`, "Oui."], q ? "Les trois valeurs comptent autant." : "Les deux extrêmes sont la même saison.", q ? [[`$0{,}5\\times${v[0]}+${v[1]}+0{,}5\\times${v[2]}=${p4(v[0] / 2 + v[1] + v[2] / 2)}$`, "Les poids 0,5 servent pour un ordre pair."], [`$${v[0]}+${v[2]}=${v[0] + v[2]}$`, "Il manque la valeur centrale."]] : [[`$${v.join("+")}=${somme(v)}$`, "La saison des deux extrêmes compterait deux fois."], [`$${v.slice(1, 4).join("+")}=${somme(v.slice(1, 4))}$`, "Il manque une saison."]], q ? `${S}=${p4(s)}` : `\\begin{array}{l}0{,}5\\times${v[0]}+${v[1]}+${v[2]}\\\\{}+${v[3]}+0{,}5\\times${v[4]}=${p4(s)}\\end{array}`, "\\text{Somme}")],
-    final: {question: `Que vaut $M_{${t}}$, au centième près ?`, options: choixP(M, [[s / (q ? 4 : 5), q ? "Il y a trois valeurs." : "Le total des poids est 4."], [Y[t - 1], "C'est la valeur observée."], [s, "Il reste à diviser."], [s / 2, "On divise par le total des poids."]], 2)}, verif: `Valeur observée : ${Y[t - 1]}. La différence vient surtout de la saison.`};
+  return {consigne: `${q ? "Un atelier travaille en trois équipes par jour (matin, après-midi, nuit). Voici le nombre de pièces fabriquées par chaque équipe :" : "Voici les ventes d'une entreprise pour chaque trimestre, en milliers d'euros :"}${tabT(Y, "$y_t$")}Calculez la moyenne mobile $M_{${t}}$. Choisissez l'ordre qui enlève l'effet ${q ? "des équipes" : "des saisons"}.`, empile: true, depart: `M_{${t}}=\\ ?`, brut: {val: M, calc, rel: true},
+    etapes: [pas("quelle moyenne mobile choisir ?", [q ? o3 : o4, "Oui : on a bien un cycle complet."], q ? "Combien y a-t-il d'équipes par jour ?" : "Combien y a-t-il de trimestres par an ?", [[q ? o4 : o3, q ? "Il y a 3 équipes par jour. Il faut prendre un jour complet." : "Il y a 4 trimestres par an. Il faut prendre une année complète."], ["ordre 2", q ? "Il y a plus de 2 équipes par jour." : "Il y a plus de 2 trimestres par an."]], q ? "\\text{Cycle de 3 : ordre 3}" : "\\text{Cycle de 4 : ordre 4 centré}", "\\text{Ordre}"),
+      pas("quelles dates utiliser ?", [L(dates), "Oui : il y a le même nombre de dates avant et après."], `La date $t=${t}$ doit être au milieu de la fenêtre.`, [[L(dates.map(d => d - (q ? 1 : 2)).map(d => Math.max(0, d) || d).filter(d => d > 0).length === dates.length ? dates.map(d => d - (q ? 1 : 2)) : dates.map(d => d + 1)), `La date $t=${t}$ n'est pas au milieu de la fenêtre.`], [q ? L([t - 1, t]) : L([t - 1, t, t + 1]), q ? "Il manque une équipe : il faut trois dates." : "Il manque une saison : il faut cinq dates."]], `t=${dates.join(",\\ ")}`, "\\text{Fenêtre}"),
+      pas("quelle somme faut-il calculer ?", [`$${S}=${p4(s)}$`, "Oui."], q ? "Les trois valeurs ont le même poids." : "La première et la dernière valeur sont la même saison. Il faut les multiplier par 0,5.", q ? [[`$0{,}5\\times${v[0]}+${v[1]}+0{,}5\\times${v[2]}=${p4(v[0] / 2 + v[1] + v[2] / 2)}$`, "On utilise les poids 0,5 pour l'ordre 4, pas pour l'ordre 3."], [`$${v[0]}+${v[2]}=${v[0] + v[2]}$`, "Vous avez oublié la valeur du milieu."]] : [[`$${v.join("+")}=${somme(v)}$`, "La première et la dernière valeur sont la même saison : ici, elle compte deux fois."], [`$${v.slice(1, 4).join("+")}=${somme(v.slice(1, 4))}$`, "Il manque une saison : il faut utiliser les cinq valeurs."]], q ? `${S}=${p4(s)}` : `\\begin{array}{l}0{,}5\\times${v[0]}+${v[1]}+${v[2]}\\\\{}+${v[3]}+0{,}5\\times${v[4]}=${p4(s)}\\end{array}`, "\\text{Somme}")],
+    final: {question: `Que vaut $M_{${t}}$, au centième près ?`, options: choixP(M, [[s / (q ? 4 : 5), q ? "Pour l'ordre 3, il faut diviser par 3." : "Pour l'ordre 4, il faut diviser par 4, même avec cinq valeurs."], [Y[t - 1], "C'est la valeur du tableau, pas la moyenne mobile."], [s, `C'est la somme : il faut encore la diviser par ${p}.`], [s / 2, `Il faut diviser par ${p}, pas par 2.`]], 2)}, verif: `Dans le tableau, la valeur est ${Y[t - 1]}. La différence avec la moyenne mobile vient surtout ${q ? "de l'équipe" : "de la saison"}.`};
 }
 guide(tirerMM, "l'exercice 7 de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { let S; do S = tirMM(); while (S.p !== 4); const v = S.Y.slice(S.t - 3, S.t + 2); return qNum({enonce: `Cinq trimestres consécutifs valent ${v.join(", ")}. Que vaut la moyenne mobile centrée d'ordre 4 du troisième ?`, juste: S.M, calcul: S.calc, d: 2, faux: [[somme(v) / 5, "Les deux extrêmes comptent pour moitié, et on divise par 4."], [somme(v) / 4, "Les deux extrêmes comptent pour moitié."], [4 * S.M / 5, "Le total des poids est 4."]], corr: `<p>$\\frac{0{,}5\\times${v[0]}+${v[1]}+${v[2]}+${v[3]}+0{,}5\\times${v[4]}}4${eg(S.M, 2)}$.</p>`}); },
-  () => { const v = [alea(10, 30), alea(30, 50), alea(20, 40)]; return qNum({enonce: `Trois valeurs consécutives sont ${v.join(", ")}. Que vaut la moyenne mobile d'ordre 3 de la deuxième ?`, juste: moy(v), calcul: v[0] / 3 + v[1] / 3 + v[2] / 3, d: 2, faux: [[(v[0] / 2 + v[1] + v[2] / 2) / 3, "Les poids 0,5 servent pour un ordre pair."], [(v[0] + v[2]) / 2, "Il faut aussi la valeur centrale."], [v[1], "C'est la valeur observée."]], corr: `<p>$\\frac{${v.join("+")}}3${eg(moy(v), 2)}$.</p>`}); },
-  () => { const [n, t] = choisir([[4, "des ventes trimestrielles"], [12, "des ventes mensuelles"], [7, "des ventes quotidiennes, 7 jours sur 7"], [5, "des appels quotidiens, du lundi au vendredi"]]); return qTexte(`Quel ordre choisir pour effacer les saisons dans ${t} ?`, `${n}`, [4, 12, 7, 5, 3].filter(x => x !== n).slice(0, 3).map(x => [`${x}`, x % n ? "Il faut un cycle complet." : `Un seul cycle suffit : ${n} valeurs.`]), `<p>Un cycle complet compte ${n} valeurs.</p>`); },
-  () => { const n = choisir([8, 12, 16, 20]); return qNum({enonce: `On dispose de ${n} trimestres. Combien de moyennes mobiles centrées d'ordre 4 peut-on calculer ?`, juste: n - 4, calcul: n - 2 - 3 + 1, d: 0, faux: [[n, "Il manque des dates à chaque bout."], [n - 2, "Il manque deux dates à <strong>chaque</strong> bout."], [n / 4, "La fenêtre avance d'une date à la fois."]], corr: `<p>De $M_3$ à $M_{${n - 2}}$ : ${n - 4} valeurs.</p>`}); },
-  () => qTexte("Pourquoi les deux valeurs extrêmes ont-elles un poids de 0,5 dans la moyenne centrée d'ordre 4 ?", "elles correspondent à la même saison, qui ne doit compter qu'une fois", [["elles sont moins fiables que les autres", "Elles sont aussi fiables."], ["elles sont plus anciennes", "L'une est plus ancienne, l'autre plus récente."], ["pour que la moyenne soit plus petite", "Ce n'est pas le but."]], "<p>Les dates $t-2$ et $t+2$ sont séparées de quatre trimestres : c'est la même saison.</p>"),
-  () => { const t = alea(4, 9); return qTexte(`Quelles dates entrent dans la moyenne mobile centrée d'ordre 4 de $t=${t}$ ?`, `de ${t - 2} à ${t + 2}`, [[`de ${t - 1} à ${t + 1}`, "C'est l'ordre 3."], [`de ${t} à ${t + 3}`, "La fenêtre doit être centrée."], [`de ${t - 3} à ${t}`, "La fenêtre doit être centrée."]], "<p>Deux dates avant, deux dates après.</p>"); },
-  () => { const a = alea(50, 80), h = alea(2, 5); return qTexte(`Les moyennes mobiles d'une série sont ${[0, 1, 2, 3].map(i => a + i * h).join(", ")}. Que montrent-elles ?`, `une tendance à la hausse, d'environ ${h} par trimestre`, [["un fort effet des saisons", "La moyenne mobile l'a effacé."], ["une série stable", "Elles augmentent."], [`une hausse de ${h} % par trimestre`, `C'est une hausse de ${h} unités.`]], "<p>Les saisons ont disparu, il reste la tendance.</p>"); },
-  () => qTexte("On applique une moyenne mobile d'ordre 3 à des ventes trimestrielles. Que se passe-t-il ?", "il reste des vagues, car une saison manque à chaque fois", [["les saisons disparaissent", "Il faudrait un cycle complet de 4 trimestres."], ["la tendance disparaît", "Elle reste visible."], ["le calcul est impossible", "Il est possible, mais mal adapté."]], "<p>L'ordre doit être égal au nombre de saisons.</p>"),
+  () => { let S; do S = tirMM(); while (S.p !== 4); const v = S.Y.slice(S.t - 3, S.t + 2); return qNum({enonce: `Voici les ventes de cinq trimestres qui se suivent : ${v.join(", ")}. Que vaut la moyenne mobile centrée d'ordre 4 pour le troisième trimestre ?`, juste: S.M, calcul: S.calc, d: 2, faux: [[somme(v) / 5, "Il faut multiplier la première et la dernière valeur par 0,5, puis diviser la somme par 4."], [somme(v) / 4, "Il faut multiplier la première et la dernière valeur par 0,5."], [4 * S.M / 5, "Il faut diviser par 4, même avec cinq valeurs."]], corr: `<p>$\\frac{0{,}5\\times${v[0]}+${v[1]}+${v[2]}+${v[3]}+0{,}5\\times${v[4]}}4${eg(S.M, 2)}$.</p>`}); },
+  () => { const v = [alea(10, 30), alea(30, 50), alea(20, 40)]; return qNum({enonce: `Voici trois valeurs qui se suivent : ${v.join(", ")}. Que vaut la moyenne mobile d'ordre 3 pour la deuxième valeur ?`, juste: moy(v), calcul: v[0] / 3 + v[1] / 3 + v[2] / 3, d: 2, faux: [[(v[0] / 2 + v[1] + v[2] / 2) / 3, "On utilise les poids 0,5 pour l'ordre 4, pas pour l'ordre 3."], [(v[0] + v[2]) / 2, "Vous avez oublié la valeur du milieu."], [v[1], "C'est la deuxième valeur, pas la moyenne mobile."]], corr: `<p>$\\frac{${v.join("+")}}3${eg(moy(v), 2)}$.</p>`}); },
+  () => { const [n, t] = choisir([[4, "des ventes trimestrielles"], [12, "des ventes mensuelles"], [7, "des ventes quotidiennes, 7 jours sur 7"], [5, "des appels quotidiens, du lundi au vendredi"]]); return qTexte(`On étudie ${t}. Quel ordre faut-il choisir pour enlever l'effet des saisons ?`, `${n}`, [4, 12, 7, 5, 3].filter(x => x !== n).slice(0, 3).map(x => [`${x}`, x % n ? `Il faut un cycle complet, donc ${n} valeurs.` : `Un seul cycle suffit, donc ${n} valeurs.`]), `<p>Les saisons recommencent toutes les ${n} valeurs : l'ordre est ${n}.</p>`); },
+  () => { const n = choisir([8, 12, 16, 20]); return qNum({enonce: `On a les ventes de ${n} trimestres. Combien de moyennes mobiles centrées d'ordre 4 peut-on calculer ?`, juste: n - 4, calcul: n - 2 - 3 + 1, d: 0, faux: [[n, "On ne peut pas calculer la moyenne mobile pour les premières et les dernières dates."], [n - 2, "On perd deux dates au début <strong>et</strong> deux dates à la fin."], [n / 4, "On déplace la fenêtre d'un seul trimestre à la fois, pas d'une année."]], corr: `<p>De $M_3$ à $M_{${n - 2}}$ : ${n - 4} valeurs.</p>`}); },
+  () => qTexte("Dans la moyenne mobile centrée d'ordre 4, la première et la dernière valeur ont un poids de 0,5. Pourquoi ?", "elles sont la même saison, et chaque saison doit compter une seule fois", [["elles sont moins fiables que les autres", "Ces deux valeurs sont aussi fiables que les autres."], ["elles sont plus anciennes", "L'une est plus ancienne, l'autre plus récente."], ["pour que la moyenne soit plus petite", "On ne cherche pas une moyenne plus petite. On veut que chaque saison compte une seule fois."]], "<p>Entre les dates $t-2$ et $t+2$, il y a quatre trimestres, donc un an : c'est la même saison.</p>"),
+  () => { const t = alea(4, 9); return qTexte(`On calcule la moyenne mobile centrée d'ordre 4 pour $t=${t}$. Quelles dates faut-il utiliser ?`, `de ${t - 2} à ${t + 2}`, [[`de ${t - 1} à ${t + 1}`, "C'est la fenêtre de l'ordre 3. Pour l'ordre 4, il faut cinq dates."], [`de ${t} à ${t + 3}`, "La fenêtre doit être centrée : il faut autant de dates avant qu'après."], [`de ${t - 3} à ${t}`, "La fenêtre doit être centrée : il faut autant de dates avant qu'après."]], `<p>On prend la date ${t}, les deux dates avant et les deux dates après.</p>`); },
+  () => { const a = alea(50, 80), h = alea(2, 5); return qTexte(`Pour les ventes trimestrielles d'un magasin, on trouve ces moyennes mobiles : ${[0, 1, 2, 3].map(i => a + i * h).join(", ")}. Que montrent-elles ?`, `une tendance à la hausse, d'environ ${h} par trimestre`, [["un fort effet des saisons", "La moyenne mobile a enlevé l'effet des saisons."], ["des ventes qui ne changent pas", "Les moyennes mobiles augmentent à chaque fois."], [`une hausse de ${h} % par trimestre`, `C'est une hausse de ${h} unités.`]], "<p>La moyenne mobile enlève l'effet des saisons. On voit donc la tendance.</p>"); },
+  () => qTexte("On applique une moyenne mobile d'ordre 3 à des ventes trimestrielles. Que se passe-t-il ?", "il reste des vagues, car une saison manque à chaque fois", [["les saisons disparaissent", "Pour enlever l'effet des saisons, il faut une année complète, donc 4 trimestres."], ["la tendance disparaît", "On voit encore la tendance."], ["on ne peut pas faire le calcul", "On peut faire le calcul, mais l'ordre 3 n'est pas le bon pour des trimestres."]], "<p>L'ordre doit être égal au nombre de saisons : 4 pour des trimestres.</p>"),
 ]);
 demarrerS({N: 1200});
 </script>

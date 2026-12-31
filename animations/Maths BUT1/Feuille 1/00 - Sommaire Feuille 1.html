@@ -388,20 +388,20 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">BUT 1 GEA · Mathématiques pour la gestion · Semestre 1</div>
   <h1>Feuille 1&nbsp;: calculs et fonctions</h1>
-  <p class="chapeau">Une page par notion, à travailler seul, dans l'ordre de la feuille de TD. Chaque page explique la notion avec une animation, montre la méthode pas à pas, et propose des exercices corrigés automatiquement.</p>
+  <p class="chapeau">Il y a une page par notion, dans l'ordre de la feuille de TD. Vous pouvez travailler seul. Chaque page explique la notion avec une animation et montre la méthode étape par étape. Vous y trouverez aussi des exercices corrigés automatiquement.</p>
 </div>
 
 <section class="bloc" id="mode">
   <h2>Mode d'emploi</h2>
   <div class="encadre">
     <ol>
-      <li>Suivez l'ordre&nbsp;: chaque notion s'appuie sur les précédentes.</li>
+      <li>Suivez l'ordre&nbsp;: pour comprendre une notion, il faut connaître les précédentes.</li>
       <li>Sur chaque page, faites les animations et les exemples <strong>avant</strong> les exercices.</li>
-      <li>Entraînez-vous jusqu'à <strong>5 réussites d'affilée</strong> dans la partie «&nbsp;À vous&nbsp;».</li>
-      <li>Puis faites les exercices de la feuille, sur papier, avec la rédaction attendue. Chaque partie d'une page indique les exercices qui lui correspondent (pastille «&nbsp;ex.&nbsp;» en haut de l'écran).</li>
-      <li>Terminez chaque page par son <strong>QCM d'entraînement</strong> (8 questions, avec correction détaillée)&nbsp;: les valeurs changent à chaque fois, refaites-le autant que vous voulez.</li>
+      <li>Entraînez-vous jusqu'à avoir <strong>5 bonnes réponses de suite</strong> dans la partie «&nbsp;À vous&nbsp;».</li>
+      <li>Faites ensuite les exercices de la feuille de TD sur papier, en rédigeant vos réponses comme en contrôle. En haut de l'écran, la pastille «&nbsp;ex.&nbsp;» indique quels exercices faire.</li>
+      <li>Terminez chaque page par son <strong>QCM d'entraînement</strong> (8 questions, avec correction détaillée)&nbsp;: les nombres changent à chaque fois. Vous pouvez refaire le QCM autant de fois que vous voulez.</li>
     </ol>
-    <p class="doux" style="font-size:15px">Les liens ci-dessous fonctionnent si toutes les pages sont dans le même dossier (téléchargez le dossier entier du Drive). La progression s'affiche si votre navigateur la conserve&nbsp;; sinon, rien n'est perdu, elle n'est simplement pas visible ici.</p>
+    <p class="doux" style="font-size:15px">Les liens ci-dessous fonctionnent si toutes les pages sont dans le même dossier (téléchargez le dossier entier du Drive). Votre progression s'affiche ici si votre navigateur l'a gardée en mémoire. Si vous ne la voyez pas, ce n'est pas grave&nbsp;: vous pouvez continuer normalement.</p>
   </div>
 </section>
 
@@ -535,7 +535,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -604,7 +604,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -689,7 +689,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });

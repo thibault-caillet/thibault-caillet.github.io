@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 3 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Transformer une variable, additionner deux variables</h1>
-  <p class="chapeau">Le nombre de ventes est aléatoire, donc le résultat de l'entreprise aussi. Inutile de tout recalculer&nbsp;: on passe directement des moments de X à ceux du résultat.</p>
+  <p class="chapeau">On ne connaît pas à l'avance le nombre de ventes. On ne connaît donc pas non plus le bénéfice. Mais si on connaît l'espérance et la variance du nombre de ventes, on peut calculer facilement celles du bénéfice.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Du nombre de ventes au résultat</h2>
-<p>Un vendeur de glaces vend en moyenne 80 glaces par jour, avec un écart-type de 15. Chaque glace rapporte 2&nbsp;€ de marge, et le stand coûte 60&nbsp;€ par jour.</p>
+<h2>Du nombre de ventes au bénéfice</h2>
+<p>Un vendeur vend en moyenne 80 glaces par jour, avec un écart-type de 15 glaces. Il gagne 2&nbsp;€ sur chaque glace. Il paie aussi 60&nbsp;€ par jour pour son stand.</p>
 <div class="qcm">
-  <p class="question">Quel est l'écart-type de son résultat quotidien&nbsp;?</p>
+  <p class="question">Quel est l'écart-type de son bénéfice par jour&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: la marge multiplie les écarts par 2. Le coût fixe décale tout, sans changer les écarts."><span>30&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="Un écart-type n&#x27;est jamais négatif&nbsp;: le coût fixe ne se retire pas des écarts."><span>−30&nbsp;€</span></button>
-    <button type="button" data-v="non" data-r="Quand le nombre de ventes varie de 15, le résultat varie de $2\times15$&nbsp;€."><span>15&nbsp;€</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il gagne 2&nbsp;€ par glace, donc les écarts sont multipliés par 2. Le prix du stand est le même tous les jours&nbsp;: il ne change pas les écarts."><span>30&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="Un écart-type n&#x27;est jamais négatif. Il ne faut pas enlever le prix du stand&nbsp;: il est le même tous les jours."><span>−30&nbsp;€</span></button>
+    <button type="button" data-v="non" data-r="15 est un nombre de glaces. S&#x27;il vend 15 glaces de plus, il gagne $2\times15$&nbsp;€ de plus."><span>15&nbsp;€</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="2">
 <div class="num">2 · L'idée</div>
-<h2>Étirer et décaler</h2>
-<p>En haut, la loi de <span class="m">X\text{.}</span> En bas, celle de <span class="m">Y=aX+b\text{.}</span> Observez séparément l'effet de <span class="m">a</span> et celui de <span class="m">b\text{.}</span></p>
+<h2>Multiplier et ajouter</h2>
+<p>En haut, on voit la loi de <span class="m">X\text{.}</span> En bas, on voit la loi de <span class="m">Y=aX+b\text{.}</span> Changez d'abord <span class="m">a</span> tout seul, puis <span class="m">b</span> tout seul. Regardez ce qui change en bas.</p>
 <div class="scene">
 <div class="curseur"><label for="r-a"><span class="m">a</span></label><input id="r-a" type="range" min="-3" max="3" step="0.5" value="2"><b id="v-r-a"></b></div>
 <div class="curseur"><label for="r-b"><span class="m">b</span></label><input id="r-b" type="range" min="-6" max="6" step="1" value="-3"><b id="v-r-b"></b></div>
@@ -468,25 +468,25 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="methode" data-exercices="2, 3 (question 4) et 8">
 <div class="num">3 · La méthode</div>
-<h2>D'abord la formule, ensuite les nombres</h2>
+<h2>Écrire d'abord la formule, puis calculer</h2>
 <div class="encadre">
 <ol>
 <li>Écrire la nouvelle variable&nbsp;: par exemple <span class="m">R=\text{marge}\times X-\text{charges fixes}\text{.}</span></li>
-<li>Espérance&nbsp;: appliquer la même formule à <span class="m">\E(X)\text{.}</span></li>
-<li>Variance&nbsp;: multiplier par <span class="m">a^2\text{,}</span> <strong>oublier</strong> <span class="m">b\text{.}</span></li>
-<li>Somme&nbsp;: additionner les variances, jamais les écarts-types.</li>
+<li>Pour l'espérance, utiliser la même formule avec <span class="m">\E(X)\text{.}</span></li>
+<li>Pour la variance, multiplier <span class="m">\Var(X)</span> par <span class="m">a^2\text{.}</span> On <strong>n'utilise pas</strong> <span class="m">b\text{.}</span></li>
+<li>Pour une somme de variables indépendantes, additionner les variances, jamais les écarts-types.</li>
 </ol>
 </div>
-<h3>Exemple 1 · Le résultat d'un atelier (guidé)</h3>
+<h3>Exemple 1 · Le bénéfice d'un atelier (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p><span class="m">X</span> est le nombre d'inscrits à un atelier&nbsp;: <span class="m">\E(X)=12</span> et <span class="m">\Var(X)=9\text{.}</span> Chaque inscrit paie 25&nbsp;€, et la salle coûte 180&nbsp;€.</p>
+<p>Une association organise un atelier de cuisine. <span class="m">X</span> est le nombre d'inscrits&nbsp;: <span class="m">\E(X)=12</span> et <span class="m">\Var(X)=9\text{.}</span> Chaque inscrit paie 25&nbsp;€. L'association paie 180&nbsp;€ pour louer la salle.</p>
 <div class="qcm">
-  <p class="question">Quel est le résultat <span class="m">R</span> de l'atelier&nbsp;?</p>
+  <p class="question">On note <span class="m">R</span> le résultat (le bénéfice de l'atelier). Quelle est la formule de <span class="m">R</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span><span class="m">R=25X-180</span></span></button>
-    <button type="button" data-v="non" data-r="La salle ne se paie qu&#x27;une fois, pas pour chaque inscrit."><span><span class="m">R=(25-180)X</span></span></button>
-    <button type="button" data-v="non" data-r="La salle est un coût&nbsp;: on la retire."><span><span class="m">R=25X+180</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: l&#x27;argent des inscrits, moins le prix de la salle."><span><span class="m">R=25X-180</span></span></button>
+    <button type="button" data-v="non" data-r="On paie la salle une seule fois, pas pour chaque inscrit."><span><span class="m">R=(25-180)X</span></span></button>
+    <button type="button" data-v="non" data-r="La salle est une dépense. Il faut soustraire 180."><span><span class="m">R=25X+180</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -498,44 +498,44 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="qcm">
   <p class="question">Que vaut <span class="m">\Var(R)</span>&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: le coût fixe ne joue pas."><span><span class="m">25^2\times9=5625</span></span></button>
-    <button type="button" data-v="non" data-r="On multiplie par $a^2$ et le terme $b$ disparaît."><span><span class="m">25\times9-180=45</span></span></button>
-    <button type="button" data-v="non" data-r="La variance se multiplie par $a^2\text{.}$"><span><span class="m">25\times9=225</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on multiplie par $25^2\text{.}$ Le prix de la salle ne change pas la variance."><span><span class="m">25^2\times9=5625</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut multiplier par $a^2\text{,}$ ici $25^2\text{.}$ Et on n&#x27;utilise pas $b\text{,}$ ici $-180\text{.}$"><span><span class="m">25\times9-180=45</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut multiplier la variance par $a^2\text{,}$ ici $25^2\text{,}$ pas par 25."><span><span class="m">25\times9=225</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">\sigma(R)=\sqrt{5625}=75\text{ €}</div>
-<p>Contrôle&nbsp;: <span class="m">|a|\,\sigma(X)=25\times3=75</span>&nbsp;€. L'atelier rapporte 120&nbsp;€ en moyenne, avec un écart-type de 75&nbsp;€.</p>
+<p>On peut vérifier&nbsp;: <span class="m">|a|\,\sigma(X)=25\times3=75</span>&nbsp;€. L'atelier rapporte 120&nbsp;€ en moyenne, avec un écart-type de 75&nbsp;€.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Deux ateliers indépendants (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>On organise deux ateliers indépendants, de résultats <span class="m">R_1</span> et <span class="m">R_2\text{,}</span> de même loi que <span class="m">R\text{.}</span></p>
-<div class="saisie" data-reponse="240" data-ok="Exact&nbsp;: $120+120=240$&nbsp;€." data-non="Les espérances s&#x27;additionnent." data-aide="$120+120\text{.}$">
-  <p class="question">Espérance du résultat total&nbsp;?</p>
+<p>L'association organise maintenant deux ateliers indépendants, comme celui de l'exemple 1. Leurs bénéfices sont <span class="m">R_1</span> et <span class="m">R_2\text{.}</span> Pour chaque atelier, l'espérance est 120 et la variance est 5&nbsp;625.</p>
+<div class="saisie" data-reponse="240" data-ok="Exact&nbsp;: $120+120=240$&nbsp;€." data-non="Il faut additionner les deux espérances." data-aide="$120+120\text{.}$">
+  <p class="question">Quelle est l'espérance du bénéfice total <span class="m">R_1+R_2</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\E(R_1+R_2)=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>€</span><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="11250" data-ok="Exact&nbsp;: $5625+5625=11250\text{.}$" data-non="Ateliers indépendants&nbsp;: les variances s&#x27;additionnent." data-aide="$5625+5625\text{.}$">
-  <p class="question">Variance du résultat total&nbsp;?</p>
+<div class="saisie" data-reponse="11250" data-ok="Exact&nbsp;: $5625+5625=11250\text{.}$" data-non="Les ateliers sont indépendants. Il faut donc additionner les deux variances." data-aide="$5625+5625\text{.}$">
+  <p class="question">Quelle est la variance du bénéfice total&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><span class="m">\Var(R_1+R_2)=</span><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="md">\sigma(R_1+R_2)=\sqrt{11250}\approx106{,}07\text{ €}</div>
-<p>Le résultat moyen double, mais l'écart-type est seulement multiplié par <span class="m">\sqrt2</span>&nbsp;: 106&nbsp;€ et non 150&nbsp;€. Répartir sur plusieurs opérations réduit le risque relatif.</p>
+<p>Avec deux ateliers, le bénéfice moyen est multiplié par 2. Mais l'écart-type est seulement multiplié par <span class="m">\sqrt2</span>&nbsp;: il passe de 75&nbsp;€ à 106&nbsp;€, pas à 150&nbsp;€. Avec plusieurs ateliers, le risque est donc plus petit par rapport au bénéfice moyen.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Et si la transformation n'est pas de la forme aX + b&nbsp;?</h3>
-<p>On construit la loi de la nouvelle variable, en <strong>regroupant</strong> les valeurs égales. Soit <span class="m">X</span> de loi <span class="m">\P(X=-1)=0{,}3\text{,}</span> <span class="m">\P(X=0)=0{,}2\text{,}</span> <span class="m">\P(X=1)=0{,}5\text{,}</span> et <span class="m">Y=X^2\text{.}</span></p>
+<h3>Comment faire si la formule n'est pas de la forme aX + b&nbsp;?</h3>
+<p>On cherche la loi de la nouvelle variable. Si plusieurs valeurs de <span class="m">X</span> donnent le même résultat, on <strong>additionne</strong> leurs probabilités. Par exemple, on prend <span class="m">Y=X^2</span> avec <span class="m">\P(X=-1)=0{,}3\text{,}</span> <span class="m">\P(X=0)=0{,}2</span> et <span class="m">\P(X=1)=0{,}5\text{.}</span></p>
 <div class="scene etapes">
 <div class="etape">
 <p><span class="m">X=-1</span> et <span class="m">X=1</span> donnent toutes les deux <span class="m">Y=1</span>&nbsp;:</p>
@@ -543,7 +543,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="md">\P(Y=0)=0{,}2</div>
 </div>
 <div class="etape">
-<p>Donc <span class="m">\E(Y)=0{,}8\text{.}</span> On trouve la même chose sans la loi de <span class="m">Y\text{,}</span> avec les probabilités de <span class="m">X</span>&nbsp;:</p>
+<p>Donc <span class="m">\E(Y)=0{,}8\text{.}</span> On peut aussi calculer cette espérance directement avec la loi de <span class="m">X</span>&nbsp;:</p>
 <div class="md">\begin{aligned}\E(X^2)&amp;=1\times0{,}3+0\times0{,}2+1\times0{,}5\\&amp;=0{,}8\end{aligned}</div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
@@ -558,21 +558,21 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="copie">
   <div class="titre">Copie A · <span class="m">\E(X)=4\text{,}</span> <span class="m">\Var(X)=3\text{,}</span> <span class="m">Y=5X+2</span></div>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $5\times4+2\text{.}$"><span class="m">\E(Y)=22</span></button>
-  <button type="button" class="ligne" data-faux="$\Var(Y)=5^2\times3=75$&nbsp;: on multiplie par $a^2$ et $b$ disparaît."><span class="m">\Var(Y)=5\times3+2=17</span></button>
-  <button type="button" class="ligne" data-r="Juste.">Ajouter 2 ne change pas la dispersion</button>
+  <button type="button" class="ligne" data-faux="Il faut multiplier par $5^2\text{,}$ et ne pas ajouter 2&nbsp;: $\Var(Y)=5^2\times3=75\text{.}$"><span class="m">\Var(Y)=5\times3+2=17</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: toutes les valeurs augmentent de 2, donc les écarts restent les mêmes.">Ajouter 2 ne change pas la dispersion</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · <span class="m">X</span> et <span class="m">Y</span> indépendantes, <span class="m">\sigma(X)=3\text{,}</span> <span class="m">\sigma(Y)=4</span></div>
-  <button type="button" class="ligne" data-faux="Ce sont les variances qui s&#x27;additionnent&nbsp;: $9+16=25\text{,}$ donc $\sigma(X+Y)=5\text{.}$"><span class="m">\sigma(X+Y)=3+4=7</span></button>
+  <button type="button" class="ligne" data-faux="Il ne faut pas additionner les écarts-types. On additionne les variances&nbsp;: $9+16=25\text{,}$ donc $\sigma(X+Y)=5\text{.}$"><span class="m">\sigma(X+Y)=3+4=7</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\Var(X)=9</span> et <span class="m">\Var(Y)=16</span></button>
-  <button type="button" class="ligne" data-r="Juste, toujours vrai."><span class="m">\E(X+Y)=\E(X)+\E(Y)</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: cette égalité est toujours vraie."><span class="m">\E(X+Y)=\E(X)+\E(Y)</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie C · <span class="m">X</span> et <span class="m">Y</span> indépendantes, <span class="m">\Var(X)=5\text{,}</span> <span class="m">\Var(Y)=2</span></div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\Var(-Y)=(-1)^2\times2=2</span></button>
-  <button type="button" class="ligne" data-faux="$X-Y=X+(-Y)$&nbsp;: $\Var(X-Y)=5+2=7\text{.}$ Les incertitudes s&#x27;ajoutent toujours."><span class="m">\Var(X-Y)=5-2=3</span></button>
+  <button type="button" class="ligne" data-faux="$X-Y=X+(-Y)$&nbsp;: $\Var(X-Y)=5+2=7\text{.}$ Même avec une différence, on additionne les variances."><span class="m">\Var(X-Y)=5-2=3</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">\E(X-Y)=\E(X)-\E(Y)</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -582,7 +582,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="2, 3 (question 4) et 8">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Un résultat à exprimer, une somme à étudier&nbsp;: appliquez les formules.</p>
+<p>Calculez l'espérance, la variance ou l'écart-type d'une nouvelle variable, avec les formules de cette page.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -592,10 +592,10 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="memo">
 <ol>
 <li><span class="m">\E(aX+b)=a\,\E(X)+b\text{.}</span></li>
-<li><span class="m">\Var(aX+b)=a^2\,\Var(X)</span>&nbsp;: le carré de <span class="m">a\text{,}</span> et <span class="m">b</span> disparaît.</li>
-<li><span class="m">\E(X+Y)=\E(X)+\E(Y)\text{,}</span> toujours.</li>
-<li><span class="m">\Var(X+Y)=\Var(X)+\Var(Y)</span> si <span class="m">X</span> et <span class="m">Y</span> sont indépendantes&nbsp;; de même pour <span class="m">X-Y\text{.}</span></li>
-<li>Autre transformation&nbsp;: construire la loi en regroupant les valeurs égales.</li>
+<li><span class="m">\Var(aX+b)=a^2\,\Var(X)</span>&nbsp;: on met <span class="m">a</span> au carré et on n'utilise pas <span class="m">b\text{.}</span></li>
+<li><span class="m">\E(X+Y)=\E(X)+\E(Y)</span>&nbsp;: c'est toujours vrai.</li>
+<li><span class="m">\Var(X+Y)=\Var(X)+\Var(Y)</span> si <span class="m">X</span> et <span class="m">Y</span> sont indépendantes. Dans ce cas, <span class="m">\Var(X-Y)</span> est aussi égale à <span class="m">\Var(X)+\Var(Y)\text{.}</span></li>
+<li>Pour une autre formule (comme <span class="m">X^2</span>), on cherche la loi de la nouvelle variable. Si plusieurs valeurs donnent le même résultat, on additionne leurs probabilités.</li>
 </ol>
 </div>
 <div class="suite">
@@ -736,7 +736,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -805,7 +805,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -890,7 +890,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1043,7 +1043,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1088,12 +1088,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1462,9 +1462,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1595,10 +1595,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1988,7 +1988,7 @@ const PAGE = "pr3n3";
       const e = m * E + d, s = Math.abs(m) * Math.sqrt(V); add("line", {x1: X(e - s), y1: base + 25, x2: X(e + s), y2: base + 25, stroke: "var(--pg)", "stroke-width": 4}); add("circle", {cx: X(e), cy: base + 25, r: 5, fill: "var(--texte)"});
       add("text", {x: 8, y: base - 82, class: "etiquette", fill: c, style: "font-size:16px"}, nom);
     });
-    $("#m-tr").innerHTML = tex(`\\begin{aligned}\\E(Y)&=${nt(a, true)}\\times1{,}3${b < 0 ? "-" + nt(-b) : b ? "+" + nt(b) : ""}=${p4(a * E + b)}\\\\ \\Var(Y)&=${nt(a, true)}^2\\times0{,}81=${p4(a * a * V)}\\end{aligned}`, true) + avecMaths(`Le point marque l'espérance, le trait corail un écart-type de chaque côté. $b$ déplace tout ; seul $a$ change la longueur du trait${a < 0 ? ", et son signe retourne la loi" : ""}.`);
+    $("#m-tr").innerHTML = tex(`\\begin{aligned}\\E(Y)&=${nt(a, true)}\\times1{,}3${b < 0 ? "-" + nt(-b) : b ? "+" + nt(b) : ""}=${p4(a * E + b)}\\\\ \\Var(Y)&=${nt(a, true)}^2\\times0{,}81=${p4(a * a * V)}\\end{aligned}`, true) + avecMaths(`Le point montre l'espérance. Le trait corail va jusqu'à un écart-type de chaque côté. $b$ déplace tout, sans changer la longueur du trait. $a$ change la longueur du trait.${a < 0 ? " Ici, $a$ est négatif : le graphique est aussi retourné." : ""}`);
   }
   [ra, rb].forEach(r => r.addEventListener("input", dessiner)); redessiner(dessiner);
 })();
@@ -1998,32 +1998,32 @@ const loiDe = (e, v) => [[e - Math.sqrt(v), .5], [e + Math.sqrt(v), .5]]; // loi
 const momDe = L => { const m = L.reduce((s, [x, p]) => s + x * p, 0); return {m, v: L.reduce((s, [x, p]) => s + p * (x - m) ** 2, 0)}; };
 function tirerTr() {
   if (Math.random() < .55) {
-    const [quoi, u] = choisir([["paniers vendus", "panier"], ["nuitées réservées", "nuitée"], ["abonnements signés", "abonnement"], ["repas servis", "repas"]]), a = choisir([4, 5, 8, 10, 12, 20]), e = alea(10, 40), s = alea(2, 6), v = s * s, b = Math.round(a * e * choisir([.4, .6, .8]) / 5) * 5, vr = Math.random() < .5, val = vr ? a * a * v : a * e - b, M = momDe(loiDe(e, v).map(([x, p]) => [a * x - b, p]));
-    return { consigne: `$X$ est le nombre ${/^a/.test(quoi) ? "d'" : "de "}${quoi} par jour : $\\E(X)=${e}$ et $\\Var(X)=${v}$. Chaque ${u} rapporte ${a} € de marge, et les charges fixes sont de ${b} € par jour.<br>Quelle est ${vr ? "la variance" : "l'espérance"} du résultat quotidien $R$ ?`, empile: true, depart: vr ? "\\Var(R)=\\ ?" : "\\E(R)=\\ ?", brut: {val, calc: Math.round((vr ? M.v : M.m) * 1e6) / 1e6},
-      etapes: [pas("quelle est l'expression de $R$ ?", [`$R=${a}X-${b}$`, "Oui."], "Marge totale, moins charges fixes.", [[`$R=(${a}-${b})X$`, "Les charges fixes ne dépendent pas du nombre de ventes."], [`$R=${b}-${a}X$`, "On retire les charges de la marge, pas l'inverse."], [`$R=${a}X+${b}$`, "Les charges se retirent."]], `R=${a}X-${b}`, "\\text{Modéliser}"),
-        vr ? pas("comment la variance se transforme-t-elle ?", [`$${a}^2\\times${v}$`, `Oui : $a^2$, et le terme $-${b}$ disparaît.`], "$\\Var(aX+b)=a^2\\Var(X)$.", [[`$${a}\\times${v}$`, "Il faut le carré de $a$."], [`$${a}^2\\times${v}-${b}$`, "Une constante ajoutée ne change pas la variance."]], `\\Var(R)=${a}^2\\times${v}`, "a^2")
-          : pas("comment l'espérance se transforme-t-elle ?", [`$${a}\\times${e}-${b}$`, "Oui : la même formule, appliquée à $\\E(X)$."], "$\\E(aX+b)=a\\,\\E(X)+b$.", [[`$${a}\\times${e}$`, "Il manque les charges fixes."], [`$${a}^2\\times${e}-${b}$`, "Le carré ne concerne que la variance."]], `\\E(R)=${a}\\times${e}-${b}`, "\\text{Linéarité}")],
-      question: "Quel est le résultat ?", inconnue: vr ? "\\Var(R)" : "\\E(R)", reponse: val, aideFinale: vr ? `$${a * a}\\times${v}$.` : `$${a * e}-${b}$.`, verif: vr ? `Donc $\\sigma(R)=${a}\\times${s}=${a * s}$ €.` : `En moyenne, ${val} € par jour.` };
+    const [quoi, u] = choisir([["paniers vendus par un magasin", "panier"], ["chambres louées par un hôtel", "chambre"], ["abonnements vendus par une salle de sport", "abonnement"], ["repas vendus par un restaurant", "repas"]]), a = choisir([4, 5, 8, 10, 12, 20]), e = alea(10, 40), s = alea(2, 6), v = s * s, b = Math.round(a * e * choisir([.4, .6, .8]) / 5) * 5, vr = Math.random() < .5, val = vr ? a * a * v : a * e - b, M = momDe(loiDe(e, v).map(([x, p]) => [a * x - b, p]));
+    return { consigne: `$X$ est le nombre ${/^a/.test(quoi) ? "d'" : "de "}${quoi} en un jour : $\\E(X)=${e}$ et $\\Var(X)=${v}$. Chaque ${u} rapporte ${a} € de marge. Il y a aussi ${b} € de charges fixes par jour. $R$ est le résultat (le bénéfice) d'un jour.<br>Quelle est ${vr ? "la variance" : "l'espérance"} de $R$ ?`, empile: true, depart: vr ? "\\Var(R)=\\ ?" : "\\E(R)=\\ ?", brut: {val, calc: Math.round((vr ? M.v : M.m) * 1e6) / 1e6},
+      etapes: [pas("quelle est la formule de $R$ ?", [`$R=${a}X-${b}$`, "Oui."], "Calculez la marge totale, puis enlevez les charges fixes.", [[`$R=(${a}-${b})X$`, "On paie les charges fixes une seule fois, pas pour chaque vente."], [`$R=${b}-${a}X$`, "La soustraction est à l'envers. Il faut enlever les charges de la marge."], [`$R=${a}X+${b}$`, "Les charges sont une dépense : il faut les soustraire."]], `R=${a}X-${b}`, "\\text{Modéliser}"),
+        vr ? pas("comment calcule-t-on la variance de $R$ ?", [`$${a}^2\\times${v}$`, `Oui : on multiplie par $${a}^2$ et on n'utilise pas $-${b}$.`], "$\\Var(aX+b)=a^2\\Var(X)$.", [[`$${a}\\times${v}$`, `Il faut mettre ${a} au carré.`], [`$${a}^2\\times${v}-${b}$`, "Les charges fixes ne changent pas la variance : il ne faut pas les soustraire."]], `\\Var(R)=${a}^2\\times${v}`, "a^2")
+          : pas("comment calcule-t-on l'espérance de $R$ ?", [`$${a}\\times${e}-${b}$`, "Oui : c'est la même formule, avec $\\E(X)$ à la place de $X$."], "$\\E(aX+b)=a\\,\\E(X)+b$.", [[`$${a}\\times${e}$`, "On a oublié d'enlever les charges fixes."], [`$${a}^2\\times${e}-${b}$`, "On met au carré seulement pour la variance, pas pour l'espérance."]], `\\E(R)=${a}\\times${e}-${b}`, "\\text{Linéarité}")],
+      question: vr ? "Quelle est la variance de $R$ ?" : "Quelle est l'espérance de $R$, en euros ?", inconnue: vr ? "\\Var(R)" : "\\E(R)", reponse: val, aideFinale: vr ? `$${a * a}\\times${v}$.` : `$${a * e}-${b}$.`, verif: vr ? `Donc $\\sigma(R)=${a}\\times${s}=${a * s}$ €.` : `En moyenne, le bénéfice est de ${val} € par jour.` };
   }
   const sx = alea(2, 9), sy = alea(2, 9), ex = alea(20, 60), ey = alea(10, 50), vx = sx * sx, vy = sy * sy, k = choisir([1, 1, 2, 3]), moins = Math.random() < .4, V = vx + k * k * vy, val = Math.sqrt(V), Y = k === 1 ? "Y" : k + "Y", Z = `X${moins ? "-" : "+"}${Y}`;
   const C = loiDe(ex, vx).flatMap(([x, p]) => loiDe(ey, vy).map(([y, q]) => [x + (moins ? -k : k) * y, p * q]));
   return { consigne: `$X$ et $Y$ sont <strong>indépendantes</strong>, avec $\\sigma(X)=${sx}$ et $\\sigma(Y)=${sy}$. Calculez l'écart-type de $${Z}$.`, empile: true, depart: `\\sigma(${Z})=\\ ?`, brut: {val, calc: Math.sqrt(momDe(C).v)},
-    etapes: [pas("que faut-il calculer d'abord ?", [`les variances : $\\Var(X)=${vx}$ et $\\Var(${Y})=${k * k * vy}$`, "Oui : ce sont elles qui s'additionnent."], `$\\Var(X)=\\sigma(X)^2$${k > 1 ? ` et $\\Var(${Y})=${k}^2\\Var(Y)$` : ""}.`, [[`la somme des écarts-types : $${sx}+${k * sy}$`, "Les écarts-types ne s'additionnent pas."], [k > 1 ? `les variances : $\\Var(X)=${vx}$ et $\\Var(${Y})=${k * vy}$` : `les racines : $\\sqrt{${sx}}$ et $\\sqrt{${sy}}$`, k > 1 ? `Le coefficient ${k} doit être élevé au carré.` : "La variance est le carré de l'écart-type."]], `\\Var(X)=${vx}\\qquad\\Var(${Y})=${k * k * vy}`, "\\text{Variances}"),
-      pas(`que vaut $\\Var(${Z})$ ?`, [`$${vx}+${k * k * vy}=${V}$`, "Oui" + (moins ? " : même pour une différence, les variances s'ajoutent." : ".")], "Variables indépendantes.", [[`$${Math.max(vx, k * k * vy)}-${Math.min(vx, k * k * vy)}=${Math.abs(vx - k * k * vy)}$`, "Les incertitudes s'ajoutent toujours, même pour une différence."], [`$(${sx}+${k * sy})^2=${(sx + k * sy) ** 2}$`, "Cela reviendrait à additionner les écarts-types."]], `\\Var(${Z})=${V}`, "\\text{Indépendance}")],
-    final: {question: "Quel est l'écart-type, arrondi à $10^{-2}$ ?", options: choixP(val, [[sx + k * sy, "Les écarts-types ne s'additionnent pas."], [V, "C'est la variance."], [Math.abs(sx - k * sy), "Les écarts-types ne se retranchent pas."], [V / 2, "On prend la racine carrée."]], 2)}, verif: `$\\sqrt{${V}}${eg(val, 2)}$.` };
+    etapes: [pas("que faut-il calculer d'abord ?", [`les variances : $\\Var(X)=${vx}$ et $\\Var(${Y})=${k * k * vy}$`, "Oui : on additionne les variances, pas les écarts-types."], `$\\Var(X)=\\sigma(X)^2$${k > 1 ? ` et $\\Var(${Y})=${k}^2\\Var(Y)$` : ""}.`, [[`la somme des écarts-types : $${sx}+${k * sy}$`, "Il ne faut pas additionner les écarts-types."], [k > 1 ? `les variances : $\\Var(X)=${vx}$ et $\\Var(${Y})=${k * vy}$` : `les racines : $\\sqrt{${sx}}$ et $\\sqrt{${sy}}$`, k > 1 ? `Il faut mettre ${k} au carré.` : "La variance est le carré de l'écart-type, pas sa racine."]], `\\Var(X)=${vx}\\qquad\\Var(${Y})=${k * k * vy}`, "\\text{Variances}"),
+      pas(`que vaut $\\Var(${Z})$ ?`, [`$${vx}+${k * k * vy}=${V}$`, "Oui" + (moins ? " : même avec une différence, on additionne les variances." : " : on additionne les variances.")], "Les variables sont indépendantes. Quelle opération faut-il faire avec les variances ?", [[`$${Math.max(vx, k * k * vy)}-${Math.min(vx, k * k * vy)}=${Math.abs(vx - k * k * vy)}$`, "Il ne faut pas soustraire les variances. On les additionne toujours, même avec une différence."], [`$(${sx}+${k * sy})^2=${(sx + k * sy) ** 2}$`, "Dans ce calcul, on additionne les écarts-types. Il faut additionner les variances."]], `\\Var(${Z})=${V}`, "\\text{Indépendance}")],
+    final: {question: "Quel est l'écart-type, arrondi à $10^{-2}$ ?", options: choixP(val, [[sx + k * sy, "Il ne faut pas additionner les écarts-types."], [V, "C'est la variance. Il faut encore prendre la racine carrée."], [Math.abs(sx - k * sy), "Il ne faut pas soustraire les écarts-types."], [V / 2, "Il faut prendre la racine carrée, pas la moitié."]], 2)}, verif: `$\\sqrt{${V}}${eg(val, 2)}$.` };
 }
 guide(tirerTr, "les exercices 2, 3 et 8 de la feuille 3");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const a = alea(2, 6), b = alea(1, 9), e = alea(2, 9); return qNum({enonce: `$\\E(X)=${e}$. Que vaut $\\E(${a}X-${b})$ ?`, juste: a * e - b, calcul: momDe(loiDe(e, 4).map(([x, p]) => [a * x - b, p])).m, faux: [[a * e, "Il manque la constante."], [a * a * e - b, "Le carré ne concerne que la variance."], [a * (e - b), "On multiplie seulement $X$ par le coefficient."]], corr: `<p>$${a}\\times${e}-${b}=${a * e - b}$.</p>`}); },
-  () => { const a = alea(2, 6), b = alea(1, 9), v = alea(2, 9); return qNum({enonce: `$\\Var(X)=${v}$. Que vaut $\\Var(${a}X-${b})$ ?`, juste: a * a * v, calcul: rond(momDe(loiDe(3, v).map(([x, p]) => [a * x - b, p])).v, 6), faux: [[a * v, "Il faut le carré du coefficient."], [a * a * v - b, "La constante ne change pas la variance."], [a * v - b, "Le coefficient se met au carré et la constante disparaît."]], corr: `<p>$${a}^2\\times${v}=${a * a * v}$.</p>`}); },
-  () => { const [a, b, c] = choisir([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]]); return qNum({enonce: `$X$ et $Y$ sont indépendantes, $\\sigma(X)=${a}$ et $\\sigma(Y)=${b}$. Que vaut $\\sigma(X+Y)$ ?`, juste: c, calcul: Math.sqrt(a * a + b * b), faux: [[a + b, "Ce sont les variances qui s'additionnent."], [c * c, "C'est la variance."], [b - a, "On additionne les variances."]], corr: `<p>$\\sqrt{${a * a}+${b * b}}=\\sqrt{${c * c}}=${c}$.</p>`}); },
-  () => { const a = alea(5, 12), b = alea(2, 4); return qNum({enonce: `$X$ et $Y$ sont indépendantes, $\\Var(X)=${a}$ et $\\Var(Y)=${b}$. Que vaut $\\Var(X-Y)$ ?`, juste: a + b, calcul: a + (-1) ** 2 * b, faux: [[a - b, "Les variances s'ajoutent, même pour une différence."], [Math.sqrt(a + b), "C'est l'écart-type."], [a * b, "On additionne."]], corr: `<p>$${a}+(-1)^2\\times${b}=${a + b}$.</p>`}); },
-  () => { const s = alea(2, 9), a = alea(2, 5); return qNum({enonce: `$\\sigma(X)=${s}$. Que vaut $\\sigma(-${a}X+7)$ ?`, juste: a * s, calcul: Math.sqrt(a * a * s * s), faux: [[-a * s, "Un écart-type est toujours positif."], [a * s + 7, "La constante ne change pas l'écart-type."], [a * a * s, "C'est la variance qui se multiplie par $a^2$."]], corr: `<p>$|-${a}|\\times${s}=${a * s}$.</p>`}); },
-  () => { const e = alea(20, 50), m = choisir([4, 6, 9]), f = choisir([30, 50, 70]); return qNum({enonce: `Un stand vend en moyenne ${e} crêpes par jour. Chaque crêpe rapporte ${m} € de marge et l'emplacement coûte ${f} € par jour. Résultat moyen par jour, en euros ?`, juste: m * e - f, calcul: m * e - f, faux: [[m * e, "Il faut retirer l'emplacement."], [m * (e - f), "L'emplacement se paie une seule fois."], [m * e + f, "L'emplacement est un coût."]], corr: `<p>$${m}\\times${e}-${f}=${m * e - f}$ €.</p>`, unite: " €"}); },
-  () => { const p = [.2, .3, .1, .4]; const L = melanger(p.slice()); return qNum({enonce: `$\\P(X=-2)=${p4(L[0])}$, $\\P(X=0)=${p4(L[1])}$, $\\P(X=1)=${p4(L[2])}$, $\\P(X=2)=${p4(L[3])}$. On pose $Y=X^2$. Que vaut $\\P(Y=4)$ ?`, juste: L[0] + L[3], calcul: 1 - L[1] - L[2], faux: [[L[3], "$X=-2$ donne aussi $Y=4$."], [L[0] * L[3], "On additionne les probabilités des valeurs regroupées."], [L[3] ** 2, "On transforme les valeurs, pas les probabilités."]], corr: `<p>$${p4(L[0])}+${p4(L[3])}=${p4(L[0] + L[3])}$.</p>`}); },
-  () => qTexte("Quelle égalité est vraie, même si $X$ et $Y$ ne sont pas indépendantes ?", "$\\E(X+Y)=\\E(X)+\\E(Y)$", [["$\\Var(X+Y)=\\Var(X)+\\Var(Y)$", "Il faut l'indépendance (ou une covariance nulle)."], ["$\\sigma(X+Y)=\\sigma(X)+\\sigma(Y)$", "Même pour des variables indépendantes, c'est faux."], ["$\\E(XY)=\\E(X)\\times\\E(Y)$", "C'est vrai si elles sont indépendantes, pas en général."]], "<p>L'espérance d'une somme est toujours la somme des espérances.</p>"),
+  () => { const a = alea(2, 6), b = alea(1, 9), e = alea(2, 9); return qNum({enonce: `$\\E(X)=${e}$. Que vaut $\\E(${a}X-${b})$ ?`, juste: a * e - b, calcul: momDe(loiDe(e, 4).map(([x, p]) => [a * x - b, p])).m, faux: [[a * e, `On a oublié de soustraire ${b}.`], [a * a * e - b, "On met au carré seulement pour la variance, pas pour l'espérance."], [a * (e - b), `Il faut d'abord multiplier par ${a}, puis soustraire ${b}.`]], corr: `<p>$${a}\\times${e}-${b}=${a * e - b}$.</p>`}); },
+  () => { const a = alea(2, 6), b = alea(1, 9), v = alea(2, 9); return qNum({enonce: `$\\Var(X)=${v}$. Que vaut $\\Var(${a}X-${b})$ ?`, juste: a * a * v, calcul: rond(momDe(loiDe(3, v).map(([x, p]) => [a * x - b, p])).v, 6), faux: [[a * v, `Il faut mettre ${a} au carré.`], [a * a * v - b, `Soustraire ${b} ne change pas la variance.`], [a * v - b, `Il faut mettre ${a} au carré, et ne pas soustraire ${b}.`]], corr: `<p>$${a}^2\\times${v}=${a * a * v}$.</p>`}); },
+  () => { const [a, b, c] = choisir([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]]); return qNum({enonce: `$X$ et $Y$ sont indépendantes, $\\sigma(X)=${a}$ et $\\sigma(Y)=${b}$. Que vaut $\\sigma(X+Y)$ ?`, juste: c, calcul: Math.sqrt(a * a + b * b), faux: [[a + b, "Il ne faut pas additionner les écarts-types, mais les variances."], [c * c, "C'est la variance. Il faut encore prendre la racine carrée."], [b - a, "Il ne faut pas soustraire les écarts-types. Il faut additionner les variances."]], corr: `<p>$\\sqrt{${a * a}+${b * b}}=\\sqrt{${c * c}}=${c}$.</p>`}); },
+  () => { const a = alea(5, 12), b = alea(2, 4); return qNum({enonce: `$X$ et $Y$ sont indépendantes, $\\Var(X)=${a}$ et $\\Var(Y)=${b}$. Que vaut $\\Var(X-Y)$ ?`, juste: a + b, calcul: a + (-1) ** 2 * b, faux: [[a - b, "Même avec une différence, il faut additionner les variances."], [Math.sqrt(a + b), "C'est l'écart-type, pas la variance."], [a * b, "Il faut additionner les variances, pas les multiplier."]], corr: `<p>$${a}+(-1)^2\\times${b}=${a + b}$.</p>`}); },
+  () => { const s = alea(2, 9), a = alea(2, 5); return qNum({enonce: `$\\sigma(X)=${s}$. Que vaut $\\sigma(-${a}X+7)$ ?`, juste: a * s, calcul: Math.sqrt(a * a * s * s), faux: [[-a * s, "Un écart-type est toujours positif."], [a * s + 7, "Ajouter 7 ne change pas l'écart-type."], [a * a * s, `On multiplie par $${a}^2$ pour la variance. Pour l'écart-type, on multiplie par ${a}.`]], corr: `<p>$|-${a}|\\times${s}=${a * s}$.</p>`}); },
+  () => { const e = alea(20, 50), m = choisir([4, 6, 9]), f = choisir([30, 50, 70]); return qNum({enonce: `Un stand vend en moyenne ${e} crêpes par jour. Chaque crêpe rapporte ${m} € de marge. L'emplacement coûte ${f} € par jour. Quel est le bénéfice moyen par jour, en euros ?`, juste: m * e - f, calcul: m * e - f, faux: [[m * e, "Il faut encore enlever le prix de l'emplacement."], [m * (e - f), "On paie l'emplacement une seule fois, pas pour chaque crêpe."], [m * e + f, "L'emplacement est une dépense : il faut la soustraire."]], corr: `<p>$${m}\\times${e}-${f}=${m * e - f}$ €.</p>`, unite: " €"}); },
+  () => { const p = [.2, .3, .1, .4]; const L = melanger(p.slice()); return qNum({enonce: `$\\P(X=-2)=${p4(L[0])}$, $\\P(X=0)=${p4(L[1])}$, $\\P(X=1)=${p4(L[2])}$, $\\P(X=2)=${p4(L[3])}$. On pose $Y=X^2$. Que vaut $\\P(Y=4)$ ?`, juste: L[0] + L[3], calcul: 1 - L[1] - L[2], faux: [[L[3], "$X=-2$ donne aussi $Y=4$."], [L[0] * L[3], "Deux valeurs de $X$ donnent $Y=4$. Il faut additionner leurs probabilités, pas les multiplier."], [L[3] ** 2, "On met au carré les valeurs de $X$, pas les probabilités."]], corr: `<p>$${p4(L[0])}+${p4(L[3])}=${p4(L[0] + L[3])}$.</p>`}); },
+  () => qTexte("Quelle égalité est vraie, même si $X$ et $Y$ ne sont pas indépendantes ?", "$\\E(X+Y)=\\E(X)+\\E(Y)$", [["$\\Var(X+Y)=\\Var(X)+\\Var(Y)$", "C'est vrai si $X$ et $Y$ sont indépendantes, mais pas toujours."], ["$\\sigma(X+Y)=\\sigma(X)+\\sigma(Y)$", "C'est faux en général, même si $X$ et $Y$ sont indépendantes."], ["$\\E(XY)=\\E(X)\\times\\E(Y)$", "C'est vrai si $X$ et $Y$ sont indépendantes, mais pas toujours."]], "<p>Pour l'espérance d'une somme, on peut toujours additionner les espérances. On n'a pas besoin de l'indépendance.</p>"),
 ]);
 demarrerP();
 </script>

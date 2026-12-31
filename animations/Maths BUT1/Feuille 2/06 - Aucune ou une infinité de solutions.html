@@ -380,7 +380,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 6 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Redondance, contradiction, paramètre libre</h1>
-  <p class="chapeau">Parfois, le pivot de Gauss fait apparaître une ligne <span class="m">0=0</span> ou <span class="m">0=b</span>. Il faut savoir la lire&nbsp;: aucune solution, ou une infinité qu'on décrit avec un paramètre.</p>
+  <p class="chapeau">Parfois, le pivot de Gauss fait apparaître une ligne <span class="m">0=0</span> ou <span class="m">0=b</span>. Il faut savoir ce que cette ligne veut dire. Parfois, le système n'a aucune solution. Parfois, il a une infinité de solutions, qu'on écrit avec un paramètre (une lettre qui peut prendre toutes les valeurs).</p>
 </div>
 
 <!-- =============== 1. SITUATION =============== -->
@@ -388,13 +388,13 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="num">1 · La situation</div>
   <h2>Une ligne qui disparaît</h2>
   <div class="md" data-sys="1,1,1,4;3,3,3,12;0,1,-2,1" data-notes="L_1|L_2|L_3" data-sol="3,1,0"></div>
-  <p>On effectue <span class="m">L_2\leftarrow L_2-3L_1</span>&nbsp;: tous les termes s'annulent, y compris le second membre (<span class="m">12-3\times4=0</span>). La ligne 2 devient <span class="m">0=0</span>.</p>
+  <p>On fait l'opération <span class="m">L_2\leftarrow L_2-3L_1</span>. Tous les termes disparaissent, même le second membre (<span class="m">12-3\times4=0</span>). La ligne 2 devient <span class="m">0=0</span>.</p>
   <div class="qcm">
-    <p class="question">Que conclure de cette ligne <span class="m">0=0</span>&nbsp;?</p>
+    <p class="question">Que nous apprend cette ligne <span class="m">0=0</span>&nbsp;?</p>
     <div class="choix">
-      <button type="button" data-v="non" data-r="$0=0$ est vrai quels que soient $x$, $y$, $z$ : elle n'impose pas que les inconnues soient nulles."><span>Que <span class="m">x=y=z=0</span></span></button>
-      <button type="button" data-v="ok" data-r="Oui : $L_2$ était le triple de $L_1$, elle n'apportait aucune information. On la retire, et il reste deux équations pour trois inconnues."><span>Elle n'impose rien&nbsp;: <span class="m">L_2</span> était redondante</span></button>
-      <button type="button" data-v="non" data-r="La contradiction, c'est $0=b$ avec $b\neq0$. Ici $0=0$ est toujours vrai."><span>Le système n'a pas de solution</span></button>
+      <button type="button" data-v="non" data-r="$0=0$ est vrai pour toutes les valeurs de $x$, $y$, $z$. Cela ne veut pas dire que les inconnues sont égales à zéro."><span>Que <span class="m">x=y=z=0</span></span></button>
+      <button type="button" data-v="ok" data-r="Oui : $L_2$ était égale à trois fois $L_1$ : elle n'apportait aucune information. On enlève cette ligne. Il reste deux équations pour trois inconnues."><span>Rien&nbsp;: <span class="m">L_2</span> était redondante (inutile)</span></button>
+      <button type="button" data-v="non" data-r="Il n'y a pas de solution quand on trouve une ligne $0=b$ avec $b\neq0$. Ici, $0=0$ est toujours vrai."><span>Le système n'a pas de solution</span></button>
     </div>
     <p class="retour" aria-live="polite"></p>
   </div>
@@ -403,44 +403,44 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <!-- =============== 2. L'IDÉE =============== -->
 <section class="bloc" id="idee" data-exercices="11 et 12">
   <div class="num">2 · L'idée</div>
-  <h2>Une inconnue sans pivot devient libre</h2>
-  <p>Il reste <span class="m">x+y+z=4</span> et <span class="m">y-2z=1</span>&nbsp;: deux marches pour trois inconnues. <span class="m">z</span> n'a pas de pivot. On peut lui donner <strong>n'importe quelle valeur</strong> <span class="m">t</span>, puis remonter&nbsp;:</p>
+  <h2>Une inconnue sans pivot est libre</h2>
+  <p>Il reste <span class="m">x+y+z=4</span> et <span class="m">y-2z=1</span>&nbsp;: il y a deux lignes pour trois inconnues. L'inconnue <span class="m">z</span> n'a pas de pivot&nbsp;: aucune ligne ne commence par <span class="m">z</span>. On peut donc donner à <span class="m">z</span> <strong>n'importe quelle valeur</strong>, qu'on note <span class="m">t</span>. Ensuite, on remonte&nbsp;:</p>
   <div class="md">\begin{aligned} z&=t \\ y&=1+2t \quad (\text{car } y-2t=1) \\ x&=4-(1+2t)-t=3-3t \end{aligned}</div>
-  <p>Faites varier <span class="m">t</span>&nbsp;: chaque valeur donne une solution, vérifiée en direct dans le système de départ.</p>
+  <p>Faites varier <span class="m">t</span>&nbsp;: chaque valeur donne une solution. La page vérifie cette solution dans le système de départ.</p>
   <div class="scene">
     <div class="curseur"><label for="r-t"><span class="m">t</span>&nbsp;=</label><input id="r-t" type="range" min="-3" max="3" step="0.5" value="0"><b id="v-t"></b></div>
     <div id="p-eq"></div>
     <p class="mesure" id="m-t" aria-live="polite"></p>
   </div>
   <div class="trois-cas">
-    <div class="carte"><b>Une ligne <span class="m">0=b</span>, <span class="m">b\neq0</span></b>Impossible&nbsp;: <strong>aucune solution</strong>. Les contraintes sont incompatibles.</div>
-    <div class="carte"><b>Sinon, un pivot par inconnue</b><strong>Une seule solution</strong>&nbsp;: on remonte l'escalier.</div>
-    <div class="carte"><b>Sinon, une inconnue sans pivot</b>Elle est libre (<span class="m">t\in\R</span>)&nbsp;: <strong>une infinité de solutions</strong>.</div>
+    <div class="carte"><b>Une ligne <span class="m">0=b</span>, <span class="m">b\neq0</span></b>C'est impossible&nbsp;: il n'y a <strong>aucune solution</strong>. Les équations se contredisent.</div>
+    <div class="carte"><b>Sinon, si chaque inconnue a un pivot</b>Il y a <strong>une seule solution</strong>&nbsp;: on remonte l'escalier.</div>
+    <div class="carte"><b>Sinon, si une inconnue n'a pas de pivot</b>Cette inconnue est libre (<span class="m">t\in\R</span>). Il y a <strong>une infinité de solutions</strong>.</div>
   </div>
 </section>
 
 <!-- =============== 3. MÉTHODE =============== -->
 <section class="bloc" id="methode" data-exercices="9 à 13">
   <div class="num">3 · La méthode</div>
-  <h2>Éliminer, chercher une contradiction, puis paramétrer</h2>
+  <h2>Faire le pivot de Gauss, puis lire les lignes obtenues</h2>
 
   <h3>Exemple 1 · Une infinité de solutions (guidé)</h3>
   <div class="scene etapes">
     <div class="etape">
       <div class="md" data-sys="1,1,1,4;0,0,0,0;0,1,-2,1" data-piv="0,0" data-notes="L_1|L_2\leftarrow L_2-3L_1|L_3"></div>
       <div class="qcm">
-        <p class="question">Pour continuer, il faut un pivot pour <span class="m">y</span> en ligne 2. Que faire&nbsp;?</p>
+        <p class="question">Pour continuer, il faut un pivot pour <span class="m">y</span> dans la ligne 2. Que faut-il faire&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : la ligne nulle passe en bas, $L_3$ fournit le pivot de $y$."><span class="m">L_2\leftrightarrow L_3</span></span></button>
-          <button type="button" data-v="non" data-r="Elle ferait réapparaître des $x$."><span class="m">L_3\leftarrow L_3-L_1</span></button>
-          <button type="button" data-v="non" data-r="Il n'y a pas de contradiction : aucune ligne $0=b$ avec $b\neq0$."><span>Conclure&nbsp;: aucune solution</span></button>
+          <button type="button" data-v="ok" data-r="Oui : on met la ligne $0=0$ en bas, et on utilise $L_3$ pour avoir le pivot de $y$."><span class="m">L_2\leftrightarrow L_3</span></span></button>
+          <button type="button" data-v="non" data-r="Avec cette opération, les $x$ reviennent dans $L_3$."><span class="m">L_3\leftarrow L_3-L_1</span></button>
+          <button type="button" data-v="non" data-r="Il n'y a pas de contradiction : on n'a pas trouvé de ligne $0=b$ avec $b\neq0$."><span>Répondre qu'il n'y a aucune solution</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
     </div>
     <div class="etape">
       <div class="md" data-sys="1,1,1,4;0,1,-2,1;0,0,0,0" data-piv="0,0;1,1" data-notes="L_1|L_2\leftrightarrow L_3|"></div>
-      <p>Pas de contradiction. Pivots&nbsp;: <span class="m">x</span> et <span class="m">y</span>. L'inconnue <span class="m">z</span> n'a pas de pivot&nbsp;: elle est libre, <span class="m">z=t</span> avec <span class="m">t\in\R</span>.</p>
+      <p>Il n'y a pas de contradiction. Les inconnues <span class="m">x</span> et <span class="m">y</span> ont un pivot. L'inconnue <span class="m">z</span> n'a pas de pivot&nbsp;: elle est libre. On note <span class="m">z=t</span> avec <span class="m">t\in\R</span>.</p>
     </div>
     <div class="etape">
       <div class="qcm">
@@ -456,7 +456,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="etape">
       <p><span class="m">x+(1+2t)+t=4</span>, donc <span class="m">x=4-(1+2t)-t=3-3t</span> (parenthèses&nbsp;!).</p>
       <div class="carte"><div class="md">(x,y,z)=(3-3t,\ 1+2t,\ t),\quad t\in\R</div>
-      <p>Par exemple <span class="m">t=0</span> donne <span class="m">(3,1,0)</span>, et <span class="m">t=1</span> donne <span class="m">(0,3,1)</span>. Vérifiez-les dans le système de départ.</p></div>
+      <p>Par exemple <span class="m">t=0</span> donne <span class="m">(3,1,0)</span>, et <span class="m">t=1</span> donne <span class="m">(0,3,1)</span>. Vérifiez ces deux solutions dans le système de départ.</p></div>
     </div>
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
@@ -465,7 +465,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <div class="scene etapes">
     <div class="etape">
       <div class="md" data-sys="1,1,1,4;3,3,3,13;0,1,-2,1" data-notes="L_1|L_2|L_3"></div>
-      <p>Même système, mais le second membre de <span class="m">L_2</span> vaut 13.</p>
+      <p>On reprend le même système, mais le second membre de <span class="m">L_2</span> est maintenant 13.</p>
       <div class="saisie" data-reponse="1" data-ok="Exact : $13-3\times4=1$. La ligne devient $0=1$." data-non="Calculez le second membre de $L_2-3L_1$ : $13-3\times4$." data-aide="$13-12$.">
         <p class="question">Après <span class="m">L_2\leftarrow L_2-3L_1</span>, la ligne 2 devient <span class="m">0=\,?</span></p>
         <div class="champ"><label for="ex2" class="sr">Second membre</label><span class="m">0=</span><input id="ex2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
@@ -474,10 +474,10 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     </div>
     <div class="etape">
       <div class="qcm">
-        <p class="question">Conclusion&nbsp;?</p>
+        <p class="question">Combien de solutions a ce système&nbsp;?</p>
         <div class="choix">
-          <button type="button" data-v="ok" data-r="Oui : $0=1$ est impossible, quelles que soient les valeurs. $x+y+z$ ne peut pas valoir à la fois 4 et $\frac{13}{3}$."><span>Aucune solution</span></button>
-          <button type="button" data-v="non" data-r="Une ligne fausse ne se retire pas : elle prouve que le système est impossible."><span>On retire la ligne, il reste une infinité de solutions</span></button>
+          <button type="button" data-v="ok" data-r="Oui : $0=1$ est toujours impossible. $x+y+z$ ne peut pas valoir à la fois 4 et $\frac{13}{3}$."><span>Aucune solution</span></button>
+          <button type="button" data-v="non" data-r="On n'a pas le droit d'enlever une ligne impossible : elle montre que le système n'a aucune solution."><span>Une infinité, si on enlève la ligne impossible</span></button>
         </div>
         <p class="retour" aria-live="polite"></p>
       </div>
@@ -485,7 +485,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
   </div>
   <div data-rappel-equation>
-    <p>Pour exprimer <span class="m">x</span> en fonction de <span class="m">t</span>, on isole <span class="m">x</span> comme dans une équation&nbsp;: <span class="m">x+(1+2t)+t=4</span>&nbsp;; on retranche <strong>toute</strong> la quantité <span class="m">(1+2t)+t</span> des deux côtés, avec ses parenthèses&nbsp;: <span class="m">x=4-(1+2t)-t=3-3t</span>.</p>
+    <p>Pour écrire <span class="m">x</span> en fonction de <span class="m">t</span>, on isole <span class="m">x</span> dans l'équation <span class="m">x+(1+2t)+t=4</span>. On soustrait <strong>toute</strong> l'expression <span class="m">(1+2t)+t</span> des deux côtés, sans oublier les parenthèses&nbsp;: <span class="m">x=4-(1+2t)-t=3-3t</span>.</p>
   </div>
 </section>
 
@@ -498,22 +498,22 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
     <div class="copie">
       <div class="titre">Copie A · Résoudre <span class="m" data-sys="1,1,1,4;3,3,3,12;0,1,-2,1"></span></div>
       <button type="button" class="ligne" data-r="Juste."><span class="m">L_2\leftarrow L_2-3L_1 :\ 0=0</span></button>
-      <button type="button" class="ligne" data-faux="$0=0$ est toujours vrai : il n&#x27;impose rien aux inconnues. On retire la ligne, et $z$ devient libre.">donc <span class="m">x=y=z=0</span></button>
-      <button type="button" class="ligne" data-r="Ce raisonnement découle de la ligne précédente. L&#x27;erreur est avant.">alors <span class="m">L_1</span> donne <span class="m">0=4</span>&nbsp;: aucune solution</button>
+      <button type="button" class="ligne" data-faux="$0=0$ est toujours vrai : cela ne donne pas la valeur des inconnues. On enlève la ligne, et $z$ est libre.">donc <span class="m">x=y=z=0</span></button>
+      <button type="button" class="ligne" data-r="Cette ligne utilise la ligne au-dessus, qui est fausse. L&#x27;erreur est plus haut.">alors <span class="m">L_1</span> donne <span class="m">0=4</span>&nbsp;: aucune solution</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie B · Résoudre <span class="m" data-sys="1,1,1,4;3,3,3,15;0,1,-2,1"></span></div>
       <button type="button" class="ligne" data-r="Juste : $15-3\times4=3$."><span class="m">L_2\leftarrow L_2-3L_1 :\ 0=3</span></button>
-      <button type="button" class="ligne" data-faux="Une ligne $0=3$ ne se retire pas : elle est impossible, donc le système n&#x27;a aucune solution.">cette ligne est fausse, on l'enlève</button>
-      <button type="button" class="ligne" data-r="Ce raisonnement découle de la ligne précédente. L&#x27;erreur est avant.">il reste deux équations&nbsp;: une infinité de solutions</button>
+      <button type="button" class="ligne" data-faux="On n&#x27;a pas le droit d&#x27;enlever la ligne $0=3$. Elle est impossible, donc le système n&#x27;a aucune solution.">cette ligne est fausse, on l'enlève</button>
+      <button type="button" class="ligne" data-r="Cette ligne utilise la ligne au-dessus, qui est fausse. L&#x27;erreur est plus haut.">il reste deux équations&nbsp;: une infinité de solutions</button>
       <p class="retour" aria-live="polite"></p>
     </div>
     <div class="copie">
       <div class="titre">Copie C · Paramétrer avec <span class="m">x+y+z=4</span> et <span class="m">y-2z=1</span></div>
       <button type="button" class="ligne" data-r="Juste : $z$ n&#x27;a pas de pivot."><span class="m">z=t,\ t\in\R</span></button>
       <button type="button" class="ligne" data-r="Juste."><span class="m">y=1+2t</span></button>
-      <button type="button" class="ligne" data-faux="Il faut retrancher toute la quantité $1+2t$ : $x=4-(1+2t)-t=3-3t$. Contrôle avec $t=1$ : $(4,3,1)$ donne $x+y+z=8\neq4$."><span class="m">x=4-1+2t-t=3+t</span></button>
+      <button type="button" class="ligne" data-faux="Il faut soustraire toute l&#x27;expression $1+2t$, avec des parenthèses : $x=4-(1+2t)-t=3-3t$. Vérification avec $t=1$ : $(4,3,1)$ donne $x+y+z=8\neq4$."><span class="m">x=4-1+2t-t=3+t</span></button>
       <p class="retour" aria-live="polite"></p>
     </div>
   </div>
@@ -523,7 +523,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="11, 12 et 13">
   <div class="num">5 · À vous</div>
   <h2>Entraînez-vous</h2>
-  <p>Éliminez, puis lisez la conclusion&nbsp;: aucune solution, ou une infinité à décrire avec <span class="m">t</span>.</p>
+  <p>Faites le pivot de Gauss. Dites ensuite si le système n'a aucune solution ou s'il a une infinité de solutions. Dans ce cas, écrivez les solutions avec <span class="m">t</span>.</p>
   <div class="scene exo" id="exo"></div>
 </section>
 
@@ -533,16 +533,16 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
   <h2>En résumé</h2>
   <div class="memo">
     <ol>
-      <li><span class="m">0=0</span>&nbsp;: ligne redondante, on la retire. Elle n'impose pas que les inconnues soient nulles.</li>
-      <li><span class="m">0=b</span> avec <span class="m">b\neq0</span>&nbsp;: <strong>aucune solution</strong> (contraintes incompatibles).</li>
-      <li>Sans contradiction, une inconnue sans pivot est libre&nbsp;: <span class="m">z=t</span>, <span class="m">t\in\R</span>, puis on remonte en gardant <span class="m">t</span>.</li>
-      <li>On donne les solutions sous la forme <span class="m">(x,y,z)=(\dots,\dots,t)</span>, <span class="m">t\in\R</span>, et on en vérifie une ou deux.</li>
+      <li><span class="m">0=0</span>&nbsp;: la ligne est redondante, on l'enlève. Cela ne veut pas dire que les inconnues sont égales à zéro.</li>
+      <li><span class="m">0=b</span> avec <span class="m">b\neq0</span>&nbsp;: <strong>aucune solution</strong> (les équations se contredisent).</li>
+      <li>S'il n'y a pas de contradiction, une inconnue sans pivot est libre&nbsp;: on note <span class="m">z=t</span>, <span class="m">t\in\R</span>, puis on remonte en gardant la lettre <span class="m">t</span>.</li>
+      <li>On écrit les solutions sous la forme <span class="m">(x,y,z)=(\dots,\dots,t)</span>, <span class="m">t\in\R</span>. On vérifie une ou deux de ces solutions.</li>
     </ol>
   </div>
   <div class="suite">
     <div class="carte"><b>Sur la feuille 2</b>Exercices 9 et 10, puis 11 à 13 (partie III).</div>
     <div class="carte"><b>Dans le cours</b>Remarque «&nbsp;Lire la conclusion&nbsp;» et exemples 2 et 3&nbsp;; fiche méthode, partie 9.</div>
-    <div class="carte"><b>Notion suivante</b>Modéliser un problème de gestion par un système.</div>
+    <div class="carte"><b>Notion suivante</b>Écrire un problème de gestion sous forme de système.</div>
   </div>
   <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques pour la gestion · Thibault Caillet</p>
 </section>
@@ -678,7 +678,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -747,7 +747,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -832,7 +832,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -985,7 +985,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1030,12 +1030,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1404,9 +1404,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1537,10 +1537,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1811,24 +1811,24 @@ function etapeOp(E, vars) {
   const {j, i, col, a, b, p, c, avant} = E, v = vars[col], m = avant.length;
   const faux = [];
   // 1. Mauvais signe : les termes s'ajoutent.
-  faux.push({choix: `$${opTeX(j, i, a, -b)}$`, v: "non", r: `On obtiendrait $${nt(a * c - b * p)}${v}$ : les termes en $${v}$ s'ajoutent au lieu de s'annuler. Le signe de l'opération doit compenser.`});
+  faux.push({choix: `$${opTeX(j, i, a, -b)}$`, v: "non", r: `On obtiendrait $${nt(a * c - b * p)}${v}$ : les termes en $${v}$ s'ajoutent au lieu de s'annuler. Il faut changer le signe de l'opération.`});
   // 2. Selon la situation : réutiliser une ligne déjà traitée, inverser les multiplicateurs, ou oublier la ligne remplacée.
   if (i > 0 && avant[0][0]) {
-    faux.push({choix: `$${opTeX(j, 0, a, b)}$`, v: "non", r: `La ligne 1 a déjà servi : elle ferait réapparaître des $${vars[0]}$ sous l'escalier. À cette étape, on n'utilise que la ligne du pivot, $L_${i + 1}$.`});
+    faux.push({choix: `$${opTeX(j, 0, a, b)}$`, v: "non", r: `La ligne 1 a déjà servi. Si on l'utilise encore, les $${vars[0]}$ reviennent sous l'escalier. À cette étape, on n'utilise que la ligne du pivot, $L_${i + 1}$.`});
   } else if (Math.abs(b) !== a && Math.abs(b) * c - Math.sign(b) * a * p) {
     const a2 = Math.abs(b), b2 = Math.sign(b) * a;
     faux.push({choix: `$${opTeX(j, i, a2, b2)}$`, v: "non", r: `Les multiplicateurs sont inversés : on obtiendrait $${nt(a2 * c + b2 * p)}${v}$. On multiplie $L_${j + 1}$ par le coefficient du pivot, et $L_${i + 1}$ par celui à annuler.`});
   } else {
     const k = [...Array(m).keys()].find(t => t !== j && t !== i);
-    if (k !== undefined) faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(a, k)}${b < 0 ? "-" : "+"}${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : la ligne remplacée, $L_${j + 1}$, doit apparaître dans la formule avec un coefficient non nul. Sinon son information est perdue.`});
-    else faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : $L_${j + 1}$ doit apparaître dans la formule, sinon son information est perdue.`});
+    if (k !== undefined) faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(a, k)}${b < 0 ? "-" : "+"}${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : la ligne remplacée, $L_${j + 1}$, doit apparaître dans la formule avec un coefficient non nul. Sinon, on perd cette équation.`});
+    else faux.push({choix: `$${nomL(j)}\\leftarrow ${multL(Math.abs(b), i)}$`, v: "non", r: `Interdit : $L_${j + 1}$ doit apparaître dans la formule. Sinon, on perd cette équation.`});
   }
   const calc = `${a === 1 ? "" : a + "\\times"}${nt(c, true)}${b < 0 ? "-" : "+"}${Math.abs(b) === 1 ? "" : Math.abs(b) + "\\times"}${nt(p, true)}=0`;
   return {
     question: `pour annuler le terme en $${v}$ de $L_${j + 1}$ (le pivot est $${nt(p)}$, ligne ${i + 1}), quelle opération&nbsp;?`,
     choix: `$${opTeX(j, i, a, b)}$`, faux,
-    ok: `Oui : en $${v}$, $${calc}$. L'opération porte sur toute la ligne, second membre compris.`,
-    indice: `Faites apparaître le même coefficient devant $${v}$ dans $L_${j + 1}$ et dans la ligne du pivot, puis soustrayez. Ici : $${nt(c)}$ et $${nt(p)}$.`,
+    ok: `Oui : en $${v}$, $${calc}$. On fait l'opération sur toute la ligne, second membre compris.`,
+    indice: `Il faut le même coefficient devant $${v}$ dans $L_${j + 1}$ et dans la ligne du pivot. Ensuite, on soustrait. Pour l'instant, les coefficients sont $${nt(c)}$ et $${nt(p)}$.`,
     deux: poseTeX(avant[j], avant[i], a, b, j, i, vars, col),
     ligne: sysTeX(E.apres, {vars, piv: [[i, col]]}), // l'opération est écrite au-dessus (note)
     note: opTeX(j, i, a, b),
@@ -1839,7 +1839,7 @@ function etapeEchange(E, vars) {
     question: `le coefficient de $${vars[E.col]}$ dans $L_${E.i + 1}$ est nul. Que faire&nbsp;?`,
     choix: `$${nomL(E.i)}\\leftrightarrow ${nomL(E.j)}$`,
     faux: [{choix: "Garder $0$ comme pivot", v: "non", r: "Un pivot nul ne permet d'annuler aucun terme : $0\\times$ une ligne vaut toujours 0."},
-           {choix: "Conclure : aucune solution", v: "non", r: "Un pivot nul n'est pas une contradiction : il suffit d'échanger avec une ligne du dessous."}],
+           {choix: "Conclure : aucune solution", v: "non", r: "Un pivot nul ne veut pas dire qu'il n'y a pas de solution : il suffit d'échanger avec une ligne du dessous."}],
     ok: `Oui : on échange avec une ligne dont le coefficient de $${vars[E.col]}$ n'est pas nul. Échanger deux lignes ne change pas les solutions.`,
     indice: "Un pivot doit être non nul. Cherchez une ligne du dessous qui contient ce terme.",
     ligne: sysTeX(E.apres, {vars, piv: [[E.i, E.col]]}),
@@ -1942,13 +1942,13 @@ function combinateur(zone, {Lj, Li, j = 1, i = 0, col = 0, vars = VARS.slice(0, 
     $("[data-k=a] b", zone).textContent = fr(a); $("[data-k=b] b", zone).textContent = fr(b);
     const mes = $(".combi-mes", zone);
     if (a === 0) { $(".combi-pose", zone).innerHTML = ""; mes.className = "mesure combi-mes retour non";
-      mes.innerHTML = avecMaths(`<strong>Interdit</strong> : multiplier $L_${j + 1}$ par 0 efface cette équation. Le coefficient de la ligne remplacée doit être non nul.`); return; }
+      mes.innerHTML = avecMaths(`<strong>Interdit</strong> : si on multiplie $L_${j + 1}$ par 0, on perd cette équation. Le coefficient de la ligne remplacée doit être non nul.`); return; }
     const op = b ? opTeX(j, i, a, b) : `${nomL(j)}\\leftarrow ${multL(a, j)}`;
     $(".combi-pose", zone).innerHTML = tex(`\\begin{gathered} ${op} \\\\[4pt] ${poseTeX(Lj, Li, a, b, j, i, vars, col)} \\end{gathered}`, true);
     const r = a * Lj[col] + b * Li[col], v = vars[col];
     mes.className = "mesure combi-mes retour " + (r === 0 ? "ok" : "bof");
     mes.innerHTML = avecMaths(r === 0 ? `<strong>Le terme en $${v}$ a disparu</strong> : $${a}\\times${nt(Lj[col], true)}${b < 0 ? "-" : "+"}${Math.abs(b)}\\times${nt(Li[col], true)}=0$.`
-      : `Il reste $${monome(r, v)}$. Cherchez des multiplicateurs qui donnent le <strong>même coefficient</strong> devant $${v}$, de signes opposés.`);
+      : `Il reste $${monome(r, v)}$. Cherchez deux multiplicateurs pour obtenir devant $${v}$ des coefficients <strong>opposés</strong> (par exemple 6 et −6).`);
     zone.dispatchEvent(new CustomEvent("combi", {detail: {a, b, r}}));
   };
   $$(".reg", zone).forEach(reg => {
@@ -1989,65 +1989,65 @@ function tirerExo() {
   let options;
   if (contra) options = [
     {choix: "Aucune solution", v: "ok", r: `La dernière ligne est $0=${nt(d)}$ : impossible.`},
-    {choix: "Une infinité de solutions : $z$ est libre", v: "non", r: `Avant de paramétrer, on cherche une contradiction : $0=${nt(d)}$ en est une.`},
+    {choix: "Une infinité de solutions : $z$ est libre", v: "non", r: `On regarde d'abord s'il y a une ligne impossible. Ici, $0=${nt(d)}$ est impossible : il n'y a aucune solution.`},
     {choix: "Une seule solution", v: "non", r: `La ligne $0=${nt(d)}$ est impossible.`}];
   else {
     // Erreurs typiques : signe en isolant y ; parenthèses oubliées en isolant x (le terme en t de y change de signe).
     const F = G.final, cands = [
-      {Q: {x: P.x, y: [P.y[0], -P.y[1]]}, r: "Erreur de signe sur $y$ : isolez $y$ avec la même opération des deux côtés."},
-      {Q: {x: [P.x[0], F[0][1] * P.y[1] - F[0][2]], y: P.y}, r: "Pour $x$, retranchez toute l'expression de $y$, avec ses parenthèses."},
-      {Q: {x: [-P.x[0], P.x[1]], y: P.y}, r: "Erreur de signe sur $x$."},
+      {Q: {x: P.x, y: [P.y[0], -P.y[1]]}, r: "Il y a une erreur de signe pour $y$ : isolez $y$ avec la même opération des deux côtés."},
+      {Q: {x: [P.x[0], F[0][1] * P.y[1] - F[0][2]], y: P.y}, r: "Pour trouver $x$, soustrayez toute l'expression de $y$, avec des parenthèses."},
+      {Q: {x: [-P.x[0], P.x[1]], y: P.y}, r: "Il y a une erreur de signe pour $x$."},
       {Q: {x: [P.x[0] + 1, P.x[1]], y: P.y}, r: "Recalculez $x$ dans la ligne 1."}];
     const vus = new Set([paramTeX(P)]), fx = cands.filter(c => { const k = paramTeX(c.Q); if (vus.has(k)) return false; vus.add(k); return true; }).slice(0, 2);
     options = [
       {choix: `$${paramTeX(P)}$, $t\\in\\R$`, v: "ok", r: "Oui."},
       ...fx.map(c => ({choix: `$${paramTeX(c.Q)}$, $t\\in\\R$`, v: "non", r: c.r})),
-      {choix: "Aucune solution", v: "non", r: "La dernière ligne est $0=0$ : pas de contradiction."}];
+      {choix: "Aucune solution", v: "non", r: "La dernière ligne est $0=0$. Elle est toujours vraie : il n'y a pas de contradiction."}];
   }
   return { consigne: "Résolvez le système par le pivot de Gauss", empile: true, depart: sysTeX(S), etapes,
-    final: {question: "Lisez la conclusion&nbsp;:", options}, brut: {S, G, P, contra},
-    verif: contra ? `La ligne $0=${nt(d)}$ est impossible : <strong>aucune solution</strong>.` : `Ligne $0=0$, $z$ sans pivot : $${paramTeX(P)}$, $t\\in\\R$. Avec $t=0$ : $(${nt(P.x[0])},${nt(P.y[0])},0)$ vérifie le système de départ.` };
+    final: {question: "Quelles sont les solutions du système&nbsp;?", options}, brut: {S, G, P, contra},
+    verif: contra ? `La ligne $0=${nt(d)}$ est impossible : <strong>aucune solution</strong>.` : `La dernière ligne est $0=0$ et $z$ n'a pas de pivot. Les solutions sont $${paramTeX(P)}$, $t\\in\\R$. Avec $t=0$ : $(${nt(P.x[0])},${nt(P.y[0])},0)$ vérifie le système de départ.` };
 }
 exerciceGuide($("#exo"), {tirer: tirerExo, cle: PAGE, suite: "les exercices 11 à 13 de la feuille 2"});
 
 /* ================= QCM final noté ================= */
 const QCM = [
-  () => ({ enonce: "Pendant le pivot de Gauss, une ligne devient $0=0$. Cela signifie que&nbsp;:",
-      choix: [{t: "cette équation était redondante", ok: true}, {t: "toutes les inconnues valent 0", r: "$0=0$ est vrai quelles que soient les valeurs."}, {t: "le système n'a pas de solution", r: "La contradiction, c'est $0=b$ avec $b\\neq0$."}],
-      corr: "<p>$0=0$ est toujours vrai : la ligne était une combinaison des autres, elle n'apporte rien.</p>" }),
+  () => ({ enonce: "Pendant le pivot de Gauss, une ligne devient $0=0$. Qu'est-ce que cela veut dire&nbsp;?",
+      choix: [{t: "Cette équation était redondante", ok: true}, {t: "Toutes les inconnues valent 0", r: "$0=0$ est vrai pour toutes les valeurs des inconnues."}, {t: "Le système n'a pas de solution", r: "Il n'y a pas de solution quand on trouve $0=b$ avec $b\\neq0$."}],
+      corr: "<p>$0=0$ est toujours vrai. On pouvait obtenir cette ligne avec les autres lignes : elle n'apporte aucune information.</p>" }),
   () => { const b = nonNul(-9, 9);
-    return { enonce: `Pendant le pivot de Gauss, une ligne devient $0=${b}$. Le système a&nbsp;:`,
-      choix: [{t: "aucune solution", ok: true}, {t: "une infinité de solutions", r: `$0=${b}$ est impossible.`}, {t: "une solution, qu'on trouve en retirant cette ligne", r: "Une ligne impossible ne se retire pas."}],
-      corr: `<p>$0=${b}$ est faux quelles que soient les valeurs : aucune solution.</p>` }; },
+    return { enonce: `Pendant le pivot de Gauss, une ligne devient $0=${b}$. Combien de solutions a le système&nbsp;?`,
+      choix: [{t: "aucune solution", ok: true}, {t: "une infinité de solutions", r: `$0=${b}$ est impossible.`}, {t: "une seule, si on enlève cette ligne", r: "On n'a pas le droit d'enlever une ligne impossible."}],
+      corr: `<p>$0=${b}$ est faux pour toutes les valeurs des inconnues : il n'y a aucune solution.</p>` }; },
   () => { const R = tirerRang2(false), P = R.param;
     const f1 = {x: P.x, y: [P.y[0], -P.y[1]]}, f2 = {x: [-P.x[0], P.x[1]], y: P.y}, f3 = {x: [P.x[0], -P.x[1]], y: P.y};
     const ok = Q => [0, 1, -2].every(t => R.S.every(L => egaux(evalLigne(L, [Q.x[0] + Q.x[1] * t, Q.y[0] + Q.y[1] * t, t]), L[3])));
     const fs = [f1, f2, f3, {x: [P.x[0] + 1, P.x[1]], y: P.y}, {x: P.x, y: [P.y[0] - 1, P.y[1]]}].filter(Q => !ok(Q) && paramTeX(Q) !== paramTeX(P)).filter((Q, k, A) => A.findIndex(M => paramTeX(M) === paramTeX(Q)) === k).slice(0, 2);
     const echec = Q => [0, 1].find(t => R.S.some(L => !egaux(evalLigne(L, [Q.x[0] + Q.x[1] * t, Q.y[0] + Q.y[1] * t, t]), L[3]))); // une valeur de t qui montre l'erreur
-    return { enonce: `Le pivot de Gauss transforme un système en $${sysTeX(R.G.final)}$. Ses solutions sont&nbsp;:`,
-      choix: [{t: `$${paramTeX(P)}$, $t\\in\\R$`, ok: true}, ...fs.map(Q => ({t: `$${paramTeX(Q)}$, $t\\in\\R$`, r: `Remplacez avec $t=${echec(Q)}$ dans les équations : l'une n'est pas vérifiée.`}))],
+    return { enonce: `Le pivot de Gauss transforme un système en $${sysTeX(R.G.final)}$. Quelles sont ses solutions&nbsp;?`,
+      choix: [{t: `$${paramTeX(P)}$, $t\\in\\R$`, ok: true}, ...fs.map(Q => ({t: `$${paramTeX(Q)}$, $t\\in\\R$`, r: `Prenez $t=${echec(Q)}$ et remplacez dans les équations : une des équations n'est pas vérifiée.`}))],
       corr: `<p>$z=t$ est libre ; la ligne 2 donne $y=${affTeX(P.y[0], P.y[1])}$, puis la ligne 1 donne $x=${affTeX(P.x[0], P.x[1])}$.</p>`,
       controle: () => ok(P) && fs.length === 2 ? [] : ["paramétrage faux"] }; },
   () => { const R = tirerRang2(true), d = R.G.final[2][3];
-    return { enonce: `Le pivot de Gauss transforme un système en $${sysTeX(R.G.final)}$. Conclusion&nbsp;:`,
-      choix: [{t: "aucune solution", ok: true}, {t: "une infinité de solutions ($z$ libre)", r: `On cherche d'abord une contradiction : $0=${nt(d)}$.`}, {t: "une seule solution", r: `$0=${nt(d)}$ est impossible.`}],
+    return { enonce: `Le pivot de Gauss transforme un système en $${sysTeX(R.G.final)}$. Combien de solutions a ce système&nbsp;?`,
+      choix: [{t: "aucune solution", ok: true}, {t: "une infinité de solutions ($z$ libre)", r: `On regarde d'abord s'il y a une ligne impossible. Ici, c'est $0=${nt(d)}$.`}, {t: "une seule solution", r: `$0=${nt(d)}$ est impossible.`}],
       corr: `<p>La dernière ligne, $0=${nt(d)}$, est impossible : aucune solution.</p>` }; },
   () => { const a = nonNul(-3, 3), b = nonNul(-4, 4), c = alea(-5, 5), e = alea(-5, 5), E = [[1, a, alea(-3, 3), c], [0, 1, b, e]];
     return { enonce: `Le système en escalier $${sysTeX(E)}$ a deux pivots. Quelle inconnue est libre&nbsp;?`,
-      choix: [{t: "$z$", ok: true}, {t: "$x$", r: "$x$ a un pivot (ligne 1)."}, {t: "$y$", r: "$y$ a un pivot (ligne 2)."}, {t: "aucune", r: "Deux pivots pour trois inconnues : l'une est libre."}],
+      choix: [{t: "$z$", ok: true}, {t: "$x$", r: "$x$ a un pivot (ligne 1)."}, {t: "$y$", r: "$y$ a un pivot (ligne 2)."}, {t: "aucune", r: "Il y a deux pivots pour trois inconnues : une inconnue est donc libre."}],
       corr: "<p>$x$ et $y$ ont un pivot ; $z$ n'en a pas : $z=t$, $t\\in\\R$.</p>" }; },
   () => { const x0 = alea(-4, 6), x1 = nonNul(-3, 3), y0 = alea(-4, 6), y1 = nonNul(-3, 3), t = choisir([1, 2, -1]);
     const s = [x0 + x1 * t, y0 + y1 * t, t], P = {x: [x0, x1], y: [y0, y1]};
     return { enonce: `Les solutions d'un système sont $${paramTeX(P)}$, $t\\in\\R$. Quelle solution obtient-on pour $t=${t}$&nbsp;?`,
       choix: [{t: `$(${s.map(v => nt(v)).join(",")})$`, ok: true}, {t: `$(${x0},${y0},${t})$`, r: "Il faut remplacer $t$ partout, pas seulement dans $z$."}, {t: `$(${nt(x0 - x1 * t)},${nt(y0 - y1 * t)},${t})$`, r: `Attention au signe : $${affTeX(x0, x1)}$ avec $t=${t}$.`}],
       corr: `<p>$x=${affTeX(x0, x1)}=${nt(s[0])}$, $y=${affTeX(y0, y1)}=${nt(s[1])}$, $z=${t}$.</p>` }; },
-  () => ({ enonce: "Un système de 2 équations à 3 inconnues, sans contradiction, a&nbsp;:",
-      choix: [{t: "une infinité de solutions", ok: true}, {t: "exactement une solution", r: "Au plus 2 pivots pour 3 inconnues : une inconnue au moins est libre."}, {t: "aucune solution", r: "Sans contradiction, il y a des solutions."}],
-      corr: "<p>Au plus deux pivots pour trois inconnues : une inconnue est libre, d'où une infinité de solutions.</p>" }),
+  () => ({ enonce: "Un système a 2 équations et 3 inconnues, sans contradiction. Combien de solutions a-t-il&nbsp;?",
+      choix: [{t: "une infinité de solutions", ok: true}, {t: "exactement une solution", r: "Il y a au maximum 2 pivots pour 3 inconnues : au moins une inconnue est libre."}, {t: "aucune solution", r: "S'il n'y a pas de contradiction, le système a des solutions."}],
+      corr: "<p>Il y a au maximum deux pivots pour trois inconnues. Au moins une inconnue est libre, donc il y a une infinité de solutions.</p>" }),
   () => { const b = nonNul(-8, 8);
-    return { enonce: `Dans un problème de gestion (ateliers, budgets…), le pivot de Gauss fait apparaître la ligne $0=${b}$. Cela signifie que&nbsp;:`,
-      choix: [{t: "aucun plan ne respecte toutes les contraintes", ok: true}, {t: "plusieurs plans respectent toutes les contraintes", r: "Ce serait le cas avec $0=0$ et une inconnue libre."}, {t: "il faut produire 0 unité de chaque produit", r: `$0=${b}$ ne donne aucune valeur : c'est une impossibilité.`}],
-      corr: "<p>Une ligne $0=b$ ($b\\neq0$) : aucune solution, donc aucun plan ne satisfait toutes les contraintes à la fois.</p>" }; },
+    return { enonce: `Une entreprise cherche combien de produits fabriquer pour respecter toutes ses contraintes (heures de travail, budget…). Avec le pivot de Gauss, elle trouve la ligne $0=${b}$. Qu'est-ce que cela veut dire&nbsp;?`,
+      choix: [{t: "Elle ne peut pas respecter toutes les contraintes", ok: true}, {t: "Elle a plusieurs façons de respecter les contraintes", r: "Ce serait vrai avec $0=0$ et une inconnue libre."}, {t: "Elle doit fabriquer 0 unité de chaque produit", r: `$0=${b}$ ne donne pas la valeur des inconnues : cette ligne est impossible.`}],
+      corr: "<p>Avec une ligne $0=b$ ($b\\neq0$), il n'y a aucune solution. L'entreprise ne peut donc pas respecter toutes les contraintes à la fois.</p>" }; },
 ];
 qcmFinal($("#qcm-final"), {questions: QCM});
 

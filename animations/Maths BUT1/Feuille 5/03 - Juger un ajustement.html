@@ -429,19 +429,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="entete">
   <div class="sur">Feuille 5 · Notion 3 · environ 11 minutes, plus les exercices et le QCM</div>
   <h1>Juger un ajustement</h1>
-  <p class="chapeau">On peut toujours calculer une droite, même quand elle n'a aucun sens. Il faut donc une note pour la droite&nbsp;: c'est le rôle de <span class="m">R^2\text{.}</span> Et un coup d'œil aux erreurs.</p>
+  <p class="chapeau">On peut toujours calculer une droite de régression, même quand les points ne ressemblent pas du tout à une droite. Il faut donc vérifier que la droite est un bon choix. Pour cela, on calcule un nombre, <span class="m">R^2\text{,}</span> et on regarde les erreurs de la droite.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Une prévision se trompe toujours un peu</h2>
-<p>Pour un magasin de 400 m², la droite prévoit 24,3 milliers d'euros. En réalité, il en fait 22.</p>
+<p>Avec la droite de régression, on prévoit 24,3 milliers d'euros de chiffre d'affaires pour un magasin de 400 m². En réalité, ce magasin fait 22 milliers d'euros.</p>
 <div class="qcm">
-  <p class="question">Quelle est l'erreur, en gardant le signe&nbsp;?</p>
+  <p class="question">Quelle est l'erreur de la prévision, avec son signe&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: réel moins prévu. C'est le &lt;strong&gt;résidu&lt;/strong&gt;."><span><span class="m">22-24{,}3=-2{,}3</span> milliers d'euros</span></button>
-    <button type="button" data-v="non" data-r="Par convention, on calcule le réel &lt;strong&gt;moins&lt;/strong&gt; le prévu."><span><span class="m">24{,}3-22=2{,}3</span> milliers d'euros</span></button>
-    <button type="button" data-v="non" data-r="La meilleure droite laisse quand même des écarts."><span>0&nbsp;: la droite est la meilleure possible</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on calcule la valeur réelle moins la valeur prévue. Cette erreur s'appelle le &lt;strong&gt;résidu&lt;/strong&gt;."><span><span class="m">22-24{,}3=-2{,}3</span> milliers d'euros</span></button>
+    <button type="button" data-v="non" data-r="C'est dans l'autre sens&nbsp;: on calcule la valeur réelle &lt;strong&gt;moins&lt;/strong&gt; la valeur prévue."><span><span class="m">24{,}3-22=2{,}3</span> milliers d'euros</span></button>
+    <button type="button" data-v="non" data-r="Même la meilleure droite ne passe pas exactement par tous les points."><span>0, car c'est la meilleure droite possible</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -450,7 +450,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
 <h2>Une note entre 0 et 1</h2>
-<p>Éloignez les points de la droite, puis regardez les données en forme de courbe.</p>
+<p>Déplacez le curseur pour éloigner les points de la droite. Regardez comment <span class="m">R^2</span> change. Cliquez ensuite sur «&nbsp;une courbe&nbsp;».</p>
 <div class="scene">
 <div class="puces" id="p-j"><button type="button">presque une droite</button><button type="button">une courbe</button></div>
 <svg class="graphe" id="g-j" role="img" aria-label="Droite de régression et résidus"></svg>
@@ -458,18 +458,19 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="curseur"><label for="r-j">Dispersion</label><input id="r-j" type="range" min="0" max="4" step="0.5" value="1"><b id="v-r-j"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Sur la courbe, <span class="m">R^2</span> est élevé. Pourquoi la droite ne convient-elle pas&nbsp;?</p>
+  <p class="question">Avec «&nbsp;une courbe&nbsp;», <span class="m">R^2</span> est proche de 1. Pourtant, la droite n'est pas un bon choix. Pourquoi&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Des résidus bien répartis devraient changer de signe sans ordre."><span>les résidus sont positifs aux deux bouts et négatifs au milieu</span></button>
-    <button type="button" data-v="non" data-r="Ils ne le sont jamais vraiment."><span>les résidus ne sont pas nuls</span></button>
-    <button type="button" data-v="non" data-r="La pente n'est pas en cause."><span>la pente est trop forte</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Ici, les résidus sont positifs aux deux bouts et négatifs au milieu. Quand la droite est un bon choix, les signes + et − se mélangent sans ordre."><span>les signes des résidus ne sont pas mélangés</span></button>
+    <button type="button" data-v="non" data-r="C'est normal. Presque toujours, les points ne sont pas exactement sur la droite."><span>les résidus ne sont pas égaux à 0</span></button>
+    <button type="button" data-v="non" data-r="Le problème ne vient pas de la pente. Regardez les signes des résidus."><span>la pente est trop forte</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p>Résidu&nbsp;: <span class="m">e_i=y_i-\hat y_i\text{,}</span> où <span class="m">\hat y_i=ax_i+b</span> est la valeur prévue. La somme des résidus est toujours nulle.</p>
+<p>Résidu&nbsp;: <span class="m">e_i=y_i-\hat y_i\text{,}</span> où <span class="m">\hat y_i=ax_i+b</span> est la valeur prévue par la droite. La somme des résidus est toujours égale à 0.</p>
 <div class="md">R^2=1-\frac{V_{\text{résid}}}{V[Y]}=r^2</div>
-<p><span class="m">R^2</span> est la part de la variance de <span class="m">Y</span> expliquée par la droite.</p>
+<p><span class="m">V_{\text{résid}}</span> est la variance résiduelle&nbsp;: c'est la moyenne des carrés des résidus.</p>
+<p><span class="m">R^2</span> est la part de la variance de <span class="m">Y</span> expliquée par la droite. Il est toujours entre 0 et 1. Plus il est proche de 1, plus les points sont proches de la droite.</p>
 </div>
 </section>
 
@@ -479,30 +480,30 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <div class="encadre">
 <ol>
 <li>Calculer les valeurs prévues <span class="m">\hat y_i=ax_i+b\text{.}</span></li>
-<li>Calculer les résidus <span class="m">e_i=y_i-\hat y_i\text{.}</span> Leur somme doit être nulle&nbsp;: cela vérifie les calculs.</li>
-<li>Variance résiduelle&nbsp;: moyenne des <span class="m">e_i^2\text{.}</span></li>
-<li><span class="m">R^2=1-\frac{V_{\text{résid}}}{V[Y]}\text{,}</span> ou plus vite <span class="m">r^2\text{.}</span></li>
-<li>Interpréter <span class="m">R^2</span> en pourcentage, puis regarder l'ordre des signes des résidus.</li>
+<li>Calculer les résidus <span class="m">e_i=y_i-\hat y_i\text{.}</span> Leur somme doit être égale à 0. Sinon, il y a une erreur de calcul.</li>
+<li>Calculer la variance résiduelle&nbsp;: c'est la moyenne des <span class="m">e_i^2\text{.}</span></li>
+<li>Calculer <span class="m">R^2=1-\frac{V_{\text{résid}}}{V[Y]}\text{.}</span> Si on connaît déjà <span class="m">r\text{,}</span> on calcule plus vite <span class="m">R^2=r^2\text{.}</span></li>
+<li>Écrire <span class="m">R^2</span> en pourcentage et faire une phrase. Regarder aussi les signes des résidus&nbsp;: sont-ils mélangés&nbsp;?</li>
 </ol>
 </div>
 <h3>Exemple 1 · Les cinq magasins (guidé)</h3>
-<p>La droite est <span class="m">y=4{,}3x+7{,}1</span> et <span class="m">V[Y]=38{,}8\text{.}</span></p>
+<p>La droite est <span class="m">y=4{,}3x+7{,}1</span> et <span class="m">V[Y]=38{,}8\text{.}</span> Dans le tableau, <span class="m">\hat y_i</span> est le chiffre d'affaires prévu par la droite.</p>
 <div class="table-defile"><table class="loi"><thead><tr><th><span class="m">x_i</span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><th><span class="m">y_i</span></th><td>12</td><td>15</td><td>21</td><td>22</td><td>30</td></tr><tr><th><span class="m">\hat y_i</span></th><td>11,4</td><td>15,7</td><td>20</td><td>24,3</td><td>28,6</td></tr></tbody></table></div>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
   <p class="question">Que vaut le résidu du deuxième magasin&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: il vend un peu moins que prévu."><span><span class="m">15-15{,}7=-0{,}7</span></span></button>
-    <button type="button" data-v="non" data-r="Réel moins prévu."><span><span class="m">15{,}7-15=0{,}7</span></span></button>
-    <button type="button" data-v="non" data-r="On compare à la valeur prévue, pas à la moyenne."><span><span class="m">15-20=-5</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui. Le résidu est négatif&nbsp;: ce magasin vend un peu moins que prévu."><span><span class="m">15-15{,}7=-0{,}7</span></span></button>
+    <button type="button" data-v="non" data-r="C'est dans l'autre sens&nbsp;: la valeur réelle moins la valeur prévue."><span><span class="m">15{,}7-15=0{,}7</span></span></button>
+    <button type="button" data-v="non" data-r="Il faut soustraire la valeur prévue, pas la moyenne."><span><span class="m">15-20=-5</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Les résidus sont 0,6&nbsp;; −0,7&nbsp;; 1&nbsp;; −2,3 et 1,4. Leur somme est bien nulle.</p>
-<p>Leurs carrés ont pour somme <span class="m">0{,}36+0{,}49+1+5{,}29+1{,}96=9{,}1\text{.}</span></p>
+<p>Les résidus sont 0,6&nbsp;; −0,7&nbsp;; 1&nbsp;; −2,3 et 1,4. Leur somme est bien égale à 0.</p>
+<p>On met chaque résidu au carré, puis on additionne&nbsp;: <span class="m">0{,}36+0{,}49+1+5{,}29+1{,}96=9{,}1\text{.}</span></p>
 <div class="md">V_{\text{résid}}=\frac{9{,}1}5=1{,}82</div>
 </div>
 <div class="etape">
@@ -510,11 +511,11 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Comment le dire à un directeur&nbsp;?</p>
+  <p class="question">Comment expliquer ce résultat à un directeur&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui, au sens de la variance."><span>la surface explique environ 95&nbsp;% des différences de chiffre d'affaires entre ces magasins</span></button>
-    <button type="button" data-v="non" data-r="$R^2$ ne compte pas les prévisions exactes."><span>la droite est juste dans 95&nbsp;% des cas</span></button>
-    <button type="button" data-v="non" data-r="$R^2$ ne donne pas l'erreur de chaque prévision."><span>on se trompe de 5&nbsp;% sur chaque magasin</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Plus précisément, la droite explique environ 95&nbsp;% de la variance du chiffre d'affaires."><span>la surface explique environ 95&nbsp;% des différences de chiffre d'affaires entre ces magasins</span></button>
+    <button type="button" data-v="non" data-r="$R^2$ ne dit pas combien de prévisions sont exactes."><span>la droite est juste dans 95&nbsp;% des cas</span></button>
+    <button type="button" data-v="non" data-r="$R^2$ ne donne pas l'erreur pour chaque magasin."><span>on se trompe de 5&nbsp;% sur chaque magasin</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -525,21 +526,21 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>La droite est <span class="m">y=-1{,}8x+19{,}2</span> et <span class="m">V[Y]=13{,}2\text{.}</span></p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="-0.8" data-ok="Exact&nbsp;: $13-13{,}8\text{.}$" data-non="Calculez d'abord la valeur prévue pour $x=3\text{.}$" data-aide="$13-(-1{,}8\times3+19{,}2)\text{.}$">
-  <p class="question">Une voiture de 3 ans vaut 13 milliers d'euros. Que vaut son résidu&nbsp;?</p>
+<div class="saisie" data-reponse="-0.8" data-ok="Exact&nbsp;: $13-13{,}8\text{.}$" data-non="Calculez d'abord la valeur prévue pour $x=3\text{.}$ Puis calculez la valeur réelle moins la valeur prévue." data-aide="$13-(-1{,}8\times3+19{,}2)\text{.}$">
+  <p class="question">Une voiture de 3 ans coûte en réalité 13 milliers d'euros. Que vaut son résidu&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.24" data-ok="Exact." data-non="C'est une moyenne&nbsp;: divisez par 5." data-aide="$\frac{1{,}2}5\text{.}$">
+<div class="saisie" data-reponse="0.24" data-ok="Exact." data-non="$V_{\text{résid}}$ est la moyenne des carrés des résidus&nbsp;: divisez la somme par 5." data-aide="$\frac{1{,}2}5\text{.}$">
   <p class="question">La somme des carrés des 5 résidus vaut 1,2. Que vaut <span class="m">V_{\text{résid}}</span>&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="0.98" data-ok="Exact&nbsp;: l'âge explique environ 98&nbsp;% de la variance des prix." data-non="$1-\frac{V_{\text{résid}}}{V[Y]}\text{.}$" data-aide="$1-\frac{0{,}24}{13{,}2}\text{.}$">
+<div class="saisie" data-reponse="0.98" data-ok="Exact&nbsp;: l'âge explique environ 98&nbsp;% de la variance des prix." data-non="Utilisez la formule $1-\frac{V_{\text{résid}}}{V[Y]}\text{.}$" data-aide="$1-\frac{0{,}24}{13{,}2}\text{.}$">
   <p class="question">Que vaut <span class="m">R^2\text{,}</span> au centième près&nbsp;?</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -555,24 +556,24 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · <span class="m">r=-0{,}9</span></div>
+  <div class="titre">Copie A · On trouve <span class="m">r=-0{,}9</span></div>
   <button type="button" class="ligne" data-r="Juste.">Le lien est décroissant</button>
-  <button type="button" class="ligne" data-faux="Un carré est positif&nbsp;: $R^2=0{,}81\text{.}$"><span class="m">R^2=-0{,}81</span></button>
+  <button type="button" class="ligne" data-faux="Un carré n'est jamais négatif&nbsp;: $R^2=0{,}81\text{.}$"><span class="m">R^2=-0{,}81</span></button>
   <button type="button" class="ligne" data-r="Juste.">La droite explique 81&nbsp;% de la variance</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · <span class="m">V[Y]=50\text{,}</span> <span class="m">V_{\text{résid}}=10</span></div>
-  <button type="button" class="ligne" data-faux="C'est la part &lt;strong&gt;non&lt;/strong&gt; expliquée. $R^2=1-0{,}2=0{,}8\text{.}$"><span class="m">R^2=\frac{10}{50}=0{,}2</span></button>
+  <div class="titre">Copie B · On donne <span class="m">V[Y]=50</span> et <span class="m">V_{\text{résid}}=10</span></div>
+  <button type="button" class="ligne" data-faux="0,2 est la part de la variance qui n'est &lt;strong&gt;pas&lt;/strong&gt; expliquée par la droite. $R^2=1-0{,}2=0{,}8\text{.}$"><span class="m">R^2=\frac{10}{50}=0{,}2</span></button>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $50-10\text{.}$">La variance expliquée vaut 40</button>
-  <button type="button" class="ligne" data-r="Juste.">La droite est un assez bon résumé</button>
+  <button type="button" class="ligne" data-r="Juste.">La droite passe assez près des points</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Résidus&nbsp;: <span class="m">+3\text{,}</span> <span class="m">-1\text{,}</span> <span class="m">-3\text{,}</span> <span class="m">-2\text{,}</span> <span class="m">+3</span></div>
-  <button type="button" class="ligne" data-r="Juste.">Leur somme est nulle</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: plus, moins, moins, moins, plus.">Les signes suivent un ordre</button>
-  <button type="button" class="ligne" data-faux="Cet ordre montre une courbe. Une droite n'est pas adaptée.">La droite convient donc bien</button>
+  <div class="titre">Copie C · Les résidus sont <span class="m">+3\text{,}</span> <span class="m">-1\text{,}</span> <span class="m">-3\text{,}</span> <span class="m">-2\text{,}</span> <span class="m">+3</span></div>
+  <button type="button" class="ligne" data-r="Juste.">Leur somme est égale à 0</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: le premier et le dernier sont positifs, les trois du milieu sont négatifs.">Les signes ne sont pas mélangés</button>
+  <button type="button" class="ligne" data-faux="Les résidus sont positifs aux deux bouts et négatifs au milieu. Les points forment donc une courbe&nbsp;: une droite n'est pas un bon choix.">La droite est donc un bon choix</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -581,29 +582,29 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <section class="bloc" id="avous" data-exercices="3 (questions 3 et 4)">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une droite est donnée. Calculez un résidu, puis <span class="m">R^2\text{.}</span></p>
+<p>On vous donne la droite de régression. Calculez un résidu, puis <span class="m">R^2\text{.}</span></p>
 <div class="scene exo" id="exo"></div>
 </section>
 
 <section class="bloc" id="plus" data-exercices="12">
 <div class="num">6 · Pour aller plus loin</div>
 <h2>Quand les points suivent une courbe</h2>
-<p>Le nombre d'abonnés d'un service, en milliers, est de 10, 15, 22, 34 puis 50 pour <span class="m">t=0</span> à <span class="m">t=4\text{.}</span></p>
+<p>Un site de vidéos compte ses abonnés chaque année, de l'année <span class="m">t=0</span> à l'année <span class="m">t=4\text{.}</span> Il trouve 10, 15, 22, 34, puis 50 milliers d'abonnés.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
-  <p class="question">Quel modèle convient&nbsp;?</p>
+  <p class="question">Quel modèle décrit le mieux le nombre d'abonnés&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Les hausses en pourcentage sont presque constantes."><span>une croissance exponentielle&nbsp;: le nombre est multiplié par environ 1,5 chaque année</span></button>
-    <button type="button" data-v="non" data-r="Les hausses sont de 5, 7, 12 puis 16&nbsp;: elles augmentent."><span>une droite&nbsp;: le nombre augmente chaque année</span></button>
-    <button type="button" data-v="non" data-r="Regardez les quotients de deux valeurs voisines."><span>aucun modèle</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Le nombre d'abonnés augmente chaque année d'environ 50&nbsp;%."><span>une croissance exponentielle&nbsp;: le nombre est multiplié par environ 1,5 chaque année</span></button>
+    <button type="button" data-v="non" data-r="Avec une droite, la hausse serait la même chaque année. Ici, les hausses sont de 5, 7, 12, puis 16 milliers."><span>une droite&nbsp;: le nombre augmente chaque année</span></button>
+    <button type="button" data-v="non" data-r="Divisez chaque nombre par le nombre de l'année d'avant. Que remarquez-vous&nbsp;?"><span>aucun modèle</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>On pose <span class="m">z=\ln(y)\text{.}</span> Les points <span class="m">(t\,;z)</span> sont presque alignés, et la droite de régression est <span class="m">z=0{,}404t+2{,}3\text{.}</span></p>
-<p>On revient à <span class="m">y</span> avec l'exponentielle&nbsp;:</p>
+<p>On note <span class="m">y</span> le nombre d'abonnés, en milliers, et on calcule <span class="m">z=\ln(y)\text{.}</span> Les points <span class="m">(t\,;z)</span> sont presque alignés, et la droite de régression est <span class="m">z=0{,}404t+2{,}3\text{.}</span></p>
+<p>Pour retrouver <span class="m">y\text{,}</span> on utilise l'exponentielle&nbsp;:</p>
 <div class="md">y=e^{2{,}3}\times\left(e^{0{,}404}\right)^t\approx10\times1{,}5^t</div>
 </div>
 <div class="etape">
@@ -614,7 +615,7 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 </div>
 </div>
 <div class="etape">
-<p>Une croissance de 50&nbsp;% par an ne dure jamais longtemps&nbsp;: la prévision n'est valable qu'à court terme.</p>
+<p>Une hausse de 50&nbsp;% par an ne dure jamais longtemps. On peut donc utiliser ce modèle seulement pour prévoir une ou deux années.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -625,17 +626,17 @@ window.ANIM_SITE = "../../../index.html#but-1-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Résidu&nbsp;: valeur réelle moins valeur prévue.</li>
-<li>La somme des résidus est nulle&nbsp;: bon contrôle.</li>
-<li><span class="m">R^2=1-\frac{V_{\text{résid}}}{V[Y]}=r^2\text{,}</span> entre 0 et 1.</li>
+<li>Le résidu est la valeur réelle moins la valeur prévue.</li>
+<li>La somme des résidus est égale à 0. Cela permet de vérifier les calculs.</li>
+<li><span class="m">R^2=1-\frac{V_{\text{résid}}}{V[Y]}=r^2\text{.}</span> Ce nombre est entre 0 et 1.</li>
 <li><span class="m">R^2</span> est la part de la variance expliquée par la droite.</li>
-<li>Des résidus de signes ordonnés montrent une courbe.</li>
+<li>Si les signes des résidus ne sont pas mélangés (par exemple +, −, −, −, +), les points forment une courbe. Une droite n'est pas un bon choix.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 5</b>Exercice 3, questions 3 et 4 (la question 5 utilise l'élasticité, notion 9 de la feuille 4). Pour aller plus loin&nbsp;: exercice 12.</div>
   <div class="carte"><b>Dans le cours</b>Partie IV.4.5.</div>
-  <div class="carte"><b>Notion suivante</b>Corrélation ne veut pas dire cause.</div>
+  <div class="carte"><b>Notion suivante</b>Les pièges de la corrélation&nbsp;: un lien n'est pas toujours une cause.</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 1 GEA · Mathématiques pour la gestion · Thibault Caillet</p>
 </section>
@@ -770,7 +771,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -839,7 +840,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -924,7 +925,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1077,7 +1078,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1122,12 +1123,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1496,9 +1497,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1629,10 +1630,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2069,8 +2070,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2175,7 +2176,7 @@ function tirR(rmin = .6) {
     const S = regr(x, y); if (!S.vy || Math.abs(S.r) < rmin || Math.abs(S.r) > .998 || Math.abs(S.a * 100 - Math.round(S.a * 100)) > 1e-6) continue; S.a = rond(S.a, 2); S.b = rond(S.b, 6); return {T, ...S};
   }
 }
-const donnees = S => `On relève ${S.T.x} $x$ (${S.T.ux}) et ${S.T.y} $y$${S.T.uy === "contrats" ? "" : ` (${S.T.uy})`} pour 5 ${S.T.u}.${tabL([["$x_i$", ...S.x], ["$y_i$", ...S.y]])}`;
+const donnees = S => `Pour 5 ${S.T.u}, on a noté ${S.T.x} $x$ (${S.T.ux}) et ${S.T.y} $y$${S.T.uy === "contrats" ? "" : ` (${S.T.uy})`}.${tabL([["$x_i$", ...S.x], ["$y_i$", ...S.y]])}`;
 const affT = (a, b) => { const u = rond(a, 2), w = rond(b, 2), t = u ? `${u === 1 ? "" : u === -1 ? "-" : p4(u)}x` : ""; return w || !t ? `${t}${w < 0 ? "-" : t ? "+" : ""}${p4(Math.abs(w))}` : t; }; // sans terme nul
 
 /* ================= Animation : dispersion et courbe ================= */
@@ -2184,31 +2185,31 @@ const affT = (a, b) => { const u = rond(a, 2), w = rond(b, 2), t = u ? `${u === 
   maj = curseursS(["r-j"], d => {
     const y = k ? [3, 5, 10, 18, 29] : X.map((x, i) => 4.3 * x + 7.1 + d * E[i]), S = regr(X, y), R = repere($("#g-j"), {xmin: 0, xmax: 6, ymin: k ? -8 : 0, ymax: 40, pasX: 1, pasY: 10, hauteur: 300}); R.axes(); R.courbe(x => S.a * x + S.b);
     X.forEach((x, i) => R.segment(x, y[i], x, S.a * x + S.b, {couleur: "var(--pg)", epaisseur: 3, tirets: "none"})); X.forEach((x, i) => R.point(x, y[i], {couleur: "var(--texte)"}));
-    const e = X.map((x, i) => rond(y[i] - S.a * x - S.b, 1)), Vr = S.vy - S.a * S.cov; $("#m-j").innerHTML = avecTypo(`Résidus : ${e.map(v => (v > 0 ? "+" : "") + fr(v, 1)).join(" ; ")}. $V[Y]=${p4(S.vy, 1)}$ et $V_{\\text{résid}}=${p4(Math.max(0, Vr), 1)}$. $R^2=${p4(S.r ** 2, 2)}$${k ? ", mais les signes sont ordonnés : <strong>une droite ne convient pas</strong>" : ""}.`);
+    const e = X.map((x, i) => rond(y[i] - S.a * x - S.b, 1)), Vr = S.vy - S.a * S.cov; $("#m-j").innerHTML = avecTypo(`Résidus : ${e.map(v => (v > 0 ? "+" : "") + fr(v, 1)).join(" ; ")}. $V[Y]=${p4(S.vy, 1)}$ et $V_{\\text{résid}}=${p4(Math.max(0, Vr), 1)}$. $R^2=${p4(S.r ** 2, 2)}$${k ? ", mais les signes ne sont pas mélangés : <strong>une droite n'est pas un bon choix</strong>" : ""}.`);
   });
 })();
 
 /* ================= Générateur ================= */
 function tirerJ() {
   const S = tirR(), {T, x, y, a, b, vy, r} = S, i = choisir([0, 1, 3, 4]), h = rond(a * x[i] + b, 4), e = rond(y[i] - h, 4), Q = rond(somme(x.map((v, k) => (y[k] - a * v - b) ** 2)), 6), Vr = Q / 5; if (Math.abs(e) < .05 || Math.abs(Vr - Math.sqrt(Q)) < .005) return tirerJ(); // Q = 25 : √Q = Q / 5, une mauvaise réponse serait juste
-  return {consigne: `${donnees(S)}La droite de régression est $y=${affT(a, b)}$. On donne $V[Y]=${p4(vy, 2)}$ et la somme des carrés des résidus : $${p4(Q, 3)}$.`, empile: true, depart: `y=${affT(a, b)}`, brut: {val: 1 - Vr / vy, calc: corr2(x, y) ** 2, rel: true},
-    etapes: [pas(`quelle est la valeur prévue pour $x=${x[i]}$ ?`, [`$${p4(h, 3)}$`, "Oui."], "Remplacez $x$ dans l'équation de la droite.", [[`$${p4(y[i])}$`, "C'est la valeur observée."], [`$${p4(a * x[i], 3)}$`, "Il manque $b$."]], `\\hat y=${p4(h, 3)}`, "\\text{Prévision}"),
-      pas("que vaut son résidu ?", [`$${y[i]}-${h < 0 ? `(${p4(h, 3)})` : p4(h, 3)}=${p4(e, 3)}$`, "Oui."], "Valeur réelle moins valeur prévue.", [[`$${p4(h, 3)}-${y[i]}=${p4(-e, 3)}$`, "C'est le réel <strong>moins</strong> le prévu."], [`$${y[i]}-${p4(S.my)}=${p4(y[i] - S.my)}$`, "On compare à la prévision, pas à la moyenne."]], `e=${p4(e, 3)}`, "\\text{Résidu}"),
-      pas("que vaut la variance résiduelle ?", [`$\\frac{${p4(Q, 3)}}5=${p4(Vr, 4)}$`, "Oui."], "C'est la moyenne des carrés des résidus.", [[`$${p4(Q, 3)}$`, "C'est la somme : divisez par 5."], [`$\\sqrt{${p4(Q, 3)}}${eg(Math.sqrt(Q), 3)}$`, "On divise par 5, sans racine."]], `V_{\\text{résid}}=${p4(Vr, 4)}`, "\\text{Variance}")],
-    final: {question: "Que vaut $R^2$, à $10^{-3}$ près ?", options: choixP(1 - Vr / vy, [[Vr / vy, "C'est la part non expliquée."], [1 - Q / vy, "Il faut la variance résiduelle, pas la somme."], [Math.abs(r), "C'est $r$ sans son signe : il faut le carré."], [1 - vy / Vr, "La fraction est à l'envers."]], 3)}, verif: `La droite explique environ ${pc(1 - Vr / vy)} de la variance. C'est aussi $r^2$.`};
+  return {consigne: `${donnees(S)}La droite de régression est $y=${affT(a, b)}$. On donne $V[Y]=${p4(vy, 2)}$. La somme des carrés des résidus est $${p4(Q, 3)}$.`, empile: true, depart: `y=${affT(a, b)}`, brut: {val: 1 - Vr / vy, calc: corr2(x, y) ** 2, rel: true},
+    etapes: [pas(`quelle est la valeur prévue pour $x=${x[i]}$ ?`, [`$${p4(h, 3)}$`, "Oui."], `Remplacez $x$ par ${x[i]} dans l'équation de la droite.`, [[`$${p4(y[i])}$`, "C'est la valeur réelle, pas la valeur prévue par la droite."], [`$${p4(a * x[i], 3)}$`, "Vous avez oublié d'ajouter $b$, le nombre sans $x$."]], `\\hat y=${p4(h, 3)}`, "\\text{Prévision}"),
+      pas("que vaut son résidu ?", [`$${y[i]}-${h < 0 ? `(${p4(h, 3)})` : p4(h, 3)}=${p4(e, 3)}$`, "Oui."], "Le résidu est la valeur réelle moins la valeur prévue.", [[`$${p4(h, 3)}-${y[i]}=${p4(-e, 3)}$`, "C'est dans l'autre sens : la valeur réelle <strong>moins</strong> la valeur prévue."], [`$${y[i]}-${p4(S.my)}=${p4(y[i] - S.my)}$`, "Il faut soustraire la valeur prévue, pas la moyenne."]], `e=${p4(e, 3)}`, "\\text{Résidu}"),
+      pas("que vaut la variance résiduelle ?", [`$\\frac{${p4(Q, 3)}}5=${p4(Vr, 4)}$`, "Oui."], "C'est la moyenne des carrés des résidus.", [[`$${p4(Q, 3)}$`, "C'est la somme : divisez par 5."], [`$\\sqrt{${p4(Q, 3)}}${eg(Math.sqrt(Q), 3)}$`, "Il faut diviser par 5. On ne prend pas la racine carrée."]], `V_{\\text{résid}}=${p4(Vr, 4)}`, "\\text{Variance}")],
+    final: {question: "Que vaut $R^2$, à $10^{-3}$ près ?", options: choixP(1 - Vr / vy, [[Vr / vy, "C'est la part de la variance qui n'est pas expliquée par la droite. Calculez 1 moins ce nombre."], [1 - Q / vy, "Il faut utiliser la variance résiduelle, pas la somme des carrés."], [Math.abs(r), "C'est $r$ sans son signe : il faut encore le mettre au carré."], [1 - vy / Vr, "La fraction est à l'envers."]], 3)}, verif: `La droite explique environ ${pc(1 - Vr / vy)} de la variance. C'est aussi $r^2$.`};
 }
 guide(tirerJ, "l'exercice 3 (questions 3 et 4) de la feuille 5");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const S = tirR(), i = alea(0, 4), h = S.a * S.x[i] + S.b; return qNum({enonce: `La droite est $y=${affT(S.a, S.b)}$. On observe le point $(${S.x[i]}\\,;${S.y[i]})$. Quel est son résidu ?`, juste: rond(S.y[i] - h, 6), calcul: rond(S.y[i] - S.my - S.a * (S.x[i] - S.mx), 6), d: 2, faux: [[h - S.y[i], "Réel moins prévu."], [h, "C'est la valeur prévue."], [S.y[i] - S.a * S.x[i], "Il faut retirer aussi $b$."]], corr: `<p>Prévu : ${fr(rond(h, 2), 2)}. Résidu : $${p4(S.y[i] - h, 2)}$.</p>`}); },
-  () => { const r = choisir([.9, -.8, .7, -.95, .6]); return qNum({enonce: `$r=${p4(r)}$. Que vaut $R^2$ ?`, juste: rond(r * r, 4), calcul: Math.abs(r) * Math.abs(r), d: 4, faux: [[-r * r, "Un carré est positif."], [Math.abs(r), "Il faut élever au carré."], [Math.sqrt(Math.abs(r)), "On élève au carré, on ne prend pas la racine."]], corr: `<p>$R^2=r^2=${p4(r * r)}$.</p>`}); },
-  () => { const vy = choisir([20, 40, 50, 80]), k = choisir([.1, .2, .25, .3]), v = rond(vy * k, 4); return qNum({enonce: `$V[Y]=${vy}$ et $V_{\\text{résid}}=${p4(v)}$. Que vaut $R^2$ ?`, juste: 1 - k, calcul: (vy - v) / vy, d: 3, faux: [[k, "C'est la part non expliquée."], [vy - v, "C'est la variance expliquée : divisez par $V[Y]$."], [1 - 1 / k, "La fraction est à l'envers."]], corr: `<p>$1-\\frac{${p4(v)}}{${vy}}=${p4(1 - k)}$.</p>`}); },
-  () => { const p = choisir([64, 81, 90]); return qTexte(`On trouve $R^2=${p4(p / 100)}$. Quelle phrase est juste ?`, `la droite explique ${p} % de la variance de $Y$`, [[`${p} % des points sont sur la droite`, "Il se peut qu'aucun point ne soit sur la droite."], [`les prévisions sont justes à ${p} %`, "$R^2$ ne mesure pas l'erreur de chaque prévision."], [`$X$ est la cause de $Y$ à ${p} %`, "$R^2$ ne parle pas de cause."]], "<p>$R^2$ est la part de la variance expliquée.</p>"); },
-  () => { const L = [alea(1, 4), -alea(1, 4), alea(1, 3), -alea(1, 3)], s = -somme(L); return qNum({enonce: `Une droite de régression laisse cinq résidus. Les quatre premiers sont ${L.map(v => fr(v)).join(" ; ")}. Que vaut le cinquième ?`, juste: s, calcul: L.reduce((a, b) => a - b, 0), d: 2, faux: [[-s || 1, "La somme des cinq résidus est nulle."], [s + 2, "La somme des cinq résidus est nulle."], [s - 3, "La somme des cinq résidus est nulle."]], corr: "<p>La somme des résidus est nulle.</p>"}); },
-  () => { const L = choisir([[4, -1, -4, -2, 3], [-3, 1, 4, 1, -3]]); return qTexte(`Quand $x$ augmente, les résidus sont ${L.map(v => fr(v)).join(" ; ")}. Que faut-il en penser ?`, "les points suivent sans doute une courbe", [["la droite est parfaite : la somme est nulle", "La somme est toujours nulle."], ["il y a une erreur : certains sont négatifs", "C'est normal."], ["les résidus sont répartis sans ordre", "Regardez la suite des signes."]], "<p>Les signes sont ordonnés : un côté, puis l'autre, puis le premier.</p>", () => somme(L) === 0 ? [] : ["somme non nulle"]); },
-  () => { const [a, b] = choisir([[.95, .4], [.9, .3], [.85, .2]]); return qTexte(`Deux droites ont $R^2=${p4(a)}$ et $R^2=${p4(b)}$. Pour laquelle les points sont-ils les plus proches de la droite, par rapport à leur dispersion ?`, `celle de $R^2=${p4(a)}$`, [[`celle de $R^2=${p4(b)}$`, "Plus $R^2$ est proche de 1, meilleur est l'ajustement."], ["les deux autant", "Comparez les deux nombres."], ["on ne peut pas savoir", "C'est justement ce que mesure $R^2$."]], "<p>$R^2$ proche de 1 : la variance résiduelle est petite devant $V[Y]$.</p>"); },
-  () => { const h = alea(20, 50), e = alea(2, 6) * choisir([-1, 1]); return qTexte(`Un magasin réalise ${h + e} milliers d'euros. La droite prévoyait ${h}. Que dire ?`, `il fait ${e > 0 ? "mieux" : "moins bien"} que prévu : son résidu est ${e > 0 ? "positif" : "négatif"}`, [[`il fait ${e > 0 ? "moins bien" : "mieux"} que prévu : son résidu est ${e > 0 ? "négatif" : "positif"}`, "Réel moins prévu."], ["la droite est fausse", "Un écart est normal."], [`il fait ${e > 0 ? "mieux" : "moins bien"} que prévu : son résidu est nul`, "Un résidu nul signifie que la prévision est exacte."]], `<p>$${h + e}-${h}=${e}$.</p>`); },
+  () => { const S = tirR(), i = alea(0, 4), h = S.a * S.x[i] + S.b; return qNum({enonce: `La droite est $y=${affT(S.a, S.b)}$. On observe le point $(${S.x[i]}\\,;${S.y[i]})$. Quel est son résidu ?`, juste: rond(S.y[i] - h, 6), calcul: rond(S.y[i] - S.my - S.a * (S.x[i] - S.mx), 6), d: 2, faux: [[h - S.y[i], "C'est dans l'autre sens : la valeur réelle moins la valeur prévue."], [h, "C'est la valeur prévue, pas le résidu."], [S.y[i] - S.a * S.x[i], "Vous avez oublié $b$ dans la valeur prévue."]], corr: `<p>La valeur prévue est ${fr(rond(h, 2), 2)}. Le résidu est $${p4(S.y[i] - h, 2)}$.</p>`}); },
+  () => { const r = choisir([.9, -.8, .7, -.95, .6]); return qNum({enonce: `On trouve $r=${p4(r)}$. Que vaut $R^2$ ?`, juste: rond(r * r, 4), calcul: Math.abs(r) * Math.abs(r), d: 4, faux: [[-r * r, "Un carré n'est jamais négatif."], [Math.abs(r), "Il faut mettre $r$ au carré."], [Math.sqrt(Math.abs(r)), "Il faut mettre $r$ au carré, pas prendre la racine carrée."]], corr: `<p>$R^2=r^2=${p4(r * r)}$.</p>`}); },
+  () => { const vy = choisir([20, 40, 50, 80]), k = choisir([.1, .2, .25, .3]), v = rond(vy * k, 4); return qNum({enonce: `On donne $V[Y]=${vy}$ et $V_{\\text{résid}}=${p4(v)}$. Que vaut $R^2$ ?`, juste: 1 - k, calcul: (vy - v) / vy, d: 3, faux: [[k, "C'est la part de la variance qui n'est pas expliquée par la droite. Calculez 1 moins ce nombre."], [vy - v, "C'est la variance expliquée : divisez par $V[Y]$."], [1 - 1 / k, "La fraction est à l'envers."]], corr: `<p>$1-\\frac{${p4(v)}}{${vy}}=${p4(1 - k)}$.</p>`}); },
+  () => { const p = choisir([64, 81, 90]); return qTexte(`On trouve $R^2=${p4(p / 100)}$. Quelle phrase est juste ?`, `la droite explique ${p} % de la variance de $Y$`, [[`${p} % des points sont sur la droite`, "$R^2$ ne compte pas les points. Parfois, aucun point n'est sur la droite."], [`les prévisions sont justes à ${p} %`, "$R^2$ ne mesure pas l'erreur de chaque prévision."], [`$X$ est la cause de $Y$ à ${p} %`, "$R^2$ mesure un lien. Il ne dit pas que $X$ est la cause de $Y$."]], "<p>$R^2$ est la part de la variance de $Y$ expliquée par la droite.</p>"); },
+  () => { const L = [alea(1, 4), -alea(1, 4), alea(1, 3), -alea(1, 3)], s = -somme(L); return qNum({enonce: `On calcule une droite de régression avec cinq points. Les quatre premiers résidus sont ${L.map(v => fr(v)).join(" ; ")}. Que vaut le cinquième résidu ?`, juste: s, calcul: L.reduce((a, b) => a - b, 0), d: 2, faux: [[-s || 1, "Avec ce nombre, la somme des cinq résidus n'est pas nulle."], [s + 2, "Avec ce nombre, la somme des cinq résidus n'est pas nulle."], [s - 3, "Avec ce nombre, la somme des cinq résidus n'est pas nulle."]], corr: "<p>La somme des cinq résidus est toujours égale à 0.</p>"}); },
+  () => { const L = choisir([[4, -1, -4, -2, 3], [-3, 1, 4, 1, -3]]); return qTexte(`On range les points du plus petit $x$ au plus grand. Les résidus sont, dans cet ordre, ${L.map(v => fr(v)).join(" ; ")}. Que peut-on dire ?`, "les points forment sans doute une courbe", [["la droite est parfaite, car la somme est égale à 0", "La somme des résidus est toujours égale à 0, même quand la droite est un mauvais choix."], ["il y a une erreur, car certains résidus sont négatifs", "C'est normal : les points en dessous de la droite ont un résidu négatif."], ["les signes des résidus sont bien mélangés", "Regardez les signes : les trois du milieu sont pareils."]], "<p>Les deux résidus aux bouts ont le même signe. Les trois du milieu ont l'autre signe. Les points forment donc une courbe.</p>", () => somme(L) === 0 ? [] : ["somme non nulle"]); },
+  () => { const [a, b] = choisir([[.95, .4], [.9, .3], [.85, .2]]); return qTexte(`On calcule deux droites, avec des données différentes. Pour la première, $R^2=${p4(a)}$. Pour la deuxième, $R^2=${p4(b)}$. Quelle droite résume le mieux ses données ?`, `celle de $R^2=${p4(a)}$`, [[`celle de $R^2=${p4(b)}$`, "Plus $R^2$ est proche de 1, mieux la droite résume les données."], ["les deux droites sont aussi bonnes", "Les deux $R^2$ sont différents : comparez ces nombres."], ["on ne peut pas savoir", "On peut le savoir : $R^2$ sert à cela."]], "<p>Quand $R^2$ est proche de 1, la variance résiduelle est petite par rapport à $V[Y]$.</p>"); },
+  () => { const h = alea(20, 50), e = alea(2, 6) * choisir([-1, 1]); return qTexte(`Un magasin fait un chiffre d'affaires de ${h + e} milliers d'euros. Avec la droite, on avait prévu ${h} milliers d'euros. Que peut-on dire ?`, `il fait ${e > 0 ? "mieux" : "moins bien"} que prévu : son résidu est ${e > 0 ? "positif" : "négatif"}`, [[`il fait ${e > 0 ? "moins bien" : "mieux"} que prévu : son résidu est ${e > 0 ? "négatif" : "positif"}`, "Comparez la valeur réelle et la valeur prévue. Le résidu est la valeur réelle moins la valeur prévue."], ["la droite est fausse", "C'est normal d'avoir un petit écart entre la prévision et la réalité."], [`il fait ${e > 0 ? "mieux" : "moins bien"} que prévu : son résidu est égal à 0`, "Le résidu est égal à 0 seulement si la prévision est exacte."]], `<p>$${h + e}-${h}=${e}$.</p>`); },
 ]);
 demarrerS({N: 1200});
 </script>

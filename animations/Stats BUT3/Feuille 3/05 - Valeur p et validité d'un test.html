@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 3 · Notion 5 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>Valeur p et validité d'un test</h1>
-  <p class="chapeau">Un logiciel ne donne pas de région de rejet. Il affiche une «&nbsp;valeur p&nbsp;». Elle conduit à la même décision, à condition de savoir ce qu'elle mesure et de vérifier que le test convient.</p>
+  <p class="chapeau">Quand on fait un test avec un logiciel, il affiche une «&nbsp;valeur p&nbsp;». Avec ce nombre, on peut décider si on rejette <span class="m">H_0\text{.}</span> Mais il faut savoir ce que la valeur p veut dire. Il faut aussi vérifier qu'on a le droit de faire ce test.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Le logiciel affiche p = 0,03</h2>
-<p>Un logiciel teste si un délai moyen a changé. Il affiche&nbsp;: valeur p = 0,03.</p>
+<p>Une entreprise veut savoir si son délai moyen de livraison a changé. Elle fait un test avec un logiciel. Le logiciel affiche&nbsp;: valeur p = 0,03.</p>
 <div class="qcm">
   <p class="question">Que veut dire ce nombre&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. C'est une fréquence calculée en supposant $H_0$ vraie."><span>si rien n'avait changé, on aurait un écart au moins aussi grand dans 3&nbsp;% des échantillons</span></button>
-    <button type="button" data-v="non" data-r="C'est l'erreur la plus répandue. La valeur p suppose déjà que rien n'a changé."><span>il y a 3&nbsp;% de chances que rien n'ait changé</span></button>
-    <button type="button" data-v="non" data-r="La valeur p ne mesure pas la taille de l'écart."><span>le délai a changé de 3&nbsp;%</span></button>
+    <button type="button" data-v="ok" data-r="Oui. On suppose que $H_0$ est vraie (rien n'a changé). Puis on calcule la probabilité d'avoir un écart aussi grand, ou plus grand."><span>si rien n'a changé, 3&nbsp;% des échantillons donnent un écart aussi grand ou plus grand</span></button>
+    <button type="button" data-v="non" data-r="Beaucoup de gens font cette erreur. Pour calculer la valeur p, on suppose déjà que rien n'a changé. Elle ne peut donc pas dire si c'est vrai."><span>il y a 3&nbsp;% de chances que rien n'ait changé</span></button>
+    <button type="button" data-v="non" data-r="La valeur p ne dit pas si l'écart est grand ou petit."><span>le délai a changé de 3&nbsp;%</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>L'aire au-delà de l'observation</h2>
-<p>La zone jaune représente la valeur p. Déplacez la statistique observée et comparez l'aire au seuil de 5&nbsp;%.</p>
+<h2>La valeur p est une aire</h2>
+<p>L'aire de la zone jaune est la valeur p. Avec le curseur, changez la statistique observée. Comparez la valeur p au seuil de 5&nbsp;%.</p>
 <div class="scene">
 <div class="puces" id="p-vp"><button type="button">à droite</button><button type="button">à gauche</button><button type="button">bilatéral</button></div>
 <svg class="graphe" id="g-vp" role="img" aria-label="Valeur p"></svg>
@@ -456,18 +456,18 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="curseur"><label for="r-vp">Statistique observée</label><input id="r-vp" type="range" min="-3" max="3" step="0.1" value="1.4"><b id="v-r-vp"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Quand la statistique atteint exactement la valeur critique, que vaut la valeur p&nbsp;?</p>
+  <p class="question">La statistique est exactement égale à la valeur critique. Combien vaut alors la valeur p&nbsp;?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui. C'est pour cela que les deux méthodes donnent la même décision."><span>le seuil <span class="m">\alpha</span></span></button>
-    <button type="button" data-v="non" data-r="La valeur p n'est jamais nulle."><span>0</span></button>
-    <button type="button" data-v="non" data-r="C'est la valeur p d'un écart nul, dans un test d'un seul côté."><span>0,5</span></button>
+    <button type="button" data-v="non" data-r="Avec la loi normale, la valeur p n'est jamais égale à 0."><span>0</span></button>
+    <button type="button" data-v="non" data-r="Dans un test d'un seul côté, la valeur p est 0,5 quand la statistique est égale à 0."><span>0,5</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p>Valeur p <span class="m">\leq\alpha</span>&nbsp;: on rejette <span class="m">H_0\text{.}</span></p>
-<p>Valeur p <span class="m">&gt;\alpha</span>&nbsp;: on ne rejette pas <span class="m">H_0\text{.}</span></p>
-<p>Dans ce cours, la valeur p est toujours <strong>fournie</strong>.</p>
+<p>Si la valeur p est <span class="m">\leq\alpha\text{,}</span> on rejette <span class="m">H_0\text{.}</span></p>
+<p>Si la valeur p est <span class="m">&gt;\alpha\text{,}</span> on ne rejette pas <span class="m">H_0\text{.}</span></p>
+<p>Dans ce cours, l'énoncé <strong>donne</strong> toujours la valeur p. Vous n'avez pas à la calculer.</p>
 </div>
 </section>
 
@@ -476,46 +476,46 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>Vérifier, puis décider</h2>
 <div class="encadre">
 <ol>
-<li>Le test convient-il&nbsp;? Observations indépendantes, <span class="m">np_0\geq10</span> et <span class="m">n(1-p_0)\geq10\text{.}</span></li>
-<li>Le sens a-t-il été choisi avant de voir les données&nbsp;?</li>
+<li>A-t-on le droit de faire ce test&nbsp;? Pour une proportion, il faut des observations indépendantes, <span class="m">np_0\geq10</span> et <span class="m">n(1-p_0)\geq10\text{.}</span></li>
+<li>A-t-on choisi le sens du test et le seuil avant de voir les données&nbsp;?</li>
 <li>Comparer la valeur p au <strong>seuil</strong>, pas à la valeur critique.</li>
-<li>Conclure par une phrase, comme pour tout test.</li>
+<li>Conclure par une phrase, comme pour les autres tests.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Deux seuils, deux décisions (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un test bien construit donne une valeur p de 0,034.</p>
+<p>On fait un test. Les conditions sont vérifiées. La valeur p est 0,034.</p>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que décide-t-on au seuil de 5&nbsp;%&nbsp;?</p>
+  <p class="question">Quelle est la décision au seuil de 5&nbsp;%&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui."><span>on rejette <span class="m">H_0\text{,}</span> car <span class="m">0{,}034\leq0{,}05</span></span></button>
-    <button type="button" data-v="non" data-r="Une petite valeur p va contre $H_0\text{.}$"><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">0{,}034</span> est petit</span></button>
-    <button type="button" data-v="non" data-r="La valeur p se compare au seuil, pas à la valeur critique."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">0{,}034&lt;1{,}96</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: la valeur p est plus petite que le seuil."><span>on rejette <span class="m">H_0\text{,}</span> car <span class="m">0{,}034\leq0{,}05</span></span></button>
+    <button type="button" data-v="non" data-r="C'est le contraire&nbsp;: quand la valeur p est plus petite que le seuil, on rejette $H_0\text{.}$"><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">0{,}034</span> est petit</span></button>
+    <button type="button" data-v="non" data-r="Il faut comparer la valeur p au seuil, pas à la valeur critique."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">0{,}034&lt;1{,}96</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Et au seuil de 1&nbsp;%&nbsp;?</p>
+  <p class="question">Quelle est la décision au seuil de 1&nbsp;%&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. La décision dépend du seuil choisi à l'avance."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">0{,}034&gt;0{,}01</span></span></button>
-    <button type="button" data-v="non" data-r="$0{,}034$ dépasse $0{,}01\text{.}$"><span>on rejette <span class="m">H_0</span>&nbsp;: la décision est la même</span></button>
-    <button type="button" data-v="non" data-r="La valeur p suffit."><span>on ne peut pas savoir sans la statistique</span></button>
+    <button type="button" data-v="ok" data-r="Oui. La décision change avec le seuil. C'est pour cela qu'il faut choisir le seuil avant de faire le test."><span>on ne rejette pas <span class="m">H_0\text{,}</span> car <span class="m">0{,}034&gt;0{,}01</span></span></button>
+    <button type="button" data-v="non" data-r="Non, $0{,}034$ est plus grand que $0{,}01\text{,}$ donc on ne rejette pas $H_0\text{.}$"><span>on rejette <span class="m">H_0</span>&nbsp;: la décision est la même</span></button>
+    <button type="button" data-v="non" data-r="Si, on peut décider avec la valeur p et le seuil."><span>on ne peut pas savoir sans la statistique de test</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
-<h3>Exemple 2 · Un test à écarter (à vous)</h3>
+<h3>Exemple 2 · Un test qu'il ne faut pas faire (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Sur 60 factures, une seule contient une erreur. On veut tester <span class="m">p_0=0{,}04\text{.}</span></p>
-<div class="saisie" data-reponse="2.4" data-ok="Exact." data-non="Multipliez l'effectif par la proportion de référence." data-aide="$60\times0{,}04\text{.}$">
+<p>Une entreprise vérifie 60 factures. Une seule facture contient une erreur. L'entreprise veut faire un test sur la proportion de factures avec une erreur. La valeur de référence est <span class="m">p_0=0{,}04\text{.}</span></p>
+<div class="saisie" data-reponse="2.4" data-ok="Exact." data-non="Multipliez le nombre de factures par la proportion de référence." data-aide="$60\times0{,}04\text{.}$">
   <p class="question">Que vaut <span class="m">np_0</span>&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
@@ -523,17 +523,17 @@ window.ANIM_SITE = "../../../index.html#but-3";
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Que faut-il en conclure&nbsp;?</p>
+  <p class="question">Peut-on faire le test avec la loi normale&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui. Il faut un test binomial exact, avec une table ou un logiciel."><span>l'approximation normale ne convient pas&nbsp;: <span class="m">2{,}4&lt;10</span></span></button>
-    <button type="button" data-v="non" data-r="La condition porte sur $np_0$ et $n(1-p_0)\text{.}$"><span>le test convient, car <span class="m">60\geq30</span></span></button>
-    <button type="button" data-v="non" data-r="On n'a encore rien testé."><span><span class="m">H_0</span> est vraie</span></button>
+    <button type="button" data-v="ok" data-r="Oui. Il faut faire un autre test, le test binomial exact, avec une table ou un logiciel."><span>non, car <span class="m">2{,}4&lt;10</span></span></button>
+    <button type="button" data-v="non" data-r="Ce n'est pas la bonne condition. Il faut regarder $np_0$ et $n(1-p_0)\text{.}$"><span>oui, car <span class="m">60\geq30</span></span></button>
+    <button type="button" data-v="non" data-r="Une seule erreur ne pose pas de problème. Il faut regarder $np_0$ et $n(1-p_0)\text{.}$"><span>oui, car il y a une facture avec une erreur</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Un résultat de logiciel n'a de sens que si la méthode convient.</p>
+<p>Un logiciel donne toujours un résultat, même si on n'a pas le droit de faire le test. C'est à vous de vérifier les conditions.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
@@ -545,24 +545,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Valeur p = 0,20, seuil de 5&nbsp;%</div>
+  <div class="titre">Copie A · La valeur p est 0,20 et le seuil est de 5&nbsp;%</div>
   <button type="button" class="ligne" data-r="Juste.">On ne rejette pas <span class="m">H_0</span></button>
-  <button type="button" class="ligne" data-faux="La valeur p est calculée en supposant $H_0$ vraie. Elle ne dit pas si elle l'est.">Il y a 20&nbsp;% de chances que <span class="m">H_0</span> soit vraie</button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: il arrive dans 20&nbsp;% des échantillons.">Un tel écart est courant sous <span class="m">H_0</span></button>
+  <button type="button" class="ligne" data-faux="Pour calculer la valeur p, on suppose que $H_0$ est vraie. La valeur p ne peut donc pas donner la probabilité que $H_0$ soit vraie.">Il y a 20&nbsp;% de chances que <span class="m">H_0</span> soit vraie</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: si $H_0$ est vraie, 20&nbsp;% des échantillons donnent un écart aussi grand ou plus grand.">Si <span class="m">H_0</span> est vraie, cet écart n'est pas rare</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Valeur p = 0,002</div>
+  <div class="titre">Copie B · La valeur p est 0,002</div>
   <button type="button" class="ligne" data-r="Juste.">On rejette <span class="m">H_0</span> à 5&nbsp;% et à 1&nbsp;%</button>
-  <button type="button" class="ligne" data-faux="Un écart minuscule peut donner une valeur p très faible si l'échantillon est grand.">L'écart est donc très important</button>
-  <button type="button" class="ligne" data-r="Juste.">Les données sont peu compatibles avec <span class="m">H_0</span></button>
+  <button type="button" class="ligne" data-faux="La valeur p ne dit pas si l'écart est grand. Avec un très grand échantillon, même un tout petit écart donne une petite valeur p.">Donc l'écart est très grand</button>
+  <button type="button" class="ligne" data-r="Juste.">Si <span class="m">H_0</span> est vraie, un tel résultat est très rare</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · <span class="m">H_1:p\neq0{,}3</span> prévu, valeur p = 0,07</div>
+  <div class="titre">Copie C · On a choisi <span class="m">H_1:p\neq0{,}3</span> et le seuil de 5&nbsp;%. La valeur p est 0,07.</div>
   <button type="button" class="ligne" data-r="Juste.">On ne rejette pas <span class="m">H_0</span> à 5&nbsp;%</button>
-  <button type="button" class="ligne" data-r="Juste.">À 10&nbsp;%, on rejetterait <span class="m">H_0</span></button>
-  <button type="button" class="ligne" data-faux="Le seuil se fixe avant de voir le résultat.">On choisit alors le seuil de 10&nbsp;%</button>
+  <button type="button" class="ligne" data-r="Juste.">Avec un seuil de 10&nbsp;%, on rejette <span class="m">H_0</span></button>
+  <button type="button" class="ligne" data-faux="Il faut choisir le seuil avant de voir le résultat. On ne peut plus le changer après.">Donc on choisit maintenant le seuil de 10&nbsp;% pour rejeter <span class="m">H_0</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -571,7 +571,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="6">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Le test convient-il&nbsp;? Que dit la valeur p&nbsp;?</p>
+<p>Vérifiez d'abord les conditions du test. Puis utilisez la valeur p pour conclure.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -580,11 +580,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Valeur p&nbsp;: probabilité d'un résultat au moins aussi extrême, si <span class="m">H_0</span> est vraie.</li>
-<li>Valeur p <span class="m">\leq\alpha</span>&nbsp;: rejet. Valeur p <span class="m">&gt;\alpha</span>&nbsp;: non-rejet.</li>
-<li>On la compare au seuil, jamais à 1,645 ou 1,96.</li>
-<li>Ce n'est pas la probabilité que <span class="m">H_0</span> soit vraie.</li>
-<li>Avant tout&nbsp;: vérifier les conditions et fixer le seuil à l'avance.</li>
+<li>La valeur p est la probabilité d'avoir un écart aussi grand ou plus grand, si <span class="m">H_0</span> est vraie.</li>
+<li>Si la valeur p est <span class="m">\leq\alpha\text{,}</span> on rejette <span class="m">H_0\text{.}</span> Si elle est <span class="m">&gt;\alpha\text{,}</span> on ne rejette pas <span class="m">H_0\text{.}</span></li>
+<li>On compare la valeur p au seuil, jamais à 1,645 ou 1,96.</li>
+<li>La valeur p n'est pas la probabilité que <span class="m">H_0</span> soit vraie.</li>
+<li>Avant de faire le test, il faut vérifier les conditions et choisir le seuil.</li>
 </ol>
 </div>
 <div class="suite">
@@ -725,7 +725,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -794,7 +794,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -879,7 +879,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1032,7 +1032,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1077,12 +1077,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1451,9 +1451,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1584,10 +1584,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2024,8 +2024,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2114,35 +2114,35 @@ const PAGE = "st3n5";
 (() => {
   const S = ["d", "g", "b"]; let k = 0, maj = () => {}; pucesS("#p-vp", i => { k = i; maj(); });
   maj = curseursS(["r-vp"], z => { z = rond(z, 1); const s = S[k], a = Math.abs(z), p = pvN(z, s); rejetS($("#g-vp"), {obs: z, hauteur: 240, aire: s === "d" ? [[z, 4]] : s === "g" ? [[-4, z]] : [[a, 4], [-4, -a]]});
-    $("#m-vp").innerHTML = avecTypo(`Valeur p : ${p < .001 ? "moins de 0,001" : fr(rond(p, 3), 3)}. ${p <= .05 ? "Elle est inférieure à 0,05 : <strong>on rejette $H_0$</strong> au seuil de 5 %." : "Elle dépasse 0,05 : on ne rejette pas $H_0$ au seuil de 5 %."}`); });
+    $("#m-vp").innerHTML = avecTypo(`La valeur p est : ${p < .001 ? "moins de 0,001" : fr(rond(p, 3), 3)}. ${p <= .05 ? "Elle est inférieure à 0,05 : <strong>on rejette $H_0$</strong> au seuil de 5 %." : "Elle est supérieure à 0,05 : on ne rejette pas $H_0$ au seuil de 5 %."}`); });
 })();
 
 /* ================= Générateur ================= */
-const VAL = [["la part des clients satisfaits a changé", "b"], ["plus d'un client sur cinq revient", "d"], ["le taux d'erreur a baissé", "g"], ["la part des ventes en ligne dépasse l'objectif", "d"]];
+const VAL = [["la part des clients satisfaits a changé", "b"], ["plus d'un client sur cinq revient", "d"], ["le taux d'erreur a baissé", "g"], ["la part des ventes en ligne est supérieure à l'objectif", "d"]];
 function tirerVP() {
   const [h, s] = choisir(VAL), al = choisir([.05, .01, .1]), A = Math.round(al * 100), n = choisir([40, 60, 80, 150, 250, 400, 600]), P = choisir(/cinq/.test(h) ? [20] : /erreur/.test(h) ? [5, 10, 20] : [5, 10, 20, 30, 40]), p0 = P / 100, m = Math.min(n * p0, n * (1 - p0)), ok = m >= 10 - 1e-9, z = (s === "g" ? -1 : 1) * alea(60, 320) / 100, pv = rond(pvN(z, s), 3);
   if (Math.abs(pv - al) < .002 || pv === 0 || p0 + z * Math.sqrt(p0 * (1 - p0) / n) < 0) return tirerVP(); // proportion observée négative : impossible
   const rej = pv <= al;
-  const non = "le test normal ne convient pas : on ne conclut pas avec cette valeur p", R = `on rejette $H_0$ : les données mettent en évidence que ${h}`, N = `on ne rejette pas $H_0$ : les données ne permettent pas d'établir que ${h}`, bon = !ok ? non : rej ? R : N;
-  return {consigne: `On teste si ${h}, avec $p_0=${p4(p0)}$ et $n=${n}$. Un logiciel utilise le test normal et affiche une valeur p de ${fr(pv, 3)}. Le seuil est de ${A} %.`, empile: true, depart: `\\text{valeur p}=${p4(pv, 3)}\\qquad\\alpha=${p4(al)}`, brut: {val: n * p0, calc: n * P / 100, texte: true, rej: pvN(z, s) <= al, pv: pvN(z, s), alpha: al},
-    etapes: [pas("quelle condition faut-il vérifier ?", ["$np_0\\geq10$ et $n(1-p_0)\\geq10$", "Oui."], "Ce sont les effectifs attendus sous $H_0$.", [["$n\\geq30$", "Pour une proportion, la condition porte sur $np_0$ et $n(1-p_0)$."], ["valeur p $\\geq0{,}05$", "C'est une comparaison pour décider, pas une condition."]], `np_0=${p4(n * p0)}\\qquad n(1-p_0)=${p4(n * (1 - p0))}`, "\\text{Effectifs}"),
-      pas("le test normal convient-il ?", ok ? ["oui : les deux effectifs sont d'au moins 10", "Oui."] : [`non : $np_0=${p4(n * p0)}<10$`, "Oui : l'approximation n'est pas justifiée."], "Comparez les deux effectifs à 10.", ok ? [["non : l'échantillon est trop petit", "Les deux effectifs sont suffisants."], ["non : il faut connaître $\\sigma$", "On étudie une proportion."]] : [["oui : le logiciel a donné un résultat", "Un logiciel calcule même quand la méthode ne convient pas."], ["oui : un seul effectif suffit", "Il faut les deux."]], ok ? "\\text{Conditions remplies}" : "\\text{Conditions non remplies}", "\\text{Validité}"),
-      pas("à quoi compare-t-on une valeur p ?", [`au seuil : $${p4(pv, 3)}${rej ? "\\leq" : ">"}${p4(al)}$`, "Oui."], "Ce sont deux probabilités.", [[`à la valeur critique : $${p4(pv, 3)}<${p4(zq(s === "b" ? .975 : .95))}$`, "On ne compare pas une probabilité à une borne."], ["à $np_0$", "$np_0$ sert à vérifier les conditions."]], `${p4(pv, 3)}${rej ? "\\leq" : ">"}${p4(al)}`, "\\text{Comparaison}")],
-    final: {question: "Quelle est la conclusion ?", options: [R, N, non].map(t => ({choix: t, v: t === bon ? "ok" : "non", r: t === bon ? "Oui." : !ok ? "Les conditions ne sont pas remplies." : t === non ? "Les conditions sont remplies." : "Comparez la valeur p au seuil."}))}, verif: ok ? "La décision dépend du seuil, fixé à l'avance." : "Il faudrait un test binomial exact."};
+  const non = "on ne peut pas conclure avec cette valeur p, car les conditions du test sont fausses", R = `on rejette $H_0$ : les données montrent que ${h}`, N = `on ne rejette pas $H_0$ : les données ne permettent pas de dire que ${h}`, bon = !ok ? non : rej ? R : N;
+  return {consigne: `On teste si ${h}, avec $p_0=${p4(p0)}$ et $n=${n}$. Un logiciel fait le test avec la loi normale. La valeur p est ${fr(pv, 3)}. Le seuil est de ${A} %.`, empile: true, depart: `\\text{valeur p}=${p4(pv, 3)}\\qquad\\alpha=${p4(al)}`, brut: {val: n * p0, calc: n * P / 100, texte: true, rej: pvN(z, s) <= al, pv: pvN(z, s), alpha: al},
+    etapes: [pas("quelle condition faut-il vérifier ?", ["$np_0\\geq10$ et $n(1-p_0)\\geq10$", "Oui."], "Il faut calculer le nombre de succès et le nombre d'échecs qu'on attend si $H_0$ est vraie.", [["$n\\geq30$", "Pour une proportion, il faut regarder $np_0$ et $n(1-p_0)$."], ["valeur p $\\geq0{,}05$", "On compare la valeur p et le seuil pour décider. Ce n'est pas une condition du test."]], `np_0=${p4(n * p0)}\\qquad n(1-p_0)=${p4(n * (1 - p0))}`, "\\text{Effectifs}"),
+      pas("peut-on faire le test avec la loi normale ?", ok ? ["oui : les deux nombres sont supérieurs ou égaux à 10", "Oui."] : [`non : $np_0=${p4(n * p0)}<10$`, "Oui : une condition est fausse, donc on ne peut pas faire ce test."], "Comparez les deux nombres à 10.", ok ? [["non : l'échantillon est trop petit", "Si, il est assez grand : les deux nombres sont supérieurs ou égaux à 10."], ["non : il faut connaître $\\sigma$", "On n'a pas besoin de $\\sigma$ pour un test sur une proportion."]] : [["oui : le logiciel a donné un résultat", "Un logiciel donne un résultat même quand on n'a pas le droit de faire le test."], ["oui : une seule condition suffit", "Non, il faut les deux conditions."]], ok ? "\\text{Conditions remplies}" : "\\text{Conditions non remplies}", "\\text{Validité}"),
+      pas("à quoi faut-il comparer la valeur p ?", [`au seuil : $${p4(pv, 3)}${rej ? "\\leq" : ">"}${p4(al)}$`, "Oui."], "La valeur p est une probabilité. Il faut la comparer à une autre probabilité.", [[`à la valeur critique : $${p4(pv, 3)}<${p4(zq(s === "b" ? .975 : .95))}$`, "On compare la statistique de test à la valeur critique, pas la valeur p."], ["à $np_0$", "On utilise $np_0$ pour vérifier les conditions, pas pour décider."]], `${p4(pv, 3)}${rej ? "\\leq" : ">"}${p4(al)}`, "\\text{Comparaison}")],
+    final: {question: "Quelle est la conclusion ?", options: [R, N, non].map(t => ({choix: t, v: t === bon ? "ok" : "non", r: t === bon ? "Oui." : !ok ? "Attention : une condition du test est fausse, donc on ne peut pas utiliser cette valeur p." : t === non ? "Si, on peut conclure : les deux conditions sont vérifiées." : "Comparez encore la valeur p au seuil."}))}, verif: ok ? "La décision dépend du seuil. Il faut le choisir avant de faire le test." : "Il faut faire un autre test : le test binomial exact."};
 }
 guide(tirerVP, "l'exercice 6 de la feuille 3");
 
 /* ================= QCM final ================= */
 const vp = () => choisir([.003, .008, .02, .03, .04, .06, .08, .12, .25]);
 qcmP([
-  () => { const p = vp(), a = choisir([.05, .01, .1]), r = p <= a; return qTexte(`La valeur p est de ${fr(p, 3)}. Que décide-t-on au seuil de ${fr(a * 100)} % ?`, r ? "on rejette $H_0$" : "on ne rejette pas $H_0$", [[r ? "on ne rejette pas $H_0$" : "on rejette $H_0$", `$${p4(p)}${r ? "\\leq" : ">"}${p4(a)}$.`], ["on ne peut pas décider sans valeur critique", "La valeur p et le seuil suffisent."], ["on accepte $H_0$ : elle est prouvée", "Un test ne prouve jamais $H_0$."]], `<p>$${p4(p)}${r ? "\\leq" : ">"}${p4(a)}$.</p>`); },
-  () => { const p = choisir([.02, .03, .04]); return qTexte(`La valeur p est de ${fr(p, 3)}. Pour quels seuils rejette-t-on $H_0$ ?`, "à 5 % et à 10 %, mais pas à 1 %", [["à 1 %, 5 % et 10 %", `$${p4(p)}>0{,}01$.`], ["à 1 % seulement", "On rejette quand la valeur p est inférieure au seuil."], ["à aucun de ces seuils", `$${p4(p)}\\leq0{,}05$.`]], "<p>On rejette dès que le seuil atteint la valeur p.</p>", () => p > .01 && p <= .05 ? [] : ["valeur p mal choisie"]); },
-  () => { const p = choisir([4, 8, 15, 30]); return qTexte(`La valeur p est de ${fr(p / 100)}. Quelle phrase est juste ?`, `si $H_0$ est vraie, ${p} % des échantillons donnent un écart au moins aussi grand`, [[`$H_0$ a ${p} % de chances d'être vraie`, "La valeur p est calculée en supposant $H_0$ vraie."], [`$H_1$ a ${100 - p} % de chances d'être vraie`, "La valeur p n'est pas la probabilité d'une hypothèse."], [`l'écart observé est de ${p} %`, "Elle ne mesure pas la taille de l'écart."]], "<p>C'est une fréquence calculée sous $H_0$.</p>"); },
-  () => { const n = choisir([20, 25, 30, 40]), P = choisir([5, 10, 15]), v = n * P / 100; return qTexte(`$n=${n}$ et $p_0=${p4(P / 100)}$. Peut-on utiliser le test normal ?`, `non : $np_0=${p4(v)}<10$`, [["oui, si le logiciel donne une valeur p", "Un logiciel calcule même quand la méthode ne convient pas."], [`oui : $n(1-p_0)=${p4(n - v)}\\geq10$`, "Il faut les deux conditions."], ["oui, à condition de prendre un seuil de 1 %", "Changer le seuil ne répare pas la méthode."]], "<p>Il faut un test binomial exact, avec une table ou un logiciel.</p>", () => v < 10 ? [] : ["condition remplie"]); },
-  () => qTexte("Le seuil prévu était 5 %. La valeur p est de 0,07. L'analyste décide de prendre un seuil de 10 %. Que penser de ce choix ?", "il n'est pas valable : le seuil se fixe avant de voir le résultat", [["il est valable : 0,07 est inférieur à 0,10", "Le calcul est juste, mais la démarche ne l'est pas."], ["il est valable si l'échantillon est grand", "La taille ne change rien au problème."], ["il faudrait plutôt prendre 1 %", "Le seuil prévu était 5 % : il ne faut pas le changer."]], "<p>Choisir le seuil après coup permet de conclure ce que l'on veut.</p>"),
-  () => { const z = choisir([1.7, 1.8, 1.9]), s = choisir(["d", "b"]), p = pvN(z, s); return qTexte(`Un test ${NOMSENS[s]} donne une valeur p de ${fr(rond(p, 3), 3)}. Au seuil de 5 %, la statistique est-elle dans la région de rejet ?`, p <= .05 ? "oui" : "non", [[p <= .05 ? "non" : "oui", "Comparez la valeur p à 0,05."], ["on ne peut pas savoir", "Les deux méthodes donnent toujours la même décision."]], "<p>Valeur p $\\leq\\alpha$ exactement quand la statistique est dans la région de rejet.</p>", () => rejette(z, s === "b" ? 1.96 : 1.645, s) === (p <= .05) ? [] : ["décision fausse"]); },
-  () => { const n = choisir([50, 80, 100]).toString(); return qTexte(`Sur une très grande enquête, un écart de 0,1 point donne une valeur p de 0,001. Que faut-il en penser ?`, "l'écart est réel, mais sans doute sans importance pratique", [["l'écart est très important", "La valeur p ne mesure pas la taille de l'écart."], ["l'écart vient du hasard", "Une valeur p si faible rend cette explication peu crédible."], ["le test est faux", "Un grand échantillon détecte de très petits écarts."]], "<p>Significatif ne veut pas dire important.</p>"); },
-  () => { const c = choisir([1.645, 1.96, 2.576]), p = choisir([.01, .03, .2]); return qTexte(`Un logiciel donne une valeur p de $${p4(p)}$. Un étudiant écrit : « $${p4(p)}<${p4(c, 3)}$, donc on ne rejette pas $H_0$. » Quelle est son erreur ?`, "il compare une valeur p à une valeur critique", [["il a mal lu la table", "La borne est juste, mais elle ne se compare pas à une probabilité."], ["il fallait prendre la valeur absolue", "Une valeur p est toujours positive."], ["aucune : son raisonnement est juste", "La comparaison n'a pas de sens."]], "<p>La valeur p se compare au seuil. La statistique se compare à la valeur critique.</p>"); },
+  () => { const p = vp(), a = choisir([.05, .01, .1]), r = p <= a; return qTexte(`La valeur p est de ${fr(p, 3)}. Quelle est la décision au seuil de ${fr(a * 100)} % ?`, r ? "on rejette $H_0$" : "on ne rejette pas $H_0$", [[r ? "on ne rejette pas $H_0$" : "on rejette $H_0$", `Comparez encore la valeur p au seuil : $${p4(p)}${r ? "\\leq" : ">"}${p4(a)}$.`], ["on ne peut pas décider sans valeur critique", "Si, on peut : la valeur p et le seuil suffisent."], ["on accepte $H_0$ : elle est prouvée", "Un test ne prouve jamais que $H_0$ est vraie."]], `<p>On compare la valeur p au seuil : $${p4(p)}${r ? "\\leq" : ">"}${p4(a)}$.</p>`); },
+  () => { const p = choisir([.02, .03, .04]); return qTexte(`La valeur p est de ${fr(p, 3)}. Avec quels seuils rejette-t-on $H_0$ ?`, "à 5 % et à 10 %, mais pas à 1 %", [["à 1 %, à 5 % et à 10 %", `$${p4(p)}>0{,}01$, donc on ne rejette pas $H_0$ à 1 %.`], ["à 1 % seulement", "C'est le contraire : on rejette quand la valeur p est inférieure ou égale au seuil."], ["avec aucun de ces trois seuils", `$${p4(p)}\\leq0{,}05$, donc on rejette $H_0$ à 5 %.`]], "<p>On rejette $H_0$ quand la valeur p est inférieure ou égale au seuil.</p>", () => p > .01 && p <= .05 ? [] : ["valeur p mal choisie"]); },
+  () => { const p = choisir([4, 8, 15, 30]); return qTexte(`La valeur p est de ${fr(p / 100)}. Quelle phrase est juste ?`, `si $H_0$ est vraie, ${p} % des échantillons donnent un écart aussi grand ou plus grand`, [[`$H_0$ a ${p} % de chances d'être vraie`, "Pour calculer la valeur p, on suppose que $H_0$ est vraie. Elle ne donne donc pas la probabilité que $H_0$ soit vraie."], [`$H_1$ a ${100 - p} % de chances d'être vraie`, "La valeur p ne donne pas la probabilité qu'une hypothèse soit vraie."], [`l'écart observé est de ${p} %`, "La valeur p ne dit pas si l'écart est grand ou petit."]], "<p>On calcule toujours la valeur p en supposant que $H_0$ est vraie.</p>"); },
+  () => { const n = choisir([20, 25, 30, 40]), P = choisir([5, 10, 15]), v = n * P / 100; return qTexte(`On veut tester une proportion avec $n=${n}$ et $p_0=${p4(P / 100)}$. Peut-on faire le test avec la loi normale ?`, `non : $np_0=${p4(v)}<10$`, [["oui, si le logiciel donne une valeur p", "Un logiciel donne une valeur p même quand on n'a pas le droit de faire le test."], [`oui : $n(1-p_0)=${p4(n - v)}\\geq10$`, "Il faut vérifier les deux conditions, et l'autre est fausse."], ["oui, si on prend un seuil de 1 %", "Le seuil ne change pas les conditions du test."]], "<p>Il faut faire un autre test, le test binomial exact, avec une table ou un logiciel.</p>", () => v < 10 ? [] : ["condition remplie"]); },
+  () => qTexte("Avant le test, un étudiant choisit un seuil de 5 %. La valeur p est 0,07. Alors il change et prend un seuil de 10 %. A-t-il le droit ?", "non : il faut choisir le seuil avant de voir le résultat", [["oui : 0,07 est inférieur à 0,10", "La comparaison est juste, mais on n'a pas le droit de changer le seuil après le test."], ["oui, si l'échantillon est grand", "Même avec un grand échantillon, on n'a pas le droit de changer le seuil après le test."], ["non : il fallait changer pour un seuil de 1 %", "Le seuil choisi est 5 % : il ne faut pas le changer."]], "<p>Si on choisit le seuil après avoir vu la valeur p, on peut toujours trouver la conclusion qu'on veut.</p>"),
+  () => { const z = choisir([1.7, 1.8, 1.9]), s = choisir(["d", "b"]), p = pvN(z, s); return qTexte(`On fait un test ${NOMSENS[s]}. La valeur p est ${fr(rond(p, 3), 3)}. Au seuil de 5 %, la statistique est-elle dans la région de rejet ?`, p <= .05 ? "oui" : "non", [[p <= .05 ? "non" : "oui", "Comparez la valeur p à 0,05."], ["on ne peut pas savoir", "Si, on peut savoir : la valeur p et la région de rejet donnent toujours la même décision."]], "<p>Si la valeur p est $\\leq\\alpha$, la statistique est dans la région de rejet. Sinon, elle est en dehors.</p>", () => rejette(z, s === "b" ? 1.96 : 1.645, s) === (p <= .05) ? [] : ["décision fausse"]); },
+  () => { const n = choisir([50, 80, 100]).toString(); return qTexte(`Dans une très grande enquête, on trouve un écart de 0,1 point avec la référence. La valeur p est 0,001. Que peut-on dire ?`, "l'écart est significatif, mais il est très petit", [["l'écart est significatif, donc il est très grand", "Non, 0,1 point est un tout petit écart. La valeur p ne dit pas si l'écart est grand."], ["l'écart est sûrement dû au hasard", "Avec une valeur p aussi petite, le hasard explique très mal cet écart."], ["le test est faux", "Non : avec un très grand échantillon, un test peut voir de très petits écarts."]], "<p>« Significatif » ne veut pas dire « important ».</p>"); },
+  () => { const c = choisir([1.645, 1.96, 2.576]), p = choisir([.01, .03, .2]); return qTexte(`Un logiciel affiche une valeur p de $${p4(p)}$. Un étudiant écrit : « $${p4(p)}<${p4(c, 3)}$, donc on ne rejette pas $H_0$. » Quelle est son erreur ?`, "il compare une valeur p à une valeur critique", [["il n'a pas pris la bonne valeur critique", "Le problème n'est pas là : il ne faut pas comparer la valeur p à une valeur critique."], ["il a oublié la valeur absolue", "Une valeur p est toujours positive : on n'a pas besoin de la valeur absolue."], ["il n'y a pas d'erreur", "Si : on ne peut pas comparer une valeur p à une valeur critique."]], "<p>On compare la valeur p au seuil. On compare la statistique de test à la valeur critique.</p>"); },
 ]);
 demarrerS();
 </script>

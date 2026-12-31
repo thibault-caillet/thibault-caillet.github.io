@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 5 · environ 13 minutes, plus les exercices et le QCM</div>
   <h1>Moyenne pondérée : passer par les totaux</h1>
-  <p class="chapeau">On n'additionne pas des moyennes, on additionne des totaux. Avec cette seule idée, on réunit des groupes, on fixe un objectif et on évalue un stock.</p>
+  <p class="chapeau">Il ne faut pas additionner des moyennes. Il faut additionner des totaux. Avec cette idée, on peut trouver la moyenne de deux groupes réunis, savoir comment atteindre un objectif et calculer la valeur d'un stock.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Le ticket moyen d'un restaurant</h2>
-<p>Un restaurant sert 90 clients le midi, qui dépensent 16 € en moyenne. Le soir, il sert 30 clients, qui dépensent 32 € en moyenne.</p>
+<h2>La dépense moyenne au restaurant</h2>
+<p>Le midi, un restaurant a 90 clients. Ils dépensent 16 € en moyenne. Le soir, il a 30 clients. Ils dépensent 32 € en moyenne.</p>
 <div class="qcm">
-  <p class="question">Combien un client dépense-t-il en moyenne sur toute la journée ?</p>
+  <p class="question">Sur toute la journée, combien un client dépense-t-il en moyenne ?</p>
   <div class="choix">
     <button type="button" data-v="ok" data-r="Oui. La recette est $90\times16+30\times32=2400$ €, pour 120 clients : $\frac{2400}{120}=20$ €."><span>20 €</span></button>
-    <button type="button" data-v="non" data-r="24 est au milieu de 16 et 32. Mais les clients du midi sont trois fois plus nombreux : ils comptent davantage."><span>24 €</span></button>
-    <button type="button" data-v="non" data-r="$16+32=48$. Une moyenne ne dépasse jamais la plus grande des deux valeurs."><span>48 €</span></button>
+    <button type="button" data-v="non" data-r="24 est au milieu de 16 et 32. Mais il y a trois fois plus de clients le midi. Ils comptent donc plus dans la moyenne."><span>24 €</span></button>
+    <button type="button" data-v="non" data-r="$16+32=48$. C'est impossible : la moyenne ne peut pas être plus grande que 32."><span>48 €</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee">
 <div class="num">2 · L'idée</div>
-<h2>Une largeur, une hauteur, une surface</h2>
-<p>Chaque rectangle est un groupe. Sa largeur est le nombre de clients, sa hauteur est leur dépense moyenne. Sa <strong>surface</strong> est donc la recette. Changez le nombre de clients, puis répartissez la recette.</p>
+<h2>Voir la moyenne avec des rectangles</h2>
+<p>Chaque rectangle est un groupe. Sa largeur est le nombre de clients. Sa hauteur est leur dépense moyenne. Sa <strong>surface</strong> est donc la recette (largeur × hauteur). Changez le nombre de clients, puis choisissez « recette répartie également » : on imagine que tous les clients dépensent la même somme.</p>
 <div class="scene">
 <div class="puces" id="p-vue"><button type="button">les deux groupes</button><button type="button">recette répartie également</button></div>
 <svg class="graphe" id="g-rec" role="img" aria-label="Deux rectangles, midi et soir, et une ligne jaune à la hauteur de la moyenne d'ensemble"></svg>
@@ -457,11 +457,11 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="curseur"><label for="r-b">Clients le soir</label><input id="r-b" type="range" min="20" max="120" step="10" value="30"><b id="v-r-b"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Avec 90 clients le midi et 30 le soir, chaque client du soir dépense 4 € de plus. De combien augmente la dépense moyenne de la journée ?</p>
+  <p class="question">Il y a 90 clients le midi et 30 clients le soir. Chaque client du soir dépense maintenant 4 € de plus. De combien la dépense moyenne de la journée augmente-t-elle ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : la recette augmente de $30\times4=120$ €, partagés entre 120 clients."><span>de 1 €</span></button>
-    <button type="button" data-v="non" data-r="Seuls les clients du soir dépensent plus. La hausse se répartit sur les 120 clients de la journée."><span>de 4 €</span></button>
-    <button type="button" data-v="non" data-r="Ce serait vrai avec autant de clients le midi que le soir. Le soir ne pèse ici qu'un quart des clients."><span>de 2 €</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la recette augmente de $30\times4=120$ €. On partage cette somme entre les 120 clients de la journée."><span>de 1 €</span></button>
+    <button type="button" data-v="non" data-r="Seuls les clients du soir dépensent plus. Il faut partager l'augmentation de la recette entre les 120 clients de la journée."><span>de 4 €</span></button>
+    <button type="button" data-v="non" data-r="Ce serait vrai avec le même nombre de clients le midi et le soir. Mais ici, seulement un quart des clients viennent le soir."><span>de 2 €</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -469,94 +469,94 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p><strong>Total.</strong> Le total d'un groupe est son effectif multiplié par sa moyenne : $n\times\bar x$.</p>
 <p><strong>Moyenne de l'ensemble.</strong> C'est la somme des totaux divisée par la somme des effectifs :</p>
 <div class="md">\bar x=\frac{n_1\bar x_1+n_2\bar x_2}{n_1+n_2}</div>
-<p>On dit que chaque moyenne est <strong>pondérée</strong> par son effectif. Le résultat est plus proche de la moyenne du groupe le plus nombreux.</p>
+<p>On dit que chaque moyenne est <strong>pondérée</strong> par son effectif : le groupe le plus nombreux compte plus. Le résultat est donc plus proche de la moyenne de ce groupe.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="5 et 6">
 <div class="num">3 · La méthode</div>
-<h2>Moyenne, total, puis moyenne</h2>
+<h2>Passer de la moyenne au total, puis du total à la moyenne</h2>
 <div class="encadre">
 <ol>
-<li>Transformer chaque moyenne en total : effectif × moyenne.</li>
-<li>Additionner les totaux, ou les soustraire pour trouver ce qui manque.</li>
-<li>Faire de même avec les effectifs.</li>
-<li>Diviser le total par l'effectif correspondant.</li>
+<li>Calculer le total de chaque groupe : effectif × moyenne.</li>
+<li>Additionner les totaux. Si on cherche ce qui manque, soustraire les totaux.</li>
+<li>Faire la même chose avec les effectifs : les additionner ou les soustraire.</li>
+<li>Diviser le total trouvé par l'effectif trouvé.</li>
 <li>Vérifier : une moyenne est toujours comprise entre la plus petite et la plus grande valeur.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Le stock d'un torréfacteur (guidé)</h3>
-<p>Un torréfacteur achète 40 sacs de café à 18 €, puis 60 sacs à 23 €. Chaque sac en stock est évalué au <strong>coût moyen pondéré</strong> : la valeur totale divisée par la quantité totale.</p>
+<p>Un torréfacteur (un vendeur de café) achète 40 sacs de café à 18 € le sac, puis 60 sacs à 23 € le sac. Il veut connaître la valeur de son stock. Pour cela, il donne la même valeur à tous les sacs : le <strong>coût moyen pondéré</strong>. C'est la valeur totale du stock divisée par la quantité totale.</p>
 <div class="scene etapes">
 <div class="etape">
 <div class="qcm">
   <p class="question">Quel est le coût moyen d'un sac ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : $\frac{720+1380}{100}=\frac{2100}{100}=21$. Le lot à 23 € est le plus gros, il compte davantage."><span>$\frac{40\times18+60\times23}{40+60}=21$ €</span></button>
-    <button type="button" data-v="non" data-r="Ce calcul donne le même poids aux deux lots. Or le second est plus gros."><span>$\frac{18+23}2=20{,}50$ €</span></button>
-    <button type="button" data-v="non" data-r="On divise par la <strong>quantité</strong>, 100 sacs, pas par le nombre de lots."><span>$\frac{40\times18+60\times23}2=1050$ €</span></button>
+    <button type="button" data-v="ok" data-r="Oui : $\frac{720+1380}{100}=\frac{2100}{100}=21$. Il y a plus de sacs à 23 €, donc le coût moyen est plus proche de 23 €."><span>$\frac{40\times18+60\times23}{40+60}=21$ €</span></button>
+    <button type="button" data-v="non" data-r="Ce calcul est juste seulement avec le même nombre de sacs à 18 € et à 23 €. Ici, il y a plus de sacs à 23 €."><span>$\frac{18+23}2=20{,}50$ €</span></button>
+    <button type="button" data-v="non" data-r="Il faut diviser par la <strong>quantité</strong>, 100 sacs, pas par le nombre d'achats."><span>$\frac{40\times18+60\times23}2=1050$ €</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Il utilise ensuite 70 sacs.</p>
+<p>Il utilise ensuite 70 sacs. On dit que ces sacs sortent du stock.</p>
 <div class="qcm">
-  <p class="question">Quelle est la valeur de cette sortie ?</p>
+  <p class="question">Quelle est la valeur de ces 70 sacs ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : chaque sac sorti est évalué au coût moyen."><span>$70\times21=1470$ €</span></button>
-    <button type="button" data-v="non" data-r="Les sacs sont mélangés dans le stock : on les évalue tous au coût moyen, 21 €."><span>$70\times23=1610$ €</span></button>
+    <button type="button" data-v="ok" data-r="Oui : la valeur de chaque sac est le coût moyen, 21 €."><span>$70\times21=1470$ €</span></button>
+    <button type="button" data-v="non" data-r="On donne la même valeur à tous les sacs du stock : le coût moyen, 21 €."><span>$70\times23=1610$ €</span></button>
     <button type="button" data-v="non" data-r="C'est la quantité qui <strong>reste</strong> en stock : $100-70=30$ sacs."><span>$30\times21=630$ €</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Il reste 30 sacs, qui valent $30\times21=630$ €. Contrôle : $1470+630=2100$ €, la valeur de départ.</p>
-<p>Il achète ensuite 50 sacs à 25 €, soit $50\times25=1250$ €.</p>
+<p>Il reste 30 sacs, qui valent $30\times21=630$ €. On vérifie : $1470+630=2100$ €. C'est bien la valeur du stock au départ.</p>
+<p>Il achète ensuite 50 sacs à 25 €. Leur valeur est $50\times25=1250$ €.</p>
 <div class="qcm">
   <p class="question">Quel est le nouveau coût moyen d'un sac ?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui : on réunit ce qui reste et ce qui entre. $\frac{1880}{80}=23{,}50$ €."><span>$\frac{630+1250}{30+50}=23{,}50$ €</span></button>
-    <button type="button" data-v="non" data-r="Les 70 sacs sortis ne sont plus en stock. On part des 30 sacs restants."><span>$\frac{2100+1250}{100+50}\approx22{,}33$ €</span></button>
-    <button type="button" data-v="non" data-r="Il y a 30 sacs à 21 € et 50 sacs à 25 € : les poids sont différents."><span>$\frac{21+25}2=23$ €</span></button>
+    <button type="button" data-v="ok" data-r="Oui : on additionne ce qui reste et ce qu'on achète. $\frac{1880}{80}=23{,}50$ €."><span>$\frac{630+1250}{30+50}=23{,}50$ €</span></button>
+    <button type="button" data-v="non" data-r="Les 70 sacs sortis ne sont plus en stock. Il faut partir des 30 sacs qui restent."><span>$\frac{2100+1250}{100+50}\approx22{,}33$ €</span></button>
+    <button type="button" data-v="non" data-r="Il y a 30 sacs à 21 € et 50 sacs à 25 €. Les quantités sont différentes, donc il faut pondérer."><span>$\frac{21+25}2=23$ €</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Vérification : 23,50 € est bien compris entre 21 € et 25 €. Il est plus proche de 25 €, car l'entrée est plus grosse que le reste.</p>
+<p>On vérifie : 23,50 € est bien entre 21 € et 25 €. Il est plus proche de 25 €, car il y a plus de sacs à 25 € que de sacs à 21 €.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Les primes de deux magasins (à vous)</h3>
-<p>Une enseigne a 50 vendeurs, dans deux magasins. Leur prime moyenne est de 300 €. Au magasin A, les 20 vendeurs reçoivent 240 € en moyenne.</p>
+<p>Une entreprise a deux magasins, A et B, et 50 vendeurs en tout. Chaque vendeur reçoit une prime. La prime moyenne des 50 vendeurs est de 300 €. Dans le magasin A, il y a 20 vendeurs. Leur prime moyenne est de 240 €.</p>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="15000" data-ok="Exact : $50\times300=15000$ €." data-non="Le total est l'effectif multiplié par la moyenne." data-aide="Il y a 50 vendeurs, avec 300 € en moyenne.">
-  <p class="question">Quel est le total des primes de l'enseigne, en euros ?</p>
+<div class="saisie" data-reponse="15000" data-ok="Exact : $50\times300=15000$ €." data-non="Le total est l'effectif multiplié par la moyenne." data-aide="Il y a 50 vendeurs, et leur prime moyenne est de 300 €.">
+  <p class="question">Quel est le total des primes des 50 vendeurs, en euros ?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="340" data-ok="Exact : $\frac{15000-20\times240}{50-20}=\frac{10200}{30}=340$ €." data-non="Trouvez d'abord le total des primes du magasin B, puis le nombre de ses vendeurs." data-aide="Total du magasin A : $20\times240=4800$ €. Il reste 10200 € pour 30 vendeurs.">
-  <p class="question">Quelle est la prime moyenne au magasin B, en euros ?</p>
+<div class="saisie" data-reponse="340" data-ok="Exact : $\frac{15000-20\times240}{50-20}=\frac{10200}{30}=340$ €." data-non="Trouvez d'abord le total des primes du magasin B, puis le nombre de vendeurs du magasin B." data-aide="Le total des primes du magasin A est $20\times240=4800$ €. Il reste 10200 € pour les 30 vendeurs du magasin B.">
+  <p class="question">Quelle est la prime moyenne dans le magasin B, en euros ?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="29.4" data-ok="Exact : on compare à la prime du magasin B, donc $\frac{340-240}{340}\approx29{,}4\,\%$." data-non="« Inférieure à celle du magasin B » : on divise l'écart par la prime du magasin B." data-aide="L'écart est de 100 €. Calculez $\frac{100}{340}$, puis multipliez par 100.">
-  <p class="question">De quel pourcentage la prime moyenne du magasin A est-elle inférieure à celle du magasin B ? Arrondissez au dixième.</p>
+<div class="saisie" data-reponse="29.4" data-ok="Exact : on compare avec le magasin B, donc on divise par sa prime moyenne. $\frac{340-240}{340}\approx29{,}4\,\%$." data-non="On compare avec le magasin B. Il faut donc diviser l'écart par la prime moyenne du magasin B." data-aide="L'écart est de 100 €. Calculez $\frac{100}{340}$, puis multipliez par 100.">
+  <p class="question">La prime moyenne du magasin A est plus petite que la prime moyenne du magasin B. De combien de pourcents ? Arrondissez au dixième.</p>
   <div class="champ"><label for="s3" class="sr">Réponse</label><input id="s3" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Une vendeuse vise 25 ventes par semaine en moyenne, sur 5 semaines. Après 4 semaines, sa moyenne est de 23 ventes.</p>
-<div class="saisie" data-reponse="33" data-ok="Exact : il faut $5\times25=125$ ventes au total. Elle en a déjà $4\times23=92$. Il en manque $125-92=33$." data-non="Comparez le total à atteindre et le total déjà réalisé." data-aide="Total visé : $5\times25=125$. Total déjà réalisé : $4\times23=92$.">
-  <p class="question">Combien de ventes doit-elle faire la cinquième semaine ?</p>
+<p>Une vendeuse a un objectif : faire en moyenne 25 ventes par semaine pendant 5 semaines. Après 4 semaines, sa moyenne est de 23 ventes par semaine.</p>
+<div class="saisie" data-reponse="33" data-ok="Exact : il faut $5\times25=125$ ventes en tout. Elle a déjà fait $4\times23=92$ ventes. Il manque $125-92=33$ ventes." data-non="Calculez le nombre total de ventes qu'il faut, puis le nombre de ventes déjà faites." data-aide="Il faut $5\times25=125$ ventes en tout. Elle a déjà fait $4\times23=92$ ventes.">
+  <p class="question">Combien de ventes doit-elle faire la cinquième semaine pour atteindre son objectif ?</p>
   <div class="champ"><label for="s4" class="sr">Réponse</label><input id="s4" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -571,23 +571,23 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Atelier 1 : 30 pièces, coût moyen 8 €. Atelier 2 : 10 pièces, coût moyen 12 €</div>
+  <div class="titre">Copie A · L'atelier 1 a fabriqué 30 pièces, avec un coût moyen de 8 €. L'atelier 2 a fabriqué 10 pièces, avec un coût moyen de 12 €</div>
   <button type="button" class="ligne" data-r="Juste.">Coût total de l'atelier 1 : $30\times8=240$ €</button>
-  <button type="button" class="ligne" data-faux="Les ateliers n'ont pas le même nombre de pièces. On passe par les totaux : $\frac{360}{40}=9$ €.">Coût moyen d'une pièce : $\frac{8+12}2=10$ €</button>
+  <button type="button" class="ligne" data-faux="Les deux ateliers n'ont pas fabriqué le même nombre de pièces. Il faut utiliser les totaux : $\frac{360}{40}=9$ €.">Coût moyen d'une pièce : $\frac{8+12}2=10$ €</button>
   <button type="button" class="ligne" data-r="Juste.">Coût total des deux ateliers : $240+120=360$ €</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · Stock de 80 lampes à 10 €. Sortie de 50 lampes, puis entrée de 30 lampes à 14 €</div>
-  <button type="button" class="ligne" data-r="Juste : il reste 30 lampes.">Valeur du stock après la sortie : $30\times10=300$ €</button>
-  <button type="button" class="ligne" data-r="Juste.">Valeur de l'entrée : $30\times14=420$ €</button>
-  <button type="button" class="ligne" data-faux="La sortie est oubliée dans les quantités : il reste 30 lampes, pas 80. Le coût moyen est $\frac{720}{60}=12$ €. Un coût de 6,55 € est impossible : il est plus petit que 10 et que 14.">Nouveau coût moyen : $\frac{300+420}{80+30}\approx6{,}55$ €</button>
+  <div class="titre">Copie B · Un magasin a 80 lampes en stock, à 10 € la lampe. Il vend 50 lampes, puis il achète 30 lampes à 14 €</div>
+  <button type="button" class="ligne" data-r="Juste : il reste 30 lampes.">Valeur du stock après la vente : $30\times10=300$ €</button>
+  <button type="button" class="ligne" data-r="Juste.">Valeur des lampes achetées : $30\times14=420$ €</button>
+  <button type="button" class="ligne" data-faux="On a oublié les 50 lampes vendues : il reste 30 lampes, pas 80. Le coût moyen est $\frac{720}{60}=12$ €. Un coût de 6,55 € est impossible : il est plus petit que 10 et que 14.">Nouveau coût moyen : $\frac{300+420}{80+30}\approx6{,}55$ €</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Dépense moyenne d'un client : 50 € en ville, 40 € en ligne</div>
-  <button type="button" class="ligne" data-faux="« Inférieure à celle en ville » : on divise par la dépense en ville. $\frac{10}{50}=20\,\%$.">En ligne, la dépense est inférieure de $\frac{10}{40}=25\,\%$ à celle en ville</button>
-  <button type="button" class="ligne" data-r="Juste : ici, on compare à la dépense en ligne, donc on divise par 40.">En ville, la dépense est supérieure de $\frac{10}{40}=25\,\%$ à celle en ligne</button>
+  <div class="titre">Copie C · Un client dépense en moyenne 50 € dans le magasin en ville et 40 € sur le site en ligne</div>
+  <button type="button" class="ligne" data-faux="On compare avec la dépense en ville, donc il faut diviser par la dépense en ville : $\frac{10}{50}=20\,\%$.">Un client en ligne dépense $\frac{10}{40}=25\,\%$ de moins qu'un client en ville</button>
+  <button type="button" class="ligne" data-r="Juste : ici, on compare avec la dépense en ligne, donc on divise par 40.">Un client en ville dépense $\frac{10}{40}=25\,\%$ de plus qu'un client en ligne</button>
   <button type="button" class="ligne" data-r="Juste : on ne connaît pas le nombre de clients de chaque groupe.">On ne peut pas calculer la dépense moyenne de tous les clients</button>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -597,7 +597,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="5 et 6">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Quatre types d'exercices sont tirés au hasard : réunir deux groupes, trouver la moyenne d'un groupe manquant, atteindre un objectif, évaluer un stock.</p>
+<p>Il y a quatre sortes d'exercices : réunir deux groupes, trouver la moyenne d'un des deux groupes, atteindre un objectif, ou calculer le coût moyen d'un stock.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -607,16 +607,16 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="memo">
 <ol>
 <li>Total = effectif × moyenne. On additionne des totaux, jamais des moyennes.</li>
-<li>La moyenne d'ensemble est plus proche de celle du groupe le plus nombreux.</li>
-<li>Groupe manquant ou objectif : on soustrait les totaux, puis on divise.</li>
-<li>Stock : une sortie est évaluée au coût moyen. Après une entrée, on recalcule à partir de ce qui <strong>reste</strong>.</li>
-<li>« Inférieur de … % à B » : on divise l'écart par B.</li>
+<li>La moyenne de l'ensemble est plus proche de la moyenne du groupe le plus nombreux.</li>
+<li>Pour trouver la moyenne d'un groupe manquant : on soustrait les totaux, puis on divise par l'effectif de ce groupe. Pour un objectif : on soustrait ce qui est déjà fait du total à atteindre.</li>
+<li>Pour un stock : la valeur des unités qui sortent se calcule avec le coût moyen. Après un achat, on calcule un nouveau coût moyen, avec ce qui <strong>reste</strong> et ce qu'on achète.</li>
+<li>Pour dire « … % de moins que B », on divise l'écart par B.</li>
 </ol>
 </div>
 <div class="suite">
   <div class="carte"><b>Sur la feuille 1</b>Exercices 5 et 6.</div>
   <div class="carte"><b>Dans le cours</b>Partie I.4.</div>
-  <div class="carte"><b>Notion suivante</b>Deux séries ont la même moyenne, mais l'une est bien plus étalée. Comment le mesurer ?</div>
+  <div class="carte"><b>Notion suivante</b>Deux séries ont la même moyenne, mais dans l'une les valeurs sont beaucoup plus écartées. Comment mesurer cette différence ?</div>
 </div>
 <p class="doux" style="font-size:15px;margin-top:28px">IUT de Saint-Denis · BUT 2 GEA · Statistiques · Thibault Caillet</p>
 </section>
@@ -751,7 +751,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -820,7 +820,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -905,7 +905,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1058,7 +1058,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1103,12 +1103,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1477,9 +1477,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1610,10 +1610,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2050,8 +2050,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2345,7 +2345,7 @@ const PAGE = "sb1n5";
     else { rect(0, a, A, {fill: "var(--op)", "fill-opacity": .45}); rect(a, N, B, {fill: "var(--op)", "fill-opacity": .22}); }
     [["midi", a / 2, A], ["soir", a + b / 2, B]].forEach(([t, x, h]) => { R.texte(x, h / 2, fr(h) + NBSP + "€", {ancre: "middle", dy: 5}); R.ajouter("text", {x: R.X(x), y: R.Y(0) + 19, "text-anchor": "middle", class: "graduation", style: "fill:var(--texte);font-size:13px"}, t); });
     R.segment(0, m, N, m, {couleur: "var(--inc)", epaisseur: 3, tirets: "none"}); R.texte(0, m, `moyenne${NBSP}${exactA(m, 2) ? ":" : "≈"} ${eur(m).replace(" ", NBSP)}`, {couleur: "var(--inc)", dx: 6, dy: -7}).setAttribute("style", HALO);
-    $("#m-rec").innerHTML = avecTypo(`Recette : $${a}\\times16+${b}\\times32=${S}$ €. Moyenne : $\\frac{${S}}{${N}}${egE(m)}$ €. ` + (plat ? `Le rectangle jaune a la même surface que les deux autres réunis : c'est la recette, répartie également entre les ${N} clients.`
+    $("#m-rec").innerHTML = avecTypo(`Recette : $${a}\\times16+${b}\\times32=${S}$ €. Moyenne : $\\frac{${S}}{${N}}${egE(m)}$ €. ` + (plat ? `Le rectangle jaune a la même surface que les deux autres rectangles ensemble. C'est la même recette, partagée en parts égales entre les ${N} clients.`
       : a === b ? "Les deux groupes ont le même effectif : la moyenne est juste au milieu, à 24 €." : `Les clients du ${a > b ? "midi" : "soir"} sont plus nombreux : la moyenne est plus proche de ${a > b ? 16 : 32} € que de ${a > b ? 32 : 16} €.`));
   });
 })();
@@ -2367,47 +2367,47 @@ function tirStock() { // coût moyen final exact au centime
 /* ================= Générateur ================= */
 function tirEnsemble() {
   const {q, v, u, g1, g2, a, b, n, k, N, S, m, un} = tirGroupes();
-  return {consigne: `${g1} : ${n} ${q}, ${v} ${a} ${u}. ${g2} : ${k} ${q}, ${v} ${b} ${u}. Quelle est la moyenne des deux groupes réunis ?`, empile: true, depart: `${n}\\text{ à }${a}\\quad\\text{et}\\quad${k}\\text{ à }${b}`, brut: {val: m, calc: a + (b - a) * k / N},
-    etapes: [pas("que calculer d'abord ?", [`$${n}\\times${a}+${k}\\times${b}=${S}$`, "Oui : le total de chaque groupe, puis leur somme."], "Une moyenne se transforme en total.", [[`$${a}+${b}=${a + b}$`, "On n'additionne pas des moyennes."], [`$${N}\\times(${a}+${b})=${N * (a + b)}$`, "Chaque moyenne se multiplie par l'effectif de son propre groupe."]], `\\text{total}=${S}`, "\\text{Totaux}"),
-      pas("par quoi diviser ?", [`par $${n}+${k}=${N}$`, "Oui : l'effectif des deux groupes réunis."], "Combien d'individus se partagent ce total ?", [["par 2, le nombre de groupes", `Le total concerne ${N} ${q}, pas 2.`], [`par ${Math.max(n, k)}, l'effectif du plus grand groupe`, "Il faut compter les deux groupes."]], `N=${N}`, "\\text{Effectif}")],
-    final: {question: `Quelle est la moyenne de l'ensemble ?`, options: choixP(m, [[(a + b) / 2, "Les deux groupes n'ont pas le même effectif."], [(n * b + k * a) / N, "Les effectifs ont été échangés."], [S / 2, `On divise par ${N}, pas par 2.`]], 2, un)}, verif: `Contrôle : le résultat est entre ${Math.min(a, b)} et ${Math.max(a, b)}, plus près de ${n > k ? a : b}.`};
+  return {consigne: `Dans le groupe « ${g1} », il y a ${n} ${q}. Leur ${v} est de ${a} ${u}. Dans le groupe « ${g2} », il y a ${k} ${q}. Leur ${v} est de ${b} ${u}. On réunit les deux groupes. Quelle est la moyenne ?`, empile: true, depart: `${n}\\text{ à }${a}\\quad\\text{et}\\quad${k}\\text{ à }${b}`, brut: {val: m, calc: a + (b - a) * k / N},
+    etapes: [pas("que faut-il calculer d'abord ?", [`$${n}\\times${a}+${k}\\times${b}=${S}$`, "Oui : on calcule le total de chaque groupe, puis on additionne les deux totaux."], "Avec la moyenne et l'effectif d'un groupe, on peut calculer son total.", [[`$${a}+${b}=${a + b}$`, "Il ne faut pas additionner des moyennes."], [`$${N}\\times(${a}+${b})=${N * (a + b)}$`, "Il faut multiplier chaque moyenne par l'effectif de son groupe."]], `\\text{total}=${S}`, "\\text{Totaux}"),
+      pas("par quel nombre faut-il diviser ?", [`par $${n}+${k}=${N}$`, "Oui : c'est l'effectif des deux groupes réunis."], `Combien ${q === "appels" ? "d'" : "de "}${q} y a-t-il en tout dans les deux groupes ?`, [["par 2, le nombre de groupes", `C'est le total de ${N} ${q}, il faut donc diviser par ${N}.`], [`par ${Math.max(n, k)}, l'effectif du plus grand groupe`, "Il faut compter les deux groupes."]], `N=${N}`, "\\text{Effectif}")],
+    final: {question: `Quelle est la moyenne des deux groupes réunis ?`, options: choixP(m, [[(a + b) / 2, "Les deux groupes n'ont pas le même effectif."], [(n * b + k * a) / N, "Vous avez échangé les deux effectifs."], [S / 2, `Il faut diviser par ${N}, pas par 2.`]], 2, un)}, verif: `On vérifie : le résultat est entre ${Math.min(a, b)} et ${Math.max(a, b)}, plus proche de ${n > k ? a : b}.`};
 }
 function tirManquant() {
   const {q, v, u, g1, g2, a, b, n, k, N, S, m, un} = tirGroupes(true);
-  return {consigne: `Une étude porte sur ${N} ${q} : ${v} ${m} ${u}. ${g1} : ${n} ${q}, ${v} ${a} ${u}. Quelle est la moyenne du groupe « ${g2} », qui réunit les autres ${q} ?`, empile: true, depart: `N=${N}\\qquad\\bar x=${m}`, brut: {val: b, calc: m + (m - a) * n / k},
-    etapes: [pas("quel est le total de l'ensemble ?", [`$${N}\\times${m}=${S}$`, "Oui."], "Total = effectif × moyenne.", [[`$${n}\\times${m}=${n * m}$`, `La moyenne ${m} concerne les ${N} ${q}.`], [`$${N}\\times${a}=${N * a}$`, `La moyenne ${a} concerne seulement le premier groupe.`]], `\\text{ensemble : }${S}`, "\\text{Total}"),
-      pas(`quel est le total du groupe « ${g2} » ?`, [`$${S}-${n}\\times${a}=${S - n * a}$`, "Oui : on retire le total du groupe connu."], "On retire le total du groupe connu.", [[`$${S}-${a}=${S - a}$`, `${a} est une moyenne. Il faut retirer un total : $${n}\\times${a}$.`], [`$${S}+${n}\\times${a}=${S + n * a}$`, "Le total de l'ensemble contient déjà le premier groupe."]], `\\text{groupe : }${S - n * a}`, "\\text{Différence}"),
-      pas("par quoi diviser ?", [`par $${N}-${n}=${k}$`, `Oui : il y a ${k} ${q} dans ce groupe.`], "Combien d'individus dans ce groupe ?", [[`par ${N}`, "C'est l'effectif de l'ensemble."], [`par ${n}`, "C'est l'effectif de l'autre groupe."]], `n_2=${k}`, "\\text{Effectif}")],
-    final: {question: "Quelle est la moyenne de ce groupe ?", options: choixP(b, [[2 * m > a ? 2 * m - a : NaN, "Ce calcul suppose deux groupes de même effectif."], [(S - n * a) / N, `On divise par ${k}, l'effectif de ce groupe.`], [m, "C'est la moyenne de l'ensemble."], [a, "C'est la moyenne de l'autre groupe."]], 2, un)}, verif: `Contrôle : ${m} est bien entre ${Math.min(a, b)} et ${Math.max(a, b)}.`};
+  return {consigne: `On étudie ${N} ${q}, dans deux groupes. Leur ${v} est de ${m} ${u}. Dans le groupe « ${g1} », il y a ${n} ${q}. Leur ${v} est de ${a} ${u}. Les autres ${q} sont dans le groupe « ${g2} ». Quelle est la moyenne du groupe « ${g2} » ?`, empile: true, depart: `N=${N}\\qquad\\bar x=${m}`, brut: {val: b, calc: m + (m - a) * n / k},
+    etapes: [pas("quel est le total des deux groupes réunis ?", [`$${N}\\times${m}=${S}$`, "Oui."], "Total = effectif × moyenne.", [[`$${n}\\times${m}=${n * m}$`, `La moyenne ${m} est la moyenne des ${N} ${q}. Il faut multiplier par ${N}.`], [`$${N}\\times${a}=${N * a}$`, `La moyenne ${a} est seulement la moyenne du premier groupe.`]], `\\text{ensemble : }${S}`, "\\text{Total}"),
+      pas(`quel est le total du groupe « ${g2} » ?`, [`$${S}-${n}\\times${a}=${S - n * a}$`, "Oui : on enlève le total de l'autre groupe."], "Partez du total des deux groupes et enlevez le total du groupe que vous connaissez.", [[`$${S}-${a}=${S - a}$`, `${a} est une moyenne. Il faut enlever un total : $${n}\\times${a}$.`], [`$${S}+${n}\\times${a}=${S + n * a}$`, "Il faut soustraire : le total des deux groupes contient déjà le premier groupe."]], `\\text{groupe : }${S - n * a}`, "\\text{Différence}"),
+      pas("par quel nombre faut-il diviser ?", [`par $${N}-${n}=${k}$`, `Oui : il y a ${k} ${q} dans ce groupe.`], `Combien ${q === "appels" ? "d'" : "de "}${q} y a-t-il dans ce groupe ?`, [[`par ${N}`, "C'est l'effectif des deux groupes réunis."], [`par ${n}`, "C'est l'effectif de l'autre groupe."]], `n_2=${k}`, "\\text{Effectif}")],
+    final: {question: "Quelle est la moyenne de ce groupe ?", options: choixP(b, [[2 * m > a ? 2 * m - a : NaN, "Ce calcul est juste seulement si les deux groupes ont le même effectif."], [(S - n * a) / N, `Il faut diviser par ${k}, l'effectif de ce groupe.`], [m, "C'est la moyenne de l'ensemble."], [a, "C'est la moyenne de l'autre groupe."]], 2, un)}, verif: `On vérifie : ${m} est bien entre ${Math.min(a, b)} et ${Math.max(a, b)}.`};
 }
 function tirObjectif() {
   const {qui, quoi, t, fin, N, m, a, x} = tirObj();
-  return {consigne: `${qui} vise ${m} ${quoi} en moyenne, sur ${N} ${t}. Après ${N - 1} ${t}, la moyenne est de ${a}. Quel résultat faut-il obtenir ${fin} ?`, empile: true, depart: `\\text{objectif : }${m}\\text{ sur }${N}\\text{ ${t}}`, brut: {val: x, calc: m + (N - 1) * (m - a)},
-    etapes: [pas("quel est le total à atteindre ?", [`$${N}\\times${m}=${N * m}$`, "Oui."], "Total = effectif × moyenne.", [[`$${N - 1}\\times${m}=${(N - 1) * m}$`, `L'objectif porte sur les ${N} ${t}.`], [`$${N}\\times${a}=${N * a}$`, `${a} est la moyenne déjà obtenue, pas l'objectif.`]], `\\text{à atteindre : }${N * m}`, "\\text{Objectif}"),
-      pas("quel est le total déjà réalisé ?", [`$${N - 1}\\times${a}=${(N - 1) * a}$`, "Oui."], `Il s'est écoulé ${N - 1} ${t}.`, [[`$${N}\\times${a}=${N * a}$`, `La moyenne ${a} porte sur ${N - 1} ${t}.`], [`$${a}$`, "C'est une moyenne, pas un total."]], `\\text{réalisé : }${(N - 1) * a}`, "\\text{Réalisé}"),
-      pas("comment trouver ce qui manque ?", [`$${N * m}-${(N - 1) * a}$`, "Oui : la différence des deux totaux."], "On compare les deux totaux.", [[`$${m}-${a}$`, "On compare des totaux, pas des moyennes."], [`$\\frac{${N * m}-${(N - 1) * a}}{${N}}$`, "Il ne reste qu'une période : on ne partage pas."]], `${N * m}-${(N - 1) * a}`, "\\text{Différence}")],
-    final: {question: `Quel résultat faut-il obtenir ${fin} ?`, options: choixP(x, [[2 * m - a, "La dernière période doit rattraper toutes les précédentes, pas une seule."], [m, "Avec ce résultat, la moyenne reste sous l'objectif."], [(N - 1) * m - (N - 2) * a, `L'objectif porte sur ${N} ${t}.`]], 0)}, verif: `Contrôle : $\\frac{${(N - 1) * a}+${x}}{${N}}=${m}$.`};
+  return {consigne: `${qui} a un objectif : une moyenne de ${m} ${quoi}, sur ${N} ${t}. Après ${N - 1} ${t}, la moyenne est de ${a}. Quel résultat faut-il ${fin} pour atteindre l'objectif ?`, empile: true, depart: `\\text{objectif : }${m}\\text{ sur }${N}\\text{ ${t}}`, brut: {val: x, calc: m + (N - 1) * (m - a)},
+    etapes: [pas("quel est le total à atteindre ?", [`$${N}\\times${m}=${N * m}$`, "Oui."], "Total = effectif × moyenne.", [[`$${N - 1}\\times${m}=${(N - 1) * m}$`, `L'objectif est pour ${N} ${t}, pas pour ${N - 1}.`], [`$${N}\\times${a}=${N * a}$`, `${a} est la moyenne déjà obtenue, pas l'objectif.`]], `\\text{à atteindre : }${N * m}`, "\\text{Objectif}"),
+      pas("quel est le total déjà obtenu ?", [`$${N - 1}\\times${a}=${(N - 1) * a}$`, "Oui."], `Pour l'instant, on a les résultats de ${N - 1} ${t}.`, [[`$${N}\\times${a}=${N * a}$`, `La moyenne ${a} est calculée sur ${N - 1} ${t}, pas sur ${N}.`], [`$${a}$`, "C'est une moyenne, pas un total."]], `\\text{réalisé : }${(N - 1) * a}`, "\\text{Réalisé}"),
+      pas("comment trouver ce qui manque ?", [`$${N * m}-${(N - 1) * a}$`, "Oui : on fait la différence des deux totaux."], "Partez du total à atteindre et enlevez le total déjà obtenu.", [[`$${m}-${a}$`, "Il faut soustraire des totaux, pas des moyennes."], [`$\\frac{${N * m}-${(N - 1) * a}}{${N}}$`, `Il ne faut pas diviser : on cherche seulement le résultat pour ${fin}.`]], `${N * m}-${(N - 1) * a}`, "\\text{Différence}")],
+    final: {question: `Quel résultat faut-il ${fin} ?`, options: choixP(x, [[2 * m - a, `Il faut rattraper tout le retard des ${N - 1} ${t}, pas seulement une partie.`], [m, "Avec ce résultat, la moyenne est encore plus petite que l'objectif."], [(N - 1) * m - (N - 2) * a, `L'objectif est pour ${N} ${t}.`]], 0)}, verif: `On vérifie : $\\frac{${(N - 1) * a}+${x}}{${N}}=${m}$.`};
 }
 function tirCout() {
   const {art, q, c, s, e, p, r, V, E, m} = tirStock();
-  return {consigne: `Un magasin a ${q} ${art} en stock, au coût moyen de ${c} €. Il en sort ${s}, puis il en achète ${e} à ${p} €. Quel est le nouveau coût moyen pondéré ?`, empile: true, depart: `${q}\\text{ à }${c}`, brut: {val: m, calc: c + (p - c) * e / (r + e)},
-    etapes: [pas("quelle est la valeur du stock après la sortie ?", [`$(${q}-${s})\\times${c}=${V}$ €`, `Oui : il reste ${r} unités, au coût moyen.`], "Une sortie est évaluée au coût moyen.", [[`$${s}\\times${c}=${s * c}$ €`, "C'est la valeur de la sortie, pas du reste."], [`$${q}\\times${c}=${q * c}$ €`, "C'est la valeur avant la sortie."]], `\\text{reste : }${r}\\text{ unités, }${V}\\text{ €}`, "\\text{Sortie}"),
-      pas("quelle est la valeur du stock après l'achat ?", [`$${V}+${e}\\times${p}=${V + E}$ €`, "Oui."], "On ajoute la valeur du nouveau lot.", [[`$${V}+${p}=${V + p}$ €`, `${p} € est le prix d'une seule unité.`], [`$${q * c}+${e}\\times${p}=${q * c + E}$ €`, "La sortie est oubliée."]], `\\text{valeur : }${V + E}\\text{ €}`, "\\text{Entrée}"),
-      pas("quelle est la quantité en stock ?", [`$${r}+${e}=${r + e}$`, "Oui."], "Ce qui reste, plus ce qui entre.", [[`$${q}+${e}=${q + e}$`, "La sortie est oubliée."], [`${e}`, "Il reste aussi des unités de l'ancien stock."]], `\\text{quantité : }${r + e}`, "\\text{Quantité}")],
-    final: {question: "Quel est le nouveau coût moyen ?", options: choixP(m, [[(c + p) / 2, "Les deux lots n'ont pas la même quantité."], [(q * c + E) / (q + e), "La sortie est oubliée."], [(V + E) / (q + e), "La sortie est oubliée dans la quantité."], [p, "C'est le prix du dernier achat."]], 2, " €")}, verif: `Contrôle : le résultat est entre ${Math.min(c, p)} € et ${Math.max(c, p)} €.`};
+  return {consigne: `Un magasin a ${q} ${art} en stock. Le coût moyen est de ${c} €. Le magasin vend ${s} ${art}, puis il achète ${e} ${art} à ${p} €. Quel est le nouveau coût moyen pondéré ?`, empile: true, depart: `${q}\\text{ à }${c}`, brut: {val: m, calc: c + (p - c) * e / (r + e)},
+    etapes: [pas("quelle est la valeur du stock après la vente ?", [`$(${q}-${s})\\times${c}=${V}$ €`, `Oui : il reste ${r} unités, et la valeur d'une unité est ${c} €.`], "Trouvez combien d'unités il reste. La valeur d'une unité est le coût moyen.", [[`$${s}\\times${c}=${s * c}$ €`, "C'est la valeur de ce qui est vendu, pas de ce qui reste."], [`$${q}\\times${c}=${q * c}$ €`, "C'est la valeur du stock avant la vente."]], `\\text{reste : }${r}\\text{ unités, }${V}\\text{ €}`, "\\text{Sortie}"),
+      pas("quelle est la valeur du stock après l'achat ?", [`$${V}+${e}\\times${p}=${V + E}$ €`, "Oui."], "Il faut ajouter la valeur de ce qu'on achète.", [[`$${V}+${p}=${V + p}$ €`, `${p} € est le prix d'une seule unité.`], [`$${q * c}+${e}\\times${p}=${q * c + E}$ €`, "Vous avez oublié la vente."]], `\\text{valeur : }${V + E}\\text{ €}`, "\\text{Entrée}"),
+      pas("quelle est la quantité en stock ?", [`$${r}+${e}=${r + e}$`, "Oui."], "On additionne ce qui reste et ce qu'on achète.", [[`$${q}+${e}=${q + e}$`, "Vous avez oublié la vente."], [`${e}`, "Il reste aussi des unités de l'ancien stock."]], `\\text{quantité : }${r + e}`, "\\text{Quantité}")],
+    final: {question: "Quel est le nouveau coût moyen ?", options: choixP(m, [[(c + p) / 2, "Il n'y a pas la même quantité d'anciennes et de nouvelles unités."], [(q * c + E) / (q + e), "Vous avez oublié la vente."], [(V + E) / (q + e), "Vous avez oublié la vente dans la quantité."], [p, "C'est le prix du dernier achat."]], 2, " €")}, verif: `On vérifie : le résultat est entre ${Math.min(c, p)} € et ${Math.max(c, p)} €.`};
 }
 guide(() => choisir([tirEnsemble, tirManquant, tirObjectif, tirCout])(), "les exercices 5 et 6 de la feuille 1");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {q, v, u, g1, g2, a, b, n, k, N, S, m, un} = tirGroupes(); return qNum({enonce: `${g1} : ${n} ${q}, ${v} ${a} ${u}. ${g2} : ${k} ${q}, ${v} ${b} ${u}. Quelle est la moyenne de l'ensemble ?`, juste: m, calcul: a + (b - a) * k / N, d: 2, unite: un, faux: [[(a + b) / 2, "Les groupes n'ont pas le même effectif."], [(n * b + k * a) / N, "Les effectifs ont été échangés."], [S / 2, `On divise par ${N}, l'effectif total.`]], corr: `<p>$\\frac{${n}\\times${a}+${k}\\times${b}}{${N}}=\\frac{${S}}{${N}}=${n2(m)}$ ${u}.</p>`}); },
-  () => { const {q, v, u, g1, g2, a, b, n, k, N, S, m, un} = tirGroupes(true); return qNum({enonce: `${N} ${q} ont une ${v} de ${m} ${u}.`.replace(/une (poids|prix)/, "un $1") + ` ${g1} : ${n} ${q}, moyenne ${a} ${u}. Quelle est la moyenne des autres ${q} ?`, juste: b, calcul: m + (m - a) * n / k, d: 2, unite: un, faux: [[2 * m > a ? 2 * m - a : NaN, "Ce calcul suppose deux groupes de même effectif."], [(S - n * a) / N, `On divise par $${N}-${n}=${k}$.`], [a, "C'est la moyenne du premier groupe."], [m, "C'est la moyenne de l'ensemble."]], corr: `<p>Total de l'ensemble : $${N}\\times${m}=${S}$. Total des autres : $${S}-${n}\\times${a}=${S - n * a}$. Moyenne : $\\frac{${S - n * a}}{${k}}=${b}$ ${u}.</p>`}); },
-  () => { const {qui, quoi, t, fin, N, m, a, x} = tirObj(); return qNum({enonce: `${qui} vise ${m} ${quoi} en moyenne, sur ${N} ${t}. Après ${N - 1} ${t}, la moyenne est de ${a}. Quel résultat faut-il obtenir ${fin} ?`, juste: x, calcul: m + (N - 1) * (m - a), d: 0, faux: [[2 * m - a, "La dernière période doit rattraper toutes les précédentes."], [m, "La moyenne resterait sous l'objectif."], [N * (m - a), "Il faut comparer le total visé et le total réalisé."], [(N - 1) * m - (N - 2) * a, `L'objectif porte sur ${N} ${t}.`]], corr: `<p>Il faut $${N}\\times${m}=${N * m}$ au total, et $${N - 1}\\times${a}=${(N - 1) * a}$ est déjà réalisé. Il manque $${N * m}-${(N - 1) * a}=${x}$.</p>`}); },
-  () => { const {art, c, e, p, r, V, E, m} = tirStock(); return qNum({enonce: `Il reste en stock ${r} ${art}, au coût moyen de ${c} €. On en achète ${e} à ${p} €. Quel est le nouveau coût moyen pondéré ?`, juste: m, calcul: c + (p - c) * e / (r + e), d: 2, unite: " €", faux: [[(c + p) / 2, "Les deux lots n'ont pas la même quantité."], [(r * p + e * c) / (r + e), "Les quantités ont été échangées."], [p, "Les anciennes unités comptent aussi."]], corr: `<p>$\\frac{${r}\\times${c}+${e}\\times${p}}{${r}+${e}}=\\frac{${V + E}}{${r + e}}=${n2(m)}$ €.</p>`}); },
-  () => { const {art, q, c, s, r} = tirStock(), x = 10 * alea(2, 4), d = alea(3, 6), cm = (r * c + x * (c + d)) / (r + x); if (!exactA(cm, 1) || s >= r + x || 2 * s === r + x) return {choix: []}; const N = r + x, reste = N - s; return qNum({enonce: `Un stock de ${N} ${art} vaut ${rond(N * cm, 2)} €. On en sort ${s}, évalués au coût moyen. Quelle est la valeur du stock restant ?`, juste: reste * cm, calcul: N * cm - s * cm, d: 2, unite: " €", faux: [[s * cm, "C'est la valeur de la sortie."], [N * cm - s, "On retire des euros, pas des unités."], [cm, "C'est le coût moyen d'une seule unité."]], corr: `<p>Coût moyen : $\\frac{${n2(N * cm)}}{${N}}=${n2(cm)}$ €. Il reste ${reste} unités : $${reste}\\times${n2(cm)}=${n2(reste * cm)}$ €.</p>`}); },
-  () => { const [q, v, u, lo, hi, s] = choisir(GR), a = lo + s * alea(0, 2), b = a + 4 * s, n = choisir([60, 80, 90]), k = choisir([10, 20, 30]), m = (n * a + k * b) / (n + k), inv = Math.random() < .5, [A, B] = inv ? [b, a] : [a, b], M = (n * A + k * B) / (n + k); return qTexte(`Un groupe de ${n} ${q} : ${v} ${A} ${u}. Un groupe de ${k} ${q} : ${v} ${B} ${u}. Sans calcul, où se trouve la moyenne de l'ensemble ?`, `entre ${Math.min(A, (A + B) / 2)} et ${Math.max(A, (A + B) / 2)} ${u}`, [[`entre ${Math.min(B, (A + B) / 2)} et ${Math.max(B, (A + B) / 2)} ${u}`, "Elle est du côté du groupe le plus nombreux."], [`exactement à ${(A + B) / 2} ${u}`, "Il faudrait deux groupes de même effectif."], [`au-dessus de ${b} ${u}`, "Une moyenne ne dépasse jamais la plus grande valeur."]], `<p>Le groupe de ${n} ${q} est plus nombreux : la moyenne est plus proche de ${A} que de ${B}. Elle vaut $${n2(M)}$ ${u}${exactA(M, 2) ? "" : " environ"}.</p>`, () => (M - A) * (M - (A + B) / 2) < 0 ? [] : ["moyenne hors de l'intervalle"]); },
-  () => { const a = 10 * alea(12, 24), b = a + 10 * alea(2, 8), inf = Math.random() < .5, d = b - a, base = inf ? b : a; return qNum({enonce: `La prime moyenne est de ${a} € dans l'équipe A et de ${b} € dans l'équipe B. De quel pourcentage la prime moyenne de l'équipe ${inf ? "A est-elle inférieure à celle de l'équipe B" : "B est-elle supérieure à celle de l'équipe A"} ? Arrondissez au dixième.`, juste: rond(100 * d / base, 1), calcul: rond(100 * (inf ? 1 - a / b : b / a - 1), 1), d: 1, unite: " %", faux: [[rond(100 * d / (a + b - base), 1), `On compare à l'équipe ${inf ? "B" : "A"} : on divise par ${base}.`], [d, "C'est l'écart en euros, pas en pourcentage."], [rond(100 * (inf ? a / b : b / a), 1), "C'est le rapport des deux primes, pas l'écart."]], corr: `<p>$\\frac{${b}-${a}}{${base}}=\\frac{${d}}{${base}}${egP(d / base)}$.</p>`}); },
-  () => { const [q, v, u, lo, hi, s] = choisir(GR), a = lo + s * alea(0, 3), b = a + 2 * s * alea(1, 2); return qTexte(`Deux groupes ${q === "appels" ? "d'" : "de "}${q} ont pour moyennes ${a} et ${b} ${u}. Dans quel cas la moyenne de l'ensemble est-elle ${(a + b) / 2} ${u} ?`, "quand les deux groupes ont le même effectif", [["quand les deux groupes ont un effectif assez grand", "La taille ne suffit pas : c'est l'égalité des effectifs qui compte."], ["quand les deux groupes ont le même total", "Avec le même total, le groupe à la plus petite moyenne est plus nombreux."], ["dans tous les cas, c'est le milieu des moyennes", "Le groupe le plus nombreux compte davantage."]], `<p>$\\frac{${a}+${b}}2=${n2((a + b) / 2)}$ donne le même poids aux deux groupes. C'est juste seulement si leurs effectifs sont égaux.</p>`); },
+  () => { const {q, v, u, g1, g2, a, b, n, k, N, S, m, un} = tirGroupes(); return qNum({enonce: `Dans le groupe « ${g1} », il y a ${n} ${q}. Leur ${v} est de ${a} ${u}. Dans le groupe « ${g2} », il y a ${k} ${q}. Leur ${v} est de ${b} ${u}. Quelle est la moyenne des deux groupes réunis ?`, juste: m, calcul: a + (b - a) * k / N, d: 2, unite: un, faux: [[(a + b) / 2, "Les groupes n'ont pas le même effectif."], [(n * b + k * a) / N, "Vous avez échangé les deux effectifs."], [S / 2, `Il faut diviser par ${N}, l'effectif total.`]], corr: `<p>$\\frac{${n}\\times${a}+${k}\\times${b}}{${N}}=\\frac{${S}}{${N}}=${n2(m)}$ ${u}.</p>`}); },
+  () => { const {q, v, u, g1, g2, a, b, n, k, N, S, m, un} = tirGroupes(true); return qNum({enonce: `${N} ${q} ont une ${v} de ${m} ${u}.`.replace(/une (poids|prix)/, "un $1") + ` Dans le groupe « ${g1} », il y a ${n} ${q}, et la moyenne est de ${a} ${u}. Quelle est la moyenne des autres ${q} ?`, juste: b, calcul: m + (m - a) * n / k, d: 2, unite: un, faux: [[2 * m > a ? 2 * m - a : NaN, "Ce calcul est juste seulement si les deux groupes ont le même effectif."], [(S - n * a) / N, `Il faut diviser par $${N}-${n}=${k}$, l'effectif des autres.`], [a, "C'est la moyenne du premier groupe."], [m, "C'est la moyenne de l'ensemble."]], corr: `<p>Total de l'ensemble : $${N}\\times${m}=${S}$. Total des autres : $${S}-${n}\\times${a}=${S - n * a}$. Moyenne : $\\frac{${S - n * a}}{${k}}=${b}$ ${u}.</p>`}); },
+  () => { const {qui, quoi, t, fin, N, m, a, x} = tirObj(); return qNum({enonce: `${qui} a un objectif : une moyenne de ${m} ${quoi}, sur ${N} ${t}. Après ${N - 1} ${t}, la moyenne est de ${a}. Quel résultat faut-il ${fin} pour atteindre l'objectif ?`, juste: x, calcul: m + (N - 1) * (m - a), d: 0, faux: [[2 * m - a, `Il faut rattraper tout le retard des ${N - 1} ${t}, pas seulement une partie.`], [m, "Avec ce résultat, la moyenne serait plus petite que l'objectif."], [N * (m - a), "Il faut faire la différence entre le total à atteindre et le total déjà obtenu."], [(N - 1) * m - (N - 2) * a, `L'objectif est pour ${N} ${t}.`]], corr: `<p>Il faut un total de $${N}\\times${m}=${N * m}$. On a déjà $${N - 1}\\times${a}=${(N - 1) * a}$. Il manque $${N * m}-${(N - 1) * a}=${x}$.</p>`}); },
+  () => { const {art, c, e, p, r, V, E, m} = tirStock(); return qNum({enonce: `Un magasin a ${r} ${art} en stock. Le coût moyen est de ${c} €. Il achète encore ${e} ${art} à ${p} €. Quel est le nouveau coût moyen pondéré ?`, juste: m, calcul: c + (p - c) * e / (r + e), d: 2, unite: " €", faux: [[(c + p) / 2, "Il n'y a pas la même quantité d'anciennes et de nouvelles unités."], [(r * p + e * c) / (r + e), "Vous avez échangé les deux quantités."], [p, "C'est le prix du dernier achat. Il faut aussi compter les anciennes unités."]], corr: `<p>$\\frac{${r}\\times${c}+${e}\\times${p}}{${r}+${e}}=\\frac{${V + E}}{${r + e}}=${n2(m)}$ €.</p>`}); },
+  () => { const {art, q, c, s, r} = tirStock(), x = 10 * alea(2, 4), d = alea(3, 6), cm = (r * c + x * (c + d)) / (r + x); if (!exactA(cm, 1) || s >= r + x || 2 * s === r + x) return {choix: []}; const N = r + x, reste = N - s; return qNum({enonce: `Un magasin a ${N} ${art} en stock, pour une valeur totale de ${rond(N * cm, 2)} €. Il vend ${s} ${art}. Avec la méthode du coût moyen, quelle est la valeur du stock qui reste ?`, juste: reste * cm, calcul: N * cm - s * cm, d: 2, unite: " €", faux: [[s * cm, "C'est la valeur de ce qui est vendu, pas de ce qui reste."], [N * cm - s, "Vous avez enlevé un nombre d'unités à une valeur en euros. Il faut enlever des euros."], [cm, "C'est le coût moyen d'une seule unité."]], corr: `<p>Coût moyen : $\\frac{${n2(N * cm)}}{${N}}=${n2(cm)}$ €. Il reste ${reste} unités : $${reste}\\times${n2(cm)}=${n2(reste * cm)}$ €.</p>`}); },
+  () => { const [q, v, u, lo, hi, s] = choisir(GR), a = lo + s * alea(0, 2), b = a + 4 * s, n = choisir([60, 80, 90]), k = choisir([10, 20, 30]), m = (n * a + k * b) / (n + k), inv = Math.random() < .5, [A, B] = inv ? [b, a] : [a, b], M = (n * A + k * B) / (n + k); return qTexte(`Dans un groupe de ${n} ${q}, la moyenne est de ${A} ${u}. Dans un groupe de ${k} ${q}, la moyenne est de ${B} ${u}. On réunit les deux groupes. Sans calcul, où se trouve la nouvelle moyenne ?`, `entre ${Math.min(A, (A + B) / 2)} et ${Math.max(A, (A + B) / 2)} ${u}`, [[`entre ${Math.min(B, (A + B) / 2)} et ${Math.max(B, (A + B) / 2)} ${u}`, "La nouvelle moyenne est plus proche de la moyenne du groupe le plus nombreux."], [`exactement à ${(A + B) / 2} ${u}`, "C'est vrai seulement si les deux groupes ont le même effectif."], [`au-dessus de ${b} ${u}`, "La nouvelle moyenne est toujours entre les deux moyennes."]], `<p>Le groupe de ${n} ${q} est le plus nombreux, donc la moyenne est plus proche de ${A} que de ${B}. Elle vaut $${n2(M)}$ ${u}${exactA(M, 2) ? "" : " environ"}.</p>`, () => (M - A) * (M - (A + B) / 2) < 0 ? [] : ["moyenne hors de l'intervalle"]); },
+  () => { const a = 10 * alea(12, 24), b = a + 10 * alea(2, 8), inf = Math.random() < .5, d = b - a, base = inf ? b : a; return qNum({enonce: `La prime moyenne est de ${a} € dans l'équipe A et de ${b} € dans l'équipe B. La prime moyenne de l'équipe ${inf ? "A est plus petite que la prime moyenne de l'équipe B" : "B est plus grande que la prime moyenne de l'équipe A"}. De combien de pourcents ? Arrondissez au dixième.`, juste: rond(100 * d / base, 1), calcul: rond(100 * (inf ? 1 - a / b : b / a - 1), 1), d: 1, unite: " %", faux: [[rond(100 * d / (a + b - base), 1), `On compare avec l'équipe ${inf ? "B" : "A"} : il faut diviser par ${base}.`], [d, "C'est l'écart en euros, pas en pourcentage."], [rond(100 * (inf ? a / b : b / a), 1), "Vous avez divisé une prime par l'autre. Il faut diviser l'écart entre les deux primes."]], corr: `<p>$\\frac{${b}-${a}}{${base}}=\\frac{${d}}{${base}}${egP(d / base)}$.</p>`}); },
+  () => { const [q, v, u, lo, hi, s] = choisir(GR), a = lo + s * alea(0, 3), b = a + 2 * s * alea(1, 2); return qTexte(`Deux groupes ${q === "appels" ? "d'" : "de "}${q} ont des moyennes de ${a} et ${b} ${u}. On réunit les deux groupes. Dans quel cas la nouvelle moyenne est-elle ${(a + b) / 2} ${u} ?`, "quand les deux groupes ont le même effectif", [["quand les deux groupes ont un effectif assez grand", "De grands groupes, cela ne suffit pas. Il faut que les deux effectifs soient égaux."], ["quand les deux groupes ont le même total", "Si les deux totaux sont égaux, les deux effectifs sont différents : le groupe avec la plus petite moyenne est plus nombreux."], ["dans tous les cas, c'est le milieu des moyennes", "Non, car le groupe le plus nombreux compte plus dans la moyenne."]], `<p>$\\frac{${a}+${b}}2=${n2((a + b) / 2)}$ est le milieu des deux moyennes. C'est la bonne moyenne seulement si les deux effectifs sont égaux.</p>`); },
 ]);
 
 demarrerD({nombres: () => [["ticket moyen", (90 * 16 + 30 * 32) / 120, 20], ["recette", 90 * 16 + 30 * 32, 2400], ["hausse", 30 * 4 / 120, 1], ["coût moyen", (40 * 18 + 60 * 23) / 100, 21], ["lot 1", 40 * 18, 720], ["lot 2", 60 * 23, 1380], ["sortie", 70 * 21, 1470], ["reste", 30 * 21, 630], ["nouveau coût", (30 * 21 + 50 * 25) / 80, 23.5], ["sans la sortie", (2100 + 1250) / 150, 22.33, 2],

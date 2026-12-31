@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="entete">
   <div class="sur">Feuille 2 · Notion 3 · environ 9 minutes, plus les exercices et le QCM</div>
   <h1>Précision et taille d'échantillon</h1>
-  <p class="chapeau">Avant de lancer un sondage, la direction demande&nbsp;: «&nbsp;Combien de réponses nous faut-il&nbsp;?&nbsp;» La question a une réponse chiffrée, à condition de dire avec quelle précision.</p>
+  <p class="chapeau">Une entreprise veut faire un sondage. Combien de réponses faut-il&nbsp;? On peut calculer ce nombre. Mais il faut d'abord choisir la marge d'erreur qu'on accepte.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
-<h2>Deux fois plus précis</h2>
-<p>Une enquête auprès de 300 clients donne une marge d'erreur d'environ 5,7 points. La direction voudrait une marge deux fois plus petite.</p>
+<h2>Diviser la marge d'erreur par deux</h2>
+<p>Une entreprise a interrogé 300 clients. La marge d'erreur est d'environ 5,7 points. Le directeur veut une marge d'erreur deux fois plus petite.</p>
 <div class="qcm">
-  <p class="question">Combien de réponses faut-il prévoir&nbsp;?</p>
+  <p class="question">Combien de réponses faut-il au total&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Avec 2 fois plus de réponses, la marge est divisée par $\sqrt2\approx1{,}41$ seulement."><span>600</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: la marge contient $\sqrt n\text{.}$ Pour la diviser par 2, il faut multiplier $n$ par $2^2=4\text{.}$"><span>1&nbsp;200</span></button>
-    <button type="button" data-v="non" data-r="Les premières réponses apportent beaucoup, les suivantes de moins en moins."><span>450</span></button>
+    <button type="button" data-v="non" data-r="Avec 2 fois plus de réponses, la marge est seulement divisée par $\sqrt2\approx1{,}41\text{.}$"><span>600</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: dans la formule de la marge, on divise par $\sqrt n\text{.}$ Pour la diviser par 2, il faut multiplier $n$ par $2^2=4\text{.}$"><span>1&nbsp;200</span></button>
+    <button type="button" data-v="non" data-r="C&#x27;est trop peu. Avec 450 réponses, la marge est encore d&#x27;environ 4,6 points."><span>450</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-3";
 
 <section class="bloc" id="idee" data-exercices="2 (questions 1 et 2)">
 <div class="num">2 · L'idée</div>
-<h2>Chaque réponse compte moins que la précédente</h2>
-<p>La courbe donne la marge d'erreur en fonction du nombre de réponses. Déplacez <span class="m">n</span>&nbsp;: au début, elle chute&nbsp;; ensuite, elle ne baisse presque plus.</p>
+<h2>Plus de réponses, moins d'erreur</h2>
+<p>La courbe montre la marge d'erreur selon le nombre de réponses <span class="m">n\text{.}</span> Déplacez le curseur de <span class="m">n\text{.}</span> Au début, la marge baisse vite. Ensuite, elle baisse très lentement.</p>
 <div class="scene">
 <div class="puces" id="p-z" role="group"><button type="button" data-k="0">90&nbsp;%</button><button type="button" data-k="1">95&nbsp;%</button><button type="button" data-k="2">99&nbsp;%</button></div>
 <svg class="graphe" id="g-marge" role="img" aria-label="Marge d&#x27;erreur en fonction de la taille de l&#x27;échantillon"></svg>
@@ -457,76 +457,76 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <div class="curseur"><label for="r-pm"><span class="m">\hat p</span> (%)</label><input id="r-pm" type="range" min="5" max="95" step="5" value="50"><b id="v-r-pm"></b></div>
 </div>
 <div class="qcm">
-  <p class="question">Avant l'enquête, on ne connaît pas <span class="m">\hat p\text{.}</span> Quelle valeur donne la marge la plus grande&nbsp;? Essayez.</p>
+  <p class="question">Avant l'enquête, on ne connaît pas <span class="m">\hat p\text{.}</span> Avec quelle valeur de <span class="m">\hat p</span> la marge est-elle la plus grande&nbsp;? Essayez avec le curseur.</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: $p(1-p)$ ne dépasse jamais $\frac14\text{.}$ En prenant cette valeur, on est sûr de prévoir assez de réponses."><span><span class="m">\hat p=0{,}5</span></span></button>
-    <button type="button" data-v="non" data-r="$0{,}95\times0{,}05=0{,}0475\text{,}$ bien moins que $0{,}25\text{.}$"><span><span class="m">\hat p=0{,}95</span></span></button>
-    <button type="button" data-v="non" data-r="$0{,}05\times0{,}95=0{,}0475\text{,}$ bien moins que $0{,}25\text{.}$"><span><span class="m">\hat p=0{,}05</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: $p(1-p)$ ne dépasse jamais $\frac14\text{.}$ Si on fait le calcul avec cette valeur, on est sûr d'avoir assez de réponses."><span><span class="m">\hat p=0{,}5</span></span></button>
+    <button type="button" data-v="non" data-r="$0{,}95\times0{,}05=0{,}0475\text{.}$ C&#x27;est beaucoup plus petit que $0{,}25\text{.}$"><span><span class="m">\hat p=0{,}95</span></span></button>
+    <button type="button" data-v="non" data-r="$0{,}05\times0{,}95=0{,}0475\text{.}$ C&#x27;est beaucoup plus petit que $0{,}25\text{.}$"><span><span class="m">\hat p=0{,}05</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="encadre cle">
-<p><strong>Nombre de réponses pour une marge d'au plus <span class="m">e</span></strong>, sans rien savoir de <span class="m">p</span>&nbsp;:</p>
+<p><strong>On veut une marge d'erreur inférieure ou égale à <span class="m">e\text{.}</span></strong> Si on ne connaît pas <span class="m">p\text{,}</span> le nombre de réponses doit vérifier&nbsp;:</p>
 <div class="md">n\geq\frac{z^2}{4e^2}</div>
 <p>On arrondit toujours à l'entier <strong>supérieur</strong>.</p>
 </div>
 <div class="encadre attention">
-<p><span class="m">n</span> est un nombre de <strong>réponses</strong>. Si une personne sur trois répond, il faut en contacter trois fois plus. Et si les absents ont un avis différent, le résultat est biaisé, quel que soit <span class="m">n\text{.}</span></p>
+<p><span class="m">n</span> est un nombre de <strong>réponses</strong>. Si une personne sur trois répond, il faut contacter trois fois plus de personnes. Attention&nbsp;: si les personnes qui ne répondent pas ont un avis différent, le résultat est biaisé, même avec un grand <span class="m">n\text{.}</span></p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="2 (questions 3 et 4)">
 <div class="num">3 · La méthode</div>
-<h2>Prévoir une enquête</h2>
+<h2>Calculer le nombre de réponses</h2>
 <div class="encadre">
 <ol>
 <li>Écrire la marge voulue en nombre décimal&nbsp;: 4 points, c'est <span class="m">e=0{,}04\text{.}</span></li>
-<li>Choisir le quantile <span class="m">z</span> selon le niveau de confiance.</li>
+<li>Choisir le quantile <span class="m">z</span> qui va avec le niveau de confiance.</li>
 <li>Calculer <span class="m">\frac{z^2}{4e^2}\text{,}</span> puis arrondir à l'entier supérieur.</li>
-<li>Diviser par le taux de réponse attendu&nbsp;: c'est le nombre de personnes à contacter.</li>
+<li>Si certaines personnes ne répondent pas, diviser par le taux de réponse. On trouve le nombre de personnes à contacter.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Une marge de 4 points (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Niveau de confiance 95&nbsp;%, marge d'au plus 4 points&nbsp;: <span class="m">z=1{,}96</span> et <span class="m">e=0{,}04\text{.}</span></p>
+<p>On veut une marge d'erreur de 4 points maximum, avec un niveau de confiance de 95&nbsp;%. Donc <span class="m">z=1{,}96</span> et <span class="m">e=0{,}04\text{.}</span></p>
 <div class="md">n\geq\frac{1{,}96^2}{4\times0{,}04^2}=600{,}25</div>
 </div>
 <div class="etape">
 <div class="qcm">
   <p class="question">Combien de réponses faut-il&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Avec 600 réponses, la marge dépasse encore très légèrement 4 points."><span>600</span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: on arrondit toujours au-dessus."><span>601</span></button>
-    <button type="button" data-v="non" data-r="Un nombre de réponses est entier."><span>600,25</span></button>
+    <button type="button" data-v="non" data-r="Avec 600 réponses, la marge est encore un tout petit peu plus grande que 4 points."><span>600</span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: on arrondit toujours à l&#x27;entier supérieur."><span>601</span></button>
+    <button type="button" data-v="non" data-r="Le nombre de réponses doit être un nombre entier."><span>600,25</span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p><strong>Seulement 40&nbsp;% des personnes contactées répondent.</strong></p>
+<p><strong>Mais seulement 40&nbsp;% des personnes contactées répondent.</strong> On divise donc par 0,4&nbsp;:</p>
 <div class="md">\frac{601}{0{,}4}=1502{,}5</div>
 <p>Il faut contacter au moins 1&nbsp;503 personnes.</p>
 </div>
 <div class="etape">
-<p><strong>À 99&nbsp;%</strong>, avec la même marge&nbsp;:</p>
+<p><strong>Et avec un niveau de confiance de 99&nbsp;%&nbsp;?</strong> On garde la même marge&nbsp;:</p>
 <div class="md">n\geq\frac{2{,}576^2}{4\times0{,}04^2}=1036{,}84</div>
-<p>Il faudrait 1&nbsp;037 réponses. Une confiance plus élevée coûte des réponses.</p>
+<p>Il faut 1&nbsp;037 réponses. Quand le niveau de confiance est plus grand, il faut plus de réponses.</p>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
 </div>
 <h3>Exemple 2 · Une marge de 3 points (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<div class="saisie" data-reponse="1068" data-ok="Exact&nbsp;: $\frac{1{,}96^2}{4\times0{,}03^2}\approx1067{,}1\text{,}$ arrondi au-dessus." data-non="$e=0{,}03$&nbsp;; arrondissez à l&#x27;entier supérieur." data-aide="$\frac{3{,}8416}{0{,}0036}\approx1067{,}1\text{.}$">
-  <p class="question">À 95&nbsp;%, combien de réponses faut-il pour une marge d'au plus 3 points&nbsp;?</p>
+<div class="saisie" data-reponse="1068" data-ok="Exact&nbsp;: $\frac{1{,}96^2}{4\times0{,}03^2}\approx1067{,}1\text{.}$ On arrondit à l'entier supérieur." data-non="Prenez $e=0{,}03\text{,}$ calculez $\frac{z^2}{4e^2}\text{,}$ puis arrondissez à l&#x27;entier supérieur." data-aide="$\frac{3{,}8416}{0{,}0036}\approx1067{,}1\text{.}$">
+  <p class="question">Le niveau de confiance est de 95&nbsp;%. Combien de réponses faut-il pour avoir une marge d'erreur de 3 points maximum&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">n=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<div class="saisie" data-reponse="4272" data-ok="Exact&nbsp;: $1068\times4=4272\text{.}$" data-non="Divisez par 0,25." data-aide="$\frac{1068}{0{,}25}\text{.}$">
-  <p class="question">Une personne sur quatre répond. Combien faut-il en contacter&nbsp;?</p>
+<div class="saisie" data-reponse="4272" data-ok="Exact&nbsp;: $1068\times4=4272\text{.}$" data-non="Une personne sur quatre, c&#x27;est 25&nbsp;%. Divisez le nombre de réponses par 0,25." data-aide="$\frac{1068}{0{,}25}\text{.}$">
+  <p class="question">Seulement une personne sur quatre répond. Combien de personnes faut-il contacter&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -541,24 +541,24 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Marge souhaitée&nbsp;: 2 points, à 95&nbsp;%</div>
+  <div class="titre">Copie A · On veut une marge d'erreur de 2 points, avec un niveau de confiance de 95&nbsp;%</div>
   <button type="button" class="ligne" data-r="Juste."><span class="m">z=1{,}96</span></button>
-  <button type="button" class="ligne" data-faux="2 points s&#x27;écrivent $e=0{,}02\text{,}$ ce qui donne $n=2401\text{.}$ Un résultat inférieur à 1 doit alerter."><span class="m">n\geq\frac{1{,}96^2}{4\times2^2}\approx0{,}24</span></button>
-  <button type="button" class="ligne" data-r="Juste.">On utilise <span class="m">\hat p=0{,}5\text{,}</span> le cas le plus défavorable</button>
+  <button type="button" class="ligne" data-faux="Pour 2 points, il faut écrire $e=0{,}02\text{.}$ On trouve alors $n=2401\text{.}$ Un nombre de réponses plus petit que 1 est impossible."><span class="m">n\geq\frac{1{,}96^2}{4\times2^2}\approx0{,}24</span></button>
+  <button type="button" class="ligne" data-r="Juste.">On utilise <span class="m">\hat p=0{,}5\text{,}</span> car c'est là que la marge est la plus grande</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie B · <span class="m">n=250</span> donne une marge de 6 points. On veut 2 points.</div>
+  <div class="titre">Copie B · Avec <span class="m">n=250</span> réponses, la marge est de 6 points. On veut une marge de 2 points.</div>
   <button type="button" class="ligne" data-r="Juste.">La marge doit être divisée par 3</button>
   <button type="button" class="ligne" data-faux="Il faut multiplier par $3^2=9$&nbsp;: 2250 réponses.">Il faut donc <span class="m">250\times3=750</span> réponses</button>
   <button type="button" class="ligne" data-r="Juste.">Le niveau de confiance reste le même</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · Même échantillon, on veut un intervalle plus étroit</div>
+  <div class="titre">Copie C · On garde le même échantillon. On veut un intervalle plus étroit.</div>
   <button type="button" class="ligne" data-r="Juste&nbsp;: $1{,}645&lt;1{,}96\text{.}$">Avec un niveau de 90&nbsp;%, l'intervalle est plus étroit</button>
-  <button type="button" class="ligne" data-faux="Il manque $p$ plus souvent&nbsp;: environ une fois sur 10 au lieu d&#x27;une fois sur 20.">Il est plus étroit, donc plus fiable</button>
-  <button type="button" class="ligne" data-r="Juste.">Pour resserrer l'intervalle sans perdre en confiance, il faut plus de réponses</button>
+  <button type="button" class="ligne" data-faux="L&#x27;intervalle à 90&nbsp;% ne contient pas $p$ environ une fois sur 10. À 95&nbsp;%, c&#x27;est seulement une fois sur 20. Il est donc moins fiable.">L'intervalle à 90&nbsp;% est plus étroit, donc il est plus fiable</button>
+  <button type="button" class="ligne" data-r="Juste.">Pour avoir un intervalle plus étroit avec le même niveau de confiance, il faut plus de réponses</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -567,7 +567,7 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <section class="bloc" id="avous" data-exercices="2">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Marge, taille d'échantillon, personnes à contacter&nbsp;: attention à l'arrondi.</p>
+<p>Calculez un nombre de réponses ou un nombre de personnes à contacter. Attention&nbsp;: il faut arrondir à l'entier supérieur.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -576,11 +576,11 @@ window.ANIM_SITE = "../../../index.html#but-3";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>Marge <span class="m">=z\times\sqrt{\frac{\hat p(1-\hat p)}{n}}</span>&nbsp;: elle diminue comme <span class="m">\frac{1}{\sqrt n}\text{.}</span></li>
-<li>Marge divisée par <span class="m">k</span>&nbsp;: <span class="m">n</span> multiplié par <span class="m">k^2\text{.}</span></li>
-<li>Avant l'enquête&nbsp;: <span class="m">n\geq\frac{z^2}{4e^2}\text{,}</span> arrondi à l'entier supérieur.</li>
-<li>Niveau de confiance plus élevé&nbsp;: intervalle plus large.</li>
-<li><span class="m">n</span> compte les réponses. Divisez par le taux de réponse pour obtenir les contacts.</li>
+<li>La marge d'erreur est <span class="m">z\times\sqrt{\frac{\hat p(1-\hat p)}{n}}\text{.}</span> Plus <span class="m">n</span> est grand, plus elle est petite.</li>
+<li>Pour diviser la marge par <span class="m">k\text{,}</span> il faut multiplier <span class="m">n</span> par <span class="m">k^2\text{.}</span></li>
+<li>Avant l'enquête, on calcule <span class="m">n\geq\frac{z^2}{4e^2}\text{,}</span> puis on arrondit à l'entier supérieur.</li>
+<li>Quand le niveau de confiance est plus grand, l'intervalle est plus large.</li>
+<li><span class="m">n</span> est le nombre de réponses. Pour trouver le nombre de personnes à contacter, on divise <span class="m">n</span> par le taux de réponse.</li>
 </ol>
 </div>
 <div class="suite">
@@ -721,7 +721,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -790,7 +790,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -875,7 +875,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1028,7 +1028,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1073,12 +1073,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1447,9 +1447,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1580,10 +1580,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -2020,8 +2020,8 @@ const NOMSENS = {d: "unilatéral à droite", g: "unilatéral à gauche", b: "bil
 // Propositions finales d'un test : bonne décision, décision contraire, « H0 est prouvée ». oui / non : phrases de conclusion.
 function finalTest(rej, oui, non, comp) {
   const R = `On rejette $H_0$ : ${oui}`, N = `On ne rejette pas $H_0$ : ${non}`;
-  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : l'estimation obtenue est la valeur exacte du paramètre" : "On accepte $H_0$ : les données prouvent qu'elle est vraie", v: "non",
-    r: rej ? "L'estimation reste soumise aux fluctuations d'échantillonnage." : "Ne pas rejeter n'est pas prouver."}];
+  return [{choix: rej ? R : N, v: "ok", r: `Oui : $${comp}$.`}, {choix: rej ? N : R, v: "non", r: `Comparez encore les deux nombres : $${comp}$.`}, {choix: rej ? "On rejette $H_0$ : la valeur trouvée avec l'échantillon est la valeur exacte pour toute la population" : "On accepte $H_0$ : les données prouvent que $H_0$ est vraie", v: "non",
+    r: rej ? "Avec un autre échantillon, on trouverait une autre valeur. Ce n'est donc pas la valeur exacte." : "On ne rejette pas $H_0$, mais cela ne prouve pas que $H_0$ est vraie."}];
 }
 
 const avecTypo = s => avecMaths(typo(s)); // texte dynamique : formules et espaces insécables
@@ -2118,7 +2118,7 @@ const NIV = [[.95, 1.96, "0{,}975", 95], [.99, 2.576, "0{,}995", 99], [.9, 1.645
     R.courbe(f, {a: 10, b: 2400}); R.lecture(n, f(n)); R.point(n, f(n));
     if (4 * n <= 2400) { R.lecture(4 * n, f(4 * n), "var(--op)"); R.point(4 * n, f(4 * n), {couleur: "var(--op)"}); R.texte(4 * n, f(4 * n), "4n", {couleur: "var(--op)", ancre: "middle", dy: -12}); }
     const pts = v => `${exactA(v, 2) ? "" : "environ "}${fr(rond(v, 2), 2)} ${uniteV("points", rond(v, 2))}`;
-    $("#m-marge").innerHTML = avecTypo(`Avec ${n} réponses, marge à ${N[q]} % : <span class="inc">${pts(f(n))}</span>. Avec ${4 * n} réponses : ${pts(f(4 * n))}, soit deux fois moins.`);
+    $("#m-marge").innerHTML = avecTypo(`Avec ${n} réponses, la marge à ${N[q]} % est : <span class="inc">${pts(f(n))}</span>. Avec ${4 * n} réponses, elle est deux fois plus petite : ${pts(f(4 * n))}.`);
   }
   pucesS("#p-z", k => { q = k; dessiner(); }, 1); curseursS(["r-nm", "r-pm"], (...v) => { V = v; dessiner(); });
 })();
@@ -2130,34 +2130,34 @@ function tirTaille() { for (;;) { const [nv, z, , pct] = choisir(NIV), E = chois
 function tirerTaille() {
   const type = alea(0, 2);
   if (type === 0) { const {z, pct, E, e, n} = tirTaille(), v = brute(z, e);
-    return {consigne: `Avant une enquête, on veut une marge d'erreur d'au plus ${fr(E)} points, au niveau de confiance de ${pct} %. On ne sait rien de $p$. Combien de réponses faut-il ? On donne $z=${p4(z)}$.`, empile: true, depart: "n\\geq\\ ?", brut: {val: n, calc: nMin2(z, e)},
-      etapes: [pas("quelle valeur de $e$ utiliser ?", [`$e=${p4(e)}$`, "Oui : les points s'écrivent en nombre décimal."], `${fr(E)} points de pourcentage.`, [[`$e=${p4(E)}$`, "Il faut diviser par 100."], [`$e=${p4(1 - pct / 100)}$`, "C'est le complément du niveau de confiance, pas la marge."]], `e=${p4(e)}\\qquad z=${p4(z)}`, "\\text{Données}"),
-        pas("que faire de $p$, qui est inconnu ?", ["prendre $p(1-p)=\\frac14$, le cas le plus défavorable", "Oui : on prévoit alors assez de réponses dans tous les cas."], "Pour quelle valeur de $p$ la marge est-elle la plus grande ?", [["prendre $p=0$, la valeur la plus prudente", "La marge serait nulle, ce qui est absurde."], ["attendre les résultats pour calculer $n$", "Il faut le nombre de réponses avant l'enquête."]], "n\\geq\\dfrac{z^2}{4e^2}", "\\text{Cas défavorable}"),
-        pas("que donne la formule ?", [`$\\frac{${p4(z)}^2}{4\\times${p4(e)}^2}${eg(v, 2)}$`, "Oui."], "N'oubliez pas les deux carrés.", [[`$\\frac{${p4(z)}}{4\\times${p4(e)}}${eg(z / 4 / e, 2)}$`, "Le quantile et la marge sont au carré."], [`$\\frac{${p4(z)}^2}{${p4(e)}^2}${eg(4 * v, 2)}$`, "Il manque le facteur 4 au dénominateur."]], `n\\geq${p4(v, 2)}`, "\\text{Calcul}")],
-      question: "Combien de réponses faut-il, au minimum ?", inconnue: "n", reponse: n, retourFaux: x => egaux(x, n - 1) ? "Arrondissez à l'entier supérieur : sinon, la marge dépasse la valeur voulue." : "Reprenez le résultat du calcul et arrondissez-le.", aideFinale: "Entier supérieur ou égal au résultat.", verif: "C'est un nombre de réponses, pas de personnes à contacter."}; }
+    return {consigne: `On prépare une enquête. On veut une marge d'erreur de ${fr(E)} points maximum, avec un niveau de confiance de ${pct} %. On ne connaît pas $p$. Combien de réponses faut-il ? On donne $z=${p4(z)}$.`, empile: true, depart: "n\\geq\\ ?", brut: {val: n, calc: nMin2(z, e)},
+      etapes: [pas("quelle valeur de $e$ faut-il utiliser ?", [`$e=${p4(e)}$`, "Oui : on écrit la marge en nombre décimal."], `La marge est de ${fr(E)} points de pourcentage. Écrivez-la en nombre décimal.`, [[`$e=${p4(E)}$`, "Il faut encore diviser par 100."], [`$e=${p4(1 - pct / 100)}$`, "C'est 1 moins le niveau de confiance, pas la marge d'erreur."]], `e=${p4(e)}\\qquad z=${p4(z)}`, "\\text{Données}"),
+        pas("on ne connaît pas $p$. Que faut-il faire ?", ["prendre $p(1-p)=\\frac14$, la plus grande valeur possible", "Oui : on est sûr d'avoir assez de réponses, même si la vraie valeur de $p$ est différente."], "Pour quelle valeur de $p$ la marge est-elle la plus grande ?", [["prendre $p=0$, la plus petite valeur possible", "Avec $p=0$, la marge est toujours 0 : c'est absurde."], ["attendre les résultats pour calculer $n$", "On a besoin du nombre de réponses avant l'enquête."]], "n\\geq\\dfrac{z^2}{4e^2}", "\\text{Cas défavorable}"),
+        pas("quel est le bon calcul ?", [`$\\frac{${p4(z)}^2}{4\\times${p4(e)}^2}${eg(v, 2)}$`, "Oui."], "La formule est $\\frac{z^2}{4e^2}$. N'oubliez pas les deux carrés.", [[`$\\frac{${p4(z)}}{4\\times${p4(e)}}${eg(z / 4 / e, 2)}$`, "Il faut mettre le quantile et la marge au carré."], [`$\\frac{${p4(z)}^2}{${p4(e)}^2}${eg(4 * v, 2)}$`, "Vous avez oublié le 4 au dénominateur."]], `n\\geq${p4(v, 2)}`, "\\text{Calcul}")],
+      question: "Combien de réponses faut-il au minimum ?", inconnue: "n", reponse: n, retourFaux: x => egaux(x, n - 1) ? "Il faut arrondir à l'entier supérieur. Sinon, la marge est un peu trop grande." : "Prenez le résultat du calcul et arrondissez-le à l'entier supérieur.", aideFinale: "Prenez le premier nombre entier supérieur ou égal au résultat.", verif: "C'est un nombre de réponses, pas de personnes à contacter."}; }
   if (type === 1) { let k, n0, m, M; do { k = alea(2, 5); n0 = 50 * alea(2, 9); m = alea(1, 10) / 2; M = 98 / Math.sqrt(n0); } while (k * m > M || k * m < M / 2); const val = n0 * k * k; // M : marge maximale à 95 % (p = 0,5), en points
-    return {consigne: `Avec ${n0} réponses, la marge d'erreur est de ${fr(k * m)} points. Combien de réponses faut-il pour obtenir ${fr(m)} ${uniteV("points", m)}, au même niveau de confiance et pour la même valeur de $\\hat p$ ?`, empile: true, depart: `n=${n0}\\ :\\ \\text{marge }${p4(k * m)}`, brut: {val, calc: (Math.sqrt(n0) * (k * m) / m) ** 2},
-      etapes: [pas("par combien faut-il diviser la marge ?", [`par ${k}`, "Oui."], `Comparez ${fr(k * m)} et ${fr(m)}.`, [[`par ${k + 1}`, "Faites le rapport des deux marges."], [`par ${k * k}`, "Faites le rapport des deux marges."]], `${p4(k * m)}\\div${k}=${p4(m)}`, "\\text{Rapport}"),
-        pas("par combien multiplier $n$ ?", [`par $${k}^2=${k * k}$`, "Oui : $n$ est sous une racine."], "La marge diminue comme $\\frac{1}{\\sqrt n}$.", [[`par ${k}`, "$n$ est sous une racine carrée."], [`par $\\sqrt{${k}}$`, "C'est l'inverse : il faut le carré."]], `n=${n0}\\times${k * k}`, "\\text{Effet de la racine}")],
-      question: "Combien de réponses au total ?", inconnue: "n", reponse: val, retourFaux: v => egaux(v, n0 * k) ? "$n$ est sous une racine carrée." : "Reprenez le produit.", aideFinale: `$${n0}\\times${k * k}$.`, verif: "La précision coûte de plus en plus cher."}; }
+    return {consigne: `Avec ${n0} réponses, la marge d'erreur est de ${fr(k * m)} points. On veut une marge de ${fr(m)} ${uniteV("points", m)}. Le niveau de confiance et $\\hat p$ ne changent pas. Combien de réponses faut-il ?`, empile: true, depart: `n=${n0}\\ :\\ \\text{marge }${p4(k * m)}`, brut: {val, calc: (Math.sqrt(n0) * (k * m) / m) ** 2},
+      etapes: [pas("par combien faut-il diviser la marge ?", [`par ${k}`, "Oui."], `Divisez ${fr(k * m)} par ${fr(m)}.`, [[`par ${k + 1}`, "Il faut diviser une marge par l'autre."], [`par ${k * k}`, "Il faut diviser une marge par l'autre."]], `${p4(k * m)}\\div${k}=${p4(m)}`, "\\text{Rapport}"),
+        pas("par combien faut-il multiplier $n$ ?", [`par $${k}^2=${k * k}$`, "Oui : dans la formule, on divise par $\\sqrt n$, donc il faut le carré."], "Dans la formule de la marge, on divise par $\\sqrt n$.", [[`par ${k}`, "Il y a une racine carrée dans la formule : il faut multiplier $n$ par le carré."], [`par $\\sqrt{${k}}$`, "C'est l'inverse : il faut le carré."]], `n=${n0}\\times${k * k}`, "\\text{Effet de la racine}")],
+      question: "Combien de réponses faut-il au total ?", inconnue: "n", reponse: val, retourFaux: v => egaux(v, n0 * k) ? "Il y a une racine carrée dans la formule : il faut multiplier $n$ par le carré." : "Refaites la multiplication.", aideFinale: `$${n0}\\times${k * k}$.`, verif: "Pour avoir une petite marge, il faut beaucoup plus de réponses."}; }
   const n = 20 * alea(10, 60), t = choisir([20, 25, 40, 50, 80]), val = Math.ceil(n * 100 / t - 1e-9);
-  return {consigne: `Un calcul de précision demande ${n} réponses. D'après les enquêtes précédentes, ${t} % des personnes contactées répondent. Combien de personnes faut-il contacter ?`, empile: true, depart: `n=${n}\\text{ réponses}`, brut: {val, calc: (() => { let c = 0; while (c * t < n * 100) c++; return c; })()},
-    etapes: [pas("quelle relation écrire ?", [`$${p4(t / 100)}\\times\\text{contacts}=${n}$`, "Oui : les réponses sont une partie des contacts."], "Les réponses représentent une partie des personnes contactées.", [[`$\\text{contacts}=${p4(t / 100)}\\times${n}$`, "On obtiendrait moins de contacts que de réponses."], [`$\\text{contacts}=${n}+${t}$`, "Un pourcentage ne s'ajoute pas à un effectif."]], `${p4(t / 100)}\\times\\text{contacts}=${n}`, "\\text{Relation}"),
-      pas("quelle opération ?", [`diviser par ${fr(t / 100)}`, "Oui."], "Isolez le nombre de contacts.", [[`multiplier par ${fr(t / 100)}`, "C'est l'opération inverse."], [`multiplier par ${fr(1 - t / 100)}`, "Cela donnerait une partie des réponses."]].filter(f => t !== 50 || f[0].startsWith("multiplier par 0,5")), `\\text{contacts}=\\dfrac{${n}}{${p4(t / 100)}}`, "\\text{Division}")],
-    question: "Combien de personnes faut-il contacter ?", reponse: val, retourFaux: v => v < n ? "Il faut contacter plus de personnes que l'on n'attend de réponses." : "Reprenez la division.", aideFinale: `$\\frac{${n}}{${p4(t / 100)}}$.`, verif: "Contacter plus de monde ne corrige pas le biais dû aux non-réponses."};
+  return {consigne: `Pour une enquête, il faut ${n} réponses. D'habitude, ${t} % des personnes contactées répondent. Combien de personnes faut-il contacter ?`, empile: true, depart: `n=${n}\\text{ réponses}`, brut: {val, calc: (() => { let c = 0; while (c * t < n * 100) c++; return c; })()},
+    etapes: [pas("quelle égalité est juste ?", [`$${p4(t / 100)}\\times\\text{contacts}=${n}$`, "Oui : seulement une partie des personnes contactées répondent."], "Les réponses sont une partie des contacts. Les contacts sont donc plus nombreux que les réponses.", [[`$\\text{contacts}=${p4(t / 100)}\\times${n}$`, "Avec ce calcul, il y a moins de contacts que de réponses : c'est impossible."], [`$\\text{contacts}=${n}+${t}$`, "On ne peut pas additionner un pourcentage et un nombre de personnes."]], `${p4(t / 100)}\\times\\text{contacts}=${n}`, "\\text{Relation}"),
+      pas("quel calcul faut-il faire ?", [`diviser par ${fr(t / 100)}`, "Oui."], "Dans l'égalité, cherchez le nombre de contacts.", [[`multiplier par ${fr(t / 100)}`, "C'est le contraire : il faut diviser."], [`multiplier par ${fr(1 - t / 100)}`, "Le résultat est plus petit que le nombre de réponses : c'est impossible."]].filter(f => t !== 50 || f[0].startsWith("multiplier par 0,5")), `\\text{contacts}=\\dfrac{${n}}{${p4(t / 100)}}`, "\\text{Division}")],
+    question: "Combien de personnes faut-il contacter ?", reponse: val, retourFaux: v => v < n ? "Le nombre de contacts doit être plus grand que le nombre de réponses." : "Refaites la division.", aideFinale: `$\\frac{${n}}{${p4(t / 100)}}$.`, verif: "Attention : même si on contacte plus de monde, le résultat est biaisé si les personnes qui ne répondent pas ont un avis différent."};
 }
 guide(tirerTaille, "l'exercice 2 de la feuille 2");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const {z, pct, E, e, n} = tirTaille(); return qNum({enonce: `Marge d'au plus ${fr(E)} points à ${pct} % ($z=${p4(z)}$), sans rien savoir de $p$. Combien de réponses faut-il ?`, juste: n, calcul: nMin2(z, e), faux: [[4 * n, "Il manque le facteur 4 au dénominateur."], [Math.ceil(z / 4 / e), "Le quantile et la marge sont au carré."], [Math.round(n * .95), "Relisez la formule : $\\frac{z^2}{4e^2}$."]], corr: `<p>$\\frac{${p4(z)}^2}{4\\times${p4(e)}^2}${eg(brute(z, e), 2)}$, donc au moins ${n} réponses.</p>`}); },
-  () => { const v = alea(100, 900) + choisir([.12, .25, .31, .46]); return qNum({enonce: `Le calcul donne $n\\geq${p4(v)}$. Combien de réponses faut-il prévoir ?`, juste: Math.ceil(v), calcul: Math.floor(v) + 1, faux: [[Math.floor(v), "Avec cet effectif, la marge dépasse légèrement la valeur voulue."], [v, "Un nombre de réponses est entier."], [Math.ceil(v) + 1, "L'entier supérieur le plus proche suffit."]], corr: "<p>On arrondit toujours à l'entier supérieur.</p>"}); },
-  () => { const k = alea(2, 6), n = 50 * alea(2, 8); return qNum({enonce: `Une enquête porte sur ${n} réponses. Combien en faut-il pour diviser la marge d'erreur par ${k} ?`, juste: n * k * k, calcul: (Math.sqrt(n) * k) ** 2, faux: [[n * k, "$n$ est sous une racine carrée."], [n + k * k, "On multiplie, on n'ajoute pas."], [n * k * k * k, "Le carré suffit."]], corr: `<p>$${n}\\times${k}^2=${n * k * k}$.</p>`}); },
-  () => { const k = alea(2, 5); return qTexte(`On multiplie le nombre de réponses par ${k * k}, à $\\hat p$ identique. Que devient la marge d'erreur ?`, `elle est divisée par ${k}`, [[`elle est divisée par ${k * k}`, "$n$ est sous une racine carrée."], [`elle est multipliée par ${k}`, "Plus de réponses donnent plus de précision."], ["elle ne change pas", "La marge dépend de $n$."]], `<p>$\\sqrt{${k * k}}=${k}$.</p>`); },
-  () => qTexte("Pourquoi prend-on $p(1-p)=\\frac14$ avant une enquête ?", "c'est la plus grande valeur possible de ce produit", [["c'est la valeur la plus fréquente dans les enquêtes", "On ne suppose rien sur les résultats."], ["c'est la valeur qui donne le moins de réponses", "Elle en donne au contraire le plus : on est prudent."], ["c'est la valeur imposée par le niveau de confiance", "Le niveau de confiance fixe seulement $z$."]], "<p>$p(1-p)$ est maximal pour $p=0{,}5$. On prévoit donc assez de réponses dans tous les cas.</p>"),
-  () => { const n = 20 * alea(10, 50), t = choisir([20, 25, 40, 50]), v = n * 100 / t; return qNum({enonce: `Il faut ${n} réponses et ${t} % des personnes contactées répondent. Combien faut-il en contacter ?`, juste: v, calcul: n / (t / 100), faux: [[n * t / 100, "Il faut plus de contacts que de réponses."], [n * (1 + t / 100), "On divise par le taux de réponse."], [n, "Tout le monde ne répond pas."]], corr: `<p>$\\frac{${n}}{${p4(t / 100)}}=${p4(v)}$.</p>`}); },
-  () => { const [a, b] = choisir([[90, 95], [95, 99], [90, 99]]); return qTexte(`Avec les mêmes données, on compare les intervalles à ${a} % et à ${b} %. Que peut-on dire ?`, `celui à ${b} % est plus large et manque $p$ moins souvent`, [[`celui à ${b} % est plus étroit et manque $p$ moins souvent`, "Pour manquer $p$ moins souvent, il faut un intervalle plus large."], [`celui à ${a} % est plus étroit et manque $p$ moins souvent`, "Un intervalle plus étroit manque $p$ plus souvent."], ["ils ont la même largeur, car les données sont les mêmes", "Le quantile change."]], "<p>On échange de la précision contre de la confiance.</p>"); },
-  () => { const n = choisir([400, 800, 1000]); return qTexte(`${10 * n} questionnaires envoyés, ${n} réponses. Les clients mécontents ont moins répondu. Que faut-il craindre ?`, "un biais, que la marge d'erreur ne mesure pas", [["une marge d'erreur trop grande, et rien d'autre", `La marge avec ${n} réponses est raisonnable. Le problème est ailleurs.`], ["rien, car le nombre de réponses est suffisant", "Le nombre de réponses ne corrige pas un biais."], ["un niveau de confiance qui passe à 10 %", "Le taux de réponse n'est pas le niveau de confiance."]], "<p>Les répondants ne ressemblent pas à l'ensemble des clients : l'estimation est décalée.</p>"); },
+  () => { const {z, pct, E, e, n} = tirTaille(); return qNum({enonce: `On veut une marge d'erreur de ${fr(E)} points maximum, avec un niveau de confiance de ${pct} % ($z=${p4(z)}$). On ne connaît pas $p$. Combien de réponses faut-il ?`, juste: n, calcul: nMin2(z, e), faux: [[4 * n, "Vous avez oublié le 4 au dénominateur."], [Math.ceil(z / 4 / e), "Il faut mettre le quantile et la marge au carré."], [Math.round(n * .95), "Ce n'est pas le bon calcul. La formule est $\\frac{z^2}{4e^2}$."]], corr: `<p>$\\frac{${p4(z)}^2}{4\\times${p4(e)}^2}${eg(brute(z, e), 2)}$, donc au moins ${n} réponses.</p>`}); },
+  () => { const v = alea(100, 900) + choisir([.12, .25, .31, .46]); return qNum({enonce: `Pour préparer une enquête, on calcule le nombre de réponses. On trouve $n\\geq${p4(v)}$. Combien de réponses faut-il au minimum ?`, juste: Math.ceil(v), calcul: Math.floor(v) + 1, faux: [[Math.floor(v), "Avec ce nombre de réponses, la marge est un peu trop grande."], [v, "Le nombre de réponses doit être un nombre entier."], [Math.ceil(v) + 1, "C'est une réponse de trop : prenez l'entier juste au-dessus du résultat."]], corr: "<p>On arrondit toujours à l'entier supérieur.</p>"}); },
+  () => { const k = alea(2, 6), n = 50 * alea(2, 8); return qNum({enonce: `Une enquête a ${n} réponses. Combien de réponses faut-il au total pour diviser la marge d'erreur par ${k} ?`, juste: n * k * k, calcul: (Math.sqrt(n) * k) ** 2, faux: [[n * k, "Il y a une racine carrée dans la formule : il faut multiplier par le carré."], [n + k * k, "Il faut multiplier, pas additionner."], [n * k * k * k, "C'est trop : il faut multiplier par le carré."]], corr: `<p>$${n}\\times${k}^2=${n * k * k}$.</p>`}); },
+  () => { const k = alea(2, 5); return qTexte(`On multiplie le nombre de réponses par ${k * k}. La proportion $\\hat p$ ne change pas. Que devient la marge d'erreur ?`, `elle est divisée par ${k}`, [[`elle est divisée par ${k * k}`, "Dans la formule, on divise par $\\sqrt n$, pas par $n$."], [`elle est multipliée par ${k}`, "C'est le contraire : avec plus de réponses, la marge est plus petite."], ["elle ne change pas", "Si, elle change : la marge dépend de $n$."]], `<p>$\\sqrt{${k * k}}=${k}$.</p>`); },
+  () => qTexte("Avant une enquête, on ne connaît pas $p$. Pourquoi prend-on $p(1-p)=\\frac14$ ?", "c'est la plus grande valeur possible de $p(1-p)$", [["c'est la valeur la plus fréquente dans les enquêtes", "Avant l'enquête, on ne sait rien sur les résultats."], ["c'est la valeur qui donne le moins de réponses", "C'est le contraire : avec cette valeur, il faut le plus de réponses."], ["c'est la valeur donnée par le niveau de confiance", "Le niveau de confiance donne seulement $z$."]], "<p>$p(1-p)$ est le plus grand quand $p=0{,}5$. Avec cette valeur, on est donc sûr d'avoir assez de réponses.</p>"),
+  () => { const n = 20 * alea(10, 50), t = choisir([20, 25, 40, 50]), v = n * 100 / t; return qNum({enonce: `Pour une enquête, il faut ${n} réponses. Seulement ${t} % des personnes contactées répondent. Combien de personnes faut-il contacter ?`, juste: v, calcul: n / (t / 100), faux: [[n * t / 100, "C'est impossible : il faut plus de contacts que de réponses."], [n * (1 + t / 100), "Il faut diviser par le taux de réponse, pas ajouter ce pourcentage."], [n, "C'est trop peu : certaines personnes ne répondent pas."]], corr: `<p>$\\frac{${n}}{${p4(t / 100)}}=${p4(v)}$.</p>`}); },
+  () => { const [a, b] = choisir([[90, 95], [95, 99], [90, 99]]); return qTexte(`Avec les mêmes données, on calcule un intervalle de confiance à ${a} % et un autre à ${b} %. Quelle phrase est juste ?`, `à ${b} %, il est plus large et contient $p$ plus souvent`, [[`à ${b} %, il est plus étroit et contient $p$ plus souvent`, "Pour contenir $p$ plus souvent, il faut un intervalle plus large."], [`à ${a} %, il est plus étroit et contient $p$ plus souvent`, "Un intervalle plus étroit contient $p$ moins souvent."], ["ils ont la même largeur, car les données sont les mêmes", "Le quantile n'est pas le même, donc la largeur change."]], "<p>Quand le niveau de confiance augmente, l'intervalle est plus large, donc moins précis.</p>"); },
+  () => { const n = choisir([400, 800, 1000]); return qTexte(`On envoie ${10 * n} questionnaires et on reçoit ${n} réponses. Les clients mécontents ont moins répondu que les autres. Quel est le problème ?`, "il y a un biais, et la marge d'erreur ne le mesure pas", [["la marge d'erreur est trop grande, c'est le seul problème", `Avec ${n} réponses, la marge d'erreur est assez petite. Le problème est de savoir qui a répondu.`], ["il n'y a pas de problème, car il y a assez de réponses", "Même avec beaucoup de réponses, le biais reste."], ["le niveau de confiance est maintenant de 10 %", "10 % est le taux de réponse, pas le niveau de confiance."]], "<p>Les personnes qui ont répondu ne ressemblent pas à tous les clients. L'estimation est donc biaisée.</p>"); },
 ]);
 demarrerS();
 </script>

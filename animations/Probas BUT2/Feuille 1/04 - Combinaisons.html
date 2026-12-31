@@ -427,19 +427,19 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="entete">
   <div class="sur">Feuille 1 · Notion 4 · environ 10 minutes, plus les exercices et le QCM</div>
   <h1>Combinaisons&nbsp;: l'ordre ne compte pas</h1>
-  <p class="chapeau">Un comité, un lot de dossiers à contrôler, un tirage simultané&nbsp;: seul compte ce qui est choisi, pas l'ordre du choix. On part des listes ordonnées, et on les regroupe.</p>
+  <p class="chapeau">Quand on choisit les membres d'un comité ou des dossiers à contrôler, l'ordre n'a pas d'importance. On regarde seulement ce qui est choisi. Pour compter ces choix, on part des listes ordonnées et on les regroupe.</p>
 </div>
 
 <section class="bloc" id="situation">
 <div class="num">1 · La situation</div>
 <h2>Deux délégués</h2>
-<p>Un service de 5 personnes désigne 2 délégués, qui auront exactement le même rôle.</p>
+<p>Dans un service de 5 personnes, on choisit 2 délégués. Les deux délégués ont exactement le même rôle.</p>
 <div class="qcm">
-  <p class="question">Combien de duos possibles&nbsp;?</p>
+  <p class="question">Combien de duos de délégués sont possibles&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="non" data-r="Vous comptez «&nbsp;Ana puis Bilal&nbsp;» et «&nbsp;Bilal puis Ana&nbsp;» comme deux duos. C&#x27;est le même."><span><span class="m">5\times4=20</span></span></button>
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: chaque duo apparaît deux fois parmi les 20 listes ordonnées."><span><span class="m">\dfrac{5\times4}{2}=10</span></span></button>
-    <button type="button" data-v="non" data-r="On ne peut pas désigner deux fois la même personne, et l&#x27;ordre ne compte pas."><span><span class="m">5^2=25</span></span></button>
+    <button type="button" data-v="non" data-r="Vous comptez «&nbsp;Ana puis Bilal&nbsp;» et «&nbsp;Bilal puis Ana&nbsp;» comme deux duos différents. C&#x27;est le même duo."><span><span class="m">5\times4=20</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il y a 20 listes ordonnées, et chaque duo est compté deux fois. On divise donc par 2."><span><span class="m">\dfrac{5\times4}{2}=10</span></span></button>
+    <button type="button" data-v="non" data-r="On ne peut pas choisir deux fois la même personne, et l&#x27;ordre ne compte pas."><span><span class="m">5^2=25</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -447,8 +447,8 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 
 <section class="bloc" id="idee" data-exercices="8 (situations 1 et 2)">
 <div class="num">2 · L'idée</div>
-<h2>Regrouper les listes qui se valent</h2>
-<p>Voici toutes les listes ordonnées de <span class="m">k</span> lettres différentes. Regroupez celles qui contiennent les <strong>mêmes</strong> lettres.</p>
+<h2>Regrouper les listes qui ont les mêmes lettres</h2>
+<p>Voici toutes les listes ordonnées de <span class="m">k</span> lettres différentes. Touchez «&nbsp;Regrouper&nbsp;» pour mettre ensemble les listes qui contiennent les <strong>mêmes</strong> lettres.</p>
 <div class="scene">
 <div class="puces" id="p-nk" role="group"><button type="button" data-k="0">2 parmi 4</button><button type="button" data-k="1">2 parmi 5</button><button type="button" data-k="2">3 parmi 4</button></div>
 <div class="paquets" id="paquets"></div>
@@ -456,39 +456,39 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="mesure" id="m-paquets" aria-live="polite"></div>
 </div>
 <div class="encadre cle">
-<p>Le nombre de <strong>combinaisons</strong> de <span class="m">k</span> éléments parmi <span class="m">n\text{,}</span> lu «&nbsp;<span class="m">k</span> parmi <span class="m">n</span>&nbsp;»&nbsp;:</p>
+<p>Voici le nombre de <strong>combinaisons</strong> de <span class="m">k</span> éléments parmi <span class="m">n\text{.}</span> On lit «&nbsp;<span class="m">k</span> parmi <span class="m">n</span>&nbsp;».</p>
 <div class="md">\binom{n}{k}=\frac{A_n^k}{k!}=\frac{n!}{k!\,(n-k)!}</div>
-<p>On divise par <span class="m">k!</span> car chaque sélection peut être rangée de <span class="m">k!</span> façons.</p>
+<p>On divise par <span class="m">k!</span> car on peut ranger les <span class="m">k</span> éléments choisis dans <span class="m">k!</span> ordres différents.</p>
 </div>
 </section>
 
 <section class="bloc" id="methode" data-exercices="8 et 9">
 <div class="num">3 · La méthode</div>
-<h2>Un quotient avec autant de facteurs en haut qu'en bas</h2>
+<h2>Une fraction avec autant de nombres en haut qu'en bas</h2>
 <div class="encadre">
 <ol>
-<li>Vérifier que l'ordre ne compte pas&nbsp;: échanger deux éléments choisis ne change rien.</li>
-<li>En haut&nbsp;: <span class="m">k</span> facteurs en partant de <span class="m">n\text{.}</span> En bas&nbsp;: <span class="m">k!\text{.}</span></li>
-<li>Simplifier avant de multiplier.</li>
+<li>Vérifier que l'ordre ne compte pas&nbsp;: si on échange deux éléments choisis, rien ne change.</li>
+<li>En haut&nbsp;: on multiplie <span class="m">k</span> nombres en partant de <span class="m">n\text{.}</span> En bas&nbsp;: <span class="m">k!\text{.}</span></li>
+<li>Simplifier la fraction avant de multiplier.</li>
 <li>Si on choisit <strong>dans deux groupes</strong>, multiplier les deux nombres de combinaisons.</li>
 </ol>
 </div>
 <h3>Exemple 1 · Des factures à contrôler (guidé)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Un auditeur choisit 3 factures parmi 9, toutes en même temps.</p>
+<p>Un comptable doit contrôler des factures. Il en choisit 3 parmi 9, toutes en même temps.</p>
 <div class="qcm">
-  <p class="question">Quel calcul&nbsp;?</p>
+  <p class="question">Quel calcul donne le nombre de choix possibles&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: un lot de factures, sans ordre."><span><span class="m">\binom{9}{3}</span></span></button>
-    <button type="button" data-v="non" data-r="Ce serait vrai si l&#x27;on notait une première, une deuxième et une troisième facture."><span><span class="m">A_9^3</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: il choisit les factures en même temps, donc l&#x27;ordre ne compte pas."><span><span class="m">\binom{9}{3}</span></span></button>
+    <button type="button" data-v="non" data-r="Ce serait vrai si l&#x27;ordre comptait, avec une première, une deuxième et une troisième facture."><span><span class="m">A_9^3</span></span></button>
     <button type="button" data-v="non" data-r="Le plus grand nombre se place en haut&nbsp;: on choisit 3 éléments parmi 9."><span><span class="m">\binom{3}{9}</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
-<p>Trois facteurs en haut, trois en bas&nbsp;:</p>
+<p>On multiplie trois nombres en haut et trois nombres en bas&nbsp;:</p>
 <div class="md">\binom{9}{3}=\frac{9\times8\times7}{3\times2\times1}</div>
 </div>
 <div class="etape">
@@ -496,7 +496,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <div class="md">\binom{9}{3}=3\times4\times7=84</div>
 </div>
 <div class="etape">
-<p>Combien de lots de <strong>6</strong> factures parmi 9&nbsp;? Choisir les 6 que l'on contrôle revient à choisir les 3 que l'on laisse&nbsp;:</p>
+<p>Et s'il choisit <strong>6</strong> factures parmi 9&nbsp;? Choisir les 6 factures à contrôler, c'est la même chose que choisir les 3 factures qu'il ne contrôle pas&nbsp;:</p>
 <div class="md">\binom{9}{6}=\binom{9}{3}=84</div>
 </div>
 <div class="commandes"><button type="button" class="prec">← Étape précédente</button><button type="button" class="suiv principal">Étape suivante →</button><span class="compteur"></span></div>
@@ -504,27 +504,27 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h3>Exemple 2 · Deux groupes (à vous)</h3>
 <div class="scene etapes">
 <div class="etape">
-<p>Une équipe compte 6 vendeurs et 5 techniciens. On envoie 2 vendeurs <strong>et</strong> 1 technicien sur un salon.</p>
-<div class="saisie" data-reponse="15" data-ok="Exact&nbsp;: $\frac{6\times5}{2}=15\text{.}$" data-non="Les deux vendeurs ont le même rôle." data-aide="$\frac{6\times5}{2\times1}\text{.}$">
-  <p class="question">Combien de façons de choisir les 2 vendeurs&nbsp;?</p>
+<p>Dans une entreprise, il y a 6 vendeurs et 5 techniciens. On envoie 2 vendeurs <strong>et</strong> 1 technicien à un salon professionnel.</p>
+<div class="saisie" data-reponse="15" data-ok="Exact&nbsp;: $\frac{6\times5}{2}=15\text{.}$" data-non="Les deux vendeurs ont le même rôle&nbsp;: l&#x27;ordre ne compte pas." data-aide="$\frac{6\times5}{2\times1}\text{.}$">
+  <p class="question">De combien de façons peut-on choisir les 2 vendeurs&nbsp;?</p>
   <div class="champ"><label for="s1" class="sr">Réponse</label><span class="m">\binom{6}{2}=</span><input id="s1" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="qcm">
-  <p class="question">Et pour l'équipe complète&nbsp;?</p>
+  <p class="question">Quel calcul donne le nombre d'équipes complètes (2 vendeurs et 1 technicien)&nbsp;?</p>
   <div class="choix">
-    <button type="button" data-v="ok" data-r="Oui&nbsp;: à chaque duo de vendeurs correspondent 5 techniciens possibles."><span><span class="m">15\times5</span></span></button>
-    <button type="button" data-v="non" data-r="«&nbsp;Et&nbsp;»&nbsp;: on fait les deux choix, donc on multiplie."><span><span class="m">15+5</span></span></button>
-    <button type="button" data-v="non" data-r="Cela compte toutes les équipes de 3, y compris celles sans technicien."><span><span class="m">\binom{11}{3}</span></span></button>
+    <button type="button" data-v="ok" data-r="Oui&nbsp;: pour chaque duo de vendeurs, il y a 5 techniciens possibles."><span><span class="m">15\times5</span></span></button>
+    <button type="button" data-v="non" data-r="On choisit des vendeurs «&nbsp;et&nbsp;» un technicien. On fait les deux choix, donc on multiplie."><span><span class="m">15+5</span></span></button>
+    <button type="button" data-v="non" data-r="Ce calcul compte toutes les équipes de 3 personnes, même les équipes sans technicien."><span><span class="m">\binom{11}{3}</span></span></button>
   </div>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
 <div class="etape">
 <div class="saisie" data-reponse="75" data-ok="Exact&nbsp;: $15\times5=75\text{.}$" data-non="Multipliez les deux nombres de choix." data-aide="$15\times5\text{.}$">
-  <p class="question">Combien d'équipes&nbsp;?</p>
+  <p class="question">Combien d'équipes sont possibles&nbsp;?</p>
   <div class="champ"><label for="s2" class="sr">Réponse</label><input id="s2" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button">Vérifier</button></div>
   <p class="retour" aria-live="polite"></p>
 </div>
@@ -539,24 +539,24 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <p>Chaque copie contient <strong>une</strong> ligne fausse. Cliquez dessus.</p>
 <div class="copies">
 <div class="copie">
-  <div class="titre">Copie A · Choisir 2 produits parmi 8</div>
+  <div class="titre">Copie A · On choisit 2 produits parmi 8</div>
   <button type="button" class="ligne" data-r="Juste.">L'ordre ne compte pas</button>
   <button type="button" class="ligne" data-faux="Il manque la division par $2!$&nbsp;: $\frac{8\times7}{2}=28\text{.}$"><span class="m">\binom{8}{2}=8\times7=56</span></button>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: $\binom{8}{6}=\binom{8}{2}\text{.}$">Laisser 6 produits de côté revient au même</button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: $\binom{8}{6}=\binom{8}{2}\text{.}$">Choisir les 6 produits qu'on ne prend pas donne le même nombre</button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
   <div class="titre">Copie B · Calcul de <span class="m">\binom{10}{3}</span></div>
-  <button type="button" class="ligne" data-r="Juste&nbsp;: trois facteurs en haut, trois en bas."><span class="m">\dfrac{10\times9\times8}{3\times2\times1}</span></button>
+  <button type="button" class="ligne" data-r="Juste&nbsp;: on multiplie trois nombres en haut et trois en bas."><span class="m">\dfrac{10\times9\times8}{3\times2\times1}</span></button>
   <button type="button" class="ligne" data-r="Juste."><span class="m">=\dfrac{720}{6}</span></button>
   <button type="button" class="ligne" data-faux="$\binom{10}{3}=\binom{10}{7}\text{,}$ car $10-3=7\text{.}$ Et $\frac{720}{6}=120\text{.}$"><span class="m">=\binom{10}{6}</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 <div class="copie">
-  <div class="titre">Copie C · 4 hommes, 3 femmes&nbsp;: former un groupe de 2 hommes et 2 femmes</div>
+  <div class="titre">Copie C · Il y a 4 hommes et 3 femmes. On forme un groupe de 2 hommes et 2 femmes</div>
   <button type="button" class="ligne" data-r="Juste.">Hommes&nbsp;: <span class="m">\binom{4}{2}=6</span></button>
   <button type="button" class="ligne" data-r="Juste.">Femmes&nbsp;: <span class="m">\binom{3}{2}=3</span></button>
-  <button type="button" class="ligne" data-faux="On choisit les hommes &lt;strong&gt;et&lt;/strong&gt; les femmes&nbsp;: $6\times3=18\text{.}$">Total&nbsp;: <span class="m">6+3=9</span></button>
+  <button type="button" class="ligne" data-faux="On choisit les hommes &lt;strong&gt;et&lt;/strong&gt; les femmes, donc on multiplie&nbsp;: $6\times3=18\text{.}$">Total&nbsp;: <span class="m">6+3=9</span></button>
   <p class="retour" aria-live="polite"></p>
 </div>
 </div>
@@ -565,7 +565,7 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <section class="bloc" id="avous" data-exercices="8, 9, 10 (questions 1 et 2) et 12">
 <div class="num">5 · À vous</div>
 <h2>Entraînez-vous</h2>
-<p>Une sélection simple, ou deux groupes à combiner.</p>
+<p>Dans certains exercices, on choisit dans un seul groupe. Dans d'autres, on choisit dans deux groupes.</p>
 <div class="scene exo" id="exo"></div>
 </section>
 
@@ -574,10 +574,10 @@ window.ANIM_SITE = "../../../index.html#but-2-passerelle";
 <h2>En résumé</h2>
 <div class="memo">
 <ol>
-<li>L'ordre ne compte pas&nbsp;: comité, lot, tirage simultané.</li>
-<li><span class="m">\binom{n}{k}=\dfrac{n(n-1)\cdots(n-k+1)}{k!}</span>&nbsp;: <span class="m">k</span> facteurs en haut, <span class="m">k</span> en bas.</li>
-<li><span class="m">\binom{n}{k}=\binom{n}{n-k}</span>&nbsp;: choisir ceux qu'on garde ou ceux qu'on laisse.</li>
-<li>«&nbsp;Et&nbsp;» entre deux choix&nbsp;: on <strong>multiplie</strong>.</li>
+<li>On utilise les combinaisons quand l'ordre ne compte pas (comité, éléments choisis en même temps).</li>
+<li><span class="m">\binom{n}{k}=\dfrac{n(n-1)\cdots(n-k+1)}{k!}</span>&nbsp;: <span class="m">k</span> nombres multipliés en haut, <span class="m">k</span> en bas.</li>
+<li><span class="m">\binom{n}{k}=\binom{n}{n-k}</span>&nbsp;: on choisit les éléments qu'on garde ou ceux qu'on laisse, le nombre est le même.</li>
+<li>Si on fait un choix «&nbsp;et&nbsp;» un autre choix, on <strong>multiplie</strong>.</li>
 </ol>
 </div>
 <div class="suite">
@@ -718,7 +718,7 @@ function brancherSaisie(z) {
       champ.disabled = bouton.disabled = true; signalerReponse(z);
     } else {
       retour.className = "retour non";
-      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Vérifiez en remplaçant x dans l'équation."));
+      retour.innerHTML = avecMaths(essais >= 2 && z.dataset.aide ? z.dataset.aide : (z.dataset.non || "Pas tout à fait. Remplacez x par votre réponse dans l'équation pour vérifier."));
     }
   };
   bouton.addEventListener("click", verifier);
@@ -787,7 +787,7 @@ function brancherBarre() {
   let pastille = null;
   if ($("section.bloc[data-exercices]") && b) {
     pastille = document.createElement("span"); pastille.className = "exos-barre";
-    pastille.title = "Exercices de la feuille liés à la partie que vous lisez";
+    pastille.title = "Exercices de la feuille qui correspondent à la partie que vous lisez";
     b.before(pastille);
   }
   let avant = null;
@@ -872,7 +872,7 @@ function ajouterRappelsEquation() {
     const propre = el.innerHTML.trim();
     el.className = "encadre regle-or";
     el.innerHTML = `<p class="titre-regle"><span aria-hidden="true">⚖</span> La règle d'or des équations</p>
-      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre&nbsp;: jamais d'un seul côté, jamais à un seul terme. On écrit l'opération utilisée en bout de ligne.</p>` +
+      <p>On applique <strong>la même opération aux deux membres</strong>, et à <strong>tout</strong> le membre. On ne la fait jamais d'un seul côté, ni sur un seul terme. On écrit l'opération utilisée au bout de la ligne.</p>` +
       (propre ? `<div class="regle-ex">${propre}</div>` : "") +
       (f8 ? `<p class="doux regle-lien">Besoin de revoir&nbsp;? <a href="${encodeURI(f8)}">Notion 8&nbsp;: résoudre une équation (la balance)</a></p>` : "");
   });
@@ -1025,7 +1025,7 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
     serie = net ? serie + 1 : 0; reussis++;
     memoire.ecrire(cle + ":serie", serie); memoire.ecrire(cle + ":reussis", reussis); majSerie();
     return (net ? "Exact, sans aucune erreur. " : "Exact. ") + (e.verif || "") +
-      (!net && fautes ? "<br>Un choix erroné en route : cet exercice ne compte pas dans la série." : "") +
+      (!net && fautes ? "<br>Vous avez fait au moins un mauvais choix&nbsp;: cet exercice ne compte pas dans la série." : "") +
       (serie === objectif && net ? `<br><strong>Objectif atteint&nbsp;: ${objectif} d'affilée.${suite ? " Passez à " + suite + "." : ""}</strong>` : "");
   }
   q.addEventListener("repondu", () => {
@@ -1070,12 +1070,12 @@ function exerciceGuide(zone, {tirer, cle, objectif = 5, suite = ""}) {
   const etapesFinies = () => k >= e.etapes.length;
   $(".b-indice", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 1);
-    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites : il reste la dernière réponse.") : e.etapes[k].indice)}</p>`;
+    aide.innerHTML = `<p><strong>Indice.</strong> ${avecMaths(etapesFinies() ? (e.aideFinale || "Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.") : e.etapes[k].indice)}</p>`;
   });
   $(".b-action", zone).addEventListener("click", () => {
     aideVue = Math.max(aideVue, 2);
-    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites&nbsp;: il reste la dernière réponse.</p>"
-      : `<p><strong>Étape ${k + 1}.</strong> L'action à faire&nbsp;: ${avecMaths(e.etapes[k].choix)}. À vous de la choisir.</p>`;
+    aide.innerHTML = etapesFinies() ? "<p>Toutes les étapes sont faites. Il ne reste plus qu'à donner la réponse finale.</p>"
+      : `<p><strong>Étape ${k + 1}.</strong> Voici la bonne réponse&nbsp;: ${avecMaths(e.etapes[k].choix)}. Cliquez dessus pour continuer.</p>`;
   });
   $(".b-corr", zone).addEventListener("click", () => {
     aideVue = 3;
@@ -1444,9 +1444,9 @@ function qcmFinal(zone, {questions, version = 1}) {
       zone.innerHTML = `
       <p class="qf-badge entrainement">Entraînement · ${N} questions · environ ${Math.max(5, Math.round(N * 1.25))} minutes</p>
       <ul class="qf-regles">
-        <li>Une seule bonne réponse par question. Brouillon et calculatrice autorisés, comme en contrôle.</li>
+        <li>Une seule bonne réponse par question. Vous pouvez utiliser un brouillon et la calculatrice, comme en contrôle.</li>
         <li>À la fin, vous verrez votre score et la correction détaillée.</li>
-        <li>Les valeurs changent à chaque fois&nbsp;: refaites-le autant que vous voulez.</li>
+        <li>Les nombres changent à chaque fois&nbsp;: vous pouvez refaire le QCM autant que vous voulez.</li>
       </ul>
       <div class="boutons"><button type="button" class="principal qf-go">Commencer</button></div>`;
       $(".qf-go", zone).addEventListener("click", () => composer({graine: nouvelleGraine(), note: false}));
@@ -1577,10 +1577,10 @@ function qcmFinal(zone, {questions, version = 1}) {
   }
 
   function commentaire(t) {
-    if (t === 1) return "Parfait&nbsp;: la notion est maîtrisée. Passez aux exercices de la feuille.";
-    if (t >= .75) return "Très bien. Relisez la correction des questions manquées, puis passez aux exercices de la feuille.";
-    if (t >= .5) return "C'est un début. Reprenez les parties de la page liées aux questions manquées, et refaites l'entraînement.";
-    return "La notion n'est pas encore acquise. Reprenez la page depuis la méthode, puis entraînez-vous ici sur d'autres sujets avant les exercices de la feuille.";
+    if (t === 1) return "Parfait&nbsp;! Vous avez bien compris. Passez aux exercices de la feuille.";
+    if (t >= .75) return "Très bien. Relisez la correction des questions que vous avez ratées, puis passez aux exercices de la feuille.";
+    if (t >= .5) return "C'est un début. Regardez les questions que vous avez ratées, relisez les parties de la page qui en parlent, puis refaites le QCM.";
+    return "Ce n'est pas encore compris. Relisez la page à partir de la méthode, puis refaites ce QCM. Vous ferez les exercices de la feuille après.";
   }
 
   /* ----- Mode enseignant : #controle ----- */
@@ -1964,8 +1964,8 @@ const PAGE = "pr1n4";
     const z = $("#paquets"); z.classList.toggle("groupes", groupe);
     const mot = m => `<span class="mot">${m}</span>`;
     z.innerHTML = groupe ? C.map(c => `<div class="paquet"><b>{${c.join(", ")}}</b>${mots(c).map(mot).join("")}</div>`).join("") : C.flatMap(mots).sort().map(mot).join("");
-    $$("#p-nk button").forEach((b, j) => b.classList.toggle("choisi", j === i)); $("#b-grouper").textContent = groupe ? "Défaire les paquets" : "Regrouper";
-    $("#m-paquets").innerHTML = avecMaths(groupe ? `$${arrang(n, k)}$ listes en paquets de $${k}!=${fact(k)}$ : $\\dfrac{${arrang(n, k)}}{${fact(k)}}=${C.length}$ sélections. Donc $\\dbinom{${n}}{${k}}=${C.length}$.` : `$A_{${n}}^{${k}}=${arrang(n, k)}$ listes ordonnées. Combien de sélections vraiment différentes ?`);
+    $$("#p-nk button").forEach((b, j) => b.classList.toggle("choisi", j === i)); $("#b-grouper").textContent = groupe ? "Séparer les paquets" : "Regrouper";
+    $("#m-paquets").innerHTML = avecMaths(groupe ? `$${arrang(n, k)}$ listes, rangées par paquets de $${k}!=${fact(k)}$ : $\\dfrac{${arrang(n, k)}}{${fact(k)}}=${C.length}$ paquets. Donc $\\dbinom{${n}}{${k}}=${C.length}$.` : `$A_{${n}}^{${k}}=${arrang(n, k)}$ listes ordonnées. Combien y a-t-il de choix vraiment différents, si l'ordre ne compte pas ?`);
   }
   $$("#p-nk button").forEach((b, j) => b.addEventListener("click", () => { i = j; groupe = false; dessiner(); }));
   $("#b-grouper").addEventListener("click", () => { groupe = !groupe; dessiner(); });
@@ -1980,29 +1980,29 @@ function tirerCombi() {
   if (Math.random() < .5) {
     let n, k; do { n = alea(6, 12); k = alea(2, 4); } while (n === 2 * k); // sinon le contrôle par symétrie redonne le même calcul
     const [quoi] = choisir(CB), N = binom(n, k);
-    return { consigne: `On choisit ensemble ${k} ${quoi} parmi ${n}. Combien de choix possibles ?`, empile: true, depart: `n=${n}\\qquad k=${k}`, brut: {val: N, calc: combis(suiteN(1, n), k).length},
-      etapes: [pas("l'ordre compte-t-il ?", ["Non : combinaisons", "Oui : le lot choisi est le même quel que soit l'ordre."], "Si on échange deux éléments choisis, obtient-on autre chose ?", [["Oui : arrangements", "Rien ne distingue un premier et un deuxième."]], bin(n, k), "\\text{Sans ordre}"),
-        pas("comment le calculer ?", [`$${quot(n, k)}$`, `Oui : ${k} facteurs en haut, ${k} en bas.`], `En haut, ${k} facteurs en partant de ${n} ; en bas, $${k}!$.`, [[`$${suiteN(0, k - 1).map(i => n - i).join("\\times")}$`, `C'est le nombre de listes ordonnées : il faut diviser par $${k}!$.`], k === 2 ? [`$\\dfrac{${n}\\times${n}}{2\\times1}$`, "Le second facteur diminue de 1 : on ne choisit pas deux fois le même élément."] : [`$\\dfrac{${suiteN(0, k - 1).map(i => n - i).join("\\times")}}{${k}}$`, `On divise par $${k}!$, pas par ${k}.`], [`$\\dfrac{${n}}{${k}}$`, "Ce n'est pas une simple division."]], `${bin(n, k)}=${quot(n, k)}`, "\\text{Formule}")],
-      question: "Combien de choix ?", inconnue: bin(n, k), reponse: N, aideFinale: `$\\dfrac{${arrang(n, k)}}{${fact(k)}}$.`, retourFaux: v => egaux(v, arrang(n, k)) ? `Vous avez oublié de diviser par $${k}!=${fact(k)}$.` : "Reprenez le quotient.", verif: `Contrôle : $${bin(n, n - k)}$ donne le même résultat.` };
+    return { consigne: `On choisit ${k} ${quoi} parmi ${n}, en une seule fois. Combien y a-t-il de choix possibles ?`, empile: true, depart: `n=${n}\\qquad k=${k}`, brut: {val: N, calc: combis(suiteN(1, n), k).length},
+      etapes: [pas("l'ordre compte-t-il ?", ["Non : combinaisons", "Oui : si on change l'ordre, on a toujours choisi les mêmes éléments."], "Si on échange deux éléments choisis, est-ce que le résultat change ?", [["Oui : arrangements", "On choisit en une seule fois : il n'y a pas de premier ni de deuxième."]], bin(n, k), "\\text{Sans ordre}"),
+        pas("quel est le bon calcul ?", [`$${quot(n, k)}$`, `Oui : on multiplie ${k} nombres en haut et ${k} en bas.`], `En haut, on multiplie ${k} nombres en partant de ${n}. En bas, on écrit $${k}!$.`, [[`$${suiteN(0, k - 1).map(i => n - i).join("\\times")}$`, `C'est le nombre de listes ordonnées : il faut diviser par $${k}!$.`], k === 2 ? [`$\\dfrac{${n}\\times${n}}{2\\times1}$`, "Le deuxième nombre doit diminuer de 1, car on ne choisit pas deux fois le même élément."] : [`$\\dfrac{${suiteN(0, k - 1).map(i => n - i).join("\\times")}}{${k}}$`, `On divise par $${k}!$, pas par ${k}.`], [`$\\dfrac{${n}}{${k}}$`, "Il ne suffit pas de diviser ces deux nombres. Regardez la formule."]], `${bin(n, k)}=${quot(n, k)}`, "\\text{Formule}")],
+      question: "Combien y a-t-il de choix possibles ?", inconnue: bin(n, k), reponse: N, aideFinale: `$\\dfrac{${arrang(n, k)}}{${fact(k)}}$.`, retourFaux: v => egaux(v, arrang(n, k)) ? `Vous avez oublié de diviser par $${k}!=${fact(k)}$.` : "Il y a une erreur de calcul : refaites la fraction.", verif: `On peut vérifier : $${bin(n, n - k)}$ donne le même résultat.` };
   }
   const [x, y] = choisir(DUO), a = alea(4, 7), b = alea(3, 6), i = alea(1, 3), j = alea(1, 2), N = binom(a, i) * binom(b, j), T = [...suiteN(1, a), ...suiteN(101, 100 + b)];
-  return { consigne: `${/^étudiants/.test(x) ? "Une promotion" : "Un service"} compte ${a} ${x} et ${b} ${y}. On forme une équipe avec exactement ${i} des ${x} et ${j} des ${y}. Combien d'équipes ?`, empile: true, depart: `${i}\\text{ parmi }${a}\\quad\\text{et}\\quad ${j}\\text{ parmi }${b}`, brut: {val: N, calc: combis(T, i + j).filter(c => c.filter(v => v > 100).length === j).length},
-    etapes: [pas(`combien de façons de choisir dans le premier groupe ?`, [`$${bin(a, i)}=${binom(a, i)}$`, "Oui."], `On choisit ${i} parmi ${a}, sans ordre.`, [i === 1 ? [`$${bin(a, 1)}=1$`, `Il y a ${a} personnes possibles, donc ${a} choix.`] : [`$A_{${a}}^{${i}}=${arrang(a, i)}$`, "L'ordre ne compte pas."], [`$${bin(a + b, i)}=${binom(a + b, i)}$`, `On choisit seulement parmi les ${a} ${x}.`], ...(a * i === binom(a, i) ? [] : [[`$${a}\\times${i}=${a * i}$`, "Il faut un nombre de combinaisons."]])], `${bin(a, i)}=${binom(a, i)}`, "\\text{Premier groupe}"),
-      pas("et avec le second groupe ?", [`$${binom(a, i)}\\times${bin(b, j)}$`, "Oui : « et » se traduit par une multiplication."], "On fait les deux choix.", [[`$${binom(a, i)}+${bin(b, j)}$`, "On choisit dans les deux groupes : on multiplie."], [`$${bin(a + b, i + j)}$`, `Cela compte aussi les équipes avec une autre répartition.`]], `${binom(a, i)}\\times${bin(b, j)}=${binom(a, i)}\\times${binom(b, j)}`, "\\text{Multiplier}")],
-    question: "Combien d'équipes ?", reponse: N, aideFinale: `$${binom(a, i)}\\times${binom(b, j)}$.`, verif: `${N} équipes, sur $${bin(a + b, i + j)}=${binom(a + b, i + j)}$ équipes de ${i + j} personnes en tout.` };
+  return { consigne: `${/^étudiants/.test(x) ? "Dans une association, il y a" : "Dans une entreprise, il y a"} ${a} ${x} et ${b} ${y}. On forme une équipe avec ${i} ${i > 1 ? "personnes" : "personne"} parmi les ${x} et ${j} ${j > 1 ? "personnes" : "personne"} parmi les ${y}. Combien d'équipes sont possibles ?`, empile: true, depart: `${i}\\text{ parmi }${a}\\quad\\text{et}\\quad ${j}\\text{ parmi }${b}`, brut: {val: N, calc: combis(T, i + j).filter(c => c.filter(v => v > 100).length === j).length},
+    etapes: [pas(`combien y a-t-il de choix possibles parmi les ${x} ?`, [`$${bin(a, i)}=${binom(a, i)}$`, "Oui."], `On choisit ${i} parmi ${a}, sans ordre.`, [i === 1 ? [`$${bin(a, 1)}=1$`, `Il y a ${a} personnes possibles, donc ${a} choix.`] : [`$A_{${a}}^{${i}}=${arrang(a, i)}$`, "L'ordre ne compte pas."], [`$${bin(a + b, i)}=${binom(a + b, i)}$`, `On choisit seulement parmi les ${a} ${x}.`], ...(a * i === binom(a, i) ? [] : [[`$${a}\\times${i}=${a * i}$`, "Il ne suffit pas de multiplier ces deux nombres : il faut calculer un nombre de combinaisons."]])], `${bin(a, i)}=${binom(a, i)}`, "\\text{Premier groupe}"),
+      pas(`on choisit aussi parmi les ${y}. Quel calcul faut-il écrire ?`, [`$${binom(a, i)}\\times${bin(b, j)}$`, "Oui : on fait un choix « et » un autre choix, donc on multiplie."], "On fait les deux choix : faut-il additionner ou multiplier ?", [[`$${binom(a, i)}+${bin(b, j)}$`, "On choisit dans les deux groupes : on multiplie."], [`$${bin(a + b, i + j)}$`, `Ce calcul compte aussi les équipes qui n'ont pas le bon nombre de personnes dans chaque groupe.`]], `${binom(a, i)}\\times${bin(b, j)}=${binom(a, i)}\\times${binom(b, j)}`, "\\text{Multiplier}")],
+    question: "Combien d'équipes sont possibles ?", reponse: N, aideFinale: `$${binom(a, i)}\\times${binom(b, j)}$.`, verif: `${N} équipes. Sans condition, il y aurait $${bin(a + b, i + j)}=${binom(a + b, i + j)}$ équipes de ${i + j} personnes.` };
 }
 guide(tirerCombi, "les exercices 8, 9, 10 et 12 de la feuille 1");
 
 /* ================= QCM final ================= */
 qcmP([
-  () => { const n = alea(6, 12), k = alea(2, 3); return qNum({enonce: `Que vaut $\\dbinom{${n}}{${k}}$ ?`, juste: binom(n, k), calcul: combis(suiteN(1, n), k).length, faux: [[arrang(n, k), `Il faut diviser par $${k}!$.`], [n * k, "Ce n'est pas un produit simple."], k === 3 ? [rond(arrang(n, k) / 3, 0), "On divise par $3!=6$, pas par 3."] : [n + k, "On n'additionne pas les deux nombres."], [binom(n, k) + n, "Reprenez le quotient."]], corr: `<p>$${quot(n, k)}=${binom(n, k)}$.</p>`}); },
-  () => { const n = alea(7, 12), k = alea(2, 3), [quoi] = choisir(CB); return qNum({enonce: `On choisit ensemble ${k} ${quoi} parmi ${n}. Combien de choix ?`, juste: binom(n, k), calcul: combis(suiteN(1, n), k).length, faux: [[arrang(n, k), "L'ordre ne compte pas."], [n ** k, "On ne reprend pas deux fois le même élément, et l'ordre ne compte pas."], [binom(n - 1, k), `On choisit parmi ${n}.`]], corr: `<p>$${bin(n, k)}=${quot(n, k)}=${binom(n, k)}$.</p>`}); },
-  () => { const n = alea(10, 14), k = alea(2, 4); return qTexte(`$\\dbinom{${n}}{${k}}$ est égal à :`, `$\\dbinom{${n}}{${n - k}}$`, [[`$\\dbinom{${k}}{${n}}$`, "On ne peut pas choisir plus d'éléments qu'il n'y en a."], [`$\\dbinom{${n}}{${k + 1}}$`, `Il faut $${n}-${k}=${n - k}$.`], [`$\\dbinom{${n - k}}{${k}}$`, "Le nombre du haut ne change pas."]], `<p>Choisir ${k} éléments à garder revient à choisir les ${n - k} à laisser.</p>`, () => binom(n, k) === binom(n, n - k) && binom(n, k) !== binom(n, k + 1) && binom(n - k, k) !== binom(n, k) ? [] : ["proposition ambiguë"]); },
-  () => { const a = alea(4, 7), b = alea(3, 6), N = binom(a, 2) * b; return qNum({enonce: `${a} vendeurs et ${b} techniciens : combien d'équipes de 2 vendeurs et 1 technicien ?`, juste: N, calcul: combis(suiteN(1, a), 2).length * b, faux: [[binom(a, 2) + b, "« Et » : on multiplie."], [a * (a - 1) * b, "Les deux vendeurs ont le même rôle : on divise par 2."], [binom(a + b, 3), "Cela compte toutes les équipes de 3 personnes."]], corr: `<p>$${bin(a, 2)}\\times${b}=${binom(a, 2)}\\times${b}=${N}$.</p>`}); },
-  () => qTexte("Quelle situation se compte avec des combinaisons ?", "Tirer 4 dossiers en une seule fois", [["Classer 4 dossiers par urgence", "L'ordre compte : c'est une permutation."], ["Donner 4 primes différentes à 4 salariés", "Les primes sont différentes : l'ordre compte."], ["Composer un code de 4 chiffres", "L'ordre compte et un chiffre peut revenir."]], "<p>Tirage simultané : seul le contenu du lot compte.</p>"),
-  () => { const k = alea(3, 5); return qNum({enonce: `Une sélection de ${k} personnes peut être rangée dans combien d'ordres différents ?`, juste: fact(k), calcul: listesDe(suiteN(1, k), k).filter(l => new Set(l).size === k).length, faux: [[k, `Il y a ${k} choix pour la première place seulement.`], [k * k, "Une personne ne peut pas occuper deux places."], [2 * k, "On multiplie les nombres de choix."]], corr: `<p>$${k}!=${fact(k)}$. C'est pour cela qu'on divise par $${k}!$.</p>`}); },
-  () => { const n = alea(6, 11); return qNum({enonce: `${n} entreprises signent chacune un accord avec chacune des autres (un accord par paire). Combien d'accords ?`, juste: binom(n, 2), calcul: n * (n - 1) / 2, faux: [[n * (n - 1), "Chaque accord est compté deux fois."], [n * n, "Une entreprise ne signe pas avec elle-même."], [n - 1, "C'est le nombre d'accords d'une seule entreprise."]], corr: `<p>Une paire : $${bin(n, 2)}=\\dfrac{${n}\\times${n - 1}}{2}=${binom(n, 2)}$.</p>`}); },
-  () => { const n = alea(5, 15); return qTexte(`Que valent $\\dbinom{${n}}{0}$ et $\\dbinom{${n}}{1}$ ?`, `$1$ et $${n}$`, [[`$0$ et $1$`, "Il y a une seule façon de ne rien choisir."], [`$0$ et $${n}$`, "Ne rien choisir est une possibilité, et une seule."], [`$1$ et $1$`, `Choisir un élément parmi ${n} : ${n} possibilités.`]], `<p>Une façon de ne rien prendre, ${n} façons de prendre un élément.</p>`); },
+  () => { const n = alea(6, 12), k = alea(2, 3); return qNum({enonce: `Que vaut $\\dbinom{${n}}{${k}}$ ?`, juste: binom(n, k), calcul: combis(suiteN(1, n), k).length, faux: [[arrang(n, k), `Il faut diviser par $${k}!$.`], [n * k, "Il ne suffit pas de multiplier ces deux nombres. Regardez la formule."], k === 3 ? [rond(arrang(n, k) / 3, 0), "On divise par $3!=6$, pas par 3."] : [n + k, "On n'additionne pas les deux nombres."], [binom(n, k) + n, "Il y a une erreur de calcul : refaites la fraction."]], corr: `<p>$${quot(n, k)}=${binom(n, k)}$.</p>`}); },
+  () => { const n = alea(7, 12), k = alea(2, 3), [quoi] = choisir(CB); return qNum({enonce: `On choisit ${k} ${quoi} parmi ${n}, en une seule fois. Combien y a-t-il de choix possibles ?`, juste: binom(n, k), calcul: combis(suiteN(1, n), k).length, faux: [[arrang(n, k), "L'ordre ne compte pas."], [n ** k, "On ne peut pas choisir deux fois le même élément, et l'ordre ne compte pas."], [binom(n - 1, k), `Le nombre du haut n'est pas le bon : on choisit parmi ${n}.`]], corr: `<p>$${bin(n, k)}=${quot(n, k)}=${binom(n, k)}$.</p>`}); },
+  () => { const n = alea(10, 14), k = alea(2, 4); return qTexte(`$\\dbinom{${n}}{${k}}$ est égal à quel nombre ?`, `$\\dbinom{${n}}{${n - k}}$`, [[`$\\dbinom{${k}}{${n}}$`, "On ne peut pas choisir plus d'éléments qu'il n'y en a."], [`$\\dbinom{${n}}{${k + 1}}$`, `Il faut $${n}-${k}=${n - k}$.`], [`$\\dbinom{${n - k}}{${k}}$`, "Le nombre du haut ne change pas."]], `<p>Choisir les ${k} éléments qu'on garde, c'est la même chose que choisir les ${n - k} éléments qu'on laisse.</p>`, () => binom(n, k) === binom(n, n - k) && binom(n, k) !== binom(n, k + 1) && binom(n - k, k) !== binom(n, k) ? [] : ["proposition ambiguë"]); },
+  () => { const a = alea(4, 7), b = alea(3, 6), N = binom(a, 2) * b; return qNum({enonce: `Dans un magasin, il y a ${a} vendeurs et ${b} techniciens. On forme une équipe de 2 vendeurs et 1 technicien. Combien d'équipes sont possibles ?`, juste: N, calcul: combis(suiteN(1, a), 2).length * b, faux: [[binom(a, 2) + b, "On choisit des vendeurs « et » un technicien : il faut multiplier."], [a * (a - 1) * b, "Les deux vendeurs ont le même rôle : on divise par 2."], [binom(a + b, 3), "Ce calcul compte toutes les équipes de 3 personnes, même celles sans technicien."]], corr: `<p>$${bin(a, 2)}\\times${b}=${binom(a, 2)}\\times${b}=${N}$.</p>`}); },
+  () => qTexte("Dans quelle situation faut-il utiliser des combinaisons ?", "Prendre 4 dossiers en une seule fois", [["Classer 4 dossiers par urgence", "L'ordre compte : c'est une permutation."], ["Donner 4 primes différentes à 4 salariés", "Les primes sont différentes : l'ordre compte."], ["Choisir un code de 4 chiffres", "L'ordre compte, et le même chiffre peut apparaître plusieurs fois."]], "<p>On prend les dossiers en même temps : l'ordre ne compte pas.</p>"),
+  () => { const k = alea(3, 5); return qNum({enonce: `On a choisi ${k} personnes. Dans combien d'ordres différents peut-on les ranger ?`, juste: fact(k), calcul: listesDe(suiteN(1, k), k).filter(l => new Set(l).size === k).length, faux: [[k, `Il y a ${k} choix pour la première place seulement.`], [k * k, "Une personne ne peut pas être à deux places."], [2 * k, "Il faut multiplier les nombres de choix de chaque place."]], corr: `<p>$${k}!=${fact(k)}$. C'est pour cela qu'on divise par $${k}!$.</p>`}); },
+  () => { const n = alea(6, 11); return qNum({enonce: `Il y a ${n} entreprises. Chaque entreprise signe un accord avec chaque autre entreprise. Il y a un seul accord entre deux entreprises. Combien d'accords sont signés en tout ?`, juste: binom(n, 2), calcul: n * (n - 1) / 2, faux: [[n * (n - 1), "Chaque accord est compté deux fois."], [n * n, "Une entreprise ne signe pas avec elle-même."], [n - 1, "C'est le nombre d'accords d'une seule entreprise."]], corr: `<p>Pour chaque accord, on choisit 2 entreprises : $${bin(n, 2)}=\\dfrac{${n}\\times${n - 1}}{2}=${binom(n, 2)}$.</p>`}); },
+  () => { const n = alea(5, 15); return qTexte(`Que valent $\\dbinom{${n}}{0}$ et $\\dbinom{${n}}{1}$ ?`, `$1$ et $${n}$`, [[`$0$ et $1$`, "Il y a une seule façon de ne rien choisir."], [`$0$ et $${n}$`, "Ne rien choisir, c'est possible, et il y a une seule façon de le faire."], [`$1$ et $1$`, `Choisir un élément parmi ${n} : ${n} possibilités.`]], `<p>Il y a une seule façon de ne rien prendre, et ${n} façons de prendre un élément.</p>`); },
 ]);
 demarrerP();
 </script>
